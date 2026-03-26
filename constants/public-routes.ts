@@ -1,0 +1,22 @@
+export const PUBLIC_ROUTES = [
+  "/",
+  "/home",
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-otp",
+  "/verify-email",
+  "/about",
+  "/contact-us",
+  "/events",
+  "/help-and-support",
+  "/news",
+  "/gallery",
+  "/stories",
+  "/notice",
+  "/privacy-policy",
+  "/terms-and-condition",
+  "/union-details",
+
+];
