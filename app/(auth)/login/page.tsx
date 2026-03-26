@@ -3,7 +3,7 @@ import LoginForm from "@/app/(auth)/components/login-form";
 
 export default function LoginPage() {
     return (
-        <div className="w-full max-w-md md:max-w-lg mx-auto">
+        <div className="w-full max-w-md mx-auto">
             <AuthTitle />
             <LoginForm />
         </div>

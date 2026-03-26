@@ -1,15 +1,8 @@
-import React from 'react'
-import { AuthHeaders } from "./auth-headers";
-
-const AuthTitle = () => {
+export default function AuthTitle() {
     return (
-        <>
-            <div className="mb-5  md:mb-6">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-primary mb-1">{AuthHeaders.title}</h1>
-                {/* <p className="text-xs sm:text-sm text-gray-500">{AuthHeaders.subtitle}</p> */}
-            </div>
-        </>
-    )
+        <div className="mb-8">
+            <h1 className="text-3xl font-bold text-[#333] mb-2">Welcome Back</h1>
+            <p className="text-gray-600">Sign in to your account to continue</p>
+        </div>
+    );
 }
-
-export default AuthTitle
