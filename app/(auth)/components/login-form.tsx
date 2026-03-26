@@ -2,67 +2,53 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { GoogleLoginButton } from "./google-button";
+import { loginSchema, LoginFormValues } from "@/schema/auth/login.schema";
+import { AuthTitles } from "@/utils/authTitles";
 
 const LoginForm = () => {
-    const [form, setForm] = useState({
-        email: "",
-        password: "",
-        remember: false,
-    });
-
-    const [formErrors, setFormErrors] = useState<{ email?: string; password?: string }>({});
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const validateField = (name: string, value: string | boolean) => {
-        const newErrors = { ...formErrors };
-        
-        if (name === "email") {
-            if (!value) {
-                newErrors.email = "Email is required";
-            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value as string)) {
-                newErrors.email = "Please enter a valid email";
-            } else {
-                delete newErrors.email;
-            }
-        } else if (name === "password") {
-            if (!value) {
-                newErrors.password = "Password is required";
-            } else if ((value as string).length < 6) {
-                newErrors.password = "Password must be at least 6 characters";
-            } else {
-                delete newErrors.password;
-            }
-        }
-        
-        setFormErrors(newErrors);
-    };
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<LoginFormValues>({
+        resolver: zodResolver(loginSchema),
+        defaultValues: {
+            email: "",
+            password: "",
+            remember: false,
+        },
+    });
 
-    const onSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        
-        validateField("email", form.email);
-        validateField("password", form.password);
-        
-        if (!form.email || !form.password) return;
-        
+    const onSubmit: SubmitHandler<LoginFormValues> = (data) => {
         setLoading(true);
+        console.log("Form Data:", data);
+        
+        // Mocking login logic
         setTimeout(() => {
             setLoading(false);
-        }, 1000); //LOGIC baki xa 
+            // setError("Login logic not implemented yet."); 
+        }, 1000);
     };
 
+    const loginData = AuthTitles.login;
+
     return (
-        <form className="w-full" onSubmit={onSubmit}>
-            <GoogleLoginButton/>
+        <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
+            <GoogleLoginButton />
+            
             {/* Divider */}
             <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-[#999]" />
                 </div>
                 <div className="relative flex justify-center">
-                    <span className="px-3 bg-white text-[#666] text-sm">Or</span>
+                    <span className="px-3 bg-white text-[#666] text-sm font-medium">Or</span>
                 </div>
             </div>
 
@@ -72,18 +58,13 @@ const LoginForm = () => {
                     Email Address
                 </label>
                 <input
+                    {...register("email")}
                     type="email"
-                    value={form.email}
-                    onChange={(e) => {
-                        const value = e.target.value;
-                        setForm({ ...form, email: value });
-                    }}
-                    onBlur={(e) => validateField("email", e.target.value)}
                     placeholder="youthit@gmail.com"
-                    className="w-full border border-[#333] bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333]"
+                    className={`w-full border ${errors.email ? 'border-red-500' : 'border-[#333]'} bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
                 />
-                {formErrors.email && (
-                    <p className="mt-1 text-xs text-red-500">{formErrors.email}</p>
+                {errors.email && (
+                    <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
                 )}
             </div>
 
@@ -93,24 +74,19 @@ const LoginForm = () => {
                     Password
                 </label>
                 <input
+                    {...register("password")}
                     type="password"
-                    value={form.password}
-                    onChange={(e) => {
-                        const value = e.target.value;
-                        setForm({ ...form, password: value });
-                    }}
-                    onBlur={(e) => validateField("password", e.target.value)}
-                    placeholder="youthit12345"
-                    className="w-full border border-[#333] bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333]"
+                    placeholder="••••••••"
+                    className={`w-full border ${errors.password ? 'border-red-500' : 'border-[#333]'} bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
                 />
-                {formErrors.password && (
-                    <p className="mt-1 text-xs text-red-500">{formErrors.password}</p>
+                {errors.password && (
+                    <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
                 )}
             </div>
 
             {/* Error message */}
             {error && (
-                <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded">
+                <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded border border-red-100">
                     {error}
                 </div>
             )}
@@ -119,25 +95,24 @@ const LoginForm = () => {
             <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#1e3a8a] text-white py-3 font-medium hover:bg-[#1e3a8a]/90 transition-colors mb-4 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full bg-[#1e3a8a] text-white py-3 font-semibold hover:bg-[#1e3a8a]/90 transition-all mb-4 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
             >
-                {loading ? "Logging in..." : "Log In"}
+                {loading ? "Logging in..." : loginData.buttonValue}
             </button>
 
             {/* Remember Me & Forgot Password */}
             <div className="flex items-center justify-between mb-6 text-sm">
-                <label className="flex items-center">
+                <label className="flex items-center cursor-pointer group">
                     <input
+                        {...register("remember")}
                         type="checkbox"
-                        checked={form.remember}
-                        onChange={(e) => setForm({ ...form, remember: e.target.checked })}
-                        className="w-4 h-4 border border-[#ccc] rounded cursor-pointer"
+                        className="w-4 h-4 border border-[#ccc] rounded cursor-pointer accent-[#1e3a8a]"
                     />
-                    <span className="ml-2 text-[#333]">Remember me</span>
+                    <span className="ml-2 text-[#333] group-hover:text-black transition-colors">Remember me</span>
                 </label>
                 <Link
                     href="/forgot-password"
-                    className="text-[#1e3a8a] hover:underline font-medium"
+                    className="text-[#1e3a8a] hover:underline font-medium decoration-2 underline-offset-4"
                 >
                     Forgot Password?
                 </Link>
@@ -148,7 +123,7 @@ const LoginForm = () => {
                 Don&apos;t have an account?{" "}
                 <Link
                     href="/register"
-                    className="text-[#1e3a8a] font-medium hover:underline"
+                    className="text-[#1e3a8a] font-bold hover:underline decoration-2 underline-offset-4"
                 >
                     Create an account
                 </Link>

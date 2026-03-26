@@ -4,7 +4,7 @@ import LoginForm from "@/app/(auth)/components/login-form";
 export default function LoginPage() {
     return (
         <div className="w-full max-w-md mx-auto">
-            <AuthTitle />
+            <AuthTitle type="login" />
             <LoginForm />
         </div>
     );
