@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { GoogleLoginButton } from "./google-button";
-import { loginSchema, LoginFormValues } from "@/schema/auth/login.schema";
+import { LoginSchema, LoginFormValues } from "@/schema/auth/login.schema";
 import { AuthTitles } from "@/utils/authTitles";
 
 const LoginForm = () => {
@@ -17,7 +17,7 @@ const LoginForm = () => {
         handleSubmit,
         formState: { errors },
     } = useForm<LoginFormValues>({
-        resolver: zodResolver(loginSchema),
+        resolver: zodResolver(LoginSchema),
         defaultValues: {
             email: "",
             password: "",
