@@ -1,4 +1,4 @@
 export const AuthHeaders = {
-  title: "Dhakal Samaj",
-  subtitle: '"Family Tree Management System for Dhakal Banshawali"',
+  title: "Welcome Back",
+  subtitle: "Sign in to continue",
 };
