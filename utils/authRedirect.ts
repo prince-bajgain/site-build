@@ -18,20 +18,6 @@ export default function AuthRedirect() {
     const isUnion = userRole === "union";
 
     useEffect(() => {
-        const onUnionRoute = pathname?.startsWith("/union-dashboard");
-        if (auth) {
-            if (isUnion) {
-                if (!onUnionRoute) {
-                    router.replace("/union-dashboard");
-                }
-                return;
-            }
-
-            if (pathname !== "/family-tree/home") {
-                router.replace("/family-tree/home");
-            }
-            return;
-        }
 
         if (!auth && pathname !== "/login") {
             router.replace("/login");

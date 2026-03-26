@@ -32,19 +32,12 @@ export default function ClientBody({
 
     if (accessToken && user) {
       const userRole = user.user_type?.toLowerCase();
-      // Route admins and supers to admin dashboard, unions to union dashboard, users to family tree
       if ([UserRole.ADMIN, UserRole.SUPER].includes(userRole as UserRole)) {
         if (!pathname.startsWith("/admin-dashboard")) {
           router.push("/admin-dashboard");
         }
-      } else if (userRole === UserRole.UNION) {
-        if (!pathname.startsWith("/union-dashboard")) {
-          router.push("/union-dashboard");
-        }
       } else if (userRole === UserRole.USER) {
-        if (!pathname.startsWith("/family-tree")) {
-          router.push("/family-tree/home");
-        }
+          router.push("/home");
       }
     }
   }, [pathname, accessToken, router, isPublic, user]);

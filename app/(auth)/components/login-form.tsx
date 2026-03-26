@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { EyeClosed, EyeIcon } from "lucide-react";
 import { useLogin } from "@/app/(auth)/hooks/useLogin";
+import { useGoogleLogin } from "@/app/(auth)/hooks/useGoogleLogin";
 import { AuthTitles } from "@/utils/authTitles";
-import { GoogleLoginButton } from "@/app/(auth)/components/google-button";
 import { LoginSchema } from "@/schema/auth/login.schema";
 import { z } from "zod";
 
 const LoginForm = () => {
     const { handleLogin, loading, error } = useLogin();
+    useGoogleLogin();
 
     const [showPassword, setShowPassword] = useState(false);
     const [form, setForm] = useState({
@@ -20,6 +21,30 @@ const LoginForm = () => {
     });
 
     const [formErrors, setFormErrors] = useState<{ username?: string; password?: string }>({});
+
+    const redirectToGoogle = () => {
+        const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+        if (!clientId) {
+            console.error("Google Client ID is not defined");
+            return;
+        }
+
+        const redirectUri = `${window.location.origin}/login`;
+        const scope = "openid profile email";
+        const responseType = "id_token";
+        const nonce = Math.random().toString(36).substring(2);
+
+        const authUrl =
+            `https://accounts.google.com/o/oauth2/v2/auth?` +
+            `client_id=${encodeURIComponent(clientId)}&` +
+            `redirect_uri=${encodeURIComponent(redirectUri)}&` +
+            `response_type=${encodeURIComponent(responseType)}&` +
+            `scope=${encodeURIComponent(scope)}&` +
+            `nonce=${encodeURIComponent(nonce)}&` +
+            `prompt=select_account`;
+
+        window.location.href = authUrl;
+    };
 
     const validateField = (name: string, value: string | boolean) => {
         try {
@@ -58,11 +83,40 @@ const LoginForm = () => {
 
     return (
         <form className="w-full" onSubmit={onSubmit}>
+            <div className="space-y-3 mb-6">
+                <button
+                    type="button"
+                    onClick={redirectToGoogle}
+                    className="w-full border border-[#5f5f5f] bg-transparent py-3 px-4 text-left text-sm sm:text-base leading-none text-[#222] hover:bg-[#f5f5f5] transition-colors cursor-pointer"
+                >
+                    Continue with Google
+                </button>
+                <button
+                    type="button"
+                    className="w-full border border-[#5f5f5f] bg-transparent py-3 px-4 text-left text-sm sm:text-base leading-none text-[#222] hover:bg-[#f5f5f5] transition-colors cursor-pointer"
+                >
+                    Continue with Apple
+                </button>
+                <button
+                    type="button"
+                    className="w-full border border-[#5f5f5f] bg-transparent py-3 px-4 text-left text-sm sm:text-base leading-none text-[#222] hover:bg-[#f5f5f5] transition-colors cursor-pointer"
+                >
+                    Continue with Facebook
+                </button>
+            </div>
 
-            {/* Username */}
-            <div className="mb-3 sm:mb-4">
-                <label className="block text-sm sm:text-base text-[#151515] mb-1">
-                    Email
+            <div className="relative mb-6">
+                <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-[#7a7a7a]" />
+                </div>
+                <div className="relative flex justify-center">
+                    <span className="px-3 bg-white text-2xl sm:text-3xl leading-none text-[#333]">Or</span>
+                </div>
+            </div>
+
+            <div className="mb-4">
+                <label className="block text-lg sm:text-2xl leading-none text-[#202020] mb-2">
+                    Email Address
                 </label>
                 <input
                     value={form.username}
@@ -72,19 +126,26 @@ const LoginForm = () => {
                         validateField('username', value);
                     }}
                     onBlur={(e) => validateField('username', e.target.value)}
-                    placeholder="Please enter the email"
-                    className="w-full border rounded px-3 py-2 sm:py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    placeholder="youthit@gmail.com"
+                    className="w-full border border-[#555] rounded-none bg-transparent px-4 py-3 text-base sm:text-xl text-[#222] focus:outline-none"
                 />
                 {formErrors.username && (
                     <p className="mt-1 text-xs text-red-500">{formErrors.username}</p>
                 )}
             </div>
 
-            {/* Password */}
-            <div className="mb-3 sm:mb-4 relative">
-                <label className="block text-sm sm:text-base text-[#151515] mb-1">
-                    Password
-                </label>
+            <div className="mb-4 relative">
+                <div className="flex items-end justify-between mb-2">
+                    <label className="block text-lg sm:text-2xl leading-none text-[#202020]">
+                        Password
+                    </label>
+                    <Link
+                        href="/forgot-password"
+                        className="text-xs sm:text-sm text-[#1f4ca9] hover:underline"
+                    >
+                        Forgot Password?
+                    </Link>
+                </div>
                 <div className="relative">
                     <input
                         type={showPassword ? "text" : "password"}
@@ -95,8 +156,8 @@ const LoginForm = () => {
                             validateField('password', value);
                         }}
                         onBlur={(e) => validateField('password', e.target.value)}
-                        placeholder="Enter your password"
-                        className="w-full border rounded px-3 py-2 sm:py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        placeholder="youthit12345"
+                        className="w-full border border-[#555] rounded-none bg-transparent px-4 py-3 pr-12 text-base sm:text-xl text-[#222] focus:outline-none"
                     />
                     <button
                         type="button"
@@ -115,28 +176,6 @@ const LoginForm = () => {
                 )}
             </div>
 
-            <div className="flex justify-between items-center mb-4 sm:mb-6">
-                <label className="flex items-center">
-                    <input
-                        type="checkbox"
-                        checked={form.remember}
-                        onChange={(e) => {
-                            const checked = e.target.checked;
-                            setForm({ ...form, remember: checked });
-                            validateField('remember', checked);
-                        }}
-                        className="rounded border-gray-300 text-primary focus:ring-primary"
-                    />
-                    <span className="ml-2 text-xs sm:text-sm text-[#151515]">Remember me</span>
-                </label>
-                <Link
-                    href="/forgot-password"
-                    className="text-xs sm:text-sm text-primary hover:underline"
-                >
-                    Forgot Password?
-                </Link>
-            </div>
-
             {error && (
                 <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded">
                     {error}
@@ -146,32 +185,19 @@ const LoginForm = () => {
             <button
                 type="submit"
                 disabled={loading}
-                className={`w-full bg-primary text-white py-2 sm:py-3 font-medium hover:bg-primary/90 transition-colors cursor-pointer ${loading ? "opacity-70 cursor-not-allowed" : ""
+                className={`w-full bg-[#0d2f9e] text-white py-3 text-lg sm:text-2xl leading-none font-medium hover:bg-[#0a2887] transition-colors cursor-pointer ${loading ? "opacity-70 cursor-not-allowed" : ""
                     }`}
             >
                 {loading ? "Logging in..." : AuthTitles.login.buttonValue}
             </button>
 
-            <div className="relative my-2 ">
-                <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-gray-300" />
-                </div>
-                <div className="relative flex justify-center">
-                    <span className="px-2 bg-white text-gray-500 text-xs sm:text-sm">or</span>
-                </div>
-            </div>
-            <div className="flex justify-center items-center w-full ">
-                <div className="mb-4 xl:mb-6 w-full">
-                    <GoogleLoginButton />
-                </div>
-            </div>
-            <p className="text-center text-sm text-gray-600">
-                Don't have an account?{" "}
+            <p className="text-center text-sm sm:text-base text-[#333] mt-4">
+                Don't have a account ?{" "}
                 <Link
                     href="/register"
-                    className="text-primary font-medium hover:underline"
+                    className="text-[#333] hover:underline"
                 >
-                    Sign up
+                    Create a account
                 </Link>
             </p>
         </form>

@@ -3,6 +3,7 @@ import { loginUser } from "@/store/slices/auth.slice";
 import { LoginSchema } from "@/schema/auth/login.schema";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
+import { toast } from "sonner";
 
 export const useLogin = () => {
   const dispatch = useAppDispatch();
@@ -18,21 +19,18 @@ export const useLogin = () => {
     try {
       const result = await dispatch(loginUser(parsed.data)).unwrap();
 
-      // Show a welcome toast ;[
       try {
         const { toast } = await import("sonner");
         const name = result?.user_data?.first_name || result?.user_data?.username || "User";
         toast.success(`Welcome back, ${name}!`);
-      } catch {
-        // ignore toast failures ;]
+      } catch (error) {
+        toast.error("Login Error");
       }
 
       const role: string | undefined = result?.user_data?.user_type?.toLowerCase();
 
       if (role === UserRole.USER) {
-        router.push("/family-tree/home");
-      } else if (role === UserRole.UNION) {
-        router.push("/union-dashboard");
+        router.push("/home");
       } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
         router.push("/admin-dashboard");
       } else {

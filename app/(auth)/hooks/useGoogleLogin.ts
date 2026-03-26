@@ -3,13 +3,13 @@ import { useAppDispatch } from "@/store/hooks";
 import { loginWithGoogle } from "@/store/slices/auth.slice";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
+import { toast } from "sonner";
 
 export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const routeAfterLogin = (result: any) => {
-    // If a returnUrl query param is present (example: ?returnUrl=%2Fstories%2Fmy-story), prioritize it
     try {
       const params = new URLSearchParams(window.location.search);
       const returnUrl = params.get("returnUrl");
@@ -23,9 +23,7 @@ export const useGoogleLogin = () => {
 
     const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
     if (role === UserRole.USER) {
-      router.push("/family-tree/home");
-    } else if (role === UserRole.UNION) {
-      router.push("/union-dashboard");
+      router.push("/home");
     } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
       router.push("/admin-dashboard");
     } else {
@@ -41,10 +39,8 @@ export const useGoogleLogin = () => {
 
       return { success: true, data: result };
     } catch (error: any) {
-      // If the backend returned a wrapper success shape but thunk still rejected, handle it gracefully
       const serverData = error?.response?.data;
       if (serverData && (serverData?.status === "success" || serverData?.data?.access_token)) {
-        // Normalize and route
         const payload = serverData.data ?? serverData;
         const normalized = {
           access_token: payload.access_token,
@@ -54,7 +50,6 @@ export const useGoogleLogin = () => {
           status: serverData.status ?? "success",
         };
 
-        // Avoid logging tokens — only log lightweight user info for debugging
         console.info("useGoogleLogin: Received success payload in error path; routing user.", {
           user_id: normalized.user_data?.id,
           username: normalized.user_data?.username,
@@ -62,29 +57,25 @@ export const useGoogleLogin = () => {
         });
         routeAfterLogin(normalized);
 
-        // Show a welcome toast
         try {
           const { toast } = await import("sonner");
           const name = normalized.user_data?.first_name || normalized.user_data?.username || "User";
           toast.success(`Welcome back, ${name}!`);
         } catch {
-          /* ignore toast failure */
+          toast.error("Login failed");
         }
 
         return { success: true, data: normalized };
       }
 
-      // Real error — surface an error message but avoid printing opaque objects as scary errors
       const userMessage = (error?.response?.data && typeof error.response.data === "string") ? error.response.data : (error?.message || "Google login failed");
 
       console.warn("useGoogleLogin: API Call Error:", userMessage);
-
-      // Show a visible toast message for users
       try {
         const { toast } = await import("sonner");
         toast.error(userMessage);
       } catch {
-        /* ignore toast failure */
+        toast.error("Google login failed")
       }
 
       return {
@@ -98,7 +89,6 @@ export const useGoogleLogin = () => {
     if (typeof window === "undefined") return;
 
     const clearUrlToken = () => {
-      // Remove tokens from both hash and search to keep URL clean
       const url = new URL(window.location.href);
 
       // Remove id_token from search params
@@ -116,7 +106,6 @@ export const useGoogleLogin = () => {
 
     const processLoginToken = () => {
       try {
-        // First look in search params (some providers may return id_token in query)
         const searchParams = new URLSearchParams(window.location.search);
         if (searchParams.has("id_token")) {
           const idToken = searchParams.get("id_token");
@@ -126,8 +115,6 @@ export const useGoogleLogin = () => {
             return;
           }
         }
-
-        // Next, look in hash fragment (common for implicit flow)
         const hash = window.location.hash;
         if (hash && hash.includes("id_token=")) {
           const match = hash.match(/id_token=([^&]+)/);
@@ -138,8 +125,6 @@ export const useGoogleLogin = () => {
             return;
           }
         }
-
-        // If there's an error param in query, log it to help debugging
         if (searchParams.has("error")) {
           console.warn("useGoogleLogin: OAuth error returned:", searchParams.get("error"));
         }
