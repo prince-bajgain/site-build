@@ -26,7 +26,7 @@ export default function AuthLayout({
 
           <div className="absolute inset-x-8 bottom-10 text-white">
             <p className="max-w-md text-[18px] leading-normal font-normal">
-              Powering the Hotels with intuitive user experience
+              Powering the Hotels with intuitive user experience and seamless operations. 
             </p>
           </div>
         </div>
