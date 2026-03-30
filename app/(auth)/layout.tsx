@@ -17,6 +17,7 @@ export default function AuthLayout({
           <Image
             src="/auth/receptionist.jpeg"
             alt="Woman smiling on a phone call"
+            sizes="100"
             fill
             priority
             className="object-cover"
