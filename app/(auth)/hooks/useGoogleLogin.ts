@@ -23,7 +23,7 @@ export const useGoogleLogin = () => {
 
     const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
     if (role === UserRole.USER) {
-      router.push("/home");
+      router.push("/theme-select");
     } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
       router.push("/admin-dashboard");
     } else {

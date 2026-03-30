@@ -7,9 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { GoogleLoginButton } from "./google-button";
 import { LoginSchema, LoginFormValues } from "@/schema/auth/login.schema";
 import { AuthTitles } from "@/utils/authTitles";
+import { useLogin } from "@/app/(auth)/hooks/useLogin";
 
 const LoginForm = () => {
-    const [loading, setLoading] = useState(false);
+    const { handleLogin, loading } = useLogin();
     const [error, setError] = useState("");
 
     const {
@@ -25,15 +26,14 @@ const LoginForm = () => {
         },
     });
 
-    const onSubmit: SubmitHandler<LoginFormValues> = (data) => {
-        setLoading(true);
-        console.log("Form Data:", data);
-        
-        // Mocking login logic
-        setTimeout(() => {
-            setLoading(false);
-            // setError("Login logic not implemented yet."); 
-        }, 1000);
+    const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
+        setError("");
+        const result = await handleLogin(data);
+
+        if (!result.success) {
+            const serverError = typeof result.error === "string" ? result.error : "Login failed";
+            setError(serverError);
+        }
     };
 
     const loginData = AuthTitles.login;

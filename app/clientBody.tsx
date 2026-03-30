@@ -37,7 +37,7 @@ export default function ClientBody({
           router.push("/admin-dashboard");
         }
       } else if (userRole === UserRole.USER) {
-          router.push("/home");
+          router.push("/theme-select");
       }
     }
   }, [pathname, accessToken, router, isPublic, user]);

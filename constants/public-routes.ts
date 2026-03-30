@@ -1,6 +1,6 @@
 export const PUBLIC_ROUTES = [
   "/",
-  "/home",
+  
   "/login",
   "/register",
   "/forgot-password",

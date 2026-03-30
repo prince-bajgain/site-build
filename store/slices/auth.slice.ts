@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { loginApi } from "@/services/auth/login.api";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
 import type { LoginSchemaType } from "@/schema/auth/login.schema";
@@ -16,13 +15,26 @@ const initialState: AuthState = {
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
-  async (payload: LoginSchemaType, { rejectWithValue }) => {
-    try {
-      const res = await loginApi(payload);
-      return res.data;
-    } catch (err: any) {
-      return rejectWithValue(err.response?.data || "Login failed");
-    }
+  async (payload: LoginSchemaType) => {
+    // Temporary local login response until new backend API is integrated.
+    return {
+      access_token: "temporary-access-token",
+      refresh_token: "temporary-refresh-token",
+      user_data: {
+        id: 1,
+        username: payload.email,
+        first_name: "User",
+        last_name: null,
+        email: payload.email,
+        user_type: "user",
+        profile_pic: null,
+        avatar: null,
+        is_active: true,
+        is_staff: false,
+      },
+      message: "Login successful",
+      status: "success",
+    };
   }
 );
 
