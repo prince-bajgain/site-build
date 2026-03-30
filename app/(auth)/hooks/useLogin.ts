@@ -30,7 +30,7 @@ export const useLogin = () => {
       const role: string | undefined = result?.user_data?.user_type?.toLowerCase();
 
       if (role === UserRole.USER) {
-        router.push("/theme-select");
+        router.push("/dashboard");
       } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
         router.push("/admin-dashboard");
       } else {

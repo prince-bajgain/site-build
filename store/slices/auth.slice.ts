@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
-import type { LoginSchemaType } from "@/schema/auth/login.schema";
+import type { LoginFormValues } from "@/schema/auth/login.schema";
 import type { RefreshTokenSchemaType } from "@/schema/auth/refresh-token.schema";
 import type { AuthState } from "@/types/auth/auth-state.types";
 
@@ -15,8 +15,7 @@ const initialState: AuthState = {
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
-  async (payload: LoginSchemaType) => {
-    // Temporary local login response until new backend API is integrated.
+  async (payload: LoginFormValues) => {
     return {
       access_token: "temporary-access-token",
       refresh_token: "temporary-refresh-token",
