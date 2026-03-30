@@ -7,7 +7,7 @@ export default function DashboardPage() {
         <h1 className="text-4xl font-bold text-foreground">Welcome to your Dashboard</h1>
         <p className="text-muted-foreground text-lg">Select a theme to get started</p>
         <Link
-          href="/themes"
+          href="/theme-select"
           className="px-6 py-2 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors"
         >
           Browse Themes

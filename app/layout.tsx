@@ -1,6 +1,6 @@
 'use client';
 
-import { Poppins } from 'next/font/google';
+import { Poppins, Inter } from 'next/font/google';
 import { ReactNode } from 'react';
 import Script from 'next/script';
 // import { Toaster } from '@/components/ui/sonner';
@@ -9,6 +9,9 @@ import { PersistGate } from 'redux-persist/integration/react';
 import store, { persistor } from '@/store';
 import ClientBody from './clientBody';
 import './globals.css';
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const poppins = Poppins({
   variable: '--font-poppins',
@@ -18,7 +21,7 @@ const poppins = Poppins({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={cn("font-sans", inter.variable)}>
       <head>
         <Script
           crossOrigin="anonymous"
