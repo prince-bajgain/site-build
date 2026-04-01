@@ -1,6 +1,6 @@
 'use client';
 
-import { Poppins, Inter } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import { ReactNode } from 'react';
 import Script from 'next/script';
 // import { Toaster } from '@/components/ui/sonner';
@@ -11,17 +11,15 @@ import ClientBody from './clientBody';
 import './globals.css';
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const poppins = Poppins({
-  variable: '--font-poppins',
+const manrope = Manrope({
+  variable: '--font-sans',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900']
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
+    <html lang="en" className={cn("font-sans", manrope.variable)}>
       <head>
         <Script
           crossOrigin="anonymous"
