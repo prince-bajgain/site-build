@@ -6,9 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { MapPin } from 'lucide-react';
+import { useAppDispatch } from '@/store/hooks';
+import { logout } from '@/store/slices/auth.slice';
 
 export default function HotelSetupPage() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const [formData, setFormData] = useState({
     hotelName: '',
     phoneNumber: '',
@@ -63,10 +66,8 @@ export default function HotelSetupPage() {
     if (!validateForm()) return;
 
     setIsLoading(true);
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      // In production, you would save the hotel info to your database here
+    try {     
+      await new Promise((resolve) => setTimeout(resolve, 1000));  
       console.log('Hotel info saved:', formData);
       router.push('/dashboard');
     } catch (error) {
@@ -77,7 +78,8 @@ export default function HotelSetupPage() {
   };
 
   const handleBack = () => {
-    router.back();
+    dispatch(logout());
+    router.replace('/login');
   };
 
   return (
