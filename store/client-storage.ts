@@ -1,4 +1,4 @@
-import { WebStorage } from "redux-persist/es/types";
+import type { WebStorage } from "redux-persist";
 
 const isClient = typeof window !== "undefined";
 

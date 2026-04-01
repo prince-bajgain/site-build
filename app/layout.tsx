@@ -5,8 +5,8 @@ import { ReactNode } from 'react';
 import Script from 'next/script';
 // import { Toaster } from '@/components/ui/sonner';
 import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
-import store, { persistor } from '@/store';
+// import { PersistGate } from 'redux-persist/integration/react';
+import store from '@/store';
 import ClientBody from './clientBody';
 import './globals.css';
 import { cn } from "@/lib/utils";
@@ -31,9 +31,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning className="antialiased">
         <Provider store={store}>
-          <PersistGate loading={null} persistor={persistor}>
-            <ClientBody>{children}</ClientBody>
-          </PersistGate>
+          {/* <PersistGate loading={null} persistor={persistor}> */}
+          <ClientBody>{children}</ClientBody>
+          {/* </PersistGate> */}
         </Provider>
         {/* <Toaster /> */}
 
