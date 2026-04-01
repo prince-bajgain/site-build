@@ -2,12 +2,16 @@
 
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useAppDispatch } from '@/store/hooks';
+import { logout } from '@/store/slices/auth.slice';
 
 export default function BackButton() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const handleBack = () => {
     router.back();
+    dispatch(logout());
   };
 
   return (

@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Field, FieldLabel } from '@/components/ui/field';
-import { MapPin } from 'lucide-react';
 import { useAppDispatch } from '@/store/hooks';
 import { logout } from '@/store/slices/auth.slice';
+import BackButton from '@/app/(auth)/components/back-button';
+import { MapPin } from 'lucide-react';
 
 export default function HotelSetupPage() {
   const router = useRouter();
@@ -85,12 +84,7 @@ export default function HotelSetupPage() {
   return (
     <div className="min-h-screen bg-blue bg-white p-6 flex items-center justify-center">
       <div className="w-full max-w-2xl">
-        <button
-          onClick={handleBack}
-          className="mb-8 flex py-1 px-3 border border-[#E9EAEB] rounded-md fixed top-4 left-4 items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors font-medium text-sm"
-        >
-          <span>←</span> Back
-        </button>
+          <BackButton/>
 
         <div className="bg-white shadow-md border border-slate-200 p-8">
           <div className="mb-8">
@@ -103,72 +97,74 @@ export default function HotelSetupPage() {
           </div>
 
           <div className="space-y-6">
-            <Field>
-              <FieldLabel htmlFor="hotelName">Hotel Name</FieldLabel>
-              <Input
-                id="hotelName"
-                name="hotelName"
-                type="text"
-                placeholder="Enter your hotel name"
-                value={formData.hotelName}
-                onChange={handleChange}
-                className={errors.hotelName ? 'border-red-500' : ''}
-              />
-              {errors.hotelName && (
-                <p className="text-sm text-red-600 mt-1">{errors.hotelName}</p>
-              )}
-            </Field>
-
-            <Field>
-              <FieldLabel htmlFor="phoneNumber">Phone Number</FieldLabel>
-              <Input
-                id="phoneNumber"
-                name="phoneNumber"
-                type="tel"
-                placeholder="Enter hotel phone number"
-                value={formData.phoneNumber}
-                onChange={handleChange}
-                className={errors.phoneNumber ? 'border-red-500' : ''}
-              />
-              {errors.phoneNumber && (
-                <p className="text-sm text-red-600 mt-1">{errors.phoneNumber}</p>
-              )}
-            </Field>
-
-            <Field>
-              <FieldLabel htmlFor="emailAddress">Email Address</FieldLabel>
-              <Input
-                id="emailAddress"
-                name="emailAddress"
-                type="email"
-                placeholder="Enter hotel email address"
-                value={formData.emailAddress}
-                onChange={handleChange}
-                className={errors.emailAddress ? 'border-red-500' : ''}
-              />
-              {errors.emailAddress && (
-                <p className="text-sm text-red-600 mt-1">{errors.emailAddress}</p>
-              )}
-            </Field>
-
-            <Field>
-              <FieldLabel htmlFor="location">Location</FieldLabel>
-              <div className="relative">
-                <Input
-                  id="location"
-                  name="location"
-                  type="text"
-                  placeholder="Pin your hotel location"
-                  value={formData.location}
-                  onChange={handleChange}
-                  className={errors.location ? 'border-red-500 pr-10' : 'pr-10'}
+            <div className="mb-4">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
+                    Hotel Name
+                </label>
+                <input
+                    value={formData.hotelName}
+                    onChange={handleChange}
+                    type="text"
+                    placeholder="Enter your hotel name"
+                    className={`w-full border ${errors.hotelName ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
                 />
-                <MapPin className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
-              </div>
-              {errors.location && (
-                <p className="text-sm text-red-600 mt-1">{errors.location}</p>
-              )}
-            </Field>
+                {errors.hotelName && (
+                  <p className="text-sm text-red-600 mt-1">{errors.hotelName}</p>
+                )}
+                </div>
+
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
+                    Phone
+                </label>
+                <input
+                    value={formData.phoneNumber}
+                    onChange={handleChange}
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    className={`w-full border ${errors.phoneNumber ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                />
+                {errors.phoneNumber && (
+                  <p className="text-sm text-red-600 mt-1">{errors.phoneNumber}</p>
+                )}
+                </div>
+
+                <div className="mb-4">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
+                    Email Address
+                </label>
+                <input
+                    value={formData.emailAddress}
+                    onChange={handleChange}
+                    type="email"
+                    placeholder="Enter your email address"
+                    className={`w-full border ${errors.emailAddress ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                />
+                {errors.emailAddress && (
+                  <p className="text-sm text-red-600 mt-1">{errors.emailAddress}</p>
+                )}
+                </div>
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
+                  Location
+                </label>
+                    <div className="relative">
+                      <input
+                        value={formData.location}
+                        onChange={handleChange}
+                        type="text"
+                        placeholder="Enter your hotel location"
+                        className={`w-full border ${
+                          errors.location ? 'border-red-500' : 'border-borderfield'
+                        } bg-inputfield px-4 py-3 pr-10 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                      />
+
+                      <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
+                    </div>
+                  {errors.location && (
+                    <p className="text-sm text-red-600 mt-1">{errors.location}</p>
+                  )}
+                </div>
           </div>
 
           <div className="flex gap-3 justify-end mt-8 pt-6">
