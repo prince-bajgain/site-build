@@ -10,6 +10,12 @@ export const useGoogleLogin = () => {
   const router = useRouter();
 
   const routeAfterLogin = (result: any) => {
+    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
+    if (role === UserRole.USER) {
+      router.push("/hotel-setup");
+      return;
+    }
+
     try {
       const params = new URLSearchParams(window.location.search);
       const returnUrl = params.get("returnUrl");
@@ -21,10 +27,7 @@ export const useGoogleLogin = () => {
       // ignore and fallback to role-based routing
     }
 
-    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
-    if (role === UserRole.USER) {
-      router.push("/dashboard");
-    } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
+    if (role === UserRole.SUPER || role === UserRole.ADMIN) {
       router.push("/admin-dashboard");
     } else {
       router.push("/");

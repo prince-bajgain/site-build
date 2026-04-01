@@ -37,7 +37,9 @@ export default function ClientBody({
           router.push("/admin-dashboard");
         }
       } else if (userRole === UserRole.USER) {
-          router.push("/dashboard");
+        if (!pathname.startsWith("/hotel-setup")) {
+          router.push("/hotel-setup");
+        }
       }
     }
   }, [pathname, accessToken, router, isPublic, user]);
