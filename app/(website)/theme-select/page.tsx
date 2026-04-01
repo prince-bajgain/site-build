@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import BackButton from '@/app/(auth)/components/back-button'
 import Link from 'next/link'
 import ThemeCard from '@/app/(website)/components/theme-card'
 
@@ -63,8 +63,7 @@ export default function ThemesPage() {
             href="/dashboard"
             className="inline-flex items-center gap-2 text-foreground hover:text-muted-foreground transition-colors mb-6"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back</span>
+            <BackButton />
           </Link>
           <div>
           </div>
