@@ -10,9 +10,9 @@ export const AuthTitles = {
     buttonValue: "Register",
   },
   reset: {
-    title: "Forget Password",
-    subtitle: "Fill all the information correctly to reset password",
-    buttonValue: "Send",
+    title: "Forgot your password?",
+    subtitle: "No worries. Enter your email and we'll send a one-time code to get you back in.",
+    buttonValue: "Continue",
   },
   verify:{
     title:"Verify OTP",
