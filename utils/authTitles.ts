@@ -1,8 +1,8 @@
 export const AuthTitles = {
   login: {
-    title: "Login",
-    subtitle: "Fill all the information correctly to Login",
-    buttonValue: "Login",
+    title: "Welcome to YouthIT",
+    subtitle: "Login or Sign up to manage your hotel.",
+    buttonValue: "Continue",
   },
   register: {
     title: "Register",

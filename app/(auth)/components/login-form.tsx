@@ -54,14 +54,14 @@ const LoginForm = () => {
 
             {/* Email Field */}
             <div className="mb-4">
-                <label className="block text-base font-medium text-[#333] mb-2">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
                     Email Address
                 </label>
                 <input
                     {...register("email")}
                     type="email"
-                    placeholder="youthit@gmail.com"
-                    className={`w-full border ${errors.email ? 'border-red-500' : 'border-[#333]'} bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    placeholder="Enter your email address"
+                    className={`w-full border ${errors.email ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
                 />
                 {errors.email && (
                     <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
@@ -70,14 +70,14 @@ const LoginForm = () => {
 
             {/* Password Field */}
             <div className="mb-4">
-                <label className="block text-base font-medium text-[#333] mb-2">
+                <label className="block text-sm font-medium text-[#414651] mb-2">
                     Password
                 </label>
                 <input
                     {...register("password")}
                     type="password"
-                    placeholder="••••••••"
-                    className={`w-full border ${errors.password ? 'border-red-500' : 'border-[#333]'} bg-white px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    placeholder="Enter your password"
+                    className={`w-full border ${errors.password ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
                 />
                 {errors.password && (
                     <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
@@ -91,35 +91,34 @@ const LoginForm = () => {
                 </div>
             )}
 
-            {/* Login Button */}
-            <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#1e3a8a] text-white py-3 font-semibold hover:bg-[#1e3a8a]/90 transition-all mb-4 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
-            >
-                {loading ? "Logging in..." : loginData.buttonValue}
-            </button>
-
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between mb-6 text-sm">
-                <label className="flex items-center cursor-pointer group">
+            <div className="flex items-center justify-between mb-3 text-sm">
+                {/* <label className="flex items-center cursor-pointer group">
                     <input
                         {...register("remember")}
                         type="checkbox"
                         className="w-4 h-4 border border-[#ccc] rounded cursor-pointer accent-[#1e3a8a]"
                     />
                     <span className="ml-2 text-[#333] group-hover:text-black transition-colors">Remember me</span>
-                </label>
+                </label> */}
                 <Link
                     href="/forgot-password"
-                    className="text-[#1e3a8a] hover:underline font-medium decoration-2 underline-offset-4"
+                    className="text-primary font-small"
                 >
                     Forgot Password?
                 </Link>
             </div>
+            {/* Login Button */}
+            <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-primary text-white py-3 font-semibold hover:bg-[#1e3a8a]/90 transition-all mb-4 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
+            >
+                {loading ? "Logging in..." : loginData.buttonValue}
+            </button>
+           
 
             {/* Sign Up Link */}
-            <p className="text-center text-sm text-[#666]">
+            {/* <p className="text-center text-sm text-[#666]">
                 Don&apos;t have an account?{" "}
                 <Link
                     href="/register"
@@ -127,7 +126,7 @@ const LoginForm = () => {
                 >
                     Create an account
                 </Link>
-            </p>
+            </p> */}
         </form>
     );
 };

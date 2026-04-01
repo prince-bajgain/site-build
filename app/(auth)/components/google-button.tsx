@@ -34,7 +34,7 @@ const CustomGoogleButton = () => {
     <button
       onClick={redirectToGoogle}
       type="button"
-      className="w-full flex items-center justify-center gap-3 border border-gray-300 py-3 px-4 hover:bg-gray-50 transition-colors cursor-pointer font-medium"
+      className="w-full flex items-center bg-inputfield justify-center gap-3 border border-borderfield py-3 px-4 hover:bg-gray-50 transition-colors cursor-pointer font-medium"
 
     >
       <Image
