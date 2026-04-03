@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import BackButton from '@/components/auth/back-button'
 import Link from 'next/link'
-import ThemeCard from '@/app/(website)/components/theme-card'
+import ThemeCard from '@/components/website/theme-card'
 
 interface Theme {
   id: string
