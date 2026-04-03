@@ -24,6 +24,8 @@ export default function ClientBody({
     return pathname === route || pathname.startsWith(`${route}/`);
   });
 
+  const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
+
   useEffect(() => {
     if (!accessToken && !isPublic) {
       const returnUrl = encodeURIComponent(pathname);
@@ -33,16 +35,16 @@ export default function ClientBody({
     if (accessToken && user) {
       const userRole = user.user_type?.toLowerCase();
       if ([UserRole.ADMIN, UserRole.SUPER].includes(userRole as UserRole)) {
-        if (!pathname.startsWith("/admin-dashboard")) {
-          router.push("/admin-dashboard");
+        if (isAuthEntryPage && !pathname.startsWith("/admin-dashboard")) {
+          router.replace("/admin-dashboard");
         }
       } else if (userRole === UserRole.USER) {
-        if (!pathname.startsWith("/hotel-setup")) {
-          router.push("/hotel-setup");
+        if (isAuthEntryPage && !pathname.startsWith("/hotel-setup")) {
+          router.replace("/hotel-setup");
         }
       }
     }
-  }, [pathname, accessToken, router, isPublic, user]);
+  }, [pathname, accessToken, router, isPublic, isAuthEntryPage, user]);
 
   if (!accessToken && !isPublic) {
     return null;
