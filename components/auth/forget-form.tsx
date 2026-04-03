@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotSchema, ForgotSchemaType } from "@/schema/auth/forgot.schema";
 import { AuthTitles } from "@/utils/authTitles";
-import { useLogin } from "@/hooks/auth/useLogin";
 
 const ForgotForm = () => {
-    const { handleLogin, loading } = useLogin();
+    const router = useRouter();
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const {
         register,
@@ -25,11 +25,17 @@ const ForgotForm = () => {
 
     const onSubmit: SubmitHandler<ForgotSchemaType> = async (data) => {
         setError("");
-        const result = await handleLogin(data);
-
-        if (!result.success) {
-            const serverError = typeof result.error === "string" ? result.error : "Login failed";
-            setError(serverError);
+        setLoading(true);
+        try {
+            //backend disabled
+            // await issuePasswordResetLink(data);
+            router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+        } catch (submitError: unknown) {
+            const apiError =
+                (submitError as { response?: { data?: { message?: string } } })?.response?.data?.message;
+            setError(apiError || "Unable to send reset code. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -61,6 +67,10 @@ const ForgotForm = () => {
             >
                 {loading ? "Sending reset link..." : forgotData.buttonValue}
             </button>
+
+            {error && (
+                <p className="text-sm text-red-600 -mt-2 mb-2">{error}</p>
+            )}
            
 
        

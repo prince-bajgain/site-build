@@ -15,9 +15,9 @@ export const AuthTitles = {
     buttonValue: "Continue",
   },
   verify:{
-    title:"Verify OTP",
+    title:"Check your mail",
     subtitle:"Enter your otp that you received at your email",
-    buttonValue:"Process"
+    buttonValue:"Continue"
   },
   ResetPassword:{
     title:"Reset Password",
