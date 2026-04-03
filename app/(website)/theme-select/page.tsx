@@ -45,7 +45,7 @@ const themes: Theme[] = [
   },
   {
     id: '6',
-    name: 'Beach Resort Theme',
+    name: 'Beachfront Hotel Theme',
     description: 'Tropical paradise experience',
     image: ''
   }
