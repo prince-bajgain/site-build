@@ -102,6 +102,7 @@ export default function HotelSetupPage() {
                     Hotel Name
                 </label>
                 <input
+                  name="hotelName"
                     value={formData.hotelName}
                     onChange={handleChange}
                     type="text"
@@ -118,6 +119,7 @@ export default function HotelSetupPage() {
                     Phone
                 </label>
                 <input
+                  name="phoneNumber"
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     type="tel"
@@ -134,6 +136,7 @@ export default function HotelSetupPage() {
                     Email Address
                 </label>
                 <input
+                  name="emailAddress"
                     value={formData.emailAddress}
                     onChange={handleChange}
                     type="email"
@@ -150,6 +153,7 @@ export default function HotelSetupPage() {
                 </label>
                     <div className="relative">
                       <input
+                        name="location"
                         value={formData.location}
                         onChange={handleChange}
                         type="text"
