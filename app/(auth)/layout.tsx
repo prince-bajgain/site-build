@@ -2,7 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
-import BackButton from "@/app/(auth)/components/back-button";
+import BackButton from "@/components/auth/back-button";
 
 export default function AuthLayout({
   children,

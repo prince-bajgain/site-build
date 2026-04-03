@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { GoogleLoginButton } from "./google-button";
 import { LoginSchema, LoginFormValues } from "@/schema/auth/login.schema";
 import { AuthTitles } from "@/utils/authTitles";
-import { useLogin } from "@/app/(auth)/hooks/useLogin";
+import { useLogin } from "@/hooks/auth/useLogin";
 
 const LoginForm = () => {
     const { handleLogin, loading } = useLogin();

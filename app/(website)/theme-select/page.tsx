@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import BackButton from '@/app/(auth)/components/back-button'
+import BackButton from '@/components/auth/back-button'
 import Link from 'next/link'
 import ThemeCard from '@/app/(website)/components/theme-card'
 

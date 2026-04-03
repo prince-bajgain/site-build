@@ -1,5 +1,5 @@
-import AuthTitle from "@/app/(auth)/components/auth-titles";
-import LoginForm from "@/app/(auth)/components/login-form";
+import AuthTitle from "@/components/auth/auth-titles";
+import LoginForm from "@/components/auth/login-form";
 
 export default function LoginPage() {
     return (

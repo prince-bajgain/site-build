@@ -6,7 +6,7 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotSchema, ForgotSchemaType } from "@/schema/auth/forgot.schema";
 import { AuthTitles } from "@/utils/authTitles";
-import { useLogin } from "@/app/(auth)/hooks/useLogin";
+import { useLogin } from "@/hooks/auth/useLogin";
 
 const ForgotForm = () => {
     const { handleLogin, loading } = useLogin();

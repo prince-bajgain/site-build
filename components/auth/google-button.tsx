@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useGoogleLogin } from "@/app/(auth)/hooks/useGoogleLogin";
+import { useGoogleLogin } from "@/hooks/auth/useGoogleLogin";
 
 const CustomGoogleButton = () => {
   useGoogleLogin();

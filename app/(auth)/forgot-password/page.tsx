@@ -1,5 +1,5 @@
-import AuthTitle from "@/app/(auth)/components/auth-titles";
-import ForgotForm from "@/app/(auth)/components/forget-form";
+import AuthTitle from "@/components/auth/auth-titles";
+import ForgotForm from "@/components/auth/forget-form";
 
 export default function ForgotPage() {
     return (
