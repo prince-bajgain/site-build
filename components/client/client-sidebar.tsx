@@ -6,7 +6,6 @@ import {
   BarChart3,
   BriefcaseBusiness,
   Building2,
-  CalendarDays,
   Globe,
   HandPlatter,
   LayoutDashboard,
@@ -15,7 +14,6 @@ import {
   Settings,
   ShieldCheck,
   Users,
-  Wrench,
 } from "lucide-react"
 
 import {
@@ -30,7 +28,6 @@ import {
 
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { title: "Website Builder", href: "/website-builder", icon: Wrench },
   { title: "Bookings", href: "/bookings", icon: ReceiptText },
   { title: "Rooms", href: "/rooms", icon: Building2 },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
