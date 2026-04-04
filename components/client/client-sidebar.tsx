@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
@@ -7,11 +8,11 @@ import {
   BarChart3,
   BriefcaseBusiness,
   Building2,
+  ChevronsLeft,
   ChevronDown,
   Globe,
   HandPlatter,
   LayoutDashboard,
-  MonitorSmartphone,
   ReceiptText,
   Settings,
   ShieldCheck,
@@ -30,7 +31,9 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@/components/ui/sidebar"
+import { Button } from "@/components/ui/button"
 
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -67,6 +70,7 @@ function matchesPath(pathname: string, href: string) {
 
 export default function ClientSidebar() {
   const pathname = usePathname()
+  const { toggleSidebar } = useSidebar()
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
 
   const toggleExpand = (title: string) => {
@@ -78,15 +82,37 @@ export default function ClientSidebar() {
 
   return (
     <Sidebar collapsible="icon" variant="sidebar" className="border-r border-border">
-      <SidebarHeader className="h-16 justify-center border-b border-border px-4 py-0">
-        <Link href="/dashboard" className="flex items-center gap-2 px-2 py-1">
-          <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <MonitorSmartphone className="size-4" />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">Youth IT</p>
-          </div>
-        </Link>
+      <SidebarHeader className="h-16 justify-center border-b border-border px-4 py-0 group-data-[collapsible=icon]:px-2">
+        <div className="flex items-center justify-between gap-2 px-2 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-2 group-data-[collapsible=icon]:hidden">
+            <Image src="/icons/icon.png" alt="Youth IT" width={32} height={32} className="rounded-md" />
+            <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+              <p className="truncate text-sm font-semibold leading-tight">Youth IT</p>
+            </div>
+          </Link>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            onClick={toggleSidebar}
+            className="hidden md:inline-flex group-data-[collapsible=icon]:hidden"
+            aria-label="Collapse sidebar"
+          >
+            <ChevronsLeft className="size-4" />
+          </Button>
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={toggleSidebar}
+            className="hidden group-data-[collapsible=icon]:inline-flex group-data-[collapsible=icon]:size-10"
+            aria-label="Expand sidebar"
+          >
+            <Image src="/icons/icon.png" alt="Expand sidebar" width={26} height={26} className="rounded-sm" />
+          </Button>
+        </div>
       </SidebarHeader>
 
       <SidebarContent className="px-2 pt-3">
