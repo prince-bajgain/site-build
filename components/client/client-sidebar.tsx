@@ -78,7 +78,7 @@ export default function ClientSidebar() {
 
   return (
     <Sidebar collapsible="icon" variant="sidebar" className="border-r border-border">
-      <SidebarHeader className="px-4 pt-4 pb-2">
+      <SidebarHeader className="h-16 justify-center border-b border-border px-4 py-0">
         <Link href="/dashboard" className="flex items-center gap-2 px-2 py-1">
           <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <MonitorSmartphone className="size-4" />
@@ -89,7 +89,7 @@ export default function ClientSidebar() {
         </Link>
       </SidebarHeader>
 
-      <SidebarContent className="px-2">
+      <SidebarContent className="px-2 pt-3">
         <SidebarMenu>
           {topNavigation.map((item) => {
             const active = matchesPath(pathname, item.href || "")
