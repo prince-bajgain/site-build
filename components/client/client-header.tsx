@@ -24,7 +24,7 @@ export default function ClientHeader() {
             <AvatarFallback>A</AvatarFallback>
           </Avatar>
           <div className="hidden sm:block">
-            <p className="text-sm font-medium leading-tight">Aakash Chaudhary</p>
+            <p className="text-sm font-medium leading-tight">Admin</p>
             <p className="text-xs text-muted-foreground leading-tight">Owner</p>
           </div>
         </div>
