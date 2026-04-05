@@ -60,11 +60,11 @@ export default function SuperAdminHeader() {
 
         <div className="flex items-center gap-2 rounded-full border border-border px-2 py-1 sm:rounded-md sm:px-3">
           <Avatar size="sm">
-            <AvatarFallback>A</AvatarFallback>
+            <AvatarFallback>P</AvatarFallback>
           </Avatar>
           <div className="hidden sm:block">
-            <p className="text-sm font-medium leading-tight">Admin</p>
-            <p className="text-xs text-muted-foreground leading-tight">Owner</p>
+            <p className="text-sm font-medium leading-tight">Parvesh Chaudhary</p>
+            <p className="text-xs text-muted-foreground leading-tight">Super Admin</p>
           </div>
         </div>
       </div>

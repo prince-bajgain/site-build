@@ -37,11 +37,6 @@ import { Button } from "@/components/ui/button"
 
 const topNavigation = [
   { title: "Dashboard", href: "/superadmin/dashboard", icon: LayoutDashboard },
-  {
-    title: "Website Builder",
-    icon: Wrench,
-    href: "/superadmin/templates",
-  },
   { title: "Clients", href: "/superadmin/clients", icon: Users },
   { title: "Staff", href: "/superadmin/staff", icon: Users },
   { title: "Plans", href: "/superadmin/plans", icon: BriefcaseBusiness },
