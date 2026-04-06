@@ -3,6 +3,7 @@ const statusColor = {
   Live: "bg-green-50 text-green-600 border-green-100",
   Expired: "bg-red-50 text-red-600 border-red-100",
   Cancelled: "bg-gray-50 text-gray-600 border-gray-100",
+  badge: "bg-[#F4F6FA] text-[#101828] border-gray-100 rounded-none h-6",
 };
 
 export default function StatusBadge({ status }: { status: string }) {
