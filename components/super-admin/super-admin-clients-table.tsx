@@ -1,7 +1,7 @@
 "use client"
 
 import { SetStateAction, useState } from "react"
-import { ChevronLeft, ChevronRight, Download, MoreHorizontal, Search, Bell } from "lucide-react"
+import { ChevronLeft, ChevronRight, Download, MoreHorizontal, Search, Bell, Calendar } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select"
 import StatusBadge from "@/components/super-admin/super-admin-status-badge"
 import { clients as initialClients } from "@/lib/super-admin/client.data"
+import Pagination from "@/components/common/pagination"
 
 export default function SuperAdminClientsTable() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -57,13 +58,16 @@ export default function SuperAdminClientsTable() {
 
       <div className="p-6 space-y-4">
         {/* ── Filter / action bar ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white px-5 py-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-6 px-5 py-3 mb-6">
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold tracking-tight">Clients</h1>
+          </div>
 
           {/* Search */}
           <div className="relative w-full max-w-sm flex-1">
             <Input
               placeholder="Search Client by Client ID or Name"
-              className="pl-9 bg-gray-50 border-none focus-visible:ring-1"
+              className="pl-3 bg-gray-50 border-none focus-visible:ring-1 rounded-none"
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value)
@@ -73,19 +77,19 @@ export default function SuperAdminClientsTable() {
           </div>
 
           {/* Right controls */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
 
             {/* Category select */}
-            <div className="flex items-center gap-1.5 text-sm">
-              <span className="text-muted-foreground gap-4">Category :</span>
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">Category:</span>
               <Select
                 value={selectedCategory}
-                onValueChange={(val: SetStateAction<string>) => {
+                onValueChange={(val: string) => {
                   setSelectedCategory(val)
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-auto border-none p-0 shadow-none font-semibold text-gray-900 focus:ring-0 [&>svg]:ml-1">
+                <SelectTrigger className="h-10 gap-2 rounded-none border-gray-200 text-sm font-medium w-[140px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -97,22 +101,35 @@ export default function SuperAdminClientsTable() {
               </Select>
             </div>
 
-            {/* Today */}
-            <Button variant="outline" size="sm" className="h-9 gap-2 border-gray-200 text-sm font-medium">
-              <span className="size-2 rounded-full bg-blue-500" />
-              Today
-            </Button>
+            <div className="flex items-center gap-2">
 
-            {/* Export */}
-            <Button size="sm" className="h-9 gap-2 bg-blue-600 hover:bg-blue-700 text-sm font-semibold">
-              <Download className="size-4" />
-              Export
-            </Button>
+              <Select defaultValue="today">
+                <SelectTrigger className="h-10 gap-2 rounded-none border-gray-200 text-sm font-medium w-[140px]">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="size-4" />
+                    <SelectValue />
+                  </div>
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectItem value="today">Today</SelectItem>
+                  <SelectItem value="yesterday">Yesterday</SelectItem>
+                  <SelectItem value="week">This Week</SelectItem>
+                  <SelectItem value="month">This Month</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {/* Export */}
+              <Button className="h-10 gap-2 bg-[#18349B] hover:bg-[#18349B] text-sm font-semibold rounded-none">
+                <Download className="size-4" />
+                Export
+              </Button>
+            </div>
           </div>
         </div>
 
         {/* ── Table ── */}
-        <div className="rounded-xl border bg-white shadow-sm overflow-hidden">
+        <div className="border bg-white shadow-sm overflow-hidden">
           <Table>
             <TableHeader className="bg-gray-50">
               <TableRow>
@@ -130,12 +147,12 @@ export default function SuperAdminClientsTable() {
               {paginatedClients.length > 0 ? (
                 paginatedClients.map((client) => (
                   <TableRow key={client.id} className="hover:bg-gray-50/60 transition-colors">
-                    <TableCell className="font-medium text-blue-600 text-sm">{client.id}</TableCell>
-                    <TableCell className="text-sm text-gray-800">{client.name}</TableCell>
-                    <TableCell className="text-sm text-gray-600">{client.plan}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">{client.purchaseDate}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">{client.expiryDate}</TableCell>
-                    <TableCell className="text-sm font-medium text-gray-800 text-right">
+                    <TableCell className="font-medium text-[#101828] text-sm">{client.id}</TableCell>
+                    <TableCell className="text-sm text-[#101828]">{client.name}</TableCell>
+                    <TableCell className="text-sm text-[#101828]">{client.plan}</TableCell>
+                    <TableCell className="text-sm text-[#101828]">{client.purchaseDate}</TableCell>
+                    <TableCell className="text-sm text-[#101828]">{client.expiryDate}</TableCell>
+                    <TableCell className="text-sm font-medium text-[#101828] text-right">
                       Rs {client.amount.toLocaleString()}
                     </TableCell>
                     <TableCell className="text-center">
@@ -168,11 +185,11 @@ export default function SuperAdminClientsTable() {
               )}
             </TableBody>
           </Table>
-        </div>
+      
 
         {/* ── Pagination ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <p className="text-sm text-muted-foreground">
+        <div className=" h-15 mt-1 pt-2 border-t border-gray-200 flex flex-wrap items-center justify-center gap-3 px-1">
+          {/* <p className="text-sm text-muted-foreground">
             Showing{" "}
             <span className="font-medium text-gray-800">{rangeStart}</span>
             {" "}to{" "}
@@ -180,44 +197,15 @@ export default function SuperAdminClientsTable() {
             {" "}of{" "}
             <span className="font-medium text-gray-800">{filteredClients.length}</span>
             {" "}results
-          </p>
+          </p> */}
 
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="outline"
-              size="icon"
-              className="size-8 border-gray-200"
-              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-              disabled={currentPage === 1}
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        </div>
 
-            {[...Array(totalPages)].map((_, i) => (
-              <Button
-                key={i + 1}
-                variant={currentPage === i + 1 ? "default" : "outline"}
-                size="icon"
-                className={`size-8 text-sm font-medium ${currentPage === i + 1
-                    ? "bg-blue-600 hover:bg-blue-700 border-blue-600 text-white"
-                    : "border-gray-200 text-gray-600"
-                  }`}
-                onClick={() => setCurrentPage(i + 1)}
-              >
-                {i + 1}
-              </Button>
-            ))}
-
-            <Button
-              variant="outline"
-              size="icon"
-              className="size-8 border-gray-200"
-              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-              disabled={currentPage === totalPages || totalPages === 0}
-            >
-              <ChevronRight className="size-4" />
-            </Button>
-          </div>
         </div>
 
       </div>
