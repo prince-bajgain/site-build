@@ -1,10 +1,12 @@
-import SuperAdminPagePlaceholder from "@/components/super-admin/super-admin-page-placeholder"
+
 
 export default function DomainPage() {
   return (
-    <SuperAdminPagePlaceholder 
-      title="Domain Management" 
-      description="Manage associated domains and platform-wide networking settings."
-    />
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold tracking-tight">Domain</h1>
+      </div>
+    </div>
   )
 }
+
