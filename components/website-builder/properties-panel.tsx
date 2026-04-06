@@ -2,6 +2,8 @@
 
 import HeroSection from './sub-section/hero';
 import HeaderSection from './sub-section/header';
+import AboutSection from './sub-section/about-us';
+import ContactSection from './sub-section/contact-us';
 
 interface Section {
   id: string;
@@ -41,6 +43,14 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'hero' && (
         <HeroSection />
+      )}
+
+      {selectedSection.type === 'about' && (
+        <AboutSection />
+      )}
+
+      {selectedSection.type === 'contact' && (
+        <ContactSection />
       )}
     </div>
   );
