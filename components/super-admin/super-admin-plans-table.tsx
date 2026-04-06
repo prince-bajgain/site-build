@@ -30,7 +30,6 @@ interface Props {
 
 export function PlansTable({ plans, toggleVisibility }: Props) {
 
-    // ✅ Move inside component
     const [currentPage, setCurrentPage] = useState(1)
     const itemsPerPage = 10
 
@@ -43,8 +42,8 @@ export function PlansTable({ plans, toggleVisibility }: Props) {
 
     return (
         <div className="max-w-[1440px] rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
-            <div>
-                <Table>
+            <div className="p-4">
+                <Table className="w-full">
                     <TableHeader className="bg-gray-50 ">
                         <TableRow>
                             <TableHead>Plan</TableHead>

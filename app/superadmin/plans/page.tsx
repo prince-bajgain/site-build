@@ -22,7 +22,7 @@ export default function PlansPage() {
   }
 
   return (
-    <div className=" space-y-5">
+    <div className="space-y-5">
       {/* Header */}
       <div className="flex justify-between items-center">
         <h1 className="text-xl font-bold">Plans</h1>
