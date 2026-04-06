@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
-import { PUBLIC_ROUTES } from "@/constants/public-routes";
 import { UserRole } from "@/types/auth/roles";
 
 export default function ClientBody({
@@ -19,18 +18,13 @@ export default function ClientBody({
     document.body.className = "antialiased";
   }, []);
 
-  const isPublic = PUBLIC_ROUTES.some((route) => {
-    if (route === "/") return pathname === "/";
-    return pathname === route || pathname.startsWith(`${route}/`);
-  });
-
   const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
 
   useEffect(() => {
-    if (!accessToken && !isPublic) {
-      const returnUrl = encodeURIComponent(pathname);
-      router.push(`/login?returnUrl=${returnUrl}`);
-    }
+    // if (!accessToken && !isPublic) {
+    //   const returnUrl = encodeURIComponent(pathname);
+    //   router.push(`/login?returnUrl=${returnUrl}`);
+    // }
 
     if (accessToken && user) {
       const userRole = user.user_type?.toLowerCase();
@@ -44,11 +38,11 @@ export default function ClientBody({
         }
       }
     }
-  }, [pathname, accessToken, router, isPublic, isAuthEntryPage, user]);
+  }, [pathname, accessToken, router, isAuthEntryPage, user]);
 
-  if (!accessToken && !isPublic) {
-    return null;
-  }
+  // if (!accessToken && !isPublic) {
+  //   return null;
+  // }
 
   return <div className="antialiased">{children}</div>;
 }
