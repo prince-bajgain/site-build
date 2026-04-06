@@ -58,7 +58,7 @@ export default function SuperAdminClientsTable() {
 
       <div className="p-6 space-y-4">
         {/* ── Filter / action bar ── */}
-        <div className="flex flex-wrap items-center justify-between gap-6 px-5 py-3 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 px-1 py-3 mb-6">
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold tracking-tight">Clients</h1>
           </div>
