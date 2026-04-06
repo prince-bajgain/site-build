@@ -17,12 +17,11 @@ export default function AuthRedirect() {
     const userRole = user?.user_type?.toLowerCase();
     const isUnion = userRole === "union";
 
-    useEffect(() => {
-
-        if (!auth && pathname !== "/login") {
-            router.replace("/login");
-        }
-    }, [auth, isUnion, pathname, router]);
+    // useEffect(() => {
+    //     if (!auth && pathname !== "/login") {
+    //         router.replace("/login");
+    //     }
+    // }, [auth, isUnion, pathname, router]);
 
     return null;
 }
