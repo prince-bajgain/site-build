@@ -3,24 +3,7 @@
 import { useState } from 'react';
 import SectionList from '@/components/website-builder/section-list';
 import PropertiesPanel from '@/components/website-builder/properties-panel';
-
-interface Section {
-  id: string;
-  name: string;
-  type: string;
-}
-
-const DEFAULT_SECTIONS: Section[] = [
-  { id: '1', name: 'Header', type: 'header' },
-  { id: '2', name: 'Hero Section', type: 'hero' },
-  { id: '3', name: 'About Us', type: 'about' },
-  { id: '4', name: 'Facilities', type: 'facilities' },
-  { id: '5', name: 'Room & Suites', type: 'rooms' },
-  { id: '6', name: 'Awards and Recognition', type: 'awards' },
-  { id: '7', name: 'Guest Testimonials', type: 'testimonials' },
-  { id: '8', name: 'Benefits', type: 'benefits' },
-  { id: '9', name: 'Contact Us', type: 'contact' },
-];
+import { Section, DEFAULT_SECTIONS } from '@/constants/section';
 
 export default function WebsiteBuilderHomePage() {
   const [selectedSection, setSelectedSection] = useState<Section | null>(
