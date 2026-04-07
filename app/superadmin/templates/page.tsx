@@ -19,7 +19,6 @@ export default function TemplatesPage() {
   const [editingTemplate, setEditingTemplate] = useState<Template | null>(null)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
 
-  // ✅ ADD THIS
   const [addDialogOpen, setAddDialogOpen] = useState(false)
 
   const toggleVisible = (id: string) => {
@@ -55,7 +54,6 @@ export default function TemplatesPage() {
     toast.success("Template updated")
   }
 
-  // ✅ ADD THIS
   const handleAddTemplate = (newTemplate: Template) => {
     setTemplates((prev) => [newTemplate, ...prev])
     toast.success("Template added")
@@ -67,7 +65,7 @@ export default function TemplatesPage() {
       <div className="flex justify-between items-center px-1.5">
         <h1 className="text-xl font-bold text-gray-900">Templates</h1>
 
-        {/* ✅ OPEN DIALOG */}
+        {/*  OPEN DIALOG */}
         <Button
           className="gap-2 px-5 h-10"
           onClick={() => setAddDialogOpen(true)}
@@ -77,19 +75,19 @@ export default function TemplatesPage() {
         </Button>
       </div>
 
- <div className="max-h-[70vh] overflow-y-auto pr-2">
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    {templates.map((template) => (
-      <TemplateCard
-        key={template.id}
-        template={template}
-        onToggleVisible={toggleVisible}
-        onEdit={() => handleEdit(template.id)}
-        onDelete={handleDelete}
-      />
-    ))}
-  </div>
-</div>
+      <div className="max-h-[70vh] overflow-y-auto pr-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {templates.map((template) => (
+            <TemplateCard
+              key={template.id}
+              template={template}
+              onToggleVisible={toggleVisible}
+              onEdit={() => handleEdit(template.id)}
+              onDelete={handleDelete}
+            />
+          ))}
+        </div>
+      </div>
 
       {/* Edit Dialog */}
       <TemplateEditDialog
@@ -99,7 +97,7 @@ export default function TemplatesPage() {
         onSave={handleSaveEdit}
       />
 
-      {/* ✅ Add Dialog */}
+      {/*  Add Dialog */}
       <AddTemplateDialog
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
