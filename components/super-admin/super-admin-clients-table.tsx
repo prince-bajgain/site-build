@@ -35,6 +35,7 @@ import {
 import StatusBadge from "@/components/super-admin/super-admin-status-badge"
 import { clients as initialClients } from "@/lib/super-admin/client.data"
 import Pagination from "@/components/common/pagination"
+import { toast } from "sonner"
 
 export default function SuperAdminClientsTable() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -62,44 +63,49 @@ export default function SuperAdminClientsTable() {
     currentPage * itemsPerPage
   )
 
-  const handleExport = () => {
-    if (filteredClients.length === 0) return
-
-    const headers = [
-      "Client ID",
-      "Client Name",
-      "Plan",
-      "Purchase Date",
-      "Expiry Date",
-      "Amount",
-      "Status",
-    ]
-
-    const rows = filteredClients.map((client) => [
-      client.id,
-      client.name,
-      client.plan,
-      client.purchaseDate,
-      client.expiryDate,
-      client.amount,
-      client.status,
-    ])
-
-    const csvContent =
-      [headers, ...rows]
-        .map((row) => row.join(","))
-        .join("\n")
-
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" })
-    const url = URL.createObjectURL(blob)
-
-    const link = document.createElement("a")
-    link.href = url
-    link.setAttribute("download", "clients.csv")
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
+const handleExport = () => {
+  if (filteredClients.length === 0) {
+    toast.error("No clients to export")
+    return
   }
+
+  const headers = [
+    "Client ID",
+    "Client Name",
+    "Plan",
+    "Purchase Date",
+    "Expiry Date",
+    "Amount",
+    "Status",
+  ]
+
+  const rows = filteredClients.map((client) => [
+    client.id,
+    client.name,
+    client.plan,
+    client.purchaseDate,
+    client.expiryDate,
+    client.amount,
+    client.status,
+  ])
+
+  const csvContent =
+    [headers, ...rows]
+      .map((row) => row.join(","))
+      .join("\n")
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" })
+  const url = URL.createObjectURL(blob)
+
+  const link = document.createElement("a")
+  link.href = url
+  link.setAttribute("download", "clients.csv")
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+
+  toast.success("Clients exported successfully")
+}
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">

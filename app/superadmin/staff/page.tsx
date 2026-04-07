@@ -6,10 +6,13 @@ import { Button } from "@/components/ui/button"
 import { StaffTable } from "@/components/super-admin/super-admin-staff-table"
 import { initialStaff } from "@/lib/super-admin/staff.data"
 import { StaffMember } from "@/schema/super-admin/staff.schema"
+import { toast } from "sonner"
+import { InviteStaffModal } from "@/components/super-admin/invite-staff-modal"
 
 
 export default function StaffPage() {
   const [staff, setStaff] = useState<StaffMember[]>(initialStaff)
+  const [openModal, setOpenModal] = useState(false)
 
   const exportToCSV = () => {
     if (staff.length === 0) return
@@ -37,6 +40,24 @@ export default function StaffPage() {
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
+
+    toast.success("Staff exported successfully")
+  }
+
+  const addStaff = (data: {
+    userName: string
+    email: string
+    role: string
+  }) => {
+    const newStaff: StaffMember = {
+      id: crypto.randomUUID(),
+      userName: data.userName,
+      email: data.email,
+      role: data.role,
+      permissions: true,
+    }
+
+    setStaff((prev) => [newStaff, ...prev])
   }
 
   const togglePermission = (id: string) => {
@@ -71,7 +92,7 @@ export default function StaffPage() {
         <div className="flex justify-between items-center px-5 py-2 border-b">
           <span className="">Staff</span>
 
-          <Button className="gap-2">
+          <Button onClick={() => setOpenModal(true)} className="gap-2">
             <Plus className="size-4" />
             Invite New Staff
           </Button>
@@ -82,6 +103,13 @@ export default function StaffPage() {
           staff={staff}
           togglePermission={togglePermission}
           deleteStaff={deleteStaff}
+        />
+
+        {/* Invite modal */}
+        <InviteStaffModal
+          open={openModal}
+          setOpen={setOpenModal}
+          onAdd={addStaff}
         />
 
       </div>
