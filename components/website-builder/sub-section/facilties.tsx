@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import FacilityCard from '../facility-card';
+import FacilityCard from '../builder-home/facility-card';
 import { FACILITY_GROUPS } from '@/constants/website-builder/facilities';
 
 

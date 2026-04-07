@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
-import AwardsTable from "@/components/website-builder/awards-table"
+import AwardsTable from "@/components/website-builder/builder-home/awards-table"
 import { INITIAL_AWARDS } from "@/constants/website-builder/awards"
 
 export default function AwardsRecognitionSection() {

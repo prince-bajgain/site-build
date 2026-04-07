@@ -1,5 +1,5 @@
 import { FLOORS } from '@/constants/website-builder/room';
-import RoomCard from '../room-card';
+import RoomCard from '../builder-home/room-card';
 
 export default function RoomSuitesSection() {
     return (
