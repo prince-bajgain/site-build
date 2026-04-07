@@ -3,34 +3,108 @@
 import { useState } from "react"
 import { Plus } from "lucide-react"
 
-import { Button } from "@/components/ui/button"  
-export default function TemplatesPage() {
-    
-  const [templates, setTemplates] = useState("")
+import { Button } from "@/components/ui/button"
+import { Template } from "@/schema/super-admin/template.schema"
+import { toast } from "sonner"
 
-//   const toggleVisibility = (id: string) => {
-//     setTemplates((prev) =>
-//       prev.map((p) =>
-//         p.id === id
-//           ? { ...p, visibleOnSite: !p.visibleOnSite }
-//           : p
-//       )
-//     )
-//   }
+import { TemplateCard } from "@/components/super-admin/templates/template-card"
+import { TemplateEditDialog } from "@/components/super-admin/templates/template-edit-dialog"
+import { AddTemplateDialog } from "@/components/super-admin/templates/template-add"
+
+import { initialTemplates } from "@/lib/super-admin/template.data"
+
+export default function TemplatesPage() {
+  const [templates, setTemplates] = useState<Template[]>(initialTemplates)
+
+  const [editingTemplate, setEditingTemplate] = useState<Template | null>(null)
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+
+  // ✅ ADD THIS
+  const [addDialogOpen, setAddDialogOpen] = useState(false)
+
+  const toggleVisible = (id: string) => {
+    setTemplates((prev) =>
+      prev.map((t) => {
+        if (t.id === id) {
+          const newVisible = !t.visible
+          toast.success(`Template is now ${newVisible ? "visible" : "hidden"}`)
+          return { ...t, visible: newVisible }
+        }
+        return t
+      })
+    )
+  }
+
+  const handleDelete = (id: string) => {
+    setTemplates((prev) => prev.filter((t) => t.id !== id))
+    toast.success("Template deleted")
+  }
+
+  const handleEdit = (id: string) => {
+    const template = templates.find((t) => t.id === id)
+    if (template) {
+      setEditingTemplate(template)
+      setIsEditDialogOpen(true)
+    }
+  }
+
+  const handleSaveEdit = (updatedTemplate: Template) => {
+    setTemplates((prev) =>
+      prev.map((t) => (t.id === updatedTemplate.id ? updatedTemplate : t))
+    )
+    toast.success("Template updated")
+  }
+
+  // ✅ ADD THIS
+  const handleAddTemplate = (newTemplate: Template) => {
+    setTemplates((prev) => [newTemplate, ...prev])
+    toast.success("Template added")
+  }
 
   return (
-    <div className=" space-y-5">
-      
+    <div className="space-y-5">
       {/* Header */}
-     <div className="flex justify-between items-center px-1.5">
+      <div className="flex justify-between items-center px-1.5">
         <h1 className="text-xl font-bold text-gray-900">Templates</h1>
 
-        <Button className="gap-2 px-5 h-10">
+        {/* ✅ OPEN DIALOG */}
+        <Button
+          className="gap-2 px-5 h-10"
+          onClick={() => setAddDialogOpen(true)}
+        >
           <Plus className="size-4" />
           Add New Template
         </Button>
       </div>
 
+ <div className="max-h-[70vh] overflow-y-auto pr-2">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {templates.map((template) => (
+      <TemplateCard
+        key={template.id}
+        template={template}
+        onToggleVisible={toggleVisible}
+        onEdit={() => handleEdit(template.id)}
+        onDelete={handleDelete}
+      />
+    ))}
+  </div>
+</div>
+
+      {/* Edit Dialog */}
+      <TemplateEditDialog
+        template={editingTemplate}
+        open={isEditDialogOpen}
+        onOpenChange={setIsEditDialogOpen}
+        onSave={handleSaveEdit}
+      />
+
+      {/* ✅ Add Dialog */}
+      <AddTemplateDialog
+        open={addDialogOpen}
+        onClose={() => setAddDialogOpen(false)}
+        onAdd={handleAddTemplate}
+      />
     </div>
   )
 }
