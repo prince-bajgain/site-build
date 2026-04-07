@@ -47,13 +47,11 @@ export default function StaffPage() {
   }
 
   const addStaff = (data: {
-    userName: string
     email: string
     role: string
   }) => {
     const newStaff: StaffMember = {
       id: crypto.randomUUID(),
-      userName: data.userName,
       email: data.email,
       role: data.role,
       permissions: true,
@@ -81,7 +79,7 @@ export default function StaffPage() {
     <div className=" space-y-5">
 
       {/* Header */}
-      <div className="flex justify-between items-center px-1">
+      <div className="flex justify-between items-center">
         <h1 className="text-xl font-bold">Staff</h1>
 
         <Button onClick={exportToCSV} className="gap-2 px-5 h-10">

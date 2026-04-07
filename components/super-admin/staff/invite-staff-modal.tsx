@@ -38,7 +38,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[520px] p-6  gap-0">
+      <DialogContent className="sm:max-w-[520px] p-6 gap-0">
         <DialogHeader className="mb-5">
           <DialogTitle className="text-lg font-semibold text-[#101828]">
             Invite New Staff
@@ -56,7 +56,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="h-11 text-sm placeholder:text-[#98A2B3]  rounded-l "
+              className="h-11 text-sm placeholder:text-[#98A2B3]"
             />
           </div>
 
@@ -69,7 +69,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               value={form.role}
               onValueChange={(val) => setForm({ ...form, role: val })}
             >
-              <SelectTrigger className="h-11 text-sm  text-[#98A2B3]">
+              <SelectTrigger className="h-11 text-sm text-[#98A2B3]">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
               <SelectContent>
@@ -83,16 +83,10 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
 
           {/* Action Buttons */}
           <div className="flex justify-end gap-3 pt-2">
-            <Button
-              variant="outline"
-              onClick={() => setOpen(false)}
-            >
+            <Button variant="outline" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-
-            <Button
-              onClick={handleSubmit}
-            >
+            <Button onClick={handleSubmit}>
               Send Invitation Link
             </Button>
           </div>
