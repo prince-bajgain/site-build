@@ -48,36 +48,37 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
     )
 
     return (
-        <div className="max-w-[1440px] rounded-none bg-white border border-gray-200 shadow-sm">
-            <div className="p-4">
+        <div className="min-h-screen ">
+        <div className="max-w-[1440px] mx-auto bg-white border border-gray-200 shadow-sm">
+            <div>
                 <Table className="w-full">
-                    <TableHeader className="bg-gray-500 ">
+                    <TableHeader className="bg-[#FAFAFA]">
                         <TableRow>
-                            <TableHead>Plan</TableHead>
-                            <TableHead>Features</TableHead>
-                            <TableHead>Yearly Price</TableHead>
-                            <TableHead>Clients</TableHead>
-                            <TableHead>Visible</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862]">Plan</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862]">Features</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862]">Yearly Price</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862]">Clients</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862]">Visible</TableHead>
+                            <TableHead className="text-sm font-semibold text-[#535862] text-right">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
 
                     <TableBody>
                         {paginatedPlans.map((plan) => (
                             <TableRow key={plan.id} className="h-6">
-                                <TableCell className="font-medium text-[#101828] text-sm">
+                                <TableCell className="font-semibold text-[#101828] text-sm">
                                     {plan.name}
                                 </TableCell>
 
-                                <TableCell className="font-medium text-[#101828] text-sm">
+                                <TableCell className="font-semibold text-[#101828] text-sm">
                                     <FeaturesCell features={plan.features} />
                                 </TableCell>
 
-                                <TableCell className="font-medium text-[#101828] text-sm">
+                                <TableCell className="font-semibold text-[#101828] text-sm">
                                     Rs {plan.yearlyPrice}/yr
                                 </TableCell>
 
-                                <TableCell className="font-medium text-[#101828] text-sm">
+                                <TableCell className="font-semibold text-[#101828] text-sm">
                                     {plan.clients}
                                 </TableCell>
 
@@ -146,5 +147,7 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
                 </div>
             </div>
         </div>
+        </div>
+
     )
 }
