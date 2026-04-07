@@ -103,7 +103,7 @@ export default function SuperAdminClientsTable() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-[1440px] mx-auto bg-white border border-gray-200 rounded-md shadow-sm">
+      <div className="max-w-[1440px] rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
 
         {/* ── Header ── */}
         <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 border-b border-gray-200">
