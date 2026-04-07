@@ -21,17 +21,24 @@ import {
 import { Switch } from "@/components/ui/switch"
 import { FeaturesCell } from "./super-admin-feature-cell"
 import Pagination from "@/components/common/pagination"
+import { ViewPlanDialog } from "./super-admin-view-plan"
+import { EditPlanDialog } from "./super-admin-edit-plan"
 
 
 interface Props {
     plans: Plan[]
     toggleVisibility: (id: string) => void
+    onEdit: (updated: Plan) => void
+    onDelete: (id: string) => void
 }
 
-export function PlansTable({ plans, toggleVisibility }: Props) {
+export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props) {
 
     const [currentPage, setCurrentPage] = useState(1)
     const itemsPerPage = 10
+
+    const [viewPlan, setViewPlan] = useState<Plan | null>(null)
+    const [editPlan, setEditPlan] = useState<Plan | null>(null)
 
     const totalPages = Math.ceil(plans.length / itemsPerPage)
 
@@ -90,9 +97,18 @@ export function PlansTable({ plans, toggleVisibility }: Props) {
                                         </DropdownMenuTrigger>
 
                                         <DropdownMenuContent align="end">
-                                            <DropdownMenuItem>View</DropdownMenuItem>
-                                            <DropdownMenuItem>Edit</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-red-600">
+                                            <DropdownMenuItem onClick={() => setViewPlan(plan)}>
+                                                View
+                                            </DropdownMenuItem>
+
+                                            <DropdownMenuItem onClick={() => setEditPlan(plan)}>
+                                                Edit
+                                            </DropdownMenuItem>
+
+                                            <DropdownMenuItem 
+                                                className="text-red-600"
+                                                onClick={() => onDelete(plan.id)}
+                                            >
                                                 Delete
                                             </DropdownMenuItem>
                                         </DropdownMenuContent>
@@ -102,6 +118,23 @@ export function PlansTable({ plans, toggleVisibility }: Props) {
                         ))}
                     </TableBody>
                 </Table>
+
+                {/* ── Dialogs ── */}
+                <ViewPlanDialog
+                    open={!!viewPlan}
+                    plan={viewPlan}
+                    onClose={() => setViewPlan(null)}
+                />
+
+                <EditPlanDialog
+                    open={!!editPlan}
+                    plan={editPlan}
+                    onClose={() => setEditPlan(null)}
+                    onSave={(updated) => {
+                        onEdit(updated)
+                        setEditPlan(null)
+                    }}
+                />
 
                 {/* Pagination */}
                 <div className="py-4 border-t border-gray-200 flex justify-center items-center">
