@@ -41,7 +41,7 @@ export default function WebsiteBuilderHomePage() {
         />
       </div>
 
-      <div className="flex-1 border border-border bg-background p-0 overflow-visible">
+      <div className="mr-[-30] flex-1 border border-border bg-background p-0 overflow-visible">
         <PropertiesPanel selectedSection={selectedSection} />
       </div>
     </div>
