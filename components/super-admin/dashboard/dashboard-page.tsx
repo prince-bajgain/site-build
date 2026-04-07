@@ -19,7 +19,7 @@ export default function DashboardPage() {
     })
 
     return (
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-gray-50/50">
+        <div className="flex-1 overflow-y-auto  space-y-6 bg-gray-50/50">
 
             <div className="flex items-center justify-between">
                 <div>
