@@ -132,7 +132,7 @@ export default function SuperAdminSidebar() {
                     onClick={() => toggleExpand(item.title)}
                     tooltip={item.title}
                     className={cn(
-                      "cursor-pointer rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors",
+                      "cursor-pointer rounded-lg px-3 py-3 text-base font-semibold text-gray-600 transition-colors",
                       "hover:bg-[#18349B] hover:text-[#f0f2fb]",
                     )}
                   >

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { SidebarTrigger } from "@/components/ui/sidebar"
+// import { SidebarTrigger } from "@/components/ui/sidebar"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -44,14 +44,14 @@ function getHeaderTitle(pathname: string) {
 
 export default function SuperAdminHeader() {
   const pathname = usePathname()
-  const headerTitle = getHeaderTitle(pathname)
+  // const headerTitle = getHeaderTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
-      <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-border bg-background px-4 sm:px-6">
+      {/* <div className="flex items-center gap-2">
         <SidebarTrigger className="md:hidden" />
         <p className="text-sm font-semibold text-foreground sm:text-base">{headerTitle}</p>
-      </div>
+      </div> */}
 
       <div className="flex items-center gap-3">
         <Button size="icon-sm" variant="ghost" aria-label="Notifications">
