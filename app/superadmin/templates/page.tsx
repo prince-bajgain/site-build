@@ -19,11 +19,11 @@ export default function TemplatesPage() {
 //   }
 
   return (
-    <div className="p-8 space-y-5">
+    <div className=" space-y-5">
       
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <h1 className="text-xl font-bold">Templates</h1>
+     <div className="flex justify-between items-center px-1.5">
+        <h1 className="text-xl font-bold text-gray-900">Templates</h1>
 
         <Button className="gap-2 px-5 h-10">
           <Plus className="size-4" />
