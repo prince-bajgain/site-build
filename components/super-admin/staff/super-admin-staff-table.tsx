@@ -75,7 +75,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                         <Button
                                             size="sm"
                                             onClick={() => deleteStaff(member.id)}
-                                            className="bg-red-600 text-white"
+                                            className="bg-red-600 hover:bg-red-700 text-white"
                                         >
                                             <Trash2 className="size-3.5" />
                                             Delete
