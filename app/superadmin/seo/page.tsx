@@ -1,10 +1,12 @@
-import SuperAdminPagePlaceholder from "@/components/super-admin/super-admin-page-placeholder"
+
 
 export default function SEOPage() {
   return (
-    <SuperAdminPagePlaceholder 
-      title="SEO Management" 
-      description="Manage overall SEO strategies and site-wide optimization."
-    />
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold tracking-tight">SEO</h1>
+      </div>
+    </div>
   )
 }
+

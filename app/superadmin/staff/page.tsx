@@ -1,10 +1,123 @@
-import SuperAdminPagePlaceholder from "@/components/super-admin/super-admin-page-placeholder"
+"use client"
+
+import { useState } from "react"
+import { Download, Plus } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table"
+import { initialStaff } from "@/lib/super-admin/staff.data"
+import { StaffMember } from "@/schema/super-admin/staff.schema"
+import { toast } from "sonner"
+import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-modal"
+
 
 export default function StaffPage() {
+  const [staff, setStaff] = useState<StaffMember[]>(initialStaff)
+  const [openModal, setOpenModal] = useState(false)
+
+  const exportToCSV = () => {
+    if (staff.length === 0) return
+
+    const headers = ["User Name", "Email", "Role", "Permissions"]
+
+    const rows = staff.map((s) => [
+      s.userName,
+      s.email,
+      s.role,
+      s.permissions ? "Enabled" : "Disabled",
+
+      toast.success("Staff exported successfully")
+    ])
+
+    const csvContent =
+      [headers, ...rows]
+        .map((row) => row.join(","))
+        .join("\n")
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" })
+    const url = URL.createObjectURL(blob)
+
+    const link = document.createElement("a")
+    link.href = url
+    link.setAttribute("download", "staff.csv")
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+
+    toast.success("Staff exported successfully")
+  }
+
+  const addStaff = (data: {
+    userName: string
+    email: string
+    role: string
+  }) => {
+    const newStaff: StaffMember = {
+      id: crypto.randomUUID(),
+      userName: data.userName,
+      email: data.email,
+      role: data.role,
+      permissions: true,
+    }
+
+    setStaff((prev) => [newStaff, ...prev])
+    toast.success("Staff added successfully")
+  }
+
+  const togglePermission = (id: string) => {
+    setStaff((prev) =>
+      prev.map((s) =>
+        s.id === id ? { ...s, permissions: !s.permissions } : s
+      )
+    )
+    toast.success("Staff permission toggled successfully")
+  }
+
+  const deleteStaff = (id: string) => {
+    setStaff((prev) => prev.filter((s) => s.id !== id))
+    toast.success("Staff deleted successfully")
+  }
+
   return (
-    <SuperAdminPagePlaceholder 
-      title="Staff Management" 
-      description="Manage internal staff members and their platform access roles."
-    />
+    <div className=" space-y-5">
+
+      {/* Header */}
+      <div className="flex justify-between items-center">
+        <h1 className="text-xl font-bold">Staff</h1>
+
+        <Button onClick={exportToCSV} className="gap-2 px-5 h-10">
+          <Download className="size-4" />
+          Export
+        </Button>
+      </div>
+
+      {/* Card */}
+      <div className="rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
+
+        {/* Top Bar */}
+        <div className="flex justify-between items-center px-5 py-2 border-none">
+          <span className="">Staff</span>
+
+          <Button onClick={() => setOpenModal(true)} className="gap-2 border-none">
+            <Plus className="size-4" />
+            Invite New Staff
+          </Button>
+        </div>
+
+        {/* Table */}
+        <StaffTable
+          staff={staff}
+          togglePermission={togglePermission}
+          deleteStaff={deleteStaff}
+        />
+
+        {/* Invite modal */}
+        <InviteStaffModal
+          open={openModal}
+          setOpen={setOpenModal}
+          onAdd={addStaff}
+        />
+
+      </div>
+    </div>
   )
 }

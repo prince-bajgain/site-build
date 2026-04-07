@@ -1,5 +1,5 @@
-import SuperAdminDashboard from "@/components/super-admin/super-admin-dashboard"
+import DashboardPage from "@/components/super-admin/dashboard/dashboard-page"
 
-export default function SuperAdminPage() {
-  return <SuperAdminDashboard />
+export default function Page() {
+  return <DashboardPage />
 }

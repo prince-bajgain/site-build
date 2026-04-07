@@ -3,14 +3,15 @@ const statusColor = {
   Live: "bg-green-50 text-green-600 border-green-100",
   Expired: "bg-red-50 text-red-600 border-red-100",
   Cancelled: "bg-gray-50 text-gray-600 border-gray-100",
+  badge: "bg-[#F4F6FA] text-[#101828] border-gray-100 rounded-none h-6",
 };
 
 export default function StatusBadge({ status }: { status: string }) {
-  const colorClass = statusColor[status as keyof typeof statusColor] || "bg-gray-50 text-gray-600 border-gray-100";
-  
+  const colorClass = statusColor[status as keyof typeof statusColor] || "bg-gray-50 text-gray-600 border-gray-100 rounded-none h-6";
+
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${colorClass}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${colorClass} rounded-none h-6`}>
       {status}
     </span>
   );
-}
+}

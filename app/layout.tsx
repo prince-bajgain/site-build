@@ -3,7 +3,7 @@
 import { Manrope } from 'next/font/google';
 import { ReactNode } from 'react';
 import Script from 'next/script';
-// import { Toaster } from '@/components/ui/sonner';
+import { Toaster } from '@/components/ui/sonner';
 import { Provider } from 'react-redux';
 // import { PersistGate } from 'redux-persist/integration/react';
 import store from '@/store';
@@ -33,11 +33,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ClientBody>{children}</ClientBody>
           {/* </PersistGate> */}
         </Provider>
-        {/* <Toaster /> */}
-
+        <Toaster position="top-center" />
       </body>
-
-
     </html>
   );
 }
