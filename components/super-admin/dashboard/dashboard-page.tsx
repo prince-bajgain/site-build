@@ -1,0 +1,56 @@
+"use client"
+
+import { useState } from "react"
+import { StatCards } from "@/components/super-admin/dashboard/stat-cards"
+import { AreaChartSection, BarChartSection } from "@/components/super-admin/dashboard/super-admin-chart-section"
+import { stats, newClientsData, revenueTrendData } from "@/lib/super-admin/dashboard.data"
+import { DashboardSchema } from "@/schema/super-admin/dashboard.schema"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Calendar, Download } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+export default function DashboardPage() {
+    const [dateRange, setDateRange] = useState("today")
+
+    const validatedData = DashboardSchema.parse({
+        stats,
+        newClientsData,
+        revenueTrendData,
+    })
+
+    return (
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-gray-50/50">
+
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-[22px] font-bold text-[#101828]">Good Morning, Parvesh</h1>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Select value={dateRange} onValueChange={setDateRange}>
+                        <SelectTrigger className="h-9 border border-gray-200 text-sm w-[120px] gap-1.5 px-3">
+                            <Calendar className="size-4 text-gray-400 shrink-0" />
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="today">Today</SelectItem>
+                            <SelectItem value="week">This Week</SelectItem>
+                            <SelectItem value="month">This Month</SelectItem>
+                            <SelectItem value="year">This Year</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <Button className="h-9 px-4 text-sm bg-[#18349B] hover:bg-[#122a7a] gap-2">
+                        <Download className="size-4" />
+                        Export
+                    </Button>
+                </div>
+            </div>
+
+            <StatCards stats={validatedData.stats} />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <AreaChartSection data={validatedData.newClientsData} />
+                <BarChartSection data={validatedData.revenueTrendData} />
+            </div>
+        </div>
+    )
+}
