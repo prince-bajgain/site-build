@@ -9,6 +9,8 @@ export const clients: Client[] = [
     expiryDate: "2026-01-01",
     amount: 5000,
     status: "Pending",
+    phone: "9801010100",
+    email: "abc@gmail.com"
   },
   {
     id: "C002",
@@ -18,6 +20,8 @@ export const clients: Client[] = [
     expiryDate: "2026-02-10",
     amount: 12000,
     status: "Live",
+    phone: "9801010101",
+    email: "def@gmail.com"
   },
   {
     id: "C003",
@@ -27,5 +31,7 @@ export const clients: Client[] = [
     expiryDate: "2025-01-01",
     amount: 8000,
     status: "Expired",
+    phone: "9801010102",
+    email: "ghi@gmail.com"
   },
 ];

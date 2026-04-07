@@ -1,0 +1,90 @@
+'use client';
+
+import { Plus } from 'lucide-react';
+
+import HeroSection from './sub-section/hero';
+import HeaderSection from './sub-section/header';
+import AboutSection from './sub-section/about-us';
+import ContactSection from './sub-section/contact-us';
+import FacilitiesSection from './sub-section/facilties';
+import RoomSuitesSection from './sub-section/room-suites';
+import AwardsRecognitionSection from './sub-section/awards-recognition';
+
+interface Section {
+  id: string;
+  name: string;
+  type: string;
+}
+
+interface PropertiesPanelProps {
+  selectedSection: Section | null;
+}
+
+export default function PropertiesPanel({
+  selectedSection,
+}: PropertiesPanelProps) {
+  if (!selectedSection) {
+    return (
+      <div className="min-h-60 p-6 flex items-center justify-center">
+        <p className="text-sm text-muted-foreground">
+          Select a section to edit properties
+        </p>
+      </div>
+    );
+  }
+
+  const isRoomsSection = selectedSection.type === 'rooms';
+  const isAwardsSection = selectedSection.type === 'awards';
+
+  return (
+    <div className="h-auto min-h-full p-0 overflow-visible">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+            <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
+            {isRoomsSection ? (
+              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+                <Plus className="h-4 w-4" />
+                Add More Room
+              </button>
+            ) : isAwardsSection ? (
+              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+                <Plus className="h-4 w-4" />
+                Add New Award
+              </button>
+            ) : (
+              <button className="bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-blue-800 transition-colors">
+                Save Changes
+              </button>
+            )}
+      </div>
+
+      {selectedSection.type === 'header' && (
+        <HeaderSection />
+      )}
+
+      {selectedSection.type === 'hero' && (
+        <HeroSection />
+      )}
+
+      {selectedSection.type === 'about' && (
+        <AboutSection />
+      )}
+
+      {selectedSection.type === 'facilities' && (
+        <FacilitiesSection />
+      )}
+
+      {selectedSection.type === 'rooms' && (
+        <RoomSuitesSection />
+      )}
+
+      {selectedSection.type==='contact' && (
+        <ContactSection />
+      )}
+      
+      {selectedSection.type==='awards' && (
+        <AwardsRecognitionSection />
+      )}
+
+    </div>
+  );
+}
