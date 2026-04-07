@@ -8,6 +8,7 @@ import AboutSection from './sub-section/about-us';
 import ContactSection from './sub-section/contact-us';
 import FacilitiesSection from './sub-section/facilties';
 import RoomSuitesSection from './sub-section/room-suites';
+import AwardsRecognitionSection from './sub-section/awards-recognition';
 
 interface Section {
   id: string;
@@ -74,6 +75,10 @@ export default function PropertiesPanel({
         <ContactSection />
       )}
       
+      {selectedSection.type==='awards' && (
+        <AwardsRecognitionSection />
+      )}
+
     </div>
   );
 }

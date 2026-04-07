@@ -3,7 +3,7 @@ import RoomCard from '../room-card';
 
 export default function RoomSuitesSection() {
     return (
-        <div className="h-auto overflow-visible">
+        <div className="h-auto overflow-visible pb-2">
             <div className="space-y-5 p-4">
                 {FLOORS.map((section) => (
                     <div key={section.floor} className="space-y-2.5">

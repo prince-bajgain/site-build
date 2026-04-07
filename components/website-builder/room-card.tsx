@@ -4,7 +4,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 export default function RoomCard({ room }: { room: RoomData }) {
     return (
         <div className="overflow-hidden border border-border bg-background rounded-sm">
-            <img src={room.image} alt={room.name} className="h-28 w-full object-cover" />
+            <img src={room.image} alt={room.name} className="h-48 w-full object-cover" />
 
             <div className="space-y-1.5 p-3">
                 <div className="flex items-center justify-between gap-2">

@@ -9,7 +9,7 @@ export default function WebsiteBuilderLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen bg-muted/30">
+    <div className="flex min-h-screen bg-muted/30">
       <div className="flex-1 flex flex-col">
         <header className="border-b border-border bg-background px-5 py-3 flex items-center justify-between">
           <div className="inline-flex bg-muted p-1">
@@ -33,7 +33,7 @@ export default function WebsiteBuilderLayout({
           </div>
         </header>
 
-        <div className="flex-1 overflow-hidden px-5 py-5">
+        <div className="flex-1 px-5 py-5">
           {children}
         </div>
       </div>
