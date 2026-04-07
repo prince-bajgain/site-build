@@ -3,11 +3,11 @@
 import { useState } from "react"
 import { Download, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { StaffTable } from "@/components/super-admin/super-admin-staff-table"
+import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table"
 import { initialStaff } from "@/lib/super-admin/staff.data"
 import { StaffMember } from "@/schema/super-admin/staff.schema"
 import { toast } from "sonner"
-import { InviteStaffModal } from "@/components/super-admin/invite-staff-modal"
+import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-modal"
 
 
 export default function StaffPage() {

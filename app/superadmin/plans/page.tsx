@@ -4,39 +4,50 @@ import { useState } from "react"
 import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { PlansTable } from "@/components/super-admin/super-admin-plans-table"
+import { PlansTable } from "@/components/super-admin/plans/super-admin-plans-table"
+import { AddPlanDialog } from "@/components/super-admin/plans/super-admin-add-plan"
 import { initialPlans } from "@/lib/super-admin/plan.data"
 import { Plan } from "@/schema/super-admin/plan.schema"
-  
+
 export default function PlansPage() {
   const [plans, setPlans] = useState<Plan[]>(initialPlans)
+  const [dialogOpen, setDialogOpen] = useState(false)
 
   const toggleVisibility = (id: string) => {
     setPlans((prev) =>
       prev.map((p) =>
-        p.id === id
-          ? { ...p, visibleOnSite: !p.visibleOnSite }
-          : p
+        p.id === id ? { ...p, visibleOnSite: !p.visibleOnSite } : p
       )
     )
   }
 
+  const handleAddPlan = (newPlan: Plan) => {
+    setPlans((prev) => [...prev, newPlan])
+  }
+
   return (
     <div className="space-y-5">
-      {/* Header */}
+      {/* ── Header ── */}
       <div className="flex justify-between items-center">
-        <h1 className="text-xl font-bold">Plans</h1>
-
-        <Button className="gap-2 px-5 h-10">
+        <h1 className="text-xl font-bold text-gray-900">Plans</h1>
+        <Button
+          onClick={() => setDialogOpen(true)} className="gap-2 px-5 h-10">
           <Plus className="size-4" />
           Add New Plan
         </Button>
       </div>
 
-      {/* Table */}
+      {/* ── Table ── */}
       <PlansTable
         plans={plans}
         toggleVisibility={toggleVisibility}
+      />
+
+      {/* ── Add New Plan Dialog ── */}
+      <AddPlanDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        onAdd={handleAddPlan}
       />
     </div>
   )

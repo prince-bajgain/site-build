@@ -1,4 +1,4 @@
-import SuperAdminClientsTable from "@/components/super-admin/super-admin-clients-table"
+import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
 
 export default function ClientsPage() {
   return (

@@ -12,11 +12,10 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import { Switch } from "@/components/ui/switch"
-import { Badge } from "@/components/ui/badge"
 import { StaffMember } from "@/schema/super-admin/staff.schema"
-import Pagination from "../common/pagination"
 import { useState } from "react"
-import StatusBadge from "./super-admin-status-badge"
+import StatusBadge from "../super-admin-status-badge"
+import Pagination from "@/components/common/pagination"
 
 interface Props {
     staff: StaffMember[]

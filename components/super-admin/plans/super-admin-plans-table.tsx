@@ -2,9 +2,7 @@
 
 import { useState } from "react"
 import { Plan } from "@/schema/super-admin/plan.schema"
-import { FeaturesCell } from "./super-admin-feature-cell"
 import { MoreHorizontal } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
 import {
     Table,
@@ -21,7 +19,9 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Switch } from "@/components/ui/switch"
-import Pagination from "../common/pagination"
+import { FeaturesCell } from "./super-admin-feature-cell"
+import Pagination from "@/components/common/pagination"
+
 
 interface Props {
     plans: Plan[]
