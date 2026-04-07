@@ -35,16 +35,17 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
     )
 
     return (
-        <div className="max-w-[1440px] rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
-            <div className="p-4">
-                <Table>
-                    <TableHeader className="bg-gray-50">
+           <div className="min-h-screen ">
+        <div className="max-w-[1440px] rounded-l bg-white border border-gray-200 shadow-sm">
+            <div >
+                <Table className="w-full">
+                    <TableHeader className="bg-[#FAFAFA]">
                         <TableRow>
-                            <TableHead>User Name</TableHead>
-                            <TableHead>Email</TableHead>
-                            <TableHead>Role</TableHead>
-                            <TableHead>Permissions</TableHead>
-                            <TableHead>Actions</TableHead>
+                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">User Name</TableHead>
+                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Email</TableHead>
+                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Role</TableHead>
+                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Permissions</TableHead>
+                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
 
@@ -52,19 +53,19 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                         {paginatedStaff.length > 0 ? (
                             paginatedStaff.map((member) => (
                                 <TableRow key={member.id} className="h-6">
-                                    <TableCell className="font-medium text-[#101828] text-sm">
+                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
                                         {member.userName}
                                     </TableCell>
 
-                                    <TableCell className="font-medium text-[#101828] text-sm">
+                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
                                         {member.email}
                                     </TableCell>
 
-                                    <TableCell className="font-medium">
+                                   <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
                                         <StatusBadge status={member.role} />
                                     </TableCell>
 
-                                    <TableCell>
+                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
                                         <Switch
                                             checked={member.permissions}
                                             onCheckedChange={() => togglePermission(member.id)}
@@ -75,7 +76,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                         <Button
                                             size="sm"
                                             onClick={() => deleteStaff(member.id)}
-                                            className="bg-red-600 hover:bg-red-700 text-white"
+                                            className="bg-red-600 hover:bg-red-700 text-white "
                                         >
                                             <Trash2 className="size-3.5" />
                                             Delete
@@ -102,6 +103,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                     onPageChange={setCurrentPage}
                 />
             </div>
+        </div>
         </div>
     )
 }

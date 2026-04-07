@@ -81,7 +81,7 @@ export default function StaffPage() {
     <div className=" space-y-5">
 
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center px-1">
         <h1 className="text-xl font-bold">Staff</h1>
 
         <Button onClick={exportToCSV} className="gap-2 px-5 h-10">
