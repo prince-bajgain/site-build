@@ -24,6 +24,8 @@ export default function StaffPage() {
       s.email,
       s.role,
       s.permissions ? "Enabled" : "Disabled",
+
+      toast.success("Staff exported successfully")
     ])
 
     const csvContent =
@@ -58,6 +60,7 @@ export default function StaffPage() {
     }
 
     setStaff((prev) => [newStaff, ...prev])
+    toast.success("Staff added successfully")
   }
 
   const togglePermission = (id: string) => {
@@ -66,10 +69,12 @@ export default function StaffPage() {
         s.id === id ? { ...s, permissions: !s.permissions } : s
       )
     )
+    toast.success("Staff permission toggled successfully")
   }
 
   const deleteStaff = (id: string) => {
     setStaff((prev) => prev.filter((s) => s.id !== id))
+    toast.success("Staff deleted successfully")
   }
 
   return (
@@ -89,10 +94,10 @@ export default function StaffPage() {
       <div className="rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
 
         {/* Top Bar */}
-        <div className="flex justify-between items-center px-5 py-2 border-b">
+        <div className="flex justify-between items-center px-5 py-2 border-none">
           <span className="">Staff</span>
 
-          <Button onClick={() => setOpenModal(true)} className="gap-2">
+          <Button onClick={() => setOpenModal(true)} className="gap-2 border-none">
             <Plus className="size-4" />
             Invite New Staff
           </Button>
