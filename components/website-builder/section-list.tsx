@@ -54,8 +54,8 @@ export default function SectionList({
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="space-y-2">
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      <div className="no-scrollbar flex-1 min-h-0 space-y-2 overflow-y-auto pr-1">
         {localSections.map((section) => (
           <div
             key={section.id}
@@ -122,7 +122,7 @@ export default function SectionList({
 
       <button
         onClick={onAddSection}
-        className="flex items-center justify-center gap-2 p-3 border-2 border-dashed border-blue-300 rounded-md hover:border-blue-500 transition-colors text-sm font-medium text-blue-700 hover:text-blue-800"
+        className="shrink-0 flex items-center justify-center gap-2 p-3 border-2 border-dashed border-blue-300 rounded-md hover:border-blue-500 transition-colors text-sm font-medium text-blue-700 hover:text-blue-800"
       >
         <Plus className="w-4 h-4" />
         Add New Section
