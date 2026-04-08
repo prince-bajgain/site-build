@@ -16,6 +16,7 @@ import { StaffMember } from "@/schema/super-admin/staff.schema"
 import { useState } from "react"
 import Pagination from "@/components/common/pagination"
 import { RoleBadge } from "../super-admin-status-badge"
+import { ConfirmDeleteDialog } from "../super-admin-delete"
 
 interface Props {
     staff: StaffMember[]
@@ -26,6 +27,8 @@ interface Props {
 export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
     const [currentPage, setCurrentPage] = useState(1)
     const itemsPerPage = 10
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false)
+    const [staffToDelete, setStaffToDelete] = useState<StaffMember | null>(null)
 
     const totalPages = Math.ceil(staff.length / itemsPerPage)
 
@@ -78,7 +81,10 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                         <TableCell>
                                             <Button
                                                 size="sm"
-                                                onClick={() => deleteStaff(member.id)}
+                                                onClick={() => {
+                                                    setStaffToDelete(member)
+                                                    setDeleteModalOpen(true)
+                                                }}
                                                 className="bg-red-600 hover:bg-red-700 text-white "
                                             >
                                                 <Trash2 className="size-3.5" />
@@ -107,6 +113,17 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                     />
                 </div>
             </div>
+
+            <ConfirmDeleteDialog
+                open={deleteModalOpen}
+                itemName={staffToDelete?.userName || "this user"}
+                onClose={() => setDeleteModalOpen(false)}
+                onConfirm={() => {
+                    if (staffToDelete) {
+                        deleteStaff(staffToDelete.id)
+                    }
+                }}
+            />
         </div>
     )
 }

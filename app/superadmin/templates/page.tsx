@@ -10,6 +10,7 @@ import { toast } from "sonner"
 import { TemplateCard } from "@/components/super-admin/templates/template-card"
 import { TemplateEditDialog } from "@/components/super-admin/templates/template-edit-dialog"
 import { AddTemplateDialog } from "@/components/super-admin/templates/template-add"
+import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 
 import { initialTemplates } from "@/lib/super-admin/template.data"
 
@@ -20,6 +21,7 @@ export default function TemplatesPage() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
 
   const [addDialogOpen, setAddDialogOpen] = useState(false)
+  const [deletingTemplate, setDeletingTemplate] = useState<Template | null>(null)
 
   const toggleVisible = (id: string) => {
     setTemplates((prev) =>
@@ -83,7 +85,7 @@ export default function TemplatesPage() {
               template={template}
               onToggleVisible={toggleVisible}
               onEdit={() => handleEdit(template.id)}
-              onDelete={handleDelete}
+              onDelete={() => setDeletingTemplate(template)}
             />
           ))}
         </div>
@@ -102,6 +104,19 @@ export default function TemplatesPage() {
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
         onAdd={handleAddTemplate}
+      />
+
+      {/* Delete Dialog */}
+      <ConfirmDeleteDialog
+        open={!!deletingTemplate}
+        itemName={deletingTemplate?.name || "this template"}
+        onClose={() => setDeletingTemplate(null)}
+        onConfirm={() => {
+          if (deletingTemplate) {
+            handleDelete(deletingTemplate.id)
+            setDeletingTemplate(null)
+          }
+        }}
       />
     </div>
   )

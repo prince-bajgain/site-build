@@ -23,6 +23,7 @@ import { FeaturesCell } from "./super-admin-feature-cell"
 import Pagination from "@/components/common/pagination"
 import { ViewPlanDialog } from "./super-admin-view-plan"
 import { EditPlanDialog } from "./super-admin-edit-plan"
+import { ConfirmDeleteDialog } from "../super-admin-delete"
 
 
 interface Props {
@@ -39,6 +40,7 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
 
     const [viewPlan, setViewPlan] = useState<Plan | null>(null)
     const [editPlan, setEditPlan] = useState<Plan | null>(null)
+    const [deletePlan, setDeletePlan] = useState<Plan | null>(null)
 
     const totalPages = Math.ceil(plans.length / itemsPerPage)
 
@@ -108,7 +110,7 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
 
                                             <DropdownMenuItem 
                                                 className="text-red-600"
-                                                onClick={() => onDelete(plan.id)}
+                                                onClick={() => setDeletePlan(plan)}
                                             >
                                                 Delete
                                             </DropdownMenuItem>
@@ -134,6 +136,17 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
                     onSave={(updated) => {
                         onEdit(updated)
                         setEditPlan(null)
+                    }}
+                />
+
+                <ConfirmDeleteDialog
+                    open={!!deletePlan}
+                    itemName={deletePlan?.name || "this plan"}
+                    onClose={() => setDeletePlan(null)}
+                    onConfirm={() => {
+                        if (deletePlan) {
+                            onDelete(deletePlan.id)
+                        }
                     }}
                 />
 
