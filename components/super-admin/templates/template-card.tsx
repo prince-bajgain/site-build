@@ -18,29 +18,34 @@ export function TemplateCard({
 
             <TemplateThumbnail src={template.thumbnail} name={template.name} />
 
-            <div className="p-2">
-                <div className="flex justify-between mt-2 text-xs text-[#101828]">  
-                    <h3 className="text-lg font-semibold text-[#101828]">{template.name}</h3>
-                    <span className="flex items-center gap-1">
+            <div className="p-4">
+                {/* Top Section */}
+                <div className="flex items-start justify-between">
+                    <h3 className="text-base font-semibold text-[#101828]">
+                        {template.name}
+                    </h3>
+
+                    <span className="flex items-center border border-gray-200 rounded-l px-2 py-1 gap-1 text-xs text-[#101828]">
                         <Users className="size-3.5" />
                         {(template.usedBy / 1000).toFixed(1)}k
                     </span>
                 </div>
 
-                <div className="flex gap-4 justify-start mt-2 text-xs text-[#101828]">
-                    <span>version: {template.version} .</span>
+                {/* Meta Info */}
+                <div className="flex gap-4 mt-1 text-xs text-gray-500">
+                    <span>Version: {template.version}</span>
                     <span>Last Updated: {template.lastUpdated}</span>
                 </div>
             </div>
+
+            {/* Button Section */}
             <div className="flex gap-2 px-4 pb-4">
-                {/* Toggle */}
                 <button
                     onClick={() => onToggleVisible(template.id)}
-                    className={`flex-1 h-9 rounded-l border text-sm flex items-center justify-center gap-1.5 transition-colors ${
-                        template.visible
+                    className={`flex-1 h-9 rounded-l border text-sm flex items-center justify-center gap-1.5 transition-colors ${template.visible
                             ? "bg-blue-50/50 text-blue-600 border-blue-200 hover:bg-blue-50"
                             : "bg-gray-50/50 text-gray-500 border-gray-200 hover:bg-gray-50"
-                    }`}
+                        }`}
                 >
                     <Eye className="size-4" />
                     {template.visible ? "Visible" : "Hidden"}
