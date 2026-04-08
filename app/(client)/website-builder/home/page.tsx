@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import SectionList from '@/components/website-builder/section-list';
 import PropertiesPanel from '@/components/website-builder/properties-panel';
-import { Section, DEFAULT_SECTIONS } from '@/constants/website-builder/section';
+import { Section, DEFAULT_SECTIONS } from '@/lib/website-builder/section';
 
 export default function WebsiteBuilderHomePage() {
   const [selectedSection, setSelectedSection] = useState<Section | null>(

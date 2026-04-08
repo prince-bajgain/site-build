@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import FacilityCard from '../builder-home/facility-card';
-import { FACILITY_GROUPS } from '@/constants/website-builder/facilities';
+import { FACILITY_GROUPS } from '@/lib/website-builder/facilities';
 
 
 export default function FacilitiesSection() {
