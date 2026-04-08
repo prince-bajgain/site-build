@@ -14,8 +14,8 @@ import {
 import { Switch } from "@/components/ui/switch"
 import { StaffMember } from "@/schema/super-admin/staff.schema"
 import { useState } from "react"
-import StatusBadge from "../super-admin-status-badge"
 import Pagination from "@/components/common/pagination"
+import { RoleBadge } from "../super-admin-status-badge"
 
 interface Props {
     staff: StaffMember[]
@@ -35,75 +35,78 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
     )
 
     return (
-           <div className="min-h-screen ">
-        <div className="max-w-[1440px] rounded-l bg-white border border-gray-200 shadow-sm">
-            <div >
-                <Table className="w-full">
-                    <TableHeader className="bg-[#FAFAFA]">
-                        <TableRow>
-                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">User Name</TableHead>
-                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Email</TableHead>
-                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Role</TableHead>
-                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Permissions</TableHead>
-                            <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
+        <div className="min-h-screen ">
+            <div className="max-w-[1440px] rounded-l bg-white shadow-sm overflow-hidden">
+                <div >
+                    <Table className="w-full">
+                        <TableHeader className="bg-[#FAFAFA]">
+                            <TableRow>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">User Name</TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Email</TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Role</TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Permissions</TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
 
-                    <TableBody>
-                        {paginatedStaff.length > 0 ? (
-                            paginatedStaff.map((member) => (
-                                <TableRow key={member.id} className="h-6">
-                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                        {member.userName}
-                                    </TableCell>
+                        <TableBody>
+                            {paginatedStaff.length > 0 ? (
+                                paginatedStaff.map((member) => (
+                                    <TableRow
+                                        key={member.id}
+                                        className="h-6 border-b-0"
+                                    >
+                                        <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
+                                            {member.userName}
+                                        </TableCell>
 
-                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                        {member.email}
-                                    </TableCell>
+                                        <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
+                                            {member.email}
+                                        </TableCell>
 
-                                   <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                        <StatusBadge status={member.role} />
-                                    </TableCell>
+                                        <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
+                                            <RoleBadge status={member.role} />
+                                        </TableCell>
 
-                                    <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                        <Switch
-                                            checked={member.permissions}
-                                            onCheckedChange={() => togglePermission(member.id)}
-                                        />
-                                    </TableCell>
+                                        <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
+                                            <Switch
+                                                checked={member.permissions}
+                                                onCheckedChange={() => togglePermission(member.id)}
+                                            />
+                                        </TableCell>
 
-                                    <TableCell>
-                                        <Button
-                                            size="sm"
-                                            onClick={() => deleteStaff(member.id)}
-                                            className="bg-red-600 hover:bg-red-700 text-white "
-                                        >
-                                            <Trash2 className="size-3.5" />
-                                            Delete
-                                        </Button>
+                                        <TableCell>
+                                            <Button
+                                                size="sm"
+                                                onClick={() => deleteStaff(member.id)}
+                                                className="bg-red-600 hover:bg-red-700 text-white "
+                                            >
+                                                <Trash2 className="size-3.5" />
+                                                Delete
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={5} className="text-center">
+                                        No staff found
                                     </TableCell>
                                 </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={5} className="text-center">
-                                    No staff found
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </div>
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
 
-            {/* Pagination */}
-            <div className="py-4 border-t border-gray-200 flex justify-center items-center">
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={setCurrentPage}
-                />
+                {/* Pagination */}
+                <div className="py-4 border-t border-gray-200 flex justify-center items-center">
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                    />
+                </div>
             </div>
-        </div>
         </div>
     )
 }

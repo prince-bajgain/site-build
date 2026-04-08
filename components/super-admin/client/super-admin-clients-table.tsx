@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-import StatusBadge from "@/components/super-admin/super-admin-status-badge"
+import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import Pagination from "@/components/common/pagination"
 import { toast } from "sonner"
 import { Client } from "@/schema/super-admin/client.schema"

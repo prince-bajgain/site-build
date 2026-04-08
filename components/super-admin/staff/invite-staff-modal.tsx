@@ -73,10 +73,9 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="developer">Developer</SelectItem>
-                <SelectItem value="editor">Editor</SelectItem>
-                <SelectItem value="viewer">Viewer</SelectItem>
+                <SelectItem value="Admin">Admin</SelectItem>
+                <SelectItem value="Staff">Staff</SelectItem>
+                <SelectItem value="Manager">Manager</SelectItem>
               </SelectContent>
             </Select>
           </div>
