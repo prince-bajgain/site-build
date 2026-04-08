@@ -29,9 +29,11 @@ export default function WebsiteBuilderHomePage() {
   };
 
   return (
-    <div className="ml-[-30] flex min-h-full items-start gap-5 overflow-visible pb-4">
-      <div className="flex h-[calc(100vh-9.5rem)] w-full max-w-80 flex-col border border-border bg-background p-3">
-        <h2 className="px-2 pb-3 text-2xl font-medium text-foreground shrink-0">Home</h2>
+    <div className="ml-[-24] flex min-h-full items-start gap-5 overflow-visible pb-4">
+      <div className="flex h-[calc(100vh-13.5rem)] w-full max-w-80 flex-col border border-border bg-background">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4.5">
+          <h2 className="text-2xl font-medium text-foreground">Home</h2>
+        </div>
         <SectionList
           sections={sections}
           selectedSectionId={selectedSection?.id}
@@ -41,7 +43,7 @@ export default function WebsiteBuilderHomePage() {
         />
       </div>
 
-      <div className="mr-[-24] flex-1 border border-border bg-background p-0 overflow-visible">
+      <div className="mr-[-23] flex-1 border border-border bg-background p-0 overflow-visible">
         <PropertiesPanel selectedSection={selectedSection} />
       </div>
     </div>
