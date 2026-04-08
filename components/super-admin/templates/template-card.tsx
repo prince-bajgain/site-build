@@ -14,11 +14,11 @@ export function TemplateCard({
     onDelete: (id: string) => void
 }) {
     return (
-        <div className="rounded-l border bg-white shadow-sm overflow-hidden flex flex-col">
+        <div className="rounded-t-l border bg-white shadow-sm overflow-hidden flex flex-col">
 
             <TemplateThumbnail src={template.thumbnail} name={template.name} />
 
-            <div className="p-4">
+            <div className="p-2">
                 <div className="flex justify-between mt-2 text-xs text-[#101828]">  
                     <h3 className="text-lg font-semibold text-[#101828]">{template.name}</h3>
                     <span className="flex items-center gap-1">
