@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import AwardsTable from "@/components/website-builder/builder-home/awards-table"
-import { INITIAL_AWARDS } from "@/constants/website-builder/awards"
+import { INITIAL_AWARDS } from "@/lib/website-builder/awards"
 
 export default function AwardsRecognitionSection() {
     const [currentPage, setCurrentPage] = useState(1)

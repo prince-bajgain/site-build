@@ -54,79 +54,81 @@ export default function SectionList({
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="no-scrollbar flex-1 min-h-0 space-y-2 overflow-y-auto pr-1">
-        {localSections.map((section) => (
-          <div
-            key={section.id}
-            draggable
-            onDragStart={() => handleDragStart(section.id)}
-            onDragOver={handleDragOver}
-            onDrop={() => handleDrop(section.id)}
-            onClick={() => onSectionSelect(section)}
-            className={`flex items-center gap-2 rounded-md border p-3 transition-colors group cursor-move ${
-              selectedSectionId === section.id
-                ? 'border-blue-700 bg-blue-800 text-white'
-                : 'border-border bg-background hover:bg-muted'
-            }`}
-          >
-            <GripVertical
-              className={`w-4 h-4 ${
+    <div className="flex h-full min-h-0 flex-col px-3 pt-3 pb-3">
+      <div className="no-scrollbar flex-1 min-h-0 overflow-y-auto pr-1">
+        <div className="space-y-2">
+          {localSections.map((section) => (
+            <div
+              key={section.id}
+              draggable
+              onDragStart={() => handleDragStart(section.id)}
+              onDragOver={handleDragOver}
+              onDrop={() => handleDrop(section.id)}
+              onClick={() => onSectionSelect(section)}
+              className={`flex items-center gap-2 rounded-md border p-3 transition-colors group cursor-move ${
                 selectedSectionId === section.id
-                  ? 'text-blue-200'
-                  : 'text-muted-foreground'
-              }`}
-            />
-            <div className="flex-1">
-              <p
-                className={`text-sm font-medium ${
-                  selectedSectionId === section.id
-                    ? 'text-white'
-                    : 'text-foreground'
-                }`}
-              >
-                {section.name}
-              </p>
-            </div>
-
-            <Eye
-              className={`w-4 h-4 ${
-                selectedSectionId === section.id
-                  ? 'text-blue-200'
-                  : 'text-muted-foreground'
-              }`}
-            />
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onDeleteSection(section.id);
-              }}
-              className={`p-1 transition-opacity ${
-                selectedSectionId === section.id
-                  ? 'hover:bg-white/10'
-                  : 'opacity-0 group-hover:opacity-100 hover:bg-destructive/10'
+                  ? 'border-blue-700 bg-blue-800 text-white'
+                  : 'border-border bg-background/80 hover:bg-background'
               }`}
             >
-              <Trash2
+              <GripVertical
                 className={`w-4 h-4 ${
                   selectedSectionId === section.id
                     ? 'text-blue-200'
-                    : 'text-destructive'
+                    : 'text-muted-foreground'
                 }`}
               />
-            </button>
-          </div>
-        ))}
-      </div>
+              <div className="flex-1">
+                <p
+                  className={`text-sm font-medium ${
+                    selectedSectionId === section.id
+                      ? 'text-white'
+                      : 'text-foreground'
+                  }`}
+                >
+                  {section.name}
+                </p>
+              </div>
 
-      <button
-        onClick={onAddSection}
-        className="shrink-0 flex items-center justify-center gap-2 p-3 border-2 border-dashed border-blue-300 rounded-md hover:border-blue-500 transition-colors text-sm font-medium text-blue-700 hover:text-blue-800"
-      >
-        <Plus className="w-4 h-4" />
-        Add New Section
-      </button>
+              <Eye
+                className={`w-4 h-4 ${
+                  selectedSectionId === section.id
+                    ? 'text-blue-200'
+                    : 'text-muted-foreground'
+                }`}
+              />
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDeleteSection(section.id);
+                }}
+                className={`p-1 transition-opacity ${
+                  selectedSectionId === section.id
+                    ? 'hover:bg-white/10'
+                    : 'opacity-0 group-hover:opacity-100 hover:bg-destructive/10'
+                }`}
+              >
+                <Trash2
+                  className={`w-4 h-4 ${
+                    selectedSectionId === section.id
+                      ? 'text-blue-200'
+                      : 'text-destructive'
+                  }`}
+                />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={onAddSection}
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-blue-300 bg-background/60 p-3 text-sm font-medium text-blue-700 transition-colors hover:border-blue-500 hover:bg-background/80 hover:text-blue-800"
+        >
+          <Plus className="h-4 w-4" />
+          Add New Section
+        </button>
+      </div>
     </div>
   );
 }

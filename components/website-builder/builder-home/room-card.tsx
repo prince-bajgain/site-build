@@ -1,4 +1,4 @@
-import { RoomData } from "@/constants/website-builder/room";
+import { RoomData } from "@/lib/website-builder/room";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 
 export default function RoomCard({ room }: { room: RoomData }) {

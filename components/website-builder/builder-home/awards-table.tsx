@@ -12,7 +12,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import type { Award } from "@/constants/website-builder/awards"
+import type { Award } from "@/lib/website-builder/awards"
 
 type AwardsTableProps = {
     awards: Award[]
