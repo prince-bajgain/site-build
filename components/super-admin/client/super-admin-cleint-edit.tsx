@@ -80,7 +80,9 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
           <Button
             variant="ghost"
             size="icon"
-            className="size-7 text-gray-400 hover:text-gray-700 -mr-1"
+            className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 
+             focus:outline-none focus:ring-0 focus-visible:ring-0 
+             border-0 shadow-none"
             onClick={onClose}
           >
             <X className="size-5" />
