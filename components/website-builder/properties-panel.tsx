@@ -9,6 +9,7 @@ import ContactSection from './sub-section/contact-us';
 import FacilitiesSection from './sub-section/facilties';
 import RoomSuitesSection from './sub-section/room-suites';
 import AwardsRecognitionSection from './sub-section/awards-recognition';
+import GuestTestimonialsSection from './sub-section/guest-testimonials';
 
 interface Section {
   id: string;
@@ -35,6 +36,7 @@ export default function PropertiesPanel({
 
   const isRoomsSection = selectedSection.type === 'rooms';
   const isAwardsSection = selectedSection.type === 'awards';
+  const isTestimonialsSection = selectedSection.type === 'testimonials';
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -49,6 +51,11 @@ export default function PropertiesPanel({
               <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
                 <Plus className="h-4 w-4" />
                 Add New Award
+              </button>
+            ) : isTestimonialsSection ? (
+              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+                <Plus className="h-4 w-4" />
+                Add New Testimonials
               </button>
             ) : (
               <button className="bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-blue-800 transition-colors">
@@ -83,6 +90,10 @@ export default function PropertiesPanel({
       
       {selectedSection.type==='awards' && (
         <AwardsRecognitionSection />
+      )}
+
+      {selectedSection.type==='testimonials' && (
+        <GuestTestimonialsSection />
       )}
 
     </div>
