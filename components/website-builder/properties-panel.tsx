@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
+import AwardAddModal from './builder-modal/award-add';
 import HeroSection from './sub-section/hero';
 import HeaderSection from './sub-section/header';
 import AboutSection from './sub-section/about-us';
@@ -24,6 +26,8 @@ interface PropertiesPanelProps {
 export default function PropertiesPanel({
   selectedSection,
 }: PropertiesPanelProps) {
+  const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
+
   if (!selectedSection) {
     return (
       <div className="min-h-60 p-6 flex items-center justify-center">
@@ -48,7 +52,10 @@ export default function PropertiesPanel({
                 Add More Room
               </button>
             ) : isAwardsSection ? (
-              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+              <button
+                onClick={() => setIsAwardModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+              >
                 <Plus className="h-4 w-4" />
                 Add New Award
               </button>
@@ -95,6 +102,11 @@ export default function PropertiesPanel({
       {selectedSection.type==='testimonials' && (
         <GuestTestimonialsSection />
       )}
+
+      <AwardAddModal
+        open={isAwardModalOpen}
+        onOpenChange={setIsAwardModalOpen}
+      />
 
     </div>
   );
