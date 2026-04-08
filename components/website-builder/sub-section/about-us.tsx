@@ -1,4 +1,4 @@
-import { SunEditorRichTextEditor } from "@/components/sun-editor/sun-editor-rich-text"
+import { SunEditorRichTextEditor } from "@/components/common/sun-editor-rich-text"
 import { Upload } from "lucide-react"
 
 export default function AboutSection(){
