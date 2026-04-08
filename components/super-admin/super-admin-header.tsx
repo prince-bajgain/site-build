@@ -99,10 +99,14 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem className="flex items-center gap-2 text-red-500 cursor-pointer">
-              <LogOut className="w-4 h-4" />
-              Logout
-            </DropdownMenuItem>
+<DropdownMenuItem
+  className="flex items-center gap-2 cursor-pointer 
+             bg-red-500 text-white 
+             hover:bg-red-500 focus:bg-red-500 rounded-l"
+>
+  <LogOut className="w-4 h-4" />
+  Logout
+</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
