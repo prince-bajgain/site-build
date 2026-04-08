@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 import {
   Dialog,
   DialogContent,
@@ -28,12 +30,27 @@ interface Props {
 
 export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
   const [form, setForm] = useState({ email: "", role: "" })
+  const router = useRouter()
 
   const handleSubmit = () => {
     if (!form.email || !form.role) return
+    
+    // Mock user existence check
+    const existingUsers = ["admin@youthit.com", "test@test.com", "admin@admin.com"]
+    if (existingUsers.includes(form.email.trim().toLowerCase())) {
+      toast.error("User already existed.")
+      return
+    }
+
     onAdd(form)
+    toast.success("Invitation link sent successfully!")
     setForm({ email: "", role: "" })
     setOpen(false)
+
+    // Simulate clicking the invitation link (this mocks user email experience directly to Dashboard for demonstration)
+    setTimeout(() => {
+      router.push("/superadmin/dashboard?createPassword=true")
+    }, 1500)
   }
 
   return (
@@ -46,7 +63,6 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
         </DialogHeader>
 
         <div className="space-y-4">
-          {/* Email Field */}
           <div className="space-y-1.5">
             <label className="text-sm font-medium text-[#344054]">
               Email Address
@@ -60,7 +76,6 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
             />
           </div>
 
-          {/* Role Field */}
           <div className="space-y-1.5">
             <label className="text-sm font-medium text-[#344054]">
               Role
@@ -74,14 +89,11 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="Owner">Owner</SelectItem>
-                <SelectItem value="Manager">Manager</SelectItem>
                 <SelectItem value="Developer">Developer</SelectItem>
-                <SelectItem value="Support Technician">Support Technician</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="outline" onClick={() => setOpen(false)}>
               Cancel

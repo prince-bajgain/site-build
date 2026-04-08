@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards"
 import { AreaChartSection, BarChartSection } from "@/components/super-admin/dashboard/super-admin-chart-section"
 import { stats, newClientsData, revenueTrendData } from "@/lib/super-admin/dashboard.data"
@@ -8,9 +8,20 @@ import { DashboardSchema } from "@/schema/super-admin/dashboard.schema"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal"
 
 export default function DashboardPage() {
     const [dateRange, setDateRange] = useState("today")
+    const [showCreatePassword, setShowCreatePassword] = useState(false)
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const params = new URLSearchParams(window.location.search)
+            if (params.get("createPassword") === "true") {
+                setShowCreatePassword(true)
+            }
+        }
+    }, [])
 
     const validatedData = DashboardSchema.parse({
         stats,
@@ -20,6 +31,8 @@ export default function DashboardPage() {
 
     return (
         <div className="flex-1 overflow-y-auto  space-y-6 bg-gray-50/50">
+            <CreatePasswordModal open={showCreatePassword} setOpen={setShowCreatePassword} />
+
 
             <div className="flex items-center justify-between">
                 <div>
