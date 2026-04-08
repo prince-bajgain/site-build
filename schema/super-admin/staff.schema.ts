@@ -4,7 +4,7 @@ export const staffSchema = z.object({
   id: z.string(),
   userName: z.string().optional(),
   email: z.string().email(),
-  role: z.enum(["Admin", "Staff", "Manager"]),
+  role: z.enum(["Owner", "Manager", "Developer", "Support Technician"]),
   permissions: z.boolean(),
 })
 
