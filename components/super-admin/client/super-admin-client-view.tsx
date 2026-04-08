@@ -39,16 +39,19 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[480px] p-0 gap-0 rounded-none overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[500px] p-0 gap-0 rounded-l overflow-hidden shadow-xl [&>button:last-child]:hidden">
+
         {/* Header */}
-        <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
-          <DialogTitle className="text-[17px] font-bold text-gray-900">
+        <DialogHeader className="flex flex-row items-center justify-between px-5 py-3 border-b border-gray-100">
+          <DialogTitle className="text-lg font-semibold text-gray-900">
             Client Details
           </DialogTitle>
           <Button
             variant="ghost"
             size="icon"
-            className="size-7 text-gray-400 hover:text-gray-700 -mr-1"
+            className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 
+             focus:outline-none focus:ring-0 focus-visible:ring-0 
+             border-0 shadow-none"
             onClick={onClose}
           >
             <X className="size-5" />
@@ -56,46 +59,49 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
         </DialogHeader>
 
         {/* Body */}
-        <div className="px-6 py-5 space-y-5">
-
-          {/* Avatar + name + contact */}
-          <div className="flex items-center gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
-              {getInitials(client.name)}
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-gray-900">{client.name}</p>
-              <p className="text-xs text-gray-400 mt-0.5">
-                {client.phone ?? "—"}
-                {client.email ? (
-                  <>
-                    <span className="mx-1.5">·</span>
-                    {client.email}
-                  </>
-                ) : null}
-              </p>
-            </div>
-          </div>
-
-          {/* Info grid */}
-          <div className="grid grid-cols-3 gap-x-4 gap-y-4">
-            {fields.map(({ label, value }) => (
-              <div key={label}>
-                <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wide mb-0.5">
-                  {label}
+        <div className="px-5 py-5 space-y-5">
+          <div className="bg-gray-50 rounded-xl border border-gray-100">
+            <div className="flex items-center gap-4">
+              <div className="px-3 mt-4">
+                <p className="text-sm font-semibold text-gray-900">
+                  {client.name}
                 </p>
-                <p className="text-sm font-semibold text-gray-900">{value}</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {client.phone ?? "—"}
+                  {client.email && (
+                    <>
+                      <span className="mx-2">•</span>
+                      {client.email}
+                    </>
+                  )}
+                </p>
               </div>
-            ))}
+            </div>
+            {/* Info Grid */}
+            <div className="grid grid-cols-3 gap-5 p-4">
+              {fields.map(({ label, value }) => (
+                <div key={label}>
+                  <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wide mb-1">
+                    {label}
+                  </p>
+                  <p className="text-sm font-semibold text-gray-900">
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Total Amount banner */}
-          <div className="flex items-center justify-between rounded-lg bg-[#18349B] px-4 py-3">
-            <span className="text-sm font-medium text-white">Total Amount Paid Till Now</span>
-            <span className="text-sm font-bold text-white">
+          {/* Amount Banner */}
+          <div className="flex items-center justify-between rounded-xl bg-[#18349B] px-5 py-4 shadow-md">
+            <span className="text-sm font-medium text-white">
+              Total Amount Paid
+            </span>
+            <span className="text-base font-bold text-white">
               Rs {client.amount.toLocaleString()}
             </span>
           </div>
+
         </div>
       </DialogContent>
     </Dialog>
