@@ -2,6 +2,7 @@
 
 import { Bell, User, Settings, Lock, LogOut } from "lucide-react"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -13,6 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
+import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -51,6 +53,7 @@ function getHeaderTitle(pathname: string) {
 
 export default function SuperAdminHeader() {
   const pathname = usePathname()
+  const [profileOpen, setProfileOpen] = useState(false)
   // const headerTitle = getHeaderTitle(pathname)
 
   return (
@@ -82,7 +85,10 @@ export default function SuperAdminHeader() {
           </DropdownMenuTrigger>
 
           <DropdownMenuContent align="end" className="w-48 rounded-l mt-0.5">
-            <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
+            <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setProfileOpen(true)}
+            >
               <User className="w-4 h-4" />
               Profile
             </DropdownMenuItem>
@@ -99,16 +105,18 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuSeparator />
 
-<DropdownMenuItem
-  className="flex items-center gap-2 cursor-pointer 
+            <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer 
              bg-red-500 text-white 
              hover:bg-red-500 focus:bg-red-500 rounded-l"
->
-  <LogOut className="w-4 h-4" />
-  Logout
-</DropdownMenuItem>
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+
+        <ProfileSettingModal open={profileOpen} setOpen={setProfileOpen} />
       </div>
     </header>
   )
