@@ -114,7 +114,7 @@ export default function TestimonialAddModal({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-h-[90vh] overflow-y-auto gap-0 p-0 sm:max-w-4xl [&>button:last-child]:hidden">
+			<DialogContent className="max-h-[85vh] overflow-y-auto gap-0 p-0 sm:max-w-4xl [&>button:last-child]:hidden">
 				<DialogHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
 					<DialogTitle className="text-2xl font-semibold text-foreground">
 						{modalTitle}
@@ -130,7 +130,7 @@ export default function TestimonialAddModal({
 					</button>
 				</DialogHeader>
 
-				<div className="space-y-6 px-6 py-5">
+				<div className="space-y-5 px-6 py-5">
 					<div>
 						<Label htmlFor="guest-name" className="mb-2 block text-base font-medium text-foreground">
 							Guest Name
@@ -160,7 +160,7 @@ export default function TestimonialAddModal({
 								value={testimonialText}
 								onChange={setTestimonialText}
 								placeholder="e.g. In 20 years of reviewing luxury hotels worldwide, this property remains my gold standard..."
-								minHeight={160}
+								minHeight={130}
 								className="mb-0!"
 							/>
 						)}
@@ -185,7 +185,7 @@ export default function TestimonialAddModal({
 								<img
 									src={guestPhoto}
 									alt="Guest photo"
-									className="h-44 w-full object-cover"
+									className="h-32 w-full object-cover"
 								/>
 								{!isReadOnly && (
 									<button
@@ -203,7 +203,7 @@ export default function TestimonialAddModal({
 								type="button"
 								onClick={() => fileInputRef.current?.click()}
 								disabled={isReadOnly}
-								className="flex h-32 w-full flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 px-4 text-center transition-colors hover:bg-muted/30 disabled:cursor-not-allowed disabled:opacity-70"
+								className="flex h-24 w-full flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 px-4 text-center transition-colors hover:bg-muted/30 disabled:cursor-not-allowed disabled:opacity-70"
 							>
 								<Upload className="mb-2 h-6 w-6 text-muted-foreground" />
 								<span className="text-sm text-foreground">Click or drag and drop to upload a file</span>
