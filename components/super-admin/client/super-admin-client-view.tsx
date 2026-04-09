@@ -60,7 +60,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
 
         {/* Body */}
         <div className="px-5 py-5 space-y-5">
-          <div className="bg-gray-50 rounded-xl border border-gray-100">
+          <div className="bg-gray-50 rounded-sm border border-gray-100">
             <div className="flex items-center gap-4">
               <div className="px-3 mt-4">
                 <p className="text-sm font-semibold text-gray-900">
@@ -93,11 +93,11 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
           </div>
 
           {/* Amount Banner */}
-          <div className="flex items-center justify-between rounded-xl bg-[#18349B] px-5 py-4 shadow-md">
+          <div className="flex items-center justify-between rounded-sm bg-[#18349B] px-4 py-3 shadow-md">
             <span className="text-sm font-medium text-white">
               Total Amount Paid
             </span>
-            <span className="text-base font-bold text-white">
+            <span className="text-base font-medium text-white">
               Rs {client.amount.toLocaleString()}
             </span>
           </div>
