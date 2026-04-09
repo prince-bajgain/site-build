@@ -26,7 +26,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-6 sm:p-8 gap-0 bg-[#F5F5F5] shadow-l rounded-sm">
+      <DialogContent className="sm:max-w-[500px] p-6 sm:p-8 gap-0 bg-[#F5F5F5] shadow-l rounded-sm">
         <DialogHeader className="mb-6 space-y-2 text-left">
           <DialogTitle className="text-[22px] font-bold text-gray-900 leading-tight">
             Forgot your password?
