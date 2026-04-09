@@ -41,7 +41,7 @@ export default function GuestTestimonialsSection({
     }
 
     useEffect(() => {
-        if (typeof openAddModalSignal === "number") {
+        if (typeof openAddModalSignal === "number" && openAddModalSignal > 0) {
             setModalMode("add")
             setSelectedTestimonial(null)
             setModalOpen(true)
