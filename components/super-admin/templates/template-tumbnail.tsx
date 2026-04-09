@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { TemplatePreviewNavbar } from "./template-navbar"
 
 export function TemplateThumbnail({
   src,
@@ -9,9 +8,7 @@ export function TemplateThumbnail({
   name: string
 }) {
   return (
-    <div className="w-full rounded-sm overflow-hidden bg-gray-900">
-      {/* Navbar */}
-      <TemplatePreviewNavbar />
+    <div className="w-full rounded-none overflow-hidden bg-gray-900">
 
       {/* Image  */}
       <div className="relative w-full aspect-[16/9]">
@@ -19,7 +16,7 @@ export function TemplateThumbnail({
           src={src}
           alt={name}
           fill
-          className="object-cover"
+          className="object-cover rounded-none"
         />
       </div>
 

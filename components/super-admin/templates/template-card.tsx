@@ -43,8 +43,8 @@ export function TemplateCard({
                 <button
                     onClick={() => onToggleVisible(template.id)}
                     className={`flex-1 h-9 rounded-sm border text-sm flex items-center justify-center gap-1.5 transition-colors ${template.visible
-                            ? "bg-blue-50/50 text-blue-600 border-blue-200 hover:bg-blue-50"
-                            : "bg-gray-50/50 text-gray-500 border-gray-200 hover:bg-gray-50"
+                            ? "bg-[#F5F5F5] text-[#101828] border-[#F5F5F5] hover:bg-[#F5F5F5]"
+                            : "bg-[#F5F5F5] text-[#101828] border-[#F5F5F5] hover:bg-[#F5F5F5]"
                         }`}
                 >
                     <Eye className="size-4" />
