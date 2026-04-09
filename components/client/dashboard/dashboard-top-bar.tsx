@@ -6,7 +6,7 @@ type DashboardTopBarProps = {
   userName?: string
 }
 
-export function DashboardTopBar({ userName = "User Name" }: DashboardTopBarProps) {
+export function DashboardTopBar({ userName = "Pramesh Katuwal" }: DashboardTopBarProps) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <h1 className="text-xl font-semibold text-foreground">Good Morning, {userName}</h1>

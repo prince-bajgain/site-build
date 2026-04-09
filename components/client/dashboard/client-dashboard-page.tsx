@@ -12,7 +12,7 @@ import { RoomBookingsPanel } from "./room-bookings-panel"
 export function ClientDashboardPageContent() {
   return (
     <section className="space-y-4">
-      <DashboardTopBar userName="User Name" />
+      <DashboardTopBar userName="Pramesh Katuwal" />
       <KpiStatCards metrics={dashboardMetrics} />
       <QuickActionsPanel actions={quickActions} />
       <RoomBookingsPanel rows={roomBookingRows} />
