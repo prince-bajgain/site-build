@@ -22,7 +22,7 @@ export function ChartHeader({ title }: { title: string }) {
             </div>
             <div className="flex items-center gap-2">
                 <Select value={dateRange} onValueChange={setDateRange}>
-                    <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-none shadow-none focus:ring-0">
+                    <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-sm shadow-none focus:ring-0">
                         <Calendar className="size-4 text-gray-400 shrink-0" />
                         <SelectValue />
                     </SelectTrigger>
@@ -34,7 +34,7 @@ export function ChartHeader({ title }: { title: string }) {
                     </SelectContent>
                 </Select>
 
-                <Button className="h-9 px-3 text-sm bg-[#2D4BB3] hover:bg-[#1f3a8a] text-white rounded-none border-0 shadow-none flex items-center gap-2">
+                <Button className="h-9 px-3 text-sm bg-[#2D4BB3] hover:bg-[#1f3a8a] text-white rounded-sm border-0 shadow-none flex items-center gap-2">
                     <Download className="size-4" />
                     Export
                 </Button>

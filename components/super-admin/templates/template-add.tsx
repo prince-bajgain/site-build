@@ -166,7 +166,7 @@ export function AddTemplateDialog({ open, onClose, onAdd }: AddTemplateDialogPro
 
             {previewImage ? (
               /* ── Uploaded preview ── */
-              <div className="relative rounded-lg overflow-hidden border border-gray-200 aspect-video">
+              <div className="relative rounded-sm overflow-hidden border border-gray-200 aspect-video">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewImage}
@@ -187,13 +187,13 @@ export function AddTemplateDialog({ open, onClose, onAdd }: AddTemplateDialogPro
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
-                className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed transition-colors cursor-pointer py-8
+                className={`flex flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed transition-colors cursor-pointer py-8
                   ${isDragging
                     ? "border-blue-400 bg-blue-50/60"
                     : "border-gray-200 bg-gray-50/50 hover:border-gray-300 hover:bg-gray-50"
                   }`}
               >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-gray-100">
+                <div className="flex size-10 items-center justify-center rounded-sm bg-gray-100">
                   <ImageIcon className="size-5 text-gray-400" />
                 </div>
                 <div className="text-center">

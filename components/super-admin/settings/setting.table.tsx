@@ -28,7 +28,7 @@ const roles = [
 
 export function SettingTable() {
   return (
-    <div className="rounded-l border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
 
       <Table>
         <TableHeader className="bg-gray-50/60">

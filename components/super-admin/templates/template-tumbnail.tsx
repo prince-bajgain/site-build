@@ -9,7 +9,7 @@ export function TemplateThumbnail({
   name: string
 }) {
   return (
-    <div className="w-full rounded-l overflow-hidden bg-gray-900">
+    <div className="w-full rounded-sm overflow-hidden bg-gray-900">
       {/* Navbar */}
       <TemplatePreviewNavbar />
 

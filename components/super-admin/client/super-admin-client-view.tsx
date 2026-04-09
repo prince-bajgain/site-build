@@ -39,7 +39,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] p-0 gap-0 rounded-l overflow-hidden shadow-xl [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[500px] p-0 gap-0 rounded-sm overflow-hidden shadow-xl [&>button:last-child]:hidden">
 
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-5 py-3 border-b border-gray-100">

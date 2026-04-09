@@ -85,7 +85,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-[#F5F5F5] rounded-none">
+      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-[#F5F5F5] rounded-sm">
 
         <DialogHeader className="p-6 pb-2">
           <DialogTitle className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">
@@ -115,7 +115,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
               <Button
                 size="sm"
                 onClick={handleUploadClick}
-                className="h-7 text-xs bg-[#18349B] hover:bg-[#122a7a] text-white px-5 rounded-none mt-1 cursor-pointer"
+                className="h-7 text-xs bg-[#18349B] hover:bg-[#122a7a] text-white px-5 rounded-sm mt-1 cursor-pointer"
               >
                 Upload
               </Button>
@@ -167,7 +167,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <Button
             variant="outline"
             onClick={handleDiscard}
-            className="rounded-none"
+            className="rounded-sm"
           >
             Discard Changes
           </Button>
@@ -175,7 +175,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <Button
             onClick={handleSave}
             disabled={!hasChanges || !isValid}
-            className="bg-[#18349B] hover:bg-[#122a7a] text-white rounded-none disabled:opacity-50"
+            className="bg-[#18349B] hover:bg-[#122a7a] text-white rounded-sm disabled:opacity-50"
           >
             Save Changes
           </Button>

@@ -88,7 +88,7 @@ export default function StaffPage() {
       </div>
 
       {/* Card */}
-      <div className="rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
+      <div className="rounded-sm mx-auto bg-white border border-gray-200 shadow-sm">
 
         {/* Top Bar */}
         <div className="flex justify-between items-center px-5 py-2 border-none">

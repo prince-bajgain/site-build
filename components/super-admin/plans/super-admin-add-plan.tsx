@@ -67,7 +67,7 @@ export function AddPlanDialog({ open, onClose, onAdd }: AddPlanDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[440px] p-0 gap-0 rounded-none overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[440px] h-[570px] p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <DialogTitle className="text-[17px] font-bold text-gray-900">
@@ -129,7 +129,7 @@ export function AddPlanDialog({ open, onClose, onAdd }: AddPlanDialogProps) {
               {features.map((feature, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2"
+                  className="flex items-center gap-2 rounded-sm border border-gray-200 bg-white px-3 py-2"
                 >
                   <GripVertical className="size-4 shrink-0 text-gray-300 cursor-grab" />
                   <Input
@@ -154,7 +154,7 @@ export function AddPlanDialog({ open, onClose, onAdd }: AddPlanDialogProps) {
             <button
               type="button"
               onClick={addFeature}
-              className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 py-2.5 text-sm font-medium text-blue-600 hover:border-blue-400 hover:bg-blue-50/50 transition-colors"
+              className="w-full flex items-center justify-center gap-2 rounded-sm border border-dashed border-gray-300 py-2.5 text-sm font-medium text-blue-600 hover:border-blue-400 hover:bg-blue-50/50 transition-colors"
             >
               <Plus className="size-4" />
               Add New Feature

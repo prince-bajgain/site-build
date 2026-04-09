@@ -26,7 +26,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-6 sm:p-8 gap-0 bg-[#F5F5F5] shadow-l rounded-none">
+      <DialogContent className="sm:max-w-[440px] p-6 sm:p-8 gap-0 bg-[#F5F5F5] shadow-l rounded-sm">
         <DialogHeader className="mb-6 space-y-2 text-left">
           <DialogTitle className="text-[22px] font-bold text-gray-900 leading-tight">
             Forgot your password?
@@ -56,7 +56,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
             <Button
               variant="outline"
               onClick={() => setOpen(false)}
-              className="h-11 w-[100px]  font-medium border border-gray-200 text-gray-700 rounded-none"
+              className="h-11 w-[100px]  font-medium border border-gray-200 text-gray-700 rounded-sm"
             >
               Back
             </Button>
@@ -64,7 +64,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
             <Button
               onClick={handleContinue}
               disabled={!email}
-              className="h-11 w-[100px]  bg-[#18349B] hover:bg-[#122a7a] text-white font-medium rounded-none disabled:opacity-50"
+              className="h-11 w-[100px]  bg-[#18349B] hover:bg-[#122a7a] text-white font-medium rounded-sm disabled:opacity-50"
             >
               Continue
             </Button>

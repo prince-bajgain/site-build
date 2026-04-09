@@ -39,7 +39,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
 
     return (
         <div className="min-h-screen ">
-            <div className="max-w-[1440px] rounded-l bg-white shadow-sm overflow-hidden">
+            <div className="max-w-[1440px] rounded-sm bg-white shadow-sm overflow-hidden">
                 <div >
                     <Table className="w-full">
                         <TableHeader className="bg-[#FAFAFA]">

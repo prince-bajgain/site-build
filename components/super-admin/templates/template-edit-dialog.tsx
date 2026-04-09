@@ -59,7 +59,7 @@ export function TemplateEditDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       
       {/* Scrollable Dialog */}
-      <DialogContent className="sm:max-w-[520px] rounded-none h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
+      <DialogContent className="sm:max-w-[520px] rounded-sm h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
 
         {/* Header */}
         <DialogHeader className="px-6 pt-5 pb-4 border-l ">
@@ -119,7 +119,7 @@ export function TemplateEditDialog({
             />
 
             {previewImage ? (
-              <div className="relative border rounded-l overflow-hidden aspect-video">
+              <div className="relative border rounded-sm overflow-hidden aspect-video">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewImage}
@@ -139,7 +139,7 @@ export function TemplateEditDialog({
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="flex flex-col items-center justify-center border-2 border-dashed rounded-lg py-6 cursor-pointer hover:bg-gray-50"
+                className="flex flex-col items-center justify-center border-2 border-dashed rounded-sm py-6 cursor-pointer hover:bg-gray-50"
               >
                 <ImageIcon className="size-6 text-gray-400" />
                 <p className="text-sm text-gray-500">

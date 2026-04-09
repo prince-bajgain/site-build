@@ -71,7 +71,7 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[620px] p-0 gap-0 rounded-none overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[620px] p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <DialogTitle className="text-[17px] font-bold text-gray-900">

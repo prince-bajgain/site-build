@@ -68,7 +68,7 @@ export default function SuperAdminHeader() {
         {/* Dropdown Start */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-l">
+            <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-sm">
               <Avatar size="sm">
                 <AvatarFallback className="bg-[#18349B] text-white font-semibold">
                   P
@@ -86,7 +86,7 @@ export default function SuperAdminHeader() {
             </div>
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent align="end" className="w-48 rounded-l mt-0.5">
+          <DropdownMenuContent align="end" className="w-48 rounded-sm mt-0.5">
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => setProfileOpen(true)}
@@ -113,7 +113,7 @@ export default function SuperAdminHeader() {
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer 
              bg-red-500 text-white 
-             hover:bg-red-500 focus:bg-red-500 rounded-l"
+             hover:bg-red-500 focus:bg-red-500 rounded-sm"
             >
               <LogOut className="w-4 h-4" />
               Logout

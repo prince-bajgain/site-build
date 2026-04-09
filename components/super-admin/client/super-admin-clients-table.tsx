@@ -98,7 +98,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
               <Input
                 placeholder="Search Client by Client ID or Name"
-                className="pl-10 bg-white border border-gray-200 h-9 text-sm rounded-none"
+                className="pl-10 bg-white border border-gray-200 h-9 text-sm rounded-sm"
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1) }}
               />
@@ -106,7 +106,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
 
             <div className="flex items-center gap-2 flex-wrap">
               <Select value={selectedCategory} onValueChange={(val) => { setSelectedCategory(val); setCurrentPage(1) }}>
-                <SelectTrigger className="h-9 border border-gray-200 text-sm w-[200px] px-3 rounded-none">
+                <SelectTrigger className="h-9 border border-gray-200 text-sm w-[200px] px-3 rounded-sm">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,7 +118,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
               </Select>
 
               <Select defaultValue="today">
-                <SelectTrigger className="h-9 flex items-center gap-2 border border-gray-200 text-sm px-3 w-[130px] rounded-none">
+                <SelectTrigger className="h-9 flex items-center gap-2 border border-gray-200 text-sm px-3 w-[130px] rounded-sm">
                   <Calendar className="size-4 text-gray-500" />
                   <SelectValue />
                 </SelectTrigger>
@@ -132,7 +132,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
 
               <Button
                 onClick={handleExport}
-                className="h-9 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white text-sm rounded-none"
+                className="h-9 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white text-sm rounded-sm"
               >
                 <Download className="size-4 mr-1" />
                 Export

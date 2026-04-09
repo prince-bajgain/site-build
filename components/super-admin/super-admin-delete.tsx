@@ -24,7 +24,7 @@ export function ConfirmDeleteDialog({
 }: ConfirmDeleteDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent overlayClassName="backdrop-blur-none" className="sm:max-w-[420px] rounded-none p-0 gap-0 bg-[#FDFDFD] overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent overlayClassName="backdrop-blur-none" className="sm:max-w-[420px] rounded-sm p-0 gap-0 bg-[#FDFDFD] overflow-hidden [&>button:last-child]:hidden">
 
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-3">
@@ -57,14 +57,14 @@ export function ConfirmDeleteDialog({
         <div className="flex justify-end gap-3 px-6 pb-5">
           <Button
             variant="outline"
-            className="h-9 px-5 text-sm rounded-none font-medium border-gray-300 text-gray-700 hover:bg-gray-50"
+            className="h-9 px-5 text-sm rounded-sm font-medium border-gray-300 text-gray-700 hover:bg-gray-50"
             onClick={onClose}
           >
             No, Cancel
           </Button>
 
           <Button
-            className="h-9 px-5 text-sm rounded-none font-medium bg-red-600 hover:bg-red-700 text-white"
+            className="h-9 px-5 text-sm rounded-sm font-medium bg-red-600 hover:bg-red-700 text-white"
             onClick={() => {
               onConfirm()
               onClose()
