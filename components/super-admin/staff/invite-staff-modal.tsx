@@ -89,7 +89,9 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="Owner">Owner</SelectItem>
+                <SelectItem value="Manager">Manager</SelectItem>
                 <SelectItem value="Developer">Developer</SelectItem>
+                <SelectItem value="Support Technician">Support Technician</SelectItem>
               </SelectContent>
             </Select>
           </div>

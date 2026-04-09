@@ -18,17 +18,18 @@ export function StatusBadge({ status }: { status: string }) {
 
 
 const roleColor = {
-  Admin: "bg-blue-50 text-blue-600 border-blue-100",
-  Staff: "bg-green-50 text-green-600 border-green-100",
+  Owner: "bg-purple-50 text-purple-600 border-purple-100",
   Manager: "bg-red-50 text-red-600 border-red-100",
-  badge: "bg-[#F4F6FA] text-[#101828] border-gray-100 rounded-none h-6",
+  Developer: "bg-blue-50 text-blue-600 border-blue-100",
+  "Support Technician": "bg-green-50 text-green-600 border-green-100",
+  Badge: "bg-[#F4F6FA] text-[#101828] border-gray-100 rounded-none h-6",
 };
 
 export function RoleBadge({ status }: { status: string }) {
-  const colorClass = statusColor[status as keyof typeof statusColor] || "bg-gray-50 text-gray-600 border-gray-100 rounded-none h-6";
+  const colorClass = roleColor[status as keyof typeof roleColor] || "bg-gray-50 text-gray-600 border-gray-100 rounded-none h-6";
 
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${colorClass} rounded-none h-6`}>
+    <span className={`inline-flex items-center rounded-none border px-2.5 py-0.5 text-xs font-medium ${colorClass}`}>
       {status}
     </span>
   );

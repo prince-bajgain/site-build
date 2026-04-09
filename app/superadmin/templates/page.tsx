@@ -69,7 +69,7 @@ export default function TemplatesPage() {
 
         {/*  OPEN DIALOG */}
         <Button
-          className="gap-2 px-5 h-10"
+          className="gap-2 px-5 h-10 rounded-sm"
           onClick={() => setAddDialogOpen(true)}
         >
           <Plus className="size-4" />
