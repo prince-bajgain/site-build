@@ -74,8 +74,8 @@ export default function TestimonialsTable({
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
-                                <Avatar className="size-10 border-0 bg-[#2847b4] text-white after:border-0">
-                                    <AvatarFallback className="bg-[#2847b4] text-sm font-medium text-white">
+                                <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
+                                    <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
                                         {getGuestInitials(testimonial.guestName)}
                                     </AvatarFallback>
                                 </Avatar>

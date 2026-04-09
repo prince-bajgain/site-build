@@ -34,7 +34,7 @@ const CustomGoogleButton = () => {
     <button
       onClick={redirectToGoogle}
       type="button"
-      className="w-full flex items-center bg-inputfield justify-center gap-3 border border-borderfield py-3 px-4 hover:bg-gray-50 transition-colors cursor-pointer font-medium"
+      className="flex w-full cursor-pointer items-center justify-center gap-3 border border-borderfield bg-inputfield px-4 py-3 font-medium transition-colors hover:bg-neutral-3"
 
     >
       <Image
@@ -44,7 +44,7 @@ const CustomGoogleButton = () => {
         height={20}
         className="object-contain"
       />
-      <span className="text-gray-700">Continue with Google</span>
+      <span className="text-neutral-9">Continue with Google</span>
     </button>
   );
 };

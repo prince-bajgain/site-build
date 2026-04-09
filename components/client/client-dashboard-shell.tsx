@@ -14,7 +14,7 @@ export default function ClientDashboardShell({ children }: ClientDashboardShellP
     <TooltipProvider>
       <SidebarProvider defaultOpen>
         <ClientSidebar />
-        <SidebarInset className="min-h-svh bg-[#f5f7fb]">
+        <SidebarInset className="min-h-svh bg-neutral-3">
           <ClientHeader />
           <main className="flex-1 p-4 sm:p-6">{children}</main>
         </SidebarInset>

@@ -18,7 +18,7 @@ export default function BackButton() {
     <button
       onClick={handleBack}
       type="button"
-      className="fixed top-4 left-4 z-20 flex items-center gap-2 shadow-borderfield shadow-sm bg-white px-2 py-1 text-sm font-medium text-black transition-colors hover:bg-gray-100"
+      className="fixed left-4 top-4 z-20 flex items-center gap-2 bg-background px-2 py-1 text-sm font-medium text-neutral-11 shadow-borderfield shadow-sm transition-colors hover:bg-neutral-3"
       aria-label="Go back"
     >
         <ChevronLeft className="w-4 h-4" />

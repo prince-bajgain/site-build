@@ -46,30 +46,30 @@ const ForgotForm = () => {
 
             {/* Email Field */}
             <div className="mb-4">
-                <label className="block text-sm font-medium text-[#414651] mb-2">
+                <label className="mb-2 block text-sm font-medium text-neutral-9">
                     Email Address
                 </label>
                 <input
                     {...register("email")}
                     type="email"
                     placeholder="Enter your email address"
-                    className={`w-full border ${errors.email ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    className={`w-full border ${errors.email ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
                 />
                 {errors.email && (
-                    <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+                    <p className="mt-1 text-xs text-danger-7">{errors.email.message}</p>
                 )}
             </div>
 
             <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-primary text-white py-3 font-semibold hover:bg-[#1e3a8a]/90 transition-all mb-4 disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.98]"
+                className="mb-4 w-full bg-secondary-4 py-3 font-semibold text-white transition-all hover:bg-secondary-5 disabled:cursor-not-allowed disabled:opacity-70 active:scale-[0.98]"
             >
                 {loading ? "Sending reset link..." : forgotData.buttonValue}
             </button>
 
             {error && (
-                <p className="text-sm text-red-600 -mt-2 mb-2">{error}</p>
+                <p className="-mt-2 mb-2 text-sm text-danger-7">{error}</p>
             )}
            
 

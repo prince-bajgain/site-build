@@ -126,13 +126,13 @@ export function genericEditorRichTextEditor({
   return (
     <div className={cn("mb-6", className)}>
       {label && (
-        <Label className="mb-2 block text-xs font-semibold uppercase text-gray-700">
+        <Label className="mb-2 block text-xs font-semibold uppercase text-neutral-9">
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger-6">*</span>}
         </Label>
       )}
       <div
-        className={cn("rounded-lg border bg-white", error && "border-red-500")}
+        className={cn("rounded-lg border bg-background", error && "border-danger-6")}
       >
         <GenericEditor
            getSunEditorInstance={(instance: any) => {
@@ -198,7 +198,7 @@ export function genericEditorRichTextEditor({
           }}
         />
       </div>
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-xs text-danger-7">{error}</p>}
     </div>
   );
 }

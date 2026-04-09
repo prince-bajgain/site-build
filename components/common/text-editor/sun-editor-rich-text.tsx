@@ -137,15 +137,15 @@ export function SunEditorRichTextEditor({
   return (
     <div className={cn("mb-6", className)}>
       {label && (
-        <Label className="mb-2 block text-xs font-semibold uppercase text-gray-700">
+        <Label className="mb-2 block text-xs font-semibold uppercase text-neutral-9">
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger-6">*</span>}
         </Label>
       )}
       <div
         className={cn(
           "overflow-hidden rounded-lg border",
-          error ? "border-red-500" : "border-border"
+          error ? "border-danger-6" : "border-border"
         )}
       >
         <RichTextToolbar
@@ -185,7 +185,7 @@ export function SunEditorRichTextEditor({
           }}
           className={cn(
             "w-full overflow-auto p-4 font-sans text-base outline-none focus:outline-none whitespace-pre-wrap wrap-anywhere",
-            "bg-white prose prose-sm max-w-none",
+            "bg-background prose prose-sm max-w-none",
             "[&_h1]:text-3xl [&_h1]:font-bold [&_h1]:my-3",
             "[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:my-2",
             "[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:my-2",
@@ -194,15 +194,15 @@ export function SunEditorRichTextEditor({
             "[&_h6]:text-sm [&_h6]:font-semibold [&_h6]:my-1",
             "[&_ul]:list-disc [&_ul]:ml-6 [&_li]:my-1",
             "[&_ol]:list-decimal [&_ol]:ml-6 [&_ol>li]:my-1",
-            "[&_pre]:bg-gray-100 [&_pre]:p-3 [&_pre]:rounded [&_pre]:overflow-x-auto",
-            "[&_a]:text-blue-600 [&_a]:underline [&_a:hover]:text-blue-800",
+            "[&_pre]:bg-neutral-3 [&_pre]:p-3 [&_pre]:rounded [&_pre]:overflow-x-auto",
+            "[&_a]:text-primary-6 [&_a]:underline [&_a:hover]:text-primary-8",
             "[&_strong]:font-bold",
             "[&_em]:italic"
           )}
           data-placeholder={placeholder}
         />
       </div>
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-xs text-danger-7">{error}</p>}
     </div>
   );
 }

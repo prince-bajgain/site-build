@@ -10,7 +10,7 @@ export default function HeroSection() {
             <input
               type="text"
               placeholder="Enter section title"
-              className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
             />
           </div>
           <div>
@@ -20,7 +20,7 @@ export default function HeroSection() {
             <input
               type="text"
               placeholder="Enter section sub-title"
-              className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
             />
           </div>
           <div>

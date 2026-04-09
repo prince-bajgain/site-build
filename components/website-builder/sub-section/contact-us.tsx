@@ -9,7 +9,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter phone number 1"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
             <div>
@@ -19,7 +19,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter phone number 2"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function ContactSection(){
               <input
                 type="email"
                 placeholder="Enter email address 1"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
             <div>
@@ -42,7 +42,7 @@ export default function ContactSection(){
               <input
                 type="email"
                 placeholder="Enter email address 2"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter address"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
             <div>
@@ -65,7 +65,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter address"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter facebook link"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
             <div>
@@ -88,7 +88,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter Instagram link"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter Tiktok link"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
             <div>
@@ -111,7 +111,7 @@ export default function ContactSection(){
               <input
                 type="text"
                 placeholder="Enter Whatsapp link"
-                className="w-full px-3 py-2 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
               />
             </div>
           </div>

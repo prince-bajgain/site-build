@@ -38,7 +38,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="size-8 border-gray-200 rounded-none"
+        className="size-8 rounded-none border-neutral-4"
         onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
         disabled={currentPage === 1}
       >
@@ -51,7 +51,7 @@ export default function Pagination({
           return (
             <span
               key={`ellipsis-${index}`}
-              className="flex size-8 items-center justify-center rounded-none border border-gray-200 bg-background text-sm text-gray-500"
+              className="flex size-8 items-center justify-center rounded-none border border-neutral-4 bg-background text-sm text-neutral-7"
             >
               ...
             </span>
@@ -67,8 +67,8 @@ export default function Pagination({
             size="icon"
             className={`size-8 rounded-none text-sm font-medium ${
               isActive
-                ? "border-[#18349B] bg-[#18349B] text-white hover:bg-[#18349B]"
-                : "border-gray-200 text-gray-600"
+                ? "border-primary-6 bg-primary-6 text-white hover:bg-primary-6"
+                : "border-neutral-4 text-neutral-8"
             }`}
             onClick={() => onPageChange(item)}
           >
@@ -81,7 +81,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="size-8 border-gray-200 rounded-none"
+        className="size-8 rounded-none border-neutral-4"
         onClick={() =>
           onPageChange(Math.min(currentPage + 1, totalPages))
         }

@@ -63,7 +63,7 @@ const ToolButton = ({
     size="sm"
     className={cn(
       "h-8 w-8 p-0 rounded-md transition-colors",
-      isSelected ? "bg-gray-300 text-gray-900 hover:bg-gray-400" : "hover:bg-gray-200",
+      isSelected ? "bg-neutral-4 text-neutral-11 hover:bg-neutral-5" : "hover:bg-neutral-3",
       className
     )}
     onClick={onClick}
@@ -89,8 +89,8 @@ const HeadingButton = ({
     className={cn(
       "h-8 px-2 py-0 text-xs font-bold rounded-full transition-colors",
       isSelected
-        ? "bg-gray-300 text-gray-900 hover:bg-gray-400"
-        : "hover:bg-gray-200"
+        ? "bg-neutral-4 text-neutral-11 hover:bg-neutral-5"
+        : "hover:bg-neutral-3"
     )}
     onClick={onClick}
     title={`Heading ${level}`}
@@ -148,7 +148,7 @@ export function RichTextToolbar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-1 border-b border-border bg-gray-50 p-2",
+        "flex flex-wrap items-center gap-1 border-b border-border bg-neutral-2 p-2",
         className
       )}
     >

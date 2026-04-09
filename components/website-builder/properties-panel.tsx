@@ -48,14 +48,14 @@ export default function PropertiesPanel({
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
             {isRoomsSection ? (
-              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+              <button className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
                 <Plus className="h-4 w-4" />
                 Add More Room
               </button>
             ) : isAwardsSection ? (
               <button
                 onClick={() => setIsAwardModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
               >
                 <Plus className="h-4 w-4" />
                 Add New Award
@@ -63,13 +63,13 @@ export default function PropertiesPanel({
             ) : isTestimonialsSection ? (
               <button
                 onClick={() => setOpenTestimonialsSignal((prev) => prev + 1)}
-                className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
               >
                 <Plus className="h-4 w-4" />
                 Add New Testimonials
               </button>
             ) : (
-              <button className="bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-blue-800 transition-colors">
+              <button className="bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
                 Save Changes
               </button>
             )}

@@ -67,14 +67,14 @@ export default function SectionList({
               onClick={() => onSectionSelect(section)}
               className={`flex items-center gap-2 rounded-md border p-3 transition-colors group cursor-move ${
                 selectedSectionId === section.id
-                  ? 'border-blue-700 bg-blue-800 text-white'
+                  ? 'border-primary-7 bg-primary-8 text-white'
                   : 'border-border bg-background/80 hover:bg-background'
               }`}
             >
               <GripVertical
                 className={`w-4 h-4 ${
                   selectedSectionId === section.id
-                    ? 'text-blue-200'
+                    ? 'text-primary-2'
                     : 'text-muted-foreground'
                 }`}
               />
@@ -93,7 +93,7 @@ export default function SectionList({
               <Eye
                 className={`w-4 h-4 ${
                   selectedSectionId === section.id
-                    ? 'text-blue-200'
+                    ? 'text-primary-2'
                     : 'text-muted-foreground'
                 }`}
               />
@@ -112,7 +112,7 @@ export default function SectionList({
                 <Trash2
                   className={`w-4 h-4 ${
                     selectedSectionId === section.id
-                      ? 'text-blue-200'
+                      ? 'text-primary-2'
                       : 'text-destructive'
                   }`}
                 />
@@ -123,7 +123,7 @@ export default function SectionList({
 
         <button
           onClick={onAddSection}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-blue-300 bg-background/60 p-3 text-sm font-medium text-blue-700 transition-colors hover:border-blue-500 hover:bg-background/80 hover:text-blue-800"
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-primary-3 bg-background/60 p-3 text-sm font-medium text-primary-7 transition-colors hover:border-primary-5 hover:bg-background/80 hover:text-primary-8"
         >
           <Plus className="h-4 w-4" />
           Add New Section

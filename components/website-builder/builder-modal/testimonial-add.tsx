@@ -226,7 +226,7 @@ export default function TestimonialAddModal({
 					{!isReadOnly && (
 						<Button
 							type="button"
-							className="h-10 min-w-32 bg-primary text-base text-white hover:bg-blue-800"
+							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
 							disabled={!guestName.trim() || !testimonialText.trim()}
 						>
