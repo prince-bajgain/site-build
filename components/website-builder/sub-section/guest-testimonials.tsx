@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import TestimonialAddModal from "@/components/website-builder/builder-modal/testimonial-add"
@@ -21,6 +21,7 @@ export default function GuestTestimonialsSection({
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedTestimonial, setSelectedTestimonial] = useState<Testimonial | null>(null)
+    const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
     const itemsPerPage = 6
 
     const totalPages = Math.max(1, Math.ceil(testimonials.length / itemsPerPage))
@@ -41,11 +42,17 @@ export default function GuestTestimonialsSection({
     }
 
     useEffect(() => {
-        if (typeof openAddModalSignal === "number" && openAddModalSignal > 0) {
+        if (
+            typeof openAddModalSignal === "number" &&
+            openAddModalSignal > 0 &&
+            openAddModalSignal !== lastHandledSignalRef.current
+        ) {
             setModalMode("add")
             setSelectedTestimonial(null)
             setModalOpen(true)
         }
+
+        lastHandledSignalRef.current = openAddModalSignal
     }, [openAddModalSignal])
 
     const handleViewDetails = (id: string) => {
