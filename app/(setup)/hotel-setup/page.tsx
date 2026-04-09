@@ -82,16 +82,16 @@ export default function HotelSetupPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-neutral-3 p-6">
+    <div className="flex min-h-svh items-start justify-center bg-neutral-3 p-3 pt-16 sm:min-h-screen sm:items-center sm:p-6 sm:pt-6">
       <div className="w-full max-w-2xl">
           <BackButton/>
 
-        <div className="border border-neutral-4 bg-background p-8 shadow-md">
-          <div className="mb-8">
-            <h1 className="mb-2 text-balance text-3xl font-semibold text-neutral-11">
+        <div className="border border-neutral-4 bg-background p-4 shadow-md sm:p-8">
+          <div className="mb-6 sm:mb-8">
+            <h1 className="mb-2 text-balance text-2xl font-semibold text-neutral-11 sm:text-3xl">
               Tell us about your hotel
             </h1>
-            <p className="text-base text-neutral-8">
+            <p className="text-sm text-neutral-8 sm:text-base">
               This information will be used to personalise your website
             </p>
           </div>
@@ -171,19 +171,19 @@ export default function HotelSetupPage() {
                 </div>
           </div>
 
-          <div className="flex gap-3 justify-end mt-8 pt-6">
+          <div className="mt-8 flex flex-col-reverse justify-end gap-3 pt-6 sm:flex-row">
             <Button
               onClick={handleBack}
               variant="outline"
               disabled={isLoading}
-              className="rounded-sm bg-neutral-4 px-4 py-2 text-neutral-11 hover:bg-neutral-5"
+              className="w-full rounded-sm bg-neutral-4 px-4 py-2 text-neutral-11 hover:bg-neutral-5 sm:w-auto"
             >
               Back
             </Button>
             <Button
               onClick={handleContinue}
               disabled={isLoading}
-              className="rounded-sm bg-secondary-4 px-4 py-2 text-white hover:bg-secondary-5"
+              className="w-full rounded-sm bg-secondary-4 px-4 py-2 text-white hover:bg-secondary-5 sm:w-auto"
             >
               {isLoading ? 'Continuing...' : 'Continue'}
             </Button>

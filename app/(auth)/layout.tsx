@@ -13,11 +13,11 @@ export default function AuthLayout({
   const isWideCardPage = pathname === "/forgot-password" || pathname === "/verify-otp";
 
   return (
-    <main className="h-screen w-full overflow-hidden bg-white px-6 py-10 sm:px-10">
+    <main className="min-h-svh w-full overflow-y-auto bg-white px-4 py-6 sm:h-screen sm:px-10 sm:py-10">
       <BackButton />
-      <div className="flex h-full w-full items-center justify-center">
+      <div className="flex min-h-[calc(100svh-3rem)] w-full items-start justify-center pt-12 sm:h-full sm:min-h-0 sm:items-center sm:pt-0">
         <div
-          className={`w-full bg-white p-0 sm:shadow-sm sm:border-black sm:p-8 ${
+          className={`w-full bg-white p-0 sm:border-black sm:p-8 sm:shadow-sm ${
             isWideCardPage ? "max-w-2xl" : "max-w-md"
           }`}
         >

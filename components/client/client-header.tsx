@@ -59,12 +59,12 @@ export default function ClientHeader() {
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="md:hidden" />
-        <p className="text-sm font-semibold text-foreground sm:text-base">{headerTitle}</p>
+        <p className="truncate text-sm font-semibold text-foreground sm:text-base">{headerTitle}</p>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="ml-3 flex shrink-0 items-center gap-2 sm:gap-3">
         <Button size="icon-sm" variant="ghost" aria-label="Notifications">
           <Bell className="size-4" />
         </Button>

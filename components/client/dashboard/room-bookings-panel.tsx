@@ -85,7 +85,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
         </div>
       </CardHeader>
 
-      <CardContent className="min-h-0 flex-1 overflow-hidden px-0 pb-0">
+      <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
         <Table>
           <TableHeader>
             <TableRow className="border-border/40 hover:bg-transparent">
