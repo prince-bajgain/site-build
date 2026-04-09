@@ -38,9 +38,9 @@ export default function DashboardPage() {
                 <div>
                     <h1 className="text-[22px] font-bold text-[#101828]">Good Morning, Parvesh</h1>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 rounded-md ">
                     <Select value={dateRange} onValueChange={setDateRange}>
-                        <SelectTrigger className="h-9 border border-gray-200 text-sm w-[120px] gap-1.5 px-3">
+                        <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-none shadow-none focus:ring-0">
                             <Calendar className="size-4 text-gray-400 shrink-0" />
                             <SelectValue />
                         </SelectTrigger>
@@ -51,7 +51,7 @@ export default function DashboardPage() {
                             <SelectItem value="year">This Year</SelectItem>
                         </SelectContent>
                     </Select>
-                    <Button className="h-9 px-4 text-sm bg-[#18349B] hover:bg-[#122a7a] gap-2">
+                    <Button className="h-9 px-3 text-sm bg-[#2D4BB3] hover:bg-[#1f3a8a] text-white rounded-none border-0 shadow-none flex items-center gap-2">
                         <Download className="size-4" />
                         Export
                     </Button>
