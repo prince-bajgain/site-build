@@ -27,6 +27,7 @@ export default function PropertiesPanel({
   selectedSection,
 }: PropertiesPanelProps) {
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
+  const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
 
   if (!selectedSection) {
     return (
@@ -60,7 +61,10 @@ export default function PropertiesPanel({
                 Add New Award
               </button>
             ) : isTestimonialsSection ? (
-              <button className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800">
+              <button
+                onClick={() => setOpenTestimonialsSignal((prev) => prev + 1)}
+                className="inline-flex items-center gap-2 bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+              >
                 <Plus className="h-4 w-4" />
                 Add New Testimonials
               </button>
@@ -100,7 +104,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type==='testimonials' && (
-        <GuestTestimonialsSection />
+        <GuestTestimonialsSection openAddModalSignal={openTestimonialsSignal} />
       )}
 
       <AwardAddModal

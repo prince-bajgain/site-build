@@ -2,6 +2,7 @@ export type Testimonial = {
     id: string
     guestName: string
     testimonial: string
+    guestPhoto?: string
     visibleOnSite: boolean
 }
 
