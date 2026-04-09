@@ -15,6 +15,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
+import { ForgotPasswordModal } from "@/components/super-admin/forgot-password-modal"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -54,6 +55,7 @@ function getHeaderTitle(pathname: string) {
 export default function SuperAdminHeader() {
   const pathname = usePathname()
   const [profileOpen, setProfileOpen] = useState(false)
+  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false)
   // const headerTitle = getHeaderTitle(pathname)
 
   return (
@@ -98,9 +100,12 @@ export default function SuperAdminHeader() {
               Settings
             </DropdownMenuItem> */}
 
-            <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
+            <DropdownMenuItem 
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setForgotPasswordOpen(true)}
+            >
               <Lock className="w-4 h-4" />
-              Change Password
+              Password
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
@@ -117,6 +122,7 @@ export default function SuperAdminHeader() {
         </DropdownMenu>
 
         <ProfileSettingModal open={profileOpen} setOpen={setProfileOpen} />
+        <ForgotPasswordModal open={forgotPasswordOpen} setOpen={setForgotPasswordOpen} />
       </div>
     </header>
   )
