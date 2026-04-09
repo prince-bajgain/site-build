@@ -84,7 +84,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               value={form.role}
               onValueChange={(val) => setForm({ ...form, role: val })}
             >
-              <SelectTrigger className="h-11 text-sm text-[#98A2B3]">
+              <SelectTrigger className="h-11 text-sm text-[#344054]">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
               <SelectContent>

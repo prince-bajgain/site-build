@@ -99,6 +99,7 @@ export default function StaffPage() {
             Invite New Staff
           </Button>
         </div>
+        <hr />
 
         {/* Table */}
         <StaffTable
