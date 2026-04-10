@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
-import type { Section } from '@/lib/website-builder/section';
+import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 
 import HeroSection from './sub-section/hero';
 import HeaderSection from './sub-section/header';
+import AboutHeaderSection from './sub-section/about-header';
 import AboutSection from './sub-section/about-us';
 import ContactSection from './sub-section/contact-us';
 import FacilitiesSection from './sub-section/facilties';
@@ -20,10 +21,12 @@ import BenefitAddModal from './builder-modal/benefit-add';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
+  pageType: PageType;
 }
 
 export default function PropertiesPanel({
   selectedSection,
+  pageType,
 }: PropertiesPanelProps) {
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
@@ -84,7 +87,7 @@ export default function PropertiesPanel({
             )}
       </div>
 
-      {selectedSection.type === 'header' && (
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.home && (
         <HeaderSection />
       )}
 
@@ -129,6 +132,10 @@ export default function PropertiesPanel({
         open={isBenefitModalOpen}
         onOpenChange={setIsBenefitModalOpen}
       />
+
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.about && (
+        <AboutHeaderSection />
+      )}
 
     </div>
   );

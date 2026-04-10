@@ -4,16 +4,18 @@ import { useState } from 'react';
 
 import PropertiesPanel from '@/components/website-builder/properties-panel';
 import SectionList from '@/components/website-builder/section-list';
-import type { Section } from '@/lib/website-builder/section';
+import type { PageType, Section } from '@/lib/website-builder/section';
 
 type WebsiteBuilderEditorProps = {
   pageTitle: string;
   initialSections: Section[];
+  pageType: PageType;
 };
 
 export default function WebsiteBuilderEditor({
   pageTitle,
   initialSections,
+  pageType,
 }: WebsiteBuilderEditorProps) {
   const [selectedSection, setSelectedSection] = useState<Section | null>(
     initialSections[0] ?? null
@@ -60,7 +62,7 @@ export default function WebsiteBuilderEditor({
       </div>
 
       <div className="w-full flex-1 overflow-visible border border-border bg-background p-0 sm:mr-[-23]">
-        <PropertiesPanel selectedSection={selectedSection} />
+        <PropertiesPanel selectedSection={selectedSection} pageType={pageType} />
       </div>
     </div>
   );
