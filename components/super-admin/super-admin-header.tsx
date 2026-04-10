@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
-import { ForgotPasswordModal } from "@/components/super-admin/forgot-password-modal"
+import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
