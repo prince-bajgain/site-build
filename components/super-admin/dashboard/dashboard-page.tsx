@@ -51,7 +51,7 @@ export default function DashboardPage() {
                             <SelectItem value="year">This Year</SelectItem>
                         </SelectContent>
                     </Select>
-                    <Button className="h-9 px-3 text-sm bg-[#2D4BB3] hover:bg-[#1f3a8a] text-white rounded-sm border-0 shadow-none flex items-center gap-2">
+                    <Button className="h-9 px-3 text-sm bg-orange text-white rounded-sm border-0 shadow-none flex items-center gap-2">
                         <Download className="size-4" />
                         Export
                     </Button>
