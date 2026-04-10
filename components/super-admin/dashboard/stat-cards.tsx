@@ -22,7 +22,7 @@ export function StatCards({ stats }: StatCardsProps) {
         return (
           <div
             key={stat.label ?? index}
-            className="bg-white rounded-sm border border-gray-100 shadow-sm p-4 flex flex-col gap-3"
+            className="bg-white rounded-sm border border-gray-100 p-4 flex flex-col gap-3"
           >
             <div className="flex items-center gap-2">
               <div
