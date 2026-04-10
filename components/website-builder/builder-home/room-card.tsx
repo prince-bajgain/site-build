@@ -1,4 +1,4 @@
-import { RoomData } from "@/constants/website-builder/room";
+import { RoomData } from "@/lib/website-builder/room";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 
 export default function RoomCard({ room }: { room: RoomData }) {
@@ -37,7 +37,7 @@ export default function RoomCard({ room }: { room: RoomData }) {
                     </button>
                     <button
                         type="button"
-                        className="flex h-9 w-9 items-center justify-center rounded-sm bg-red-500 text-white transition-colors hover:bg-red-600"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm bg-danger-8 text-white transition-colors hover:bg-danger-9"
                         aria-label="Delete room"
                     >
                         <Trash2 className="h-3.5 w-3.5" />

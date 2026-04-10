@@ -26,7 +26,7 @@ export default function WebsiteBuilderLayout({
               Preview
               <Eye className="w-4 h-4" />
             </Button>
-            <Button size="default" className="gap-2 rounded-none bg-primary hover:bg-blue-800 px-6">
+            <Button size="default" className="gap-2 rounded-none bg-secondary-4 px-6 hover:bg-secondary-5">
               Publish
               <Send className="w-4 h-4" />
             </Button>

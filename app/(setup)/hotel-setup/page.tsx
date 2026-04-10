@@ -82,23 +82,23 @@ export default function HotelSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-blue bg-white p-6 flex items-center justify-center">
+    <div className="flex min-h-screen items-center justify-center bg-neutral-3 p-6">
       <div className="w-full max-w-2xl">
           <BackButton/>
 
-        <div className="bg-white shadow-md border border-slate-200 p-8">
+        <div className="border border-neutral-4 bg-background p-8 shadow-md">
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold text-slate-900 mb-2 text-balance">
+            <h1 className="mb-2 text-balance text-3xl font-semibold text-neutral-11">
               Tell us about your hotel
             </h1>
-            <p className="text-slate-600 text-base">
+            <p className="text-base text-neutral-8">
               This information will be used to personalise your website
             </p>
           </div>
 
           <div className="space-y-6">
             <div className="mb-4">
-                <label className="block text-sm font-medium text-[#414651] mb-2">
+              <label className="mb-2 block text-sm font-medium text-neutral-9">
                     Hotel Name
                 </label>
                 <input
@@ -107,15 +107,15 @@ export default function HotelSetupPage() {
                     onChange={handleChange}
                     type="text"
                     placeholder="Enter your hotel name"
-                    className={`w-full border ${errors.hotelName ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    className={`w-full border ${errors.hotelName ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
                 />
                 {errors.hotelName && (
-                  <p className="text-sm text-red-600 mt-1">{errors.hotelName}</p>
+                  <p className="mt-1 text-sm text-danger-7">{errors.hotelName}</p>
                 )}
                 </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-[#414651] mb-2">
+                <label className="mb-2 block text-sm font-medium text-neutral-9">
                     Phone
                 </label>
                 <input
@@ -124,15 +124,15 @@ export default function HotelSetupPage() {
                     onChange={handleChange}
                     type="tel"
                     placeholder="Enter your phone number"
-                    className={`w-full border ${errors.phoneNumber ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    className={`w-full border ${errors.phoneNumber ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
                 />
                 {errors.phoneNumber && (
-                  <p className="text-sm text-red-600 mt-1">{errors.phoneNumber}</p>
+                  <p className="mt-1 text-sm text-danger-7">{errors.phoneNumber}</p>
                 )}
                 </div>
 
                 <div className="mb-4">
-                <label className="block text-sm font-medium text-[#414651] mb-2">
+                <label className="mb-2 block text-sm font-medium text-neutral-9">
                     Email Address
                 </label>
                 <input
@@ -141,14 +141,14 @@ export default function HotelSetupPage() {
                     onChange={handleChange}
                     type="email"
                     placeholder="Enter your email address"
-                    className={`w-full border ${errors.emailAddress ? 'border-red-500' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                    className={`w-full border ${errors.emailAddress ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
                 />
                 {errors.emailAddress && (
-                  <p className="text-sm text-red-600 mt-1">{errors.emailAddress}</p>
+                  <p className="mt-1 text-sm text-danger-7">{errors.emailAddress}</p>
                 )}
                 </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-[#414651] mb-2">
+                <label className="mb-2 block text-sm font-medium text-neutral-9">
                   Location
                 </label>
                     <div className="relative">
@@ -159,14 +159,14 @@ export default function HotelSetupPage() {
                         type="text"
                         placeholder="Enter your hotel location"
                         className={`w-full border ${
-                          errors.location ? 'border-red-500' : 'border-borderfield'
-                        } bg-inputfield px-4 py-3 pr-10 text-base text-[#333] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#333] transition-colors`}
+                          errors.location ? 'border-danger-6' : 'border-borderfield'
+                        } bg-inputfield px-4 py-3 pr-10 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
                       />
 
-                      <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
+                      <MapPin className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-6" />
                     </div>
                   {errors.location && (
-                    <p className="text-sm text-red-600 mt-1">{errors.location}</p>
+                    <p className="mt-1 text-sm text-danger-7">{errors.location}</p>
                   )}
                 </div>
           </div>
@@ -176,14 +176,14 @@ export default function HotelSetupPage() {
               onClick={handleBack}
               variant="outline"
               disabled={isLoading}
-              className="rounded-sm px-4 py-2 bg-[#E9EAEB] text-black text-"
+              className="rounded-sm bg-neutral-4 px-4 py-2 text-neutral-11 hover:bg-neutral-5"
             >
               Back
             </Button>
             <Button
               onClick={handleContinue}
               disabled={isLoading}
-              className="bg-[#18349B] rounded-sm px-4 py-2 hover:bg-blue-700 text-white"
+              className="rounded-sm bg-secondary-4 px-4 py-2 text-white hover:bg-secondary-5"
             >
               {isLoading ? 'Continuing...' : 'Continue'}
             </Button>

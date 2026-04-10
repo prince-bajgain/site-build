@@ -4,31 +4,29 @@ import dynamic from "next/dynamic";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
-import "suneditor/dist/css/suneditor.min.css";
+import "suneditor/dist/css/genericEditor.min.css";
 
-const SunEditor = dynamic(
+const GenericEditor = dynamic(
   async () => {
-    // Patch core suneditor exports before loading the react wrapper to avoid iframe helper errors
-    try {
-      const suneditor = await import("suneditor");
-      const suneditorCore = (suneditor as any).default;
 
-      // Patch the prototype if it exists
-      if (suneditorCore && suneditorCore.prototype) {
-        if (typeof suneditorCore.prototype._iframeAutoHeight !== "function") {
-          suneditorCore.prototype._iframeAutoHeight = function () {
-            // Empty function to prevent errors
+    try {
+      const genericEditor = await import("suneditor");
+      const genericEditorCore = (genericEditor as any).default;
+
+      if (genericEditorCore && genericEditorCore.prototype) {
+        if (typeof genericEditorCore.prototype._iframeAutoHeight !== "function") {
+          genericEditorCore.prototype._iframeAutoHeight = function () {
+
             return null;
           };
         }
       }
 
-      // Also patch all exported values
-      const values = Object.values(suneditor as any);
+      const values = Object.values(genericEditor as any);
       values.forEach((v: any) => {
         try {
           if (typeof v === "function" && v.prototype) {
-            // ensure _iframeAutoHeight exists to avoid runtime calls failing
+
             if (typeof v.prototype._iframeAutoHeight !== "function") {
               v.prototype._iframeAutoHeight = function () {
                 return null;
@@ -40,10 +38,10 @@ const SunEditor = dynamic(
         }
       });
 
-      // Global defensive patch: some builds reference global SUNEDITOR
+      // Global defensive patch: some builds reference global genericEditor
       try {
         const g: any = (globalThis as any);
-        const candidates = [g.SUNEDITOR, g.suneditor, (g as any)?.window?.SUNEDITOR, (g as any)?.window?.suneditor];
+        const candidates = [g.genericEditor, g.genericEditor, (g as any)?.window?.genericEditor, (g as any)?.window?.genericEditor];
         candidates.forEach((c: any) => {
           if (c && c.prototype && typeof c.prototype._iframeAutoHeight !== "function") {
             c.prototype._iframeAutoHeight = function () { return null; };
@@ -51,22 +49,22 @@ const SunEditor = dynamic(
         });
 
         // Create a global stub if missing to satisfy calls inside react wrapper
-        if (!g.SUNEDITOR) {
+        if (!g.genericEditor) {
           const Stub: any = function () { };
           Stub.prototype._iframeAutoHeight = function () { return null; };
-          g.SUNEDITOR = Stub;
+          g.genericEditor = Stub;
         }
-        if (!g.suneditor) {
+        if (!g.genericEditor) {
           const Stub2: any = function () { };
           Stub2.prototype._iframeAutoHeight = function () { return null; };
-          g.suneditor = Stub2;
+          g.genericEditor = Stub2;
         }
       } catch (e) {
         // ignore
       }
     } catch (e) {
-      // ignore if suneditor package shape changes or import fails
-      console.warn("Failed to patch suneditor:", e);
+      // ignore if genericEditor package shape changes or import fails
+      console.warn("Failed to patch genericEditor:", e);
     }
     return import("suneditor-react");
   },
@@ -74,7 +72,7 @@ const SunEditor = dynamic(
 );
 
 
-export interface SunEditorRichTextEditorProps {
+export interface genericEditorRichTextEditorProps {
   label?: string;
   value?: string;
   onChange: (value: string) => void;
@@ -85,7 +83,7 @@ export interface SunEditorRichTextEditorProps {
   minHeight?: number | string;
 }
 
-export function SunEditorRichTextEditor({
+export function genericEditorRichTextEditor({
   label,
   value = "",
   onChange,
@@ -94,7 +92,7 @@ export function SunEditorRichTextEditor({
   className,
   error,
   minHeight = 200,
-}: SunEditorRichTextEditorProps) {
+}: genericEditorRichTextEditorProps) {
   const editorRef = useRef<any>(null);
   const changeTimerRef = useRef<number | null>(null);
 
@@ -107,7 +105,7 @@ export function SunEditorRichTextEditor({
         ).trim();
         const next = String(value ?? "").trim();
         if (current !== next) {
-          // setContents is available on the underlying suneditor instance
+          // setContents is available on the underlying genericEditor instance
           editorRef.current?.editor?.setContents(next);
         }
       }
@@ -128,18 +126,18 @@ export function SunEditorRichTextEditor({
   return (
     <div className={cn("mb-6", className)}>
       {label && (
-        <Label className="mb-2 block text-xs font-semibold uppercase text-gray-700">
+        <Label className="mb-2 block text-xs font-semibold uppercase text-neutral-9">
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger-6">*</span>}
         </Label>
       )}
       <div
-        className={cn("rounded-lg border bg-white", error && "border-red-500")}
+        className={cn("rounded-lg border bg-background", error && "border-danger-6")}
       >
-        <SunEditor
-          getSunEditorInstance={(instance: any) => {
+        <GenericEditor
+           getSunEditorInstance={(instance: any) => {
             // store instance so we can call setContents when `value` updates
-            // also defensively patch missing iframe helper (some suneditor builds may omit it)
+            // also defensively patch missing iframe helper (some genericEditor builds may omit it)
             try {
               if (
                 instance &&
@@ -200,7 +198,7 @@ export function SunEditorRichTextEditor({
           }}
         />
       </div>
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-xs text-danger-7">{error}</p>}
     </div>
   );
 }

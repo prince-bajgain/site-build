@@ -114,8 +114,8 @@ const VerifyForm = () => {
     return (
         <form className="w-full" onSubmit={handleSubmit}>
             <div className="mb-6">
-                <h1 className="text-3xl sm:text-4xl font-semibold text-[#111827] mb-1">Check your mail</h1>
-                <p className="text-gray-600 text-xs sm:text-sm">{subtitle}</p>
+                <h1 className="mb-1 text-3xl font-semibold text-neutral-11 sm:text-4xl">Check your mail</h1>
+                <p className="text-xs text-neutral-8 sm:text-sm">{subtitle}</p>
             </div>
 
             <div className="mb-5 grid w-full grid-cols-[repeat(3,minmax(0,1fr))_12px_repeat(3,minmax(0,1fr))] items-center gap-2 sm:gap-3">
@@ -133,11 +133,11 @@ const VerifyForm = () => {
                         onChange={(event) => handleChange(index, event.target.value)}
                         onKeyDown={(event) => handleKeyDown(index, event)}
                         onPaste={handlePaste}
-                        className="h-9 w-full sm:h-10 rounded border border-gray-300 text-center text-sm sm:text-base font-semibold text-[#111827] focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20"
+                        className="h-9 w-full rounded border border-neutral-5 text-center text-sm font-semibold text-neutral-11 focus:border-primary-6 focus:outline-none focus:ring-2 focus:ring-primary-6/20 sm:h-10 sm:text-base"
                     />
                 ))}
 
-                <span className="block h-px w-2 justify-self-center bg-gray-300" />
+                <span className="block h-px w-2 justify-self-center bg-neutral-5" />
 
                 {otp.slice(3).map((value, offset) => {
                     const index = offset + 3;
@@ -155,39 +155,39 @@ const VerifyForm = () => {
                             onChange={(event) => handleChange(index, event.target.value)}
                             onKeyDown={(event) => handleKeyDown(index, event)}
                             onPaste={handlePaste}
-                            className="h-9 w-full sm:h-10 rounded border border-gray-300 text-center text-sm sm:text-base font-semibold text-[#111827] focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20"
+                            className="h-9 w-full rounded border border-neutral-5 text-center text-sm font-semibold text-neutral-11 focus:border-primary-6 focus:outline-none focus:ring-2 focus:ring-primary-6/20 sm:h-10 sm:text-base"
                         />
                     );
                 })}
             </div>
 
             <div className="flex items-center justify-between mb-8">
-                <p className="text-[#374151] text-sm sm:text-base">Didn&apos;t receive code ?</p>
+                <p className="text-sm text-neutral-9 sm:text-base">Didn&apos;t receive code ?</p>
                 <button
                     type="button"
                     onClick={handleResend}
                     disabled={isResending}
-                    className="text-[#1E40AF] text-sm sm:text-base font-medium hover:underline disabled:opacity-60"
+                    className="text-sm font-medium text-primary-6 hover:text-primary-7 hover:underline disabled:opacity-60 sm:text-base"
                 >
                     {isResending ? "Resending..." : "Resend Code"}
                 </button>
             </div>
 
-            {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
-            {resendMessage && <p className="mb-4 text-sm text-green-700">{resendMessage}</p>}
+            {error && <p className="mb-4 text-sm text-danger-7">{error}</p>}
+            {resendMessage && <p className="mb-4 text-sm text-success-8">{resendMessage}</p>}
 
             <div className="flex justify-end gap-3">
                 <button
                     type="button"
                     onClick={() => router.back()}
-                    className="min-w-24 rounded bg-[#E5E7EB] px-4 py-2 text-base font-medium text-[#111827]"
+                    className="min-w-24 rounded bg-neutral-4 px-4 py-2 text-base font-medium text-neutral-11 hover:bg-neutral-5"
                 >
                     Back
                 </button>
                 <button
                     type="submit"
                     disabled={isVerifying}
-                    className="min-w-24 rounded bg-[#1E3A8A] px-4 py-2 text-base font-medium text-white hover:bg-[#1C3A95] disabled:opacity-60"
+                    className="min-w-24 rounded bg-secondary-4 px-4 py-2 text-base font-medium text-white hover:bg-secondary-5 disabled:opacity-60"
                 >
                     {isVerifying ? "Verifying..." : "Continue"}
                 </button>

@@ -16,13 +16,29 @@ export default function Pagination({
 }: PaginationProps) {
   if (totalPages === 0) return null
 
+  const paginationItems: Array<number | "ellipsis"> = (() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1)
+    }
+
+    if (currentPage <= 4) {
+      return [1, 2, 3, 4, "ellipsis", totalPages]
+    }
+
+    if (currentPage >= totalPages - 3) {
+      return [1, "ellipsis", totalPages - 3, totalPages - 2, totalPages - 1, totalPages]
+    }
+
+    return [1, "ellipsis", currentPage - 1, currentPage, currentPage + 1, "ellipsis", totalPages]
+  })()
+
   return (
     <div className="flex items-center gap-1.5">
       {/* Prev */}
       <Button
         variant="outline"
         size="icon"
-        className="size-8 border-gray-200 rounded-none"
+        className="size-8 rounded-none border-neutral-4"
         onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
         disabled={currentPage === 1}
       >
@@ -30,23 +46,33 @@ export default function Pagination({
       </Button>
 
       {/* Page Numbers */}
-      {[...Array(totalPages)].map((_, i) => {
-        const page = i + 1
-        const isActive = currentPage === page
+      {paginationItems.map((item, index) => {
+        if (item === "ellipsis") {
+          return (
+            <span
+              key={`ellipsis-${index}`}
+              className="flex size-8 items-center justify-center rounded-none border border-neutral-4 bg-background text-sm text-neutral-7"
+            >
+              ...
+            </span>
+          )
+        }
+
+        const isActive = currentPage === item
 
         return (
           <Button
-            key={page}
+            key={item}
             variant={isActive ? "default" : "outline"}
             size="icon"
-            className={`size-8 text-sm font-medium rounded-none ${
+            className={`size-8 rounded-none text-sm font-medium ${
               isActive
-                ? "bg-[#18349B] hover:bg-[#18349B] border-[#18349B] text-white"
-                : "border-gray-200 text-gray-600"
+                ? "border-primary-6 bg-primary-6 text-white hover:bg-primary-6"
+                : "border-neutral-4 text-neutral-8"
             }`}
-            onClick={() => onPageChange(page)}
+            onClick={() => onPageChange(item)}
           >
-            {page}
+            {item}
           </Button>
         )
       })}
@@ -55,7 +81,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="size-8 border-gray-200 rounded-none"
+        className="size-8 rounded-none border-neutral-4"
         onClick={() =>
           onPageChange(Math.min(currentPage + 1, totalPages))
         }

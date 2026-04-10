@@ -3,12 +3,18 @@
 import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
+import AwardAddModal from "@/components/website-builder/builder-modal/award-add"
 import AwardsTable from "@/components/website-builder/builder-home/awards-table"
-import { INITIAL_AWARDS } from "@/constants/website-builder/awards"
+import { Award, INITIAL_AWARDS } from "@/lib/website-builder/awards"
+
+type ModalMode = "add" | "view" | "edit"
 
 export default function AwardsRecognitionSection() {
     const [currentPage, setCurrentPage] = useState(1)
     const [awards, setAwards] = useState(INITIAL_AWARDS)
+    const [modalOpen, setModalOpen] = useState(false)
+    const [modalMode, setModalMode] = useState<ModalMode>("add")
+    const [selectedAward, setSelectedAward] = useState<Award | null>(null)
     const itemsPerPage = 5
 
     const totalPages = Math.max(1, Math.ceil(awards.length / itemsPerPage))
@@ -28,17 +34,77 @@ export default function AwardsRecognitionSection() {
         )
     }
 
-    return (
-        <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-            <AwardsTable awards={paginatedAwards} onToggleVisibility={toggleVisibility} />
+    // const handleAddNew = () => {
+    //     setModalMode("add")
+    //     setSelectedAward(null)
+    //     setModalOpen(true)
+    // }
 
-            <div className="flex items-center justify-center border-t border-border py-3">
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={setCurrentPage}
+    const handleViewDetails = (id: string) => {
+        const award = awards.find((a) => a.id === id)
+        if (award) {
+            setSelectedAward(award)
+            setModalMode("view")
+            setModalOpen(true)
+        }
+    }
+
+    const handleEditDetails = (id: string) => {
+        const award = awards.find((a) => a.id === id)
+        if (award) {
+            setSelectedAward(award)
+            setModalMode("edit")
+            setModalOpen(true)
+        }
+    }
+
+    const handleAddAward = (values: { title: string; description: string }) => {
+        const newAward: Award = {
+            id: String(awards.length + 1),
+            title: values.title,
+            description: values.description,
+            visibleOnSite: true,
+        }
+        setAwards((prev) => [...prev, newAward])
+    }
+
+    const handleUpdateAward = (id: string, values: { title: string; description: string }) => {
+        setAwards((prev) =>
+            prev.map((award) =>
+                award.id === id
+                    ? { ...award, title: values.title, description: values.description }
+                    : award
+            )
+        )
+    }
+
+    return (
+        <>
+            <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
+                <AwardsTable
+                    awards={paginatedAwards}
+                    onToggleVisibility={toggleVisibility}
+                    onViewDetails={handleViewDetails}
+                    onEditDetails={handleEditDetails}
                 />
+
+                <div className="flex items-center justify-center border-t border-border py-3">
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                    />
+                </div>
             </div>
-        </div>
+
+            <AwardAddModal
+                open={modalOpen}
+                onOpenChange={setModalOpen}
+                mode={modalMode}
+                award={selectedAward ? { ...selectedAward } : undefined}
+                onAdd={handleAddAward}
+                onUpdate={handleUpdateAward}
+            />
+        </>
     )
 }

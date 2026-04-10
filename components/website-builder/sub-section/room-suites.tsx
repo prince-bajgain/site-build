@@ -1,4 +1,4 @@
-import { FLOORS } from '@/constants/website-builder/room';
+import { FLOORS } from '@/lib/website-builder/room';
 import RoomCard from '../builder-home/room-card';
 
 export default function RoomSuitesSection() {
