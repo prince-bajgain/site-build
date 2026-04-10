@@ -4,7 +4,20 @@ export interface Section {
   type: string;
 }
 
-export const DEFAULT_SECTIONS: Section[] = [
+export const PAGE_TYPES = {
+  home: 'home',
+  about: 'about',
+  facilities: 'facilities',
+  roomsSuites: 'rooms-suites',
+  gallery: 'gallery',
+  restaurantMenu: 'restaurant-menu',
+  privacyPolicy: 'privacy-policy',
+  termsConditions: 'terms-conditions',
+} as const;
+
+export type PageType = (typeof PAGE_TYPES)[keyof typeof PAGE_TYPES];
+
+export const HOME_SECTIONS: Section[] = [
   { id: '1', name: 'Header', type: 'header' },
   { id: '2', name: 'Hero Section', type: 'hero' },
   { id: '3', name: 'About Us', type: 'about' },
@@ -14,4 +27,13 @@ export const DEFAULT_SECTIONS: Section[] = [
   { id: '7', name: 'Guest Testimonials', type: 'testimonials' },
   { id: '8', name: 'Benefits', type: 'benefits' },
   { id: '9', name: 'Contact Us', type: 'contact' },
+];
+
+export const ABOUT_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
+  { id: '2', name: 'Our Story', type: 'story' },
+  { id: '3', name: 'Our Achievement', type: 'achievement' },
+  { id: '4', name: 'Our Values', type: 'values' },
+  { id: '5', name: 'Our Leadership Team', type: 'leadership' },
+  { id: '6', name: 'Contact Us', type: 'contact' },
 ];
