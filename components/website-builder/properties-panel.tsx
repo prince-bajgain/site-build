@@ -16,6 +16,7 @@ import RoomSuitesSection from './sub-section/home/room-suites';
 import AwardsRecognitionSection from './sub-section/home/awards-recognition';
 import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
 import BenefitsSection from './sub-section/home/benefits';
+import AboutStorySection from './sub-section/about/about-story';
 
 import AwardAddModal from './modals/home-modal/award-add';
 import BenefitAddModal from './modals/home-modal/benefit-add';
@@ -140,6 +141,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.about && (
         <AboutHeaderSection />
+      )}
+
+        {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (
+        <AboutStorySection />
       )}
 
     </div>
