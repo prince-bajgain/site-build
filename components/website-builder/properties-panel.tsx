@@ -9,6 +9,7 @@ import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
 import AboutHeaderSection from './sub-section/about/about-header';
 import AboutSection from './sub-section/home/about-us';
+import AboutContactSection from './sub-section/about/about-contact';
 import ContactSection from './sub-section/home/contact-us';
 import FacilitiesSection from './sub-section/home/facilties';
 import RoomSuitesSection from './sub-section/home/room-suites';
@@ -107,8 +108,12 @@ export default function PropertiesPanel({
         <RoomSuitesSection />
       )}
 
-      {selectedSection.type === 'contact' && (
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.home && (
         <ContactSection />
+      )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.about && (
+        <AboutContactSection />
       )}
 
       {selectedSection.type === 'awards' && (
