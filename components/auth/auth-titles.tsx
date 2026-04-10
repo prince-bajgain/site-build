@@ -10,8 +10,8 @@ export default function AuthTitle({ type = "login" }: AuthTitleProps) {
 
     return (
         <div className="mb-8">
-            <h1 className="mb-2 text-3xl font-bold text-neutral-10">{data.title}</h1>
-            <p className={`text-neutral-8 ${isReset ? "sm:whitespace-nowrap" : ""}`}>{data.subtitle}</p>
+            <h1 className="mb-2 text-2xl font-bold text-neutral-10 sm:text-3xl">{data.title}</h1>
+            <p className={`text-sm text-neutral-8 break-words sm:text-base ${isReset ? "sm:whitespace-nowrap" : ""}`}>{data.subtitle}</p>
         </div>
     );
 }

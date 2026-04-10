@@ -115,7 +115,7 @@ const VerifyForm = () => {
         <form className="w-full" onSubmit={handleSubmit}>
             <div className="mb-6">
                 <h1 className="mb-1 text-3xl font-semibold text-neutral-11 sm:text-4xl">Check your mail</h1>
-                <p className="text-xs text-neutral-8 sm:text-sm">{subtitle}</p>
+                <p className="break-words text-xs text-neutral-8 sm:text-sm">{subtitle}</p>
             </div>
 
             <div className="mb-5 grid w-full grid-cols-[repeat(3,minmax(0,1fr))_12px_repeat(3,minmax(0,1fr))] items-center gap-2 sm:gap-3">
@@ -161,7 +161,7 @@ const VerifyForm = () => {
                 })}
             </div>
 
-            <div className="flex items-center justify-between mb-8">
+            <div className="mb-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-neutral-9 sm:text-base">Didn&apos;t receive code ?</p>
                 <button
                     type="button"
@@ -176,18 +176,18 @@ const VerifyForm = () => {
             {error && <p className="mb-4 text-sm text-danger-7">{error}</p>}
             {resendMessage && <p className="mb-4 text-sm text-success-8">{resendMessage}</p>}
 
-            <div className="flex justify-end gap-3">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
                     type="button"
                     onClick={() => router.back()}
-                    className="min-w-24 rounded bg-neutral-4 px-4 py-2 text-base font-medium text-neutral-11 hover:bg-neutral-5"
+                    className="w-full min-w-24 rounded bg-neutral-4 px-4 py-2 text-base font-medium text-neutral-11 hover:bg-neutral-5 sm:w-auto"
                 >
                     Back
                 </button>
                 <button
                     type="submit"
                     disabled={isVerifying}
-                    className="min-w-24 rounded bg-secondary-4 px-4 py-2 text-base font-medium text-white hover:bg-secondary-5 disabled:opacity-60"
+                    className="w-full min-w-24 rounded bg-secondary-4 px-4 py-2 text-base font-medium text-white hover:bg-secondary-5 disabled:opacity-60 sm:w-auto"
                 >
                     {isVerifying ? "Verifying..." : "Continue"}
                 </button>
