@@ -16,7 +16,7 @@ import { ChartHeader } from "./super-admin-chart-header"
 
 export function AreaChartSection({ data }: { data: any[] }) {
     return (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-sm border border-gray-100 shadow-sm p-5">
             <ChartHeader title="New Clients" />
             <ResponsiveContainer width="100%" height={220}>
                 <AreaChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
@@ -57,7 +57,7 @@ export function AreaChartSection({ data }: { data: any[] }) {
 
 export function BarChartSection({ data }: { data: any[] }) {
     return (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white rounded-sm border border-gray-100 shadow-sm p-5">
             <ChartHeader title="Revenue Trend" />
             <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }} barSize={18}>

@@ -40,10 +40,10 @@ export default function PlansPage() {
   return (
     <div className="space-y-5">
       {/* ── Header ── */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center px-1.5">
         <h1 className="text-xl font-bold text-gray-900">Plans</h1>
         <Button
-          onClick={() => setDialogOpen(true)} className="gap-2 px-5 h-10">
+          onClick={() => setDialogOpen(true)} className="gap-2 px-5 h-10 bg-orange rounded-sm">
           <Plus className="size-4" />
           Add New Plan
         </Button>

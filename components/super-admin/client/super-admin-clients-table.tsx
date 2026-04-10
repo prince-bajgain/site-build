@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-import StatusBadge from "@/components/super-admin/super-admin-status-badge"
+import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import Pagination from "@/components/common/pagination"
 import { toast } from "sonner"
 import { Client } from "@/schema/super-admin/client.schema"
@@ -87,7 +87,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 p-4">
+      <div className="min-h-screen ">
         <div className="max-w-[1440px] mx-auto bg-white border border-gray-200 shadow-sm">
 
           {/* ── Header ── */}
@@ -98,7 +98,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
               <Input
                 placeholder="Search Client by Client ID or Name"
-                className="pl-10 bg-white border border-gray-200 h-9 text-sm rounded-none"
+                className="pl-10 bg-white border border-gray-200 h-9 text-sm rounded-sm"
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1) }}
               />
@@ -106,7 +106,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
 
             <div className="flex items-center gap-2 flex-wrap">
               <Select value={selectedCategory} onValueChange={(val) => { setSelectedCategory(val); setCurrentPage(1) }}>
-                <SelectTrigger className="h-9 border border-gray-200 text-sm w-[200px] px-3 rounded-none">
+                <SelectTrigger className="h-9 border border-gray-200 text-sm w-[200px] px-3 rounded-sm">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,7 +118,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
               </Select>
 
               <Select defaultValue="today">
-                <SelectTrigger className="h-9 flex items-center gap-2 border border-gray-200 text-sm px-3 w-[130px] rounded-none">
+                <SelectTrigger className="h-9 flex items-center gap-2 border border-gray-200 text-sm px-3 w-[130px] rounded-sm">
                   <Calendar className="size-4 text-gray-500" />
                   <SelectValue />
                 </SelectTrigger>
@@ -132,7 +132,7 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
 
               <Button
                 onClick={handleExport}
-                className="h-9 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white text-sm rounded-none"
+                className="h-9 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white text-sm rounded-sm"
               >
                 <Download className="size-4 mr-1" />
                 Export
@@ -141,18 +141,18 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
           </div>
 
           {/* ── Table ── */}
-          <div className="p-4">
+          <div>
             <Table>
-              <TableHeader className="bg-gray-50">
+              <TableHeader className="bg-[#FAFAFA]">
                 <TableRow>
-                  <TableHead className="text-xs font-semibold text-gray-500">Client ID</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500">Client Name</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500">Plan</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500">Purchase Date</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500">Expiry Date</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500 text-right">Amount</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500 text-center">Status</TableHead>
-                  <TableHead className="text-xs font-semibold text-gray-500 text-center w-20">Actions</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862]">Client ID</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862]">Client Name</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862]">Plan</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862]">Purchase Date</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862]">Expiry Date</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862] text-right">Amount</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862] text-center">Status</TableHead>
+                  <TableHead className="text-xs font-semibold text-[#535862] text-center w-20">Actions</TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -160,12 +160,12 @@ export default function SuperAdminClientsTable({ clients, onEdit, onSuspend }: P
                 {paginatedClients.length > 0 ? (
                   paginatedClients.map((client) => (
                     <TableRow key={client.id} className="hover:bg-gray-50 transition-colors">
-                      <TableCell className="font-medium text-sm text-[#101828]">{client.id}</TableCell>
-                      <TableCell className="text-sm text-[#101828]">{client.name}</TableCell>
-                      <TableCell className="text-sm text-[#101828]">{client.plan}</TableCell>
-                      <TableCell className="text-sm text-gray-500">{client.purchaseDate}</TableCell>
-                      <TableCell className="text-sm text-gray-500">{client.expiryDate}</TableCell>
-                      <TableCell className="text-right text-sm font-medium text-[#101828]">
+                      <TableCell className="font-semibold text-sm text-[#101828]">{client.id}</TableCell>
+                      <TableCell className="font-semibold  text-sm text-[#101828]">{client.name}</TableCell>
+                      <TableCell className="font-semibold text-sm text-[#101828]">{client.plan}</TableCell>
+                      <TableCell className="font-semibold  text-sm text-[#101828]">{client.purchaseDate}</TableCell>
+                      <TableCell className="font-semibold  text-sm text-[#101828]">{client.expiryDate}</TableCell>
+                      <TableCell className=" font-semibold  text-right text-sm text-[#101828]">
                         Rs {client.amount.toLocaleString()}
                       </TableCell>
                       <TableCell className="text-center">

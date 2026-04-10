@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards"
 import { AreaChartSection, BarChartSection } from "@/components/super-admin/dashboard/super-admin-chart-section"
 import { stats, newClientsData, revenueTrendData } from "@/lib/super-admin/dashboard.data"
@@ -8,9 +8,20 @@ import { DashboardSchema } from "@/schema/super-admin/dashboard.schema"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal"
 
 export default function DashboardPage() {
     const [dateRange, setDateRange] = useState("today")
+    const [showCreatePassword, setShowCreatePassword] = useState(false)
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const params = new URLSearchParams(window.location.search)
+            if (params.get("createPassword") === "true") {
+                setShowCreatePassword(true)
+            }
+        }
+    }, [])
 
     const validatedData = DashboardSchema.parse({
         stats,
@@ -19,15 +30,17 @@ export default function DashboardPage() {
     })
 
     return (
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-gray-50/50">
+        <div className="flex-1 overflow-y-auto  space-y-6 bg-gray-50/50">
+            <CreatePasswordModal open={showCreatePassword} setOpen={setShowCreatePassword} />
+
 
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-[22px] font-bold text-[#101828]">Good Morning, Parvesh</h1>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 rounded-md ">
                     <Select value={dateRange} onValueChange={setDateRange}>
-                        <SelectTrigger className="h-9 border border-gray-200 text-sm w-[120px] gap-1.5 px-3">
+                        <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-sm shadow-none focus:ring-0">
                             <Calendar className="size-4 text-gray-400 shrink-0" />
                             <SelectValue />
                         </SelectTrigger>
@@ -38,7 +51,7 @@ export default function DashboardPage() {
                             <SelectItem value="year">This Year</SelectItem>
                         </SelectContent>
                     </Select>
-                    <Button className="h-9 px-4 text-sm bg-[#18349B] hover:bg-[#122a7a] gap-2">
+                    <Button className="h-9 px-3 text-sm bg-orange text-white rounded-sm border-0 shadow-none flex items-center gap-2">
                         <Download className="size-4" />
                         Export
                     </Button>

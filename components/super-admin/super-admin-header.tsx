@@ -1,11 +1,21 @@
 "use client"
 
-import { Bell } from "lucide-react"
+import { Bell, User, Settings, Lock, LogOut } from "lucide-react"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { SidebarTrigger } from "@/components/ui/sidebar"
+
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
+import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
+import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -44,29 +54,75 @@ function getHeaderTitle(pathname: string) {
 
 export default function SuperAdminHeader() {
   const pathname = usePathname()
-  const headerTitle = getHeaderTitle(pathname)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false)
+  // const headerTitle = getHeaderTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
-      <div className="flex items-center gap-2">
-        <SidebarTrigger className="md:hidden" />
-        <p className="text-sm font-semibold text-foreground sm:text-base">{headerTitle}</p>
-      </div>
-
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-border bg-background px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <Button size="icon-sm" variant="ghost" aria-label="Notifications">
           <Bell className="size-4" />
         </Button>
 
-        <div className="flex items-center gap-2 rounded-full border border-border px-2 py-1 sm:rounded-md sm:px-3">
-          <Avatar size="sm">
-            <AvatarFallback>P</AvatarFallback>
-          </Avatar>
-          <div className="hidden sm:block">
-            <p className="text-sm font-medium leading-tight">Parvesh Chaudhary</p>
-            <p className="text-xs text-muted-foreground leading-tight">Super Admin</p>
-          </div>
-        </div>
+        {/* Dropdown Start */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-sm">
+              <Avatar size="sm">
+                <AvatarFallback className="bg-[#18349B] text-white font-semibold">
+                  P
+                </AvatarFallback>
+              </Avatar>
+
+              <div className="hidden sm:block">
+                <p className="text-sm font-medium leading-tight">
+                  Parvesh Chaudhary
+                </p>
+                <p className="text-xs text-muted-foreground leading-tight">
+                  Super Admin
+                </p>
+              </div>
+            </div>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent align="end" className="w-48 rounded-sm mt-0.5">
+            <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setProfileOpen(true)}
+            >
+              <User className="w-4 h-4" />
+              Profile
+            </DropdownMenuItem>
+
+            {/* <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
+              <Settings className="w-4 h-4" />
+              Settings
+            </DropdownMenuItem> */}
+
+            <DropdownMenuItem 
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setForgotPasswordOpen(true)}
+            >
+              <Lock className="w-4 h-4" />
+              Password
+            </DropdownMenuItem>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer 
+             bg-red-500 text-white 
+             hover:bg-red-500 focus:bg-red-500 rounded-sm"
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <ProfileSettingModal open={profileOpen} setOpen={setProfileOpen} />
+        <ForgotPasswordModal open={forgotPasswordOpen} setOpen={setForgotPasswordOpen} />
       </div>
     </header>
   )

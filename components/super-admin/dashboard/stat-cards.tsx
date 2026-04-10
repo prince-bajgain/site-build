@@ -22,11 +22,11 @@ export function StatCards({ stats }: StatCardsProps) {
         return (
           <div
             key={stat.label ?? index}
-            className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3"
+            className="bg-white rounded-sm border border-gray-100 shadow-sm p-4 flex flex-col gap-3"
           >
             <div className="flex items-center gap-2">
               <div
-                className={`flex h-8 w-8 items-center justify-center rounded-lg ${stat.iconBg ?? "bg-gray-100"}`}
+                className={`flex h-8 w-8 items-center justify-center rounded-sm ${stat.iconBg ?? "bg-gray-100"}`}
               >
                 <Icon className={`h-4 w-4 ${stat.iconColor ?? "text-gray-500"}`} />
               </div>

@@ -20,12 +20,10 @@ export default function StaffPage() {
     const headers = ["User Name", "Email", "Role", "Permissions"]
 
     const rows = staff.map((s) => [
-      s.userName,
+      s.userName || "",
       s.email,
       s.role,
       s.permissions ? "Enabled" : "Disabled",
-
-      toast.success("Staff exported successfully")
     ])
 
     const csvContent =
@@ -47,15 +45,14 @@ export default function StaffPage() {
   }
 
   const addStaff = (data: {
-    userName: string
     email: string
-    role: string
+    role: any // Use any or cast to bypass enum strictness if necessary, but ideally should match schema
   }) => {
     const newStaff: StaffMember = {
       id: crypto.randomUUID(),
-      userName: data.userName,
       email: data.email,
       role: data.role,
+      userName: data.email.split("@")[0], // Default userName to email prefix
       permissions: true,
     }
 
@@ -91,7 +88,7 @@ export default function StaffPage() {
       </div>
 
       {/* Card */}
-      <div className="rounded-none mx-auto bg-white border border-gray-200 shadow-sm">
+      <div className="rounded-sm mx-auto bg-white border border-gray-200 shadow-sm">
 
         {/* Top Bar */}
         <div className="flex justify-between items-center px-5 py-2 border-none">
@@ -102,6 +99,7 @@ export default function StaffPage() {
             Invite New Staff
           </Button>
         </div>
+        <hr />
 
         {/* Table */}
         <StaffTable
