@@ -93,7 +93,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
           </div>
 
           {/* Amount Banner */}
-          <div className="flex items-center justify-between rounded-sm bg-[#18349B] px-4 py-3 shadow-md">
+          <div className="flex items-center justify-between rounded-sm bg-primary-6 px-4 py-3 shadow-md">
             <span className="text-sm font-medium text-white">
               Total Amount Paid
             </span>
