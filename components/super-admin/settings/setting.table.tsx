@@ -71,7 +71,7 @@ export function SettingTable() {
                   <div className="flex justify-center">
                     <Switch
                       defaultChecked={role.defaultChecked}
-                      className="data-[state=checked]:bg-[#2B4BF2] data-[state=unchecked]:bg-gray-300"
+                      className="data-[state=checked]:bg-primary-6 data-[state=unchecked]:bg-gray-300"
                     />
                   </div>
                 </TableCell>
