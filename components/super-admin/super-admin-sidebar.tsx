@@ -79,8 +79,8 @@ export default function SuperAdminSidebar() {
               height={28}
               className="rounded-md"
             />
-            <p className="truncate text-sm font-bold text-[#101828] leading-tight">
-              Youth IT
+            <p className="truncate text-lg font-bold text-primary-6 leading-tight">
+             Sajilo Webs
             </p>
           </Link>
 
