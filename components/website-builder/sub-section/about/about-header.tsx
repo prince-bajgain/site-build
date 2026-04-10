@@ -5,7 +5,7 @@ export default function AboutHeaderSection() {
     <div className="space-y-4 p-5">
       <div>
         <label className="mb-2 block text-sm font-medium text-foreground">
-          About Page Banner
+          About Logo
         </label>
         <div className="flex min-h-44 cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50">
           <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
