@@ -3,11 +3,7 @@
 import { useEffect, useState } from 'react';
 import { GripVertical, Trash2, Plus, Eye } from 'lucide-react';
 
-interface Section {
-  id: string;
-  name: string;
-  type: string;
-}
+import type { Section } from '@/lib/website-builder/section';
 
 interface SectionListProps {
   sections: Section[];
@@ -15,6 +11,7 @@ interface SectionListProps {
   onSectionSelect: (section: Section) => void;
   onAddSection: () => void;
   onDeleteSection: (id: string) => void;
+  addButtonLabel?: string;
 }
 
 export default function SectionList({
@@ -23,6 +20,7 @@ export default function SectionList({
   onSectionSelect,
   onAddSection,
   onDeleteSection,
+  addButtonLabel = 'Add New Section',
 }: SectionListProps) {
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
   const [localSections, setLocalSections] = useState(sections);
@@ -126,7 +124,7 @@ export default function SectionList({
           className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-primary-3 bg-background/60 p-3 text-sm font-medium text-primary-7 transition-colors hover:border-primary-5 hover:bg-background/80 hover:text-primary-8"
         >
           <Plus className="h-4 w-4" />
-          Add New Section
+          {addButtonLabel}
         </button>
       </div>
     </div>

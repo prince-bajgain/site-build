@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
+import type { Section } from '@/lib/website-builder/section';
+
 import AwardAddModal from './builder-modal/award-add';
 import HeroSection from './sub-section/hero';
 import HeaderSection from './sub-section/header';
@@ -12,12 +14,6 @@ import FacilitiesSection from './sub-section/facilties';
 import RoomSuitesSection from './sub-section/room-suites';
 import AwardsRecognitionSection from './sub-section/awards-recognition';
 import GuestTestimonialsSection from './sub-section/guest-testimonials';
-
-interface Section {
-  id: string;
-  name: string;
-  type: string;
-}
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
