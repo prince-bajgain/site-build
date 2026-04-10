@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { SEOForm } from "@/components/super-admin/seo/SEO-Form"
 import { Settings } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 type SEOTab = "page" | "global" | "advanced"
 
@@ -23,15 +24,17 @@ export default function SEOPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border border-gray-200 rounded-sm p-1 gap-1 bg-gray-50 w-fit">
+      <div className="flex rounded-sm p-1 gap-1 bg-gray-50 w-fit">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${tab === t.key
-              ? "bg-[#FDFDFD] text-[#535862]"
-              : "text-gray-600 hover:bg-gray-50"
-              }`}
+            className={cn(
+              "px-5 py-1.5 rounded text-sm font-medium border transition-colors",
+              tab === t.key
+                ? "bg-white border-gray-300 text-[#101828] shadow-sm"
+                : "bg-transparent border-transparent text-gray-500 hover:text-[#101828]"
+            )}
           >
             {t.label}
           </button>
