@@ -5,7 +5,6 @@ import { Plus } from 'lucide-react';
 
 import type { Section } from '@/lib/website-builder/section';
 
-import AwardAddModal from './builder-modal/award-add';
 import HeroSection from './sub-section/hero';
 import HeaderSection from './sub-section/header';
 import AboutSection from './sub-section/about-us';
@@ -14,6 +13,10 @@ import FacilitiesSection from './sub-section/facilties';
 import RoomSuitesSection from './sub-section/room-suites';
 import AwardsRecognitionSection from './sub-section/awards-recognition';
 import GuestTestimonialsSection from './sub-section/guest-testimonials';
+import BenefitsSection from './sub-section/benefits';
+
+import AwardAddModal from './builder-modal/award-add';
+import BenefitAddModal from './builder-modal/benefit-add';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -23,6 +26,7 @@ export default function PropertiesPanel({
   selectedSection,
 }: PropertiesPanelProps) {
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
+  const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
 
   if (!selectedSection) {
@@ -38,6 +42,7 @@ export default function PropertiesPanel({
   const isRoomsSection = selectedSection.type === 'rooms';
   const isAwardsSection = selectedSection.type === 'awards';
   const isTestimonialsSection = selectedSection.type === 'testimonials';
+  const isBenefitsSection = selectedSection.type === 'benefits';
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -63,6 +68,14 @@ export default function PropertiesPanel({
               >
                 <Plus className="h-4 w-4" />
                 Add New Testimonials
+              </button>
+            ) : isBenefitsSection ? (
+              <button
+                onClick={() => setIsBenefitModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+              >
+                <Plus className="h-4 w-4" />
+                Add New Benefit
               </button>
             ) : (
               <button className="bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
@@ -103,9 +116,18 @@ export default function PropertiesPanel({
         <GuestTestimonialsSection openAddModalSignal={openTestimonialsSignal} />
       )}
 
+      {selectedSection.type === 'benefits' && (
+        <BenefitsSection />
+      )}
+
       <AwardAddModal
         open={isAwardModalOpen}
         onOpenChange={setIsAwardModalOpen}
+      />
+
+      <BenefitAddModal
+        open={isBenefitModalOpen}
+        onOpenChange={setIsBenefitModalOpen}
       />
 
     </div>
