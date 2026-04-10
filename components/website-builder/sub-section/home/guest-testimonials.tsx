@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
-import TestimonialAddModal from "@/components/website-builder/builder-modal/testimonial-add"
-import TestimonialsTable from "@/components/website-builder/builder-home/testimonial-table"
+import TestimonialAddModal from "@/components/website-builder/modals/home-modal/testimonial-add"
+import TestimonialsTable from "@/components/website-builder/builders/home-builder/testimonial-table"
 import { INITIAL_TESTIMONIALS, Testimonial } from "@/lib/website-builder/testimonial"
 
 type ModalMode = "add" | "view" | "edit"

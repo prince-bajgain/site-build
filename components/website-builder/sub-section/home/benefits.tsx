@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
-import BenefitAddModal from "@/components/website-builder/builder-modal/benefit-add"
-import BenefitsTable from "@/components/website-builder/builder-home/benefits-table"
+import BenefitAddModal from "@/components/website-builder/modals/home-modal/benefit-add"
+import BenefitsTable from "@/components/website-builder/builders/home-builder/benefits-table"
 import { Benefits, INITIAL_BENEFITS } from "@/lib/website-builder/benefits"
 
 type ModalMode = "add" | "view" | "edit"

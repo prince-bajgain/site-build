@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
-import AwardAddModal from "@/components/website-builder/builder-modal/award-add"
-import AwardsTable from "@/components/website-builder/builder-home/awards-table"
+import AwardAddModal from "@/components/website-builder/modals/home-modal/award-add"
+import AwardsTable from "@/components/website-builder/builders/home-builder/awards-table"
 import { Award, INITIAL_AWARDS } from "@/lib/website-builder/awards"
 
 type ModalMode = "add" | "view" | "edit"

@@ -5,19 +5,19 @@ import { Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 
-import HeroSection from './sub-section/hero';
-import HeaderSection from './sub-section/header';
-import AboutHeaderSection from './sub-section/about-header';
-import AboutSection from './sub-section/about-us';
-import ContactSection from './sub-section/contact-us';
-import FacilitiesSection from './sub-section/facilties';
-import RoomSuitesSection from './sub-section/room-suites';
-import AwardsRecognitionSection from './sub-section/awards-recognition';
-import GuestTestimonialsSection from './sub-section/guest-testimonials';
-import BenefitsSection from './sub-section/benefits';
+import HeroSection from './sub-section/home/hero';
+import HeaderSection from './sub-section/home/header';
+import AboutHeaderSection from './sub-section/about/about-header';
+import AboutSection from './sub-section/home/about-us';
+import ContactSection from './sub-section/home/contact-us';
+import FacilitiesSection from './sub-section/home/facilties';
+import RoomSuitesSection from './sub-section/home/room-suites';
+import AwardsRecognitionSection from './sub-section/home/awards-recognition';
+import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
+import BenefitsSection from './sub-section/home/benefits';
 
-import AwardAddModal from './builder-modal/award-add';
-import BenefitAddModal from './builder-modal/benefit-add';
+import AwardAddModal from './modals/home-modal/award-add';
+import BenefitAddModal from './modals/home-modal/benefit-add';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -49,42 +49,42 @@ export default function PropertiesPanel({
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-            <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
-            {isRoomsSection ? (
-              <button className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
-                <Plus className="h-4 w-4" />
-                Add More Room
-              </button>
-            ) : isAwardsSection ? (
-              <button
-                onClick={() => setIsAwardModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-              >
-                <Plus className="h-4 w-4" />
-                Add New Award
-              </button>
-            ) : isTestimonialsSection ? (
-              <button
-                onClick={() => setOpenTestimonialsSignal((prev) => prev + 1)}
-                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-              >
-                <Plus className="h-4 w-4" />
-                Add New Testimonials
-              </button>
-            ) : isBenefitsSection ? (
-              <button
-                onClick={() => setIsBenefitModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-              >
-                <Plus className="h-4 w-4" />
-                Add New Benefit
-              </button>
-            ) : (
-              <button className="bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
-                Save Changes
-              </button>
-            )}
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
+        {isRoomsSection ? (
+          <button className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
+            <Plus className="h-4 w-4" />
+            Add More Room
+          </button>
+        ) : isAwardsSection ? (
+          <button
+            onClick={() => setIsAwardModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Award
+          </button>
+        ) : isTestimonialsSection ? (
+          <button
+            onClick={() => setOpenTestimonialsSignal((prev) => prev + 1)}
+            className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Testimonials
+          </button>
+        ) : isBenefitsSection ? (
+          <button
+            onClick={() => setIsBenefitModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Benefit
+          </button>
+        ) : (
+          <button className="bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
+            Save Changes
+          </button>
+        )}
       </div>
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.home && (
@@ -107,15 +107,15 @@ export default function PropertiesPanel({
         <RoomSuitesSection />
       )}
 
-      {selectedSection.type==='contact' && (
+      {selectedSection.type === 'contact' && (
         <ContactSection />
       )}
-      
-      {selectedSection.type==='awards' && (
+
+      {selectedSection.type === 'awards' && (
         <AwardsRecognitionSection />
       )}
 
-      {selectedSection.type==='testimonials' && (
+      {selectedSection.type === 'testimonials' && (
         <GuestTestimonialsSection openAddModalSignal={openTestimonialsSignal} />
       )}
 
