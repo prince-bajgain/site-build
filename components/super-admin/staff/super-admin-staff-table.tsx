@@ -85,7 +85,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                                     setStaffToDelete(member)
                                                     setDeleteModalOpen(true)
                                                 }}
-                                                className="bg-red-600 hover:bg-red-700 text-white "
+                                                className="bg-danger-8 hover:bg-danger-9 text-white "
                                             >
                                                 <Trash2 className="size-3.5" />
                                                 Delete

@@ -28,7 +28,7 @@ const roles = [
 
 export function SettingTable() {
   return (
-    <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <div className="radius-2 border border-gray-200 bg-white overflow-hidden">
 
       <Table>
         <TableHeader className="bg-gray-50/60">
@@ -71,7 +71,7 @@ export function SettingTable() {
                   <div className="flex justify-center">
                     <Switch
                       defaultChecked={role.defaultChecked}
-                      className="data-[state=checked]:bg-[#2B4BF2] data-[state=unchecked]:bg-gray-300"
+                      className="data-[state=checked]:bg-primary-6 data-[state=unchecked]:bg-gray-300"
                     />
                   </div>
                 </TableCell>
