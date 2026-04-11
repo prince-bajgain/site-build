@@ -1,37 +1,52 @@
+"use client"
+
+import { useState } from "react"
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import type { QuickAction } from "@/lib/client/dashboard.data"
+import { quickActions } from "@/lib/client/dashboard.data"
 
-type QuickActionsPanelProps = {
-  actions: QuickAction[]
-}
+import { CheckInModal } from "./check-in-modal"
 
-export function QuickActionsPanel({ actions }: QuickActionsPanelProps) {
+export function QuickActionsPanel() {
+  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
+
+  const handleQuickActionClick = (actionId: string) => {
+    if (actionId === "check-in") {
+      setIsCheckInModalOpen(true)
+    }
+  }
+
   return (
-    <Card className="gap-3 rounded-none border border-border/35 py-3 shadow-none ring-0">
-      <CardHeader className="pb-0 pt-3">
-        <CardTitle className="text-xl font-semibold text-foreground">Quick Action</CardTitle>
-      </CardHeader>
+    <>
+      <Card className="gap-3 rounded-none border border-border/35 py-3 shadow-none ring-0">
+        <CardHeader className="pb-0 pt-3">
+          <CardTitle className="text-xl font-semibold text-foreground">Quick Action</CardTitle>
+        </CardHeader>
 
-      <CardContent className="pb-3">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-          {actions.map((action) => {
-            const Icon = action.icon
+        <CardContent className="pb-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+            {quickActions.map((action) => {
+              const Icon = action.icon
 
-            return (
-              <button
-                key={action.id}
-                type="button"
-                className="flex min-h-[96px] flex-col items-center justify-center gap-3 rounded-none border border-border/40 bg-card px-3 py-4 transition-colors hover:bg-muted"
-              >
-                <span className="flex size-8 items-center justify-center rounded-none border border-primary-2/50 bg-primary-1 text-primary-6">
-                  <Icon className="size-4" />
-                </span>
-                <span className="text-sm font-medium text-neutral-9">{action.label}</span>
-              </button>
-            )
-          })}
-        </div>
-      </CardContent>
-    </Card>
+              return (
+                <button
+                  key={action.id}
+                  type="button"
+                  onClick={() => handleQuickActionClick(action.id)}
+                  className="flex min-h-24 flex-col items-center justify-center gap-3 rounded-none border border-border/40 bg-card px-3 py-4 text-left transition-colors hover:bg-muted"
+                >
+                  <span className="flex size-8 items-center justify-center rounded-none border border-primary-2/50 bg-primary-1 text-primary-6">
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="text-sm font-medium text-neutral-9">{action.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </CardContent>
+      </Card>
+
+      <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
+    </>
   )
 }
