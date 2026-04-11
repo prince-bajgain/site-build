@@ -90,7 +90,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 sm:max-w-140 sm:p-5" showCloseButton>
+      <DialogContent className="max-h-[88vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-140 sm:p-5" showCloseButton>
         <DialogHeader className="gap-0 border-b border-border pb-3">
           <DialogTitle className="text-2xl font-semibold text-foreground">Check In</DialogTitle>
           <DialogDescription className="sr-only">
