@@ -1,5 +1,6 @@
 import { CalendarDays } from "lucide-react"
 
+import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
@@ -19,6 +20,14 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
   const guestCountValue = isReservedGuest ? room.guestCount ?? "" : ""
   const specialNoteValue = isReservedGuest ? room.guestSpecialNote ?? "" : ""
   const amountPaidValue = isReservedGuest ? room.guestAmountPaid ?? "" : ""
+
+  const handleCheckInClick = () => {
+    onCancel()
+    showAppToast({
+      title: "Checked In",
+      subtitle: "Guest Checked In Successfully",
+    })
+  }
 
   return (
     <div className="space-y-3 border-t border-border pt-2">
@@ -82,7 +91,11 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         <Button type="button" variant="outline" className="h-10 min-w-27 rounded-none" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="button" className="h-10 min-w-41 rounded-none bg-primary-6 text-white hover:bg-primary-7">
+        <Button
+          type="button"
+          className="h-10 min-w-41 rounded-none bg-primary-6 text-white hover:bg-primary-7"
+          onClick={handleCheckInClick}
+        >
           Check In Guest
         </Button>
       </div>
