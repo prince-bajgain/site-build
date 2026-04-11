@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId, useMemo, useState } from "react"
 
 import {
   Dialog,
@@ -35,7 +35,7 @@ const checkInTabs = [
 
 type CheckInTab = (typeof checkInTabs)[number]["id"]
 
-const roomOptions: CheckInRoomDetails[] = [
+const walkInRoomOptions: CheckInRoomDetails[] = [
   {
     value: "room-202",
     label: "Room - 202",
@@ -81,12 +81,42 @@ const roomOptions: CheckInRoomDetails[] = [
   },
 ]
 
+const reservedRoomOptions: CheckInRoomDetails[] = [
+  {
+    ...walkInRoomOptions[0],
+    value: "reserved-room-202",
+    guestName: "Pramesh Katuwal",
+    guestPhone: "9815364055",
+  },
+  {
+    ...walkInRoomOptions[1],
+    value: "reserved-room-101",
+    guestName: "Pramesh Katuwal",
+    guestPhone: "9815364055",
+  },
+]
+
 export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   const [activeTab, setActiveTab] = useState<CheckInTab>("walk-in")
   const [selectedRoom, setSelectedRoom] = useState<string>("")
   const roomSelectId = useId()
+
+  const isReservedTab = activeTab === "reserved"
+
+  const roomOptions = useMemo(
+    () => (isReservedTab ? reservedRoomOptions : walkInRoomOptions),
+    [isReservedTab]
+  )
+
   const selectedRoomDetails = roomOptions.find((room) => room.value === selectedRoom)
   const hasSelectedRoom = Boolean(selectedRoomDetails)
+
+  const selectRoomLabel = isReservedTab ? "Select Reserved Room" : "Select Available Room"
+
+  const handleTabChange = (tabId: CheckInTab) => {
+    setActiveTab(tabId)
+    setSelectedRoom("")
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -104,7 +134,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabChange(tab.id)}
                 className={`-mb-px border-b pb-2 text-base transition-colors ${
                   activeTab === tab.id
                     ? "border-foreground font-medium text-foreground"
@@ -118,7 +148,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
 
           <div className="space-y-2">
             <label htmlFor={roomSelectId} className="text-sm text-neutral-8">
-              Select Available Room
+              {selectRoomLabel}
             </label>
 
             <Select value={selectedRoom} onValueChange={setSelectedRoom}>
@@ -138,7 +168,11 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
           {hasSelectedRoom && selectedRoomDetails && (
             <div className="space-y-3">
               <CheckInRoomSummary room={selectedRoomDetails} />
-              <CheckInGuestForm room={selectedRoomDetails} onCancel={() => onOpenChange(false)} />
+              <CheckInGuestForm
+                room={selectedRoomDetails}
+                isReservedGuest={isReservedTab}
+                onCancel={() => onOpenChange(false)}
+              />
             </div>
           )}
         </div>

@@ -13,6 +13,8 @@ export type CheckInRoomDetails = {
   facilities: string[]
   totalAmount: string
   amountLeftToPay: string
+  guestName?: string
+  guestPhone?: string
 }
 
 export function CheckInRoomSummary({ room }: CheckInRoomSummaryProps) {

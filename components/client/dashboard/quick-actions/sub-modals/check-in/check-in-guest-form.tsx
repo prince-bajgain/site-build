@@ -7,10 +7,14 @@ import type { CheckInRoomDetails } from "./check-in-room-summary"
 
 type CheckInGuestFormProps = {
   room: CheckInRoomDetails
+  isReservedGuest: boolean
   onCancel: () => void
 }
 
-export function CheckInGuestForm({ room, onCancel }: CheckInGuestFormProps) {
+export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGuestFormProps) {
+  const guestNameValue = isReservedGuest ? room.guestName ?? "Pramesh Katuwal" : ""
+  const guestPhoneValue = isReservedGuest ? room.guestPhone ?? "9815364055" : ""
+
   return (
     <div className="space-y-3 border-t border-border pt-2">
       <h3 className="text-base font-medium text-neutral-8">Guest Information</h3>
@@ -18,18 +22,18 @@ export function CheckInGuestForm({ room, onCancel }: CheckInGuestFormProps) {
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Full Name</label>
-          <Input defaultValue="Aakash Chaudhary" className="h-10 rounded-none" />
+          <Input defaultValue={guestNameValue} placeholder="Enter full name" className="h-10 rounded-none" />
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Guest Phone Number</label>
-          <Input defaultValue="982079749" className="h-10 rounded-none" />
+          <Input defaultValue={guestPhoneValue} placeholder="Enter phone number" className="h-10 rounded-none" />
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Check In Date</label>
           <div className="relative">
-            <Input type="date" defaultValue="2082-03-10" className="h-10 rounded-none pr-8" />
+            <Input type="date" className="h-10 rounded-none pr-8" />
             <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
@@ -37,14 +41,14 @@ export function CheckInGuestForm({ room, onCancel }: CheckInGuestFormProps) {
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Check Out Date</label>
           <div className="relative">
-            <Input type="date" defaultValue="2082-03-14" className="h-10 rounded-none pr-8" />
+            <Input type="date" className="h-10 rounded-none pr-8" />
             <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Number of Guests</label>
-          <Input defaultValue="2" className="h-10 rounded-none" />
+          <Input placeholder="Enter number" className="h-10 rounded-none" />
         </div>
 
         <div className="space-y-1">
@@ -55,7 +59,7 @@ export function CheckInGuestForm({ room, onCancel }: CheckInGuestFormProps) {
 
       <div className="space-y-1">
         <label className="text-xs text-muted-foreground">Amount Paid</label>
-        <Input defaultValue="NPR" className="h-10 rounded-none" />
+        <Input placeholder="NPR" className="h-10 rounded-none" />
       </div>
 
       <div className="space-y-1.5">
