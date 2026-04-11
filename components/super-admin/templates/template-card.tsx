@@ -14,7 +14,7 @@ export function TemplateCard({
     onDelete: (id: string) => void
 }) {
     return (
-        <div className="rounded-t-l border bg-white shadow-sm overflow-hidden flex flex-col">
+        <div className="rounded-t-l border bg-white overflow-hidden flex flex-col">
 
             <TemplateThumbnail src={template.thumbnail} name={template.name} />
 

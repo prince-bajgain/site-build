@@ -133,7 +133,7 @@ export default function SuperAdminSidebar() {
                     tooltip={item.title}
                     className={cn(
                       "cursor-pointer rounded-sm px-3 py-3 text-base font-semibold text-gray-600 transition-colors",
-                      "hover:bg-[#18349B] hover:text-[#f0f2fb]",
+                      "hover:bg-primary-1 hover:text-primary-6",
                     )}
                   >
                     <Icon className="size-4" />
@@ -172,8 +172,8 @@ export default function SuperAdminSidebar() {
                   className={cn(
                     "rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-[#18349B] text-[#18349B] [&>svg]:text-[#18349B]"
-                      : "text-gray-600 hover:bg-[#f0f2fb] hover:text-[#18349B] [&>svg]:text-gray-500 hover:[&>svg]:text-[#18349B]"
+                      ? "bg-primary-1 text-primary-6 [&>svg]:text-primary-6"
+                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6"
                   )}
                 >
                   <Link href={item.href}>
@@ -202,8 +202,8 @@ export default function SuperAdminSidebar() {
                   className={cn(
                     "rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-[#E8EBF8] text-[#18349B] [&>svg]:text-[#18349B]"
-                      : "text-gray-600 hover:bg-[#f0f2fb] hover:text-[#18349B] [&>svg]:text-gray-500 hover:[&>svg]:text-[#18349B]"
+                      ? "bg-primary-1 text-primary-6 [&>svg]:text-primary-6"
+                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6"
                   )}
                 >
                   <Link href={item.href}>
