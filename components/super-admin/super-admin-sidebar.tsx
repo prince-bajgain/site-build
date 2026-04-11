@@ -106,7 +106,7 @@ export default function SuperAdminSidebar() {
             aria-label="Expand sidebar"
           >
             <Image
-              src="/public/icons/icon.png"
+              src="/icons/icon.png"
               alt="Expand sidebar"
               width={26}
               height={26}
