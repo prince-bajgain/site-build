@@ -46,7 +46,7 @@ export default function DomainPage() {
         <h1 className="text-2xl font-bold text-[#101828]">Domain</h1>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-1 bg-gray-100 p-2 rounded-sm w-70">
+        <div className="flex items-center gap-1 bg-gray-zz100 p-2 rounded-sm w-70">
           {FILTERS.map((f) => (
             <button
               key={f}

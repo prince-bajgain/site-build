@@ -5,8 +5,7 @@ import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-
 import { toast } from "sonner"
 import { clients as initialClients } from "@/lib/super-admin/client.data"
 import { Client } from "@/schema/super-admin/client.schema"
-
-import { Search, Calendar, Download } from "lucide-react"
+import { Search, Download } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,6 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import DateRangePage from "@/components/super-admin/super-admin-date-range"
+
 
 export default function ClientsPage() {
   const [clients, setClients] = useState<Client[]>(initialClients)
@@ -91,15 +92,20 @@ export default function ClientsPage() {
   return (
     <div className="flex flex-col gap-4">
 
-      {/*  HEADER */}
-      <div className="flex sticky top-0 z-10 no-scrollbar flex-wrap items-center justify-between gap-4 px-4 py-3">
-        <h1 className="text-lg font-semibold text-[#101828]">Clients</h1>
+      {/* HEADER */}
+      <div className="flex items-center justify-between gap-4 px-4 py-3">
 
-        <div className="relative w-full max-w-sm">
+        {/* LEFT TITLE */}
+        <h1 className="text-lg font-semibold text-[#101828] shrink-0">
+          Clients
+        </h1>
+
+        {/* CENTER SEARCH */}
+        <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
           <Input
             placeholder="Search Client by Client ID or Name"
-            className="pl-10 h-9 text-sm rounded-sm shadow-none"
+            className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value)
@@ -108,7 +114,9 @@ export default function ClientsPage() {
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        {/* RIGHT FILTERS */}
+        <div className="flex items-center gap-2 shrink-0">
+
           <Select
             value={selectedCategory}
             onValueChange={(val) => {
@@ -116,7 +124,7 @@ export default function ClientsPage() {
               setCurrentPage(1)
             }}
           >
-            <SelectTrigger className="h-9 w-[200px] text-sm rounded-sm shadow-none">
+            <SelectTrigger className="h-9 w-[180px] text-sm rounded-sm shadow-none">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
@@ -127,18 +135,10 @@ export default function ClientsPage() {
             </SelectContent>
           </Select>
 
-          <Select defaultValue="today">
-            <SelectTrigger className="h-9 w-[130px] text-sm rounded-sm flex items-center gap-2 shadow-none">
-              <Calendar className="size-4 text-gray-500" />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="shadow-none">
-              <SelectItem value="today">Today</SelectItem>
-              <SelectItem value="yesterday">Yesterday</SelectItem>
-              <SelectItem value="week">This Week</SelectItem>
-              <SelectItem value="month">This Month</SelectItem>
-            </SelectContent>
-          </Select>
+          {/* DATE RANGE */}
+          <div className="h-9">
+            <DateRangePage />
+          </div>
 
           <Button
             onClick={handleExport}
@@ -147,10 +147,11 @@ export default function ClientsPage() {
             <Download className="size-4 mr-1" />
             Export
           </Button>
+
         </div>
       </div>
 
-      {/*  TABLE */}
+      {/* TABLE */}
       <SuperAdminClientsTable
         clients={clients}
         onEdit={handleEditSave}
