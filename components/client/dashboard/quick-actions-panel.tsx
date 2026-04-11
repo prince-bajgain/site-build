@@ -5,7 +5,7 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { quickActions } from "@/lib/client/dashboard.data"
 
-import { CheckInModal } from "./check-in-modal"
+import { CheckInModal } from "./quick-actions/check-in-modal"
 
 export function QuickActionsPanel() {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)

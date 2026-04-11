@@ -14,7 +14,7 @@ export function DashboardTopBar({ userName = "Pramesh Katuwal" }: DashboardTopBa
       <div className="flex items-center gap-2">
         <Button
           variant="outline"
-          className="h-9 min-w-0 flex-1 justify-between rounded-none border-border/40 bg-card px-3 text-sm text-muted-foreground sm:min-w-[112px] sm:flex-none"
+          className="h-9 min-w-0 flex-1 justify-between rounded-none border-border/40 bg-card px-3 text-sm text-muted-foreground sm:min-w-28 sm:flex-none"
         >
           <span className="flex items-center gap-2">
             <Calendar className="size-4" />
