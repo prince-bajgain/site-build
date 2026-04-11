@@ -1,0 +1,72 @@
+import { Check, LogIn, LogOut, SquareX, type LucideIcon } from "lucide-react"
+
+import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
+import type { BookingStatus } from "@/lib/client/dashboard.data"
+import type { DnsStatus, SslStatus } from "@/schema/super-admin/domain.schema"
+
+type AppStatusBadgeProps = {
+	label: string
+	className?: string
+	icon?: LucideIcon
+	rounded?: "none" | "sm" | "full"
+}
+
+type StatusConfig = {
+	label: string
+	className: string
+	icon?: LucideIcon
+}
+
+const baseBadgeClass = "inline-flex h-6 items-center gap-1.5 border px-2 text-xs font-medium"
+
+const roundedClass: Record<NonNullable<AppStatusBadgeProps["rounded"]>, string> = {
+	none: "rounded-none",
+	sm: "rounded-sm",
+	full: "rounded-full",
+}
+
+const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
+	booked: {
+		label: "Booked",
+		icon: Check,
+		className: "border-primary-2 bg-primary-1 text-primary-6",
+	},
+	"checked-out": {
+		label: "Checked Out",
+		icon: LogOut,
+		className: "border-warning-3 bg-warning-1 text-warning-8",
+	},
+	"checked-in": {
+		label: "Checked In",
+		icon: LogIn,
+		className: "border-success-3 bg-success-1 text-success-9",
+	},
+	canceled: {
+		label: "Cancel Reservation",
+		icon: SquareX,
+		className: "border-danger-3 bg-danger-1 text-danger-8",
+	},
+}
+
+export function AppStatusBadge({ label, className, icon: Icon, rounded = "sm" }: AppStatusBadgeProps) {
+	return (
+		<Badge className={cn(baseBadgeClass, roundedClass[rounded], className)}>
+			{Icon ? <Icon className="size-3.5" /> : null}
+			{label}
+		</Badge>
+	)
+}
+
+export function ClientBookingStatusBadge({ status }: { status: BookingStatus }) {
+	const config = bookingStatusConfig[status]
+
+	return (
+		<AppStatusBadge
+			label={config.label}
+			className={config.className}
+			icon={config.icon}
+			rounded="none"
+		/>
+	)
+}
