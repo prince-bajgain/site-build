@@ -14,6 +14,11 @@ type CheckInGuestFormProps = {
 export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGuestFormProps) {
   const guestNameValue = isReservedGuest ? room.guestName ?? "Pramesh Katuwal" : ""
   const guestPhoneValue = isReservedGuest ? room.guestPhone ?? "9815364055" : ""
+  const checkInDateValue = isReservedGuest ? room.guestCheckInDate ?? "" : ""
+  const checkOutDateValue = isReservedGuest ? room.guestCheckOutDate ?? "" : ""
+  const guestCountValue = isReservedGuest ? room.guestCount ?? "" : ""
+  const specialNoteValue = isReservedGuest ? room.guestSpecialNote ?? "" : ""
+  const amountPaidValue = isReservedGuest ? room.guestAmountPaid ?? "" : ""
 
   return (
     <div className="space-y-3 border-t border-border pt-2">
@@ -33,7 +38,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Check In Date</label>
           <div className="relative">
-            <Input type="date" className="h-10 rounded-none pr-8" />
+            <Input type="date" defaultValue={checkInDateValue} className="h-10 rounded-none pr-8" />
             <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
@@ -41,25 +46,25 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Check Out Date</label>
           <div className="relative">
-            <Input type="date" className="h-10 rounded-none pr-8" />
+            <Input type="date" defaultValue={checkOutDateValue} className="h-10 rounded-none pr-8" />
             <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Number of Guests</label>
-          <Input placeholder="Enter number" className="h-10 rounded-none" />
+          <Input defaultValue={guestCountValue} placeholder="Enter number" className="h-10 rounded-none" />
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Special Note</label>
-          <Input placeholder="Requests" className="h-10 rounded-none" />
+          <Input defaultValue={specialNoteValue} placeholder="Requests" className="h-10 rounded-none" />
         </div>
       </div>
 
       <div className="space-y-1">
         <label className="text-xs text-muted-foreground">Amount Paid</label>
-        <Input placeholder="NPR" className="h-10 rounded-none" />
+        <Input defaultValue={amountPaidValue} placeholder="NPR" className="h-10 rounded-none" />
       </div>
 
       <div className="space-y-1.5">

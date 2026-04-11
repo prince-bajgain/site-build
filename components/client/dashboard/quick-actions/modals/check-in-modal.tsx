@@ -87,12 +87,22 @@ const reservedRoomOptions: CheckInRoomDetails[] = [
     value: "reserved-room-202",
     guestName: "Pramesh Katuwal",
     guestPhone: "9815364055",
+    guestCheckInDate: "2026-04-11",
+    guestCheckOutDate: "2026-04-15",
+    guestCount: "2",
+    guestSpecialNote: "Late arrival expected",
+    guestAmountPaid: "Rs 17,000",
   },
   {
     ...walkInRoomOptions[1],
     value: "reserved-room-101",
     guestName: "Pramesh Katuwal",
     guestPhone: "9815364055",
+    guestCheckInDate: "2026-04-12",
+    guestCheckOutDate: "2026-04-14",
+    guestCount: "2",
+    guestSpecialNote: "High floor preferred",
+    guestAmountPaid: "Rs 19,000",
   },
 ]
 
@@ -118,8 +128,17 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
     setSelectedRoom("")
   }
 
+  const handleModalOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      setActiveTab("walk-in")
+      setSelectedRoom("")
+    }
+
+    onOpenChange(nextOpen)
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleModalOpenChange}>
       <DialogContent className="max-h-[88vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-140 sm:p-5" showCloseButton>
         <DialogHeader className="gap-0 border-b border-border pb-3">
           <DialogTitle className="text-2xl font-semibold text-foreground">Check In</DialogTitle>
@@ -169,9 +188,10 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
             <div className="space-y-3">
               <CheckInRoomSummary room={selectedRoomDetails} />
               <CheckInGuestForm
+                key={`${activeTab}-${selectedRoom}`}
                 room={selectedRoomDetails}
                 isReservedGuest={isReservedTab}
-                onCancel={() => onOpenChange(false)}
+                onCancel={() => handleModalOpenChange(false)}
               />
             </div>
           )}

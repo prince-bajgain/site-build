@@ -15,6 +15,11 @@ export type CheckInRoomDetails = {
   amountLeftToPay: string
   guestName?: string
   guestPhone?: string
+  guestCheckInDate?: string
+  guestCheckOutDate?: string
+  guestCount?: string
+  guestSpecialNote?: string
+  guestAmountPaid?: string
 }
 
 export function CheckInRoomSummary({ room }: CheckInRoomSummaryProps) {
