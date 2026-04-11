@@ -1,6 +1,6 @@
 'use client';
 
-import { Manrope } from 'next/font/google';
+import { Manrope, Playfair_Display, Cormorant_Garamond } from 'next/font/google';
 import { ReactNode } from 'react';
 import Script from 'next/script';
 import { Toaster } from '@/components/ui/sonner';
@@ -17,9 +17,21 @@ const manrope = Manrope({
   weight: ['400', '500', '600', '700', '800'],
 });
 
+const playfair = Playfair_Display({
+  variable: '--font-playfair',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: '--font-cormorant',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+});
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={cn("font-sans", manrope.variable)}>
+    <html lang="en" className={cn("font-sans", manrope.variable, playfair.variable, cormorant.variable)}>
       <head>
         <Script
           crossOrigin="anonymous"

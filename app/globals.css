@@ -24,6 +24,7 @@
   --color-primary-9: var(--primary-9);
   --color-primary-10: var(--primary-10);
   --color-primary-11: var(--primary-11);
+  --color-primary-12: var(--primary-12);
   --color-secondary-1: var(--secondary-1);
   --color-secondary-2: var(--secondary-2);
   --color-secondary-3: var(--secondary-3);
@@ -35,6 +36,7 @@
   --color-secondary-9: var(--secondary-9);
   --color-secondary-10: var(--secondary-10);
   --color-secondary-11: var(--secondary-11);
+  --color-secondary-12: var(--secondary-12);
   --color-neutral-1: var(--neutral-1);
   --color-neutral-2: var(--neutral-2);
   --color-neutral-3: var(--neutral-3);
@@ -131,6 +133,7 @@
   --primary-9: #2A0F2F;
   --primary-10: #210C25;
   --primary-11: #150718;
+  --primary-12: #0D243A;
   --secondary-1: #FFF1E9;
   --secondary-2: #FFEADD;
   --secondary-3: #FFD4BA;
@@ -142,6 +145,7 @@
   --secondary-9: #73350E;
   --secondary-10: #59290B;
   --secondary-11: #472008;
+  --secondary-12: #D3A938;
   --neutral-1: #FDFDFD;
   --neutral-2: #FAFAFA;
   --neutral-3: #F5F5F5;
