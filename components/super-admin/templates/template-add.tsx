@@ -88,7 +88,7 @@ export function AddTemplateDialog({ open, onClose, onAdd }: AddTemplateDialogPro
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[520px] h-[90vh] flex flex-col p-0 gap-0 rounded-xl overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[520px] h-[90vh] flex flex-col p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
 
         {/* ── Header ── */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
@@ -106,7 +106,7 @@ export function AddTemplateDialog({ open, onClose, onAdd }: AddTemplateDialogPro
         </DialogHeader>
 
         {/* ── Body ── */}
-       <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4 pr-2">
+       <div className="flex-1 no-scrollbar overflow-y-auto px-6 py-5 space-y-4 pr-2">
 
           {/* Template Name */}
           <div className="space-y-1.5">
@@ -219,7 +219,7 @@ export function AddTemplateDialog({ open, onClose, onAdd }: AddTemplateDialogPro
             Cancel
           </Button>
           <Button
-            className="h-10 px-6 text-sm font-semibold bg-[#18349B] hover:bg-[#122a7a]"
+            className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
             onClick={handleSubmit}
             disabled={!name.trim()}
           >

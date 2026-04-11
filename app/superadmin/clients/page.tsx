@@ -92,7 +92,7 @@ export default function ClientsPage() {
     <div className="flex flex-col gap-4">
 
       {/*  HEADER */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3">
+      <div className="flex sticky top-0 z-10 no-scrollbar flex-wrap items-center justify-between gap-4 px-4 py-3">
         <h1 className="text-lg font-semibold text-[#101828]">Clients</h1>
 
         <div className="relative w-full max-w-sm">

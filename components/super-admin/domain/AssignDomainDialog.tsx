@@ -14,13 +14,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 
 import {
   AssignDomainFormSchema,
@@ -42,7 +35,6 @@ export function AssignDomainDialog({
   const {
     register,
     handleSubmit,
-    setValue,
     watch,
     reset,
     formState: { errors, isValid },
@@ -78,7 +70,6 @@ export function AssignDomainDialog({
     }
   }
 
-  // Derive a stable DNS host token from the subdomain
   const dnsHost = subdomain
     ? `@${subdomain.replace(/\./g, "").slice(0, 14)}`
     : "@yourhosttoken"
@@ -102,8 +93,10 @@ export function AssignDomainDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[460px] max-h-[80vh] overflow-y-auto p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
-        <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
+      <DialogContent className="sm:max-w-[460px] max-h-[80vh] overflow-y-auto p-0 gap-0 rounded-sm [&>button:last-child]:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        
+        {/* Sticky Header */}
+        <DialogHeader className="sticky top-0 z-10 flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100 bg-white">
           <DialogTitle className="text-[17px] font-bold text-gray-900">
             Assign New Domain
           </DialogTitle>
@@ -158,7 +151,7 @@ export function AssignDomainDialog({
 
             {/* DNS Instructions */}
             <div className="rounded-lg border border-gray-200 p-4 space-y-3 bg-gray-50/60">
-              <div >
+              <div>
                 <p className="text-sm font-semibold text-gray-800">DNS Instructions</p>
                 <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
                   Please configure this DNS record at your domain host to point it to our IP.
@@ -175,61 +168,60 @@ export function AssignDomainDialog({
                 </div>
               </div>
             </div>
+
+            {/* File Upload */}
+            <div
+              onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={handleFileDrop}
+              onClick={() => fileInputRef.current?.click()}
+              className={[
+                "flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed",
+                "py-8 cursor-pointer transition-colors",
+                dragOver
+                  ? "border-orange-400 bg-orange-50"
+                  : "border-gray-200 bg-gray-50/50 hover:border-gray-300 hover:bg-gray-50",
+              ].join(" ")}
+            >
+              <ImageIcon className="size-8 text-gray-300" />
+              {file ? (
+                <p className="text-sm font-medium text-gray-700">{file.name}</p>
+              ) : (
+                <>
+                  <p className="text-sm text-gray-500">Click or drag and drop to upload a file</p>
+                  <p className="text-xs text-gray-400">PNG, JPEG (Max 5 MB)</p>
+                </>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg"
+                className="hidden"
+                onChange={handleFileChange}
+              />
+            </div>
           </div>
-          {/* File upload */}
-          <div
-            onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={handleFileDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={[
-              "flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed",
-              "py-8 cursor-pointer transition-colors",
-              dragOver
-                ? "border-orange-400 bg-orange-50"
-                : "border-gray-200 bg-gray-50/50 hover:border-gray-300 hover:bg-gray-50",
-            ].join(" ")}
-          >
-            <ImageIcon className="size-8 text-gray-300" />
-            {file ? (
-              <p className="text-sm font-medium text-gray-700">{file.name}</p>
-            ) : (
-              <>
-                <p className="text-sm text-gray-500">Click or drag and drop to upload a file</p>
-                <p className="text-xs text-gray-400">PNG, JPEG (Max 5 MB)</p>
-              </>
-            )}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg"
-              className="hidden"
-              onChange={handleFileChange}
-            />
+
+          {/* Sticky Footer */}
+          <div className="sticky bottom-0 z-10 flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 bg-white">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-10 px-6 text-sm font-medium border-gray-200 text-gray-700 hover:bg-gray-50"
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
+              disabled={!isValid}
+            >
+              Assign Domain
+            </Button>
           </div>
-
- 
-
-
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 px-6 text-sm font-medium border-gray-200 text-gray-700 hover:bg-gray-50"
-            onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
-            disabled={!isValid}
-          >
-            Assign Domain
-          </Button>
-        </div>
         </form>
       </DialogContent>
-    </Dialog >
+    </Dialog>
   )
 }
