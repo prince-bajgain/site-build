@@ -84,7 +84,7 @@ export function AddPlanDialog({ open, onClose, onAdd }: AddPlanDialogProps) {
         </DialogHeader>
 
         {/* Body */}
-        <div className="px-6 py-5 space-y-4">
+        <div className="flex-1 overflow-y-auto no-scrollbar px-6 py-5 space-y-4 pr-2">
 
           {/* Plan Name */}
           <div className="space-y-1.5">

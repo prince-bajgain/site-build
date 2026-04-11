@@ -14,7 +14,7 @@ export function TemplateCard({
     onDelete: (id: string) => void
 }) {
     return (
-        <div className="rounded-t-l border bg-white shadow-sm overflow-hidden flex flex-col">
+        <div className="rounded-t-l border bg-white overflow-hidden flex flex-col">
 
             <TemplateThumbnail src={template.thumbnail} name={template.name} />
 
@@ -54,7 +54,7 @@ export function TemplateCard({
                 {/* Edit */}
                 <button
                     onClick={() => onEdit(template.id)}
-                    className="size-9 rounded-sm border flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
+                    className="size-9 rounded-sm border  flex items-center justify-center text-gray-600 transition-colors"
                 >
                     <Pencil className="size-4" />
                 </button>
@@ -62,7 +62,7 @@ export function TemplateCard({
                 {/* Delete */}
                 <button
                     onClick={() => onDelete(template.id)}
-                    className="size-9 rounded-sm border border-red-100 bg-red-50 text-red-600 flex items-center justify-center hover:bg-red-100 transition-colors"
+                    className="size-9 rounded-sm border-red-100 bg-danger-8 text-white flex items-center justify-center transition-colors"
                 >
                     <Trash2 className="size-4" />
                 </button>

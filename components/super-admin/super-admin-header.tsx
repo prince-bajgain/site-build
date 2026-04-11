@@ -70,7 +70,7 @@ export default function SuperAdminHeader() {
           <DropdownMenuTrigger asChild>
             <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-sm">
               <Avatar size="sm">
-                <AvatarFallback className="bg-[#18349B] text-white font-semibold">
+                <AvatarFallback className="bg-primary-6 text-white font-semibold">
                   P
                 </AvatarFallback>
               </Avatar>

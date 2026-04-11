@@ -210,7 +210,7 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
             Discard Changes
           </Button>
           <Button
-            className="h-10 px-6 text-sm font-semibold bg-primary hover:bg-primary/90"
+            className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
             onClick={handleSave}
             disabled={!name.trim()}
           >

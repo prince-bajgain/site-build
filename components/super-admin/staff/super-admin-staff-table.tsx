@@ -38,7 +38,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
     )
 
     return (
-        <div className="min-h-screen ">
+        <div>
             <div className="max-w-[1440px] rounded-sm bg-white shadow-sm overflow-hidden">
                 <div >
                     <Table className="w-full">
@@ -85,7 +85,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                                     setStaffToDelete(member)
                                                     setDeleteModalOpen(true)
                                                 }}
-                                                className="bg-red-600 hover:bg-red-700 text-white "
+                                                className="bg-danger-8 hover:bg-danger-9 text-white "
                                             >
                                                 <Trash2 className="size-3.5" />
                                                 Delete

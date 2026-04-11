@@ -51,7 +51,7 @@ export function PlansTable({ plans, toggleVisibility, onEdit, onDelete }: Props)
 
     return (
         <div className="min-h-screen ">
-        <div className="max-w-[1440px] mx-auto bg-white border border-gray-200 shadow-sm">
+        <div className="max-w-[1440px] mx-auto bg-white border border-gray-200">
             <div>
                 <Table className="w-full">
                     <TableHeader className="bg-[#FAFAFA]">

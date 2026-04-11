@@ -77,7 +77,7 @@ export default function TemplatesPage() {
         </Button>
       </div>
 
-      <div className="max-h-[70vh] overflow-y-auto pr-2">
+      <div className="max-h-[70vh] no-scrollbar overflow-y-auto pr-2">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {templates.map((template) => (
             <TemplateCard

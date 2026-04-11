@@ -8,6 +8,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { useState } from "react"
+import DateRangePage from "../super-admin-date-range"
 
 export function ChartHeader({ title }: { title: string }) {
     const [dateRange, setDateRange] = useState("today")
@@ -21,7 +22,7 @@ export function ChartHeader({ title }: { title: string }) {
                 </h1>
             </div>
             <div className="flex items-center gap-2">
-                <Select value={dateRange} onValueChange={setDateRange}>
+                {/* <Select value={dateRange} onValueChange={setDateRange}>
                     <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-sm shadow-none focus:ring-0">
                         <Calendar className="size-4 text-gray-400 shrink-0" />
                         <SelectValue />
@@ -32,9 +33,9 @@ export function ChartHeader({ title }: { title: string }) {
                         <SelectItem value="month">This Month</SelectItem>
                         <SelectItem value="year">This Year</SelectItem>
                     </SelectContent>
-                </Select>
-
-                <Button className="h-9 px-3 text-sm bg-orange text-white rounded-sm border-0 shadow-none flex items-center gap-2">
+                </Select> */}
+                <DateRangePage />
+                <Button className="h-9 px-3 text-sm bg-secondary-4 text-white rounded-sm border-0 shadow-none flex items-center gap-2">
                     <Download className="size-4" />
                     Export
                 </Button>
