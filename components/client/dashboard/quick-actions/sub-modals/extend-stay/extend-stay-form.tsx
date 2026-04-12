@@ -32,8 +32,8 @@ export function ExtendStayForm({ room, onCancel }: ExtendStayFormProps) {
 
     onCancel()
     showAppToast({
-      title: "Stay Extended",
-      subtitle: `Guest stay extended by ${dayText}`,
+      title: "Extend Stay",
+      subtitle: `Guest stay extended for ${dayText}`,
     })
   }
 
