@@ -17,8 +17,8 @@ const extendStayRoomOptions: ExtendStayRoomDetails[] = [
   {
     value: "room-202",
     label: "Room - 202",
-    guestName: "Aakash Chaudhary",
-    guestPhone: "9826079749",
+    guestName: "Pramesh Katuwal",
+    guestPhone: "9815364055",
     checkedInDate: "2082-03-10",
     checkedOutDate: "2082-03-14",
     nights: "3 nights",

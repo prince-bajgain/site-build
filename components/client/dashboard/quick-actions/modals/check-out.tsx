@@ -26,8 +26,8 @@ const checkOutRoomOptions: CheckOutRoomDetails[] = [
 	{
 		value: "checked-in-room-202",
 		label: "Room - 202",
-		guestName: "Aakash Chaudhary",
-		guestPhone: "9826079749",
+		guestName: "Pramesh Katuwal",
+		guestPhone: "9815364055",
 		guestCheckInDate: "2082-03-10",
 		guestCheckOutDate: "2082-03-14",
 		nights: "3 nights",

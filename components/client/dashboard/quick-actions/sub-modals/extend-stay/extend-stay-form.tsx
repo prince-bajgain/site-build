@@ -1,3 +1,5 @@
+import { useState } from "react"
+
 import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,11 +24,16 @@ type ExtendStayFormProps = {
 }
 
 export function ExtendStayForm({ room, onCancel }: ExtendStayFormProps) {
+  const [extendedDays, setExtendedDays] = useState("")
+
   const handleExtendClick = () => {
+    const trimmedDays = extendedDays.trim()
+    const dayText = trimmedDays.length > 0 ? `${trimmedDays} day${trimmedDays === "1" ? "" : "s"}` : "0 days"
+
     onCancel()
     showAppToast({
       title: "Stay Extended",
-      subtitle: "Guest stay has been extended successfully",
+      subtitle: `Guest stay extended by ${dayText}`,
     })
   }
 
@@ -37,7 +44,13 @@ export function ExtendStayForm({ room, onCancel }: ExtendStayFormProps) {
 
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">How many more days guest want to stay ?</label>
-          <Input placeholder="Enter how many more days guest want to stay more" className="h-10 rounded-none" />
+          <Input
+            type="number"
+            value={extendedDays}
+            onChange={(event) => setExtendedDays(event.target.value)}
+            placeholder="Enter how many more days guest want to stay more"
+            className="h-10 rounded-none"
+          />
         </div>
       </div>
 
@@ -50,27 +63,27 @@ export function ExtendStayForm({ room, onCancel }: ExtendStayFormProps) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <div>
             <p className="text-xs text-muted-foreground">Room</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.label}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.label}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Checked In Date</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.checkedInDate}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.checkedInDate}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Checked Out Date</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.checkedOutDate}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.checkedOutDate}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Nights</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.nights}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.nights}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Room Charges</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.roomCharges}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.roomCharges}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Food & Services</p>
-            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.foodServices}</p>
+            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.foodServices}</p>
           </div>
         </div>
       </div>
