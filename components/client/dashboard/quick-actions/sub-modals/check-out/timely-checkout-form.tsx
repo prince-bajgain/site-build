@@ -27,7 +27,7 @@ export function TimelyCheckOutForm({ room, onCancel }: TimelyCheckOutFormProps) 
 
       <div className="space-y-1">
         <label className="text-xs text-muted-foreground">Amount Paid</label>
-        <Input defaultValue={room.amountPaid} className="h-10 rounded-none" />
+        <Input defaultValue={room.amountPaid} placeholder="Enter amount paid (Rs)" className="h-10 rounded-none" />
       </div>
 
       <div className="flex items-center justify-between bg-primary-6 px-3 py-2 text-white">

@@ -35,8 +35,6 @@ const checkOutTabs = [
 
 type CheckOutType = (typeof checkOutTabs)[number]["id"]
 
-// Removed duplicate local type alias for CheckOutRoomDetails
-
 const checkOutRoomOptions: CheckOutRoomDetails[] = [
 	{
 		value: "checked-in-room-202",
@@ -48,7 +46,7 @@ const checkOutRoomOptions: CheckOutRoomDetails[] = [
 		nights: "3 nights",
 		roomCharges: "Rs 16,000",
 		foodServices: "Rs 1,000",
-		amountPaid: "NPR",
+		amountPaid: "",
 		totalAmount: "Rs 17,000",
 		refundAmount: "Rs 4,000",
 	},
@@ -62,7 +60,7 @@ const checkOutRoomOptions: CheckOutRoomDetails[] = [
 		nights: "4 nights",
 		roomCharges: "Rs 18,000",
 		foodServices: "Rs 2,000",
-		amountPaid: "NPR",
+		amountPaid: "",
 		totalAmount: "Rs 20,000",
 		refundAmount: "Rs 5,000",
 	},
@@ -122,7 +120,10 @@ export function CheckOutModal({ open, onOpenChange }: CheckOutModalProps) {
 						</label>
 
 						<Select value={selectedRoom} onValueChange={setSelectedRoom}>
-							<SelectTrigger id={roomSelectId} className="h-10 rounded-none border-border/60 text-sm">
+							<SelectTrigger
+								id={roomSelectId}
+								className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
+							>
 								<SelectValue placeholder="Choose room" />
 							</SelectTrigger>
 							<SelectContent>

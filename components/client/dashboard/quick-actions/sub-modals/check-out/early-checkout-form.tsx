@@ -41,7 +41,7 @@ export function EarlyCheckOutForm({ room, onCancel }: EarlyCheckOutFormProps) {
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Refund Percentage</label>
             <Select>
-              <SelectTrigger className="h-10 rounded-none border-border/60 text-sm">
+              <SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
                 <SelectValue placeholder="Choose Refund Percentage" />
               </SelectTrigger>
               <SelectContent>
