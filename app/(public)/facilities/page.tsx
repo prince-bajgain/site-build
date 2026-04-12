@@ -39,8 +39,8 @@ const FacilitiesPage = () => {
                                 {/* Text */}
                                 <div className="w-full md:w-1/2 flex flex-col gap-4">
                                     <h3
-                                        className="text-2xl md:text-3xl font-bold text-primary-12"
-                                        style={{ fontFamily: "var(--font-cormorant)" }}
+                                        className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2"
+                                        style={{ fontFamily: 'var(--font-cormorant)' }}
                                     >
                                         {facility.title}
                                     </h3>
