@@ -5,65 +5,10 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
+import { rooms } from "@/types/public/rooms";
 
 const categories = ["ALL", "DELUXE ROOM", "STANDARD ROOM", "ROYAL SUITES"];
 
-const rooms = [
-    {
-        id: 1,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "STANDARD ROOM",
-    },
-    {
-        id: 2,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "STANDARD ROOM",
-    },
-    {
-        id: 3,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "DELUXE ROOM",
-    },
-    {
-        id: 4,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "DELUXE ROOM",
-    },
-    {
-        id: 5,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "ROYAL SUITES",
-    },
-    {
-        id: 6,
-        name: "Room 202",
-        guests: 2,
-        type: "Standard Room",
-        price: "$1,200",
-        image: "/public/about-banner.png",
-        category: "ROYAL SUITES",
-    },
-];
 
 const RoomsAndSuites = () => {
     const [activeCategory, setActiveCategory] = useState("ALL");
@@ -115,7 +60,7 @@ const RoomsAndSuites = () => {
                                         alt={room.name}
                                         fill
                                         unoptimized
-                                        className="object-cover hover:scale-105 transition-transform duration-500"
+                                        className="object-cover"
                                     />
                                     {/* Price Badge */}
                                     <div className="absolute bottom-3 left-3 px-3 py-1">
