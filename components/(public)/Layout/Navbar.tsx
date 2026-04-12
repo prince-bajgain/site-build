@@ -18,6 +18,7 @@ const Navbar = () => {
   const pathname = usePathname()
 
   const links: NavLink[] = [
+    { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Rooms & Suites", path: "/room" },
     { name: "Restaurant & Menu", path: "/restaurant" },
@@ -72,11 +73,10 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors whitespace-nowrap ${
-                  pathname === link.path
+                className={`transition-colors whitespace-nowrap ${pathname === link.path
                     ? "text-secondary-12"
                     : "text-neutral-1 hover:text-secondary-12"
-                }`}
+                  }`}
               >
                 {link.name}
               </Link>
@@ -107,17 +107,15 @@ const Navbar = () => {
       {/* Overlay */}
       <div
         id="overlay"
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${
-          menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
+          }`}
         onClick={handleOverlayClick}
       />
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-[#0A1F44] text-white z-50 transform transition-transform duration-300 md:hidden ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 bg-[#0A1F44] text-white z-50 transform transition-transform duration-300 md:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b">
@@ -137,11 +135,10 @@ const Navbar = () => {
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg pb-1 ${
-                pathname === link.path
+              className={`text-lg pb-1 ${pathname === link.path
                   ? "border-b-2 border-yellow-500 text-secondary-12"
                   : "hover:text-secondary-12"
-              }`}
+                }`}
             >
               {link.name}
             </Link>

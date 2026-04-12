@@ -1,14 +1,9 @@
+import Carousel from "@/components/(public)/Carousel"
 
-
-
-
-const page = () => {
-    return (
-        <div>
-
-
-        </div>
-    )
+export default function Page() {
+  return (
+    <div>
+    <Carousel />
+    </div>
+  )
 }
-
-export default page
