@@ -27,12 +27,12 @@ const MenuPage = () => {
                 <Container>
                     <div className="max-w-2xl mx-auto">
                         {/* Page Title */}
-                        <h2
-                            className="text-3xl md:text-4xl font-bold text-primary-12 text-center mb-10"
-                            style={{ fontFamily: "var(--font-cormorant)" }}
+                        <h3
+                            className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2 after:mx-auto"
+                            style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Our Menu
-                        </h2>
+                        </h3>
 
                         {/* Accordion */}
                         <div className="flex flex-col gap-0">
