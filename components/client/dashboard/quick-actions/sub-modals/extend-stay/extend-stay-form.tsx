@@ -1,5 +1,3 @@
-import { CalendarDays } from "lucide-react"
-
 import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,8 +7,13 @@ export type ExtendStayRoomDetails = {
   label: string
   guestName: string
   guestPhone: string
-  currentCheckOutDate: string
-  nightlyRate: string
+  checkedInDate: string
+  checkedOutDate: string
+  nights: string
+  roomCharges: string
+  foodServices: string
+  extraAmountToPay: string
+  totalAmount: string
 }
 
 type ExtendStayFormProps = {
@@ -29,36 +32,57 @@ export function ExtendStayForm({ room, onCancel }: ExtendStayFormProps) {
 
   return (
     <div className="space-y-3 border-t border-border pt-2">
-      <div className="space-y-1 border border-border/60 p-3">
-        <p className="text-lg font-semibold text-neutral-9">{room.guestName}</p>
-        <p className="text-sm text-neutral-8">{room.guestPhone}</p>
+      <div className="space-y-2 border border-border/60 p-3">
+        <h3 className="text-2xl font-semibold text-neutral-9">Extend Stay</h3>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">How many more days guest want to stay ?</label>
+          <Input placeholder="Enter how many more days guest want to stay more" className="h-10 rounded-none" />
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Current Check Out Date</label>
-          <div className="relative">
-            <Input type="date" defaultValue={room.currentCheckOutDate} className="h-10 rounded-none pr-8" readOnly />
-            <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="space-y-3 border border-border/60 p-3">
+        <div>
+          <p className="text-lg font-semibold text-neutral-9">{room.guestName}</p>
+          <p className="text-sm text-neutral-8">{room.guestPhone}</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <div>
+            <p className="text-xs text-muted-foreground">Room</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.label}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Checked In Date</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.checkedInDate}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Checked Out Date</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.checkedOutDate}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Nights</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.nights}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Room Charges</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.roomCharges}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Food & Services</p>
+            <p className="mt-1 text-xl font-semibold text-neutral-9">{room.foodServices}</p>
           </div>
         </div>
+      </div>
 
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Extend By (days)</label>
-          <Input type="number" placeholder="Enter days" className="h-10 rounded-none" />
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between bg-warning-2 px-3 py-2">
+          <span className="font-medium text-warning-9">Extra Amount To Pay</span>
+          <span className="font-semibold text-warning-9">{room.extraAmountToPay}</span>
         </div>
-
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">New Check Out Date</label>
-          <div className="relative">
-            <Input type="date" className="h-10 rounded-none pr-8" />
-            <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
-        </div>
-
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Rate Per Night</label>
-          <Input defaultValue={room.nightlyRate} className="h-10 rounded-none" readOnly />
+        <div className="flex items-center justify-between bg-primary-6 px-3 py-2 text-white">
+          <span className="font-medium">Total Amount</span>
+          <span className="font-semibold">{room.totalAmount}</span>
         </div>
       </div>
 

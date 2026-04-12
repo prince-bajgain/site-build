@@ -19,16 +19,26 @@ const extendStayRoomOptions: ExtendStayRoomDetails[] = [
     label: "Room - 202",
     guestName: "Aakash Chaudhary",
     guestPhone: "9826079749",
-    currentCheckOutDate: "2082-03-14",
-    nightlyRate: "Rs 4,000",
+    checkedInDate: "2082-03-10",
+    checkedOutDate: "2082-03-14",
+    nights: "3 nights",
+    roomCharges: "Rs 16,000",
+    foodServices: "Rs 1,000",
+    extraAmountToPay: "Rs 4,000",
+    totalAmount: "Rs 21,000",
   },
   {
     value: "room-101",
     label: "Room - 101",
     guestName: "Pramesh Katuwal",
     guestPhone: "9815364055",
-    currentCheckOutDate: "2082-03-16",
-    nightlyRate: "Rs 5,500",
+    checkedInDate: "2082-03-12",
+    checkedOutDate: "2082-03-16",
+    nights: "4 nights",
+    roomCharges: "Rs 18,000",
+    foodServices: "Rs 2,000",
+    extraAmountToPay: "Rs 5,000",
+    totalAmount: "Rs 25,000",
   },
 ]
 
@@ -57,7 +67,7 @@ export function ExtendStayModal({ open, onOpenChange }: ExtendStayModalProps) {
       onSelectedRoomChange={setSelectedRoom}
       roomOptions={extendStayRoomOptions}
       roomSelectId={roomSelectId}
-      selectPlaceholder="Choose room"
+      selectPlaceholder="Option"
     >
       {selectedRoomDetails && (
         <ExtendStayForm room={selectedRoomDetails} onCancel={() => handleModalOpenChange(false)} />
