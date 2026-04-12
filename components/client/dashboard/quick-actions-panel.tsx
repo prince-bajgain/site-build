@@ -7,7 +7,7 @@ import { quickActions } from "@/lib/client/dashboard.data"
 
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { CheckInModal } from "./quick-actions/modals/check-in"
-import { ExtendStayModal } from "./quick-actions/modals/extend-stay-modal"
+import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
 
 export function QuickActionsPanel() {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
