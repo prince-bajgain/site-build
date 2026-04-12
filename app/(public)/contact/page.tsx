@@ -97,7 +97,7 @@ const ContactPage = () => {
                         </div>
 
                         {/* Right — Send a Message */}
-                        <div className="md:w-1/2  bg-[#112E49] p-8 flex flex-col gap-6">
+                        <div className="md:w-1/2  bg-[#112E49] p-4 flex flex-col gap-6">
                             <h2
                                 className="text-2xl md:text-3xl font-bold text-white"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
