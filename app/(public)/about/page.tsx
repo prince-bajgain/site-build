@@ -57,11 +57,14 @@ const About = () => {
                     <div className="flex flex-col md:flex-row items-center gap-100">
                         {/* Text Section */}
                         <div className="flex-1">
-                            <h3 className="text-2xl md:text-3xl font-bold text-primary-12" style={{ fontFamily: 'var(--font-cormorant)' }}>
+                            <h3
+                                className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2"
+                                style={{ fontFamily: 'var(--font-cormorant)' }}
+                            >
                                 Our Story
                             </h3>
 
-                            <p className="text-[#15395B] leading-relaxed">
+                            <p className="text-[#15395B] leading-relaxed mt-3">
                                 Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since
                                 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable
                                 experience.
@@ -124,12 +127,12 @@ const About = () => {
                         <p className="text-sm font-bold text-[#C9960C] uppercase mb-2">
                             What We Believe
                         </p>
-                        <h2
-                            className="text-3xl md:text-4xl font-bold text-primary-12"
+                        <h3
+                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2 after:mx-auto"
                             style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Our Core Values
-                        </h2>
+                        </h3>
                     </div>
 
                     {/* Values Cards */}
@@ -162,12 +165,12 @@ const About = () => {
                         <p className="text-sm font-bold text-[#C9960C] uppercase mb-2">
                             Our People
                         </p>
-                        <h2
-                            className="text-3xl md:text-4xl font-bold text-primary-12"
+                        <h3
+                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2 after:mx-auto"
                             style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Leadership Team
-                        </h2>
+                        </h3>
                     </div>
 
                     {/* Team Cards */}
