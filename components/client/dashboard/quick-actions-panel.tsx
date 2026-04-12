@@ -7,10 +7,12 @@ import { quickActions } from "@/lib/client/dashboard.data"
 
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { CheckInModal } from "./quick-actions/modals/check-in-modal"
+import { ExtendStayModal } from "./quick-actions/modals/extend-stay-modal"
 
 export function QuickActionsPanel() {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
+  const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
 
   const handleQuickActionClick = (actionId: string) => {
     if (actionId === "check-in") {
@@ -20,6 +22,11 @@ export function QuickActionsPanel() {
 
     if (actionId === "check-out") {
       setIsCheckOutModalOpen(true)
+      return
+    }
+
+    if (actionId === "extend-stay") {
+      setIsExtendStayModalOpen(true)
     }
   }
 
@@ -55,6 +62,7 @@ export function QuickActionsPanel() {
 
       <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
       <CheckOutModal open={isCheckOutModalOpen} onOpenChange={setIsCheckOutModalOpen} />
+      <ExtendStayModal open={isExtendStayModalOpen} onOpenChange={setIsExtendStayModalOpen} />
     </>
   )
 }

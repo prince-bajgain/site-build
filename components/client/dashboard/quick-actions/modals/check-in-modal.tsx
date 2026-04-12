@@ -2,20 +2,7 @@
 
 import { useId, useMemo, useState } from "react"
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { QuickActionModalShell } from "./quick-action-modal-shell"
 
 import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
 import {
@@ -138,65 +125,32 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleModalOpenChange}>
-      <DialogContent className="max-h-[88vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-140 sm:p-5" showCloseButton>
-        <DialogHeader className="gap-0 border-b border-border pb-3">
-          <DialogTitle className="text-2xl font-semibold text-foreground">Check In</DialogTitle>
-          <DialogDescription className="sr-only">
-            Choose a check-in type and select an available room.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4">
-          <div className="flex items-center gap-8 border-b border-border">
-            {checkInTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleTabChange(tab.id)}
-                className={`-mb-px border-b pb-2 text-base transition-colors ${
-                  activeTab === tab.id
-                    ? "border-foreground font-medium text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor={roomSelectId} className="text-sm text-neutral-8">
-              {selectRoomLabel}
-            </label>
-
-            <Select value={selectedRoom} onValueChange={setSelectedRoom}>
-              <SelectTrigger id={roomSelectId} className="h-10 rounded-none border-border/60 text-sm">
-                <SelectValue placeholder="Option" />
-              </SelectTrigger>
-              <SelectContent>
-                {roomOptions.map((room) => (
-                  <SelectItem key={room.value} value={room.value}>
-                    {room.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {hasSelectedRoom && selectedRoomDetails && (
-            <div className="space-y-3">
-              <CheckInRoomSummary room={selectedRoomDetails} />
-              <CheckInGuestForm
-                key={`${activeTab}-${selectedRoom}`}
-                room={selectedRoomDetails}
-                isReservedGuest={isReservedTab}
-                onCancel={() => handleModalOpenChange(false)}
-              />
-            </div>
-          )}
+    <QuickActionModalShell
+      open={open}
+      onOpenChange={handleModalOpenChange}
+      title="Check In"
+      description="Choose a check-in type and select an available room."
+      tabs={checkInTabs}
+      activeTab={activeTab}
+      onTabChange={(tabId) => handleTabChange(tabId as CheckInTab)}
+      selectLabel={selectRoomLabel}
+      selectedRoom={selectedRoom}
+      onSelectedRoomChange={setSelectedRoom}
+      roomOptions={roomOptions}
+      roomSelectId={roomSelectId}
+      selectPlaceholder="Option"
+    >
+      {hasSelectedRoom && selectedRoomDetails && (
+        <div className="space-y-3">
+          <CheckInRoomSummary room={selectedRoomDetails} />
+          <CheckInGuestForm
+            key={`${activeTab}-${selectedRoom}`}
+            room={selectedRoomDetails}
+            isReservedGuest={isReservedTab}
+            onCancel={() => handleModalOpenChange(false)}
+          />
         </div>
-      </DialogContent>
-    </Dialog>
+      )}
+    </QuickActionModalShell>
   )
 }
