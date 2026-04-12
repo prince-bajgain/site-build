@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react"
 
-import { QuickActionModalShell } from "./quick-action-modal-shell"
+import { QuickActionModalShell } from "../quick-action-modal-shell"
 
 import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
 import {

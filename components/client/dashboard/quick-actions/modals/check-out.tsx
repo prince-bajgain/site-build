@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 
-import { QuickActionModalShell } from "./quick-action-modal-shell"
+import { QuickActionModalShell } from "../quick-action-modal-shell"
 
 import { EarlyCheckOutForm } from "@/components/client/dashboard/quick-actions/sub-modals/check-out/early-checkout-form"
 import {

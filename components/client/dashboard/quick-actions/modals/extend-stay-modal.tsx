@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 
-import { QuickActionModalShell } from "./quick-action-modal-shell"
+import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
   ExtendStayForm,
   type ExtendStayRoomDetails,
