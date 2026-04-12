@@ -1,7 +1,6 @@
 "use client"
 
 import { useId, useState } from "react"
-import { CalendarDays } from "lucide-react"
 
 import {
 	Dialog,
@@ -10,8 +9,6 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
 	Select,
 	SelectContent,
@@ -19,7 +16,12 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select"
-import { showAppToast } from "@/components/common/toaster"
+
+import { EarlyCheckOutForm } from "@/components/client/dashboard/quick-actions/sub-modals/check-out/early-checkout-form"
+import {
+	TimelyCheckOutForm,
+	type CheckOutRoomDetails,
+} from "@/components/client/dashboard/quick-actions/sub-modals/check-out/timely-checkout-form"
 
 type CheckOutModalProps = {
 	open: boolean
@@ -33,49 +35,36 @@ const checkOutTabs = [
 
 type CheckOutType = (typeof checkOutTabs)[number]["id"]
 
-type CheckOutRoomDetails = {
-	value: string
-	label: string
-	roomType: string
-	floor: string
-	nightlyRate: string
-	guestName: string
-	guestPhone: string
-	guestCheckInDate: string
-	scheduledCheckOutDate: string
-	guestCount: string
-	totalAmount: string
-	amountDue: string
-}
+// Removed duplicate local type alias for CheckOutRoomDetails
 
 const checkOutRoomOptions: CheckOutRoomDetails[] = [
 	{
 		value: "checked-in-room-202",
 		label: "Room - 202",
-		roomType: "Standard Room",
-		floor: "Floor 1",
-		nightlyRate: "Rs 4,000",
-		guestName: "Pramesh Katuwal",
-		guestPhone: "9815364055",
-		guestCheckInDate: "2026-04-11",
-		scheduledCheckOutDate: "2026-04-15",
-		guestCount: "2",
-		totalAmount: "Rs 21,000",
-		amountDue: "Rs 4,000",
+		guestName: "Aakash Chaudhary",
+		guestPhone: "9826079749",
+		guestCheckInDate: "2082-03-10",
+		guestCheckOutDate: "2082-03-14",
+		nights: "3 nights",
+		roomCharges: "Rs 16,000",
+		foodServices: "Rs 1,000",
+		amountPaid: "NPR",
+		totalAmount: "Rs 17,000",
+		refundAmount: "Rs 4,000",
 	},
 	{
 		value: "checked-in-room-101",
 		label: "Room - 101",
-		roomType: "Deluxe Room",
-		floor: "Floor 1",
-		nightlyRate: "Rs 5,500",
-		guestName: "Aakash Sharma",
-		guestPhone: "9812345678",
-		guestCheckInDate: "2026-04-12",
-		scheduledCheckOutDate: "2026-04-14",
-		guestCount: "2",
-		totalAmount: "Rs 24,000",
-		amountDue: "Rs 5,000",
+		guestName: "Pramesh Katuwal",
+		guestPhone: "9815364055",
+		guestCheckInDate: "2082-03-12",
+		guestCheckOutDate: "2082-03-16",
+		nights: "4 nights",
+		roomCharges: "Rs 18,000",
+		foodServices: "Rs 2,000",
+		amountPaid: "NPR",
+		totalAmount: "Rs 20,000",
+		refundAmount: "Rs 5,000",
 	},
 ]
 
@@ -85,19 +74,9 @@ export function CheckOutModal({ open, onOpenChange }: CheckOutModalProps) {
 	const roomSelectId = useId()
 
 	const selectedRoomDetails = checkOutRoomOptions.find((room) => room.value === selectedRoom)
-	const checkOutDate =
-		activeTab === "early" ? "2026-04-13" : selectedRoomDetails?.scheduledCheckOutDate ?? ""
 
 	const handleTabChange = (tabId: CheckOutType) => {
 		setActiveTab(tabId)
-	}
-
-	const handleCheckOutClick = () => {
-		handleModalOpenChange(false)
-		showAppToast({
-			title: "Checked Out",
-			subtitle: "Guest checked out successfully",
-		})
 	}
 
 	const handleModalOpenChange = (nextOpen: boolean) => {
@@ -157,65 +136,20 @@ export function CheckOutModal({ open, onOpenChange }: CheckOutModalProps) {
 					</div>
 
 					{selectedRoomDetails && (
-						<div className="space-y-3 border-t border-border pt-2">
-							<h3 className="text-base font-medium text-neutral-8">Guest Information</h3>
-
-							<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-								<div className="space-y-1">
-									<label className="text-xs text-muted-foreground">Full Name</label>
-									<Input defaultValue={selectedRoomDetails.guestName} className="h-10 rounded-none" readOnly />
-								</div>
-
-								<div className="space-y-1">
-									<label className="text-xs text-muted-foreground">Guest Phone Number</label>
-									<Input defaultValue={selectedRoomDetails.guestPhone} className="h-10 rounded-none" readOnly />
-								</div>
-
-								<div className="space-y-1">
-									<label className="text-xs text-muted-foreground">Check In Date</label>
-									<div className="relative">
-										<Input type="date" defaultValue={selectedRoomDetails.guestCheckInDate} className="h-10 rounded-none pr-8" readOnly />
-										<CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-									</div>
-								</div>
-
-								<div className="space-y-1">
-									<label className="text-xs text-muted-foreground">Check Out Date</label>
-									<div className="relative">
-										<Input type="date" defaultValue={checkOutDate} className="h-10 rounded-none pr-8" />
-										<CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-									</div>
-								</div>
-							</div>
-
-							<div className="space-y-1.5">
-								<div className="flex items-center justify-between bg-warning-2 px-3 py-2">
-									<span className="font-medium text-warning-9">Amount Due</span>
-									<span className="font-semibold text-warning-9">{selectedRoomDetails.amountDue}</span>
-								</div>
-								<div className="flex items-center justify-between bg-primary-6 px-3 py-2 text-white">
-									<span className="font-medium">Total Amount</span>
-									<span className="font-semibold">{selectedRoomDetails.totalAmount}</span>
-								</div>
-							</div>
-
-							<div className="flex items-center justify-end gap-2 pt-2">
-								<Button
-									type="button"
-									variant="outline"
-									className="h-10 min-w-27 rounded-none"
-									onClick={() => handleModalOpenChange(false)}
-								>
-									Cancel
-								</Button>
-								<Button
-									type="button"
-									className="h-10 min-w-41 rounded-none bg-primary-6 text-white hover:bg-primary-7"
-									onClick={handleCheckOutClick}
-								>
-									Check Out Guest
-								</Button>
-							</div>
+						<div className="space-y-3">
+							{activeTab === "timely" ? (
+								<TimelyCheckOutForm
+									key={`timely-${selectedRoom}`}
+									room={selectedRoomDetails}
+									onCancel={() => handleModalOpenChange(false)}
+								/>
+							) : (
+								<EarlyCheckOutForm
+									key={`early-${selectedRoom}`}
+									room={selectedRoomDetails}
+									onCancel={() => handleModalOpenChange(false)}
+								/>
+							)}
 						</div>
 					)}
 				</div>
