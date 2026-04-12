@@ -53,7 +53,7 @@ const Footer = () => {
                         />
                     </div>
 
-                    <p className="text-[#D5D7DA] text-sm leading-relaxed">
+                    <p className="text-[#FDFDFD] text-sm leading-relaxed">
                         Defining excellence in luxury hospitality since 1995.
                         <br />
                         A sanctuary for the refined traveler.
@@ -65,7 +65,7 @@ const Footer = () => {
                             <Link
                                 key={index}
                                 href={social.href}
-                                className="text-[#D5D7DA] hover:text-[#C9960C] transition-colors duration-200 border border-[#D5D7DA]/10 hover:border-[#C9960C] p-2 "
+                                className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2 "
                             >
                                 {social.icon}
                             </Link>
@@ -83,7 +83,7 @@ const Footer = () => {
                             <li key={link.label}>
                                 <Link
                                     href={link.href}
-                                    className="text-[#D5D7DA] text-sm hover:text-[#C9960C] transition-colors duration-200"
+                                    className="text-[#FDFDFD] text-sm hover:text-[#C9960C] transition-colors duration-200"
                                 >
                                     {link.label}
                                 </Link>
@@ -101,7 +101,7 @@ const Footer = () => {
                         {contactInfo.map((item, index) => (
                             <li key={index} className="flex items-start gap-3">
                                 {item.icon}
-                                <span className="text-[#D5D7DA] text-sm leading-relaxed">
+                                <span className="text-[#FDFDFD] text-sm leading-relaxed">
                                     {item.text}
                                 </span>
                             </li>
@@ -113,19 +113,19 @@ const Footer = () => {
             {/* Bottom Bar */}
             <div className="border-t border-[#C9960C]/20 font-bold">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
-                    <p className="text-[#D5D7DA] text-xs tracking-wide">
+                    <p className="text-[#FDFDFD] text-xs tracking-wide">
                         © {new Date().getFullYear()} CLASSICO THEME. ALL RIGHT RESERVED
                     </p>
                     <div className="flex items-center gap-6">
                         <Link
                             href="#"
-                            className="text-[#D5D7DA] text-xs hover:text-[#C9960C] transition-colors duration-200"
+                            className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
                         >
                             PRIVACY POLICY
                         </Link>
                         <Link
                             href="#"
-                            className="text-[#D5D7DA] text-xs hover:text-[#C9960C] transition-colors duration-200"
+                            className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
                         >
                             TERMS & CONDITIONS
                         </Link>
