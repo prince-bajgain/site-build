@@ -46,11 +46,11 @@ const Carousel = () => {
         {/* Hero Text */}
         <div className="absolute inset-0 z-20 flex items-center justify-center text-center px-4">
           <div className="text-white max-w-4xl">
-            <h1 className="font-main font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl drop-shadow-lg leading-tight">
-              Hotel Hamro Youth Resort
+            <h1 className="font-main font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl drop-shadow-lg leading-tight" style={{ fontFamily: 'var(--font-cormorant)' }}>
+              The Royal Hotel
             </h1>
             <p className="text-gray-200 font-secondary mt-4 sm:mt-6 text-base sm:text-lg md:text-xl drop-shadow-md max-w-2xl mx-auto">
-              Explore breathtaking destinations, local culture, and unique stays.
+              Where world-class luxury meets the tranquil beauty of nature's finest landscapes.
             </p>
           </div>
         </div>
