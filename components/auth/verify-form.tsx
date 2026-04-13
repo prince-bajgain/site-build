@@ -162,12 +162,12 @@ const VerifyForm = () => {
             </div>
 
             <div className="mb-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-neutral-9 sm:text-base">Didn&apos;t receive code ?</p>
+                <p className="text-sm text-neutral-9 sm:text-base">Didn't receive code ?</p>
                 <button
                     type="button"
                     onClick={handleResend}
                     disabled={isResending}
-                    className="text-sm font-medium text-primary-6 hover:text-primary-7 hover:underline disabled:opacity-60 sm:text-base"
+                    className="text-sm font-medium text-primary-6 hover:text-primary-7 hover:underline disabled:opacity-60 sm:text-base cursor-pointer"
                 >
                     {isResending ? "Resending..." : "Resend Code"}
                 </button>

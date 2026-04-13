@@ -183,7 +183,7 @@ export default function HotelSetupPage() {
             <Button
               onClick={handleContinue}
               disabled={isLoading}
-              className="w-full rounded-sm bg-secondary-4 px-4 py-2 text-white hover:bg-secondary-5 sm:w-auto"
+              className="w-full rounded-sm bg-secondary-4 px-4 py-2 text-white hover:bg-secondary-5 sm:w-auto cursor-pointer"
             >
               {isLoading ? 'Continuing...' : 'Continue'}
             </Button>
