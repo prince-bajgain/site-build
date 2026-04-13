@@ -176,7 +176,7 @@ export default function HotelSetupPage() {
               onClick={handleBack}
               variant="outline"
               disabled={isLoading}
-              className="w-full rounded-sm bg-neutral-4 px-4 py-2 text-neutral-11 hover:bg-neutral-5 sm:w-auto"
+              className="w-full rounded-sm bg-neutral-4 px-4 py-2 text-neutral-11 hover:bg-neutral-5 sm:w-auto cursor-pointer"
             >
               Back
             </Button>
