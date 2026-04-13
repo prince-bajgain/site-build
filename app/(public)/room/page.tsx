@@ -65,7 +65,7 @@ const RoomsAndSuites = () => {
                                     {/* Price Badge */}
                                     <div className="absolute bottom-3 left-3 px-3 py-1">
                                         <span className="text-secondary-12 text-[10px] font-bold tracking-wider uppercase">
-                                            From {room.price}/Night
+                                            From Rs {room.price}/Night
                                         </span>
                                     </div>
                                 </div>
@@ -85,7 +85,7 @@ const RoomsAndSuites = () => {
                                     </div>
 
                                     <Link
-                                        href={`/rooms/${room.id}`}
+                                        href={`/room/${room.id}`}
                                         className="bg-[#C9960C] text-white text-[10px] font-bold tracking-widest uppercase px-4 py-2 hover:bg-[#a97d0a] transition-colors duration-200 whitespace-nowrap"
                                     >
                                         Book Now

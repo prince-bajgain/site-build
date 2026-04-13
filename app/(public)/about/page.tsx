@@ -54,11 +54,11 @@ const About = () => {
                     </div>
 
                     {/* Content */}
-                    <div className="flex flex-col md:flex-row items-center gap-100">
+                    <div className="flex flex-col md:flex-row items-center justify-center gap-20">
                         {/* Text Section */}
                         <div className="flex-1">
                             <h3
-                                className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2"
+                                className=" text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2"
                                 style={{ fontFamily: 'var(--font-cormorant)' }}
                             >
                                 Our Story
@@ -75,14 +75,14 @@ const About = () => {
                             </p>
                         </div>
                         {/* Image Section */}
-                        <div className="flex-1 relative h-64  md:h-40 lg:h-66 overflow-hidden">
+                        <div className=" ">
                             <Image
                                 src="/public/about-banner.png"
                                 alt="about-image"
+                                // fill
+                                width={300}
                                 height={500}
-                                width={500}
-                                unoptimized
-                                className="object-cover w-100 h-44 md:h-54 lg:h-66"
+                                className="h-44 md:h-54 lg:h-66 w-44 md:w-96 lg:w-96"
                                 priority
 
                             />
