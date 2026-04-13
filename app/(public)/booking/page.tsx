@@ -1,12 +1,137 @@
-import PageBanner from "@/components/(public)/PageBanner"
+"use client";
+import PageBanner from "@/components/(public)/PageBanner";
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 
+const steps = ["Room Details", "Guest Info", "Payment"];
 
-const Booking = () => {
+export default function BookingPage() {
+    const [checkIn, setCheckIn] = useState("12/27/2082");
+    const [checkOut, setCheckOut] = useState("12/27/2082");
+    const [room, setRoom] = useState("Standard Room - Room 202");
+    const [guests, setGuests] = useState("Deluxe Room");
+    const currentStep = 0;
+
     return (
-        <PageBanner
-            image="/public/about-banner.png"
-            title="Book Your Stay" name={''} />
-    )
-}
+        <div>
+            {/* Hero Banner */}
+            <PageBanner
+                image="/public/about-banner.png"
+                title="Book Your Stay"
+                name=""
+            />
 
-export default Booking
+            <div className="bg-white min-h-screen py-10 px-4 font-serif">
+                {/* Step Bar */}
+                <div className="flex items-center justify-center gap-0 mb-10">
+                    {steps.map((label, i) => (
+                        <div key={i} className="flex items-center">
+                            <div className="flex flex-col items-center gap-1.5">
+                                <div
+                                    className={`w-10 h-10 border flex items-center justify-center text-sm
+                  ${i === currentStep
+                                            ? "bg-[#AB800A] border-[#AB800A] text-white"
+                                            : "bg-transparent border-[#AB800A] text-[#AB800A]"
+                                        }`}
+                                >
+                                    {i + 1}
+                                </div>
+                                <span className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
+                                    {label}
+                                </span>
+                            </div>
+                            {i < steps.length - 1 && (
+                                <div className="w-20 h-px bg-[#AB800A] mb-5 mx-0" />
+                            )}
+                        </div>
+                    ))}
+                </div>
+
+                {/* Form Card */}
+                <div className="max-w-2xl mx-auto bg-[#FAF5E7] border border-[#e0d9b5] rounded-sm p-10">
+                    <h2 className="text-xl font-bold text-[#2a2218] mb-7 font-serif">
+                        Room Details
+                    </h2>
+
+                    <div className="grid grid-cols-2 gap-6 mb-6">
+                        <div className="flex flex-col gap-1.5">
+                            <label className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
+                                Check-in Date
+                            </label>
+                            <input
+                                type="text"
+                                value={checkIn}
+                                onChange={(e) => setCheckIn(e.target.value)}
+                                className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] font-serif outline-none"
+                            />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                            <label className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
+                                Check-out Date
+                            </label>
+                            <input
+                                type="text"
+                                value={checkOut}
+                                onChange={(e) => setCheckOut(e.target.value)}
+                                className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] font-serif outline-none"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-6 mb-8">
+    
+    {/* Room */}
+    <div className="flex flex-col gap-1.5">
+        <label className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
+            Room
+        </label>
+
+        <div className="relative group">
+            <select
+                value={room}
+                onChange={(e) => setRoom(e.target.value)}
+                className="w-full bg-transparent border-0 border-b border-[#AB800A] py-2 pr-8 text-sm text-[#AB800A] font-serif outline-none appearance-none cursor-pointer transition-all duration-200 focus:border-[#C9960C]"
+            >
+                <option>Standard Room - Room 202</option>
+                <option>Deluxe Room - Room 301</option>
+                <option>Suite - Room 401</option>
+            </select>
+
+            {/* Perfectly centered icon */}
+            <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A] transition-transform duration-200 group-focus-within:rotate-180" />
+        </div>
+    </div>
+
+    {/* Guests */}
+    <div className="flex flex-col gap-1.5">
+        <label className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
+            No of Guests
+        </label>
+
+        <div className="relative group">
+            <select
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                className="w-full bg-transparent border-0 border-b border-[#AB800A] py-2 pr-8 text-sm text-[#AB800A] font-serif outline-none appearance-none cursor-pointer transition-all duration-200 focus:border-[#C9960C]"
+            >
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+            </select>
+
+            <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A] transition-transform duration-200 group-focus-within:rotate-180" />
+        </div>
+    </div>
+
+</div>
+
+                    <div className="flex justify-end">
+                        <button className="bg-[#C9960C] text-[#FDFDFD] px-7 py-2.5 text-[11px] tracking-[2px] font-sans font-bold uppercase hover:bg-[#9a7c24] transition-colors">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
