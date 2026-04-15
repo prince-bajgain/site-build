@@ -8,6 +8,7 @@ import { quickActions } from "@/lib/client/dashboard.data"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
+import { AddRoomModal } from "./quick-actions/modals/add-room"
 import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
 
 export function QuickActionsPanel() {
@@ -15,6 +16,7 @@ export function QuickActionsPanel() {
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+  const [isAddRoomModalOpen, setIsAddRoomModalOpen] = useState(false)
 
   const handleQuickActionClick = (actionId: string) => {
     if (actionId === "check-in") {
@@ -34,6 +36,11 @@ export function QuickActionsPanel() {
 
     if (actionId === "cancel-reservation") {
       setIsCancelReservationModalOpen(true)
+      return
+    }
+
+    if (actionId === "add-room") {
+      setIsAddRoomModalOpen(true)
     }
   }
 
@@ -74,6 +81,7 @@ export function QuickActionsPanel() {
         open={isCancelReservationModalOpen}
         onOpenChange={setIsCancelReservationModalOpen}
       />
+      <AddRoomModal open={isAddRoomModalOpen} onOpenChange={setIsAddRoomModalOpen} />
     </>
   )
 }
