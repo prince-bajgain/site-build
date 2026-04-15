@@ -9,6 +9,7 @@ import { RoomServiceCartFoodCard, type RoomServiceCartFoodItem } from "./cart-fo
 type RoomServiceCartSidebarProps = {
 	items: RoomServiceCartFoodItem[]
 	totalAmount: number
+	showHeader?: boolean
 	onDecreaseQuantity: (dishId: string) => void
 	onIncreaseQuantity: (dishId: string) => void
 	onRemoveItem: (dishId: string) => void
@@ -20,6 +21,7 @@ type RoomServiceCartSidebarProps = {
 export function RoomServiceCartSidebar({
 	items,
 	totalAmount,
+	showHeader = true,
 	onDecreaseQuantity,
 	onIncreaseQuantity,
 	onRemoveItem,
@@ -29,18 +31,20 @@ export function RoomServiceCartSidebar({
 }: RoomServiceCartSidebarProps) {
 	return (
 		<div className="flex h-full flex-col bg-white p-3">
-			<div className="mb-2 flex items-center justify-between">
-				<h3 className="text-2xl font-semibold text-neutral-9">Cart Items</h3>
+			{showHeader ? (
+				<div className="mb-2 flex items-center justify-between">
+					<h3 className="text-2xl font-semibold text-neutral-9">Cart Items</h3>
 
-				<button
-					type="button"
-					className="inline-flex h-7 items-center gap-1 rounded-none bg-danger-7 px-2.5 text-[11px] text-white"
-					onClick={onClearCart}
-				>
-					<Trash2 className="size-3" />
-					Clear Cart
-				</button>
-			</div>
+					<button
+						type="button"
+						className="inline-flex h-7 items-center gap-1 rounded-none bg-danger-7 px-2.5 text-[11px] text-white"
+						onClick={onClearCart}
+					>
+						<Trash2 className="size-3" />
+						Clear Cart
+					</button>
+				</div>
+			) : null}
 
 			<div className="flex min-h-0 flex-1 flex-col">
 				<div className="flex-1 space-y-3 overflow-y-auto">

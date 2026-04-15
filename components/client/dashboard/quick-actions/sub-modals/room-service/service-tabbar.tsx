@@ -26,7 +26,7 @@ export function RoomServiceTabBar({
   onVegOnlyChange,
 }: RoomServiceTabBarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-white p-1.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-white px-1.5 pt-2.5 pb-3">
       <div className="flex flex-1 flex-wrap items-stretch gap-1.5">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id

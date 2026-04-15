@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Search } from "lucide-react"
+import { Search, Trash2 } from "lucide-react"
 
 import { showAppToast } from "@/components/common/toaster"
 import {
@@ -163,23 +163,43 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
           <DialogDescription className="sr-only">Select dishes and place a room service order.</DialogDescription>
         </DialogHeader>
 
-        <div className="grid h-[78vh] grid-cols-1 md:grid-cols-[minmax(0,1.85fr)_360px]">
-          <div className="border-r border-border p-3">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h3 className="text-2xl font-semibold text-neutral-9">Select Dishes</h3>
+        <div className="grid h-[78vh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[minmax(0,1.85fr)_360px]">
+          <div className="col-span-full grid border-b border-border md:grid-cols-[minmax(0,1.85fr)_360px]">
+            <div className="border-r border-border px-3 py-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-2xl font-semibold text-neutral-9">Select Dishes</h3>
 
-              <div className="relative w-full max-w-80">
-                <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={searchText}
-                  onChange={(event) => setSearchText(event.target.value)}
-                  placeholder="Search Dish"
-                  className="h-10 rounded-none pl-8"
-                />
+                <div className="relative w-full max-w-80">
+                  <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    value={searchText}
+                    onChange={(event) => setSearchText(event.target.value)}
+                    placeholder="Search Dish"
+                    className="h-10 rounded-none pl-8"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="mb-3">
+            <div className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-2xl font-semibold text-neutral-9">Cart Items</h3>
+
+                <button
+                  type="button"
+                  className="inline-flex h-7 items-center gap-1 rounded-none bg-danger-7 px-2.5 text-[11px] text-white"
+                  onClick={clearCart}
+                >
+                  <Trash2 className="size-3" />
+                  Clear Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-r border-border p-2.5">
+
+            <div className="-mx-2.5">
               <RoomServiceTabBar
                 tabs={dishCategories}
                 activeTab={activeCategory}
@@ -189,7 +209,7 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+            <div className="mt-2 grid grid-cols-2 gap-2 xl:grid-cols-4">
               {filteredDishes.map((dish) => {
                 const quantity = getDishQuantity(dish.id)
 
@@ -211,6 +231,7 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
             <RoomServiceCartSidebar
               items={cartSummary.items}
               totalAmount={cartSummary.totalAmount}
+              showHeader={false}
               onDecreaseQuantity={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) - 1)}
               onIncreaseQuantity={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) + 1)}
               onRemoveItem={(dishId) => updateCartQuantity(dishId, 0)}
