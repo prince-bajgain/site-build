@@ -1,7 +1,9 @@
 import HeadingStyle from '@/components/(public)/Layout/headingStyle';
 import PageBanner from '@/components/(public)/PageBanner'
-import Container from '@/components/ui/container'
-import Image from "next/image";
+import Image from "next/image"
+import Container from '@/components/ui/container';
+import LeaderShipTeam from './_component/LeaderShip-Team';
+import CoreValues from './_component/CoreValues';
 
 const About = () => {
     const stats = [
@@ -9,31 +11,6 @@ const About = () => {
         { number: "2026", label: "Years of Establishment", suffix: "" },
         { number: "400", label: "Happy Guests", suffix: "+" },
         { number: "50", label: "Awards & Recognition", suffix: "+" },
-    ];
-
-
-    const values = [
-        {
-            title: "Passion",
-            description:
-                "Every detail is perfected with passion, from the thread count of our linens to the arrangement of fresh flowers in every room.",
-        },
-        {
-            title: "Integrity",
-            description:
-                "We honor the art of classic hospitality with unwavering integrity, earning the trust of generations of guests.",
-        },
-        {
-            title: "Excellence",
-            description:
-                "Our pursuit of excellence is relentless — we don't settle until every guest's experience surpasses their expectations.",
-        },
-    ];
-
-    const team = [
-        { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/public/team-1.png" },
-        { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/public/team-2.png" },
-        { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/public/team-3.png" },
     ];
 
     return (
@@ -119,93 +96,8 @@ const About = () => {
                 </Container>
             </section>
 
-            {/* Core Values Section */}
-            <section className="bg-[#FDF8EE] py-16 md:py-24">
-                <Container>
-                    {/* Section Heading */}
-                    <div className="text-center mb-10">
-                        <p className="text-sm font-bold text-[#C9960C] uppercase mb-2">
-                            What We Believe
-                        </p>
-                        <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2 after:mx-auto"
-                            style={{ fontFamily: 'var(--font-cormorant)' }}
-                        >
-                            Our Core Values
-                        </h3>
-                    </div>
-
-                    {/* Values Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {values.map((value, index) => (
-                            <div
-                                key={index}
-                                className="border border-[#C9960C]/30 bg-white rounded-sm px-8 py-10 text-center"
-                            >
-                                <h4
-                                    className="text-xl font-bold text-[#8F6B09] mb-4"
-                                    style={{ fontFamily: 'var(--font-cormorant)' }}
-                                >
-                                    {value.title}
-                                </h4>
-                                <p className="text-[#AB800A] text-sm leading-relaxed">
-                                    {value.description}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </Container>
-            </section>
-
-            {/* Leadership Team Section */}
-            <section className="bg-white py-16 md:py-24">
-                <Container>
-                    {/* Section Heading */}
-                    <div className="text-center mb-10">
-                        <p className="text-sm font-bold text-[#C9960C] uppercase mb-2">
-                            Our People
-                        </p>
-                        <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2 after:mx-auto"
-                            style={{ fontFamily: 'var(--font-cormorant)' }}
-                        >
-                            Leadership Team
-                        </h3>
-                    </div>
-
-                    {/* Team Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {team.map((member, index) => (
-                            <div
-                                key={index}
-                                className="border border-[#D5D7DA] text-center overflow-hidden"
-                            >
-                                {/* Member Image */}
-                                <div className="relative w-full h-64 overflow-hidden">
-                                    <Image
-                                        src={member.image}
-                                        alt={member.name}
-                                        fill
-                                        unoptimized
-                                        className="object-cover"
-                                    />
-                                </div>
-
-                                {/* Member Info */}
-                                <div className="py-4 px-4">
-                                    <h5
-                                        className="text-xl font-bold text-primary-12"
-                                        style={{ fontFamily: 'var(--font-cormorant)' }}
-                                    >
-                                        {member.name}
-                                    </h5>
-                                    <p className="text-sm text-primary-12 mt-1">{member.role}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </Container>
-            </section>
+            <CoreValues />
+            <LeaderShipTeam />
         </div>
     );
 }
