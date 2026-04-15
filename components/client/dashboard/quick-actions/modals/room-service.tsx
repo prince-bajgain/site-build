@@ -14,19 +14,15 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 
+import {
+  RoomServiceDishCard,
+  type RoomServiceDish,
+} from "../room-service-dish-card"
 import { RoomServiceTabBar, type RoomServiceCategory } from "../room-service-tabbar"
 
 type RoomServiceModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-}
-
-type Dish = {
-  id: string
-  name: string
-  price: number
-  category: RoomServiceCategory
-  isVeg: boolean
 }
 
 type CartItem = {
@@ -42,7 +38,7 @@ const dishCategories: { id: RoomServiceCategory; label: string; count?: number }
   { id: "beverages", label: "Beverages" },
 ]
 
-const dishes: Dish[] = [
+const dishes: RoomServiceDish[] = [
   { id: "dal-bhat", name: "Dal Bhat", price: 160, category: "breakfast", isVeg: true },
   { id: "chicken-thali", name: "Chicken Thali", price: 220, category: "breakfast", isVeg: false },
   { id: "veg-fried-rice", name: "Veg Fried Rice", price: 140, category: "lunch", isVeg: true },
@@ -88,7 +84,7 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
           quantity: entry.quantity,
         }
       })
-      .filter((entry): entry is Dish & { quantity: number } => Boolean(entry))
+      .filter((entry): entry is RoomServiceDish & { quantity: number } => Boolean(entry))
 
     const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
@@ -198,45 +194,14 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
                 const quantity = getDishQuantity(dish.id)
 
                 return (
-                  <div key={dish.id} className="space-y-2 border border-border p-2.5">
-                    <div className="space-y-0.5">
-                      <p className="text-xs text-neutral-8">
-                        <span className={dish.isVeg ? "text-success-9" : "text-danger-7"}>▣</span> {dish.name}
-                      </p>
-                      <p className="text-[22px] leading-none font-semibold text-primary-7">Rs {dish.price}</p>
-                    </div>
-
-                    {quantity > 0 ? (
-                      <div className="flex h-9 items-center justify-between bg-primary-7 px-2 text-white">
-                        <button
-                          type="button"
-                          className="inline-flex size-5 items-center justify-center"
-                          onClick={() => updateCartQuantity(dish.id, quantity - 1)}
-                          aria-label={`Reduce quantity of ${dish.name}`}
-                        >
-                          <Minus className="size-3" />
-                        </button>
-                        <span className="text-sm font-medium">{quantity}</span>
-                        <button
-                          type="button"
-                          className="inline-flex size-5 items-center justify-center"
-                          onClick={() => updateCartQuantity(dish.id, quantity + 1)}
-                          aria-label={`Increase quantity of ${dish.name}`}
-                        >
-                          <Plus className="size-3" />
-                        </button>
-                      </div>
-                    ) : (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className="h-9 w-full rounded-none border-primary-4 text-sm text-primary-7 hover:bg-primary-1"
-                        onClick={() => addDishToCart(dish.id)}
-                      >
-                        Add
-                      </Button>
-                    )}
-                  </div>
+                  <RoomServiceDishCard
+                    key={dish.id}
+                    dish={dish}
+                    quantity={quantity}
+                    onAdd={addDishToCart}
+                    onDecrease={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) - 1)}
+                    onIncrease={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) + 1)}
+                  />
                 )
               })}
             </div>
