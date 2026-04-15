@@ -1,10 +1,9 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Minus, Plus, Search, Trash2 } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { showAppToast } from "@/components/common/toaster"
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -18,6 +17,7 @@ import {
   RoomServiceDishCard,
   type RoomServiceDish,
 } from "../sub-modals/room-service/dish-card"
+import { RoomServiceCartSidebar } from "../sub-modals/room-service/cart-sidebar"
 import { RoomServiceTabBar, type RoomServiceCategory } from "../sub-modals/room-service/service-tabbar"
 
 type RoomServiceModalProps = {
@@ -207,94 +207,17 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
             </div>
           </div>
 
-          <div className="flex h-full flex-col border-l border-border bg-white p-3">
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-2xl font-semibold text-neutral-9">Cart Items</h3>
-
-              <button
-                type="button"
-                className="inline-flex h-7 items-center gap-1 rounded-none bg-danger-7 px-2.5 text-[11px] text-white"
-                onClick={clearCart}
-              >
-                <Trash2 className="size-3" />
-                Clear Cart
-              </button>
-            </div>
-
-            <div className="flex min-h-0 flex-1 flex-col border border-border bg-white">
-              <div className="divide-y divide-border">
-                {cartSummary.items.length === 0 ? (
-                  <p className="px-3 py-3 text-sm text-muted-foreground">No items in cart.</p>
-                ) : (
-                  cartSummary.items.map((item) => (
-                    <div key={item.id} className="flex items-start justify-between gap-3 px-3 py-3">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs text-neutral-8">
-                          <span className={item.isVeg ? "text-success-9" : "text-danger-7"}>▣</span> {item.name}
-                        </p>
-                        <p className="mt-0.5 text-[22px] leading-none font-semibold text-primary-7">Rs {item.price}</p>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <div className="flex h-9 items-center bg-primary-7 px-2 text-white">
-                          <button
-                            type="button"
-                            className="inline-flex size-5 items-center justify-center"
-                            onClick={() => updateCartQuantity(item.id, item.quantity - 1)}
-                            aria-label={`Reduce quantity of ${item.name}`}
-                          >
-                            <Minus className="size-3" />
-                          </button>
-                          <span className="w-5 text-center text-sm font-medium">{item.quantity}</span>
-                          <button
-                            type="button"
-                            className="inline-flex size-5 items-center justify-center"
-                            onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
-                            aria-label={`Increase quantity of ${item.name}`}
-                          >
-                            <Plus className="size-3" />
-                          </button>
-                        </div>
-
-                        <button
-                          type="button"
-                          className="inline-flex size-7 items-center justify-center text-danger-7"
-                          onClick={() => updateCartQuantity(item.id, 0)}
-                          aria-label={`Remove ${item.name}`}
-                        >
-                          <Trash2 className="size-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              <div className="mt-auto border-t border-border bg-muted/40">
-                <div className="flex items-center justify-between px-3 py-2 text-sm">
-                  <span className="font-medium text-neutral-9">Total</span>
-                  <span className="font-semibold text-neutral-9">Rs {cartSummary.totalAmount}</span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 px-2 pb-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-9 rounded-none"
-                    onClick={() => handleModalOpenChange(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    type="button"
-                    className="h-9 rounded-none bg-primary-7 text-white hover:bg-primary-8"
-                    onClick={handleConfirmOrder}
-                  >
-                    Confirm Order
-                  </Button>
-                </div>
-              </div>
-            </div>
+          <div className="h-full border-l border-border">
+            <RoomServiceCartSidebar
+              items={cartSummary.items}
+              totalAmount={cartSummary.totalAmount}
+              onDecreaseQuantity={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) - 1)}
+              onIncreaseQuantity={(dishId) => updateCartQuantity(dishId, getDishQuantity(dishId) + 1)}
+              onRemoveItem={(dishId) => updateCartQuantity(dishId, 0)}
+              onClearCart={clearCart}
+              onCancel={() => handleModalOpenChange(false)}
+              onConfirmOrder={handleConfirmOrder}
+            />
           </div>
         </div>
       </DialogContent>
