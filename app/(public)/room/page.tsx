@@ -5,7 +5,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
-import { rooms } from "@/types/public/rooms";
+import { rooms } from "./types/types";
 
 const categories = ["ALL", "DELUXE ROOM", "STANDARD ROOM", "ROYAL SUITES"];
 
@@ -37,8 +37,8 @@ const RoomsAndSuites = () => {
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`px-5 py-2 border border-[#8F6B09]/10 text-center text-xs font-semibold tracking-widest transition-colors duration-200 ${activeCategory === cat
-                                        ? "bg-[#8F6B09] text-white"
-                                        : "bg-transparent text-[#15395B] hover:bg-[#8F6B09]/10"
+                                    ? "bg-[#8F6B09] text-white"
+                                    : "bg-transparent text-[#15395B] hover:bg-[#8F6B09]/10"
                                     }`}
                             >
                                 {cat}
@@ -51,7 +51,7 @@ const RoomsAndSuites = () => {
                         {filteredRooms.map((room) => (
                             <div
                                 key={room.id}
-                                className="bg-white overflow-hidden shadow-sm"
+                                className="bg-[#FFFCF5] overflow-hidden shadow-sm"
                             >
                                 {/* Room Image */}
                                 <div className="relative w-full aspect-[4/3] overflow-hidden">
