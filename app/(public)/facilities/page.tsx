@@ -1,7 +1,7 @@
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
-import { facilities } from "@/types/public/facilities";
 import Image from "next/image";
+import { facilities } from "./types/types";
 
 
 const FacilitiesPage = () => {
