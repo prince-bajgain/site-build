@@ -14,7 +14,7 @@ export default function Payment({ data, onBack, onSubmit }: PaymentProps) {
   const [cvv, setCvv] = useState("");
 
   return (
-    <div className="max-w-2xl mx-auto bg-white border border-[#e0d9b5] p-10">
+    <div className="max-w-2xl bg-white mx-auto p-10">
       
       {/* Title */}
       <h2 className="text-2xl font-bold tracking-[3px] uppercase text-[#1a1a1a] mb-7 font-serif">
