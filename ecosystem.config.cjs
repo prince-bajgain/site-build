@@ -1,0 +1,16 @@
+module.exports = {
+  apps: [
+    {
+      name: "everest-cutfill-3000",
+      script: "node_modules/next/dist/bin/next",
+      args: "start -p 3000",
+      autorestart: true,
+      watch: false,
+      env: {
+        PM2_DOTENV:true,
+        NODE_ENV: "production",
+        NEXT_PUBLIC_FRONTEND_URL: "https://everest.hamroyouthit.com",
+      }
+    }
+  ]
+}
