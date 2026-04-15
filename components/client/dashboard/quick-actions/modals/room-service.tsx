@@ -17,8 +17,8 @@ import { Input } from "@/components/ui/input"
 import {
   RoomServiceDishCard,
   type RoomServiceDish,
-} from "../room-service-dish-card"
-import { RoomServiceTabBar, type RoomServiceCategory } from "../room-service-tabbar"
+} from "../sub-modals/room-service/dish-card"
+import { RoomServiceTabBar, type RoomServiceCategory } from "../sub-modals/room-service/service-tabbar"
 
 type RoomServiceModalProps = {
   open: boolean

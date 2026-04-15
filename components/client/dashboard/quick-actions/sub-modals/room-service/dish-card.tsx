@@ -4,7 +4,7 @@ import { Minus, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
-import type { RoomServiceCategory } from "./room-service-tabbar"
+import type { RoomServiceCategory } from "./service-tabbar"
 
 export type RoomServiceDish = {
   id: string
