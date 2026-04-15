@@ -3,7 +3,8 @@
 import { useState } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
-import { menuData } from "@/types/public/resturant";
+import { menuData } from "./types/type";
+
 
 
 const MenuPage = () => {
