@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { ImagePlus, Plus } from "lucide-react"
+import { useId, useRef, useState } from "react"
+import type { ChangeEvent } from "react"
+import { ImagePlus, X } from "lucide-react"
 
 import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
@@ -20,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select"
+import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card"
 
 type AddRoomModalProps = {
 	open: boolean
@@ -60,6 +62,9 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 	const [roomType, setRoomType] = useState("")
 	const [floor, setFloor] = useState("")
 	const [selectedFacilities, setSelectedFacilities] = useState<string[]>([])
+	const [selectedImages, setSelectedImages] = useState<File[]>([])
+	const imageInputId = useId()
+	const imageInputRef = useRef<HTMLInputElement>(null)
 
 	const toggleFacility = (facility: string) => {
 		setSelectedFacilities((prev) =>
@@ -72,6 +77,20 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 		setRoomType("")
 		setFloor("")
 		setSelectedFacilities([])
+		setSelectedImages([])
+
+		if (imageInputRef.current) {
+			imageInputRef.current.value = ""
+		}
+	}
+
+	const handleImageSelection = (event: ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(event.target.files ?? [])
+		setSelectedImages(files)
+	}
+
+	const handleRemoveImage = (imageIndex: number) => {
+		setSelectedImages((prev) => prev.filter((_, index) => index !== imageIndex))
 	}
 
 	const handleModalOpenChange = (nextOpen: boolean) => {
@@ -93,7 +112,7 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 	return (
 		<Dialog open={open} onOpenChange={handleModalOpenChange}>
 			<DialogContent
-				className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-2xl sm:p-5"
+					className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-4xl sm:p-5"
 				showCloseButton
 			>
 				<DialogHeader className="gap-0 border-b border-border pb-3">
@@ -162,7 +181,7 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 
 							<div className="space-y-1">
 								<label className="text-xs text-muted-foreground">Room Price (Per Night)</label>
-								<Input className="h-10 rounded-none" placeholder="NPR. Enter room price per night" />
+								<Input className="h-10 rounded-none" placeholder="Enter room price per night" />
 							</div>
 						</div>
 					</section>
@@ -170,11 +189,51 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 					<section className="space-y-2">
 						<h3 className="text-sm font-medium text-neutral-9">Room Images (You can upload multiple images at a time)</h3>
 
-						<div className="flex min-h-24 flex-col items-center justify-center gap-1 border border-dashed border-border/70 px-4 py-6 text-center">
+						<input
+							id={imageInputId}
+							ref={imageInputRef}
+							type="file"
+							multiple
+							accept="image/png,image/jpeg,image/jpg"
+							onChange={handleImageSelection}
+							className="hidden"
+						/>
+
+						<label
+							htmlFor={imageInputId}
+							className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-border/70 px-4 py-6 text-center"
+						>
 							<ImagePlus className="size-5 text-muted-foreground" />
 							<p className="text-xs text-neutral-8">Click or drag and drop to upload a file</p>
 							<p className="text-[10px] text-muted-foreground">PNG, JPEG (Max 5 MB)</p>
-						</div>
+						</label>
+
+						{selectedImages.length > 0 && (
+							<div className="space-y-1 rounded-none border border-border/60 px-3 py-2">
+								<p className="text-xs font-medium text-neutral-9">
+									{selectedImages.length} image{selectedImages.length > 1 ? "s" : ""} selected
+								</p>
+								<div className="flex flex-wrap gap-1.5">
+									{selectedImages.map((file, index) => (
+										<div
+											key={`${file.name}-${file.size}-${file.lastModified}`}
+											className="flex max-w-52 items-center gap-1 rounded-none border border-border/60 bg-muted pl-2 pr-1 py-0.5"
+											title={file.name}
+										>
+											<span className="truncate text-[11px] text-muted-foreground">{file.name}</span>
+											<button
+												type="button"
+												onClick={() => handleRemoveImage(index)}
+												className="inline-flex size-4 items-center justify-center rounded-none text-muted-foreground transition-colors hover:bg-border/60 hover:text-foreground"
+												aria-label={`Remove ${file.name}`}
+											>
+												<X className="size-3" />
+											</button>
+										</div>
+									))}
+								</div>
+							</div>
+						)}
 					</section>
 
 					<div className="space-y-3 border-t border-border pt-3">
@@ -187,19 +246,12 @@ export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
 										const isSelected = selectedFacilities.includes(facility)
 
 										return (
-											<button
+											<FacilityCard
 												key={facility}
-												type="button"
+												label={facility}
+												selected={isSelected}
 												onClick={() => toggleFacility(facility)}
-												className={`inline-flex h-8 items-center gap-1.5 rounded-none border px-2.5 text-xs transition-colors ${
-													isSelected
-														? "border-primary-4 bg-primary-2 text-primary-8"
-														: "border-primary-2/60 bg-primary-1 text-primary-7 hover:bg-primary-2"
-												}`}
-											>
-												{facility}
-												<Plus className="size-3.5" />
-											</button>
+											/>
 										)
 									})}
 								</div>
