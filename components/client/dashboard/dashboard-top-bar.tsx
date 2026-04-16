@@ -1,6 +1,8 @@
-import { Calendar, ChevronDown, Download } from "lucide-react"
+import { Download } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+
+import { DateFilterDropdown } from "./date-filter-dropdown"
 
 type DashboardTopBarProps = {
   userName?: string
@@ -12,16 +14,7 @@ export function DashboardTopBar({ userName = "Pramesh Katuwal" }: DashboardTopBa
       <h1 className="truncate text-xl font-semibold text-foreground">Good Morning, {userName}</h1>
 
       <div className="flex items-center gap-2">
-        <Button
-          variant="outline"
-          className="h-9 min-w-0 flex-1 justify-between rounded-none border-border/40 bg-card px-3 text-sm text-muted-foreground sm:min-w-28 sm:flex-none"
-        >
-          <span className="flex items-center gap-2">
-            <Calendar className="size-4" />
-            Today
-          </span>
-          <ChevronDown className="size-4" />
-        </Button>
+        <DateFilterDropdown />
 
         <Button className="h-9 shrink-0 rounded-none px-4 text-sm font-medium">
           <Download className="size-4" />
