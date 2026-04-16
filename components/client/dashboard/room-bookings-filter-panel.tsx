@@ -144,26 +144,26 @@ export function RoomBookingsFilterPanel({ className, onApply }: RoomBookingsFilt
             {activeSection === "check-in-check-out" ? (
               <div className="space-y-3 p-4">
                 <div className="space-y-1">
-                  <label className="text-sm font-medium text-foreground">Check In Date</label>
+                  <label className="text-xs font-medium text-foreground">Check In Date</label>
                   <div className="relative">
                     <Input
                       value={checkInDate}
                       onChange={(event) => setCheckInDate(event.target.value)}
                       placeholder="YYYY-MM-DD"
-                      className="h-10 rounded-sm border-border/60 pr-10 text-sm"
+                      className="h-10 rounded-sm border-border/60 pr-10 text-xs"
                     />
                     <CalendarDays className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium text-foreground">Check Out Date</label>
+                  <label className="text-xs font-medium text-foreground">Check Out Date</label>
                   <div className="relative">
                     <Input
                       value={checkOutDate}
                       onChange={(event) => setCheckOutDate(event.target.value)}
                       placeholder="YYYY-MM-DD"
-                      className="h-10 rounded-sm border-border/60 pr-10 text-sm"
+                      className="h-10 rounded-sm border-border/60 pr-10 text-xs"
                     />
                     <CalendarDays className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   </div>
@@ -176,7 +176,7 @@ export function RoomBookingsFilterPanel({ className, onApply }: RoomBookingsFilt
                     const checked = selectedOptions.includes(option)
 
                     return (
-                      <label key={option} className="flex cursor-pointer items-center gap-2 text-base font-medium text-foreground">
+                      <label key={option} className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
                         <input
                           type="checkbox"
                           checked={checked}
