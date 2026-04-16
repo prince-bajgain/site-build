@@ -43,7 +43,7 @@ export default function TableActionDropdown({
                     onClick={(event) => event.stopPropagation()}
                     onKeyDown={(event) => event.stopPropagation()}
                     className={cn(
-                        "mx-auto rounded-sm p-1 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground",
+                        "ml-auto rounded-sm p-1 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground",
                         triggerClassName
                     )}
                 >
