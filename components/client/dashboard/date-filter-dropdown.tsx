@@ -126,7 +126,7 @@ export function DateFilterDropdown({
           selectedValue === "custom" ? "w-72" : "w-56"
         )}
       >
-        <div className="h-30 space-y-2 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="h-32 space-y-2 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {dateFilterOptions.map((option) => {
             const isSelected = option.value === selectedValue
 
@@ -136,7 +136,7 @@ export function DateFilterDropdown({
                 type="button"
                 onClick={() => handleSelect(option.value)}
                 className={cn(
-                  "flex h-9 w-full items-center justify-between rounded-sm px-3 py-1.5 text-left text-base font-normal transition-colors",
+                  "flex h-9 w-full items-center justify-between rounded-sm px-3 py-1.5 text-left text-sm font-normal transition-colors",
                   isSelected
                     ? "bg-primary text-primary-foreground"
                     : "text-foreground hover:bg-muted"
