@@ -1,8 +1,8 @@
-import {
-  MoreVertical,
-  Search,
-  SlidersHorizontal,
-} from "lucide-react"
+"use client"
+
+import { useState } from "react"
+
+import { MoreVertical, Search, SlidersHorizontal } from "lucide-react"
 
 import { ClientBookingStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
@@ -19,11 +19,29 @@ import {
 } from "@/components/ui/table"
 import type { BookingRow } from "@/lib/client/dashboard.data"
 
+import { BookingDetailsModal } from "./quick-actions/modals/booking-details"
+
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
 }
 
 export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
+  const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
+  const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
+
+  const openBookingDetails = (booking: BookingRow) => {
+    setSelectedBooking(booking)
+    setIsBookingDetailsOpen(true)
+  }
+
+  const closeBookingDetails = (open: boolean) => {
+    setIsBookingDetailsOpen(open)
+
+    if (!open) {
+      setSelectedBooking(null)
+    }
+  }
+
   return (
     <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
       <CardHeader className="border-b border-border/40 py-3">
@@ -70,7 +88,18 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
           <TableBody>
             {rows.map((row) => {
               return (
-                <TableRow key={row.id} className="border-border/30">
+                <TableRow
+                  key={row.id}
+                  className="cursor-pointer border-border/30 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40"
+                  tabIndex={0}
+                  onClick={() => openBookingDetails(row)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      openBookingDetails(row)
+                    }
+                  }}
+                >
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.roomNo}</TableCell>
@@ -81,7 +110,15 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
                   <TableCell className="px-4 py-2 text-right">
-                    <Button variant="ghost" size="icon-sm" className="text-muted-foreground">
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      className="text-muted-foreground"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        openBookingDetails(row)
+                      }}
+                    >
                       <MoreVertical className="size-4" />
                     </Button>
                   </TableCell>
@@ -91,6 +128,12 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
           </TableBody>
         </Table>
       </CardContent>
+
+      <BookingDetailsModal
+        open={isBookingDetailsOpen}
+        onOpenChange={closeBookingDetails}
+        booking={selectedBooking}
+      />
     </Card>
   )
 }
