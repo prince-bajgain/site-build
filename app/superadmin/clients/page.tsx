@@ -1,8 +1,9 @@
 "use client"
 
+
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
-import { toast } from "sonner"
+import { showAppToast } from "@/components/common/toaster"
 import { clients as initialClients } from "@/lib/super-admin/client.data"
 import { Client } from "@/schema/super-admin/client.schema"
 import { Search, Download } from "lucide-react"
@@ -27,14 +28,20 @@ export default function ClientsPage() {
 
   const handleEditSave = (updated: Client) => {
     setClients((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
-    toast.success("Client updated successfully")
+    showAppToast({
+      title: "Client Updated",
+      subtitle: "Client was updated successfully",
+    })
   }
 
   const handleSuspend = (id: string) => {
     setClients((prev) =>
       prev.map((c) => (c.id === id ? { ...c, status: "Cancelled" } : c))
     )
-    toast.success("Account suspended successfully")
+      showAppToast({
+      title: "Account Suspended",
+      subtitle: "Account was suspended successfully",
+    })
   }
 
   const handleExport = () => {
@@ -50,7 +57,10 @@ export default function ClientsPage() {
     })
 
     if (filtered.length === 0) {
-      toast.error("No clients to export")
+      showAppToast({
+        title: "No Clients",
+        subtitle: "No clients to export",
+      })
       return
     }
 
@@ -86,7 +96,10 @@ export default function ClientsPage() {
     link.click()
     document.body.removeChild(link)
 
-    toast.success("Clients exported successfully")
+    showAppToast({
+      title: "Clients Exported",
+      subtitle: "Clients were exported successfully",
+    })
   }
 
   return (

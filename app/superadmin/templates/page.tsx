@@ -5,7 +5,7 @@ import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Template } from "@/schema/super-admin/template.schema"
-import { toast } from "sonner"
+import { showAppToast } from "@/components/common/toaster"
 
 import { TemplateCard } from "@/components/super-admin/templates/template-card"
 import { TemplateEditDialog } from "@/components/super-admin/templates/template-edit-dialog"
@@ -28,7 +28,10 @@ export default function TemplatesPage() {
       prev.map((t) => {
         if (t.id === id) {
           const newVisible = !t.visible
-          toast.success(`Template is now ${newVisible ? "visible" : "hidden"}`)
+          showAppToast({
+            title: "Template Visibility Updated",
+            subtitle: `Template is now ${newVisible ? "visible" : "hidden"}`,
+          })
           return { ...t, visible: newVisible }
         }
         return t
@@ -38,7 +41,10 @@ export default function TemplatesPage() {
 
   const handleDelete = (id: string) => {
     setTemplates((prev) => prev.filter((t) => t.id !== id))
-    toast.success("Template deleted")
+    showAppToast({
+      title: "Template Deleted",
+      subtitle: "Template was deleted successfully",
+    })
   }
 
   const handleEdit = (id: string) => {
@@ -53,12 +59,18 @@ export default function TemplatesPage() {
     setTemplates((prev) =>
       prev.map((t) => (t.id === updatedTemplate.id ? updatedTemplate : t))
     )
-    toast.success("Template updated")
+    showAppToast({
+      title: "Template Updated",
+      subtitle: "Template was updated successfully",
+    })
   }
 
   const handleAddTemplate = (newTemplate: Template) => {
     setTemplates((prev) => [newTemplate, ...prev])
-    toast.success("Template added")
+    showAppToast({
+      title: "Template Added",
+      subtitle: "Template was added successfully",
+    })
   }
 
   return (

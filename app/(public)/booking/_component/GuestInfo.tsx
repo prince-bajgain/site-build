@@ -40,11 +40,13 @@ export default function GuestInfo({
           </label>
           <input
             type="text"
+            required
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             placeholder="John"
             className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] placeholder-[#AB800A]/50 font-serif outline-none"
           />
+          {!firstName && <p className="text-red-500 text-xs">Required</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -53,11 +55,13 @@ export default function GuestInfo({
           </label>
           <input
             type="text"
+            required
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             placeholder="Doe"
             className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] placeholder-[#AB800A]/50 font-serif outline-none"
           />
+          {!lastName && <p className="text-red-500 text-xs">Required</p>}
         </div>
       </div>
 
@@ -68,11 +72,13 @@ export default function GuestInfo({
           </label>
           <input
             type="tel"
+            required
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             placeholder="+1 (555) 000-0000"
             className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] placeholder-[#AB800A]/50 font-serif outline-none"
           />
+          {!phoneNumber && <p className="text-red-500 text-xs">Required</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">

@@ -8,7 +8,7 @@ import { PlansTable } from "@/components/super-admin/plans/super-admin-plans-tab
 import { AddPlanDialog } from "@/components/super-admin/plans/super-admin-add-plan"
 import { initialPlans } from "@/lib/super-admin/plan.data"
 import { Plan } from "@/schema/super-admin/plan.schema"
-import { toast } from "sonner"
+import { showAppToast } from "@/components/common/toaster"
 
 export default function PlansPage() {
   const [plans, setPlans] = useState<Plan[]>(initialPlans)
@@ -24,17 +24,26 @@ export default function PlansPage() {
 
   const handleAddPlan = (newPlan: Plan) => {
     setPlans((prev) => [...prev, newPlan])
-    toast.success("Plan added successfully")
+    showAppToast({
+      title: "Plan Added",
+      subtitle: "Plan was added successfully",
+    })
   }
 
   const handleEditPlan = (updatedPlan: Plan) => {
     setPlans((prev) => prev.map((p) => p.id === updatedPlan.id ? updatedPlan : p))
-    toast.success("Plan updated successfully")
+    showAppToast({
+      title: "Plan Updated",
+      subtitle: "Plan was updated successfully",
+    })
   }
 
   const handleDeletePlan = (id: string) => {
     setPlans((prev) => prev.filter((p) => p.id !== id))
-    toast.success("Plan deleted successfully")
+    showAppToast({
+      title: "Plan Deleted",
+      subtitle: "Plan was deleted successfully",
+    })
   }
 
   return (
