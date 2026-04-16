@@ -1,13 +1,10 @@
 import {
-  Check,
-  LogIn,
-  LogOut,
   MoreVertical,
   Search,
   SlidersHorizontal,
-  SquareX,
 } from "lucide-react"
 
+import { ClientBookingStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -20,40 +17,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { BookingRow, BookingStatus } from "@/lib/client/dashboard.data"
-import { cn } from "@/lib/utils"
+import type { BookingRow } from "@/lib/client/dashboard.data"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
-}
-
-function statusConfig(status: BookingStatus) {
-  switch (status) {
-    case "booked":
-      return {
-        label: "Booked",
-        icon: Check,
-        className: "border-primary-2 bg-primary-1 text-primary-6",
-      }
-    case "checked-out":
-      return {
-        label: "Checked Out",
-        icon: LogOut,
-        className: "border-warning-3 bg-warning-1 text-warning-8",
-      }
-    case "checked-in":
-      return {
-        label: "Checked In",
-        icon: LogIn,
-        className: "border-success-3 bg-success-1 text-success-9",
-      }
-    case "canceled":
-      return {
-        label: "Cancel Reservation",
-        icon: SquareX,
-        className: "border-danger-3 bg-danger-1 text-danger-8",
-      }
-  }
 }
 
 export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
@@ -102,9 +69,6 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
 
           <TableBody>
             {rows.map((row) => {
-              const status = statusConfig(row.status)
-              const StatusIcon = status.icon
-
               return (
                 <TableRow key={row.id} className="border-border/30">
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
@@ -114,10 +78,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.amount}</TableCell>
                   <TableCell className="px-4 py-2">
-                    <Badge className={cn("h-6 rounded-none border px-2 text-xs font-medium", status.className)}>
-                      <StatusIcon className="size-3.5" />
-                      {status.label}
-                    </Badge>
+                    <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
                   <TableCell className="px-4 py-2 text-right">
                     <Button variant="ghost" size="icon-sm" className="text-muted-foreground">

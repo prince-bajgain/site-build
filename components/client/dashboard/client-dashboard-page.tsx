@@ -1,6 +1,5 @@
 import {
   dashboardMetrics,
-  quickActions,
   roomBookingRows,
 } from "@/lib/client/dashboard.data"
 
@@ -14,7 +13,7 @@ export function ClientDashboardPageContent() {
     <section className="space-y-4">
       <DashboardTopBar userName="Pramesh Katuwal" />
       <KpiStatCards metrics={dashboardMetrics} />
-      <QuickActionsPanel actions={quickActions} />
+      <QuickActionsPanel />
       <RoomBookingsPanel rows={roomBookingRows} />
     </section>
   )

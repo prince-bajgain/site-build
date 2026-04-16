@@ -142,7 +142,7 @@ export default function ClientsPage() {
 
           <Button
             onClick={handleExport}
-            className="h-9 px-4 bg-secondary-4 hover:bg-secondary-5 text-white text-sm rounded-sm"
+            className="h-9 px-4 bg-secondary-4 hover:bg-secondary-5 text-white text-sm rounded-sm cursor-pointer"
           >
             <Download className="size-4 mr-1" />
             Export

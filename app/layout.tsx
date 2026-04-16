@@ -4,6 +4,7 @@ import { Manrope, Playfair_Display, Cormorant_Garamond } from 'next/font/google'
 import { ReactNode } from 'react';
 import Script from 'next/script';
 import { Toaster } from '@/components/ui/sonner';
+import { AppToaster } from '@/components/common/toaster';
 import { Provider } from 'react-redux';
 // import { PersistGate } from 'redux-persist/integration/react';
 import store from '@/store';
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {/* </PersistGate> */}
         </Provider>
         <Toaster position="top-center" />
+        <AppToaster />
       </body>
     </html>
   );

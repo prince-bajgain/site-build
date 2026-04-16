@@ -52,7 +52,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  // 🔥 Upload logic
   const handleUploadClick = () => {
     fileRef.current?.click()
   }

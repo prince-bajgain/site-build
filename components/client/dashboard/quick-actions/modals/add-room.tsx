@@ -1,0 +1,283 @@
+"use client"
+
+import { useId, useRef, useState } from "react"
+import type { ChangeEvent } from "react"
+import { ImagePlus, X } from "lucide-react"
+
+import { showAppToast } from "@/components/common/toaster"
+import { Button } from "@/components/ui/button"
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select"
+import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card"
+
+type AddRoomModalProps = {
+	open: boolean
+	onOpenChange: (open: boolean) => void
+}
+
+const roomFacilityGroups = [
+	{
+		title: "Room Facilities",
+		items: [
+			"Free Wi-Fi",
+			"Smart TV",
+			"Air Conditioning",
+			"Mini Bar",
+			"Hot Shower",
+			"Hair Dryer",
+			"Daily Housekeeping",
+			"Bathtub",
+			"Work desk",
+		],
+	},
+	{
+		title: "Food & Dining",
+		items: ["Restaurant", "Bar / Lounge", "Cafe", "In-room Dining", "Banquet Hall"],
+	},
+	{
+		title: "Leisure & Wellness",
+		items: ["Swimming Pool", "SPA", "Gym / Fitness Center", "Sauna / Steam Room", "Massage Services"],
+	},
+	{
+		title: "Business & Events",
+		items: ["Meeting Rooms", "Conference Hall", "Business Center"],
+	},
+] as const
+
+export function AddRoomModal({ open, onOpenChange }: AddRoomModalProps) {
+	const [roomStatus, setRoomStatus] = useState("")
+	const [roomType, setRoomType] = useState("")
+	const [floor, setFloor] = useState("")
+	const [selectedFacilities, setSelectedFacilities] = useState<string[]>([])
+	const [selectedImages, setSelectedImages] = useState<File[]>([])
+	const imageInputId = useId()
+	const imageInputRef = useRef<HTMLInputElement>(null)
+
+	const toggleFacility = (facility: string) => {
+		setSelectedFacilities((prev) =>
+			prev.includes(facility) ? prev.filter((item) => item !== facility) : [...prev, facility]
+		)
+	}
+
+	const resetForm = () => {
+		setRoomStatus("")
+		setRoomType("")
+		setFloor("")
+		setSelectedFacilities([])
+		setSelectedImages([])
+
+		if (imageInputRef.current) {
+			imageInputRef.current.value = ""
+		}
+	}
+
+	const handleImageSelection = (event: ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(event.target.files ?? [])
+		setSelectedImages(files)
+	}
+
+	const handleRemoveImage = (imageIndex: number) => {
+		setSelectedImages((prev) => prev.filter((_, index) => index !== imageIndex))
+	}
+
+	const handleModalOpenChange = (nextOpen: boolean) => {
+		if (!nextOpen) {
+			resetForm()
+		}
+
+		onOpenChange(nextOpen)
+	}
+
+	const handleSubmit = () => {
+		handleModalOpenChange(false)
+		showAppToast({
+			title: "Room Added",
+			subtitle: "New room was added successfully",
+		})
+	}
+
+	return (
+		<Dialog open={open} onOpenChange={handleModalOpenChange}>
+			<DialogContent
+					className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-4xl sm:p-5"
+				showCloseButton
+			>
+				<DialogHeader className="gap-0 border-b border-border pb-3">
+					<DialogTitle className="text-2xl font-semibold text-foreground">Add New Room</DialogTitle>
+					<DialogDescription className="sr-only">Add a room and configure room facilities.</DialogDescription>
+				</DialogHeader>
+
+				<div className="space-y-4">
+					<section className="space-y-3">
+						<h3 className="text-sm font-medium text-neutral-9">Room Information</h3>
+
+						<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Room Number</label>
+								<Input className="h-10 rounded-none" placeholder="Enter Room Number" />
+							</div>
+
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Floor</label>
+								<Select value={floor} onValueChange={setFloor}>
+									<SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
+										<SelectValue placeholder="Choose floor" />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="ground">Ground Floor</SelectItem>
+										<SelectItem value="first">First Floor</SelectItem>
+										<SelectItem value="second">Second Floor</SelectItem>
+										<SelectItem value="third">Third Floor</SelectItem>
+									</SelectContent>
+								</Select>
+							</div>
+
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Room Type</label>
+								<Select value={roomType} onValueChange={setRoomType}>
+									<SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
+										<SelectValue placeholder="Choose room type" />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="standard">Standard Room</SelectItem>
+										<SelectItem value="deluxe">Deluxe Room</SelectItem>
+										<SelectItem value="family">Family Room</SelectItem>
+										<SelectItem value="suite">Suite</SelectItem>
+									</SelectContent>
+								</Select>
+							</div>
+
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Status</label>
+								<Select value={roomStatus} onValueChange={setRoomStatus}>
+									<SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
+										<SelectValue placeholder="Choose current status" />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="available">Available</SelectItem>
+										<SelectItem value="maintenance">Under Maintenance</SelectItem>
+										<SelectItem value="reserved">Reserved</SelectItem>
+									</SelectContent>
+								</Select>
+							</div>
+
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Max Occupancy</label>
+								<Input className="h-10 rounded-none" placeholder="Enter maximum occupancy" />
+							</div>
+
+							<div className="space-y-1">
+								<label className="text-xs text-muted-foreground">Room Price (Per Night)</label>
+								<Input className="h-10 rounded-none" placeholder="Enter room price per night" />
+							</div>
+						</div>
+					</section>
+
+					<section className="space-y-2">
+						<h3 className="text-sm font-medium text-neutral-9">Room Images (You can upload multiple images at a time)</h3>
+
+						<input
+							id={imageInputId}
+							ref={imageInputRef}
+							type="file"
+							multiple
+							accept="image/png,image/jpeg,image/jpg"
+							onChange={handleImageSelection}
+							className="hidden"
+						/>
+
+						<label
+							htmlFor={imageInputId}
+							className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-border/70 px-4 py-6 text-center"
+						>
+							<ImagePlus className="size-5 text-muted-foreground" />
+							<p className="text-xs text-neutral-8">Click or drag and drop to upload a file</p>
+							<p className="text-[10px] text-muted-foreground">PNG, JPEG (Max 5 MB)</p>
+						</label>
+
+						{selectedImages.length > 0 && (
+							<div className="space-y-1 rounded-none border border-border/60 px-3 py-2">
+								<p className="text-xs font-medium text-neutral-9">
+									{selectedImages.length} image{selectedImages.length > 1 ? "s" : ""} selected
+								</p>
+								<div className="flex flex-wrap gap-1.5">
+									{selectedImages.map((file, index) => (
+										<div
+											key={`${file.name}-${file.size}-${file.lastModified}`}
+											className="flex max-w-52 items-center gap-1 rounded-none border border-border/60 bg-muted pl-2 pr-1 py-0.5"
+											title={file.name}
+										>
+											<span className="truncate text-[11px] text-muted-foreground">{file.name}</span>
+											<button
+												type="button"
+												onClick={() => handleRemoveImage(index)}
+												className="inline-flex size-4 items-center justify-center rounded-none text-muted-foreground transition-colors hover:bg-border/60 hover:text-foreground"
+												aria-label={`Remove ${file.name}`}
+											>
+												<X className="size-3" />
+											</button>
+										</div>
+									))}
+								</div>
+							</div>
+						)}
+					</section>
+
+					<div className="space-y-3 border-t border-border pt-3">
+						{roomFacilityGroups.map((group) => (
+							<section key={group.title} className="space-y-2">
+								<h3 className="text-sm font-medium text-neutral-9">{group.title}</h3>
+
+								<div className="flex flex-wrap gap-2">
+									{group.items.map((facility) => {
+										const isSelected = selectedFacilities.includes(facility)
+
+										return (
+											<FacilityCard
+												key={facility}
+												label={facility}
+												selected={isSelected}
+												onClick={() => toggleFacility(facility)}
+											/>
+										)
+									})}
+								</div>
+							</section>
+						))}
+					</div>
+
+					<div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">
+						<Button
+							type="button"
+							variant="outline"
+							className="h-10 min-w-24 rounded-none"
+							onClick={() => handleModalOpenChange(false)}
+						>
+							Cancel
+						</Button>
+						<Button
+							type="button"
+							className="h-10 min-w-24 rounded-none bg-primary-6 text-white hover:bg-primary-7"
+							onClick={handleSubmit}
+						>
+							Add Room
+						</Button>
+					</div>
+				</div>
+			</DialogContent>
+		</Dialog>
+	)
+}
