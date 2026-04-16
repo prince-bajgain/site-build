@@ -18,7 +18,6 @@ const Navbar = () => {
   const pathname = usePathname()
 
   const links: NavLink[] = [
-    { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Rooms & Suites", path: "/room" },
     { name: "Restaurant & Menu", path: "/restaurant" },
