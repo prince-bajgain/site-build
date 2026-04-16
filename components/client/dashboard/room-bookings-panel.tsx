@@ -126,14 +126,14 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
         <Table>
           <TableHeader>
             <TableRow className="border-border/40 hover:bg-transparent">
-              <TableHead className="pl-4 pr-3 py-2 text-xs text-neutral-7">Guest ID</TableHead>
+              <TableHead className="pl-6 pr-3 py-2 text-xs text-neutral-7">Guest ID</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Guest Name</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Room No</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Check In</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Check Out</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Amount</TableHead>
               <TableHead className="px-3 py-2 text-xs text-neutral-7">Status</TableHead>
-              <TableHead className="pl-3 pr-4 py-2 text-right text-xs text-neutral-7">Actions</TableHead>
+              <TableHead className="pl-3 pr-6 py-2 text-right text-xs text-neutral-7">Actions</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -162,7 +162,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                     }
                   }}
                 >
-                  <TableCell className="pl-4 pr-3 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
+                  <TableCell className="pl-6 pr-3 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
                   <TableCell className="px-3 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
                   <TableCell className="px-3 py-2 text-xs font-semibold text-neutral-9">{row.roomNo}</TableCell>
                   <TableCell className="px-3 py-2 text-xs font-medium text-neutral-8">{row.checkIn}</TableCell>
@@ -171,7 +171,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                   <TableCell className="px-3 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
-                  <TableCell className="pl-3 pr-4 py-2 text-right">
+                  <TableCell className="pl-3 pr-6 py-2 text-right">
                     <RoomBookingRowActionsMenu
                       booking={row}
                       onActionSelect={handleRowActionSelect}
