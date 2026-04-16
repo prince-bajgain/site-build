@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/container";
-import { rooms } from "@/types/public/rooms";
 import { CheckCircle, Users, BedDouble, Square, ShieldCheck, Wifi, Coffee, Clock } from "lucide-react";
 import Link from "next/link";
+import { rooms } from "../types/types";
+
 
 type Props = {
   params: Promise<{ id: string }>;
