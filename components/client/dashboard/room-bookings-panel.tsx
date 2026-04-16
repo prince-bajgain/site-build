@@ -21,13 +21,13 @@ import type { BookingRow } from "@/lib/client/dashboard.data"
 import {
   type RoomBookingAction,
   RoomBookingRowActionsMenu,
-} from "./room-booking-row-actions-menu"
+} from "./table/row-actions-menu"
 import { BookingDetailsModal } from "./quick-actions/modals/booking-details"
 import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
-import { RoomBookingsFilterPanel } from "./room-bookings-filter-panel"
+import { RoomBookingsFilterPanel } from "./table/filter-panel"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]

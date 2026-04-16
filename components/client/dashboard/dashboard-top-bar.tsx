@@ -2,7 +2,7 @@ import { Download } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
-import { DateFilterDropdown } from "./date-filter-dropdown"
+import { DateFilterDropdown } from "../../common/date-filter-dropdown"
 
 type DashboardTopBarProps = {
   userName?: string
