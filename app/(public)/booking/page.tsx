@@ -1,18 +1,19 @@
 "use client";
 import PageBanner from "@/components/(public)/PageBanner";
-import GuestInfo from "@/components/(public)/booking/GuestInfo";
-import PaymentInfo from "@/components/(public)/booking/PaymentInfo";
+import GuestInfo from "@/app/(public)/booking/_component/GuestInfo";
+import PaymentInfo from "@/app/(public)/booking/_component/PaymentInfo";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 const steps = ["Room Details", "Guest Info", "Payment"];
 
 export default function BookingPage() {
     const [currentStep, setCurrentStep] = useState(0);
-    const [checkIn, setCheckIn] = useState("12/27/2082");
-    const [checkOut, setCheckOut] = useState("12/27/2082");
-    const [room, setRoom] = useState("Standard Room - Room 202");
-    const [guests, setGuests] = useState("Deluxe Room");
+    const [checkIn, setCheckIn] = useState("");
+    const [checkOut, setCheckOut] = useState("");
+    const [room, setRoom] = useState("");
+    const [guests, setGuests] = useState("");
 
     // Guest Information fields
     const [firstName, setFirstName] = useState("");
@@ -21,6 +22,12 @@ export default function BookingPage() {
     const [specialRequests, setSpecialRequests] = useState("");
 
     const handleContinue = () => {
+        if (currentStep === 0) {
+            if (!checkIn || !checkOut || !room || !guests) {
+                return;
+            }
+        }
+
         if (currentStep < steps.length - 1) {
             setCurrentStep(currentStep + 1);
         }
@@ -89,9 +96,12 @@ export default function BookingPage() {
                                     <input
                                         type="text"
                                         value={checkIn}
+                                        placeholder="Select check-in date"
                                         onChange={(e) => setCheckIn(e.target.value)}
+                                        required
                                         className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] font-serif outline-none"
                                     />
+                                    {!checkIn && <p className="text-red-500 text-xs">Required</p>}
                                 </div>
                                 <div className="flex flex-col gap-1.5">
                                     <label className="text-[10px] tracking-widest font-sans font-bold text-[#AB800A] uppercase">
@@ -100,9 +110,12 @@ export default function BookingPage() {
                                     <input
                                         type="text"
                                         value={checkOut}
+                                        placeholder="Select check-out date"
                                         onChange={(e) => setCheckOut(e.target.value)}
+                                        required
                                         className="bg-transparent border-0 border-b border-[#AB800A] py-1.5 text-sm text-[#AB800A] font-serif outline-none"
                                     />
+                                    {!checkOut && <p className="text-red-500 text-xs">Required</p>}
                                 </div>
                             </div>
 
@@ -118,12 +131,15 @@ export default function BookingPage() {
                                         <select
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
-                                            className="w-full bg-transparent border-0 border-b border-[#AB800A] py-2 pr-8 text-sm text-[#AB800A] font-serif outline-none appearance-none cursor-pointer transition-all duration-200 focus:border-[#C9960C]"
+                                            required
+                                            className="w-full bg-transparent border-0 border-b border-[#AB800A] py-2 pr-8 text-sm text-[#AB800A] font-serif outline-none appearance-none"
                                         >
-                                            <option>Standard Room - Room 202</option>
-                                            <option>Deluxe Room - Room 301</option>
-                                            <option>Suite - Room 401</option>
+                                            <option value="" disabled>Select Room</option>
+                                            <option value="Standard Room - Room 202">Standard Room - Room 202</option>
+                                            <option value="Deluxe Room - Room 301">Deluxe Room - Room 301</option>
+                                            <option value="Suite - Room 401">Suite - Room 401</option>
                                         </select>
+                                        {!room && <p className="text-red-500 text-xs">Required</p>}
 
                                         {/* Perfectly centered icon */}
                                         <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A] transition-transform duration-200 group-focus-within:rotate-180" />
