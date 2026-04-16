@@ -2,11 +2,10 @@
 
 import { useState } from "react"
 
-import { Search, SlidersHorizontal } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { ClientBookingStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import {
@@ -28,6 +27,7 @@ import { CancelReservationModal } from "./quick-actions/modals/cancel-reservatio
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
+import { RoomBookingsFilterPanel } from "./room-bookings-filter-panel"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
@@ -114,10 +114,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
               />
             </div>
 
-            <Button className="h-9 rounded-none px-4 text-sm font-medium">
-              <SlidersHorizontal className="size-4" />
-              Filter by
-            </Button>
+            <RoomBookingsFilterPanel className="rounded-none" />
           </div>
         </div>
       </CardHeader>
