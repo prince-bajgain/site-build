@@ -4,28 +4,7 @@ import { useState } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
-
-type GalleryCategory = "ALL" | "ROOMS" | "RESTAURANT & BAR" | "FACILITIES";
-
-type GalleryImage = {
-    src: string;
-    alt: string;
-    category: Exclude<GalleryCategory, "ALL">;
-};
-
-const categories: GalleryCategory[] = ["ALL", "ROOMS", "RESTAURANT & BAR", "FACILITIES"];
-
-const galleryImages: GalleryImage[] = [
-    { src: "/public/about-banner.png", alt: "Room view 1", category: "ROOMS" },
-    { src: "/public/about-banner.png", alt: "Room view 2", category: "ROOMS" },
-    { src: "/public/about-banner.png", alt: "Room view 3", category: "ROOMS" },
-    { src: "/public/about-banner.png", alt: "Room view 4", category: "ROOMS" },
-    { src: "/public/about-banner.png", alt: "Restaurant view 1", category: "RESTAURANT & BAR" },
-    { src: "/public/about-banner.png", alt: "Restaurant view 2", category: "RESTAURANT & BAR" },
-    { src: "/public/about-banner.png", alt: "Facilities view 1", category: "FACILITIES" },
-    { src: "/public/about-banner.png", alt: "Facilities view 2", category: "FACILITIES" },
-    { src: "/public/about-banner.png", alt: "Facilities view 3", category: "FACILITIES" },
-];
+import { categories, GalleryCategory, galleryImages } from "./types/types";
 
 const GalleryPage = () => {
     const [activeCategory, setActiveCategory] = useState<GalleryCategory>("ALL");
