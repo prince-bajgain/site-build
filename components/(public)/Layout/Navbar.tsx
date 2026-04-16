@@ -12,13 +12,12 @@ type NavLink = {
 }
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState<boolean>(false)
-  const [scrolled, setScrolled] = useState<boolean>(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const pathname = usePathname()
 
   const links: NavLink[] = [
-    { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Rooms & Suites", path: "/room" },
     { name: "Restaurant & Menu", path: "/restaurant" },
@@ -27,131 +26,123 @@ const Navbar = () => {
     { name: "Contact", path: "/contact" },
   ]
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLDivElement).id === "overlay") {
       setMenuOpen(false)
     }
   }
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 80)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
   return (
-    <div className="text-white">
-      {/* Navbar */}
+    <>
+      <div className="h-20 md:h-24" />
+
+      {/* NAVBAR */}
       <nav
-        className={`sticky top-0 left-0 w-full h-23 z-50 py-1 flex items-center justify-between transition-all duration-500  overflow-hidden shadow-sm
-        ${scrolled
-            ? "bg-[#0D243A]/95 backdrop-blur-md shadow-md"
-            : "bg-[#0D243A]"
-          }`}
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
+        ${scrolled ? "bg-[#0D243A]/95 backdrop-blur-md shadow-md" : "bg-[#0D243A]"}`}
       >
-        <Container extraClasses="flex items-center justify-between w-full">
-          {/* Logo */}
-          <Link href="/">
-            <div className="flex-shrink-0">
-              <Image
-                src="/public/HotelLogo.png"
-                alt="Hotel Logo"
-                width={100}
-                height={100}
-                className="w-24 max-w-[120px] object-contain"
-                priority
-              />
-            </div>
+        <Container extraClasses="flex items-center justify-between h-20 md:h-24">
+
+          {/* LOGO */}
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/public/HotelLogo.png"
+              alt="Hotel Logo"
+              width={120}
+              height={80}
+              className="w-24 md:w-28 object-contain"
+              priority
+            />
           </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8 flex-1 justify-center text-sm font-light" style={{ fontFamily: 'var(--font-helvetica)' }}>
+          {/* DESKTOP MENU */}
+          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
             {links.map((link) => (
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors whitespace-nowrap ${pathname === link.path
-                    ? "text-secondary-12"
-                    : "text-neutral-1 hover:text-secondary-12"
-                  }`}
+                className={`transition-colors ${
+                  pathname === link.path
+                    ? "text-yellow-400"
+                    : "text-white/80 hover:text-yellow-400"
+                }`}
               >
                 {link.name}
               </Link>
             ))}
           </div>
 
-          {/* Book Now */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link href="/bookings">
-              <button className="bg-secondary-12 text-primary-foreground px-3 py-1.5 text-sm font-medium rounded hover:bg-secondary-12/90 transition">
+          {/* BOOK BUTTON */}
+          <div className="hidden md:block">
+            <Link href="/booking">
+              <button className="bg-yellow-500 text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
                 BOOK NOW
               </button>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setMenuOpen(true)}
-              className="text-3xl text-white"
-            >
-              ☰
-            </button>
-          </div>
+          {/* MOBILE BUTTON */}
+          <button
+            onClick={() => setMenuOpen(true)}
+            className="md:hidden text-3xl text-white"
+          >
+            ☰
+          </button>
         </Container>
       </nav>
 
-      {/* Overlay */}
+      {/* OVERLAY */}
       <div
         id="overlay"
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-          }`}
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300
+        ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
         onClick={handleOverlayClick}
       />
 
-      {/* Mobile Drawer */}
+      {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-[#0A1F44] text-white z-50 transform transition-transform duration-300 md:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed top-0 right-0 h-full w-72 bg-[#0A1F44] z-50 transform transition-transform duration-300 md:hidden
+        ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        {/* Header */}
-        <div className="flex justify-between items-center p-4 border-b">
-          <h2 className="text-xl font-semibold">Menu</h2>
-          <button
-            onClick={() => setMenuOpen(false)}
-            className="text-2xl"
-          >
+        {/* HEADER */}
+        <div className="flex justify-between items-center p-4 border-b border-white/10">
+          <h2 className="text-lg font-semibold text-[#FAFAFA]">Menu</h2>
+          <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#FAFAFA]">
             ✕
           </button>
         </div>
 
-        {/* Links */}
-        <div className="flex flex-col p-4 gap-4" style={{ fontFamily: 'var(--font-helvetica)' }}>
+        {/* LINKS */}
+        <div className="flex flex-col p-4 gap-4">
           {links.map((link) => (
             <Link
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg pb-1 ${pathname === link.path
-                  ? "border-b-2 border-yellow-500 text-secondary-12"
-                  : "hover:text-secondary-12"
-                }`}
+              className={`text-lg ${
+                pathname === link.path
+                  ? "text-yellow-400 border-b border-yellow-500 w-fit"
+                  : "text-white/80 hover:text-yellow-400"
+              }`}
             >
               {link.name}
             </Link>
           ))}
 
           <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-            <button className="bg-secondary-12 text-[#0A1F44] px-6 py-2 font-semibold rounded w-full mt-4">
+            <button className="bg-yellow-500 text-[#0A1F44] w-full py-2 mt-4 font-semibold rounded">
               BOOK NOW
             </button>
           </Link>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 

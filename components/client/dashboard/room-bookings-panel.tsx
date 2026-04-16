@@ -1,12 +1,11 @@
-import {
-  MoreVertical,
-  Search,
-  SlidersHorizontal,
-} from "lucide-react"
+"use client"
+
+import { useState } from "react"
+
+import { Search } from "lucide-react"
 
 import { ClientBookingStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import {
@@ -19,11 +18,82 @@ import {
 } from "@/components/ui/table"
 import type { BookingRow } from "@/lib/client/dashboard.data"
 
+import {
+  type RoomBookingAction,
+  RoomBookingRowActionsMenu,
+} from "./table/row-actions-menu"
+import { BookingDetailsModal } from "./quick-actions/modals/booking-details"
+import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
+import { CheckInModal } from "./quick-actions/modals/check-in"
+import { CheckOutModal } from "./quick-actions/modals/check-out"
+import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
+import { RoomBookingsFilterPanel } from "./table/filter-panel"
+
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
 }
 
 export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
+  const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
+  const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
+  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
+  const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
+  const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
+  const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+
+  const openBookingDetails = (booking: BookingRow) => {
+    setSelectedBooking(booking)
+    setIsBookingDetailsOpen(true)
+  }
+
+  const closeBookingDetails = (open: boolean) => {
+    setIsBookingDetailsOpen(open)
+
+    if (!open) {
+      setSelectedBooking(null)
+    }
+  }
+
+  const handleRowActionSelect = (action: RoomBookingAction, booking: BookingRow) => {
+    if (action === "details") {
+      openBookingDetails(booking)
+      return
+    }
+
+    if (action === "check-in") {
+      setIsCheckInModalOpen(true)
+      return
+    }
+
+    if (action === "check-out") {
+      setIsCheckOutModalOpen(true)
+      return
+    }
+
+    if (action === "extend-stay") {
+      setIsExtendStayModalOpen(true)
+      return
+    }
+
+    if (action === "cancel-reservation") {
+      setIsCancelReservationModalOpen(true)
+    }
+  }
+
+  const isInteractiveTarget = (target: EventTarget | null) => {
+    const element = target as HTMLElement | null
+
+    if (!element) {
+      return false
+    }
+
+    return Boolean(
+      element.closest(
+        "button, a, input, select, textarea, [role='button'], [role='menuitem'], [data-row-action-trigger]"
+      )
+    )
+  }
+
   return (
     <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
       <CardHeader className="border-b border-border/40 py-3">
@@ -44,10 +114,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
               />
             </div>
 
-            <Button className="h-9 rounded-none px-4 text-sm font-medium">
-              <SlidersHorizontal className="size-4" />
-              Filter by
-            </Button>
+            <RoomBookingsFilterPanel className="rounded-none" />
           </div>
         </div>
       </CardHeader>
@@ -56,34 +123,56 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
         <Table>
           <TableHeader>
             <TableRow className="border-border/40 hover:bg-transparent">
-              <TableHead className="px-4 py-2 text-xs text-neutral-7">Guest ID</TableHead>
+              <TableHead className="pl-6 pr-4 py-2 text-xs text-neutral-7">Guest ID</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Guest Name</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Room No</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Check In</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Check Out</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Amount</TableHead>
-              <TableHead className="px-4 py-2 text-xs text-neutral-7">Status</TableHead>
-              <TableHead className="px-4 py-2 text-right text-xs text-neutral-7">Actions</TableHead>
+              <TableHead className="w-42.5 px-4 py-2 text-xs text-neutral-7">Status</TableHead>
+              <TableHead className="w-16 pl-4 pr-6 py-2 text-right text-xs text-neutral-7">Actions</TableHead>
             </TableRow>
           </TableHeader>
 
           <TableBody>
             {rows.map((row) => {
               return (
-                <TableRow key={row.id} className="border-border/30">
-                  <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
+                <TableRow
+                  key={row.id}
+                  className="cursor-pointer border-border/30 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40"
+                  tabIndex={0}
+                  onClick={(event) => {
+                    if (isInteractiveTarget(event.target)) {
+                      return
+                    }
+
+                    openBookingDetails(row)
+                  }}
+                  onKeyDown={(event) => {
+                    if (isInteractiveTarget(event.target)) {
+                      return
+                    }
+
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      openBookingDetails(row)
+                    }
+                  }}
+                >
+                  <TableCell className="pl-6 pr-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.roomNo}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkIn}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.amount}</TableCell>
-                  <TableCell className="px-4 py-2">
+                  <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
-                  <TableCell className="px-4 py-2 text-right">
-                    <Button variant="ghost" size="icon-sm" className="text-muted-foreground">
-                      <MoreVertical className="size-4" />
-                    </Button>
+                  <TableCell className="w-16 pl-4 pr-6 py-2 text-right">
+                    <RoomBookingRowActionsMenu
+                      booking={row}
+                      onActionSelect={handleRowActionSelect}
+                    />
                   </TableCell>
                 </TableRow>
               )
@@ -91,6 +180,19 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
           </TableBody>
         </Table>
       </CardContent>
+
+      <BookingDetailsModal
+        open={isBookingDetailsOpen}
+        onOpenChange={closeBookingDetails}
+        booking={selectedBooking}
+      />
+      <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
+      <CheckOutModal open={isCheckOutModalOpen} onOpenChange={setIsCheckOutModalOpen} />
+      <ExtendStayModal open={isExtendStayModalOpen} onOpenChange={setIsExtendStayModalOpen} />
+      <CancelReservationModal
+        open={isCancelReservationModalOpen}
+        onOpenChange={setIsCancelReservationModalOpen}
+      />
     </Card>
   )
 }
