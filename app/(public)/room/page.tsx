@@ -5,7 +5,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
-import { rooms } from "@/types/public/rooms";
+import { rooms } from "./types/types";
 
 const categories = ["ALL", "DELUXE ROOM", "STANDARD ROOM", "ROYAL SUITES"];
 
@@ -37,8 +37,8 @@ const RoomsAndSuites = () => {
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`px-5 py-2 border border-[#8F6B09]/10 text-center text-xs font-semibold tracking-widest transition-colors duration-200 ${activeCategory === cat
-                                        ? "bg-[#8F6B09] text-white"
-                                        : "bg-transparent text-[#15395B] hover:bg-[#8F6B09]/10"
+                                    ? "bg-[#8F6B09] text-white"
+                                    : "bg-transparent text-[#15395B] hover:bg-[#8F6B09]/10"
                                     }`}
                             >
                                 {cat}
@@ -51,7 +51,7 @@ const RoomsAndSuites = () => {
                         {filteredRooms.map((room) => (
                             <div
                                 key={room.id}
-                                className="bg-white overflow-hidden shadow-sm"
+                                className="bg-[#FFFCF5] overflow-hidden shadow-sm"
                             >
                                 {/* Room Image */}
                                 <div className="relative w-full aspect-[4/3] overflow-hidden">
@@ -65,7 +65,7 @@ const RoomsAndSuites = () => {
                                     {/* Price Badge */}
                                     <div className="absolute bottom-3 left-3 px-3 py-1">
                                         <span className="text-secondary-12 text-[10px] font-bold tracking-wider uppercase">
-                                            From {room.price}/Night
+                                            From Rs {room.price}/Night
                                         </span>
                                     </div>
                                 </div>
@@ -85,7 +85,7 @@ const RoomsAndSuites = () => {
                                     </div>
 
                                     <Link
-                                        href={`/rooms/${room.id}`}
+                                        href={`/room/${room.id}`}
                                         className="bg-[#C9960C] text-white text-[10px] font-bold tracking-widest uppercase px-4 py-2 hover:bg-[#a97d0a] transition-colors duration-200 whitespace-nowrap"
                                     >
                                         Book Now
