@@ -11,64 +11,60 @@ type Props = {
 };
 
 export default async function RoomDetails({ params }: Props) {
-  const resolvedParams = await params;
-  const room = rooms.find((r) => r.id.toString() === resolvedParams.id);
+  const { id } = await params;
+
+  const room = rooms.find((r) => r.id.toString() === id);
 
   if (!room) return notFound();
 
-  // Combine multiple images if available, otherwise repeat the main image
-  const galleryImages = room.images && room.images.length > 0
-    ? room.images
-    : [room.image, room.image, room.image];
+  const galleryImages =
+    room.images && room.images.length > 0
+      ? room.images
+      : [room.image, room.image, room.image];
 
   return (
     <div className="bg-[#FAF5E7]">
       {/* Gallery Section */}
       <section className="py-14">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 aspect-31/15 overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3">
 
-            {/* Left Big Image */}
-            <div className="relative overflow-hidden group h-full">
-              <Image
-                src={galleryImages[0]}
-                alt={room.name}
-                fill
-                className="object-cover transition-transform duration-700 "
-                priority
-              />
-            </div>
+  {/* LEFT BIG IMAGE */}
+  <div className="relative h-[250px] md:h-[400px] lg:h-[450px]">
+    <Image
+      src={galleryImages[0]}
+      alt={room.name}
+      fill
+      className="object-cover "
+      priority
+    />
+  </div>
 
-            {/* Right Side (2 images vertical) */}
-            <div className="hidden md:grid grid-rows-2 gap-2 h-full justify-items-end">
+  {/* RIGHT SIDE */}
+  <div className="hidden md:grid grid-rows-2 gap-3 h-[250px] md:h-[400px] lg:h-[450px]">
 
-              {galleryImages.slice(1, 3).map((img, idx) => (
-                <div key={idx} className="relative group h-full w-full">
+    {galleryImages.slice(1, 3).map((img, idx) => (
+      <div key={idx} className="relative h-full">
+        <Image
+          src={img}
+          alt=""
+          fill
+          className="object-cover "
+        />
 
-                  <Image
-                    src={img}
-                    alt={`${room.name} view ${idx + 1}`}
-                    fill
-                    className="transition-transform duration-700  w-full"
-                  />
-
-                  {/* Overlay */}
-                  {idx === 1 && galleryImages.length > 2 && (
-                    <div className="absolute inset-0">
-
-                      <span className="absolute bottom-2 right-2 bg-[#FAFAFA] hover:bg-[#C9960C] hover:text-[#FAFAFA] text-[#C9960C] text-[10px] font-bold tracking-widest px-4 py-2">
-                        SHOW ALL PHOTOS
-                      </span>
-
-                    </div>
-                  )}
-
-                </div>
-              ))}
-
-            </div>
-
+        {/* SHOW ALL PHOTOS */}
+        {idx === 1 && (
+          <div className="absolute bottom-3 right-3">
+            <span className="bg-white text-[#C9960C] text-xs font-semibold px-4 py-2 hover:bg-[#C9960C] hover:text-white transition">
+              SHOW ALL PHOTOS
+            </span>
           </div>
+        )}
+      </div>
+    ))}
+
+  </div>
+</div>
         </Container>
       </section>
 
@@ -134,9 +130,12 @@ export default async function RoomDetails({ params }: Props) {
                 </div>
 
                 <div className="space-y-4 pt-6">
-                  <button className="w-full bg-[#C9960C] text-[#FDFDFD] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#725607] transition-all duration-300">
-                    <Link href="/booking">Book Now</Link>
-                  </button>
+                  <Link
+                    href="/booking"
+                    className="block w-full text-center bg-[#C9960C] text-[#FDFDFD] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#725607] transition-all duration-300"
+                  >
+                    Book Now
+                  </Link>
                   <button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#C9960C] hover:text-white transition-all duration-300">
                     Contact Us
                   </button>
