@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react"
 
-import { Calendar, Check, ChevronDown } from "lucide-react"
+import { Calendar as CalendarIcon, Check, ChevronDown } from "lucide-react"
+import Calendar from "react-calendar"
+import "react-calendar/dist/Calendar.css"
 
 import {
   DropdownMenu,
@@ -51,15 +53,27 @@ export function DateFilterDropdown({
   className,
 }: DateFilterDropdownProps) {
   const [internalValue, setInternalValue] = useState<DateFilterValue>("today")
+  const [customRange, setCustomRange] = useState<[Date | null, Date | null]>([null, null])
   const selectedValue = value ?? internalValue
+
+  const formatDate = (date: Date) =>
+    date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })
 
   const selectedLabel = useMemo(() => {
     if (selectedValue === "custom") {
+      if (customRange[0] && customRange[1]) {
+        return `${formatDate(customRange[0])} - ${formatDate(customRange[1])}`
+      }
+
       return customRangeLabel
     }
 
     return dateFilterLabelMap[selectedValue]
-  }, [selectedValue, customRangeLabel])
+  }, [selectedValue, customRangeLabel, customRange])
 
   const handleSelect = (nextValue: DateFilterValue) => {
     if (value === undefined) {
@@ -67,6 +81,23 @@ export function DateFilterDropdown({
     }
 
     onValueChange?.(nextValue)
+  }
+
+  const handleCustomRangeChange = (nextValue: unknown) => {
+    if (Array.isArray(nextValue)) {
+      setCustomRange([
+        nextValue[0] instanceof Date ? nextValue[0] : null,
+        nextValue[1] instanceof Date ? nextValue[1] : null,
+      ])
+      return
+    }
+
+    if (nextValue instanceof Date) {
+      setCustomRange([nextValue, null])
+      return
+    }
+
+    setCustomRange([null, null])
   }
 
   return (
@@ -80,7 +111,7 @@ export function DateFilterDropdown({
           )}
         >
           <span className="flex min-w-0 items-center gap-2">
-            <Calendar className="size-4 shrink-0" />
+            <CalendarIcon className="size-4 shrink-0" />
             <span className="truncate">{selectedLabel}</span>
           </span>
           <ChevronDown className="size-4 shrink-0" />
@@ -90,9 +121,12 @@ export function DateFilterDropdown({
       <DropdownMenuContent
         align="end"
         sideOffset={8}
-        className="w-72 rounded-sm border-border/50 bg-popover p-3"
+        className={cn(
+          "rounded-sm border-border/50 bg-popover p-2",
+          selectedValue === "custom" ? "w-72" : "w-56"
+        )}
       >
-        <div className="space-y-2">
+        <div className="h-30 space-y-2 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {dateFilterOptions.map((option) => {
             const isSelected = option.value === selectedValue
 
@@ -102,7 +136,7 @@ export function DateFilterDropdown({
                 type="button"
                 onClick={() => handleSelect(option.value)}
                 className={cn(
-                  "flex w-full items-center justify-between rounded-sm px-4 py-2.5 text-left text-sm font-medium transition-colors",
+                  "flex h-9 w-full items-center justify-between rounded-sm px-3 py-1.5 text-left text-base font-normal transition-colors",
                   isSelected
                     ? "bg-primary text-primary-foreground"
                     : "text-foreground hover:bg-muted"
@@ -113,7 +147,19 @@ export function DateFilterDropdown({
               </button>
             )
           })}
+
         </div>
+
+        {selectedValue === "custom" && (
+          <div className="mt-2 border-t border-border/60 pt-2">
+            <Calendar
+              selectRange
+              value={customRange}
+              onChange={handleCustomRangeChange}
+              className="w-full! border-none text-sm"
+            />
+          </div>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )
