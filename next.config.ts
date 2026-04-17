@@ -12,11 +12,11 @@ images: {
       },
       {
         protocol: 'https',
-        hostname: 'hote-templates.bibekthapa10.com.np',
+        hostname: 'templates-api.hamroyouthit.com',
       },
       {
         protocol: 'http',
-        hostname: 'hote-templates.bibekthapa10.com.np',
+        hostname: 'templates-api.hamroyouthit.com',
       },
     ],
   },
@@ -25,7 +25,7 @@ images: {
     return [
       {
         source: "/api/:path*",
-        destination: "https://hote-templates.bibekthapa10.com.np/api/:path*",
+        destination: "https://templates-api.hamroyouthit.com/api/:path*",
       },
     ];
   },
