@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const apiClient = axios.create({
-  baseURL: "https://hote-templates.bibekthapa10.com.np/api",  // Backend URL from api.ts
+  baseURL: "https://templates-api.hamroyouthit.com/api",  // Backend URL from api.ts
   withCredentials: true,  // Send cookies for authentication
   headers: {
     "Content-Type": "application/json",
