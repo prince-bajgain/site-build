@@ -5,27 +5,25 @@ import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
 import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
+import { getCurrentUserInfo } from "@/services/auth/current-user.api";
 
 export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const routeAfterLogin = (result: any) => {
-    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
+  const routeAfterLogin = async (result: any) => {
+    let role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
+
+    try {
+      const profileResponse = await getCurrentUserInfo();
+      role = (profileResponse?.data?.user?.user_type || role).toLowerCase();
+    } catch {
+      // Fallback to login payload role if profile request fails.
+    }
+
     if (role === UserRole.USER) {
       router.push("/hotel-setup");
       return;
-    }
-
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const returnUrl = params.get("returnUrl");
-      if (returnUrl) {
-        router.push(decodeURIComponent(returnUrl));
-        return;
-      }
-    } catch {
-      // ignore and fallback to role-based routing
     }
 
     if (role === UserRole.SUPER || role === UserRole.ADMIN || role === UserRole.ORG) {
@@ -39,7 +37,7 @@ export const useGoogleLogin = () => {
     try {
       const result = await dispatch(loginWithGoogle(token)).unwrap();
 
-      routeAfterLogin(result);
+      await routeAfterLogin(result);
 
       return { success: true, data: result };
     } catch (error: any) {
@@ -61,7 +59,7 @@ export const useGoogleLogin = () => {
           username: normalized.user_data?.username,
           message: normalized.message,
         });
-        routeAfterLogin(normalized);
+        await routeAfterLogin(normalized);
 
         try {
           const { toast } = await import("sonner");

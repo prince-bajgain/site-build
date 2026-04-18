@@ -1,9 +1,7 @@
-import { API_BASE_URL } from "@/services/api.endpoint";
 import axiosWithAuth from "@/services/axios-with-auth";
+import API_ENDPOINTS from "@/services/api.config";
 
 export const getCurrentUserInfo = async () => {
-    const response = await axiosWithAuth.get(
-        `${API_BASE_URL}/auth/get-current-user-info/`
-    );
+    const response = await axiosWithAuth.get(API_ENDPOINTS.AUTH.CURRENT_USER_INFO);
     return response.data;
 };

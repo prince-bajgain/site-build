@@ -17,7 +17,7 @@ export const API_ENDPOINTS = {
     VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,
     REFRESH_TOKEN: `${API_BASE_URL}/api/v1/user/token/refresh/`,
     GOOGLE_LOGIN: `${API_BASE_URL}/api/v1/user/auth/login-with-google/`,
-    CURRENT_USER_INFO: `${API_BASE_URL}/auth/get-current-user-info/`,
+    CURRENT_USER_INFO: `${API_BASE_URL}/api/v1/user/auth/my-profile/`,
     CREATE_UNION: `${API_BASE_URL}/user/create-union/`,
   },
 };
