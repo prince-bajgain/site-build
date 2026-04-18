@@ -12,7 +12,7 @@ export const API_ENDPOINTS = {
     REGISTER: `${API_BASE_URL}/auth/register/`,
     ISSUE_PASSWORD_RESET: `${API_BASE_URL}/auth/issue-otp-for-password-reset/`,
     RESET_PASSWORD: `${API_BASE_URL}/auth/reset-password/`,
-    CHANGE_PASSWORD: `${API_BASE_URL}/auth/change-password/`,
+    CHANGE_PASSWORD: `${API_BASE_URL}/api/v1/user/auth/change-password/`,
     VERIFY_OTP: `${API_BASE_URL}/auth/verify-otp/`,
     VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,
     REFRESH_TOKEN: `${API_BASE_URL}/api/v1/user/token/refresh/`,
