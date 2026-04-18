@@ -76,7 +76,7 @@ const VerifyForm = () => {
             //     return;
             // }
             // setError(result?.message || result?.error || "Invalid code. Please try again.");
-            router.push(`/reset-password?email=${encodeURIComponent(email)}`);
+            router.push(`/change-password?email=${encodeURIComponent(email)}`);
         } catch (submitError: unknown) {
             const apiError =
                 (submitError as { response?: { data?: { message?: string } } })?.response?.data?.message;

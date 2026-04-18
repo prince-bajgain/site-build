@@ -10,7 +10,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isWideCardPage = pathname === "/forgot-password" || pathname === "/verify-otp";
+  const isWideCardPage = pathname === "/forgot-password" || pathname === "/verify-otp" || pathname === "/change-password";
 
   return (
     <main className="min-h-svh w-full overflow-y-auto bg-white px-4 py-6 sm:h-screen sm:px-10 sm:py-10">

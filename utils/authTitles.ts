@@ -23,5 +23,10 @@ export const AuthTitles = {
     title:"Reset Password",
     subtitle:"Fill all the information correctly to reset password",
     buttonValue:"Reset"
+  },
+  changePassword: {
+    title: "Change Password",
+    subtitle: "Enter your current password and choose a new one.",
+    buttonValue: "Change Password"
   }
 };
