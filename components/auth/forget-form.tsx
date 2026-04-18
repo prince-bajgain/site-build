@@ -6,6 +6,8 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotSchema, ForgotSchemaType } from "@/schema/auth/forgot.schema";
 import { AuthTitles } from "@/utils/authTitles";
+import { issuePasswordResetLink } from "@/services/auth/forgot.api";
+import { toast } from "sonner";
 
 const ForgotForm = () => {
     const router = useRouter();
@@ -27,13 +29,14 @@ const ForgotForm = () => {
         setError("");
         setLoading(true);
         try {
-            //backend disabled
-            // await issuePasswordResetLink(data);
+            const response = await issuePasswordResetLink(data);
+            toast.success(response.message || "Password reset instructions have been sent to your email");
             router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
         } catch (submitError: unknown) {
             const apiError =
                 (submitError as { response?: { data?: { message?: string } } })?.response?.data?.message;
             setError(apiError || "Unable to send reset code. Please try again.");
+            toast.error(apiError || "Unable to send reset code. Please try again.");
         } finally {
             setLoading(false);
         }
