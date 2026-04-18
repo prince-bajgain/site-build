@@ -28,7 +28,7 @@ export default function ClientBody({
 
     if (accessToken && user) {
       const userRole = user.user_type?.toLowerCase();
-      if ([UserRole.ADMIN, UserRole.SUPER].includes(userRole as UserRole)) {
+      if ([UserRole.ADMIN, UserRole.SUPER, UserRole.ORG].includes(userRole as UserRole)) {
         if (isAuthEntryPage && !pathname.startsWith("/admin-dashboard")) {
           router.replace("/admin-dashboard");
         }

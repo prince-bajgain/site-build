@@ -4,6 +4,7 @@ import { loginWithGoogle } from "@/store/slices/auth.slice";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
+import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
 
 export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
@@ -27,7 +28,7 @@ export const useGoogleLogin = () => {
       // ignore and fallback to role-based routing
     }
 
-    if (role === UserRole.SUPER || role === UserRole.ADMIN) {
+    if (role === UserRole.SUPER || role === UserRole.ADMIN || role === UserRole.ORG) {
       router.push("/admin-dashboard");
     } else {
       router.push("/");
@@ -43,15 +44,17 @@ export const useGoogleLogin = () => {
       return { success: true, data: result };
     } catch (error: any) {
       const serverData = error?.response?.data;
-      if (serverData && (serverData?.status === "success" || serverData?.data?.access_token)) {
-        const payload = serverData.data ?? serverData;
-        const normalized = {
-          access_token: payload.access_token,
-          refresh_token: payload.refresh_token,
-          user_data: payload.user_data,
-          message: serverData.message ?? "Success",
-          status: serverData.status ?? "success",
-        };
+      if (
+        serverData &&
+        (
+          serverData?.status === "success" ||
+          serverData?.data?.access_token ||
+          serverData?.data?.access ||
+          serverData?.access_token ||
+          serverData?.access
+        )
+      ) {
+        const normalized = normalizeAuthResponse(serverData);
 
         console.info("useGoogleLogin: Received success payload in error path; routing user.", {
           user_id: normalized.user_data?.id,

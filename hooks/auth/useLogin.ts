@@ -31,7 +31,7 @@ export const useLogin = () => {
 
       if (role === UserRole.USER) {
         router.push("/hotel-setup");
-      } else if (role === UserRole.SUPER || role === UserRole.ADMIN) {
+      } else if (role === UserRole.SUPER || role === UserRole.ADMIN || role === UserRole.ORG) {
         router.push("/admin-dashboard");
       } else {
         router.push("/");

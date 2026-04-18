@@ -8,7 +8,7 @@ if (!API_BASE_URL) {
 
 export const API_ENDPOINTS = {
   AUTH: {
-    LOGIN: `${API_BASE_URL}/auth/login/`,
+    LOGIN: `${API_BASE_URL}/api/v1/user/auth/login/`,
     REGISTER: `${API_BASE_URL}/auth/register/`,
     ISSUE_PASSWORD_RESET: `${API_BASE_URL}/auth/issue-otp-for-password-reset/`,
     RESET_PASSWORD: `${API_BASE_URL}/auth/reset-password/`,
@@ -16,7 +16,7 @@ export const API_ENDPOINTS = {
     VERIFY_OTP: `${API_BASE_URL}/auth/verify-otp/`,
     VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,
     REFRESH_TOKEN: `${API_BASE_URL}/refresh/`,
-    GOOGLE_LOGIN: `${API_BASE_URL}/auth/google-login/`,
+    GOOGLE_LOGIN: `${API_BASE_URL}/api/v1/user/auth/login-with-google/`,
     CURRENT_USER_INFO: `${API_BASE_URL}/auth/get-current-user-info/`,
     CREATE_UNION: `${API_BASE_URL}/user/create-union/`,
   },
