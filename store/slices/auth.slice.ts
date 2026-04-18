@@ -108,6 +108,9 @@ const authSlice = createSlice({
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.loading = false;
         state.accessToken = action.payload.access;
+        if (action.payload.refresh) {
+          state.refreshToken = action.payload.refresh;
+        }
       })
       .addCase(refreshToken.rejected, (state, action: any) => {
         state.loading = false;
