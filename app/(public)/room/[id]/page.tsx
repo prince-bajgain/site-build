@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Container from "@/components/ui/container";
 import { CheckCircle, Users, BedDouble, Square, ShieldCheck, Wifi, Coffee, Clock } from "lucide-react";
 import Link from "next/link";
-import { rooms } from "../types/types";
+import { getRoomById } from "../api/client";
 
 
 type Props = {
@@ -13,9 +13,21 @@ type Props = {
 export default async function RoomDetails({ params }: Props) {
   const { id } = await params;
 
-  const room = rooms.find((r) => r.id.toString() === id);
+  const rawRoom = await getRoomById(id);
 
-  if (!room) return notFound();
+  if (!rawRoom) return notFound();
+
+  // Map API fields to UI
+  const room = {
+    ...rawRoom,
+    name: `Room ${rawRoom.room_number}`,
+    guests: rawRoom.max_occupancy || 0,
+    category: rawRoom.room_type?.toUpperCase() || "SINGLE",
+    price: rawRoom.price_per_night,
+    facilities: rawRoom.room_facilities?.map((f: any) => f.name || f) || [],
+    description: "",
+    image: rawRoom.images?.[0]?.image,
+  };
 
   const galleryImages =
     room.images && room.images.length > 0
@@ -27,44 +39,44 @@ export default async function RoomDetails({ params }: Props) {
       {/* Gallery Section */}
       <section className="py-14">
         <Container>
-        <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3">
 
-  {/* LEFT BIG IMAGE */}
-  <div className="relative h-[250px] md:h-[400px] lg:h-[450px]">
-    <Image
-      src={galleryImages[0]}
-      alt={room.name}
-      fill
-      className="object-cover "
-      priority
-    />
-  </div>
+            {/* LEFT BIG IMAGE */}
+            <div className="relative h-[250px] md:h-[400px] lg:h-[450px]">
+              <Image
+                src={galleryImages[0]}
+                alt={room.name}
+                fill
+                className="object-cover "
+                priority
+              />
+            </div>
 
-  {/* RIGHT SIDE */}
-  <div className="hidden md:grid grid-rows-2 gap-3 h-[250px] md:h-[400px] lg:h-[450px]">
+            {/* RIGHT SIDE */}
+            <div className="hidden md:grid grid-rows-2 gap-3 h-[250px] md:h-[400px] lg:h-[450px]">
 
-    {galleryImages.slice(1, 3).map((img, idx) => (
-      <div key={idx} className="relative h-full">
-        <Image
-          src={img}
-          alt=""
-          fill
-          className="object-cover "
-        />
+              {galleryImages.slice(1, 3).map((img, idx) => (
+                <div key={idx} className="relative h-full">
+                  <Image
+                    src={img}
+                    alt=""
+                    fill
+                    className="object-cover "
+                  />
 
-        {/* SHOW ALL PHOTOS */}
-        {idx === 1 && (
-          <div className="absolute bottom-3 right-3">
-            <span className="bg-white text-[#C9960C] text-xs font-semibold px-4 py-2 hover:bg-[#C9960C] hover:text-white transition">
-              SHOW ALL PHOTOS
-            </span>
+                  {/* SHOW ALL PHOTOS */}
+                  {idx === 1 && (
+                    <div className="absolute bottom-3 right-3">
+                      <span className="bg-white text-[#C9960C] text-xs font-semibold px-4 py-2 hover:bg-[#C9960C] hover:text-white transition">
+                        SHOW ALL PHOTOS
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+            </div>
           </div>
-        )}
-      </div>
-    ))}
-
-  </div>
-</div>
         </Container>
       </section>
 
@@ -136,7 +148,7 @@ export default async function RoomDetails({ params }: Props) {
                   >
                     Book Now
                   </Link>
-                  <button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#C9960C] hover:text-white transition-all duration-300">
+                  <button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#C9960C] hover:text-white transition-all duration-300">
                     Contact Us
                   </button>
                 </div>
