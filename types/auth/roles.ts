@@ -1,8 +1,7 @@
 export enum UserRole {
-  USER = "user",
-  SUPER = "super",
+  STAFF="staff",
   ADMIN = "admin",
-  UNION = "union",
+  ORG = "org",
 }
 
 export type UserRoleType = `${UserRole}`;

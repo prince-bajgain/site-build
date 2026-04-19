@@ -76,7 +76,7 @@ const VerifyForm = () => {
             //     return;
             // }
             // setError(result?.message || result?.error || "Invalid code. Please try again.");
-            router.push(`/reset-password?email=${encodeURIComponent(email)}`);
+            router.push(`/change-password?email=${encodeURIComponent(email)}`);
         } catch (submitError: unknown) {
             const apiError =
                 (submitError as { response?: { data?: { message?: string } } })?.response?.data?.message;
@@ -115,7 +115,7 @@ const VerifyForm = () => {
         <form className="w-full" onSubmit={handleSubmit}>
             <div className="mb-6">
                 <h1 className="mb-1 text-3xl font-semibold text-neutral-11 sm:text-4xl">Check your mail</h1>
-                <p className="break-words text-xs text-neutral-8 sm:text-sm">{subtitle}</p>
+                <p className="wrap-break-word text-xs text-neutral-8 sm:text-sm">{subtitle}</p>
             </div>
 
             <div className="mb-5 grid w-full grid-cols-[repeat(3,minmax(0,1fr))_12px_repeat(3,minmax(0,1fr))] items-center gap-2 sm:gap-3">

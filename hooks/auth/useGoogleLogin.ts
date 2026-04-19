@@ -4,30 +4,29 @@ import { loginWithGoogle } from "@/store/slices/auth.slice";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
+import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
+import { getCurrentUserInfo } from "@/services/auth/current-user.api";
 
 export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const routeAfterLogin = (result: any) => {
-    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
-    if (role === UserRole.USER) {
+  const routeAfterLogin = async (result: any) => {
+    let role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
+
+    try {
+      const profileResponse = await getCurrentUserInfo();
+      role = (profileResponse?.data?.user?.user_type || role).toLowerCase();
+    } catch {
+      // Fallback to login payload role if profile request fails.
+    }
+
+    if (role === UserRole.ORG || role === UserRole.STAFF) {
       router.push("/hotel-setup");
       return;
     }
 
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const returnUrl = params.get("returnUrl");
-      if (returnUrl) {
-        router.push(decodeURIComponent(returnUrl));
-        return;
-      }
-    } catch {
-      // ignore and fallback to role-based routing
-    }
-
-    if (role === UserRole.SUPER || role === UserRole.ADMIN) {
+    if (role === UserRole.ADMIN) {
       router.push("/admin-dashboard");
     } else {
       router.push("/");
@@ -38,27 +37,29 @@ export const useGoogleLogin = () => {
     try {
       const result = await dispatch(loginWithGoogle(token)).unwrap();
 
-      routeAfterLogin(result);
+      await routeAfterLogin(result);
 
       return { success: true, data: result };
     } catch (error: any) {
       const serverData = error?.response?.data;
-      if (serverData && (serverData?.status === "success" || serverData?.data?.access_token)) {
-        const payload = serverData.data ?? serverData;
-        const normalized = {
-          access_token: payload.access_token,
-          refresh_token: payload.refresh_token,
-          user_data: payload.user_data,
-          message: serverData.message ?? "Success",
-          status: serverData.status ?? "success",
-        };
+      if (
+        serverData &&
+        (
+          serverData?.status === "success" ||
+          serverData?.data?.access_token ||
+          serverData?.data?.access ||
+          serverData?.access_token ||
+          serverData?.access
+        )
+      ) {
+        const normalized = normalizeAuthResponse(serverData);
 
         console.info("useGoogleLogin: Received success payload in error path; routing user.", {
           user_id: normalized.user_data?.id,
           username: normalized.user_data?.username,
           message: normalized.message,
         });
-        routeAfterLogin(normalized);
+        await routeAfterLogin(normalized);
 
         try {
           const { toast } = await import("sonner");

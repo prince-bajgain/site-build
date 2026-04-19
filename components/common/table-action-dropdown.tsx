@@ -37,8 +37,13 @@ export default function TableActionDropdown({
                 <button
                     type="button"
                     aria-label={ariaLabel}
+                    data-row-action-trigger="true"
+                    onMouseDown={(event) => event.stopPropagation()}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
                     className={cn(
-                        "mx-auto rounded-sm p-1 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground",
+                        "ml-auto rounded-sm p-1 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground",
                         triggerClassName
                     )}
                 >
