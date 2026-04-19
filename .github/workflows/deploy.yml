@@ -24,8 +24,8 @@ jobs:
 
     - name: Build application
       env:
-        NEXT_PUBLIC_FRONTEND_URL: https://everest.hamroyouthit.com/
-        NEXT_PUBLIC_SERVER_URL: https://everest-api.hamroyouthit.com/
+        NEXT_PUBLIC_FRONTEND_URL: https://templates.hamroyouthit.com/
+        NEXT_PUBLIC_SERVER_URL: https://templates-api.hamroyouthit.com/
       run: npm run build
 
     - name: Prune devDependencies
