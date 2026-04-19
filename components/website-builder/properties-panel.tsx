@@ -21,6 +21,7 @@ import AboutAchievementSection from './sub-section/about/about-achievement';
 import AwardAddModal from './modals/home-modal/award-add';
 import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
+import AboutLeadershipSection from './sub-section/about/about-leadership';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -152,8 +153,8 @@ export default function PropertiesPanel({
         <AboutAchievementSection />
       )}
 
-      {selectedSection.type === 'achievement' && pageType === PAGE_TYPES.about && (
-        <AboutAchievementSection />
+      {selectedSection.type === 'leadership' && pageType === PAGE_TYPES.about && (
+        <AboutLeadershipSection />
       )}
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
