@@ -28,12 +28,12 @@ export default function ClientBody({
 
     if (accessToken && user) {
       const userRole = user.user_type?.toLowerCase();
-      if ([UserRole.ADMIN, UserRole.SUPER, UserRole.ORG].includes(userRole as UserRole)) {
-        if (isAuthEntryPage && !pathname.startsWith("/admin-dashboard")) {
-          router.replace("/admin-dashboard");
+      if ([UserRole.ADMIN].includes(userRole as UserRole)) {
+        if (isAuthEntryPage && !pathname.startsWith("/superadmin/dashboard")) {
+          router.replace("/superadmin/dashboard");
         }
-      } else if (userRole === UserRole.USER) {
-        if (isAuthEntryPage && !pathname.startsWith("/hotel-setup")) {
+      } else if (userRole === UserRole.ORG || userRole === UserRole.STAFF) {
+        if (isAuthEntryPage && !pathname.startsWith("/dashboard")) {
           router.replace("/hotel-setup");
         }
       }

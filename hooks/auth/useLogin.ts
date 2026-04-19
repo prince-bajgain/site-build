@@ -36,10 +36,10 @@ export const useLogin = () => {
         toast.error("Login Error");
       }
 
-      if (role === UserRole.USER) {
-        router.push("/hotel-setup");
-      } else if (role === UserRole.SUPER || role === UserRole.ADMIN || role === UserRole.ORG) {
-        router.push("/admin-dashboard");
+      if (role === UserRole.ORG || role === UserRole.STAFF) {
+        router.push("/dashboard");
+      } else if (role === UserRole.ADMIN) {
+        router.push("/superadmin/dashboard");
       } else {
         router.push("/");
       }
