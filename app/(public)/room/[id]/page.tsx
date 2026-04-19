@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Container from "@/components/ui/container";
 import { CheckCircle, Users, BedDouble, Square, ShieldCheck, Wifi, Coffee, Clock } from "lucide-react";
 import Link from "next/link";
-import { getRoomById } from "../api/client";
+import { getRoomById } from "../../../../services/public/room.api";
 
 
 type Props = {

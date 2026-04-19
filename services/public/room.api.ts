@@ -1,6 +1,6 @@
 
 import apiClient from "@/lib/axios";
-import { RoomsSchema } from "../types/types";
+import { RoomsSchema } from "../../schema/public/room";
 
 // get all rooms
 export const getRooms = async () => {

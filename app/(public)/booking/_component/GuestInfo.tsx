@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
+import { useCreateBooking } from "../hooks/hooks";
+
 
 type GuestInfoProps = {
   firstName: string;
@@ -12,6 +15,12 @@ type GuestInfoProps = {
   setLastName: (val: string) => void;
   setPhoneNumber: (val: string) => void;
   setSpecialRequests: (val: string) => void;
+
+
+  room: string;
+  checkIn: string;
+  checkOut: string;
+  guests: string;
 
   onBack: () => void;
   onContinue: () => void;
@@ -26,20 +35,26 @@ export default function GuestInfo({
   setLastName,
   setPhoneNumber,
   setSpecialRequests,
+  room,
+  checkIn,
+  checkOut,
+  guests,
   onBack,
   onContinue,
 }: GuestInfoProps) {
 
-  // Track touched fields (UX improvement)
+  const { mutate, isPending } = useCreateBooking();
+
   const [touched, setTouched] = useState({
     firstName: false,
     lastName: false,
     phoneNumber: false,
   });
 
-  const isPhoneValid = /^[0-9+()\-\s]{7,15}$/.test(phoneNumber);
+  const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
 
   const handleContinueClick = () => {
+    // validation
     if (!firstName || !lastName || !phoneNumber || !isPhoneValid) {
       setTouched({
         firstName: true,
@@ -49,8 +64,30 @@ export default function GuestInfo({
       return;
     }
 
-    onContinue();
+    // 🔥 CREATE PARTIAL BOOKING IN API
+    const payload = {
+      room: Number(room),
+      full_name: `${firstName} ${lastName}`,
+      email: "guest@example.com",
+      phone: phoneNumber,
+      check_in: checkIn,
+      check_out: checkOut,
+      guests: Number(guests),
+    };
+
+    mutate(payload, {
+      onSuccess: () => {
+        toast.success("Guest info saved successfully!");
+        onContinue();
+      },
+      onError: () => {
+        toast.error("Failed to save guest info");
+      },
+    });
   };
+
+  const showError = (field: keyof typeof touched, value: string) =>
+    touched[field] && !value;
 
   return (
     <>
@@ -58,96 +95,92 @@ export default function GuestInfo({
         Guest Information
       </h2>
 
-      {/* Name Fields */}
+      {/* NAME */}
       <div className="grid grid-cols-2 gap-6 mb-6">
-        {/* First Name */}
+
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-[#AB800A]">
             First Name
           </label>
           <input
-            type="text"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
-            placeholder="John"
-            className="bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-[#AB800A] py-2 text-sm outline-none"
           />
-          {touched.firstName && !firstName && (
-            <p className="text-red-500 text-xs">First name is required</p>
+          {showError("firstName", firstName) && (
+            <p className="text-red-500 text-xs">Required</p>
           )}
         </div>
 
-        {/* Last Name */}
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-[#AB800A]">
             Last Name
           </label>
           <input
-            type="text"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
-            placeholder="Doe"
-            className="bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-[#AB800A] py-2 text-sm outline-none"
           />
-          {touched.lastName && !lastName && (
-            <p className="text-red-500 text-xs">Last name is required</p>
+          {showError("lastName", lastName) && (
+            <p className="text-red-500 text-xs">Required</p>
           )}
         </div>
       </div>
 
-      {/* Phone + Requests */}
+      {/* PHONE */}
       <div className="grid grid-cols-2 gap-6 mb-6">
-        {/* Phone */}
+
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-[#AB800A]">
             Phone Number
           </label>
+
           <input
-            type="tel"
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-            placeholder="+977 98XXXXXXXX"
-            className="bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-[#AB800A] py-2 text-sm outline-none"
           />
+
           {touched.phoneNumber && !phoneNumber && (
-            <p className="text-red-500 text-xs">Phone is required</p>
+            <p className="text-red-500 text-xs">Required</p>
           )}
+
           {touched.phoneNumber && phoneNumber && !isPhoneValid && (
-            <p className="text-red-500 text-xs">Invalid phone number</p>
+            <p className="text-red-500 text-xs">Invalid phone</p>
           )}
         </div>
 
-        {/* Special Requests */}
-        <div className="flex flex-col gap-1.5">
+        <div>
           <label className="text-[10px] uppercase font-bold text-[#AB800A]">
             Special Requests
           </label>
           <textarea
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
-            placeholder="Any special requests?"
-            className="bg-transparent border-b border-[#AB800A] text-sm outline-none resize-none"
+            className="border-b border-[#AB800A] text-sm outline-none"
           />
         </div>
       </div>
 
-      {/* Buttons */}
+      {/* BUTTONS */}
       <div className="flex justify-between">
+
         <button
           onClick={onBack}
-          className="border border-[#AB800A] text-[#AB800A] px-7 py-2 text-xs uppercase hover:bg-[#AB800A] hover:text-white transition"
+          className="border border-[#AB800A] text-[#AB800A] px-7 py-2 text-xs"
         >
           Back
         </button>
 
         <button
           onClick={handleContinueClick}
-          className="bg-[#C9960C] text-white px-7 py-2 text-xs uppercase hover:bg-[#9a7c24] transition"
+          disabled={isPending}
+          className="bg-[#C9960C] text-white px-7 py-2 text-xs"
         >
-          Continue
+          {isPending ? "Saving..." : "Continue"}
         </button>
       </div>
     </>
