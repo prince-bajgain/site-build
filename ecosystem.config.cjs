@@ -7,9 +7,9 @@ module.exports = {
       autorestart: true,
       watch: false,
       env: {
-        PM2_DOTENV:true,
+        PM2_DOTENV: true,
         NODE_ENV: "production",
-        NEXT_PUBLIC_FRONTEND_URL: "https://everest.hamroyouthit.com",
+        NEXT_PUBLIC_FRONTEND_URL: "https://templates.hamroyouthit.com/",
       }
     }
   ]
