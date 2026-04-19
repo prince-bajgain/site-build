@@ -4,7 +4,7 @@ import { RoomsSchema } from "../types/types";
 
 // get all rooms
 export const getRooms = async () => {
-  const res = await apiClient.get("/v1/public/rooms/");
+  const res = await apiClient.get("/api/v1/public/rooms/");
 
   return RoomsSchema.parse(res.data);
 };

@@ -12,7 +12,7 @@ export interface CreateBookingPayload {
 }
 
 export const createBooking = async (payload: CreateBookingPayload) => {
-  const res = await apiClient.post("/v1/cms/bookings/", payload);
+  const res = await apiClient.post("/api/v1/public/bookings/", payload);
 
   return BookingResponseSchema.parse(res.data);
 };
