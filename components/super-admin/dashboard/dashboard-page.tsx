@@ -37,9 +37,9 @@ export default function DashboardPage() {
 
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-[22px] font-bold text-[#101828]">Good Morning, Parvesh</h1>
+                    <h1 className="text-[22px] font-bold text-neutral-11">Good Morning, Parvesh</h1>
                 </div>
-                <div className="flex items-center gap-2 rounded-md ">
+                <div className="flex items-center px-2 gap-2 rounded-md ">
                     <DateRangePage />
                     {/* <Select value={dateRange} onValueChange={setDateRange}>
                         <SelectTrigger className="h-9 px-3 gap-2 text-sm border border-gray-200 rounded-sm shadow-none focus:ring-0">

@@ -17,7 +17,7 @@ export function ChartHeader({ title }: { title: string }) {
         <div className="flex items-center justify-between mb-4">
             <div className="flex items-center justify-between mb-4">
 
-                <h1 className="text-[22px] font-bold text-[#101828]">
+                <h1 className="text-[22px] font-bold text-primary-6">
                     {title}
                 </h1>
             </div>
@@ -35,7 +35,7 @@ export function ChartHeader({ title }: { title: string }) {
                     </SelectContent>
                 </Select> */}
                 <DateRangePage />
-                <Button className="h-9 px-3 text-sm bg-secondary-4 text-white rounded-sm border-0 shadow-none flex items-center gap-2">
+                <Button className="h-9 px-3 text-sm bg-primary-6 text-neutral-1 rounded-sm border-0 shadow-none flex items-center gap-2">
                     <Download className="size-4" />
                     Export
                 </Button>
