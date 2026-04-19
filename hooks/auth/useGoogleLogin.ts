@@ -21,12 +21,12 @@ export const useGoogleLogin = () => {
       // Fallback to login payload role if profile request fails.
     }
 
-    if (role === UserRole.USER) {
+    if (role === UserRole.ORG || role === UserRole.STAFF) {
       router.push("/hotel-setup");
       return;
     }
 
-    if (role === UserRole.SUPER || role === UserRole.ADMIN || role === UserRole.ORG) {
+    if (role === UserRole.ADMIN) {
       router.push("/admin-dashboard");
     } else {
       router.push("/");
