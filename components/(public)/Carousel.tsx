@@ -1,9 +1,8 @@
 "use client"
 import { useEffect, useState } from "react"
 import Image from "next/image"
-
-// import BookingLanding from "@/components/booking/bookingLanding"
 import { slides } from "@/lib/(public)/Carousel.data"
+import BookingLanding from "./Booking/BookingLanding"
 
 const Carousel = () => {
   const [current, setCurrent] = useState(0)
@@ -20,14 +19,13 @@ const Carousel = () => {
     <div className="relative w-full">
       {/* Hero Section */}
       <section className="relative w-full h-[65vh] sm:h-[67vh] lg:h-[87vh] overflow-hidden">
-        
+
         {/* Slides */}
         {slides.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === current ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === current ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
           >
             <Image
               src={slide.image}
@@ -57,9 +55,9 @@ const Carousel = () => {
       </section>
 
       {/* Booking Bar - Overlapping  */}
-     <div className="relative w-full -mt-10 sm:-mt-14 md:-mt-18 lg:-mt-22 px-4 z-20 flex justify-center">
-       <div className="w-full max-w-12xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden">
-          {/* <BookingLanding /> */}
+      <div className="relative w-full -mt-10 sm:-mt-14 md:-mt-18 lg:-mt-22 px-4 z-20 flex justify-center">
+        <div className="w-full max-w-12xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden">
+          <BookingLanding />
         </div>
       </div>
     </div>

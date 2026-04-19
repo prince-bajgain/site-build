@@ -9,6 +9,7 @@ import { Provider } from 'react-redux';
 // import { PersistGate } from 'redux-persist/integration/react';
 import store from '@/store';
 import ClientBody from './clientBody';
+import QueryProvider from '@/components/common/QueryProvider';
 import './globals.css';
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body suppressHydrationWarning className="antialiased">
         <Provider store={store}>
           {/* <PersistGate loading={null} persistor={persistor}> */}
-          <ClientBody>{children}</ClientBody>
+          <QueryProvider>
+            <ClientBody>{children}</ClientBody>
+          </QueryProvider>
           {/* </PersistGate> */}
         </Provider>
         <Toaster position="top-center" />

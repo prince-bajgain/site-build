@@ -1,0 +1,18 @@
+import apiClient from "@/lib/axios";
+import { BookingResponseSchema } from "../types/type";
+
+export interface CreateBookingPayload {
+  room: number;
+  full_name: string;
+  email: string;
+  phone: string;
+  check_in: string;
+  check_out: string;
+  guests: number;
+}
+
+export const createBooking = async (payload: CreateBookingPayload) => {
+  const res = await apiClient.post("/api/v1/public/bookings/", payload);
+
+  return BookingResponseSchema.parse(res.data);
+};
