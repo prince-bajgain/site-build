@@ -14,5 +14,12 @@ export interface CreateBookingPayload {
 export const createBooking = async (payload: CreateBookingPayload) => {
   const res = await apiClient.post("/api/v1/public/bookings/", payload);
 
-  return BookingResponseSchema.parse(res.data);
+  const parsed = BookingResponseSchema.safeParse(res.data);
+
+  if (!parsed.success) {
+    console.error(parsed.error);
+    throw new Error("Invalid booking response");
+  }
+
+  return parsed.data;
 };

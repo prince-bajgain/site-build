@@ -1,7 +1,6 @@
 
+import { getRooms } from "@/services/public/room.api";
 import { useQuery } from "@tanstack/react-query";
-import { getRooms } from "../api/client";
-
 
 export const useRooms = () => {
   return useQuery({

@@ -5,8 +5,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
-import { useRooms } from "./hooks/hooks";
-
+import { useRooms } from "@/hooks/public/room";
 
 const categories = ["ALL", "SINGLE", "SUITE"];
 
