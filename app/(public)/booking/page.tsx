@@ -3,6 +3,7 @@
 import PageBanner from "@/components/(public)/PageBanner";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import GuestInfo from "./_component/GuestInfo";
 import PaymentInfo from "./_component/PaymentInfo";
 
@@ -24,9 +25,42 @@ export default function BookingPage() {
 
     const today = new Date().toISOString().split("T")[0];
 
+    
     const handleContinue = () => {
+       
         if (currentStep === 0) {
-            if (!checkIn || !checkOut || !room || !guests) return;
+            if (!checkIn) {
+                toast.error("Check-in date is required");
+                return;
+            }
+            if (!checkOut) {
+                toast.error("Check-out date is required");
+                return;
+            }
+            if (!room) {
+                toast.error("Please select a room");
+                return;
+            }
+            if (!guests) {
+                toast.error("Please select number of guests");
+                return;
+            }
+        }
+
+        
+        if (currentStep === 1) {
+            if (!firstName) {
+                toast.error("First name is required");
+                return;
+            }
+            if (!lastName) {
+                toast.error("Last name is required");
+                return;
+            }
+            if (!phoneNumber) {
+                toast.error("Phone number is required");
+                return;
+            }
         }
 
         if (currentStep < steps.length - 1) {
@@ -39,6 +73,7 @@ export default function BookingPage() {
     };
 
     const handleSubmit = () => {
+        toast.success("Booking submitted successfully!");
         console.log("Booking submitted");
     };
 
@@ -80,14 +115,14 @@ export default function BookingPage() {
                 {/* Card */}
                 <div className="max-w-2xl mx-auto bg-[#FAF5E7] border border-[#e0d9b5] p-10">
 
-                    {/* STEP 1: ROOM DETAILS */}
+                    {/* STEP 1 */}
                     {currentStep === 0 && (
                         <>
                             <h2 className="text-xl font-bold mb-7">Room Details</h2>
 
                             {/* Dates */}
                             <div className="grid grid-cols-2 gap-6 mb-6">
-                                {/* Check-in */}
+
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
                                         Check-in Date
@@ -102,12 +137,8 @@ export default function BookingPage() {
                                         onChange={(e) => setCheckIn(e.target.value)}
                                         className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
                                     />
-                                    {/* {!checkIn && (
-                                        <p className="text-red-500 text-xs">Required</p>
-                                    )} */}
                                 </div>
 
-                                {/* Check-out */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
                                         Check-out Date
@@ -122,16 +153,12 @@ export default function BookingPage() {
                                         onChange={(e) => setCheckOut(e.target.value)}
                                         className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
                                     />
-                                    {/* {!checkOut && (
-                                        <p className="text-red-500 text-xs">Required</p>
-                                    )} */}
                                 </div>
                             </div>
 
                             {/* Room + Guests */}
                             <div className="grid grid-cols-2 gap-6 mb-8">
 
-                                {/* Room */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
                                         Room
@@ -142,23 +169,15 @@ export default function BookingPage() {
                                             onChange={(e) => setRoom(e.target.value)}
                                             className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>
-                                                Select Room
-                                            </option>
-                                            <option value="Standard Room">
-                                                Standard Room
-                                            </option>
-                                            <option value="Deluxe Room">
-                                                Deluxe Room
-                                            </option>
+                                            <option value="" disabled>Select Room</option>
+                                            <option value="Standard Room">Standard Room</option>
+                                            <option value="Deluxe Room">Deluxe Room</option>
                                             <option value="Suite">Suite</option>
                                         </select>
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
                                     </div>
-                                    {!room && <p className="text-red-500 text-xs">Required</p>}
                                 </div>
 
-                                {/* Guests */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
                                         No of Guests
@@ -169,22 +188,16 @@ export default function BookingPage() {
                                             onChange={(e) => setGuests(e.target.value)}
                                             className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>
-                                                Select Guests
-                                            </option>
+                                            <option value="" disabled>Select Guests</option>
                                             <option value="1">1 Guest</option>
                                             <option value="2">2 Guests</option>
                                             <option value="3">3 Guests</option>
                                         </select>
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
                                     </div>
-                                    {/* {!guests && (
-                                        <p className="text-red-500 text-xs">Required</p>
-                                    )} */}
                                 </div>
                             </div>
 
-                            {/* Continue */}
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
@@ -196,7 +209,7 @@ export default function BookingPage() {
                         </>
                     )}
 
-                    {/* GuestInfo */}
+                    {/* STEP 2 */}
                     {currentStep === 1 && (
                         <GuestInfo
                             firstName={firstName}
@@ -212,7 +225,7 @@ export default function BookingPage() {
                         />
                     )}
 
-                    {/* Payment Info step */}
+                    {/* STEP 3 */}
                     {currentStep === 2 && (
                         <PaymentInfo
                             data={{}}
