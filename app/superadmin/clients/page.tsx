@@ -17,9 +17,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
+import { useRouter } from "next/navigation"
 
 
 export default function ClientsPage() {
+  const router = useRouter()
   const [clients, setClients] = useState<Client[]>(initialClients)
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -38,7 +40,7 @@ export default function ClientsPage() {
     setClients((prev) =>
       prev.map((c) => (c.id === id ? { ...c, status: "Cancelled" } : c))
     )
-      showAppToast({
+    showAppToast({
       title: "Account Suspended",
       subtitle: "Account was suspended successfully",
     })
@@ -114,17 +116,36 @@ export default function ClientsPage() {
         </h1>
 
         {/* CENTER SEARCH */}
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
-          <Input
-            placeholder="Search Client by Client ID or Name"
-            className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value)
-              setCurrentPage(1)
-            }}
-          />
+        <div className="relative flex-1 max-w-sm flex items-center gap-2">
+
+          <div className="flex flex-1 max-w-sm items-center gap-2">
+
+            {/* SEARCH INPUT */}
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
+
+              <Input
+                placeholder="Search Client by Client ID or Name"
+                className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value)
+                  setCurrentPage(1)
+                }}
+              />
+            </div>
+            <div className="w-full flex justify-end">
+              {/* ADD CLIENT BUTTON */}
+              <Button
+                onClick={() => router.push("/superadmin/clients/new")}
+                className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+              >
+                + Add Client
+              </Button>
+
+            </div>
+          </div>
+
         </div>
 
         {/* RIGHT FILTERS */}

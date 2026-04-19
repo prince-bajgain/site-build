@@ -23,7 +23,7 @@ import Pagination from "@/components/common/pagination"
 import { Client } from "@/schema/super-admin/client.schema"
 import { useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
-import { EditClientDialog } from "./super-admin-cleint-edit"
+import { EditClientDialog } from "./super-admin-client-edit"
 
 interface Props {
   clients: Client[]
