@@ -1,14 +1,16 @@
 import { z } from "zod"
 
 export const templateSchema = z.object({
-  id: z.string(),
+  id: z.coerce.number(),
   name: z.string(),
-  description: z.string().optional(),
-  version: z.string(),
-  lastUpdated: z.string(),
-  usedBy: z.number(),
-  visible: z.boolean(),
-  thumbnail: z.string(),
+  content: z.string().optional().nullable(),
+  image: z.string().optional().nullable(),
+  is_active: z.boolean().optional().nullable(),
+  slug: z.string().optional().nullable(),
+  version: z.string().optional().nullable(),
+  used_by: z.number().optional().default(0),
+  created_at: z.string().optional().nullable(),
+  updated_at: z.string().optional().nullable(),
 })
 
 export const templatesSchema = z.array(templateSchema)

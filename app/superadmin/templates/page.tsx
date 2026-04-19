@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Plus } from "lucide-react"
+import { Database, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Template } from "@/schema/super-admin/template.schema"
@@ -11,11 +11,18 @@ import { TemplateCard } from "@/components/super-admin/templates/template-card"
 import { TemplateEditDialog } from "@/components/super-admin/templates/template-edit-dialog"
 import { AddTemplateDialog } from "@/components/super-admin/templates/template-add"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
-
-import { initialTemplates } from "@/lib/super-admin/template.data"
+import { useGetTemplates } from "@/hooks/super-admin/template"
+import { useEffect } from "react"
 
 export default function TemplatesPage() {
-  const [templates, setTemplates] = useState<Template[]>(initialTemplates)
+  const { data, isLoading } = useGetTemplates()
+  const [templates, setTemplates] = useState<Template[]>([])
+
+  useEffect(() => {
+    if (data) {
+      setTemplates(data)
+    }
+  }, [data])
 
   const [editingTemplate, setEditingTemplate] = useState<Template | null>(null)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
@@ -23,23 +30,23 @@ export default function TemplatesPage() {
   const [addDialogOpen, setAddDialogOpen] = useState(false)
   const [deletingTemplate, setDeletingTemplate] = useState<Template | null>(null)
 
-  const toggleVisible = (id: string) => {
+  const toggleVisible = (id: number) => {
     setTemplates((prev) =>
       prev.map((t) => {
         if (t.id === id) {
-          const newVisible = !t.visible
+          const newActive = !t.is_active
           showAppToast({
             title: "Template Visibility Updated",
-            subtitle: `Template is now ${newVisible ? "visible" : "hidden"}`,
+            subtitle: `Template is now ${newActive ? "visible" : "hidden"}`,
           })
-          return { ...t, visible: newVisible }
+          return { ...t, is_active: newActive }
         }
         return t
       })
     )
   }
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id: number) => {
     setTemplates((prev) => prev.filter((t) => t.id !== id))
     showAppToast({
       title: "Template Deleted",
@@ -47,7 +54,7 @@ export default function TemplatesPage() {
     })
   }
 
-  const handleEdit = (id: string) => {
+  const handleEdit = (id: number) => {
     const template = templates.find((t) => t.id === id)
     if (template) {
       setEditingTemplate(template)
@@ -81,7 +88,7 @@ export default function TemplatesPage() {
 
         {/*  OPEN DIALOG */}
         <Button
-          className="gap-2 px-5 h-10 rounded-sm"
+          className="gap-2 px-5 h-10 bg-primary-6 text-white hover:bg-primary-7 cursor-pointer  rounded-sm"
           onClick={() => setAddDialogOpen(true)}
         >
           <Plus className="size-4" />
@@ -91,15 +98,31 @@ export default function TemplatesPage() {
 
       <div className="max-h-[70vh] no-scrollbar overflow-y-auto pr-2">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {templates.map((template) => (
-            <TemplateCard
-              key={template.id}
-              template={template}
-              onToggleVisible={toggleVisible}
-              onEdit={() => handleEdit(template.id)}
-              onDelete={() => setDeletingTemplate(template)}
-            />
-          ))}
+          {templates.length === 0 ? (
+            <div className="col-span-full flex flex-col items-center justify-center py-24 border border-dashed border-gray-200 rounded-md bg-white">
+
+              {/* Icon */}
+              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <Database className="w-6 h-6 text-gray-400" />
+              </div>
+
+              {/* Text */}
+              <h3 className="text-sm font-semibold text-gray-900">
+                No Templates Available
+              </h3>
+
+            </div>
+          ) : (
+            templates.map((template) => (
+              <TemplateCard
+                key={template.id}
+                template={template}
+                onToggleVisible={toggleVisible}
+                onEdit={() => handleEdit(template.id)}
+                onDelete={() => setDeletingTemplate(template)}
+              />
+            ))
+          )}
         </div>
       </div>
 
