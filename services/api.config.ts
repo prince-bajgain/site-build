@@ -2,7 +2,7 @@ import { API_BASE_URL } from "./api.endpoint";
 
 if (!API_BASE_URL) {
   throw new Error(
-    "NEXT_PUBLIC_API_BASE_URL environment variable is not defined"
+    "NEXT_PUBLIC_SERVER_URL environment variable is not defined"
   );
 }
 
