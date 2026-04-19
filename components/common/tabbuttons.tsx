@@ -8,7 +8,7 @@ export default function TabButtonSection() {
             Preview
             <Eye className="w-4 h-4" />
         </Button>
-        <Button size="default" className="h-9 flex-1 gap-2 rounded-none bg-secondary-4 px-4 hover:bg-secondary-5 sm:h-10 sm:flex-none sm:px-6">
+        <Button size="default" className="h-9 flex-1 gap-2 rounded-none bg-primary-7 px-4 hover:bg-secondary-5 sm:h-10 sm:flex-none sm:px-6">
             Publish
             <Send className="w-4 h-4" />
         </Button>
