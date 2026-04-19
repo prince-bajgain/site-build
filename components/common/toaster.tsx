@@ -10,7 +10,7 @@ type AppToastOptions = {
   subtitle: string
 }
 
-export function showAppToast(p0: string, p1: string, { title, subtitle }: AppToastOptions) {
+export function showAppToast({ title, subtitle }: AppToastOptions) {
 	toast.success(
 		<div className="app-toast-content">
 			<p className="app-toast-title">{title}</p>
