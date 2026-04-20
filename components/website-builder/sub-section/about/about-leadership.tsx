@@ -77,15 +77,15 @@ export default function AboutLeadershipSection({
     }
 
     const handleAddMembers = (values: {
-        guestName: string
+        Name: string
         position: string
-        guestPhoto?: string
+        Photo?: string
     }) => {
         const newMember: Members = {
             id: String(members.length + 1),
-            guestName: values.guestName,
+            Name: values.Name,
             position: values.position,
-            guestPhoto: values.guestPhoto,
+            Photo: values.Photo,
             visibleOnSite: true,
         }
 
@@ -94,16 +94,16 @@ export default function AboutLeadershipSection({
 
     const handleUpdateMembers = (
         id: string,
-        values: { guestName: string; position: string; guestPhoto?: string }
+        values: { Name: string; position: string; Photo?: string }
     ) => {
         setMembers((prev) =>
             prev.map((item) =>
                 item.id === id
                     ? {
                         ...item,
-                        guestName: values.guestName,
+                        Name: values.Name,
                         position: values.position,
-                        guestPhoto: values.guestPhoto,
+                        Photo: values.Photo,
                     }
                     : item
             )

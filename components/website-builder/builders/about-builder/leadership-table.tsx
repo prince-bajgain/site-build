@@ -34,13 +34,13 @@ export default function LeadershipTable({
             <TableHeader className="bg-muted/30">
                 <TableRow>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                        Guest Name
+                        Name
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Position
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                        Guest Photo
+                       Photo
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Visible On Site
@@ -55,7 +55,7 @@ export default function LeadershipTable({
                 {values.map((member) => (
                     <TableRow key={member.id}>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
-                            {member.guestName}
+                            {member.Name}
                         </TableCell>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
                             <span className="line-clamp-2 block text-balance">
@@ -66,7 +66,7 @@ export default function LeadershipTable({
                             <div className="flex justify-center">
                                 <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
                                     <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
-                                        {getGuestInitials(member.guestName)}
+                                        {getGuestInitials(member.Name)}
                                     </AvatarFallback>
                                 </Avatar>
                             </div>

@@ -14,9 +14,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 type LeadershipFormValues = {
-	guestName: string
+	Name: string
 	position: string
-	guestPhoto?: string
+	Photo?: string
 }
 
 type ModalMode = "add" | "view" | "edit"
@@ -38,23 +38,23 @@ export default function LeadershipAddModal({
 	onAdd,
 	onUpdate,
 }: LeadershipAddModalProps) {
-	const [guestName, setGuestName] = useState("")
+	const [Name, setName] = useState("")
 	const [position, setPosition] = useState("")
-	const [guestPhoto, setGuestPhoto] = useState<string | undefined>(undefined)
+	const [Photo, setPhoto] = useState<string | undefined>(undefined)
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	useEffect(() => {
 		if (!open) {
-			setGuestName("")
+			setName("")
 			setPosition("")
-			setGuestPhoto(undefined)
+			setPhoto(undefined)
 			return
 		}
 
 		if (mode === "view" || mode === "edit") {
-			setGuestName(leadership?.guestName || "")
+			setName(leadership?.Name || "")
 			setPosition(leadership?.position || "")
-			setGuestPhoto(leadership?.guestPhoto)
+			setPhoto(leadership?.Photo)
 		}
 	}, [open, mode, leadership])
 
@@ -66,7 +66,7 @@ export default function LeadershipAddModal({
 		reader.onload = (event) => {
 			const result = event.target?.result
 			if (typeof result === "string") {
-				setGuestPhoto(result)
+				setPhoto(result)
 			}
 		}
 		reader.readAsDataURL(file)
@@ -77,17 +77,17 @@ export default function LeadershipAddModal({
 	}
 
 	const handleSubmit = () => {
-		const nextGuestName = guestName.trim()
+		const nextName = Name.trim()
 		const nextPosition = position.trim()
 
-		if (!nextGuestName || !nextPosition) {
+		if (!nextName || !nextPosition) {
 			return
 		}
 
 		const values: LeadershipFormValues = {
-			guestName: nextGuestName,
+			Name: nextName,
 			position: nextPosition,
-			guestPhoto,
+			Photo: Photo,
 		}
 
 		if (mode === "add") {
@@ -130,13 +130,13 @@ export default function LeadershipAddModal({
 
 				<div className="space-y-5 px-6 py-5">
 					<div>
-						<Label htmlFor="guest-name" className="mb-2 block text-base font-medium text-foreground">
-							Guest Name
+						<Label htmlFor="name" className="mb-2 block text-base font-medium text-foreground">
+							Name
 						</Label>
 						<Input
-							id="guest-name"
-							value={guestName}
-							onChange={(e) => !isReadOnly && setGuestName(e.target.value)}
+							id="name"
+							value={Name}
+							onChange={(e) => !isReadOnly && setName(e.target.value)}
 							placeholder="e.g. James Thornton"
 							disabled={isReadOnly}
 							className="h-11 text-base"
@@ -159,7 +159,7 @@ export default function LeadershipAddModal({
 
 					<div>
 						<Label className="mb-2 block text-base font-medium text-foreground">
-							Guest Photo
+							Photo
 						</Label>
 
 						<input
@@ -171,17 +171,17 @@ export default function LeadershipAddModal({
 							disabled={isReadOnly}
 						/>
 
-						{guestPhoto ? (
+						{Photo ? (
 							<div className="relative overflow-hidden rounded-md border border-border">
 								<img
-									src={guestPhoto}
-									alt="Guest photo"
+									src={Photo}
+									alt="Photo"
 									className="h-32 w-full object-cover"
 								/>
 								{!isReadOnly && (
 									<button
 										type="button"
-										onClick={() => setGuestPhoto(undefined)}
+										onClick={() => setPhoto(undefined)}
 										className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
 										aria-label="Remove photo"
 									>
@@ -219,7 +219,7 @@ export default function LeadershipAddModal({
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
-							disabled={!guestName.trim() || !position.trim()}
+							disabled={!Name.trim() || !position.trim()}
 						>
 							{submitLabel}
 						</Button>

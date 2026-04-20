@@ -1,8 +1,8 @@
 export type Members = {
     id: string
-    guestName: string
+    Name: string
     position:string
-    guestPhoto?: string
+    Photo?: string
     visibleOnSite: boolean
 }
 
@@ -38,7 +38,7 @@ export const INITIAL_MEMBERS: Members[] = Array.from({ length: 60 }, (_, index) 
 
     return {
         id: String(index + 1),
-        guestName: MEMBER_NAMES[nameIndex],
+        Name: MEMBER_NAMES[nameIndex],
         position: MEMBER_POSITION[positionIndex],
         visibleOnSite: index % 4 !== 2,
     }
