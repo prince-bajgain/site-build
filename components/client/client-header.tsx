@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { useRouter } from "next/navigation"
 
 const routeTitleMap: Record<string, string> = {
   "/dashboard": "Dashboard",
@@ -56,6 +57,7 @@ function getHeaderTitle(pathname: string) {
 export default function ClientHeader() {
   const pathname = usePathname()
   const headerTitle = getHeaderTitle(pathname)
+  const router = useRouter()
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
@@ -65,7 +67,7 @@ export default function ClientHeader() {
       </div>
 
       <div className="ml-3 flex shrink-0 items-center gap-2 sm:gap-3">
-        <Button size="icon-sm" variant="ghost" aria-label="Notifications">
+        <Button onClick={() => router.push("/notification")} size="icon-sm" variant="ghost" aria-label="Notifications">
           <Bell className="size-4" />
         </Button>
 
