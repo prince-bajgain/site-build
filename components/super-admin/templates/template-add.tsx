@@ -85,17 +85,6 @@ export function AddTemplateDialog({
         onSuccess: (res) => {
           toast.success("Template created successfully!");
 
-          onAdd({
-            id: res.id,
-            name: res.name,
-            version: res.version,
-            created_at: res.created_at || new Date().toISOString(),
-            used_by: res.used_by || 0,
-            is_active: res.is_active ?? true,
-            image: res.image || "",
-            content: res.content,
-          });
-
           reset();
           onClose();
         },
@@ -142,10 +131,10 @@ export function AddTemplateDialog({
           {/* Content */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
-              Content
+              Description
             </Label>
             <Textarea
-              placeholder="Enter content"
+              placeholder="Enter Description"
               value={content}
               onChange={(e) => setContent(e.target.value)}
               className="min-h-[72px] resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"

@@ -5,24 +5,25 @@ import { Database, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Template } from "@/schema/super-admin/template.schema"
-import { showAppToast } from "@/components/common/toaster"
 
 import { TemplateCard } from "@/components/super-admin/templates/template-card"
 import { TemplateEditDialog } from "@/components/super-admin/templates/template-edit-dialog"
 import { AddTemplateDialog } from "@/components/super-admin/templates/template-add"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
-import { useGetTemplates } from "@/hooks/super-admin/template"
+import { useGetTemplates, useDeleteTemplate } from "@/hooks/super-admin/template"
 import { useEffect } from "react"
+import { toast } from "sonner"
 
 export default function TemplatesPage() {
-  const { data, isLoading } = useGetTemplates()
+  const { data: templatesData, refetch } = useGetTemplates()
+  const deleteTemplateMutation = useDeleteTemplate()
   const [templates, setTemplates] = useState<Template[]>([])
 
   useEffect(() => {
-    if (data) {
-      setTemplates(data)
+    if (templatesData) {
+      setTemplates(templatesData);
     }
-  }, [data])
+  }, [templatesData]);
 
   const [editingTemplate, setEditingTemplate] = useState<Template | null>(null)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
@@ -35,10 +36,6 @@ export default function TemplatesPage() {
       prev.map((t) => {
         if (t.id === id) {
           const newActive = !t.is_active
-          showAppToast({
-            title: "Template Visibility Updated",
-            subtitle: `Template is now ${newActive ? "visible" : "hidden"}`,
-          })
           return { ...t, is_active: newActive }
         }
         return t
@@ -46,13 +43,16 @@ export default function TemplatesPage() {
     )
   }
 
-  const handleDelete = (id: number) => {
-    setTemplates((prev) => prev.filter((t) => t.id !== id))
-    showAppToast({
-      title: "Template Deleted",
-      subtitle: "Template was deleted successfully",
-    })
-  }
+  const handleDelete = async (slug: string) => {
+    try {
+      await deleteTemplateMutation.mutateAsync(slug);
+      setTemplates((prev) => prev.filter((t) => t.slug !== slug));
+      toast.success("Template deleted successfully");
+      setDeletingTemplate(null);
+    } catch (error) {
+      console.error("Delete error:", error);
+    }
+  };
 
   const handleEdit = (id: number) => {
     const template = templates.find((t) => t.id === id)
@@ -66,19 +66,13 @@ export default function TemplatesPage() {
     setTemplates((prev) =>
       prev.map((t) => (t.id === updatedTemplate.id ? updatedTemplate : t))
     )
-    showAppToast({
-      title: "Template Updated",
-      subtitle: "Template was updated successfully",
-    })
+
   }
 
-  const handleAddTemplate = (newTemplate: Template) => {
-    setTemplates((prev) => [newTemplate, ...prev])
-    showAppToast({
-      title: "Template Added",
-      subtitle: "Template was added successfully",
-    })
-  }
+  const handleAddTemplate = async () => {
+    setAddDialogOpen(false);
+    await refetch();
+  };
 
   return (
     <div className="space-y-5">
@@ -148,8 +142,7 @@ export default function TemplatesPage() {
         onClose={() => setDeletingTemplate(null)}
         onConfirm={() => {
           if (deletingTemplate) {
-            handleDelete(deletingTemplate.id)
-            setDeletingTemplate(null)
+            handleDelete(deletingTemplate.slug)
           }
         }}
       />

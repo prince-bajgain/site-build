@@ -2,6 +2,7 @@ import { Eye, Pencil, Trash2, Users } from "lucide-react"
 import { Template } from "@/schema/super-admin/template.schema"
 import { TemplateThumbnail } from "./template-tumbnail"
 import { useDeleteTemplate } from "@/hooks/super-admin/template"
+import { toast } from "sonner"
 
 export function TemplateCard({
     template,
@@ -12,18 +13,19 @@ export function TemplateCard({
     template: Template
     onToggleVisible: (id: number) => void
     onEdit: (id: number) => void
-    onDelete: (id: number) => void
+    onDelete: (template: Template) => void
 }) {
     const { mutateAsync: deleteTemplate, isPending } = useDeleteTemplate()
 
-    const handleDelete = async () => {
-        try {
-            await deleteTemplate(template.id)
-            onDelete(template.id)
-        } catch (error) {
-            console.error("Failed to delete template:", error)
-        }
-    }
+    // const handleDelete = async () => {
+    //     try {
+    //         await deleteTemplate(template.slug)
+    //         onDelete(template.slug)
+    //         toast.success("Template deleted successfully")
+    //     } catch (error) {
+    //         console.error("Failed to delete template:", error)
+    //     }
+    // }
 
     return (
         <div className="rounded-tl border bg-white overflow-hidden flex flex-col">
@@ -44,9 +46,21 @@ export function TemplateCard({
                 </div>
 
                 {/* Meta Info */}
-                <div className="flex gap-4 mt-1 text-xs text-gray-500">
-                    <span>Version: {template.version}</span>
-                    <span>Last Updated: {template.created_at}</span>
+                <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+                    <span className="whitespace-nowrap">
+                        Version: {template.version}
+                    </span>
+
+                    <span className="text-gray-500">•</span>
+
+                    <span className="whitespace-nowrap">
+                        Last Updated:{" "}
+                        {new Date(template.created_at).toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                        })}
+                    </span>
                 </div>
             </div>
 
@@ -65,19 +79,19 @@ export function TemplateCard({
                 {/* Edit */}
                 <button
                     onClick={() => onEdit(template.id)}
-                    className="size-9 rounded-sm border flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
+                    className="size-9 cursor-pointer rounded-sm border flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
                 >
                     <Pencil className="size-4" />
                 </button>
 
                 {/* Delete */}
                 <button
-                    onClick={handleDelete}
-                    disabled={isPending}
-                    className="size-9 rounded-sm border border-red-100 bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors disabled:opacity-50"
+                    onClick={() => onDelete(template)}
+                    className="size-9 cursor-pointer rounded-sm border border-red-100 bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors"
                 >
                     <Trash2 className="size-4" />
                 </button>
+
             </div>
         </div>
     )

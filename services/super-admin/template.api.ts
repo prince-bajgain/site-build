@@ -16,23 +16,16 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
   formData.append("name", payload.name);
   formData.append("content", payload.content);
 
-  if (payload.image) {
-    formData.append("image", payload.image);
-  }
-
+  if (payload.image) formData.append("image", payload.image);
   if (payload.is_active !== undefined) {
     formData.append("is_active", String(payload.is_active));
   }
+  if (payload.version) formData.append("version", payload.version);
 
-  if (payload.version) {
-    formData.append("version", payload.version);
-  }
-
-  const res = await apiClient.post("/api/v1/template/templates/", formData, {
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-    }
-  });
+  const res = await apiClient.post(
+    "/api/v1/template/templates/",
+    formData
+  );
 
   return templateSchema.parse(res.data);
 };
@@ -40,8 +33,11 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
 //Get Templates
 export const getTemplates = async () => {
   const res = await apiClient.get("/api/v1/template/templates/");
-
-  return templatesSchema.parse(res.data);
+  
+  // Extract results from paginated response
+  const data = res.data.results || res.data;
+  
+  return templatesSchema.parse(data);
 };
 
 
@@ -77,8 +73,14 @@ export const updateTemplate = async (
 };
 
 //Delete Template
-export const deleteTemplate = async (id: number) => {
-  const res = await apiClient.delete(`/api/v1/template/templates/${id}/`);
-
-  return res.data;
+export const deleteTemplate = async (slug: string) => {
+  console.log("Attempting to delete template with slug:", slug)
+  try {
+    const res = await apiClient.delete(`/api/v1/template/templates/${slug}/`);
+    console.log("Delete response:", res.data)
+    return res.data;
+  } catch (error) {
+    console.error("Delete API error:", error)
+    throw error
+  }
 };

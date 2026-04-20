@@ -119,13 +119,13 @@ export function TemplateEditDialog({
 
           {/* Content (UPDATED from description) */}
           <div className="space-y-2">
-            <Label>Content</Label>
+            <Label>Description</Label>
             <Textarea
               value={formData.content || ""}
               onChange={(e) =>
                 setFormData({ ...formData, content: e.target.value })
               }
-              placeholder="Enter content"
+              placeholder="Enter description"
             />
           </div>
 
@@ -193,7 +193,7 @@ export function TemplateEditDialog({
             Cancel
           </Button>
 
-          <Button onClick={handleSave} disabled={isPending}>
+          <Button className="cursor-pointer bg-primary-6 text-white hover:bg-primary-7" onClick={handleSave} disabled={isPending}>
             {isPending ? "Saving..." : "Save changes"}
           </Button>
         </DialogFooter>
