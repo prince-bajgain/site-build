@@ -124,7 +124,7 @@ export default function ValueAddModal({
                             <SunEditorRichTextEditor
                                 value={description}
                                 onChange={setDescription}
-                                placeholder="e.g. valueed by Travel & Leisure for outstanding luxury accommodations..."
+                                placeholder="e.g. valued by Travel & Leisure for outstanding luxury accommodations..."
                                 minHeight={200}
                                 className="mb-0!"
                             />
