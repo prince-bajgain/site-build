@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { showAppToast } from "@/components/common/toaster"
-import { initialTemplates } from "@/lib/super-admin/template.data"
+
 
 export default function SuperAdminClientAdd() {
   const router = useRouter()
@@ -141,11 +141,6 @@ export default function SuperAdminClientAdd() {
                 </div>
               </SelectTrigger>
               <SelectContent>
-                {initialTemplates.map((t) => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.name} (v{t.version})
-                  </SelectItem>
-                ))}
               </SelectContent>
             </Select>
           </div>

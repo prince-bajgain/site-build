@@ -3,20 +3,23 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
-images: {
+  images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-         pathname: '/**',
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+
+      {
+        protocol: "http",
+        hostname: "**.templates-api.hamroyouthit.com",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'templates-api.hamroyouthit.com',
-      },
-      {
-        protocol: 'http',
-        hostname: 'templates-api.hamroyouthit.com',
+        protocol: "https",
+        hostname: "**.templates-api.hamroyouthit.com",
+        pathname: "/**",
       },
     ],
   },

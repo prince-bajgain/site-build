@@ -1,6 +1,8 @@
 import { Eye, Pencil, Trash2, Users } from "lucide-react"
 import { Template } from "@/schema/super-admin/template.schema"
 import { TemplateThumbnail } from "./template-tumbnail"
+import { useDeleteTemplate } from "@/hooks/super-admin/template"
+import { toast } from "sonner"
 
 export function TemplateCard({
     template,
@@ -9,14 +11,26 @@ export function TemplateCard({
     onDelete,
 }: {
     template: Template
-    onToggleVisible: (id: string) => void
-    onEdit: (id: string) => void
-    onDelete: (id: string) => void
+    onToggleVisible: (id: number) => void
+    onEdit: (id: number) => void
+    onDelete: (template: Template) => void
 }) {
-    return (
-        <div className="rounded-t-l border bg-white overflow-hidden flex flex-col">
+    const { mutateAsync: deleteTemplate, isPending } = useDeleteTemplate()
 
-            <TemplateThumbnail src={template.thumbnail} name={template.name} />
+    // const handleDelete = async () => {
+    //     try {
+    //         await deleteTemplate(template.slug)
+    //         onDelete(template.slug)
+    //         toast.success("Template deleted successfully")
+    //     } catch (error) {
+    //         console.error("Failed to delete template:", error)
+    //     }
+    // }
+
+    return (
+        <div className="rounded-tl border bg-white overflow-hidden flex flex-col">
+
+            <TemplateThumbnail src={template.image || ""} name={template.name} />
 
             <div className="p-4">
                 {/* Top Section */}
@@ -27,45 +41,57 @@ export function TemplateCard({
 
                     <span className="flex items-center border border-gray-200 rounded-sm px-2 py-1 gap-1 text-xs text-[#101828]">
                         <Users className="size-3.5" />
-                        {(template.usedBy / 1000).toFixed(1)}k
+                        {(Number(template.used_by || 0) / 1000).toFixed(1)}k
                     </span>
                 </div>
 
                 {/* Meta Info */}
-                <div className="flex gap-4 mt-1 text-xs text-gray-500">
-                    <span>Version: {template.version}</span>
-                    <span>Last Updated: {template.lastUpdated}</span>
+                <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+                    <span className="whitespace-nowrap">
+                        Version: {template.version}
+                    </span>
+
+                    <span className="text-gray-500">•</span>
+
+                    <span className="whitespace-nowrap">
+                        Last Updated:{" "}
+                        {new Date(template.created_at).toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                        })}
+                    </span>
                 </div>
             </div>
 
             {/* Button Section */}
             <div className="flex gap-2 px-4 pb-4">
+
+                {/* Toggle Visibility */}
                 <button
                     onClick={() => onToggleVisible(template.id)}
-                    className={`flex-1 h-9 rounded-sm border text-sm flex items-center justify-center gap-1.5 transition-colors ${template.visible
-                            ? "bg-[#F5F5F5] text-[#101828] border-[#F5F5F5] hover:bg-[#F5F5F5]"
-                            : "bg-[#F5F5F5] text-[#101828] border-[#F5F5F5] hover:bg-[#F5F5F5]"
-                        }`}
+                    className="flex-1 h-9 rounded-sm border text-sm flex items-center justify-center gap-1.5 bg-[#F5F5F5] text-[#101828] border-[#F5F5F5] hover:bg-[#EDEDED] transition-colors"
                 >
                     <Eye className="size-4" />
-                    {template.visible ? "Visible" : "Hidden"}
+                    {template.is_active ? "Visible" : "Hidden"}
                 </button>
 
                 {/* Edit */}
                 <button
                     onClick={() => onEdit(template.id)}
-                    className="size-9 rounded-sm border  flex items-center justify-center text-gray-600 transition-colors"
+                    className="size-9 cursor-pointer rounded-sm border flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
                 >
                     <Pencil className="size-4" />
                 </button>
 
                 {/* Delete */}
                 <button
-                    onClick={() => onDelete(template.id)}
-                    className="size-9 rounded-sm border-red-100 bg-danger-8 text-white flex items-center justify-center transition-colors"
+                    onClick={() => onDelete(template)}
+                    className="size-9 cursor-pointer rounded-sm border border-red-100 bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors"
                 >
                     <Trash2 className="size-4" />
                 </button>
+
             </div>
         </div>
     )
