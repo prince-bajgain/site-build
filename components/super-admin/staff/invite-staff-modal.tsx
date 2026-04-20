@@ -100,7 +100,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
             <Button variant="outline" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleSubmit}>
+            <Button className="cursor-pointer bg-primary-6 text-white hover:bg-primary-6/90" onClick={handleSubmit}>
               Send Invitation Link
             </Button>
           </div>

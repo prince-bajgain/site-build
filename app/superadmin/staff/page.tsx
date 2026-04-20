@@ -81,7 +81,7 @@ export default function StaffPage() {
       <div className="flex justify-between items-center">
         <h1 className="text-xl font-bold">Staff</h1>
 
-        <Button onClick={exportToCSV} className="gap-2 px-5 h-10">
+        <Button onClick={exportToCSV} className="gap-2 px-5 h-10 bg-primary-6 text-white hover:bg-primary-6/90 cursor-pointer">
           <Download className="size-4" />
           Export
         </Button>
@@ -94,7 +94,7 @@ export default function StaffPage() {
         <div className="flex justify-between items-center px-5 py-2 border-none">
           <span className="">Staff</span>
 
-          <Button onClick={() => setOpenModal(true)} className="gap-2 border-none">
+          <Button onClick={() => setOpenModal(true)} className="gap-2 cursor-pointer border-none bg-primary-6 text-white hover:bg-primary-6/90">
             <Plus className="size-4" />
             Invite New Staff
           </Button>
