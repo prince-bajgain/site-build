@@ -48,7 +48,7 @@ export function StaffTable({ staff, deleteStaff }: Props) {
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">User Name</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Email</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Role</TableHead>
-                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]"></TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Status</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
