@@ -12,23 +12,24 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import { Switch } from "@/components/ui/switch"
-import { StaffMember } from "@/schema/super-admin/staff.schema"
+import { Staff } from "@/schema/super-admin/staff.schema"
 import { useState } from "react"
 import Pagination from "@/components/common/pagination"
 import { RoleBadge } from "../super-admin-status-badge"
 import { ConfirmDeleteDialog } from "../super-admin-delete"
 
 interface Props {
-    staff: StaffMember[]
-    togglePermission: (id: string) => void
-    deleteStaff: (id: string) => void
+    staff: Staff[]
+    isLoading?: boolean
+    togglePermission?: (id: number) => void
+    deleteStaff: (id: number) => void
 }
 
-export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
+export function StaffTable({ staff, isLoading, togglePermission, deleteStaff }: Props) {
     const [currentPage, setCurrentPage] = useState(1)
     const itemsPerPage = 10
     const [deleteModalOpen, setDeleteModalOpen] = useState(false)
-    const [staffToDelete, setStaffToDelete] = useState<StaffMember | null>(null)
+    const [staffToDelete, setStaffToDelete] = useState<Staff | null>(null)
 
     const totalPages = Math.ceil(staff.length / itemsPerPage)
 
@@ -53,18 +54,24 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                         </TableHeader>
 
                         <TableBody>
-                            {paginatedStaff.length > 0 ? (
+                            {isLoading ? (
+                                <TableRow>
+                                    <TableCell colSpan={5} className="text-center py-10">
+                                        Loading...
+                                    </TableCell>
+                                </TableRow>
+                            ) : paginatedStaff.length > 0 ? (
                                 paginatedStaff.map((member) => (
                                     <TableRow
                                         key={member.id}
                                         className="h-6 border-b-0"
                                     >
                                         <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                            {member.userName}
+                                            {member.user?.full_name}
                                         </TableCell>
 
                                         <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
-                                            {member.email}
+                                            {member.user?.email}
                                         </TableCell>
 
                                         <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
@@ -73,8 +80,8 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
 
                                         <TableCell className="py-3 px-5 text-sm font-medium text-[#101828]">
                                             <Switch
-                                                checked={member.permissions}
-                                                onCheckedChange={() => togglePermission(member.id)}
+                                                checked={member.user?.is_active}
+                                                onCheckedChange={() => togglePermission?.(member.id)}
                                             />
                                         </TableCell>
 
@@ -95,7 +102,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
                                 ))
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={5} className="text-center">
+                                    <TableCell colSpan={5} className="text-center py-10">
                                         No staff found
                                     </TableCell>
                                 </TableRow>
@@ -116,7 +123,7 @@ export function StaffTable({ staff, togglePermission, deleteStaff }: Props) {
 
             <ConfirmDeleteDialog
                 open={deleteModalOpen}
-                itemName={staffToDelete?.userName || "this user"}
+                itemName={staffToDelete?.user?.full_name || "this user"}
                 onClose={() => setDeleteModalOpen(false)}
                 onConfirm={() => {
                     if (staffToDelete) {
