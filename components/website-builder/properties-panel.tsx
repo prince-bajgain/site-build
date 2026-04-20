@@ -23,6 +23,8 @@ import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
 import LeadershipAddModal from './modals/about-modal/leadership-add';
+import RoomHeaderSection from './sub-section/rooms/header';
+import RoomyRoomsSection from './sub-section/rooms/room-suites';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -33,10 +35,12 @@ export default function PropertiesPanel({
   selectedSection,
   pageType,
 }: PropertiesPanelProps) {
+  const [isRoomModalOpen, setIsRoomModalOpen] = useState(false);
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
+  const [isRoomyRoomModalOpen, setIsRoomyRoomModalOpen] = useState(false);
 
   if (!selectedSection) {
     return (
@@ -48,19 +52,22 @@ export default function PropertiesPanel({
     );
   }
 
-  const isRoomsSection = selectedSection.type === 'rooms';
+  const isRoomsSection = selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home;
   const isAwardsSection = selectedSection.type === 'awards';
   const isTestimonialsSection = selectedSection.type === 'testimonials';
   const isBenefitsSection = selectedSection.type === 'benefits';
   const isValuesSection = selectedSection.type === 'values'
   const isLeadershipSection = selectedSection.type === 'leadership';
+  const isRoomyRoomsSection = selectedSection.type === 'rooms' && pageType === PAGE_TYPES.rooms;
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
         {isRoomsSection ? (
-          <button className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5">
+          <button className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            onClick={() => setIsRoomModalOpen(true)}
+            >
             <Plus className="h-4 w-4" />
             Add More Room
           </button>
@@ -104,7 +111,16 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Member
           </button>
-        ) :  (
+        ) : isRoomyRoomsSection ? (
+          <button
+            onClick={() => setIsRoomyRoomModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add More Room
+          </button>
+        ) :
+        (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
           </button>
@@ -113,6 +129,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.home && (
         <HeaderSection />
+      )}
+
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.rooms && (
+        <RoomHeaderSection />
       )}
 
       {selectedSection.type === 'hero' && (
@@ -127,8 +147,12 @@ export default function PropertiesPanel({
         <FacilitiesSection />
       )}
 
-      {selectedSection.type === 'rooms' && (
+      {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home && (
         <RoomSuitesSection />
+      )}
+
+      {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.rooms && (
+        <RoomyRoomsSection />
       )}
 
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.home && (
@@ -185,6 +209,11 @@ export default function PropertiesPanel({
         open={isLeadershipModalOpen}
         onOpenChange={setIsLeadershipModalOpen}
       />
+
+      {/* <RoomyRoomAddModal
+        open={isRoomModalOpen}
+        onOpenChange={setIsRoomModalOpen}
+      /> */}
       
     </div>
   );
