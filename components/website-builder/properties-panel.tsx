@@ -58,7 +58,7 @@ export default function PropertiesPanel({
   const isBenefitsSection = selectedSection.type === 'benefits';
   const isValuesSection = selectedSection.type === 'values'
   const isLeadershipSection = selectedSection.type === 'leadership';
-  const isRoomyRoomsSection = selectedSection.type === 'rooms' && pageType === PAGE_TYPES.rooms;
+  const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -151,7 +151,7 @@ export default function PropertiesPanel({
         <RoomSuitesSection />
       )}
 
-      {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.rooms && (
+      {selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms && (
         <RoomyRoomsSection />
       )}
 

@@ -10,7 +10,7 @@ export default function RoomyRoomsSection() {
                         <h4 className="text-xl font-medium text-foreground">{section.floor}</h4>
                         <div className="grid gap-2.5 md:grid-cols-2">
                             {section.rooms.map((room) => (
-                                <RoomyRoomCard key={room.id} room={room} />
+                                <RoomyRoomCard key={room.id} room={room}/>
                             ))}
                         </div>
                     </div>
