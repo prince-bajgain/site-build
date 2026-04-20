@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-modal"
 import { useDeleteStaff, useGetStaff, useInviteStaff } from "@/hooks/super-admin/staff"
-
+import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table"
 
 
 export default function StaffPage() {
   const [openModal, setOpenModal] = useState(false)
 
-  const { data, isLoading } = useGetStaff()
+  const { data, } = useGetStaff()
   const inviteStaffMutation = useInviteStaff()
   const deleteStaffMutation = useDeleteStaff()
 
@@ -95,11 +95,10 @@ export default function StaffPage() {
         <hr />
 
         {/* Table */}
-        {/* <StaffTable
+        <StaffTable
           staff={staff}
-          isLoading={isLoading}
           deleteStaff={handleDelete}
-        /> */}
+        />
 
         {/* Modal */}
         <InviteStaffModal

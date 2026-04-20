@@ -28,7 +28,11 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
     formData.append("version", payload.version);
   }
 
-  const res = await apiClient.post("/api/v1/template/templates/", formData);
+  const res = await apiClient.post("/api/v1/template/templates/", formData, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+    }
+  });
 
   return templateSchema.parse(res.data);
 };
@@ -74,7 +78,7 @@ export const updateTemplate = async (
 
 //Delete Template
 export const deleteTemplate = async (id: number) => {
-  const res = await apiClient.delete(`/v1/template/templates/${id}/`);
+  const res = await apiClient.delete(`/api/v1/template/templates/${id}/`);
 
   return res.data;
 };
