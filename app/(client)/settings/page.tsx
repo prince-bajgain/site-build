@@ -13,6 +13,7 @@ import {
   FieldTitle,
 } from "@/components/ui/field"
 import { cn } from "@/lib/utils"
+import { UserSetting } from "./UserSettng"
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<"hotel-details" | "users-permissions">("hotel-details")
@@ -26,7 +27,7 @@ export default function SettingsPage() {
         <button
           onClick={() => setActiveTab("hotel-details")}
           className={cn(
-            "rounded-sm px-4 py-2 text-sm font-medium transition-all cursor-pointer",
+            "rounded-sm px-4 py-1.5 text-sm font-medium transition-all cursor-pointer",
             activeTab === "hotel-details"
               ? "bg-white text-neutral-11 shadow-sm "
               : "text-neutral-7 hover:text-neutral-11"
@@ -37,7 +38,7 @@ export default function SettingsPage() {
         <button
           onClick={() => setActiveTab("users-permissions")}
           className={cn(
-            "rounded-sm px-4 py-2 text-sm font-medium transition-all cursor-pointer",
+            "rounded-sm px-4 py-1.5 text-sm font-medium transition-all cursor-pointer",
             activeTab === "users-permissions"
               ? "bg-white text-neutral-11 shadow-sm "
               : "text-neutral-7 hover:text-neutral-11"
@@ -160,10 +161,7 @@ export default function SettingsPage() {
           </div>
         </div>
       ) : (
-        <div className="flex min-h-[400px] flex-col items-center justify-center rounded-sm border border-neutral-4 bg-white p-6 shadow-xs">
-          <h2 className="text-xl font-bold text-neutral-11">Users Permissions</h2>
-          <p className="text-neutral-7">User permission settings will appear here.</p>
-        </div>
+        <UserSetting />
       )}
     </div>
   )
