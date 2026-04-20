@@ -1,158 +1,231 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { X } from "lucide-react"
-
+import { ChangeEvent, useEffect, useRef, useState } from "react"
+import { Upload, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { SunEditorRichTextEditor } from "@/components/common/text-editor/sun-editor-rich-text"
 
 type LeadershipFormValues = {
-    title: string
-    description: string
+	guestName: string
+	position: string
+	guestPhoto?: string
 }
 
 type ModalMode = "add" | "view" | "edit"
 
 interface LeadershipAddModalProps {
-    open: boolean
-    onOpenChange: (open: boolean) => void
-    mode?: ModalMode
-    member?: LeadershipFormValues & { id: string }
-    onAdd?: (members: LeadershipFormValues) => void
-    onUpdate?: (id: string, members: LeadershipFormValues) => void
+	open: boolean
+	onOpenChange: (open: boolean) => void
+	mode?: ModalMode
+	leadership?: LeadershipFormValues & { id: string }
+	onAdd?: (values: LeadershipFormValues) => void
+	onUpdate?: (id: string, values: LeadershipFormValues) => void
 }
 
 export default function LeadershipAddModal({
-    open,
-    onOpenChange,
-    mode = "add",
-    member,
-    onAdd,
-    onUpdate,
+	open,
+	onOpenChange,
+	mode = "add",
+	leadership,
+	onAdd,
+	onUpdate,
 }: LeadershipAddModalProps) {
-    const [title, setTitle] = useState("")
-    const [description, setDescription] = useState("")
+	const [guestName, setGuestName] = useState("")
+	const [position, setPosition] = useState("")
+	const [guestPhoto, setGuestPhoto] = useState<string | undefined>(undefined)
+	const fileInputRef = useRef<HTMLInputElement>(null)
 
-    useEffect(() => {
-        if (!open) {
-            setTitle("")
-            setDescription("")
-        } else if (mode === "view" || mode === "edit") {
-            setTitle(member?.title || "")
-            setDescription(member?.description || "")
-        }
-    }, [open, mode, member])
+	useEffect(() => {
+		if (!open) {
+			setGuestName("")
+			setPosition("")
+			setGuestPhoto(undefined)
+			return
+		}
 
-    const handleSubmit = () => {
-        const nextTitle = title.trim()
-        const nextDescription = description.trim()
+		if (mode === "view" || mode === "edit") {
+			setGuestName(leadership?.guestName || "")
+			setPosition(leadership?.position || "")
+			setGuestPhoto(leadership?.guestPhoto)
+		}
+	}, [open, mode, leadership])
 
-        if (!nextTitle || !nextDescription) {
-            return
-        }
+	const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0]
+		if (!file) return
 
-        if (mode === "add") {
-            onAdd?.({
-                title: nextTitle,
-                description: nextDescription,
-            })
-        } else if (mode === "edit" && member?.id) {
-            onUpdate?.(member.id, {
-                title: nextTitle,
-                description: nextDescription,
-            })
-        }
-        onOpenChange(false)
-    }
+		const reader = new FileReader()
+		reader.onload = (event) => {
+			const result = event.target?.result
+			if (typeof result === "string") {
+				setGuestPhoto(result)
+			}
+		}
+		reader.readAsDataURL(file)
 
-    const isReadOnly = mode === "view"
-    const modalTitle = mode === "add" ? "Add New Member" : mode === "edit" ? "Edit Member" : "View Member"
+		if (fileInputRef.current) {
+			fileInputRef.current.value = ""
+		}
+	}
 
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-h-[90vh] overflow-y-auto p-0 gap-0 sm:max-w-4xl [&>button:last-child]:hidden">
-                <DialogHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
-                    <DialogTitle className="text-2xl font-semibold text-foreground">
-                        {modalTitle}
-                    </DialogTitle>
-                    <DialogDescription className="hidden" />
-                    <button
-                        type="button"
-                        onClick={() => onOpenChange(false)}
-                        className="text-foreground/80 transition-colors hover:text-foreground"
-                        aria-label="Close modal"
-                    >
-                        <X className="h-6 w-6" />
-                    </button>
-                </DialogHeader>
+	const handleSubmit = () => {
+		const nextGuestName = guestName.trim()
+		const nextPosition = position.trim()
 
-                <div className="space-y-6 px-6 py-5">
-                    <div>
-                        <Label htmlFor="member-title" className="mb-2 block text-base font-medium text-foreground">
-                            Title
-                        </Label>
-                        <Input
-                            id="member-title"
-                            value={title}
-                            onChange={(e) => !isReadOnly && setTitle(e.target.value)}
-                            placeholder="e.g. Best Luxury Hotel"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
-                    </div>
+		if (!nextGuestName || !nextPosition) {
+			return
+		}
 
-                    <div>
-                        <Label htmlFor="member-description" className="mb-2 block text-base font-medium text-foreground">
-                            Description
-                        </Label>
+		const values: LeadershipFormValues = {
+			guestName: nextGuestName,
+			position: nextPosition,
+			guestPhoto,
+		}
 
-                        {isReadOnly ? (
-                            <div
-                                className="flex field-sizing-content min-h-40 w-full rounded-md border border-input bg-muted/30 px-2.5 py-2 text-base text-foreground prose prose-sm max-w-none [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:ml-4"
-                                dangerouslySetInnerHTML={{ __html: description }}
-                            />
-                        ) : (
-                            <SunEditorRichTextEditor
-                                value={description}
-                                onChange={setDescription}
-                                placeholder="e.g. valued by Travel & Leisure for outstanding luxury accommodations..."
-                                minHeight={200}
-                                className="mb-0!"
-                            />
-                        )}
-                    </div>
-                </div>
+		if (mode === "add") {
+			onAdd?.(values)
+		} else if (mode === "edit" && leadership?.id) {
+			onUpdate?.(leadership.id, values)
+		}
 
-                <div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="h-10 min-w-28 text-base"
-                        onClick={() => onOpenChange(false)}
-                    >
-                        {isReadOnly ? "Close" : "Cancel"}
-                    </Button>
-                    {!isReadOnly && (
-                        <Button
-                            type="button"
-                            className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
-                            onClick={handleSubmit}
-                            disabled={!title.trim() || !description.trim()}
-                        >
-                            {mode === "add" ? "Add Member" : "Update Member"}
-                        </Button>
-                    )}
-                </div>
-            </DialogContent>
-        </Dialog>
-    )
+		onOpenChange(false)
+	}
+
+	const isReadOnly = mode === "view"
+	const modalTitle =
+		mode === "add"
+			? "Add New Member"
+			: mode === "edit"
+				? "Edit Member Details"
+				: "View Member Details"
+
+	const cancelLabel = mode === "edit" ? "Discard Changes" : "Cancel"
+	const submitLabel = mode === "add" ? "Add Member" : "Save Changes"
+
+	return (
+		<Dialog open={open} onOpenChange={onOpenChange}>
+			<DialogContent className="max-h-[85vh] overflow-y-auto gap-0 p-0 sm:max-w-4xl [&>button:last-child]:hidden">
+				<DialogHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
+					<DialogTitle className="text-2xl font-semibold text-foreground">
+						{modalTitle}
+					</DialogTitle>
+					<DialogDescription className="hidden" />
+					<button
+						type="button"
+						onClick={() => onOpenChange(false)}
+						className="text-foreground/80 transition-colors hover:text-foreground"
+						aria-label="Close modal"
+					>
+						<X className="h-6 w-6" />
+					</button>
+				</DialogHeader>
+
+				<div className="space-y-5 px-6 py-5">
+					<div>
+						<Label htmlFor="guest-name" className="mb-2 block text-base font-medium text-foreground">
+							Guest Name
+						</Label>
+						<Input
+							id="guest-name"
+							value={guestName}
+							onChange={(e) => !isReadOnly && setGuestName(e.target.value)}
+							placeholder="e.g. James Thornton"
+							disabled={isReadOnly}
+							className="h-11 text-base"
+						/>
+					</div>
+
+					<div>
+						<Label htmlFor="position" className="mb-2 block text-base font-medium text-foreground">
+							Position
+						</Label>
+						<Input
+							id="position"
+							value={position}
+							onChange={(e) => !isReadOnly && setPosition(e.target.value)}
+							placeholder="e.g. Chief Executive Officer"
+							disabled={isReadOnly}
+							className="h-11 text-base"
+						/>
+					</div>
+
+					<div>
+						<Label className="mb-2 block text-base font-medium text-foreground">
+							Guest Photo
+						</Label>
+
+						<input
+							ref={fileInputRef}
+							type="file"
+							accept="image/png,image/jpeg,image/jpg"
+							className="hidden"
+							onChange={handleFileChange}
+							disabled={isReadOnly}
+						/>
+
+						{guestPhoto ? (
+							<div className="relative overflow-hidden rounded-md border border-border">
+								<img
+									src={guestPhoto}
+									alt="Guest photo"
+									className="h-32 w-full object-cover"
+								/>
+								{!isReadOnly && (
+									<button
+										type="button"
+										onClick={() => setGuestPhoto(undefined)}
+										className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
+										aria-label="Remove photo"
+									>
+										<X className="h-4 w-4" />
+									</button>
+								)}
+							</div>
+						) : (
+							<button
+								type="button"
+								onClick={() => fileInputRef.current?.click()}
+								disabled={isReadOnly}
+								className="flex h-24 w-full flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 px-4 text-center transition-colors hover:bg-muted/30 disabled:cursor-not-allowed disabled:opacity-70"
+							>
+								<Upload className="mb-2 h-6 w-6 text-muted-foreground" />
+								<span className="text-sm text-foreground">Click or drag and drop to upload a file</span>
+								<span className="mt-1 text-xs text-muted-foreground">PNG, JPEG (Max 5 MB)</span>
+							</button>
+						)}
+					</div>
+				</div>
+
+				<div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
+					<Button
+						type="button"
+						variant="outline"
+						className="h-10 min-w-32 text-base"
+						onClick={() => onOpenChange(false)}
+					>
+						{isReadOnly ? "Close" : cancelLabel}
+					</Button>
+
+					{!isReadOnly && (
+						<Button
+							type="button"
+							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
+							onClick={handleSubmit}
+							disabled={!guestName.trim() || !position.trim()}
+						>
+							{submitLabel}
+						</Button>
+					)}
+				</div>
+			</DialogContent>
+		</Dialog>
+	)
 }

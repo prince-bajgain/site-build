@@ -14,6 +14,7 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import type { Testimonial } from "@/lib/website-builder/testimonial"
+import getGuestInitials from "@/utils/guest-initials"
 
 type TestimonialsTableProps = {
     testimonials: Testimonial[]
@@ -21,15 +22,6 @@ type TestimonialsTableProps = {
     onViewDetails?: (id: string) => void
     onEditDetails?: (id: string) => void
     onMoveToTrash?: (id: string) => void
-}
-
-function getGuestInitials(guestName: string) {
-    return guestName
-        .split(" ")
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0]?.toUpperCase())
-        .join("")
 }
 
 export default function TestimonialsTable({

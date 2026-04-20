@@ -1,80 +1,111 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo,useEffect, useState, useRef } from "react"
 
 import Pagination from "@/components/common/pagination"
 import LeadershipAddModal from "@/components/website-builder/modals/about-modal/leadership-add"
 import LeadershipTable from "../../builders/about-builder/leadership-table"
-import { members, INITIAL_VALUES } from "@/lib/website-builder/leadership"
-
+import { Members, INITIAL_MEMBERS } from "@/lib/website-builder/leadership"
 type ModalMode = "add" | "view" | "edit"
 
-export default function AboutLeadershipSection() {
+interface AboutLeadershipSectionProps {
+    openAddModalSignal?: number
+}
+
+export default function AboutLeadershipSection({
+    openAddModalSignal,
+}: AboutLeadershipSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState(INITIAL_VALUES)
+    const [members, setMembers] = useState(INITIAL_MEMBERS)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<members | null>(null)
-    const itemsPerPage = 5
+    const [selectedMember, setSelectedMember] = useState<Members | null>(null)
+    const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
+    const itemsPerPage = 6
 
-    const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
+    const totalPages = Math.max(1, Math.ceil(members.length / itemsPerPage))
 
-    const paginatedValues = useMemo(() => {
+    const paginatedMembers = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage
-        return values.slice(start, start + itemsPerPage)
-    }, [values, currentPage])
+        return members.slice(start, start + itemsPerPage)
+    }, [members, currentPage])
 
     const toggleVisibility = (id: string) => {
-        setValues((prev) =>
-            prev.map((value) =>
-                value.id === id
-                    ? { ...value, visibleOnSite: !value.visibleOnSite }
-                    : value
+        setMembers((prev) =>
+            prev.map((member) =>
+                member.id === id
+                    ? { ...member, visibleOnSite: !member.visibleOnSite }
+                    : member
             )
         )
     }
 
-    // const handleAddNew = () => {
-    //     setModalMode("add")
-    //     setSelectedvalue(null)
-    //     setModalOpen(true)
-    // }
+    useEffect(() => {
+        if (
+            typeof openAddModalSignal === "number" &&
+            openAddModalSignal > 0 &&
+            openAddModalSignal !== lastHandledSignalRef.current
+        ) {
+            setModalMode("add")
+            setSelectedMember(null)
+            setModalOpen(true)
+        }
+
+        lastHandledSignalRef.current = openAddModalSignal
+    }, [openAddModalSignal])
 
     const handleViewDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
+        const member = members.find((item) => item.id === id)
+        if (member) {
+            setSelectedMember(member)
             setModalMode("view")
             setModalOpen(true)
         }
     }
 
     const handleEditDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
+        const member = members.find((item) => item.id === id)
+        if (member) {
+            setSelectedMember(member)
             setModalMode("edit")
             setModalOpen(true)
         }
     }
 
-    const handleAddValue = (newvalues: { title: string; description: string }) => {
-        const newValue: members = {
-            id: String(values.length + 1),
-            title: newvalues.title,
-            description: newvalues.description,
-            visibleOnSite: true,
-        }
-        setValues((prev) => [...prev, newValue])
+    const handleMoveToTrash = (id: string) => {
+        setMembers((prev) => prev.filter((item) => item.id !== id))
     }
 
+    const handleAddMembers = (values: {
+        guestName: string
+        position: string
+        guestPhoto?: string
+    }) => {
+        const newMember: Members = {
+            id: String(members.length + 1),
+            guestName: values.guestName,
+            position: values.position,
+            guestPhoto: values.guestPhoto,
+            visibleOnSite: true,
+        }
 
-    const handleUpdatevalue = (id: string, values: { title: string; description: string }) => {
-        setValues((prev) =>
-            prev.map((value) =>
-                value.id === id
-                    ? { ...value, title: values.title, description: values.description }
-                    : value
+        setMembers((prev) => [newMember, ...prev])
+    }
+
+    const handleUpdateMembers = (
+        id: string,
+        values: { guestName: string; position: string; guestPhoto?: string }
+    ) => {
+        setMembers((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? {
+                        ...item,
+                        guestName: values.guestName,
+                        position: values.position,
+                        guestPhoto: values.guestPhoto,
+                    }
+                    : item
             )
         )
     }
@@ -83,10 +114,11 @@ export default function AboutLeadershipSection() {
         <>
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
                 <LeadershipTable
-                    values={paginatedValues}
+                    values={paginatedMembers}
                     onToggleVisibility={toggleVisibility}
                     onViewDetails={handleViewDetails}
                     onEditDetails={handleEditDetails}
+                    onMoveToTrash={handleMoveToTrash}
                 />
 
                 <div className="flex items-center justify-center border-t border-border py-3">
@@ -102,9 +134,9 @@ export default function AboutLeadershipSection() {
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
-                member={selectedValue ? { ...selectedValue } : undefined}
-                onAdd={handleAddValue}
-                onUpdate={handleUpdatevalue}
+                leadership={selectedMember ? { ...selectedMember } : undefined}
+                onAdd={handleAddMembers}
+                onUpdate={handleUpdateMembers}
             />
         </>
     )
