@@ -21,7 +21,7 @@ const routeTitleMap: Record<string, string> = {
   "/settings": "Settings",
   "/website-builder/home": "Website Builder - Home",
   "/website-builder/about-us": "Website Builder - About Us",
-  "/website-builder/rooms-suites": "Website Builder - Rooms & Suites",
+  "/website-builder/rooms": "Website Builder - Rooms",
   "/website-builder/restaurant-menu": "Website Builder - Restaurant & Menu",
   "/website-builder/facilities": "Website Builder - Facilities",
   "/website-builder/gallery": "Website Builder - Gallery",

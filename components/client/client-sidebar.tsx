@@ -43,7 +43,7 @@ const topNavigation = [
     sub: [
       { title: "Home", href: "/website-builder/home" },
       { title: "About Us", href: "/website-builder/about-us" },
-      { title: "Rooms & Suites", href: "/website-builder/rooms-suites" },
+      { title: "Rooms", href: "/website-builder/rooms" },
       { title: "Restaurant & Menu", href: "/website-builder/restaurant-menu" },
       { title: "Facilities", href: "/website-builder/facilities" },
       { title: "Gallery", href: "/website-builder/gallery" },

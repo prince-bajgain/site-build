@@ -8,7 +8,7 @@ export const PAGE_TYPES = {
   home: 'home',
   about: 'about',
   facilities: 'facilities',
-  roomsSuites: 'rooms-suites',
+  rooms: 'rooms',
   gallery: 'gallery',
   restaurantMenu: 'restaurant-menu',
   privacyPolicy: 'privacy-policy',
@@ -36,4 +36,17 @@ export const ABOUT_SECTIONS: Section[] = [
   { id: '4', name: 'Our Values', type: 'values' },
   { id: '5', name: 'Our Leadership Team', type: 'leadership' },
   { id: '6', name: 'Contact Us', type: 'contact' },
+];
+
+export const ROOMS_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
+  { id: '2', name: 'Rooms', type: 'room-types' },
+  { id: '5', name: 'Contact Us', type: 'contact' },
+];
+
+
+export const RESTAURANT_SECTIONS: Section[] = [
+  { id: '1', name: 'Home', type: 'home' },
+  { id: '2', name: 'Our Menu', type: 'menu' },
+  { id: '5', name: 'Contact Us', type: 'contact' },
 ];
