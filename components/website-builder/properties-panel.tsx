@@ -22,6 +22,7 @@ import AwardAddModal from './modals/home-modal/award-add';
 import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
+import LeadershipAddModal from './modals/about-modal/leadership-add';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -34,6 +35,7 @@ export default function PropertiesPanel({
 }: PropertiesPanelProps) {
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
+  const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
 
   if (!selectedSection) {
@@ -51,6 +53,7 @@ export default function PropertiesPanel({
   const isTestimonialsSection = selectedSection.type === 'testimonials';
   const isBenefitsSection = selectedSection.type === 'benefits';
   const isValuesSection = selectedSection.type === 'values'
+  const isLeadershipSection = selectedSection.type === 'leadership';
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -92,6 +95,14 @@ export default function PropertiesPanel({
           >
             <Plus className="h-4 w-4" />
             Add New Value
+          </button>
+        ) : isLeadershipSection ? (
+          <button
+            onClick={() => setIsLeadershipModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Member
           </button>
         ) :  (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
@@ -170,6 +181,11 @@ export default function PropertiesPanel({
         <AboutValuesSection />
       )}
 
+      <LeadershipAddModal
+        open={isLeadershipModalOpen}
+        onOpenChange={setIsLeadershipModalOpen}
+      />
+      
     </div>
   );
 }
