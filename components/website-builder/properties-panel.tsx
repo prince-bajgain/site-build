@@ -23,8 +23,9 @@ import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
 import LeadershipAddModal from './modals/about-modal/leadership-add';
-import RoomHeaderSection from './sub-section/rooms/header';
+import RoomHeaderSection from './sub-section/rooms/rooms-header';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
+import RoomsContactSection from './sub-section/rooms/rooms-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -161,6 +162,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.about && (
         <AboutContactSection />
+      )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.rooms && (
+        <RoomsContactSection />
       )}
 
       {selectedSection.type === 'awards' && (
