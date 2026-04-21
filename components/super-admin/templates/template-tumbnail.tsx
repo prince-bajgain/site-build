@@ -17,6 +17,7 @@ export function TemplateThumbnail({
           alt={name}
           fill
           className="object-cover rounded-none"
+          unoptimized
         />
       </div>
 
