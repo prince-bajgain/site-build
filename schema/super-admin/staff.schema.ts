@@ -10,11 +10,11 @@ export const StaffUserSchema = z.object({
   updated_at: z.string(),
   username: z.string(),
   full_name: z.string(),
-  phone: z.string().nullable().or(z.string()),
-  address: z.string().nullable().or(z.string()),
-  email: z.string().email(),
+  phone: z.string().optional(),
+  address: z.string().optional(),
+  email: z.string(),
   user_type: z.string(),
-  client: z.any().nullable(),
+  client: z.any().optional(),
 });
 
 export type StaffUser = z.infer<typeof StaffUserSchema>;
