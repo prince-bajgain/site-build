@@ -1,4 +1,4 @@
-import apiClient from "@/lib/axios";
+import apiClient from "@/services/axios-api-client";
 import { BookingResponseSchema } from "../types/type";
 
 export interface CreateBookingPayload {

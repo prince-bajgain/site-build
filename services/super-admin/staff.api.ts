@@ -1,4 +1,4 @@
-import apiClient from "@/lib/axios";
+import apiClient from "@/services/axios-api-client";
 import { InviteStaffResponseSchema } from "@/schema/super-admin/staff.schema";
 
 export interface InviteStaffPayload {

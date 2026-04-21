@@ -74,7 +74,7 @@ export default function SuperAdminSidebar() {
           >
             <Image
               src="/icons/icon.png"
-              alt="Youth IT"
+              alt="Sajilo Webs"
               width={28}
               height={28}
               className="rounded-md"

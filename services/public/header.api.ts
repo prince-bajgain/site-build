@@ -1,4 +1,4 @@
-import apiClient from "@/lib/axios";
+import apiClient from "@/services/axios-api-client";
 import { HeaderResponseSchema } from "@/schema/public/Header";
 
 export const getHeader = async () => {

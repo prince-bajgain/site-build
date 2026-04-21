@@ -10,7 +10,16 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
-
+      {
+        protocol: "http",
+        hostname: "templates-api.hamroyouthit.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "templates-api.hamroyouthit.com",
+        pathname: "/**",
+      },
       {
         protocol: "http",
         hostname: "**.templates-api.hamroyouthit.com",

@@ -1,6 +1,5 @@
 "use client";
 
-import "@/services/axios-with-auth";
 import { Provider } from "react-redux";
 import store from "./index";
 // import store, { persistor } from "./index";

@@ -1,4 +1,4 @@
-import axiosWithAuth from "@/services/axios-with-auth";
+import apiClient from "@/services/axios-api-client";
 import type { ChangePasswordSchemaType } from "@/schema/auth/change-password.schema";
 import type { ChangePasswordResponse } from "@/types/auth/change-password.types";
 import API_ENDPOINTS from "@/services/api.config";
@@ -10,7 +10,7 @@ export const changePassword = async (
   const headers: Record<string, string> = {};
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const response = await axiosWithAuth.post(API_ENDPOINTS.AUTH.CHANGE_PASSWORD, data, {
+  const response = await apiClient.post(API_ENDPOINTS.AUTH.CHANGE_PASSWORD, data, {
     headers,
   });
 

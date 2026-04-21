@@ -85,9 +85,11 @@ export default function ClientSidebar() {
       <SidebarHeader className="h-16 justify-center border-b border-border px-4 py-0 group-data-[collapsible=icon]:px-2">
         <div className="flex items-center justify-between gap-2 px-2 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
           <Link href="/dashboard" className="flex min-w-0 items-center gap-2 group-data-[collapsible=icon]:hidden">
-            <Image src="/icons/icon.png" alt="Youth IT" width={32} height={32} className="rounded-md" />
+            <Image src="/icons/icon.png" alt="Sajilo Webs" width={32} height={32} className="rounded-md" />
             <div className="min-w-0 group-data-[collapsible=icon]:hidden">
-              <p className="truncate text-sm font-semibold leading-tight">Youth IT</p>
+              <p className="truncate text-lg font-bold text-primary-6 leading-tight">
+              Sajilo Webs
+              </p>
             </div>
           </Link>
 

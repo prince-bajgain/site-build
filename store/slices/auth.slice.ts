@@ -2,15 +2,21 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { loginApi } from "@/services/auth/login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
-import { setAccessToken, setRefreshToken, clearTokens } from "@/lib/axios";
+import {
+  setAccessToken,
+  setRefreshToken,
+  clearTokens,
+  getAccessToken,
+  getRefreshToken,
+} from "@/services/token-storage";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 import type { RefreshTokenSchemaType } from "@/schema/auth/refresh-token.schema";
 import type { AuthState } from "@/types/auth/auth-state.types";
 
 const initialState: AuthState = {
   user: null,
-  accessToken: "",
-  refreshToken: "",
+  accessToken: getAccessToken() || "",
+  refreshToken: getRefreshToken() || "",
   loading: false,
   error: null,
 };

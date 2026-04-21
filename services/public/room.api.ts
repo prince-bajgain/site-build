@@ -1,5 +1,5 @@
 
-import apiClient from "@/lib/axios";
+import apiClient from "@/services/axios-api-client";
 import { RoomsSchema } from "../../schema/public/room";
 
 // get all rooms

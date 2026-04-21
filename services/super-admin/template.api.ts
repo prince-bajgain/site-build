@@ -1,4 +1,4 @@
-import apiClient from "@/lib/axios";
+import apiClient from "@/services/axios-api-client";
 import { templateSchema, templatesSchema } from "@/schema/super-admin/template.schema";
 
 //Create Template
