@@ -22,12 +22,12 @@ export const useGoogleLogin = () => {
     }
 
     if (role === UserRole.ORG || role === UserRole.STAFF) {
-      router.push("/hotel-setup");
+      router.push("/dashboard");
       return;
     }
 
     if (role === UserRole.ADMIN) {
-      router.push("/admin-dashboard");
+      router.push("/superadmin/dashboard");
     } else {
       router.push("/");
     }
