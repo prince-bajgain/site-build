@@ -6,7 +6,7 @@ import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-
 import { showAppToast } from "@/components/common/toaster"
 import { clients as initialClients } from "@/lib/super-admin/client.data"
 import { Client } from "@/schema/super-admin/client.schema"
-import { Search, Download } from "lucide-react"
+import { Search, Download, Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
@@ -134,16 +134,6 @@ export default function ClientsPage() {
                 }}
               />
             </div>
-            <div className="w-full flex justify-end">
-              {/* ADD CLIENT BUTTON */}
-              <Button
-                onClick={() => router.push("/superadmin/clients/new")}
-                className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-              >
-                + Add Client
-              </Button>
-
-            </div>
           </div>
 
         </div>
@@ -151,6 +141,16 @@ export default function ClientsPage() {
         {/* RIGHT FILTERS */}
         <div className="flex items-center gap-2 shrink-0">
 
+          {/* Add Client Button */}
+          <Button
+            onClick={() => router.push("/superadmin/clients/new")}
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+          >
+            <Plus className="size-4 mr-1" />
+            Add Client
+          </Button>
+
+          {/* Category Filter */}
           <Select
             value={selectedCategory}
             onValueChange={(val) => {
@@ -181,7 +181,7 @@ export default function ClientsPage() {
             <Download className="size-4 mr-1" />
             Export
           </Button>
-
+          
         </div>
       </div>
 

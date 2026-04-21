@@ -29,12 +29,14 @@ export function StaffTable({ staff, deleteStaff }: Props) {
     const [deleteModalOpen, setDeleteModalOpen] = useState(false)
     const [staffToDelete, setStaffToDelete] = useState<Staff | null>(null)
 
-    const totalPages = Math.ceil(staff.length / itemsPerPage)
+    const safeStaff = Array.isArray(staff) ? staff : [];
 
-    const paginatedStaff = staff.slice(
+    const totalPages = Math.ceil(safeStaff.length / itemsPerPage);
+
+    const paginatedStaff = safeStaff.slice(
         (currentPage - 1) * itemsPerPage,
         currentPage * itemsPerPage
-    )
+    );
 
     return (
         <div>
@@ -46,13 +48,13 @@ export function StaffTable({ staff, deleteStaff }: Props) {
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">User Name</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Email</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Role</TableHead>
-                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]"></TableHead>
+                                <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Status</TableHead>
                                 <TableHead className="py-3 px-5 text-xs font-semibold text-[#535862]">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
 
                         <TableBody>
-                            {staff.length === 0 ? (
+                            {paginatedStaff.length === 0 ? (
                                 <TableRow>
                                     <TableCell colSpan={5} className="py-10">
                                         <div className="flex flex-col items-center justify-center text-center">

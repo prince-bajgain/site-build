@@ -69,7 +69,7 @@ export default function StaffPage() {
 
         <Button
           onClick={exportToCSV}
-          className="gap-2 px-5 h-10 bg-primary-6 text-white hover:bg-primary-6/90"
+          className="gap-2 cursor-pointer px-5 h-10 bg-primary-6 text-white hover:bg-primary-6/90"
         >
           <Download className="size-4" />
           Export
@@ -85,7 +85,7 @@ export default function StaffPage() {
 
           <Button
             onClick={() => setOpenModal(true)}
-            className="gap-2 bg-primary-6 text-white hover:bg-primary-6/90"
+            className="gap-2 cursor-pointer bg-primary-6 text-white hover:bg-primary-6/90"
           >
             <Plus className="size-4" />
             Invite New Staff

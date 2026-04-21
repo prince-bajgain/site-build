@@ -1,6 +1,6 @@
 "use client"
 
-import { MoreHorizontal } from "lucide-react"
+import { Database, MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -72,40 +72,40 @@ export default function SuperAdminClientsTable({
     <>
       <div className="bg-white border border-gray-200 rounded-sm">
         <Table className="text-center">
-         <TableHeader className="bg-[#FAFAFA]">
-  <TableRow>
-    <TableHead className="text-center">Client ID</TableHead>
-    <TableHead className="text-left">Client Name</TableHead>
-    <TableHead className="text-center">Plan</TableHead>
-    <TableHead className="text-center">Purchase Date</TableHead>
-    <TableHead className="text-center">Expiry Date</TableHead>
-    <TableHead className="text-right">Amount</TableHead>
-    <TableHead className="text-center">Status</TableHead>
-    <TableHead className="text-center w-16">Actions</TableHead>
-  </TableRow>
-</TableHeader>
+          <TableHeader className="bg-[#FAFAFA]">
+            <TableRow>
+              <TableHead className="text-center">Client ID</TableHead>
+              <TableHead className="text-left">Client Name</TableHead>
+              <TableHead className="text-center">Plan</TableHead>
+              <TableHead className="text-center">Purchase Date</TableHead>
+              <TableHead className="text-center">Expiry Date</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+              <TableHead className="text-center">Status</TableHead>
+              <TableHead className="text-center w-16">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
 
           <TableBody>
             {paginatedClients.length > 0 ? (
               paginatedClients.map((client) => (
-             <TableRow key={client.id} className="hover:bg-gray-50">
-  <TableCell className="text-center">{client.id}</TableCell>
+                <TableRow key={client.id} className="hover:bg-gray-50">
+                  <TableCell className="text-center">{client.id}</TableCell>
 
-  <TableCell className="text-left font-medium">
-    {client.name}
-  </TableCell>
+                  <TableCell className="text-left font-medium">
+                    {client.name}
+                  </TableCell>
 
-  <TableCell className="text-center">{client.plan}</TableCell>
-  <TableCell className="text-center">{client.purchaseDate}</TableCell>
-  <TableCell className="text-center">{client.expiryDate}</TableCell>
+                  <TableCell className="text-center">{client.plan}</TableCell>
+                  <TableCell className="text-center">{client.purchaseDate}</TableCell>
+                  <TableCell className="text-center">{client.expiryDate}</TableCell>
 
-  <TableCell className="text-right font-medium">
-    Rs {client.amount.toLocaleString()}
-  </TableCell>
+                  <TableCell className="text-right font-medium">
+                    Rs {client.amount.toLocaleString()}
+                  </TableCell>
 
-  <TableCell className="text-center">
-    <StatusBadge status={client.status} />
-  </TableCell>
+                  <TableCell className="text-center">
+                    <StatusBadge status={client.status} />
+                  </TableCell>
 
                   <TableCell className="text-center">
                     <DropdownMenu>
@@ -137,16 +137,26 @@ export default function SuperAdminClientsTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={8} className="text-center h-24">
-                  No clients found.
+                <TableCell colSpan={8} className="h-32">
+                  <div className="flex flex-col items-center justify-center h-full text-center">
+
+                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                      <Database className="w-6 h-6 text-gray-400" />
+                    </div>
+
+                    <h3 className="text-sm font-semibold text-gray-900">
+                      No Clients Available
+                    </h3>
+
+                  </div>
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
         </Table>
 
-        {/*  Pagination */}
-        <div className="mt-4 pt-3 border-t border-gray-200 flex justify-center">
+        {/* Pagination */}
+        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
