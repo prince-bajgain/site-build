@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { loginApi } from "@/services/auth/login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
+import { setAccessToken, setRefreshToken, clearTokens } from "@/lib/axios";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 import type { RefreshTokenSchemaType } from "@/schema/auth/refresh-token.schema";
 import type { AuthState } from "@/types/auth/auth-state.types";
@@ -61,6 +62,7 @@ const authSlice = createSlice({
       state.refreshToken = "";
       state.loading = false;
       state.error = null;
+      clearTokens();
     },
   },
   extraReducers: (builder) => {
@@ -75,6 +77,9 @@ const authSlice = createSlice({
         state.user = action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
+        // Persist tokens to localStorage
+        setAccessToken(action.payload.access_token);
+        setRefreshToken(action.payload.refresh_token);
       })
       .addCase(loginUser.rejected, (state, action: any) => {
         state.loading = false;
@@ -94,6 +99,9 @@ const authSlice = createSlice({
         state.user = action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
+        // Persist tokens to localStorage
+        setAccessToken(action.payload.access_token);
+        setRefreshToken(action.payload.refresh_token);
       })
       .addCase(loginWithGoogle.rejected, (state, action: any) => {
         state.loading = false;
@@ -110,6 +118,11 @@ const authSlice = createSlice({
         state.accessToken = action.payload.access;
         if (action.payload.refresh) {
           state.refreshToken = action.payload.refresh;
+        }
+        // Persist updated tokens to localStorage
+        setAccessToken(action.payload.access);
+        if (action.payload.refresh) {
+          setRefreshToken(action.payload.refresh);
         }
       })
       .addCase(refreshToken.rejected, (state, action: any) => {

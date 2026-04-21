@@ -1,116 +1,199 @@
-/*
-import axios from "axios";
+import axios, { AxiosInstance } from "axios";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
-const apiClient = axios.create({
-  baseURL: "https://templates-api.hamroyouthit.com/api",  // Backend URL from api.ts
-  withCredentials: true,  // Send cookies for authentication
+// Token storage keys
+const ACCESS_TOKEN_KEY = "access_token";
+const REFRESH_TOKEN_KEY = "refresh_token";
+
+/**
+ * Get access token from localStorage
+ */
+export const getAccessToken = (): string | null => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem(ACCESS_TOKEN_KEY);
+  }
+  return null;
+};
+
+/**
+ * Get refresh token from localStorage
+ */
+export const getRefreshToken = (): string | null => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
+  }
+  return null;
+};
+
+/**
+ * Set access token in localStorage
+ */
+export const setAccessToken = (token: string): void => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem(ACCESS_TOKEN_KEY, token);
+  }
+};
+
+/**
+ * Set refresh token in localStorage
+ */
+export const setRefreshToken = (token: string): void => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem(REFRESH_TOKEN_KEY, token);
+  }
+};
+
+/**
+ * Clear both tokens from localStorage
+ */
+export const clearTokens = (): void => {
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
+  }
+};
+
+/**
+ * Axios instance
+ */
+const apiClient: AxiosInstance = axios.create({
+  baseURL: BACKEND_URL,
+  withCredentials: true, // keep if backend uses cookies too (safe)
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-export default apiClient;
+/**
+ * REQUEST INTERCEPTOR
+ * Attach JWT token from localStorage
+ */
+apiClient.interceptors.request.use(
+  (config) => {
+    const token = getAccessToken();
 
-*/
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
-import axios, { AxiosInstance } from "axios";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
+    // Handle FormData correctly
+    if (config.data instanceof FormData) {
+      if (config.headers) {
+        delete (config.headers as any)["Content-Type"];
+      }
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
 /**
- * Shared Axios client for browser and server calls.
- * - Sends cookies by default (needed for our admin session).
- * - Lets you inject a token provider for bearer auth when available.
- * - Normalizes error messages so consumers can surface friendly errors.
+ * RESPONSE INTERCEPTOR
+ * Handle 401 errors with token refresh + clean error formatting
  */
-const apiClient: AxiosInstance = axios.create({
-  baseURL: BACKEND_URL,
-  withCredentials: true,
-});
+let isRefreshing = false;
+let failedQueue: Array<{
+  onSuccess: (token: string) => void;
+  onFailure: (error: any) => void;
+}> = [];
 
-// Optional token getter so apps can wire in their own auth storage (e.g. localStorage or cookies).
-let accessTokenProvider: (() => string | null | undefined) | null = null;
-
-export function setAccessTokenProvider(getToken: () => string | null | undefined) {
-  accessTokenProvider = getToken;
-}
-
-// Attach token if available
-apiClient.interceptors.request.use((config) => {
-  const token = accessTokenProvider?.();
-
-  const isPublic =
-    config.url?.includes('/api/public/') ||
-    config.url?.includes('/api/signup/') ||
-    config.url?.includes('/api/signin/') ||
-    config.headers?.skipAuth;
-
-  if (token && !isPublic) {
-    config.headers = config.headers || {};
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  // Handle FormData
-  if (config.data instanceof FormData) {
-    if (config.headers) {
-      delete (config.headers as Record<string, unknown>)['Content-Type'];
+const processQueue = (error: any, token?: string) => {
+  failedQueue.forEach((prom) => {
+    if (error) {
+      prom.onFailure(error);
+    } else if (token) {
+      prom.onSuccess(token);
     }
-  }
+  });
+  failedQueue = [];
+};
 
-  return config;
-});
-
-// Normalize API errors
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const data = error?.response?.data;
-    let apiMessage = data?.error || data?.message || data?.detail;
+  async (error) => {
+    const originalRequest = error.config;
+    const status = error?.response?.status;
 
-    // Handle Django non_field_errors
-    if (!apiMessage && data?.non_field_errors) {
-      apiMessage = Array.isArray(data.non_field_errors)
-        ? data.non_field_errors.join(", ")
-        : data.non_field_errors;
+    // Handle 401 with token refresh
+    if (status === 401 && !originalRequest._retry) {
+      if (isRefreshing) {
+        // Queue the request
+        return new Promise((onSuccess, onFailure) => {
+          failedQueue.push({ onSuccess, onFailure });
+        })
+          .then((token) => {
+            originalRequest.headers.Authorization = `Bearer ${token}`;
+            return apiClient(originalRequest);
+          })
+          .catch((err) => Promise.reject(err));
+      }
+
+      originalRequest._retry = true;
+      isRefreshing = true;
+
+      try {
+        const refreshTok = getRefreshToken();
+        if (!refreshTok) throw new Error("No refresh token available");
+
+        const response = await axios.post(
+          `${BACKEND_URL}/api/v1/auth/token/refresh/`,
+          { refresh: refreshTok }
+        );
+
+        const newAccessToken = response.data.access;
+        const newRefreshToken = response.data.refresh || refreshTok;
+
+        setAccessToken(newAccessToken);
+        setRefreshToken(newRefreshToken);
+
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        processQueue(null, newAccessToken);
+
+        return apiClient(originalRequest);
+      } catch (err) {
+        clearTokens();
+        processQueue(err);
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+        return Promise.reject(err);
+      } finally {
+        isRefreshing = false;
+      }
     }
 
-    // Extract dynamic field-specific validation errors (e.g. { title: ["This field is required."] })
-    if (!apiMessage && typeof data === "object" && data !== null) {
-      // Loop over object keys and try to parse out validation strings
+    // Format error messages
+    const data = error?.response?.data;
+    let message = data?.detail || data?.message || data?.error;
+
+    if (!message && data && typeof data === "object") {
       const fieldErrors = Object.entries(data)
-        .filter(([key]) => key !== "status" && key !== "success") // ignore meta properties just in case
+        .filter(([key]) => !["status", "success"].includes(key))
         .map(([field, msgs]) => {
-          // Flatten array of errors or use the string directly
-          const msgText = Array.isArray(msgs) ? msgs.join(", ") : String(msgs);
-          // Capitalize field name for better readability
-          const readableField = field.charAt(0).toUpperCase() + field.slice(1).replace(/_/g, " ");
-          return `${readableField}: ${msgText}`;
+          const text = Array.isArray(msgs) ? msgs.join(", ") : String(msgs);
+          const label =
+            field.charAt(0).toUpperCase() +
+            field.slice(1).replace(/_/g, " ");
+          return `${label}: ${text}`;
         });
 
-      if (fieldErrors.length > 0) {
-        apiMessage = fieldErrors.join(" | ");
+      if (fieldErrors.length) {
+        message = fieldErrors.join(" | ");
       }
     }
 
-    // Fallbacks if we still don't have a readable message to avoid "Request failed with status code 400"
-    if (!apiMessage) {
-      const status = error?.response?.status;
-      if (status === 400) apiMessage = "Invalid input. Please check the form data.";
-      else if (status === 401) apiMessage = "Session expired. Please log in again.";
-      else if (status === 403) apiMessage = "You don't have permission to perform this action.";
-      else if (status === 404) apiMessage = "The requested record could not be found.";
-      else if (status >= 500) apiMessage = "Warning: Server encountered an error. Please try again later.";
-      else apiMessage = "An unexpected error occurred. Please try again.";
+    if (!message) {
+      if (status === 400) message = "Invalid request data.";
+      else if (status === 401) message = "Unauthorized. Please login again.";
+      else if (status === 403) message = "You don't have permission.";
+      else if (status === 404) message = "Not found.";
+      else if (status >= 500) message = "Server error. Try again later.";
+      else message = "Something went wrong.";
     }
 
-    // Override the generic Axios Error message with our clean UI-friendly message
-    if (apiMessage) {
-      error.message = apiMessage;
-      // Also attach the raw field error map so forms can display red inline validation text!
-      if (typeof data === "object" && data !== null && !data.success) {
-        (error as any).validationErrors = data;
-      }
-    }
-
+    error.message = message;
     return Promise.reject(error);
   }
 );

@@ -1,26 +1,27 @@
-"use client"
+"use client";
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Template } from "@/schema/super-admin/template.schema"
-import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
-import { ImageIcon, X } from "lucide-react"
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Template } from "@/schema/super-admin/template.schema";
+import { Textarea } from "@/components/ui/textarea";
+import { ImageIcon, X } from "lucide-react";
+import { toast } from "sonner";
+import { useUpdateTemplate, useGetTemplates } from "@/hooks/super-admin/template";
 
 interface TemplateEditDialogProps {
-  template: Template | null
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSave: (updatedTemplate: Template) => void
+  template: Template | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSave: (updatedTemplate: Template) => void;
 }
 
 export function TemplateEditDialog({
@@ -29,44 +30,80 @@ export function TemplateEditDialog({
   onOpenChange,
   onSave,
 }: TemplateEditDialogProps) {
-  const [formData, setFormData] = useState<Template | null>(template)
-  const [previewImage, setPreviewImage] = useState<string | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
+  const { mutate, isPending } = useUpdateTemplate();
+
+  const [formData, setFormData] = useState<Template | null>(template);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setFormData(template)
-    setPreviewImage(template?.thumbnail || null)
-  }, [template])
+    setFormData(template);
+    setPreviewImage(template?.image || null);
+    setFile(null);
+  }, [template]);
 
-  if (!template || !formData) return null
+  if (!template || !formData) return null;
 
+  // ---------- FILE HANDLER ----------
   const handleFile = (file: File) => {
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      const img = e.target?.result as string
-      setPreviewImage(img)
-      setFormData({ ...formData, thumbnail: img })
-    }
-    reader.readAsDataURL(file)
-  }
+    setFile(file);
 
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      setPreviewImage(e.target?.result as string);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // ---------- SAVE (API CALL) ----------
   const handleSave = () => {
-    onSave({ ...formData, thumbnail: previewImage || "" })
-    onOpenChange(false)
-  }
+    if (!template.slug) {
+      toast.error("Template slug is missing!");
+      return;
+    }
+
+    mutate(
+      {
+        slug: template.slug,
+        data: {
+          name: formData.name,
+          content: formData.content || undefined,
+          version: formData.version || undefined,
+          image: file || undefined,
+        },
+      },
+      {
+        onSuccess: (res) => {
+          toast.success("Template updated successfully!");
+
+          onSave({
+            ...template,
+            ...res,
+          });
+
+          onOpenChange(false);
+        },
+        onError: (err: any) => {
+          toast.error(err.message);
+        },
+      }
+    );
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      
-      {/* Scrollable Dialog */}
       <DialogContent className="sm:max-w-[520px] rounded-sm h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
 
         {/* Header */}
-        <DialogHeader className="px-6 pt-5 pb-4 border-l ">
-          <DialogTitle className="text-[#101828] text-xl font-semibold">Edit Template</DialogTitle>
+        <DialogHeader className="px-6 pt-5 pb-4 border-b">
+          <DialogTitle className="text-xl font-semibold text-[#101828]">
+            Edit Template
+          </DialogTitle>
         </DialogHeader>
 
-        {/* Scrollable Body */}
+        {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4 pr-2">
 
           {/* Name */}
@@ -80,13 +117,13 @@ export function TemplateEditDialog({
             />
           </div>
 
-          {/* Description */}
+          {/* Content (UPDATED from description) */}
           <div className="space-y-2">
             <Label>Description</Label>
             <Textarea
-              value={formData.description || ""}
+              value={formData.content || ""}
               onChange={(e) =>
-                setFormData({ ...formData, description: e.target.value })
+                setFormData({ ...formData, content: e.target.value })
               }
               placeholder="Enter description"
             />
@@ -96,7 +133,7 @@ export function TemplateEditDialog({
           <div className="space-y-2">
             <Label>Version</Label>
             <Input
-              value={formData.version}
+              value={formData.version || ""}
               onChange={(e) =>
                 setFormData({ ...formData, version: e.target.value })
               }
@@ -113,14 +150,13 @@ export function TemplateEditDialog({
               className="hidden"
               accept="image/png,image/jpeg"
               onChange={(e) => {
-                const file = e.target.files?.[0]
-                if (file) handleFile(file)
+                const file = e.target.files?.[0];
+                if (file) handleFile(file);
               }}
             />
 
             {previewImage ? (
               <div className="relative border rounded-sm overflow-hidden aspect-video">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewImage}
                   className="w-full h-full object-cover"
@@ -128,10 +164,11 @@ export function TemplateEditDialog({
                 />
                 <button
                   onClick={() => {
-                    setPreviewImage(null)
-                    setFormData({ ...formData, thumbnail: "" })
+                    setPreviewImage(null);
+                    setFile(null);
+                    setFormData({ ...formData, image: "" });
                   }}
-                  className="absolute top-1 right-1 bg-white text-[#000000] p-1"
+                  className="absolute top-1 right-1 bg-white p-1"
                 >
                   <X className="size-5" />
                 </button>
@@ -155,9 +192,12 @@ export function TemplateEditDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={handleSave}>Save changes</Button>
+
+          <Button className="cursor-pointer bg-primary-6 text-white hover:bg-primary-7" onClick={handleSave} disabled={isPending}>
+            {isPending ? "Saving..." : "Save changes"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
