@@ -14,10 +14,12 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { showAppToast } from "@/components/common/toaster"
+import { useGetTemplates } from "@/hooks/super-admin/template"
 
 
 export default function SuperAdminClientAdd() {
   const router = useRouter()
+  const { data: templates } = useGetTemplates()
   const [loading, setLoading] = useState(false)
 
   // Client State
@@ -132,7 +134,10 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-sm font-medium text-gray-700">Assign Template</Label>
+            <Label className="text-sm font-medium text-gray-700">
+              Assign Template
+            </Label>
+
             <Select value={selectedTemplate} onValueChange={setSelectedTemplate} required>
               <SelectTrigger className="h-11 bg-gray-50/30 border-gray-200 focus:bg-white transition-all">
                 <div className="flex items-center gap-2">
@@ -140,7 +145,13 @@ export default function SuperAdminClientAdd() {
                   <SelectValue placeholder="Select a template" />
                 </div>
               </SelectTrigger>
+
               <SelectContent>
+                {templates?.map((template: any) => (
+                  <SelectItem key={template.id} value={String(template.id)}>
+                    {template.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -185,7 +196,7 @@ export default function SuperAdminClientAdd() {
             <div className="p-4 rounded-sm bg-primary-50 border border-primary-100 flex items-start gap-3 mt-4">
               <Shield className="size-5 text-primary-6 shrink-0 mt-0.5" />
               <p className="text-xs text-primary-7 leading-relaxed">
-                By creating this client, an admin user and a default domain will be automatically provisioned. 
+                By creating this client, an admin user and a default domain will be automatically provisioned.
                 The user type will be set to <strong>"Organization"</strong>.
               </p>
             </div>

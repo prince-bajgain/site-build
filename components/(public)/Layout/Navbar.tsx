@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Container from "@/components/ui/container"
+import { useHeader } from "@/hooks/public/header"
 
 type NavLink = {
   name: string
@@ -12,6 +13,10 @@ type NavLink = {
 }
 
 const Navbar = () => {
+  const { data: headerData } = useHeader()
+
+  const header = headerData?.data
+
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -52,7 +57,7 @@ const Navbar = () => {
           {/* LOGO */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/public/HotelLogo.png"
+              src={header?.logo || "/public/HotelLogo.png"}
               alt="Hotel Logo"
               width={120}
               height={80}
