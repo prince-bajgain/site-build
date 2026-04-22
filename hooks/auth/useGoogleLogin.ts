@@ -1,22 +1,46 @@
 import { useEffect, useCallback } from "react";
 import { useAppDispatch } from "@/store/hooks";
-import { loginWithGoogle } from "@/store/slices/auth.slice";
+import { loginWithGoogle, setUser } from "@/store/slices/auth.slice";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
 import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
 import { getCurrentUserInfo } from "@/services/auth/current-user.api";
 
+type AuthRoutePayload = {
+  user_data?: {
+    role?: string;
+    user_type?: string;
+    first_name?: string;
+    username?: string;
+    id?: number;
+  };
+};
+
+type GoogleErrorData = {
+  status?: string;
+  data?: { access_token?: string; access?: string };
+  access_token?: string;
+  access?: string;
+};
+
+const isGoogleErrorData = (value: unknown): value is GoogleErrorData => {
+  return Boolean(value && typeof value === "object");
+};
+
 export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const routeAfterLogin = async (result: any) => {
+  const routeAfterLogin = useCallback(async (result: AuthRoutePayload) => {
     let role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
 
     try {
       const profileResponse = await getCurrentUserInfo();
       role = (profileResponse?.data?.user?.user_type || role).toLowerCase();
+      if (profileResponse?.data?.user) {
+        dispatch(setUser(profileResponse.data.user));
+      }
     } catch {
       // Fallback to login payload role if profile request fails.
     }
@@ -31,7 +55,7 @@ export const useGoogleLogin = () => {
     } else {
       router.push("/");
     }
-  };
+  }, [dispatch, router]);
 
   const handleGoogleLogin = useCallback(async (token: string) => {
     try {
@@ -40,19 +64,26 @@ export const useGoogleLogin = () => {
       await routeAfterLogin(result);
 
       return { success: true, data: result };
-    } catch (error: any) {
-      const serverData = error?.response?.data;
+    } catch (error: unknown) {
+      const errorRecord = error as {
+        response?: {
+          data?: GoogleErrorData | string;
+        };
+        message?: string;
+      };
+      const serverData = errorRecord?.response?.data;
+      const parsedServerData = isGoogleErrorData(serverData) ? serverData : null;
       if (
-        serverData &&
+        parsedServerData &&
         (
-          serverData?.status === "success" ||
-          serverData?.data?.access_token ||
-          serverData?.data?.access ||
-          serverData?.access_token ||
-          serverData?.access
+          parsedServerData.status === "success" ||
+          parsedServerData.data?.access_token ||
+          parsedServerData.data?.access ||
+          parsedServerData.access_token ||
+          parsedServerData.access
         )
       ) {
-        const normalized = normalizeAuthResponse(serverData);
+        const normalized = normalizeAuthResponse(parsedServerData);
 
         console.info("useGoogleLogin: Received success payload in error path; routing user.", {
           user_id: normalized.user_data?.id,
@@ -62,7 +93,6 @@ export const useGoogleLogin = () => {
         await routeAfterLogin(normalized);
 
         try {
-          const { toast } = await import("sonner");
           const name = normalized.user_data?.first_name || normalized.user_data?.username || "User";
           toast.success(`Welcome back, ${name}!`);
         } catch {
@@ -72,14 +102,15 @@ export const useGoogleLogin = () => {
         return { success: true, data: normalized };
       }
 
-      const userMessage = (error?.response?.data && typeof error.response.data === "string") ? error.response.data : (error?.message || "Google login failed");
+      const userMessage = typeof serverData === "string"
+        ? serverData
+        : (errorRecord?.message || "Google login failed");
 
       console.warn("useGoogleLogin: API Call Error:", userMessage);
       try {
-        const { toast } = await import("sonner");
         toast.error(userMessage);
       } catch {
-        toast.error("Google login failed")
+        toast.error("Google login failed");
       }
 
       return {
@@ -87,7 +118,7 @@ export const useGoogleLogin = () => {
         error: userMessage,
       };
     }
-  }, [dispatch, router]);
+  }, [dispatch, routeAfterLogin]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

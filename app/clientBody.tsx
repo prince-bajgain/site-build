@@ -2,8 +2,10 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useAppSelector } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
+import { getCurrentUserInfo } from "@/services/auth/current-user.api";
+import { logout, setUser } from "@/store/slices/auth.slice";
 
 export default function ClientBody({
   children,
@@ -12,6 +14,7 @@ export default function ClientBody({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
@@ -19,6 +22,36 @@ export default function ClientBody({
   }, []);
 
   const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
+
+  useEffect(() => {
+    let mounted = true;
+
+    const hydrateUser = async () => {
+      if (!accessToken || user) return;
+
+      try {
+        const profileResponse = await getCurrentUserInfo();
+        const currentUser = profileResponse?.data?.user ?? null;
+
+        if (!mounted) return;
+        if (currentUser) {
+          dispatch(setUser(currentUser));
+          return;
+        }
+
+        dispatch(logout());
+      } catch {
+        if (!mounted) return;
+        dispatch(logout());
+      }
+    };
+
+    hydrateUser();
+
+    return () => {
+      mounted = false;
+    };
+  }, [accessToken, dispatch, user]);
 
   useEffect(() => {
     // if (!accessToken && !isPublic) {

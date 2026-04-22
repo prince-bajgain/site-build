@@ -2,14 +2,13 @@ import { AxiosInstance, AxiosHeaders } from "axios";
 import { Mutex } from "async-mutex";
 import store from "@/store";
 import { refreshToken, logout } from "@/store/slices/auth.slice";
-import { getAccessToken, getRefreshToken } from "@/services/token-storage";
 
 const refreshMutex = new Mutex();
 
 export const setupAxiosInterceptors = (axiosInstance: AxiosInstance) => {
   // Attach access token to every request
   axiosInstance.interceptors.request.use((config) => {
-    const token = store.getState().auth.accessToken || getAccessToken();
+    const token = store.getState().auth.accessToken;
     if (token) {
       if (!config.headers) config.headers = new AxiosHeaders();
       else if (!(config.headers instanceof AxiosHeaders))
@@ -30,7 +29,7 @@ export const setupAxiosInterceptors = (axiosInstance: AxiosInstance) => {
 
         try {
           const result = await refreshMutex.runExclusive(async () => {
-            const refreshTok = store.getState().auth.refreshToken || getRefreshToken();
+            const refreshTok = store.getState().auth.refreshToken;
             if (!refreshTok) throw new Error("No refresh token available");
             return await store.dispatch(refreshToken({ refresh: refreshTok })).unwrap();
           });
