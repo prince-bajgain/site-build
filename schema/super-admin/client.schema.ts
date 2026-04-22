@@ -3,10 +3,10 @@ import { z } from "zod";
 // Template Schema
 export const TemplateSchema = z.object({
   id: z.number(),
-  created_at: z.string(),
-  updated_at: z.string(),
+  created_at: z.string().optional(),
+  updated_at: z.string().optional(),
   name: z.string(),
-  content: z.string(),
+  content: z.string().optional(),
   image: z.string().nullable(),
   is_active: z.boolean(),
   slug: z.string().nullable(),
@@ -20,15 +20,19 @@ export const ClientSchema = z.object({
   id: z.number(),
   template: TemplateSchema,
   schema_name: z.string(),
+  phone_number: z.string(),
+  address: z.string(),
+  email: z.string().optional(),
+  amount: z.string().optional(),
   created_at: z.string(),
   updated_at: z.string(),
   name: z.string(),
   is_active: z.boolean(),
   expire_date: z.string(),
-  has_complete_info: z.boolean(),
+  has_complete_info: z.boolean().optional(),
   logo: z.string().nullable(),
-  frontend_domain: z.string(),
-  user: z.number(),
+  frontend_domain: z.string().optional(),
+  user: z.number().optional(),
 });
 
 export type Client = z.infer<typeof ClientSchema>;
@@ -37,17 +41,18 @@ export type Client = z.infer<typeof ClientSchema>;
 export const ClientUserSchema = z.object({
   id: z.number(),
   last_login: z.string().nullable(),
-  is_active: z.boolean(),
+  is_active: z.boolean().optional(),
   date_joined: z.string(),
   created_at: z.string(),
   updated_at: z.string(),
   username: z.string(),
   full_name: z.string(),
-  phone: z.string(),
+  phone_number: z.string(),
+  amount: z.string().optional().nullable(),
   address: z.string(),
-  email: z.string().email(),
-  user_type: z.string(),
-  client: z.number(),
+  email: z.string().optional(),
+  user_type: z.string().optional(),
+  client: z.number().optional(),
 });
 
 export type ClientUser = z.infer<typeof ClientUserSchema>;
@@ -55,9 +60,9 @@ export type ClientUser = z.infer<typeof ClientUserSchema>;
 // Domain Schema //
 export const DomainSchema = z.object({
   id: z.number(),
-  domain: z.string(),
-  is_primary: z.boolean(),
-  tenant: z.number(),
+  domain: z.string().optional(),
+  is_primary: z.boolean().optional(),
+  tenant: z.number().optional(),
 });
 
 export type Domain = z.infer<typeof DomainSchema>;
@@ -66,12 +71,7 @@ export type Domain = z.infer<typeof DomainSchema>;
 export const ClientResponseSchema = z.object({
   status: z.string(),
   message: z.string(),
-  data: z.object({
-    client: ClientSchema,
-    user: ClientUserSchema,
-    domain: DomainSchema,
-    template: TemplateSchema,
-  }),
+  data: z.any(),
 });
 
 export type ClientResponse = z.infer<typeof ClientResponseSchema>;
@@ -81,7 +81,7 @@ export const ClientCreateSchema = ClientSchema.omit({
   id: true,
   created_at: true,
   updated_at: true,
-  template: true, 
+  template: true,
 });
 
 export type ClientCreatePayload = z.infer<typeof ClientCreateSchema>;
