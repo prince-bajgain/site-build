@@ -1,13 +1,22 @@
 "use client"
 
-import { Bell } from "lucide-react"
+import { Bell, ChevronDown, LogOut, Settings, User } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { useRouter } from "next/navigation"
-import { useAppSelector } from "@/store/hooks"
+import { useAppDispatch, useAppSelector } from "@/store/hooks"
+import { logout } from "@/store/slices/auth.slice"
 import {
   getClientAvatarInitials,
   getClientAvatarSrc,
@@ -65,11 +74,17 @@ export default function ClientHeader() {
   const pathname = usePathname()
   const headerTitle = getHeaderTitle(pathname)
   const router = useRouter()
+  const dispatch = useAppDispatch()
   const user = useAppSelector((state) => state.auth.user)
   const displayName = getClientDisplayName(user)
   const roleLabel = getClientRoleLabel(user)
   const avatarSrc = getClientAvatarSrc(user)
   const avatarInitials = getClientAvatarInitials(user)
+
+  const handleLogout = () => {
+    dispatch(logout())
+    router.replace("/login")
+  }
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
@@ -83,16 +98,40 @@ export default function ClientHeader() {
           <Bell className="size-4" />
         </Button>
 
-        <div className="flex items-center gap-2 rounded-full border border-border px-2 py-1 sm:rounded-md sm:px-3">
-          <Avatar size="sm">
-            {avatarSrc ? <AvatarImage src={avatarSrc} alt={displayName} /> : null}
-            <AvatarFallback>{avatarInitials}</AvatarFallback>
-          </Avatar>
-          <div className="hidden sm:block">
-            <p className="text-sm font-medium leading-tight">{displayName}</p>
-            <p className="text-xs text-muted-foreground leading-tight">{roleLabel}</p>
-          </div>
-        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="flex items-center gap-2 rounded-full border border-border px-2 py-1 transition-colors hover:bg-muted sm:rounded-md sm:px-3"
+              aria-label="Open profile menu"
+            >
+              <Avatar size="sm">
+                {avatarSrc ? <AvatarImage src={avatarSrc} alt={displayName} /> : null}
+                <AvatarFallback>{avatarInitials}</AvatarFallback>
+              </Avatar>
+              <div className="hidden text-left sm:block">
+                <p className="text-sm font-medium leading-tight">{displayName}</p>
+                <p className="text-xs text-muted-foreground leading-tight">{roleLabel}</p>
+              </div>
+              <ChevronDown className="size-4 text-muted-foreground" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem onClick={() => router.push("/settings") }>
+              <User className="size-4" />
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push("/settings") }>
+              <Settings className="size-4" />
+              Settings
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" onClick={handleLogout}>
+              <LogOut className="size-4" />
+              Logout
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   )

@@ -19,6 +19,10 @@ export default function ClientBody({
 
   useEffect(() => {
     document.body.className = "antialiased";
+
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("persist:auth");
+    }
   }, []);
 
   const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
@@ -67,7 +71,7 @@ export default function ClientBody({
         }
       } else if (userRole === UserRole.ORG || userRole === UserRole.STAFF) {
         if (isAuthEntryPage && !pathname.startsWith("/dashboard")) {
-          router.replace("/hotel-setup");
+          router.replace("/dashboard");
         }
       }
     }
