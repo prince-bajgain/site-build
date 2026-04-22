@@ -6,9 +6,7 @@ import {
 } from "@/services/super-admin/client.api";
 import { ClientCreatePayload } from "@/schema/super-admin/client.schema";
 
-/* =========================
-   CREATE CLIENT
-========================= */
+// CREATE CLIENT //
 export const useCreateClient = () => {
   const queryClient = useQueryClient();
 
@@ -22,9 +20,7 @@ export const useCreateClient = () => {
   });
 };
 
-/* =========================
-   UPDATE CLIENT
-========================= */
+// UPDATE CLIENT //
 export const useUpdateClient = () => {
   const queryClient = useQueryClient();
 
@@ -43,9 +39,7 @@ export const useUpdateClient = () => {
   });
 };
 
-/* =========================
-   DELETE CLIENT
-========================= */
+// DELETE CLIENT //
 export const useDeleteClient = () => {
   const queryClient = useQueryClient();
 
