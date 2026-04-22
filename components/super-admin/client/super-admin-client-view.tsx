@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Client } from "@/schema/super-admin/client.schema"
+import { useGetClient } from "@/hooks/super-admin/client"
 
 interface ViewClientDialogProps {
   open: boolean
@@ -25,18 +26,16 @@ function getInitials(name: string) {
     .slice(0, 2)
 }
 
-export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProps) {
-  if (!client) return null
 
-  
+export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProps) {
 
   const fields = [
-    { label: "Client ID", value: `#${client.id}` },
-    { label: "Client Name", value: client.name },
-    { label: "Plan", value: client.template?.name ?? "—" },
-    { label: "Purchase Date", value: client.created_at },
-    { label: "Expiry Date", value: client.expire_date },
-    { label: "Status", value: client.is_active ? "Active" : "Inactive" },
+    { label: "Client ID", value: `#${client?.id ?? "—"}` },
+    { label: "Client Name", value: client?.name ?? "—" },
+    { label: "Plan", value: client?.template?.name ?? "—" },
+    { label: "Purchase Date", value: client?.created_at ?? "—" },
+    { label: "Expiry Date", value: client?.expire_date ?? "—" },
+    { label: "Status", value: client?.is_active ? "Active" : "Inactive" },
   ]
 
   return (
@@ -66,11 +65,11 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
             <div className="flex items-center gap-4">
               <div className="px-3 mt-4">
                 <p className="text-sm font-semibold text-gray-900">
-                  {client.name}
+                  {client?.name ?? "—"}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  {client.phone_number ?? "—"}
-                  {client.email && (
+                  {client?.phone_number ?? "—"}
+                  {client?.email && (
                     <>
                       <span className="mx-2">•</span>
                       {client.email}
@@ -79,6 +78,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
                 </p>
               </div>
             </div>
+
             {/* Info Grid */}
             <div className="grid grid-cols-3 gap-5 p-4">
               {fields.map(({ label, value }) => (
@@ -100,7 +100,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
               Total Amount Paid
             </span>
             <span className="text-base font-medium text-white">
-              Rs {(Number(client.amount ?? 0)).toLocaleString()}
+              Rs {(Number(client?.amount ?? 0)).toLocaleString()}
             </span>
           </div>
 

@@ -21,7 +21,7 @@ import {
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
 import { useGetClient } from "@/hooks/super-admin/client"
@@ -50,7 +50,6 @@ export default function SuperAdminClientsTable({
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
   const { data: clients = [] } = useGetClient()
-  console.log("clients", clients)
 
   const itemsPerPage = 10
 
@@ -103,7 +102,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.plan}
+                    {client.template?.name ?? "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
@@ -113,7 +112,9 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.expiryDate}
+                    {client.expiryDate
+                      ? new Date(client.expiryDate).toISOString().split("T")[0]
+                      : "—"}
                   </TableCell>
 
                   <TableCell className="text-right font-medium">
@@ -121,7 +122,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    <StatusBadge status={client.status} />
+                    <StatusBadge status={client.is_active ? "active" : "inactive"} />
                   </TableCell>
 
                   <TableCell className="text-center">
