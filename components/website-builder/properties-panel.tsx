@@ -26,6 +26,9 @@ import LeadershipAddModal from './modals/about-modal/leadership-add';
 import RoomHeaderSection from './sub-section/rooms/rooms-header';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
 import RoomsContactSection from './sub-section/rooms/rooms-contact';
+import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
+import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
+import MenuAddModal from './modals/restro-modal/menu-modal';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -42,6 +45,7 @@ export default function PropertiesPanel({
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
   const [isRoomyRoomModalOpen, setIsRoomyRoomModalOpen] = useState(false);
+  const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
 
   if (!selectedSection) {
     return (
@@ -60,6 +64,7 @@ export default function PropertiesPanel({
   const isValuesSection = selectedSection.type === 'values'
   const isLeadershipSection = selectedSection.type === 'leadership';
   const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
+  const isRestroMenuSection = selectedSection.type === 'menu';
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -120,8 +125,15 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add More Room
           </button>
-        ) :
-        (
+        ) :isRestroMenuSection ? (
+          <button
+            onClick={() => setIsRestroMenuModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Dish
+          </button>
+        ) :(
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
           </button>
@@ -134,6 +146,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.rooms && (
         <RoomHeaderSection />
+      )}
+
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.restaurantMenu && (
+        <RestroHeaderSection />
       )}
 
       {selectedSection.type === 'hero' && (
@@ -219,6 +235,15 @@ export default function PropertiesPanel({
         open={isRoomModalOpen}
         onOpenChange={setIsRoomModalOpen}
       /> */}
+      
+      {selectedSection.type === 'menu' && (
+        <RestroMenuSection />
+      )}
+
+      <MenuAddModal
+        open={isRestroMenuModalOpen}
+        onOpenChange={setIsRestroMenuModalOpen}
+      />
       
     </div>
   );
