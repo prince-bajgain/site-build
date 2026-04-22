@@ -1,7 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createStaff, deleteStaff, getStaff } from "@/services/super-admin/staff.api";
+import {
+  createStaff,
+  deleteStaff,
+  getStaff,
+} from "@/services/super-admin/staff.api";
 import { toast } from "sonner";
 
+// CREATE
 export const useCreateStaff = () => {
   const queryClient = useQueryClient();
 
@@ -9,19 +14,16 @@ export const useCreateStaff = () => {
     mutationFn: createStaff,
 
     onSuccess: (data) => {
-      toast.success(data.message || "Staff created successfully");
-
-      
       queryClient.invalidateQueries({ queryKey: ["staff"] });
     },
 
     onError: (error: any) => {
-      toast.error(error.message || "Failed to create staff");
+      toast.error(error?.message || "Failed to create staff");
     },
   });
 };
 
-//Get Staff
+// GET
 export const useGetStaff = () => {
   return useQuery({
     queryKey: ["staff"],
@@ -29,10 +31,19 @@ export const useGetStaff = () => {
   });
 };
 
-
-//Delete Staff
+// DELETE
 export const useDeleteStaff = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: deleteStaff,
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["staff"] });
+    },
+
+    onError: () => {
+      toast.error("Failed to delete staff");
+    },
   });
 };

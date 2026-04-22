@@ -9,36 +9,29 @@ import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-mo
 import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table";
 
 import {
-  useCreateStaff,
   useDeleteStaff,
   useGetStaff,
 } from "@/hooks/super-admin/staff";
 
-import type { Staff } from "@/schema/super-admin/staff.schema";
-
 export default function StaffPage() {
   const [openModal, setOpenModal] = useState(false);
 
-  const { data: staffData, isLoading } = useGetStaff();
-  const createStaffMutation = useCreateStaff();
+  const { data: staffData } = useGetStaff();
   const deleteStaffMutation = useDeleteStaff();
 
-  // ✅ SAFE fallback (no any)
-  const staff: Staff[] =
-    (staffData?.data as Staff[]) ||
-    (staffData?.results as Staff[]) ||
-    [];
+  //Staff Data
+  const staff = staffData?.data ?? [];
 
-  // ---------------- EXPORT ----------------
+  //Export
   const exportToCSV = () => {
     if (!staff.length) return;
 
     const headers = ["User Name", "Email", "Role"];
 
-    const rows = staff.map((s) => [
-      s.user.full_name,
-      s.user.email,
-      s.role,
+    const rows = staff.map((s: any) => [
+      `"${s?.user?.full_name ?? ""}"`,
+      `"${s?.user?.email ?? ""}"`,
+      `"${s?.role ?? ""}"`,
     ]);
 
     const csvContent = [headers, ...rows]
@@ -61,25 +54,13 @@ export default function StaffPage() {
     toast.success("Staff exported successfully");
   };
 
-  // ---------------- CREATE ----------------
-  const addStaff = (data: { email: string; role: string }) => {
-    createStaffMutation.mutate(
-      {
-        full_name: data.email.split("@")[0],
-        email: data.email,
-        role: data.role,
-      },
-      {
-        onSuccess: () => {
-          setOpenModal(false);
-        },
-      }
-    );
-  };
-
-  // ---------------- DELETE ----------------
+  //Delete
   const handleDelete = (id: number) => {
-    deleteStaffMutation.mutate(id);
+    deleteStaffMutation.mutate(id, {
+      onSuccess: () => {
+        toast.success("Staff deleted successfully");
+      },
+    });
   };
 
   return (
@@ -126,7 +107,6 @@ export default function StaffPage() {
         <InviteStaffModal
           open={openModal}
           setOpen={setOpenModal}
-          onAdd={addStaff}
         />
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 import {
   Dialog,
@@ -21,48 +21,50 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
 import { useCreateStaff } from "@/hooks/super-admin/staff";
 
 interface Props {
   open: boolean;
   setOpen: (val: boolean) => void;
-  onAdd: (data: {
-    email: string;
-    role: string;
-  }) => void;
 }
 
-export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
-  const [form, setForm] = useState({ email: "", role: "" });
+export function InviteStaffModal({ open, setOpen }: Props) {
+  const [form, setForm] = useState({
+    email: "",
+    role: "",
+    password: "",
+  });
 
-  const router = useRouter();
-
+  const queryClient = useQueryClient();
   const { mutate, isPending } = useCreateStaff();
 
   const handleSubmit = () => {
-    if (!form.email || !form.role) return;
+    if (!form.email || !form.role || !form.password) {
+      toast.error("Please fill all fields");
+      return;
+    }
 
     mutate(
       {
         email: form.email.trim(),
         role: form.role,
         full_name: form.email.split("@")[0],
+        password: form.password,
       },
       {
-        onSuccess: () => {
-          toast.success("Invitation link sent successfully!");
+        onSuccess: async () => {
+          toast.success("Staff created successfully!");
 
-          onAdd(form);
-          setForm({ email: "", role: "" });
+          // Ensure the refetch completes before closing modal
+          await queryClient.refetchQueries({ queryKey: ["staff"] });
+
+          setForm({ email: "", role: "", password: "" });
           setOpen(false);
-
-          setTimeout(() => {
-            router.push("/superadmin/dashboard?createPassword=true");
-          }, 1500);
         },
 
         onError: (err: any) => {
-          toast.error(err.message || "Failed to invite staff");
+          toast.error(err?.message || "Failed to create staff");
         },
       }
     );
@@ -89,13 +91,13 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
             </label>
 
             <Input
-              placeholder="Enter email address"
               type="email"
+              placeholder="Enter email address"
               value={form.email}
               onChange={(e) =>
                 setForm({ ...form, email: e.target.value })
               }
-              className="h-11 text-sm placeholder:text-[#98A2B3]"
+              className="h-11 text-sm"
             />
           </div>
 
@@ -111,7 +113,7 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
                 setForm({ ...form, role: val })
               }
             >
-              <SelectTrigger className="h-11 text-sm text-[#344054]">
+              <SelectTrigger className="h-11 text-sm">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
 
@@ -124,9 +126,30 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
             </Select>
           </div>
 
+          {/* Password */}
+          <div className="space-y-1.5">
+            <label className="text-sm font-medium text-[#344054]">
+              Password
+            </label>
+
+            <Input
+              type="password"
+              placeholder="Enter password"
+              value={form.password}
+              onChange={(e) =>
+                setForm({ ...form, password: e.target.value })
+              }
+              className="h-11 text-sm"
+            />
+          </div>
+
           {/* Footer */}
           <div className="flex justify-end gap-3 pt-2">
-            <Button variant="outline" className="cursor-pointer" onClick={() => setOpen(false)}>
+            <Button
+              variant="outline"
+              className="cursor-pointer"
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </Button>
 
@@ -135,9 +158,10 @@ export function InviteStaffModal({ open, setOpen, onAdd }: Props) {
               onClick={handleSubmit}
               disabled={isPending}
             >
-              {isPending ? "Sending..." : "Send Invitation Link"}
+              {isPending ? "Creating..." : "Create Staff"}
             </Button>
           </div>
+
         </div>
       </DialogContent>
     </Dialog>
