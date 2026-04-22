@@ -1,22 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deleteStaff, getStaff, inviteStaff, InviteStaffPayload, updateStaff } from "@/services/super-admin/staff.api";
+import { createStaff, deleteStaff, getStaff } from "@/services/super-admin/staff.api";
 import { toast } from "sonner";
 
-
-//Invite Staff(Create Staff)
-export const useInviteStaff = () => {
+export const useCreateStaff = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: InviteStaffPayload) => inviteStaff(payload),
+    mutationFn: createStaff,
 
     onSuccess: (data) => {
-      toast.success(data.message || "Staff invited successfully");
+      toast.success(data.message || "Staff created successfully");
+
+      
       queryClient.invalidateQueries({ queryKey: ["staff"] });
     },
 
     onError: (error: any) => {
-      toast.error(error.message || "Failed to invite staff");
+      toast.error(error.message || "Failed to create staff");
     },
   });
 };
@@ -29,14 +29,6 @@ export const useGetStaff = () => {
   });
 };
 
-//Update Staff
-export const useUpdateStaff = () => {
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: InviteStaffPayload }) =>
-      updateStaff(id, data),
-
-  });
-};
 
 //Delete Staff
 export const useDeleteStaff = () => {
