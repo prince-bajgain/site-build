@@ -23,7 +23,7 @@ export type Template = z.infer<typeof TemplateSchema>;
 export const ClientSchema = z.object({
   id: z.number(),
   template: TemplateSchema,
-  schema_name: z.string(),
+  frontend_domain: z.string(),
   phone_number: z.string(),
   address: z.string(),
   email: z.string().optional(),
@@ -38,7 +38,6 @@ export const ClientSchema = z.object({
   expire_date: z.string(),
   has_complete_info: z.boolean().optional(),
   logo: z.string().nullable(),
-  frontend_domain: z.string().optional(),
   user: z.number().optional(),
 });
 

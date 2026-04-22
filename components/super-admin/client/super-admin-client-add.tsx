@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Calendar, Mail, User, Globe, Shield, Layout } from "lucide-react"
+import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -46,7 +46,7 @@ export default function SuperAdminClientAdd() {
 
     const payload = {
       name: clientName,
-      schema_name: frontendDomain,
+      frontend_domain: frontendDomain,
       expire_date: expiryDate,
       template: Number(selectedTemplate),
       is_active: true,
@@ -111,6 +111,7 @@ export default function SuperAdminClientAdd() {
               <Input
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
+                placeholder="e.g., The Grand Hotel"
                 className="pl-10 h-11 bg-gray-50/30 border-gray-200 focus:bg-white transition-all"
                 required
               />
@@ -126,6 +127,7 @@ export default function SuperAdminClientAdd() {
                 onChange={(e) =>
                   setFrontendDomain(e.target.value.toLowerCase().replace(/\s+/g, ""))
                 }
+                placeholder="https://myhotel.com"
                 className="pl-10 h-11 bg-gray-50/30 border-gray-200 rounded-r-none"
                 required
               />
@@ -140,6 +142,7 @@ export default function SuperAdminClientAdd() {
                 type="date"
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
+                placeholder="Select expiry date"
                 className="pl-10 h-11 bg-gray-50/30 border-gray-200"
                 required
               />
@@ -159,7 +162,7 @@ export default function SuperAdminClientAdd() {
               <SelectContent>
                 {templates?.map((template: any) => (
                   <SelectItem key={template.id} value={String(template.id)}>
-                    {template.id}
+                    {template.name}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -178,16 +181,20 @@ export default function SuperAdminClientAdd() {
 
           <div className="space-y-1.5">
             <Label>Full Name</Label>
-            <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
+            <div className="relative">
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input placeholder="John Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} className="pl-10" />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <Label>Email</Label>
             <div className="relative">
-              <Mail className="absolute left-3 size-4 text-gray-400" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@example.com"
                 className="pl-10"
               />
             </div>
@@ -195,22 +202,34 @@ export default function SuperAdminClientAdd() {
 
           <div className="space-y-1.5">
             <Label>Phone</Label>
-            <Input value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <div className="relative">
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input placeholder="+977 9800000000" value={phone} onChange={(e) => setPhone(e.target.value)} className="pl-10" />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <Label>Password</Label>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input placeholder="Enter password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="pl-10" />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <Label>Address</Label>
-            <Input value={address} onChange={(e) => setAddress(e.target.value)} />
+            <div className="relative">
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input placeholder="123 Main Street" value={address} onChange={(e) => setAddress(e.target.value)} className="pl-10" />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <Label>Location</Label>
-            <Input value={location} onChange={(e) => setLocation(e.target.value)} />
+            <div className="relative">
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input placeholder="Kathmandu, Nepal" value={location} onChange={(e) => setLocation(e.target.value)} className="pl-10" />
+            </div>
           </div>
         </div>
 
