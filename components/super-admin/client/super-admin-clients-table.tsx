@@ -19,16 +19,16 @@ import {
 } from "@/components/ui/table"
 
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
+import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
-import { Client } from "@/schema/super-admin/client.schema"
 import { useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
+import { useGetClient } from "@/hooks/super-admin/client"
 
 interface Props {
-  clients: Client[]
-  onEdit: (updated: Client) => void
-  onSuspend: (id: string) => void
+  onEdit: (updated: any) => void
+  onDelete: (id: number) => void
 
   searchQuery: string
   selectedCategory: string
@@ -37,26 +37,30 @@ interface Props {
 }
 
 export default function SuperAdminClientsTable({
-  clients,
   onEdit,
-  onSuspend,
+  onDelete,
   searchQuery,
   selectedCategory,
   currentPage,
   setCurrentPage,
 }: Props) {
-  const [viewClient, setViewClient] = useState<Client | null>(null)
-  const [editClient, setEditClient] = useState<Client | null>(null)
+  const [viewClient, setViewClient] = useState<any | null>(null)
+  const [editClient, setEditClient] = useState<any | null>(null)
+  const [deleteClient, setDeleteClient] = useState<any | null>(null)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+
+  const { data: clients = [] } = useGetClient()
+  console.log("clients", clients)
 
   const itemsPerPage = 10
 
-  const filteredClients = clients.filter((client) => {
+  const filteredClients = clients.filter((client: any) => {
     const matchesSearch =
-      client.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      client.name.toLowerCase().includes(searchQuery.toLowerCase())
+      client?.id?.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
+      client?.name?.toLowerCase().includes(searchQuery.toLowerCase())
 
     const matchesCategory =
-      selectedCategory === "All" || client.plan === selectedCategory
+      selectedCategory === "All" || client?.plan === selectedCategory
 
     return matchesSearch && matchesCategory
   })
@@ -87,17 +91,30 @@ export default function SuperAdminClientsTable({
 
           <TableBody>
             {paginatedClients.length > 0 ? (
-              paginatedClients.map((client) => (
+              paginatedClients.map((client: any) => (
                 <TableRow key={client.id} className="hover:bg-gray-50">
-                  <TableCell className="text-center">{client.id}</TableCell>
+
+                  <TableCell className="text-center">
+                    {client.id}
+                  </TableCell>
 
                   <TableCell className="text-left font-medium">
                     {client.name}
                   </TableCell>
 
-                  <TableCell className="text-center">{client.plan}</TableCell>
-                  <TableCell className="text-center">{client.purchaseDate}</TableCell>
-                  <TableCell className="text-center">{client.expiryDate}</TableCell>
+                  <TableCell className="text-center">
+                    {client.plan}
+                  </TableCell>
+
+                  <TableCell className="text-center">
+                    {client.purchaseDate
+                      ? new Date(client.purchaseDate).toISOString().split("T")[0]
+                      : "—"}
+                  </TableCell>
+
+                  <TableCell className="text-center">
+                    {client.expiryDate}
+                  </TableCell>
 
                   <TableCell className="text-right font-medium">
                     Rs {client.amount.toLocaleString()}
@@ -126,19 +143,23 @@ export default function SuperAdminClientsTable({
 
                         <DropdownMenuItem
                           className="text-red-600"
-                          onClick={() => onSuspend(client.id)}
+                          onClick={() => {
+                            setDeleteClient(client)
+                            setDeleteDialogOpen(true)
+                          }}
                         >
-                          Suspend Account
+                          Delete Account
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
+
                 </TableRow>
               ))
             ) : (
               <TableRow>
                 <TableCell colSpan={8} className="h-32">
-                  <div className="flex flex-col items-center justify-center h-full text-center">
+                  <div className="flex flex-col items-center justify-center text-center">
 
                     <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
                       <Database className="w-6 h-6 text-gray-400" />
@@ -179,6 +200,20 @@ export default function SuperAdminClientsTable({
         onSave={(updated) => {
           onEdit(updated)
           setEditClient(null)
+        }}
+      />
+
+      <ConfirmDeleteDialog
+        open={deleteDialogOpen}
+        itemName={deleteClient?.name || "this client"}
+        onClose={() => {
+          setDeleteDialogOpen(false)
+          setDeleteClient(null)
+        }}
+        onConfirm={() => {
+          if (deleteClient) {
+            onDelete(deleteClient.id)
+          }
         }}
       />
     </>

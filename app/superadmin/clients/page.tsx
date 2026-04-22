@@ -18,11 +18,13 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
+import { useDeleteClient } from "@/hooks/super-admin/client"
 
 
 export default function ClientsPage() {
   const router = useRouter()
   const [clients, setClients] = useState<Client[]>(initialClients)
+  const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
@@ -36,13 +38,21 @@ export default function ClientsPage() {
     })
   }
 
-  const handleSuspend = (id: string) => {
-    setClients((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, status: "Cancelled" } : c))
-    )
-    showAppToast({
-      title: "Account Suspended",
-      subtitle: "Account was suspended successfully",
+  const handleDelete = (id: number) => {
+    deleteClientMutation.mutate(id, {
+      onSuccess: () => {
+        setClients((prev) => prev.filter((c) => c.id !== id))
+        showAppToast({
+          title: "Client Deleted",
+          subtitle: "Client was deleted successfully",
+        })
+      },
+      onError: () => {
+        showAppToast({
+          title: "Error",
+          subtitle: "Failed to delete client",
+        })
+      },
     })
   }
 
@@ -189,7 +199,7 @@ export default function ClientsPage() {
       <SuperAdminClientsTable
         clients={clients}
         onEdit={handleEditSave}
-        onSuspend={handleSuspend}
+        onDelete={handleDelete}
         searchQuery={searchQuery}
         selectedCategory={selectedCategory}
         currentPage={currentPage}

@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const StaffUserSchema = z.object({
@@ -10,6 +9,7 @@ export const StaffUserSchema = z.object({
   updated_at: z.string(),
   username: z.string(),
   full_name: z.string(),
+  password: z.string().optional().nullable(),
   phone: z.string().nullable().or(z.string()),
   address: z.string().nullable().or(z.string()),
   email: z.string().email(),
@@ -29,10 +29,17 @@ export const StaffSchema = z.object({
 
 export type Staff = z.infer<typeof StaffSchema>;
 
-export const InviteStaffResponseSchema = z.object({
+export const StaffResponseSchema = z.object({
   status: z.string(),
   message: z.string(),
   data: StaffSchema,
 });
 
-export type InviteStaffResponse = z.infer<typeof InviteStaffResponseSchema>;
+export const StaffListResponseSchema = z.object({
+  status: z.string(),
+  message: z.string(),
+  data: z.array(StaffSchema),
+});
+
+export type StaffResponse = z.infer<typeof StaffResponseSchema>;
+export type StaffListResponse = z.infer<typeof StaffListResponseSchema>;

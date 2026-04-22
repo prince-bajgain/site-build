@@ -1,64 +1,67 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Download, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { toast } from "sonner"
-import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-modal"
-import { useDeleteStaff, useGetStaff, useInviteStaff } from "@/hooks/super-admin/staff"
-import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table"
+import { useState } from "react";
+import { Download, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
+import { InviteStaffModal } from "@/components/super-admin/staff/invite-staff-modal";
+import { StaffTable } from "@/components/super-admin/staff/super-admin-staff-table";
+
+import {
+  useDeleteStaff,
+  useGetStaff,
+} from "@/hooks/super-admin/staff";
 
 export default function StaffPage() {
-  const [openModal, setOpenModal] = useState(false)
+  const [openModal, setOpenModal] = useState(false);
 
-  const { data, } = useGetStaff()
-  const inviteStaffMutation = useInviteStaff()
-  const deleteStaffMutation = useDeleteStaff()
+  const { data: staffData } = useGetStaff();
+  const deleteStaffMutation = useDeleteStaff();
 
-  const staff = data?.results ?? data?.data ?? [] 
+  //Staff Data
+  const staff = staffData?.data ?? [];
 
+  //Export
   const exportToCSV = () => {
-    if (!staff.length) return
+    if (!staff.length) return;
 
-    const headers = ["User Name", "Email", "Role"]
+    const headers = ["User Name", "Email", "Role"];
 
     const rows = staff.map((s: any) => [
-      s.user?.full_name || "",
-      s.user?.email || "",
-      s.role || "",
-    ])
+      `"${s?.user?.full_name ?? ""}"`,
+      `"${s?.user?.email ?? ""}"`,
+      `"${s?.role ?? ""}"`,
+    ]);
 
-    const csvContent = [headers, ...rows].map(r => r.join(",")).join("\n")
+    const csvContent = [headers, ...rows]
+      .map((r) => r.join(","))
+      .join("\n");
 
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" })
-    const url = URL.createObjectURL(blob)
+    const blob = new Blob([csvContent], {
+      type: "text/csv;charset=utf-8;",
+    });
 
-    const link = document.createElement("a")
-    link.href = url
-    link.setAttribute("download", "staff.csv")
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
+    const url = URL.createObjectURL(blob);
 
-    toast.success("Staff exported successfully")
-  }
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "staff.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 
-  // CREATE 
-  const addStaff = (data: { email: string; role: string }) => {
-    inviteStaffMutation.mutate({
-      full_name: data.email.split("@")[0],
-      email: data.email,
-      role: data.role,
-    }, {
-      onSuccess: () => setOpenModal(false)
-    })
-  }
+    toast.success("Staff exported successfully");
+  };
 
-  // DELETE 
+  //Delete
   const handleDelete = (id: number) => {
-    deleteStaffMutation.mutate(id)
-  }
+    deleteStaffMutation.mutate(id, {
+      onSuccess: () => {
+        toast.success("Staff deleted successfully");
+      },
+    });
+  };
 
   return (
     <div className="space-y-5">
@@ -69,7 +72,7 @@ export default function StaffPage() {
 
         <Button
           onClick={exportToCSV}
-          className="gap-2 cursor-pointer px-5 h-10 bg-primary-6 text-white hover:bg-primary-6/90"
+          className="gap-2 px-5 h-10 cursor-pointer bg-primary-6 text-white hover:bg-primary-6/90"
         >
           <Download className="size-4" />
           Export
@@ -85,7 +88,7 @@ export default function StaffPage() {
 
           <Button
             onClick={() => setOpenModal(true)}
-            className="gap-2 cursor-pointer bg-primary-6 text-white hover:bg-primary-6/90"
+            className="gap-2 bg-primary-6 cursor-pointer text-white hover:bg-primary-6/90"
           >
             <Plus className="size-4" />
             Invite New Staff
@@ -104,10 +107,8 @@ export default function StaffPage() {
         <InviteStaffModal
           open={openModal}
           setOpen={setOpenModal}
-          onAdd={addStaff}
         />
-
       </div>
     </div>
-  )
+  );
 }

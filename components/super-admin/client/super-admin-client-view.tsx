@@ -28,13 +28,15 @@ function getInitials(name: string) {
 export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProps) {
   if (!client) return null
 
+  
+
   const fields = [
     { label: "Client ID", value: `#${client.id}` },
     { label: "Client Name", value: client.name },
-    { label: "Plan", value: client.plan },
-    { label: "Purchase Date", value: client.purchaseDate },
-    { label: "Expiry Date", value: client.expiryDate },
-    { label: "Status", value: client.status },
+    { label: "Plan", value: client.template?.name ?? "—" },
+    { label: "Purchase Date", value: client.created_at },
+    { label: "Expiry Date", value: client.expire_date },
+    { label: "Status", value: client.is_active ? "Active" : "Inactive" },
   ]
 
   return (
@@ -67,7 +69,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
                   {client.name}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  {client.phone ?? "—"}
+                  {client.phone_number ?? "—"}
                   {client.email && (
                     <>
                       <span className="mx-2">•</span>
@@ -98,7 +100,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
               Total Amount Paid
             </span>
             <span className="text-base font-medium text-white">
-              Rs {client.amount.toLocaleString()}
+              Rs {(Number(client.amount ?? 0)).toLocaleString()}
             </span>
           </div>
 
