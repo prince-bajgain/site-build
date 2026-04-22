@@ -60,6 +60,9 @@ export default function SuperAdminClientAdd() {
       password: password,
       address: address,
       location: location,
+      purchaseDate: expiryDate,
+      expiryDate: expiryDate,
+      amount: "0",
 
       user: 1,
     }

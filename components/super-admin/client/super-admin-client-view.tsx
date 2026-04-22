@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Client } from "@/schema/super-admin/client.schema"
-import { useGetClient } from "@/hooks/super-admin/client"
+
 
 interface ViewClientDialogProps {
   open: boolean
@@ -26,6 +26,15 @@ function getInitials(name: string) {
     .slice(0, 2)
 }
 
+function formatDate(dateString: string | null | undefined): string {
+  if (!dateString) return "—"
+  try {
+    return new Date(dateString).toISOString().split("T")[0]
+  } catch {
+    return "—"
+  }
+}
+
 
 export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProps) {
 
@@ -33,8 +42,8 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
     { label: "Client ID", value: `#${client?.id ?? "—"}` },
     { label: "Client Name", value: client?.name ?? "—" },
     { label: "Plan", value: client?.template?.name ?? "—" },
-    { label: "Purchase Date", value: client?.created_at ?? "—" },
-    { label: "Expiry Date", value: client?.expire_date ?? "—" },
+    { label: "Purchase Date", value: formatDate(client?.purchaseDate) },
+    { label: "Expiry Date", value: formatDate(client?.expiryDate) },
     { label: "Status", value: client?.is_active ? "Active" : "Inactive" },
   ]
 
