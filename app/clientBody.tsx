@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
-import { getCurrentUserInfo } from "@/services/auth/current-user.api";
+import {  getCurrentUserInfo, getCurrentOrganization } from "@/services/auth/current-user.api";
 import { logout, setUser } from "@/store/slices/auth.slice";
 
 export default function ClientBody({
@@ -34,7 +34,7 @@ export default function ClientBody({
       if (!accessToken || user) return;
 
       try {
-        const profileResponse = await getCurrentUserInfo();
+        const profileResponse = await getCurrentOrganization();
         const currentUser = profileResponse?.data?.user ?? null;
 
         if (!mounted) return;

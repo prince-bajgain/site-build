@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
 import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
-import { getCurrentUserInfo } from "@/services/auth/current-user.api";
+import { getCurrentOrganization, getCurrentUserInfo } from "@/services/auth/current-user.api";
 
 type AuthRoutePayload = {
   user_data?: {
@@ -36,7 +36,7 @@ export const useGoogleLogin = () => {
     let role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
 
     try {
-      const profileResponse = await getCurrentUserInfo();
+      const profileResponse = await getCurrentOrganization();
       role = (profileResponse?.data?.user?.user_type || role).toLowerCase();
       if (profileResponse?.data?.user) {
         dispatch(setUser(profileResponse.data.user));

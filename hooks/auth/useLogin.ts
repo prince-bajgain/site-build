@@ -4,7 +4,7 @@ import { LoginSchema } from "@/schema/auth/login.schema";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
-import { getCurrentUserInfo } from "@/services/auth/current-user.api";
+import { getCurrentOrganization } from "@/services/auth/current-user.api";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 
 const getErrorMessage = (error: unknown) => {
@@ -29,7 +29,7 @@ export const useLogin = () => {
 
       let role: string | undefined = result?.user_data?.user_type?.toLowerCase();
       try {
-        const profileResponse = await getCurrentUserInfo();
+        const profileResponse = await getCurrentOrganization();
         role = profileResponse?.data?.user?.user_type?.toLowerCase() || role;
         if (profileResponse?.data?.user) {
           dispatch(setUser(profileResponse.data.user));
