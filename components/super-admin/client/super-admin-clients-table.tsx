@@ -102,29 +102,24 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.template?.name ?? "—"}
+                    {client.plan ?? "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.purchaseDate
-                      ? new Date(client.purchaseDate).toISOString().split("T")[0]
-                      : "—"}
+                    {client.purchaseDate || "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.expiryDate
-                      ? new Date(client.expiryDate).toISOString().split("T")[0]
-                      : "—"}
+                    {client.expiryDate || "—"}
                   </TableCell>
 
                   <TableCell className="text-right font-medium">
-                    Rs {client.amount.toLocaleString()}
+                    Rs {Number(client.amount ?? 0).toLocaleString()}
                   </TableCell>
 
                   <TableCell className="text-center">
                     <StatusBadge status={client.is_active ? "active" : "inactive"} />
                   </TableCell>
-
                   <TableCell className="text-center">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
