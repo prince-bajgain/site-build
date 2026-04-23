@@ -74,7 +74,7 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
             <div className="flex items-center gap-4">
               <div className="px-3 mt-4">
                 <p className="text-sm font-semibold text-gray-900">
-                  {client?.name ?? "—"}
+                  {client?.full_name ?? "—"}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
                   {client?.phone_number ?? "—"}

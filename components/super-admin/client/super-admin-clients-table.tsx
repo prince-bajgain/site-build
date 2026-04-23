@@ -102,7 +102,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.plan ?? "—"}
+                    {client.planning || "—"}
                   </TableCell>
 
                   <TableCell className="text-center">

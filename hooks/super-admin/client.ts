@@ -24,7 +24,7 @@ export const useGetClient = () => {
                 address: item.address ?? "",
                 frontend_domain: item.frontend_domain ?? "",
                 name: item.name,
-                plan: item.template?.name ?? "N/A",
+                planning: `${item.planning || item.template?.name}` || "N/A",
                 purchaseDate: item.created_at
                     ? item.created_at.split("T")[0]
                     : "",

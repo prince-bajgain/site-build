@@ -42,7 +42,8 @@ export function EditClientDialog({
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState("")
-  const [renewAmount, setRenewAmount] = useState("")
+  const [amount, setAmount] = useState("")
+  const [planning, setPlanning] = useState("")
 
   const { mutate: updateClient } = useUpdateClient()
 
@@ -55,7 +56,8 @@ export function EditClientDialog({
       setEmail(client.email ?? "")
       setAddress(client.address ?? "")
       setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
-      setRenewAmount(String(client.amount ?? 0))
+      setAmount(String(client.amount ?? 0))
+      setPlanning(client.planning ?? "")
     }
   }, [client])
 
@@ -73,7 +75,8 @@ export function EditClientDialog({
           email,
           address,
           expire_date: expiryDate,
-          amount: String(renewAmount || "0"),
+          amount: Number(amount),
+          planning,
         },
       },
       {
@@ -200,18 +203,29 @@ export function EditClientDialog({
 
             {/* Amount */}
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Renew Amount</Label>
+              <Label className="text-sm font-medium text-gray-700">Amount</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">
                   Rs
                 </span>
                 <Input
                   type="number"
-                  value={renewAmount}
-                  onChange={(e) => setRenewAmount(e.target.value)}
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
                   className="h-10 pl-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
                 />
               </div>
+            </div>
+
+            {/* Planning */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">Planning</Label>
+              <Input
+                value={planning}
+                onChange={(e) => setPlanning(e.target.value)}
+                className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+                placeholder="Enter planning"
+              />
             </div>
           </div>
         </div>

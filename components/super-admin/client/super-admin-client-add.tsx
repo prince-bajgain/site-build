@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin } from "lucide-react"
+import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, Currency, DollarSignIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -38,6 +38,8 @@ export default function SuperAdminClientAdd() {
   const [password, setPassword] = useState("")
   const [address, setAddress] = useState("")
   const [location, setLocation] = useState("")
+  const [amount, setAmount] = useState("")
+  const [planning, setPlanning] = useState("")
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -52,6 +54,8 @@ export default function SuperAdminClientAdd() {
       is_active: true,
       has_complete_info: false,
       logo: null,
+      amount: Number(amount),
+      planning: planning,
 
 
       full_name: fullName,
@@ -62,8 +66,6 @@ export default function SuperAdminClientAdd() {
       location: location,
       purchaseDate: expiryDate,
       expiryDate: expiryDate,
-      amount: "0",
-
       user: 1,
     }
 
@@ -167,6 +169,38 @@ export default function SuperAdminClientAdd() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          {/* Amount */}
+          <div className="space-y-1.5">
+            <Label>Amount</Label>
+            <div className="relative">
+              <DollarSignIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input
+                type="number"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                placeholder="Enter amount"
+                className="pl-10 h-11 bg-gray-50/30 border-gray-200"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Planning */}
+          <div className="space-y-1.5">
+            <Label>Planning</Label>
+            <div className="relative">
+              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <Input
+                type="text"
+                value={planning}
+                onChange={(e) => setPlanning(e.target.value)}
+                placeholder="Enter planning"
+                className="pl-10 h-11 bg-gray-50/30 border-gray-200"
+                required
+              />
+            </div>
           </div>
         </div>
 
