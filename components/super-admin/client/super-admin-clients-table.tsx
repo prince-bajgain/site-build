@@ -98,7 +98,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-left font-medium">
-                    {client.name}
+                    {client.full_name}
                   </TableCell>
 
                   <TableCell className="text-center">
