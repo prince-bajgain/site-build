@@ -51,7 +51,7 @@ export function EditClientDialog({
     if (client) {
       setName(client.name ?? "")
       setFullName(client.full_name ?? "")
-      setStatus(client.status ?? "inactive")
+      setStatus(client.is_active ? "active" : "inactive")
       setPhone(client.phone_number ?? "")
       setEmail(client.email ?? "")
       setAddress(client.address ?? "")
@@ -70,7 +70,7 @@ export function EditClientDialog({
         payload: {
           name,
           full_name: fullName,
-          is_active: status === "active",
+          is_active: status === "active" ? true : false,
           phone_number: phone,
           email,
           address,

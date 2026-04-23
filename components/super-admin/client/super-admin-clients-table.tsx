@@ -118,7 +118,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    <StatusBadge status={client.is_active ? "active" : "inactive"} />
+                    <StatusBadge status={client.is_active ? "inactive" : "active"} />
                   </TableCell>
                   <TableCell className="text-center">
                     <DropdownMenu>
