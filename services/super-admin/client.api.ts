@@ -20,7 +20,7 @@ export const updateClient = async (
   payload: Partial<ClientCreatePayload>
 ) => {
   const res = await apiClient.patch(
-    `/api/v1/customer/client/${id}/`,
+    `/api/v1/customer/client/${id}/update-organization-info/`,
     payload
   );
   return ClientResponseSchema.parse(res.data);
