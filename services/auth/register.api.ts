@@ -6,6 +6,6 @@ import API_ENDPOINTS from "@/services/api.config";
 export const registerApi = async (
   data: RegisterFormValues
 ): Promise<RegisterResponse> => {
-  const response = await axios.post(API_ENDPOINTS.AUTH.REGISTER, data);
+  const response = await axios.post(API_ENDPOINTS.AUTH.LOGIN, data);
   return response.data;
 };

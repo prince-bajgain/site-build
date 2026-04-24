@@ -1,6 +1,7 @@
 import axios, { AxiosInstance } from "axios";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { setupAxiosInterceptors } from "@/services/axios-interceptor";
+import { getResolvedBackendOrigin } from "@/lib/backend-url";
 import {
   getAccessToken,
   getRefreshToken,
@@ -15,6 +16,11 @@ const apiClient: AxiosInstance = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+apiClient.interceptors.request.use(async (config) => {
+  config.baseURL = await getResolvedBackendOrigin();
+  return config;
 });
 
 setupAxiosInterceptors(apiClient);

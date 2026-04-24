@@ -4,8 +4,9 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
-import {  getCurrentUserInfo, getCurrentOrganization } from "@/services/auth/current-user.api";
+import { getCurrentOrganization } from "@/services/auth/current-user.api";
 import { logout, setUser } from "@/store/slices/auth.slice";
+import { isLocalFrontendHost } from "@/lib/frontend-url";
 
 export default function ClientBody({
   children,
@@ -16,6 +17,7 @@ export default function ClientBody({
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.auth);
+  const isAuthHost = isLocalFrontendHost();
 
   useEffect(() => {
     document.body.className = "antialiased";
@@ -25,7 +27,8 @@ export default function ClientBody({
     }
   }, []);
 
-  const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
+  const isAuthEntryPage =
+    pathname === "/" || pathname === "/login" || pathname === "/register";
 
   useEffect(() => {
     let mounted = true;
@@ -63,7 +66,7 @@ export default function ClientBody({
     //   router.push(`/login?returnUrl=${returnUrl}`);
     // }
 
-    if (accessToken && user) {
+    if (accessToken && user && isAuthHost) {
       const userRole = user.user_type?.toLowerCase();
       if ([UserRole.ADMIN].includes(userRole as UserRole)) {
         if (isAuthEntryPage && !pathname.startsWith("/superadmin/dashboard")) {
@@ -75,7 +78,7 @@ export default function ClientBody({
         }
       }
     }
-  }, [pathname, accessToken, router, isAuthEntryPage, user]);
+  }, [pathname, accessToken, router, isAuthEntryPage, user, isAuthHost]);
 
   // if (!accessToken && !isPublic) {
   //   return null;
