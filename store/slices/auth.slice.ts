@@ -1,17 +1,38 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, type PayloadAction } from "@reduxjs/toolkit";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { loginApi } from "@/services/auth/login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
 import {
-  setAccessToken,
-  setRefreshToken,
   clearTokens,
   getAccessToken,
   getRefreshToken,
+  setAccessToken,
+  setRefreshToken,
 } from "@/services/token-storage";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 import type { RefreshTokenSchemaType } from "@/schema/auth/refresh-token.schema";
 import type { AuthState } from "@/types/auth/auth-state.types";
+import type { User } from "@/types/auth/user.types";
+
+const getErrorPayload = (error: unknown) => {
+  const typedError = error as {
+    response?: { data?: unknown };
+    message?: unknown;
+  };
+
+  return typedError?.response?.data ?? typedError?.message ?? "Unexpected error";
+};
+
+const getErrorMessage = (payload: unknown, fallback: string) => {
+  if (typeof payload === "string") return payload;
+  if (payload && typeof payload === "object") {
+    const typedPayload = payload as { error?: unknown; message?: unknown };
+    if (typeof typedPayload.error === "string") return typedPayload.error;
+    if (typeof typedPayload.message === "string") return typedPayload.message;
+  }
+
+  return fallback;
+};
 
 const initialState: AuthState = {
   user: null,
@@ -26,8 +47,8 @@ export const loginUser = createAsyncThunk(
   async (payload: LoginFormValues, { rejectWithValue }) => {
     try {
       return await loginApi(payload);
-    } catch (err: any) {
-      const messageFromServer = err?.response?.data ?? err?.message ?? "Login failed";
+    } catch (err: unknown) {
+      const messageFromServer = getErrorPayload(err) ?? "Login failed";
       return rejectWithValue(typeof messageFromServer === "string" ? { message: messageFromServer } : messageFromServer);
     }
   }
@@ -39,8 +60,8 @@ export const loginWithGoogle = createAsyncThunk(
     try {
       const normalized = await googleLoginApi(token);
       return normalized;
-    } catch (err: any) {
-      const messageFromServer = err?.response?.data ?? err?.message ?? "Google login failed";
+    } catch (err: unknown) {
+      const messageFromServer = getErrorPayload(err) ?? "Google login failed";
       return rejectWithValue(typeof messageFromServer === "string" ? { message: messageFromServer } : messageFromServer);
     }
   }
@@ -52,8 +73,8 @@ export const refreshToken = createAsyncThunk(
     try {
       const res = await refreshAccessToken(payload);
       return res;
-    } catch (err: any) {
-      return rejectWithValue(err.response?.data || "Token refresh failed");
+    } catch (err: unknown) {
+      return rejectWithValue(getErrorPayload(err) || "Token refresh failed");
     }
   }
 );
@@ -62,6 +83,9 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    setUser: (state, action: PayloadAction<User | null>) => {
+      state.user = action.payload;
+    },
     logout: (state) => {
       state.user = null;
       state.accessToken = "";
@@ -83,16 +107,12 @@ const authSlice = createSlice({
         state.user = action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
-        // Persist tokens to localStorage
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
       })
-      .addCase(loginUser.rejected, (state, action: any) => {
+      .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
-        state.error =
-          typeof action.payload === "string"
-            ? action.payload
-            : action.payload?.error || action.payload?.message || "Login failed";
+        state.error = getErrorMessage(action.payload, "Login failed");
       });
 
     builder
@@ -105,13 +125,12 @@ const authSlice = createSlice({
         state.user = action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
-        // Persist tokens to localStorage
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
       })
-      .addCase(loginWithGoogle.rejected, (state, action: any) => {
+      .addCase(loginWithGoogle.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload?.message || "Google login failed";
+        state.error = getErrorMessage(action.payload, "Google login failed");
       });
 
     builder
@@ -122,24 +141,24 @@ const authSlice = createSlice({
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.loading = false;
         state.accessToken = action.payload.access;
-        if (action.payload.refresh) {
-          state.refreshToken = action.payload.refresh;
-        }
-        // Persist updated tokens to localStorage
         setAccessToken(action.payload.access);
         if (action.payload.refresh) {
+          state.refreshToken = action.payload.refresh;
           setRefreshToken(action.payload.refresh);
         }
       })
-      .addCase(refreshToken.rejected, (state, action: any) => {
+      .addCase(refreshToken.rejected, (state, action) => {
         state.loading = false;
         state.user = null;
         state.accessToken = "";
         state.refreshToken = "";
-        state.error = action.payload?.message || "Token refresh failed";
+        state.error = getErrorMessage(action.payload, "Token refresh failed");
+        clearTokens();
       });
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, setUser } = authSlice.actions;
 export default authSlice.reducer;
+
+

@@ -46,7 +46,7 @@ export const ROOMS_SECTIONS: Section[] = [
 
 
 export const RESTAURANT_SECTIONS: Section[] = [
-  { id: '1', name: 'Home', type: 'home' },
+  { id: '1', name: 'Header', type: 'header' },
   { id: '2', name: 'Our Menu', type: 'menu' },
   { id: '5', name: 'Contact Us', type: 'contact' },
 ];

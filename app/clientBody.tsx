@@ -2,8 +2,10 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useAppSelector } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
+import {  getCurrentUserInfo, getCurrentOrganization } from "@/services/auth/current-user.api";
+import { logout, setUser } from "@/store/slices/auth.slice";
 
 export default function ClientBody({
   children,
@@ -12,13 +14,48 @@ export default function ClientBody({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
     document.body.className = "antialiased";
+
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("persist:auth");
+    }
   }, []);
 
   const isAuthEntryPage = pathname === "/" || pathname === "/login" || pathname === "/register";
+
+  useEffect(() => {
+    let mounted = true;
+
+    const hydrateUser = async () => {
+      if (!accessToken || user) return;
+
+      try {
+        const profileResponse = await getCurrentOrganization();
+        const currentUser = profileResponse?.data?.user ?? null;
+
+        if (!mounted) return;
+        if (currentUser) {
+          dispatch(setUser(currentUser));
+          return;
+        }
+
+        dispatch(logout());
+      } catch {
+        if (!mounted) return;
+        dispatch(logout());
+      }
+    };
+
+    hydrateUser();
+
+    return () => {
+      mounted = false;
+    };
+  }, [accessToken, dispatch, user]);
 
   useEffect(() => {
     // if (!accessToken && !isPublic) {
@@ -34,7 +71,7 @@ export default function ClientBody({
         }
       } else if (userRole === UserRole.ORG || userRole === UserRole.STAFF) {
         if (isAuthEntryPage && !pathname.startsWith("/dashboard")) {
-          router.replace("/hotel-setup");
+          router.replace("/dashboard");
         }
       }
     }
