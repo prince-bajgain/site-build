@@ -59,11 +59,11 @@ export default function ClientsPage() {
   const handleExport = () => {
     const filtered = clients.filter((client) => {
       const matchesSearch =
-        client.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        client.id === parseInt(searchQuery) ||
         client.name.toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesCategory =
-        selectedCategory === "All" || client.plan === selectedCategory
+        selectedCategory === "All" || client. === selectedCategory
 
       return matchesSearch && matchesCategory
     })

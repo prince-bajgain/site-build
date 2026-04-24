@@ -7,12 +7,22 @@ import {
 } from "@/services/super-admin/client.api";
 import { ClientCreatePayload } from "@/schema/super-admin/client.schema";
 
+export type ClientListItem = {
+    id: number;
+    name: string;
+    plan: string;
+    purchaseDate: string;
+    expiryDate: string;
+    amount: number;
+    status: "Live" | "Expired";
+};
+
 //GET CLIENT
 export const useGetClient = () => {
     return useQuery({
         queryKey: ["client"],
         queryFn: getClient,
-        select: (res) => {
+        select: (res): ClientListItem[] => {
             const api = res?.data
             if (!api?.data) return []
 
@@ -22,8 +32,8 @@ export const useGetClient = () => {
                 plan: item.template?.name ?? "N/A",
                 purchaseDate: item.created_at,
                 expiryDate: item.expire_date,
-                amount: 0,
-                status: item.is_active ? "active" : "inactive",
+                amount: Number(item.amount ?? 0),
+                status: item.is_active ? "Live" : "Expired",
             }))
         },
     })
