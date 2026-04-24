@@ -18,13 +18,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Client } from "@/schema/super-admin/client.schema"
+import { ClientListItem } from "@/hooks/super-admin/client"
 
 interface EditClientDialogProps {
   open: boolean
-  client: Client | null
+  client: ClientListItem | null
   onClose: () => void
-  onSave: (updated: Client) => void
+  onSave: (updated: ClientListItem) => void
 }
 
 const STATUS_OPTIONS = ["Live", "Pending", "Cancelled", "Expired"]
@@ -44,8 +44,8 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
     if (client) {
       setName(client.name)
       setStatus(client.status)
-      setPhone(client.phone ?? "")
-      setEmail(client.email ?? "")
+      setPhone("")
+      setEmail("")
       setPurchaseDate(client.purchaseDate)
       setExpiryDate(client.expiryDate)
       setPlan(client.plan)
@@ -58,12 +58,10 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
     onSave({
       ...client,
       name,
-      status: status as Client["status"],
-      phone,
-      email,
+      status: status as ClientListItem["status"],
       purchaseDate,
       expiryDate,
-      plan: plan as Client["plan"],
+      plan,
       amount: Number(renewAmount) || client.amount,
     })
     onClose()

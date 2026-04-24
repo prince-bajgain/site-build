@@ -4,8 +4,6 @@
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
 import { showAppToast } from "@/components/common/toaster"
-import { clients as initialClients } from "@/lib/super-admin/client.data"
-import { Client } from "@/schema/super-admin/client.schema"
 import { Search, Download, Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -18,20 +16,19 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
-import { useDeleteClient } from "@/hooks/super-admin/client"
+import { ClientListItem, useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 
 
 export default function ClientsPage() {
   const router = useRouter()
-  const [clients, setClients] = useState<Client[]>(initialClients)
+  const { data: clients = [] } = useGetClient()
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [currentPage, setCurrentPage] = useState(1)
 
-  const handleEditSave = (updated: Client) => {
-    setClients((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
+  const handleEditSave = (_updated: ClientListItem) => {
     showAppToast({
       title: "Client Updated",
       subtitle: "Client was updated successfully",
@@ -41,7 +38,6 @@ export default function ClientsPage() {
   const handleDelete = (id: number) => {
     deleteClientMutation.mutate(id, {
       onSuccess: () => {
-        setClients((prev) => prev.filter((c) => c.id !== id))
         showAppToast({
           title: "Client Deleted",
           subtitle: "Client was deleted successfully",
@@ -63,7 +59,7 @@ export default function ClientsPage() {
         client.name.toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesCategory =
-        selectedCategory === "All" || client. === selectedCategory
+        selectedCategory === "All" || client.plan === selectedCategory
 
       return matchesSearch && matchesCategory
     })

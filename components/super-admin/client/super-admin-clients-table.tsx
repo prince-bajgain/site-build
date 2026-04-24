@@ -24,10 +24,11 @@ import Pagination from "@/components/common/pagination"
 import { useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
-import { useGetClient } from "@/hooks/super-admin/client"
+import { ClientListItem } from "@/hooks/super-admin/client"
 
 interface Props {
-  onEdit: (updated: any) => void
+  clients: ClientListItem[]
+  onEdit: (updated: ClientListItem) => void
   onDelete: (id: number) => void
 
   searchQuery: string
@@ -37,6 +38,7 @@ interface Props {
 }
 
 export default function SuperAdminClientsTable({
+  clients,
   onEdit,
   onDelete,
   searchQuery,
@@ -44,17 +46,14 @@ export default function SuperAdminClientsTable({
   currentPage,
   setCurrentPage,
 }: Props) {
-  const [viewClient, setViewClient] = useState<any | null>(null)
-  const [editClient, setEditClient] = useState<any | null>(null)
-  const [deleteClient, setDeleteClient] = useState<any | null>(null)
+  const [viewClient, setViewClient] = useState<ClientListItem | null>(null)
+  const [editClient, setEditClient] = useState<ClientListItem | null>(null)
+  const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-
-  const { data: clients = [] } = useGetClient()
-  console.log("clients", clients)
 
   const itemsPerPage = 10
 
-  const filteredClients = clients.filter((client: any) => {
+  const filteredClients = clients.filter((client) => {
     const matchesSearch =
       client?.id?.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
       client?.name?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -91,7 +90,7 @@ export default function SuperAdminClientsTable({
 
           <TableBody>
             {paginatedClients.length > 0 ? (
-              paginatedClients.map((client: any) => (
+              paginatedClients.map((client) => (
                 <TableRow key={client.id} className="hover:bg-gray-50">
 
                   <TableCell className="text-center">
