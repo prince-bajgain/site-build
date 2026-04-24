@@ -39,6 +39,12 @@ export default function SuperAdminClientAdd() {
   const [address, setAddress] = useState("")
   const [location, setLocation] = useState("")
 
+  const buildSchemaName = (value: string) =>
+    value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "")
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -46,7 +52,8 @@ export default function SuperAdminClientAdd() {
 
     const payload = {
       name: clientName,
-      schema_name: frontendDomain,
+      schema_name: buildSchemaName(clientName),
+      frontend_domain: frontendDomain,
       expire_date: expiryDate,
       template: Number(selectedTemplate),
       is_active: true,
