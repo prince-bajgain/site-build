@@ -33,6 +33,7 @@ export const useGetClient = () => {
                     : "",
                 expire_date: item.expire_date ?? "",
                 amount: item.amount ?? "0",
+                is_active: item.user.is_active ?? "",
                 status: item.is_active ? "active" : "inactive",
             }))
         }
