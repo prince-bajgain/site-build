@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import TemplateOneLandingPage from "./(templateone)/landingpageone/page";
 import TemplateTwoLandingPage from "./(templatetwo)/landingpagetwo/page";
 import { LOCAL_HOSTS } from "@/constants/local-hosts";
+import API_ENDPOINTS from "@/services/api.config";
 
 const TEMPLATE_COMPONENTS: Record<number, typeof TemplateOneLandingPage> = {
   27: TemplateOneLandingPage,
@@ -29,12 +30,13 @@ const getHostname = (host: string) => {
 
 const getTemplateIdForHost = async (host: string, protocol: string) => {
   try {
-    const response = await fetch(
-      `${protocol}://${host}/api/v1/customer/client/get-current-organization/`,
-      {
-        cache: "no-store",
-      }
-    );
+    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+      cache: "no-store",
+      headers: {
+        "X-Frontend-Origin": `${protocol}://${host}`,
+        "X-Frontend-Host": host,
+      },
+    });
 
     if (!response.ok) return null;
 

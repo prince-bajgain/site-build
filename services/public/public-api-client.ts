@@ -1,4 +1,5 @@
 import axios, { AxiosHeaders, type AxiosInstance } from "axios";
+import { getResolvedBackendOrigin } from "@/lib/backend-url";
 
 const getFrontendOrigin = () => {
   if (typeof window !== "undefined") {
@@ -16,9 +17,14 @@ const publicApiClient: AxiosInstance = axios.create({
   },
 });
 
-publicApiClient.interceptors.request.use((config) => {
+publicApiClient.interceptors.request.use(async (config) => {
   const frontendOrigin = getFrontendOrigin();
   const frontendHost = new URL(frontendOrigin).host;
+  const resolvedOrigin = await getResolvedBackendOrigin();
+
+  if (!config.url || !/^https?:\/\//i.test(config.url)) {
+    config.baseURL = `${resolvedOrigin}/api`;
+  }
 
   if (!config.headers) config.headers = new AxiosHeaders();
   else if (!(config.headers instanceof AxiosHeaders)) {
