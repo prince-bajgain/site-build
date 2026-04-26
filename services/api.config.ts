@@ -10,7 +10,7 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: `${API_BASE_URL}/api/v1/user/auth/login/`,
     ISSUE_PASSWORD_RESET: `${API_BASE_URL}/api/v1/user/auth/reset-password-link/`,
-    RESET_PASSWORD: `${API_BASE_URL}/auth/reset-password/`,
+    RESET_PASSWORD: `${API_BASE_URL}/api/v1/user/auth/reset-password/`,
     CHANGE_PASSWORD: `${API_BASE_URL}/api/v1/user/auth/change-password/`,
     VERIFY_OTP: `${API_BASE_URL}/auth/verify-otp/`,
     VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,

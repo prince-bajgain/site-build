@@ -7,12 +7,9 @@ export const resetPassword = async (
   data: ResetPasswordPayloadType,
   token: string
 ): Promise<ResetPasswordResponse> => {
-  const url = `${API_ENDPOINTS.AUTH.RESET_PASSWORD}?token=${encodeURIComponent(token)}`;
-
-  const response = await apiClient.post(url, data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+  const response = await apiClient.post(API_ENDPOINTS.AUTH.RESET_PASSWORD, {
+    token,
+    ...data,
   });
   return response.data;
 };

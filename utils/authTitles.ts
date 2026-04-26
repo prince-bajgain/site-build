@@ -1,6 +1,6 @@
 export const AuthTitles = {
   login: {
-    title: "Welcome to YouthIT",
+    title: "Welcome to Sajilo Webs👋",
     subtitle: "Login or Sign up to manage your hotel.",
     buttonValue: "Continue",
   },
