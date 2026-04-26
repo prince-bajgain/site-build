@@ -127,7 +127,7 @@ const ChangePasswordForm = () => {
             <button
                 type="submit"
                 disabled={loading}
-                className="mb-4 w-full bg-secondary-4 py-3 font-semibold text-white transition-all hover:bg-secondary-5 disabled:cursor-not-allowed disabled:opacity-70 active:scale-[0.98]"
+                className="mb-4 w-full bg-primary-7 py-3 font-semibold text-white transition-all hover:bg-primary-8 cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 active:scale-[0.98]"
             >
                 {loading ? "Changing password..." : changePasswordData.buttonValue}
             </button>
