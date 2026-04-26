@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff } from "lucide-react";
 import { GoogleLoginButton } from "./google-button";
 import { LoginSchema, LoginFormValues } from "@/schema/auth/login.schema";
 import { AuthTitles } from "@/utils/authTitles";
@@ -12,6 +13,7 @@ import { useLogin } from "@/hooks/auth/useLogin";
 const LoginForm = () => {
     const { handleLogin, loading } = useLogin();
     const [error, setError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
     const {
         register,
@@ -73,12 +75,22 @@ const LoginForm = () => {
                 <label className="mb-2 block text-sm font-medium text-neutral-9">
                     Password
                 </label>
-                <input
-                    {...register("password")}
-                    type="password"
-                    placeholder="Enter your password"
-                    className={`w-full border ${errors.password ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
-                />
+                <div className="relative">
+                    <input
+                        {...register("password")}
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Enter your password"
+                        className={`w-full border ${errors.password ? 'border-danger-6' : 'border-borderfield'} bg-inputfield px-4 py-3 pr-12 text-base text-neutral-10 placeholder:text-neutral-6 focus:outline-none focus:ring-1 focus:ring-neutral-10 transition-colors`}
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-7 transition-colors hover:text-neutral-10"
+                    >
+                        {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                    </button>
+                </div>
                 {errors.password && (
                     <p className="mt-1 text-xs text-danger-7">{errors.password.message}</p>
                 )}
