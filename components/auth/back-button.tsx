@@ -1,15 +1,21 @@
 "use client";
 
 import { ChevronLeft } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch } from '@/store/hooks';
 import { logout } from '@/store/slices/auth.slice';
 
 export default function BackButton() {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useAppDispatch();
 
   const handleBack = () => {
+    if (pathname === "/reset-password") {
+      router.replace("/login");
+      return;
+    }
+
     router.back();
     dispatch(logout());
   };
