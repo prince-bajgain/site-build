@@ -1,7 +1,7 @@
 "use client"
 
 import { Bell, User, Settings, Lock, LogOut } from "lucide-react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
 import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal"
+import { useAppDispatch } from "@/store/hooks"
+import { logout } from "@/store/slices/auth.slice"
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -54,9 +56,16 @@ function getHeaderTitle(pathname: string) {
 
 export default function SuperAdminHeader() {
   const pathname = usePathname()
+  const router = useRouter()
+  const dispatch = useAppDispatch()
   const [profileOpen, setProfileOpen] = useState(false)
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false)
   // const headerTitle = getHeaderTitle(pathname)
+
+  const handleLogout = () => {
+    dispatch(logout())
+    router.replace("/login")
+  }
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-border bg-background px-4 sm:px-6">
@@ -114,6 +123,7 @@ export default function SuperAdminHeader() {
               className="flex items-center gap-2 cursor-pointer 
              bg-red-500 text-white 
              hover:bg-red-500 focus:bg-red-500 rounded-sm"
+              onClick={handleLogout}
             >
               <LogOut className="w-4 h-4" />
               Logout
