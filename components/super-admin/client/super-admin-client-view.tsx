@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Client } from "@/schema/super-admin/client.schema"
+import { ClientListItem } from "@/hooks/super-admin/client"
 
 
 interface ViewClientDialogProps {
@@ -49,7 +49,7 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] p-0 gap-0 rounded-sm overflow-hidden shadow-xl [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-125 p-0 gap-0 rounded-sm overflow-hidden shadow-xl [&>button:last-child]:hidden">
 
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-5 py-3 border-b border-gray-100">

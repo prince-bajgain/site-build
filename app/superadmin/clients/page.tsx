@@ -4,7 +4,6 @@
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
 import { showAppToast } from "@/components/common/toaster"
-import { Client } from "@/schema/super-admin/client.schema"
 import { Search, Download, Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -17,14 +16,14 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
-import { useDeleteClient } from "@/hooks/super-admin/client"
+import { ClientListItem, useDeleteClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 
 
 export default function ClientsPage() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
-  const [clients, setClients] = useState<Client[]>([])
+  const [clients, setClients] = useState<ClientListItem[]>([])
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -197,6 +196,7 @@ export default function ClientsPage() {
 
       {/* TABLE */}
       <SuperAdminClientsTable
+        clients={clients}
         onEdit={handleEditSave}
         onDelete={handleDelete}
         searchQuery={searchQuery}

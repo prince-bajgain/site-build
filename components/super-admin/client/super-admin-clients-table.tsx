@@ -21,10 +21,11 @@ import {
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
-import { useEffect, useState } from "react"
+import {  useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
 import { ClientListItem } from "@/hooks/super-admin/client"
+import { useGetClient } from "@/hooks/super-admin/client"
 
 interface Props {
   clients: ClientListItem[]
@@ -38,7 +39,6 @@ interface Props {
 }
 
 export default function SuperAdminClientsTable({
-  clients,
   onEdit,
   onDelete,
   searchQuery,

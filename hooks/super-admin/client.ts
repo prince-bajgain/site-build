@@ -8,13 +8,23 @@ import {
 import { ClientCreatePayload } from "@/schema/super-admin/client.schema";
 
 export type ClientListItem = {
+    full_name: string;
+    phone_number?: string;
+    email?: string;
+    address?: string;
+    frontend_domain?: string;
+    planning: string;
+    template: any;
+    created_at: any;
+    expire_date: any;
+    is_active: any;
     id: number;
     name: string;
     plan: string;
     purchaseDate: string;
     expiryDate: string;
     amount: number;
-    status: "Live" | "Expired";
+    status: "active" | "inactive";
 };
 
 //GET CLIENT
