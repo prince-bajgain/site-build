@@ -21,7 +21,7 @@ import {
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
 import { ClientListItem } from "@/hooks/super-admin/client"
@@ -50,6 +50,8 @@ export default function SuperAdminClientsTable({
   const [editClient, setEditClient] = useState<ClientListItem | null>(null)
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+
+  const { data: clients = [] } = useGetClient()
 
   const itemsPerPage = 10
 
@@ -98,31 +100,28 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-left font-medium">
-                    {client.name}
+                    {client.full_name}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.plan}
+                    {client.planning || "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.purchaseDate
-                      ? new Date(client.purchaseDate).toISOString().split("T")[0]
-                      : "—"}
+                    {client.purchaseDate || "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.expiryDate}
+                    {client.expiryDate || "—"}
                   </TableCell>
 
                   <TableCell className="text-right font-medium">
-                    Rs {client.amount.toLocaleString()}
+                    Rs {Number(client.amount ?? 0).toLocaleString()}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    <StatusBadge status={client.status} />
+                    <StatusBadge status={client.is_active ? "active" : "inactive"} />
                   </TableCell>
-
                   <TableCell className="text-center">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -157,7 +156,7 @@ export default function SuperAdminClientsTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={8} className="h-32">
+                <TableCell colSpan={8} className="h-50">
                   <div className="flex flex-col items-center justify-center text-center">
 
                     <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
@@ -176,7 +175,7 @@ export default function SuperAdminClientsTable({
         </Table>
 
         {/* Pagination */}
-        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+        <div className="mt-4 p-4 border-t border-gray-200 flex items-center justify-center">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

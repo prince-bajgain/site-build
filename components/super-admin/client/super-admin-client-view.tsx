@@ -8,7 +8,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { ClientListItem } from "@/hooks/super-admin/client"
+import { Client } from "@/schema/super-admin/client.schema"
+
 
 interface ViewClientDialogProps {
   open: boolean
@@ -25,16 +26,25 @@ function getInitials(name: string) {
     .slice(0, 2)
 }
 
-export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProps) {
-  if (!client) return null
+function formatDate(dateString: string | null | undefined): string {
+  if (!dateString) return "—"
+  try {
+    return new Date(dateString).toISOString().split("T")[0]
+  } catch {
+    return "—"
+  }
+}
+
+
+export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProps) {
 
   const fields = [
-    { label: "Client ID", value: `#${client.id}` },
-    { label: "Client Name", value: client.name },
-    { label: "Plan", value: client.plan },
-    { label: "Purchase Date", value: client.purchaseDate },
-    { label: "Expiry Date", value: client.expiryDate },
-    { label: "Status", value: client.status },
+    { label: "Client ID", value: `#${client?.id ?? "—"}` },
+    { label: "Client Name", value: client?.name ?? "—" },
+    { label: "Plan", value: client?.template?.name ?? "—" },
+    { label: "Purchase Date", value: formatDate(client?.purchaseDate) },
+    { label: "Expiry Date", value: formatDate(client?.expiryDate) },
+    { label: "Status", value: client?.is_active ? "Active" : "Inactive" },
   ]
 
   return (
@@ -64,13 +74,20 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
             <div className="flex items-center gap-4">
               <div className="px-3 mt-4">
                 <p className="text-sm font-semibold text-gray-900">
-                  {client.name}
+                  {client?.full_name ?? "—"}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  —
+                  {client?.phone_number ?? "—"}
+                  {client?.email && (
+                    <>
+                      <span className="mx-2">•</span>
+                      {client.email}
+                    </>
+                  )}
                 </p>
               </div>
             </div>
+
             {/* Info Grid */}
             <div className="grid grid-cols-3 gap-5 p-4">
               {fields.map(({ label, value }) => (
@@ -92,7 +109,7 @@ export function ViewClientDialog({ open, client, onClose }: ViewClientDialogProp
               Total Amount Paid
             </span>
             <span className="text-base font-medium text-white">
-              Rs {client.amount.toLocaleString()}
+              Rs {(Number(client?.amount ?? 0)).toLocaleString()}
             </span>
           </div>
 

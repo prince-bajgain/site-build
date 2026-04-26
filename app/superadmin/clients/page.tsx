@@ -4,6 +4,7 @@
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
 import { showAppToast } from "@/components/common/toaster"
+import { Client } from "@/schema/super-admin/client.schema"
 import { Search, Download, Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -16,12 +17,14 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
-import { ClientListItem, useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
+import { useDeleteClient } from "@/hooks/super-admin/client"
+import { useGetTemplates } from "@/hooks/super-admin/template"
 
 
 export default function ClientsPage() {
   const router = useRouter()
-  const { data: clients = [] } = useGetClient()
+  const { data: templates } = useGetTemplates()
+  const [clients, setClients] = useState<Client[]>([])
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -55,11 +58,11 @@ export default function ClientsPage() {
   const handleExport = () => {
     const filtered = clients.filter((client) => {
       const matchesSearch =
-        client.id === parseInt(searchQuery) ||
+        client.id.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
         client.name.toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesCategory =
-        selectedCategory === "All" || client.plan === selectedCategory
+        selectedCategory === "All" || client.template?.name === selectedCategory
 
       return matchesSearch && matchesCategory
     })
@@ -85,11 +88,11 @@ export default function ClientsPage() {
     const rows = filtered.map((c) => [
       c.id,
       c.name,
-      c.plan,
-      c.purchaseDate,
-      c.expiryDate,
+      c.template?.name,
+      c.created_at,
+      c.expire_date,
       c.amount,
-      c.status,
+      c.is_active ? "Active" : "Inactive",
     ])
 
     const csv = [headers, ...rows].map((r) => r.join(",")).join("\n")
@@ -115,7 +118,6 @@ export default function ClientsPage() {
 
       {/* HEADER */}
       <div className="flex items-center justify-between gap-4 px-4 py-3">
-
         {/* LEFT TITLE */}
         <h1 className="text-lg font-semibold text-[#101828] shrink-0">
           Clients
@@ -164,14 +166,16 @@ export default function ClientsPage() {
               setCurrentPage(1)
             }}
           >
-            <SelectTrigger className="h-9 w-[180px] text-sm rounded-sm shadow-none">
+            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">All Templates</SelectItem>
-              <SelectItem value="Starter">Starter</SelectItem>
-              <SelectItem value="Pro">Pro</SelectItem>
-              <SelectItem value="Enterprise">Enterprise</SelectItem>
+              {templates?.map((template: any) => (
+                <SelectItem key={template.id} value={String(template.id)}>
+                  {template.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
 
@@ -182,18 +186,17 @@ export default function ClientsPage() {
 
           <Button
             onClick={handleExport}
-            className="h-9 px-4 bg-secondary-4 hover:bg-secondary-5 text-white text-sm rounded-sm cursor-pointer"
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
           >
             <Download className="size-4 mr-1" />
             Export
           </Button>
-          
+
         </div>
       </div>
 
       {/* TABLE */}
       <SuperAdminClientsTable
-        clients={clients}
         onEdit={handleEditSave}
         onDelete={handleDelete}
         searchQuery={searchQuery}

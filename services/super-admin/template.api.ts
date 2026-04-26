@@ -24,7 +24,12 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
 
   const res = await apiClient.post(
     "/api/v1/template/templates/",
-    formData
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
   );
 
   return templateSchema.parse(res.data);
@@ -33,10 +38,8 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
 //Get Templates
 export const getTemplates = async () => {
   const res = await apiClient.get("/api/v1/template/templates/");
-  
   // Extract results from paginated response
   const data = res.data.results || res.data;
-  
   return templatesSchema.parse(data);
 };
 

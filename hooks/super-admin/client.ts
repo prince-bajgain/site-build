@@ -28,14 +28,25 @@ export const useGetClient = () => {
 
             return api.data.map((item: any) => ({
                 id: item.id,
+                full_name: item.user?.full_name ?? item.full_name ?? item.name,
+                phone_number: item.user?.phone_number ?? "",
+                email: item.user?.email ?? "",
+                address: item.address ?? "",
+                frontend_domain: item.frontend_domain ?? "",
                 name: item.name,
-                plan: item.template?.name ?? "N/A",
-                purchaseDate: item.created_at,
-                expiryDate: item.expire_date,
-                amount: Number(item.amount ?? 0),
-                status: item.is_active ? "Live" : "Expired",
+                planning: `${item.planning || item.template?.name}` || "N/A",
+                purchaseDate: item.created_at
+                    ? item.created_at.split("T")[0]
+                    : "",
+                expiryDate: item.expire_date
+                    ? item.expire_date.split("T")[0]
+                    : "",
+                expire_date: item.expire_date ?? "",
+                amount: item.amount ?? "0",
+                is_active: item.user.is_active ?? "",
+                status: item.is_active ? "active" : "inactive",
             }))
-        },
+        }
     })
 }
 

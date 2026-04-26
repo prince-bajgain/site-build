@@ -18,58 +18,89 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ClientListItem } from "@/hooks/super-admin/client"
+import { useUpdateClient } from "@/hooks/super-admin/client"
+import { showAppToast } from "@/components/common/toaster"
 
 interface EditClientDialogProps {
   open: boolean
-  client: ClientListItem | null
+  client: any | null
   onClose: () => void
-  onSave: (updated: ClientListItem) => void
+  onSave: (updated: any) => void
 }
 
-const STATUS_OPTIONS = ["Live", "Pending", "Cancelled", "Expired"]
-const PLAN_OPTIONS = ["Starter", "Pro", "Enterprise"]
 
-export function EditClientDialog({ open, client, onClose, onSave }: EditClientDialogProps) {
+export function EditClientDialog({
+  open,
+  client,
+  onClose,
+  onSave,
+}: EditClientDialogProps) {
   const [name, setName] = useState("")
+  const [fullName, setFullName] = useState("")
   const [status, setStatus] = useState("")
   const [phone, setPhone] = useState("")
   const [email, setEmail] = useState("")
-  const [purchaseDate, setPurchaseDate] = useState("")
+  const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState("")
-  const [plan, setPlan] = useState("")
-  const [renewAmount, setRenewAmount] = useState("")
+  const [amount, setAmount] = useState("")
+  const [planning, setPlanning] = useState("")
+
+  const { mutate: updateClient } = useUpdateClient()
 
   useEffect(() => {
     if (client) {
-      setName(client.name)
-      setStatus(client.status)
-      setPhone("")
-      setEmail("")
-      setPurchaseDate(client.purchaseDate)
-      setExpiryDate(client.expiryDate)
-      setPlan(client.plan)
-      setRenewAmount(String(client.amount))
+      setName(client.name ?? "")
+      setFullName(client.full_name ?? "")
+      setStatus(client.is_active ? "active" : "inactive")
+      setPhone(client.phone_number ?? "")
+      setEmail(client.email ?? "")
+      setAddress(client.address ?? "")
+      setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
+      setAmount(String(client.amount ?? 0))
+      setPlanning(client.planning ?? "")
     }
   }, [client])
 
   const handleSave = () => {
     if (!client) return
-    onSave({
-      ...client,
-      name,
-      status: status as ClientListItem["status"],
-      purchaseDate,
-      expiryDate,
-      plan,
-      amount: Number(renewAmount) || client.amount,
-    })
-    onClose()
+
+    updateClient(
+      {
+        id: client.id,
+        payload: {
+          name,
+          full_name: fullName,
+          is_active: status === "active" ? true : false,
+          phone_number: phone,
+          email,
+          address,
+          expire_date: expiryDate,
+          amount: Number(amount),
+          planning,
+        },
+      },
+      {
+        onSuccess: () => {
+          showAppToast({
+            title: "Client Updated",
+            subtitle: "Client details updated successfully",
+          })
+          onClose()
+        },
+        onError: () => {
+          showAppToast({
+            title: "Update Failed",
+            subtitle: "Something went wrong while updating client",
+          })
+        },
+      }
+    )
   }
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[620px] p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-155 p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
+
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <DialogTitle className="text-[17px] font-bold text-gray-900">
@@ -87,7 +118,7 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
           </Button>
         </DialogHeader>
 
-        {/* Body — 2-column grid */}
+        {/* Body */}
         <div className="px-6 py-5">
           <div className="grid grid-cols-2 gap-x-5 gap-y-4">
 
@@ -101,22 +132,31 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
               />
             </div>
 
+            {/* Full Name */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">Full Name</Label>
+              <Input
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+              />
+            </div>
+
             {/* Status */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">Status</Label>
               <Select value={status} onValueChange={setStatus}>
-                <SelectTrigger className="h-10 text-sm border-gray-200 focus:ring-1 focus:ring-blue-500">
+                <SelectTrigger className="h-10 text-sm border-gray-200">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUS_OPTIONS.map((s) => (
-                    <SelectItem key={s} value={s}>{s}</SelectItem>
-                  ))}
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="inactive">Inactive</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
-            {/* Phone Number */}
+            {/* Phone */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">Phone Number</Label>
               <Input
@@ -126,7 +166,7 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
               />
             </div>
 
-            {/* Email Address */}
+            {/* Email */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">Email Address</Label>
               <Input
@@ -137,18 +177,14 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
               />
             </div>
 
-            {/* Purchase Date */}
+            {/* Address */}
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Purchase Date</Label>
-              <div className="relative">
-                <Input
-                  type="date"
-                  value={purchaseDate}
-                  onChange={(e) => setPurchaseDate(e.target.value)}
-                  className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500 pr-9"
-                />
-                <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
-              </div>
+              <Label className="text-sm font-medium text-gray-700">Address</Label>
+              <Input
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+              />
             </div>
 
             {/* Expiry Date */}
@@ -165,35 +201,31 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
               </div>
             </div>
 
-            {/* Plan */}
+            {/* Amount */}
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Plan</Label>
-              <Select value={plan} onValueChange={setPlan}>
-                <SelectTrigger className="h-10 text-sm border-gray-200 focus:ring-1 focus:ring-blue-500">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {PLAN_OPTIONS.map((p) => (
-                    <SelectItem key={p} value={p}>{p}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Renew Amount */}
-            <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Renew Amount</Label>
+              <Label className="text-sm font-medium text-gray-700">Amount</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">
-                  NPR
+                  Rs
                 </span>
                 <Input
                   type="number"
-                  value={renewAmount}
-                  onChange={(e) => setRenewAmount(e.target.value)}
-                  className="h-10 pl-12 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  className="h-10 pl-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
                 />
               </div>
+            </div>
+
+            {/* Plan */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">Plan</Label>
+              <Input
+                value={planning}
+                onChange={(e) => setPlanning(e.target.value)}
+                className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+                placeholder="Enter planning"
+              />
             </div>
           </div>
         </div>
@@ -208,13 +240,14 @@ export function EditClientDialog({ open, client, onClose, onSave }: EditClientDi
             Discard Changes
           </Button>
           <Button
-            className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
             onClick={handleSave}
             disabled={!name.trim()}
           >
             Save Changes
           </Button>
         </div>
+
       </DialogContent>
     </Dialog>
   )
