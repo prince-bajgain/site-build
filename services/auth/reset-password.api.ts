@@ -5,13 +5,14 @@ import { ResetPasswordPayloadType } from "@/schema/auth/reset-password.schema";
 
 export const resetPassword = async (
   data: ResetPasswordPayloadType,
-  email: string,
-  otp: string
+  token: string
 ): Promise<ResetPasswordResponse> => {
-  const url = `${API_ENDPOINTS.AUTH.RESET_PASSWORD}?otp=${encodeURIComponent(
-    otp
-  )}&email=${encodeURIComponent(email)}`;
+  const url = `${API_ENDPOINTS.AUTH.RESET_PASSWORD}?token=${encodeURIComponent(token)}`;
 
-  const response = await apiClient.post(url, data);
+  const response = await apiClient.post(url, data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
   return response.data;
 };

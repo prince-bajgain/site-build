@@ -19,9 +19,14 @@ export const AuthTitles = {
     subtitle:"Enter your otp that you received at your email",
     buttonValue:"Continue"
   },
+  waiting: {
+    title: "Check your mail",
+    subtitle: "Open the email and click the reset link. It will bring you directly to the reset password page.",
+    buttonValue: "Continue",
+  },
   ResetPassword:{
     title:"Reset Password",
-    subtitle:"Fill all the information correctly to reset password",
+    subtitle:"Set a new password and confirm it to finish resetting your account.",
     buttonValue:"Reset"
   },
   changePassword: {

@@ -31,7 +31,7 @@ const ForgotForm = () => {
         try {
             const response = await issuePasswordResetLink(data);
             toast.success(response.message || "Password reset instructions have been sent to your email");
-            router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+            router.push(`/waiting?email=${encodeURIComponent(data.email)}`);
         } catch (submitError: unknown) {
             const apiError =
                 (submitError as { response?: { data?: { message?: string } } })?.response?.data?.message;
