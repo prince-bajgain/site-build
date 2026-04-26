@@ -1,5 +1,6 @@
 import axios from "axios";
 import API_ENDPOINTS from "@/services/api.config";
+import { getAccessToken } from "@/services/token-storage";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
 
@@ -81,11 +82,13 @@ export const getResolvedBackendOrigin = async () => {
 
   const requestPromise = (async () => {
     try {
+      const token = getAccessToken();
       const response = await axios.get(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
         withCredentials: true,
         headers: {
           "X-Frontend-Origin": frontendOrigin,
           "X-Frontend-Host": frontendHost,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
       });
 
