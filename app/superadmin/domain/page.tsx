@@ -60,7 +60,6 @@ export default function DomainPage() {
   const [filter, setFilter] = useState<DomainFilter>("All")
   const [dialogOpen, setDialogOpen] = useState(false)
 
-  // ✅ Memoized filtering (fix + performance)
   const filteredDomains = useMemo(() => {
     if (filter === "Active") {
       return domains.filter((d) => d.sslStatus === "Active")
@@ -71,7 +70,6 @@ export default function DomainPage() {
     return domains
   }, [domains, filter])
 
-  // ✅ Stable handlers (avoid re-renders in children)
   const handleAdd = useCallback((domain: Domain) => {
     setDomains((prev) => [domain, ...prev])
   }, [])
@@ -121,7 +119,6 @@ export default function DomainPage() {
             </Button>
           </div>
 
-          {/* ✅ FIX: pass filtered data */}
           <DomainTable domains={filteredDomains} />
         </div>
       </div>
