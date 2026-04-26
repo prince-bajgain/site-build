@@ -1,19 +1,56 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useMemo, useCallback } from "react"
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import { DomainFilterSchema, type Domain, type DomainFilter } from "@/schema/super-admin/domain.schema"
+import {
+  DomainFilterSchema,
+  type Domain,
+  type DomainFilter,
+} from "@/schema/super-admin/domain.schema"
+
 import { DomainTable } from "@/components/super-admin/domain/DomainTable"
 import { AssignDomainDialog } from "@/components/super-admin/domain/AssignDomainDialog"
 
 const initialDomains: Domain[] = [
-  { id: "1", client: "Client", subdomain: "Subdomain", customDomain: "Custom Domain", dnsStatus: "Active", sslStatus: "Pending", lastUpdated: "2024-03-10" },
-  { id: "2", client: "Client", subdomain: "Subdomain", customDomain: "Custom Domain", dnsStatus: "Active", sslStatus: "Pending", lastUpdated: "2024-03-10" },
-  { id: "3", client: "Client", subdomain: "Subdomain", customDomain: "Custom Domain", dnsStatus: "Active", sslStatus: "Pending", lastUpdated: "2024-03-10" },
-  { id: "4", client: "Client", subdomain: "Subdomain", customDomain: "Custom Domain", dnsStatus: "Active", sslStatus: "Pending", lastUpdated: "2024-03-10" },
+  {
+    id: "1",
+    client: "Client",
+    subdomain: "Subdomain",
+    customDomain: "Custom Domain",
+    dnsStatus: "Active",
+    sslStatus: "Pending",
+    lastUpdated: "2024-03-10",
+  },
+  {
+    id: "2",
+    client: "Client",
+    subdomain: "Subdomain",
+    customDomain: "Custom Domain",
+    dnsStatus: "Active",
+    sslStatus: "Pending",
+    lastUpdated: "2024-03-10",
+  },
+  {
+    id: "3",
+    client: "Client",
+    subdomain: "Subdomain",
+    customDomain: "Custom Domain",
+    dnsStatus: "Active",
+    sslStatus: "Pending",
+    lastUpdated: "2024-03-10",
+  },
+  {
+    id: "4",
+    client: "Client",
+    subdomain: "Subdomain",
+    customDomain: "Custom Domain",
+    dnsStatus: "Active",
+    sslStatus: "Pending",
+    lastUpdated: "2024-03-10",
+  },
 ]
 
 const FILTERS = DomainFilterSchema.options
@@ -23,25 +60,29 @@ export default function DomainPage() {
   const [filter, setFilter] = useState<DomainFilter>("All")
   const [dialogOpen, setDialogOpen] = useState(false)
 
-  const filtered = domains.filter((d) => {
-    if (filter === "Active") return d.sslStatus === "Active"
-    if (filter === "Pending") return d.sslStatus === "Pending"
-    return true
-  })
+  // ✅ Memoized filtering (fix + performance)
+  const filteredDomains = useMemo(() => {
+    if (filter === "Active") {
+      return domains.filter((d) => d.sslStatus === "Active")
+    }
+    if (filter === "Pending") {
+      return domains.filter((d) => d.sslStatus === "Pending")
+    }
+    return domains
+  }, [domains, filter])
 
-
-  const handleAdd = (domain: Domain) => {
+  // ✅ Stable handlers (avoid re-renders in children)
+  const handleAdd = useCallback((domain: Domain) => {
     setDomains((prev) => [domain, ...prev])
-  }
+  }, [])
 
-  const handleFilterChange = (f: DomainFilter) => {
+  const handleFilterChange = useCallback((f: DomainFilter) => {
     setFilter(f)
-  }
+  }, [])
 
   return (
     <>
       <div className="flex-1 overflow-y-auto p-6 space-y-5">
-
         {/* Page title */}
         <h1 className="text-2xl font-bold text-[#101828]">Domain</h1>
 
@@ -65,10 +106,12 @@ export default function DomainPage() {
 
         {/* Table card */}
         <div className="bg-white rounded-sm border border-gray-200">
-
           {/* Card header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-            <span className="text-sm font-semibold text-[#101828]">Domain</span>
+            <span className="text-sm font-semibold text-[#101828]">
+              Domain
+            </span>
+
             <Button
               onClick={() => setDialogOpen(true)}
               className="gap-2 bg-secondary-4 hover:bg-secondary-5 text-white font-semibold rounded-sm h-10 px-4 text-sm"
@@ -78,7 +121,8 @@ export default function DomainPage() {
             </Button>
           </div>
 
-          <DomainTable domains={domains}  />
+          {/* ✅ FIX: pass filtered data */}
+          <DomainTable domains={filteredDomains} />
         </div>
       </div>
 
