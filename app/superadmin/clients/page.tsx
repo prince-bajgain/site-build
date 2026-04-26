@@ -23,7 +23,7 @@ import { useGetTemplates } from "@/hooks/super-admin/template"
 
 export default function ClientsPage() {
   const router = useRouter()
-   const { data: templates } = useGetTemplates()
+  const { data: templates } = useGetTemplates()
   const [clients, setClients] = useState<Client[]>([])
   const deleteClientMutation = useDeleteClient()
 
@@ -174,10 +174,10 @@ export default function ClientsPage() {
             <SelectContent>
               <SelectItem value="All">All Templates</SelectItem>
               {templates?.map((template: any) => (
-                  <SelectItem key={template.id} value={String(template.id)}>
-                    {template.name}
-                  </SelectItem>
-                ))}
+                <SelectItem key={template.id} value={String(template.id)}>
+                  {template.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
 
@@ -188,7 +188,7 @@ export default function ClientsPage() {
 
           <Button
             onClick={handleExport}
-            className="h-9 px-4 bg-secondary-4 hover:bg-secondary-5 text-white text-sm rounded-sm cursor-pointer"
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
           >
             <Download className="size-4 mr-1" />
             Export

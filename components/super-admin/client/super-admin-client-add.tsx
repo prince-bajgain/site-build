@@ -39,7 +39,7 @@ export default function SuperAdminClientAdd() {
   const [address, setAddress] = useState("")
   const [location, setLocation] = useState("")
   const [amount, setAmount] = useState("")
-  const [planning, setPlanning] = useState("")
+  const [plan, setPlan] = useState("")
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -55,7 +55,7 @@ export default function SuperAdminClientAdd() {
       has_complete_info: false,
       logo: null,
       amount: Number(amount),
-      planning: planning,
+      plan: plan,
 
 
       full_name: fullName,
@@ -98,7 +98,7 @@ export default function SuperAdminClientAdd() {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         {/* Organization Information */}
-        <div className="bg-white p-6 rounded-xl border border-gray-100 space-y-5">
+        <div className="bg-white p-6 rounded-sm border border-gray-100 space-y-5">
           <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
             <Shield className="size-4 text-primary-6" />
             <h2 className="text-sm font-semibold text-gray-800 uppercase tracking-wider">
@@ -107,7 +107,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Client / Hotel Name</Label>
+            <Label>Client / Hotel Name <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
@@ -121,7 +121,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Frontend Domain</Label>
+            <Label>Frontend Domain  <span className="text-red-500">*</span> </Label>
             <div className="relative flex items-center">
               <Globe className="absolute left-3 size-4 text-gray-400" />
               <Input
@@ -137,7 +137,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Expiry Date</Label>
+            <Label>Expiry Date  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
@@ -152,7 +152,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Assign Template</Label>
+            <Label>Assign Template  <span className="text-red-500">*</span> </Label>
             <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
               <SelectTrigger className="h-11 bg-gray-50/30 border-gray-200">
                 <div className="flex items-center gap-2">
@@ -173,7 +173,7 @@ export default function SuperAdminClientAdd() {
 
           {/* Amount */}
           <div className="space-y-1.5">
-            <Label>Amount</Label>
+            <Label>Amount  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <DollarSignIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
@@ -187,16 +187,16 @@ export default function SuperAdminClientAdd() {
             </div>
           </div>
 
-          {/* Planning */}
+          {/* plan */}
           <div className="space-y-1.5">
-            <Label>Planning</Label>
+            <Label>Plan  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="text"
-                value={planning}
-                onChange={(e) => setPlanning(e.target.value)}
-                placeholder="Enter planning"
+                value={plan}
+                onChange={(e) => setPlan(e.target.value)}
+                placeholder="Enter plan"
                 className="pl-10 h-11 bg-gray-50/30 border-gray-200"
                 required
               />
@@ -214,7 +214,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Full Name</Label>
+            <Label>Full Name  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input placeholder="John Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} className="pl-10" />
@@ -222,7 +222,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Email</Label>
+            <Label>Email  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
@@ -235,7 +235,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Phone</Label>
+            <Label>Phone <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input placeholder="+977 9800000000" value={phone} onChange={(e) => setPhone(e.target.value)} className="pl-10" />
@@ -243,7 +243,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Password</Label>
+            <Label>Password  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input placeholder="Enter password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="pl-10" />
@@ -251,7 +251,7 @@ export default function SuperAdminClientAdd() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Address</Label>
+            <Label>Address  <span className="text-red-500">*</span> </Label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input placeholder="123 Main Street" value={address} onChange={(e) => setAddress(e.target.value)} className="pl-10" />
@@ -273,7 +273,7 @@ export default function SuperAdminClientAdd() {
             Discard
           </Button>
 
-          <Button type="submit" disabled={loading || isPending}>
+          <Button type="submit"             className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7" disabled={loading || isPending}>
             {loading ? "Creating..." : "Create Client"}
           </Button>
         </div>

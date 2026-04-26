@@ -217,9 +217,9 @@ export function EditClientDialog({
               </div>
             </div>
 
-            {/* Planning */}
+            {/* Plan */}
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Planning</Label>
+              <Label className="text-sm font-medium text-gray-700">Plan</Label>
               <Input
                 value={planning}
                 onChange={(e) => setPlanning(e.target.value)}
@@ -240,7 +240,7 @@ export function EditClientDialog({
             Discard Changes
           </Button>
           <Button
-            className="h-10 px-6 text-sm font-semibold bg-secondary-4 hover:bg-secondary-5"
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
             onClick={handleSave}
             disabled={!name.trim()}
           >

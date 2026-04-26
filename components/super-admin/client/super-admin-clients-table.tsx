@@ -154,7 +154,7 @@ export default function SuperAdminClientsTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={8} className="h-32">
+                <TableCell colSpan={8} className="h-50">
                   <div className="flex flex-col items-center justify-center text-center">
 
                     <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
@@ -173,7 +173,7 @@ export default function SuperAdminClientsTable({
         </Table>
 
         {/* Pagination */}
-        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+        <div className="mt-4 p-4 border-t border-gray-200 flex items-center justify-center">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
