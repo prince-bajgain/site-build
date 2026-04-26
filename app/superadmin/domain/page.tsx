@@ -87,20 +87,20 @@ export default function DomainPage() {
         <h1 className="text-2xl font-bold text-[#101828]">Domain</h1>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-1 bg-gray-zz100 p-2 rounded-sm w-70">
+        <div className="flex items-center gap-1  bg-gray-50 p-2 rounded-sm w-70">
           {FILTERS.map((f) => (
-            <button
-              key={f}
-              onClick={() => handleFilterChange(f)}
-              className={cn(
-                "px-5 py-1.5 rounded text-sm font-medium border transition-colors",
-                filter === f
-                  ? "bg-white border-gray-300 text-[#101828] shadow-sm"
-                  : "bg-transparent border-transparent text-gray-500 hover:text-[#101828]"
-              )}
-            >
-              {f}
-            </button>
+              <button
+            key={f}
+            onClick={() => handleFilterChange(f)}
+            className={cn(
+              "px-5 py-1.5 cursor-pointer rounded text-sm font-medium border transition-colors",
+              filter === f
+                ? "bg-white border-gray-300 text-[#101828] "
+                : "bg-transparent border-transparent text-gray-500 hover:text-[#101828]"
+            )}
+          >
+            {f}
+          </button>
           ))}
         </div>
 
