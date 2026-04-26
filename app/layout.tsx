@@ -2,7 +2,6 @@
 
 import { Manrope, Playfair_Display, Cormorant_Garamond } from 'next/font/google';
 import { ReactNode } from 'react';
-import Script from 'next/script';
 import { Toaster } from '@/components/ui/sonner';
 import { AppToaster } from '@/components/common/toaster';
 import { Provider } from 'react-redux';
@@ -35,10 +34,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={cn("font-sans", manrope.variable, playfair.variable, cormorant.variable)}>
       <head>
-        <Script
-          crossOrigin="anonymous"
-          src="//unpkg.com/same-runtime/dist/index.global.js"
-        />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body suppressHydrationWarning className="antialiased">
