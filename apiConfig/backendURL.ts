@@ -2,7 +2,6 @@ const backendDomain =
   process.env.NEXT_PUBLIC_SERVER_URL || "https://hiaa.templates-api.hamroyouthit.com";
 
 export const BACKEND_URL = backendDomain;
-console.log("BACKEND_URL =", process.env.NEXT_PUBLIC_SERVER_URL);
 
 export const FRONTEND_URLS = [
   "http://localhost:3000",
