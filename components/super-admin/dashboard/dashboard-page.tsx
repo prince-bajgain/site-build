@@ -9,16 +9,34 @@ import { Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal"
 import DateRangePage from "../super-admin-date-range"
+import { useAppSelector } from "@/store/hooks"
+import WelcomeBackModal from "./welcome-back-modal"
+
 
 export default function DashboardPage() {
-    // const [dateRange, setDateRange] = useState("today")
-    const [showCreatePassword, setShowCreatePassword] = useState(false)
+    const [showCreatePassword, setShowCreatePassword] = useState(false);
+    const [showWelcome, setShowWelcome] = useState(false);
+    const user = useAppSelector((state) => state.auth.user);
+
+    const hour = new Date().getHours();
+
+    const greeting =
+        hour < 12 ? "Good Morning" :
+            hour < 18 ? "Good Afternoon" :
+                "Good Evening";
+
+    const adminName = user?.first_name || user?.username || "Admin";
 
     useEffect(() => {
         if (typeof window !== "undefined") {
             const params = new URLSearchParams(window.location.search)
             if (params.get("createPassword") === "true") {
                 setShowCreatePassword(true)
+            }
+            // Show welcome modal on first visit (check sessionStorage)
+            if (!sessionStorage.getItem("welcomed")) {
+                setShowWelcome(true);
+                sessionStorage.setItem("welcomed", "true");
             }
         }
     }, [])
@@ -27,11 +45,13 @@ export default function DashboardPage() {
     return (
         <div className="flex-1 overflow-y-auto  space-y-6 bg-gray-50/50">
             <CreatePasswordModal open={showCreatePassword} setOpen={setShowCreatePassword} />
-
+            <WelcomeBackModal open={showWelcome} setOpen={setShowWelcome} userName={adminName} />
 
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-[22px] font-bold text-neutral-11">Good Morning, Parvesh</h1>
+                    <h1 className="text-[22px] font-bold text-neutral-11">
+                        {greeting}, {adminName}
+                    </h1>
                 </div>
                 <div className="flex items-center px-2 gap-2 rounded-md ">
                     <DateRangePage />
