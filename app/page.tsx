@@ -6,6 +6,8 @@ import { LOCAL_HOSTS } from "@/constants/local-hosts";
 import API_ENDPOINTS from "@/services/api.config";
 
 const TEMPLATE_MAP: Record<number, any> = {
+  27: TemplateOneAboutPage,
+  28: TemplateTwoAboutPage,
   29: TemplateOneAboutPage,
   30: TemplateTwoAboutPage,
 };
