@@ -13,13 +13,40 @@ import {
 } from "recharts"
 import { CustomTooltip } from "./super-admin-dashboard-tooltip"
 import { ChartHeader } from "./super-admin-chart-header"
+import { useClientGraph } from "@/hooks/super-admin/dashboard/client_graph"
+
+type ApiItem = {
+    date: string
+    count: number
+}
+
+
+const normalizeData = (data: ApiItem[] = []) => {
+    return data.map((item) => ({
+        month: new Date(item.date).toLocaleDateString("en-US", {
+            // If the data is for a week, show the day and month
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        }),
+        value: item.count,
+    }))
+}
+
 
 export function AreaChartSection({ data }: { data: any[] }) {
+
+    const { data: clientGraph } = useClientGraph("week")
+    console.log("clientGraph", clientGraph);
+
+    const rawData: ApiItem[] = clientGraph ?? []
+    const chartData = normalizeData(rawData)
+
     return (
         <div className="bg-white rounded-sm border border-gray-100 p-5">
             <ChartHeader title="New Clients" />
             <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+                <AreaChart data={chartData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                     <defs>
                         <linearGradient id="clientGradient" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor="#18349B" stopOpacity={0.15} />
