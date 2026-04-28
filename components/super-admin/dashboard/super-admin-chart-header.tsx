@@ -35,7 +35,7 @@ export function ChartHeader({ title }: { title: string }) {
                     </SelectContent>
                 </Select> */}
                 <DateRangePage />
-                <Button className="h-9 px-3 text-sm bg-primary-6 text-neutral-1 rounded-sm border-0 shadow-none flex items-center gap-2">
+                <Button className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer">
                     <Download className="size-4" />
                     Export
                 </Button>
