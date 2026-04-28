@@ -12,7 +12,7 @@ export default function TemplateOneAboutPage() {
                 valuesBackground: '#0d2b26',
                 teamBackground: '#0b2420',
                 cardBackground: '#12332d',
-                accentColor: '#ed0000ff',
+                accentColor: '#5dd6c2',
                 textColor: '#d8f0ea',
                 mutedTextColor: '#8adccf',
                 headingColor: '#f3fffc',

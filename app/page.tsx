@@ -5,96 +5,54 @@ import TemplateTwoAboutPage from "./(templatetwo)/temptwo-about/page";
 import { LOCAL_HOSTS } from "@/constants/local-hosts";
 import API_ENDPOINTS from "@/services/api.config";
 
-const TEMPLATE_COMPONENTS_BY_ID: Record<number, typeof TemplateOneAboutPage> = {
-  27: TemplateOneAboutPage,
-  28: TemplateTwoAboutPage,
+const TEMPLATE_MAP: Record<number, any> = {
   29: TemplateOneAboutPage,
   30: TemplateTwoAboutPage,
 };
 
-const TEMPLATE_COMPONENTS_BY_SLUG: Record<string, typeof TemplateOneAboutPage> = {
-  hotel: TemplateOneAboutPage,
-  "template-hotel": TemplateTwoAboutPage,
-};
-
-type CurrentOrganizationResponse = {
+type ApiResponse = {
   data?: {
-    client?: {
+    organization?: {
       template?: {
         id?: number;
-        slug?: string;
-      } | null;
+      };
     };
   };
 };
 
-const getHostname = (host: string) => {
-  try {
-    return new URL(`http://${host}`).hostname;
-  } catch {
-    return host.split(":")[0];
-  }
-};
-
-const getTemplateForHost = async (host: string, protocol: string) => {
-  try {
-    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
-      cache: "no-store",
-      headers: {
-        "X-Frontend-Origin": `${protocol}://${host}`,
-        "X-Frontend-Host": host,
-      },
-    });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as CurrentOrganizationResponse;
-    const template = payload?.data?.client?.template;
-
-    if (!template) return null;
-
-    return {
-      id: typeof template.id === "number" ? template.id : null,
-      slug: typeof template.slug === "string" ? template.slug : null,
-    };
-  } catch {
-    return null;
-  }
-};
-
 export default async function Page() {
   const requestHeaders = await headers();
-  const host = requestHeaders.get("host") || "localhost";
+
+  const rawHost = requestHeaders.get("host") || "";
+  const hostname = rawHost.split(":")[0];
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
-  const hostname = getHostname(host);
 
   if (LOCAL_HOSTS.has(hostname)) {
     redirect("/login");
   }
 
-  const template = await getTemplateForHost(host, protocol);
+  const origin = `${protocol}://${hostname}`;
 
-  const resolvedTemplateById =
-    template?.id !== null && template?.id !== undefined
-      ? TEMPLATE_COMPONENTS_BY_ID[template.id]
-      : undefined;
+  const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+    method: "GET",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      Origin: origin,
+    },
+  });
 
-  const resolvedTemplateBySlug =
-    template?.slug ? TEMPLATE_COMPONENTS_BY_SLUG[template.slug] : undefined;
+  if (!response.ok) {
+    console.log("API FAILED:", await response.text());
+    return <TemplateOneAboutPage />;
+  }
+
+  const data: ApiResponse = await response.json();
+
+  const templateId = data?.data?.organization?.template?.id;
 
   const TemplateComponent =
-    resolvedTemplateById || resolvedTemplateBySlug || TemplateOneAboutPage;
+    (templateId && TEMPLATE_MAP[templateId]) || TemplateOneAboutPage;
 
   return <TemplateComponent />;
 }
-
-
-// import AuthRedirect from "@/utils/authRedirect";
-
-// export default function Page() {
-//   return (
-//     <>
-//       <AuthRedirect />
-//     </>
-//   );
-// }

@@ -72,9 +72,9 @@ const DEFAULT_VALUES: AboutValue[] = [
 ];
 
 const DEFAULT_TEAM: AboutTeamMember[] = [
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/public/team-1.png' },
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/public/team-2.png' },
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/public/team-3.png' },
+    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
+    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
+    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
 ];
 
 const DEFAULT_THEME: AboutTheme = {
