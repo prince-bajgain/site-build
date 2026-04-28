@@ -1,4 +1,4 @@
-import { BookingResponseSchema } from "@/app/(public)/booking/types/type";
+import { BookingResponseSchema } from "@/schema/public/booking";
 import publicApiClient from "@/services/public/public-api-client";
 
 export interface CreateBookingPayload {

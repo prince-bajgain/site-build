@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards"
 import { AreaChartSection, BarChartSection } from "@/components/super-admin/dashboard/super-admin-chart-section"
-import { stats, newClientsData, revenueTrendData } from "@/lib/super-admin/dashboard.data"
 import { DashboardSchema } from "@/schema/super-admin/dashboard.schema"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Calendar, Download } from "lucide-react"
@@ -24,11 +23,6 @@ export default function DashboardPage() {
         }
     }, [])
 
-    const validatedData = DashboardSchema.parse({
-        stats,
-        newClientsData,
-        revenueTrendData,
-    })
 
     return (
         <div className="flex-1 overflow-y-auto  space-y-6 bg-gray-50/50">
@@ -53,18 +47,18 @@ export default function DashboardPage() {
                             <SelectItem value="year">This Year</SelectItem>
                         </SelectContent>
                     </Select> */}
-                    <Button className="h-9 px-3 text-sm bg-secondary-4 text-white rounded-sm border-0 shadow-none flex items-center gap-2">
+                    <Button className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer">
                         <Download className="size-4" />
                         Export
                     </Button>
                 </div>
             </div>
 
-            <StatCards stats={validatedData.stats} />
+            <StatCards />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <AreaChartSection data={validatedData.newClientsData} />
-                <BarChartSection data={validatedData.revenueTrendData} />
+                <AreaChartSection />
+                <BarChartSection />
             </div>
         </div>
     )
