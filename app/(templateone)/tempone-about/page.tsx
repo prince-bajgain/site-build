@@ -1,4 +1,4 @@
-export default function TemplateOneLandingPage() {
+export default function TemplateOneAboutPage() {
 	return (
 		<main className="min-h-screen bg-[#08131f] text-white">
             <h1 className="text-5xl font-black leading-none sm:text-6xl lg:text-7xl" style={{ fontFamily: "var(--font-cormorant)" }}>

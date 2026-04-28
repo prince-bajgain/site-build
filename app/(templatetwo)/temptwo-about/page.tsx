@@ -1,4 +1,4 @@
-export default function TemplateTwoLandingPage() {
+export default function TemplateTwoAboutPage() {
 	return (
 		<main className="min-h-screen bg-[#071c19] text-white">
             <h1 className="text-5xl font-black leading-none sm:text-6xl lg:text-7xl" style={{ fontFamily: "var(--font-playfair)" }}>

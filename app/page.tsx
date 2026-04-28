@@ -1,13 +1,13 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import TemplateOneLandingPage from "./(templateone)/landingpageone/page";
-import TemplateTwoLandingPage from "./(templatetwo)/landingpagetwo/page";
+import TemplateOneAboutPage from "./(templateone)/tempone-about/page";
+import TemplateTwoAboutPage from "./(templatetwo)/temptwo-about/page";
 import { LOCAL_HOSTS } from "@/constants/local-hosts";
 import API_ENDPOINTS from "@/services/api.config";
 
-const TEMPLATE_COMPONENTS: Record<number, typeof TemplateOneLandingPage> = {
-  27: TemplateOneLandingPage,
-  28: TemplateTwoLandingPage,
+const TEMPLATE_COMPONENTS: Record<number, typeof TemplateOneAboutPage> = {
+  27: TemplateOneAboutPage,
+  28: TemplateTwoAboutPage,
 };
 
 type CurrentOrganizationResponse = {
@@ -61,7 +61,7 @@ export default async function Page() {
 
   const templateId = await getTemplateIdForHost(host, protocol);
   const TemplateComponent =
-    (templateId && TEMPLATE_COMPONENTS[templateId]) || TemplateOneLandingPage;
+    (templateId && TEMPLATE_COMPONENTS[templateId]) || TemplateOneAboutPage;
 
   return <TemplateComponent />;
 }
