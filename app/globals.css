@@ -51,6 +51,7 @@
   --color-himalyan-1: var(--himalyan-1);
   --color-himalyan-2: var(--himalyan-2);
   --color-himalyan-3: var(--himalyan-3);
+  --color-himalyan-4: var(--himalyan-4);
   --color-success-1: var(--success-1);
   --color-success-2: var(--success-2);
   --color-success-3: var(--success-3);
@@ -163,6 +164,7 @@
   --himalyan-1: #463F37;
   --himalyan-2: #F5F3F2;
   --himalyan-3: #D4CDC6;
+  --himalyan-4: #9C8B7A;
   --success-1: #F6FEF9;
   --success-2: #ECFDF3;
   --success-3: #D1FADF;

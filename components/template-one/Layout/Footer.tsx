@@ -46,7 +46,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-primary-12">
+    <footer className="bg-himalyan-1">
 
       {/* MAIN FOOTER */}
       <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -63,7 +63,7 @@ const Footer = () => {
             priority
           />
 
-          <p className="text-[#FDFDFD] text-sm leading-relaxed">
+          <p className="text-himalyan-2 text-sm leading-relaxed">
             {header?.tagline || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
           </p>
 
@@ -75,7 +75,7 @@ const Footer = () => {
                   key={index}
                   href={social.href}
                   target="_blank"
-                  className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2"
+                  className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-himalyan-4 p-2"
                 >
                   {social.icon}
                 </Link>
@@ -88,7 +88,7 @@ const Footer = () => {
 
         {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
             Explore
           </h5>
 
@@ -97,7 +97,7 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-[#FDFDFD] text-sm hover:text-[#C9960C] transition-colors duration-200"
+                  className="text-himalyan-2 text-sm hover:text-himalyan-3 transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -108,16 +108,16 @@ const Footer = () => {
 
         {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
             Contact
           </h5>
 
           <ul className="flex flex-col gap-4">
             {contactInfo.length > 0 ? (
               contactInfo.map((item: any, index) => (
-                <li key={index} className="flex items-start gap-3">
+                <li key={index} className="flex text-himalyan-4 items-start gap-3">
                   {item.icon}
-                  <span className="text-[#FDFDFD] text-sm leading-relaxed">
+                  <span className="text-himalyan-2 text-sm leading-relaxed">
                     {item.text}
                   </span>
                 </li>
@@ -131,24 +131,24 @@ const Footer = () => {
       </Container>
 
       {/* BOTTOM BAR */}
-      <div className="border-t border-[#C9960C]/20 font-bold">
+      <div className="border-t border-himalyan-3">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className="text-[#FDFDFD] text-xs tracking-wide">
+          <p className="text-himalyan-2 text-xs tracking-wide">
             © {new Date().getFullYear()} {header?.site_name || "CLASSICO THEME"}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="#"
-              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
+              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
 
             <Link
               href="#"
-              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
+              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
             >
               TERMS & CONDITIONS
             </Link>
