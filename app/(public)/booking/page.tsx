@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import GuestInfo from "./_component/GuestInfo";
 import PaymentInfo from "./_component/PaymentInfo";
-import { useCreateBooking } from "./hooks/hooks";
+import { useCreateBooking } from "@/hooks/public/booking";
 
 
 const steps = ["Room Details", "Guest Info", "Payment"];
@@ -89,7 +89,7 @@ export default function BookingPage() {
         <div>
             {/* Banner */}
             <PageBanner
-                image="/about-banner.png"
+                image="/public/about-banner.png"
                 title="Book Your Stay"
                 name=""
             />
