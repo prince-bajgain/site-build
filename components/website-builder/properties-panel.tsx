@@ -29,6 +29,7 @@ import RoomsContactSection from './sub-section/rooms/rooms-contact';
 import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
+import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -182,6 +183,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.rooms && (
         <RoomsContactSection />
+      )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.restaurantMenu && (
+        <RestroContactSection />
       )}
 
       {selectedSection.type === 'awards' && (
