@@ -5,9 +5,16 @@ import TemplateTwoAboutPage from "./(templatetwo)/temptwo-about/page";
 import { LOCAL_HOSTS } from "@/constants/local-hosts";
 import API_ENDPOINTS from "@/services/api.config";
 
-const TEMPLATE_COMPONENTS: Record<number, typeof TemplateOneAboutPage> = {
+const TEMPLATE_COMPONENTS_BY_ID: Record<number, typeof TemplateOneAboutPage> = {
   27: TemplateOneAboutPage,
   28: TemplateTwoAboutPage,
+  29: TemplateOneAboutPage,
+  30: TemplateTwoAboutPage,
+};
+
+const TEMPLATE_COMPONENTS_BY_SLUG: Record<string, typeof TemplateOneAboutPage> = {
+  hotel: TemplateOneAboutPage,
+  "template-hotel": TemplateTwoAboutPage,
 };
 
 type CurrentOrganizationResponse = {
@@ -15,6 +22,7 @@ type CurrentOrganizationResponse = {
     client?: {
       template?: {
         id?: number;
+        slug?: string;
       } | null;
     };
   };
@@ -28,7 +36,7 @@ const getHostname = (host: string) => {
   }
 };
 
-const getTemplateIdForHost = async (host: string, protocol: string) => {
+const getTemplateForHost = async (host: string, protocol: string) => {
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       cache: "no-store",
@@ -41,9 +49,14 @@ const getTemplateIdForHost = async (host: string, protocol: string) => {
     if (!response.ok) return null;
 
     const payload = (await response.json()) as CurrentOrganizationResponse;
-    const templateId = payload?.data?.client?.template?.id;
+    const template = payload?.data?.client?.template;
 
-    return typeof templateId === "number" ? templateId : null;
+    if (!template) return null;
+
+    return {
+      id: typeof template.id === "number" ? template.id : null,
+      slug: typeof template.slug === "string" ? template.slug : null,
+    };
   } catch {
     return null;
   }
@@ -59,9 +72,18 @@ export default async function Page() {
     redirect("/login");
   }
 
-  const templateId = await getTemplateIdForHost(host, protocol);
+  const template = await getTemplateForHost(host, protocol);
+
+  const resolvedTemplateById =
+    template?.id !== null && template?.id !== undefined
+      ? TEMPLATE_COMPONENTS_BY_ID[template.id]
+      : undefined;
+
+  const resolvedTemplateBySlug =
+    template?.slug ? TEMPLATE_COMPONENTS_BY_SLUG[template.slug] : undefined;
+
   const TemplateComponent =
-    (templateId && TEMPLATE_COMPONENTS[templateId]) || TemplateOneAboutPage;
+    resolvedTemplateById || resolvedTemplateBySlug || TemplateOneAboutPage;
 
   return <TemplateComponent />;
 }

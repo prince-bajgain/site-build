@@ -1,14 +1,25 @@
+import AboutPage from '@/components/(public)/About';
+
 export default function TemplateTwoAboutPage() {
-	return (
-		<main className="min-h-screen bg-[#071c19] text-white">
-            <h1 className="text-5xl font-black leading-none sm:text-6xl lg:text-7xl" style={{ fontFamily: "var(--font-playfair)" }}>
-                Hello World 2
-            </h1>
-            <div className="flex flex-wrap gap-3 pt-4">
-                <span className="rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm text-white/90">
-                    Template ID 28
-                </span>
-            </div>
-		</main>
-	);
+    return (
+        <AboutPage
+            title="About Us"
+            theme={{
+                pageBackground: '#071c19',
+                heroBackground: '#071c19',
+                introBackground: '#0b2420',
+                statsBackground: '#081f1b',
+                valuesBackground: '#0d2b26',
+                teamBackground: '#0b2420',
+                cardBackground: '#12332d',
+                accentColor: '#ed0000ff',
+                textColor: '#d8f0ea',
+                mutedTextColor: '#8adccf',
+                headingColor: '#f3fffc',
+                borderColor: 'rgba(93, 214, 194, 0.22)',
+                heroOverlay: 'rgba(7, 28, 25, 0.50)',
+                heroTextColor: '#f7fffd',
+            }}
+        />
+    );
 }
