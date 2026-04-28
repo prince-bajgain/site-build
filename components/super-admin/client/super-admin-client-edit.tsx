@@ -87,12 +87,29 @@ export function EditClientDialog({
           })
           onClose()
         },
-        onError: () => {
+        onError: (error: any) => {
+
+          const data = error?.response?.data
+
+          let message = "Failed to create client."
+
+          if (data && typeof data === "object") {
+            message = Object.entries(data)
+              .map(([field, errors]) => {
+                const errorText = Array.isArray(errors)
+                  ? errors.join(", ")
+                  : errors
+
+                return `${field}: ${errorText}`
+              })
+              .join(" | ")
+          }
+
           showAppToast({
-            title: "Update Failed",
-            subtitle: "Something went wrong while updating client",
+            title: "Missing Address",
+            subtitle: "Looks like you forgot to add your address.",
           })
-        },
+        }
       }
     )
   }
