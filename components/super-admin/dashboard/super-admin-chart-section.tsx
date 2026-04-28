@@ -10,18 +10,24 @@ import {
     CartesianGrid,
     Tooltip,
     ResponsiveContainer,
+    Cell,
 } from "recharts"
 import { CustomTooltip } from "./super-admin-dashboard-tooltip"
 import { ChartHeader } from "./super-admin-chart-header"
 import { useClientGraph } from "@/hooks/super-admin/dashboard/client_graph"
+import { useRevenueGraph } from "@/hooks/super-admin/dashboard/reveune_graph"
 
-type ApiItem = {
+type ClientGraphItem = {
     date: string
     count: number
 }
 
+type RevenueGraphItem = {
+    date: string
+    total_revenue: number
+}
 
-const normalizeData = (data: ApiItem[] = []) => {
+const normalizeClientData = (data: ClientGraphItem[] = []) => {
     return data.map((item) => ({
         month: new Date(item.date).toLocaleDateString("en-US", {
             // If the data is for a week, show the day and month
@@ -33,14 +39,26 @@ const normalizeData = (data: ApiItem[] = []) => {
     }))
 }
 
+const normalizeRevenueData = (data: RevenueGraphItem[] = []) => {
+    return data.map((item) => ({
+        month: new Date(item.date).toLocaleDateString("en-US", {
+            // If the data is for a week, show the day and month
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        }),
+        value: item.total_revenue,
+    }))
+}
 
+//Client_Graph
 export function AreaChartSection({ data }: { data: any[] }) {
 
     const { data: clientGraph } = useClientGraph("week")
     console.log("clientGraph", clientGraph);
 
-    const rawData: ApiItem[] = clientGraph ?? []
-    const chartData = normalizeData(rawData)
+    const rawData: ClientGraphItem[] = clientGraph ?? []
+    const chartData = normalizeClientData(rawData)
 
     return (
         <div className="bg-white rounded-sm border border-gray-100 p-5">
@@ -82,27 +100,63 @@ export function AreaChartSection({ data }: { data: any[] }) {
     )
 }
 
+
+//Revenue_Graph
 export function BarChartSection({ data }: { data: any[] }) {
+    const { data: revenueData } = useRevenueGraph("week")
+
+    const rawData: RevenueGraphItem[] = revenueData ?? []
+    const chartData = normalizeRevenueData(rawData)
+
     return (
-        <div className="bg-white rounded-sm border border-gray-100  p-5">
+        <div className="bg-white rounded-sm border border-gray-100 p-5">
             <ChartHeader title="Revenue Trend" />
+
             <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }} barSize={18}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
+                <BarChart
+                    data={chartData}
+                    margin={{ top: 10, right: 0, left: -20, bottom: 0 }}
+                    barSize={18}
+                >
+                    <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke="#f0f0f0"
+                        vertical={false}
+                    />
+
                     <XAxis
                         dataKey="month"
                         tick={{ fontSize: 11, fill: "#9CA3AF" }}
                         axisLine={false}
                         tickLine={false}
                     />
+
                     <YAxis
                         tick={{ fontSize: 11, fill: "#9CA3AF" }}
                         axisLine={false}
                         tickLine={false}
                         tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                     />
-                    <Tooltip content={<CustomTooltip />} cursor={{ fill: "#B19DB5" }} />
-                    <Bar dataKey="value" fill="#491A53" radius={[4, 4, 0, 0]} />
+
+                    {/* 🔥 Better hover background */}
+                    <Tooltip
+                        content={<CustomTooltip />}
+                        cursor={{
+                            fill: "rgba(73, 26, 83, 0.08)", // soft full-row hover
+                            radius: 6,
+                        }}
+                    />
+
+                    {/* 🔥 Active bar effect */}
+                    <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                        {chartData.map((_, index) => (
+                            <Cell
+                                key={`cell-${index}`}
+                                fill="#491A53"
+                                className="transition-all duration-200 hover:opacity-80"
+                            />
+                        ))}
+                    </Bar>
                 </BarChart>
             </ResponsiveContainer>
         </div>
