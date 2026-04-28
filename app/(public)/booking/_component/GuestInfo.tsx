@@ -1,8 +1,8 @@
 "use client";
 
+import { useCreateBooking } from "@/hooks/public/booking";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useCreateBooking } from "../hooks/hooks";
 
 
 type GuestInfoProps = {

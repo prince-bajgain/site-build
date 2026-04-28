@@ -69,27 +69,64 @@ export function AddTemplateDialog({
     const file = e.dataTransfer.files[0];
     if (file) handleFile(file);
   };
-
   const handleSubmit = () => {
-    if (!name.trim()) return;
+    const errors: string[] = [];
 
+    // Name validation
+    if (!name.trim()) {
+      errors.push("Template name is required.");
+    } else if (name.trim().length < 3) {
+      errors.push("Template name must be at least 3 characters.");
+    }
+
+    // Description validation
+    if (!content.trim()) {
+      errors.push("Description is required.");
+    }
+
+    // Version validation
+    if (version && isNaN(Number(version))) {
+      errors.push("Version must be a number.");
+    }
+
+    // ✅ Image required validation
+    if (!file) {
+      errors.push("Template image is required.");
+    } else {
+      const allowedTypes = ["image/png", "image/jpeg"];
+      if (!allowedTypes.includes(file.type)) {
+        errors.push("Only PNG or JPEG images are allowed.");
+      }
+
+      const maxSize = 5 * 1024 * 1024; // 5MB
+      if (file.size > maxSize) {
+        errors.push("Image size must be less than 5MB.");
+      }
+    }
+
+    // Show errors if any
+    if (errors.length > 0) {
+      toast.error(errors.join(" "));
+      return;
+    }
+
+    // API call
     mutate(
       {
         name: name.trim(),
         content: content.trim(),
-        image: file || undefined,
+        image: file!,
         is_active: true,
         version: version.trim() || "1",
       },
       {
-        onSuccess: (res) => {
+        onSuccess: () => {
           toast.success("Template created successfully!");
-
           reset();
           onClose();
         },
         onError: (err: any) => {
-          toast.error(err.message);
+          toast.error(err?.message || "Something went wrong.");
         },
       }
     );
@@ -118,10 +155,11 @@ export function AddTemplateDialog({
           {/* Template Name */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
-              Template Name
+              Template Name <span className="text-red-500">*</span>
             </Label>
             <Input
               placeholder="Enter template name"
+              required
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
@@ -131,10 +169,11 @@ export function AddTemplateDialog({
           {/* Content */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
-              Description
+              Description <span className="text-red-500">*</span>
             </Label>
             <Textarea
               placeholder="Enter Description"
+              required
               value={content}
               onChange={(e) => setContent(e.target.value)}
               className="min-h-[72px] resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
@@ -144,10 +183,11 @@ export function AddTemplateDialog({
           {/* Version */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
-              Version
-            </Label>
+              Version <span className="text-red-500">*</span>
+            </Label> 
             <Input
               placeholder="Enter template version"
+              required
               value={version}
               onChange={(e) => setVersion(e.target.value)}
               className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
@@ -157,11 +197,12 @@ export function AddTemplateDialog({
           {/* Image Upload */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
-              Preview Image
+              Preview Image <span className="text-red-500">*</span>
             </Label>
 
             <input
               ref={fileInputRef}
+              required
               type="file"
               accept="image/png,image/jpeg"
               className="hidden"

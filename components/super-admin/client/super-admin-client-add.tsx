@@ -50,6 +50,14 @@ export default function SuperAdminClientAdd() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
+    if (!selectedTemplate) {
+      showAppToast({
+        title: "Missing Template",
+        subtitle: "Please select a template.",
+      })
+      return
+    }
+
     setLoading(true)
 
     const payload = {
@@ -87,14 +95,45 @@ export default function SuperAdminClientAdd() {
         router.push("/superadmin/clients")
       },
 
-      onError: () => {
+      onError: (error: any) => {
         setLoading(false)
 
+        const data = error?.response?.data
+
+        let message = "Failed to create client."
+
+        if (data && typeof data === "object") {
+          const messages: string[] = []
+
+          if (data.email) {
+            messages.push("Email is already registered.")
+          }
+
+          if (data.frontend_domain) {
+            messages.push("Frontend domain already exists.")
+          }
+
+          if (data.password) {
+            messages.push("Password must be at least 8 characters.")
+          }
+
+          if (data.phone || data.phone_number) {
+            messages.push("Phone number is invalid or already exists.")
+          }
+
+          // fallback (if any other unexpected error fields)
+          if (messages.length === 0) {
+            message = Object.values(data).flat().join(", ")
+          } else {
+            message = messages.join(" ")
+          }
+        }
+
         showAppToast({
-          title: "Error",
-          subtitle: "Failed to create client.",
+          title: "Validation Error",
+          subtitle: message,
         })
-      },
+      }
     })
   }
 
@@ -279,7 +318,7 @@ export default function SuperAdminClientAdd() {
             Discard
           </Button>
 
-          <Button type="submit"             className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7" disabled={loading || isPending}>
+          <Button type="submit" className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7" disabled={loading || isPending}>
             {loading ? "Creating..." : "Create Client"}
           </Button>
         </div>

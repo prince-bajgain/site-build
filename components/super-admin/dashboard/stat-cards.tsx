@@ -1,4 +1,7 @@
-import { LucideIcon, TrendingUp } from "lucide-react"
+"use client"
+
+import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats"
+import { LucideIcon, TrendingUp, Users, UserCheck, UserX, DollarSign } from "lucide-react"
 
 type Stat = {
   label: string
@@ -10,13 +13,59 @@ type Stat = {
 }
 
 type StatCardsProps = {
-  stats: Stat[]
+  stats?: Stat[] // optional now
 }
 
 export function StatCards({ stats }: StatCardsProps) {
+  const { data: dashboardStats } = useDashboardStats()
+
+  const apiData = dashboardStats?.data
+  console.log("apiData", apiData);
+
+
+  // 🔥 Transform API → UI format
+  const finalStats: Stat[] =
+    stats ??
+    (apiData
+      ? [
+        {
+          label: "Revenue",
+          value: `Rs ${apiData.total_revenue.toLocaleString()}`,
+          change: "+0%",
+          icon: DollarSign,
+          iconBg: "bg-purple-100",
+          iconColor: "text-purple-600",
+        },
+        {
+          label: "Total Users",
+          value: apiData.total_users,
+          change: "+0%",
+          icon: Users,
+          iconBg: "bg-blue-100",
+          iconColor: "text-blue-600",
+        },
+        {
+          label: "Active Users",
+          value: apiData.active_users,
+          change: "+0%",
+          icon: UserCheck,
+          iconBg: "bg-green-100",
+          iconColor: "text-green-600",
+        },
+        {
+          label: "Expired Users",
+          value: apiData.expired_users,
+          change: "+0%",
+          icon: UserX,
+          iconBg: "bg-red-100",
+          iconColor: "text-red-600",
+        },
+      ]
+      : [])
+
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {stats.map((stat, index) => {
+      {finalStats.map((stat, index) => {
         const Icon = stat.icon ?? TrendingUp
 
         return (
