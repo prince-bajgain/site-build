@@ -104,9 +104,9 @@ export default function BookingPage() {
                                 <div
                                     className={`w-10 h-10 border flex items-center justify-center text-sm
                                     ${i === currentStep
-                                        ? "bg-[#AB800A] text-white border-[#AB800A]"
-                                        : "border-[#AB800A] text-[#AB800A]"
-                                    }`}
+                                            ? "bg-[#AB800A] text-white border-[#AB800A]"
+                                            : "border-[#AB800A] text-[#AB800A]"
+                                        }`}
                                 >
                                     {i + 1}
                                 </div>
@@ -135,11 +135,12 @@ export default function BookingPage() {
                                 {/* Check-in */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
-                                        Check-in Date
+                                        Check-in Date <span className="text-red-500">*</span>
                                     </label>
                                     <input
                                         type={checkIn ? "date" : "text"}
                                         placeholder="Select check-in date"
+                                        required
                                         value={checkIn}
                                         min={today}
                                         onFocus={(e) => (e.target.type = "date")}
@@ -152,11 +153,12 @@ export default function BookingPage() {
                                 {/* Check-out */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
-                                        Check-out Date
+                                        Check-out Date <span className="text-red-500">*</span>
                                     </label>
                                     <input
                                         type={checkOut ? "date" : "text"}
                                         placeholder="Select check-out date"
+                                        required
                                         value={checkOut}
                                         min={checkIn || today}
                                         onFocus={(e) => (e.target.type = "date")}
@@ -172,19 +174,24 @@ export default function BookingPage() {
                                 {/* Room */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
-                                        Room
+                                        Room <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
                                         <select
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
+                                            required
                                             className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>Select Room</option>
-                                            <option value="1">Standard Room</option>
-                                            <option value="2">Deluxe Room</option>
-                                            <option value="3">Suite</option>
+                                            <option value="" disabled>
+                                                Select Room No.
+                                            </option>
+
+                                            <option value="1">Room No. 1</option>
+                                            <option value="2">Room No. 2</option>
+                                            <option value="3">Room No. 3</option>
                                         </select>
+
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
                                     </div>
                                 </div>
@@ -192,12 +199,13 @@ export default function BookingPage() {
                                 {/* Guests */}
                                 <div>
                                     <label className="text-[10px] uppercase text-[#AB800A] font-bold">
-                                        No of Guests
+                                        No of Guests <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
                                         <select
                                             value={guests}
                                             onChange={(e) => setGuests(e.target.value)}
+                                            required
                                             className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>Select Guests</option>
@@ -247,7 +255,7 @@ export default function BookingPage() {
                             data={{}}
                             onBack={handleBack}
                             onSubmit={handleSubmit}
-                            
+
                         />
                     )}
                 </div>
