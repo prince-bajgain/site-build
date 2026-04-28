@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { X, ImageIcon, ChevronDown } from "lucide-react";
+import { X, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,13 +14,24 @@ import {
 } from "@/components/ui/dialog";
 import { useCreateTemplate } from "@/hooks/super-admin/template";
 import { Template } from "@/schema/super-admin/template.schema";
-import { toast } from "sonner";
-
+import { showAppToast } from "@/components/common/toaster";
 
 interface AddTemplateDialogProps {
   open: boolean;
   onClose: () => void;
   onAdd: (template: Template) => void;
+}
+
+type FieldErrors = {
+  name?: string;
+  content?: string;
+  version?: string;
+  file?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="text-xs text-red-500 mt-1">{message}</p>;
 }
 
 export function AddTemplateDialog({
@@ -36,6 +47,7 @@ export function AddTemplateDialog({
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -46,6 +58,7 @@ export function AddTemplateDialog({
     setPreviewImage(null);
     setFile(null);
     setIsDragging(false);
+    setErrors({});
   };
 
   const handleClose = () => {
@@ -53,64 +66,56 @@ export function AddTemplateDialog({
     onClose();
   };
 
-  const handleFile = (file: File) => {
-    if (!file) return;
+  const clearFieldError = (field: keyof FieldErrors) => {
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
 
-    setFile(file);
-
+  const handleFile = (f: File) => {
+    if (!f) return;
+    setFile(f);
+    clearFieldError("file");
     const reader = new FileReader();
     reader.onload = (e) => setPreviewImage(e.target?.result as string);
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(f);
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files[0];
-    if (file) handleFile(file);
+    const dropped = e.dataTransfer.files[0];
+    if (dropped) handleFile(dropped);
   };
-  const handleSubmit = () => {
-    const errors: string[] = [];
 
-    // Name validation
-    if (!name.trim()) {
-      errors.push("Template name is required.");
-    } else if (name.trim().length < 3) {
-      errors.push("Template name must be at least 3 characters.");
-    }
+  const validate = (): boolean => {
+    const newErrors: FieldErrors = {};
 
-    // Description validation
-    if (!content.trim()) {
-      errors.push("Description is required.");
-    }
+    if (!name.trim()) newErrors.name = "Template name is required.";
+    else if (name.trim().length < 3)
+      newErrors.name = "Template name must be at least 3 characters.";
 
-    // Version validation
-    if (version && isNaN(Number(version))) {
-      errors.push("Version must be a number.");
-    }
+    if (!content.trim()) newErrors.content = "Description is required.";
 
-    // ✅ Image required validation
+    if (!version.trim()) newErrors.version = "Version is required.";
+    else if (isNaN(Number(version)))
+      newErrors.version = "Version must be a number.";
+
     if (!file) {
-      errors.push("Template image is required.");
+      newErrors.file = "Template image is required.";
     } else {
       const allowedTypes = ["image/png", "image/jpeg"];
-      if (!allowedTypes.includes(file.type)) {
-        errors.push("Only PNG or JPEG images are allowed.");
-      }
-
-      const maxSize = 5 * 1024 * 1024; // 5MB
-      if (file.size > maxSize) {
-        errors.push("Image size must be less than 5MB.");
-      }
+      if (!allowedTypes.includes(file.type))
+        newErrors.file = "Only PNG or JPEG images are allowed.";
+      else if (file.size > 5 * 1024 * 1024)
+        newErrors.file = "Image size must be less than 5MB.";
     }
 
-    // Show errors if any
-    if (errors.length > 0) {
-      toast.error(errors.join(" "));
-      return;
-    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
-    // API call
+  const handleSubmit = () => {
+    if (!validate()) return;
+
     mutate(
       {
         name: name.trim(),
@@ -121,20 +126,49 @@ export function AddTemplateDialog({
       },
       {
         onSuccess: () => {
-          toast.success("Template created successfully!");
+          showAppToast({
+            title: "Template Created",
+            subtitle: "Template created successfully!",
+          });
           reset();
           onClose();
         },
         onError: (err: any) => {
-          toast.error(err?.message || "Something went wrong.");
+          const data = err?.response?.data;
+
+          if (data && typeof data === "object") {
+            const serverErrors: FieldErrors = {};
+
+            if (data.name) serverErrors.name = "Template name already exists.";
+            if (data.version) serverErrors.version = "Version is invalid.";
+            if (data.image || data.file) serverErrors.file = "Image upload failed. Try a different file.";
+
+            if (Object.keys(serverErrors).length > 0) {
+              setErrors((prev) => ({ ...prev, ...serverErrors }));
+            } else {
+              showAppToast({
+                title: "Error",
+                subtitle: err?.message || "Something went wrong.",
+              });
+            }
+          } else {
+            showAppToast({
+              title: "Error",
+              subtitle: err?.message || "Something went wrong.",
+            });
+          }
         },
       }
     );
   };
 
+  const inputClass = (field: keyof FieldErrors) =>
+    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""}`;
+
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[520px] h-[90vh] flex flex-col p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
+
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <DialogTitle className="text-[17px] font-bold text-gray-900">
@@ -152,6 +186,7 @@ export function AddTemplateDialog({
 
         {/* Body */}
         <div className="flex-1 no-scrollbar overflow-y-auto px-6 py-5 space-y-4 pr-2">
+
           {/* Template Name */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
@@ -159,39 +194,39 @@ export function AddTemplateDialog({
             </Label>
             <Input
               placeholder="Enter template name"
-              required
               value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+              onChange={(e) => { setName(e.target.value); clearFieldError("name"); }}
+              className={inputClass("name")}
             />
+            <FieldError message={errors.name} />
           </div>
 
-          {/* Content */}
+          {/* Description */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
               Description <span className="text-red-500">*</span>
             </Label>
             <Textarea
               placeholder="Enter Description"
-              required
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="min-h-[72px] resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+              onChange={(e) => { setContent(e.target.value); clearFieldError("content"); }}
+              className={`min-h-[72px] resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors.content ? " border-red-400 focus-visible:ring-red-300" : ""}`}
             />
+            <FieldError message={errors.content} />
           </div>
 
           {/* Version */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
               Version <span className="text-red-500">*</span>
-            </Label> 
+            </Label>
             <Input
               placeholder="Enter template version"
-              required
               value={version}
-              onChange={(e) => setVersion(e.target.value)}
-              className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
+              onChange={(e) => { setVersion(e.target.value); clearFieldError("version"); }}
+              className={inputClass("version")}
             />
+            <FieldError message={errors.version} />
           </div>
 
           {/* Image Upload */}
@@ -202,13 +237,12 @@ export function AddTemplateDialog({
 
             <input
               ref={fileInputRef}
-              required
               type="file"
               accept="image/png,image/jpeg"
               className="hidden"
               onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleFile(file);
+                const f = e.target.files?.[0];
+                if (f) handleFile(f);
               }}
             />
 
@@ -232,29 +266,28 @@ export function AddTemplateDialog({
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
+                onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
-                className={`flex flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed py-8 cursor-pointer
+                className={`flex flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed py-8 cursor-pointer transition-colors
                   ${isDragging
                     ? "border-blue-400 bg-blue-50"
-                    : "border-gray-200 bg-gray-50 hover:border-gray-300"
+                    : errors.file
+                      ? "border-red-400 bg-red-50/30"
+                      : "border-gray-200 bg-gray-50 hover:border-gray-300"
                   }`}
               >
-                <div className="flex size-10 items-center justify-center rounded-sm bg-gray-100">
-                  <ImageIcon className="size-5 text-gray-400" />
+                <div className={`flex size-10 items-center justify-center rounded-sm ${errors.file ? "bg-red-50" : "bg-gray-100"}`}>
+                  <ImageIcon className={`size-5 ${errors.file ? "text-red-400" : "text-gray-400"}`} />
                 </div>
                 <p className="text-sm text-gray-600 font-medium">
                   Click or drag to upload
                 </p>
-                <p className="text-xs text-gray-400">
-                  PNG, JPEG (Max 5MB)
-                </p>
+                <p className="text-xs text-gray-400">PNG, JPEG (Max 5MB)</p>
               </div>
             )}
+
+            <FieldError message={errors.file} />
           </div>
         </div>
 
@@ -263,11 +296,15 @@ export function AddTemplateDialog({
           <Button variant="outline" onClick={handleClose}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit} disabled={!name.trim() || isPending}
-            className="cursor-pointer bg-primary-6 text-white hover:bg-primary-7">
+          <Button
+            onClick={handleSubmit}
+            disabled={isPending}
+            className="cursor-pointer bg-primary-6 text-white hover:bg-primary-7"
+          >
             {isPending ? "Creating..." : "Add Template"}
           </Button>
         </div>
+
       </DialogContent>
     </Dialog>
   );

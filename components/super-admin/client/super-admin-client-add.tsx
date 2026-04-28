@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, Currency, DollarSignIcon } from "lucide-react"
+import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -17,13 +17,33 @@ import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useCreateClient } from "@/hooks/super-admin/client"
 
+type FieldErrors = {
+  clientName?: string
+  frontendDomain?: string
+  expiryDate?: string
+  selectedTemplate?: string
+  amount?: string
+  plan?: string
+  fullName?: string
+  email?: string
+  phone?: string
+  password?: string
+  location?: string
+  address?: string
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null
+  return <p className="text-xs text-red-500 mt-1">{message}</p>
+}
+
 export default function SuperAdminClientAdd() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
-  console.log(templates)
   const { mutate: createClient, isPending } = useCreateClient()
 
   const [loading, setLoading] = useState(false)
+  const [errors, setErrors] = useState<FieldErrors>({})
 
   // Client State
   const [clientName, setClientName] = useState("")
@@ -36,50 +56,86 @@ export default function SuperAdminClientAdd() {
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")
   const [password, setPassword] = useState("")
-  const [address, setAddress] = useState("")
   const [location, setLocation] = useState("")
+  const [address, setAddress] = useState("")
   const [amount, setAmount] = useState("")
   const [plan, setPlan] = useState("")
 
-  const buildSchemaName = (value: string) =>
-    value
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "")
+  const clearFieldError = (field: keyof FieldErrors) => {
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
+  }
+
+  const validate = (): boolean => {
+    const newErrors: FieldErrors = {}
+
+    if (!clientName.trim()) newErrors.clientName = "Client name is required."
+
+    if (!frontendDomain.trim()) {
+      newErrors.frontendDomain = "Frontend domain is required."
+    } else if (!/^https?:\/\/.+/.test(frontendDomain)) {
+      newErrors.frontendDomain = "Enter a valid URL starting with http:// or https://."
+    }
+
+    if (!expiryDate) newErrors.expiryDate = "Expiry date is required."
+
+    if (!selectedTemplate) newErrors.selectedTemplate = "Please select a template."
+
+    if (!amount) {
+      newErrors.amount = "Amount is required."
+    } else if (isNaN(Number(amount)) || Number(amount) <= 0) {
+      newErrors.amount = "Enter a valid positive amount."
+    }
+
+    if (!plan.trim()) newErrors.plan = "Plan is required."
+
+    if (!fullName.trim()) newErrors.fullName = "Full name is required."
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required."
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = "Enter a valid email address."
+    }
+
+    if (!phone.trim()) newErrors.phone = "Phone number is required."
+
+    if (!password) {
+      newErrors.password = "Password is required."
+    } else if (password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters."
+    }
+
+    if (!location.trim()) newErrors.location = "Location is required."
+    if (!address.trim()) newErrors.address = "Address is required."
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    if (!selectedTemplate) {
-      showAppToast({
-        title: "Missing Template",
-        subtitle: "Please select a template.",
-      })
-      return
-    }
+    if (!validate()) return
 
     setLoading(true)
 
     const payload = {
-      name: clientName,
-      frontend_domain: frontendDomain,
+      name: clientName.trim(),
+      frontend_domain: frontendDomain.trim(),
       expire_date: expiryDate,
       template: Number(selectedTemplate),
       is_active: true,
       has_complete_info: false,
       logo: null,
       amount: Number(amount),
-      plan: plan,
+      plan: plan.trim(),
 
-
-      full_name: fullName,
-      email: email,
-      phone_number: phone,
-      password: password,
-      address: address,
-      location: location,
+      full_name: fullName.trim(),
+      email: email.trim(),
+      phone_number: phone.trim(),
+      password,
+      location: location.trim(),
+      address: address.trim(),
       purchaseDate: expiryDate,
-      expiryDate: expiryDate,
       user: 1,
     }
 
@@ -100,47 +156,35 @@ export default function SuperAdminClientAdd() {
 
         const data = error?.response?.data
 
-        let message = "Failed to create client."
-
         if (data && typeof data === "object") {
-          const messages: string[] = []
+          const serverErrors: FieldErrors = {}
 
-          if (data.email) {
-            messages.push("Email is already registered.")
-          }
+          if (data.email) serverErrors.email = "Email is already registered."
+          if (data.frontend_domain) serverErrors.frontendDomain = "Frontend domain already exists."
+          if (data.password) serverErrors.password = "Password must be at least 8 characters."
+          if (data.phone || data.phone_number)
+            serverErrors.phone = "Phone number is invalid or already exists."
+          if (data.location) serverErrors.location = "Location is invalid."
+          if (data.address) serverErrors.address = "Address is invalid."
 
-          if (data.frontend_domain) {
-            messages.push("Frontend domain already exists.")
-          }
 
-          if (data.password) {
-            messages.push("Password must be at least 8 characters.")
-          }
-
-          if (data.phone || data.phone_number) {
-            messages.push("Phone number is invalid or already exists.")
-          }
-
-          // fallback (if any other unexpected error fields)
-          if (messages.length === 0) {
-            message = Object.values(data).flat().join(", ")
+          if (Object.keys(serverErrors).length > 0) {
+            setErrors((prev) => ({ ...prev, ...serverErrors }))
           } else {
-            message = messages.join(" ")
+            const message = Object.values(data).flat().join(", ")
+            showAppToast({ title: "Error", subtitle: message })
           }
+        } else {
+          showAppToast({ title: "Error", subtitle: "Failed to create client." })
         }
-
-        showAppToast({
-          title: "Validation Error",
-          subtitle: message,
-        })
-      }
+      },
     })
   }
 
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-10">
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6" noValidate>
 
         {/* Organization Information */}
         <div className="bg-white p-6 rounded-sm border border-gray-100 space-y-5">
@@ -151,61 +195,67 @@ export default function SuperAdminClientAdd() {
             </h2>
           </div>
 
+          {/* Client Name */}
           <div className="space-y-1.5">
-            <Label>Client / Hotel Name <span className="text-red-500">*</span> </Label>
+            <Label>Client / Hotel Name <span className="text-red-500">*</span></Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 value={clientName}
-                onChange={(e) => setClientName(e.target.value)}
+                onChange={(e) => { setClientName(e.target.value); clearFieldError("clientName") }}
                 placeholder="e.g., The Grand Hotel"
-                className="pl-10 h-11 bg-gray-50/30 border-gray-200 focus:bg-white transition-all"
-                required
+                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 focus:bg-white transition-all ${errors.clientName ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.clientName} />
           </div>
 
+          {/* Frontend Domain */}
           <div className="space-y-1.5">
-            <Label>Frontend Domain  <span className="text-red-500">*</span> </Label>
-            <div className="relative flex items-center">
-              <Globe className="absolute left-3 size-4 text-gray-400" />
+            <Label>Frontend Domain <span className="text-red-500">*</span></Label>
+            <div className="relative">
+              <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 value={frontendDomain}
-                onChange={(e) =>
+                onChange={(e) => {
                   setFrontendDomain(e.target.value.toLowerCase().replace(/\s+/g, ""))
-                }
+                  clearFieldError("frontendDomain")
+                }}
                 placeholder="https://myhotel.com"
-                className="pl-10 h-11 bg-gray-50/30 border-gray-200 rounded-r-none"
-                required
+                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.frontendDomain ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.frontendDomain} />
           </div>
 
+          {/* Expiry Date */}
           <div className="space-y-1.5">
-            <Label>Expiry Date  <span className="text-red-500">*</span> </Label>
+            <Label>Expiry Date <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="date"
                 value={expiryDate}
-                onChange={(e) => setExpiryDate(e.target.value)}
-                placeholder="Select expiry date"
-                className="pl-10 h-11 bg-gray-50/30 border-gray-200"
-                required
+                onChange={(e) => { setExpiryDate(e.target.value); clearFieldError("expiryDate") }}
+                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.expiryDate ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.expiryDate} />
           </div>
 
+          {/* Template */}
           <div className="space-y-1.5">
-            <Label>Assign Template  <span className="text-red-500">*</span> </Label>
-            <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
-              <SelectTrigger className="h-11 bg-gray-50/30 border-gray-200">
+            <Label>Assign Template <span className="text-red-500">*</span></Label>
+            <Select
+              value={selectedTemplate}
+              onValueChange={(val) => { setSelectedTemplate(val); clearFieldError("selectedTemplate") }}
+            >
+              <SelectTrigger className={`h-11 bg-gray-50/30 border-gray-200 ${errors.selectedTemplate ? "border-red-400 focus-visible:ring-red-300" : ""}`}>
                 <div className="flex items-center gap-2">
                   <Layout className="size-4 text-gray-400" />
                   <SelectValue placeholder="Select a template" />
                 </div>
               </SelectTrigger>
-
               <SelectContent>
                 {templates?.map((template: any) => (
                   <SelectItem key={template.id} value={String(template.id)}>
@@ -214,38 +264,39 @@ export default function SuperAdminClientAdd() {
                 ))}
               </SelectContent>
             </Select>
+            <FieldError message={errors.selectedTemplate} />
           </div>
 
           {/* Amount */}
           <div className="space-y-1.5">
-            <Label>Amount  <span className="text-red-500">*</span> </Label>
+            <Label>Amount <span className="text-red-500">*</span></Label>
             <div className="relative">
               <DollarSignIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="number"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => { setAmount(e.target.value); clearFieldError("amount") }}
                 placeholder="Enter amount"
-                className="pl-10 h-11 bg-gray-50/30 border-gray-200"
-                required
+                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.amount ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.amount} />
           </div>
 
-          {/* plan */}
+          {/* Plan */}
           <div className="space-y-1.5">
-            <Label>Plan  <span className="text-red-500">*</span> </Label>
+            <Label>Plan <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="text"
                 value={plan}
-                onChange={(e) => setPlan(e.target.value)}
+                onChange={(e) => { setPlan(e.target.value); clearFieldError("plan") }}
                 placeholder="Enter plan"
-                className="pl-10 h-11 bg-gray-50/30 border-gray-200"
-                required
+                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.plan ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.plan} />
           </div>
         </div>
 
@@ -258,57 +309,96 @@ export default function SuperAdminClientAdd() {
             </h2>
           </div>
 
+          {/* Full Name */}
           <div className="space-y-1.5">
-            <Label>Full Name  <span className="text-red-500">*</span> </Label>
+            <Label>Full Name <span className="text-red-500">*</span></Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input placeholder="John Doe" value={fullName} onChange={(e) => setFullName(e.target.value)} className="pl-10" />
+              <Input
+                placeholder="John Doe"
+                value={fullName}
+                onChange={(e) => { setFullName(e.target.value); clearFieldError("fullName") }}
+                className={`pl-10 ${errors.fullName ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+              />
             </div>
+            <FieldError message={errors.fullName} />
           </div>
 
+          {/* Email */}
           <div className="space-y-1.5">
-            <Label>Email  <span className="text-red-500">*</span> </Label>
+            <Label>Email <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); clearFieldError("email") }}
                 placeholder="admin@example.com"
-                className="pl-10"
+                className={`pl-10 ${errors.email ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
+            <FieldError message={errors.email} />
           </div>
 
+          {/* Phone */}
           <div className="space-y-1.5">
-            <Label>Phone <span className="text-red-500">*</span> </Label>
+            <Label>Phone <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input placeholder="+977 9800000000" value={phone} onChange={(e) => setPhone(e.target.value)} className="pl-10" />
+              <Input
+                placeholder="+977 9800000000"
+                value={phone}
+                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+              />
             </div>
+            <FieldError message={errors.phone} />
           </div>
 
+          {/* Password */}
           <div className="space-y-1.5">
-            <Label>Password  <span className="text-red-500">*</span> </Label>
+            <Label>Password <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input placeholder="Enter password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="pl-10" />
+              <Input
+                placeholder="Enter password"
+                type="password"
+                value={password}
+                onChange={(e) => { setPassword(e.target.value); clearFieldError("password") }}
+                className={`pl-10 ${errors.password ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+              />
             </div>
+            <FieldError message={errors.password} />
           </div>
 
+          {/* location */}
           <div className="space-y-1.5">
-            <Label>Address  <span className="text-red-500">*</span> </Label>
+            <Label>location <span className="text-red-500">*</span></Label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input placeholder="123 Main Street" value={address} onChange={(e) => setAddress(e.target.value)} className="pl-10" />
+              <Input
+                placeholder="123 Main Street"
+                value={location}
+                onChange={(e) => { setLocation(e.target.value); clearFieldError("location") }}
+                className={`pl-10 ${errors.location ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+              />
             </div>
+            <FieldError message={errors.location} />
           </div>
 
+
+          {/* address */}
           <div className="space-y-1.5">
-            <Label>Location</Label>
+            <Label>address <span className="text-red-500">*</span></Label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input placeholder="Kathmandu, Nepal" value={location} onChange={(e) => setLocation(e.target.value)} className="pl-10" />
+              <Input
+                placeholder="123 Main Street"
+                value={address}
+                onChange={(e) => { setAddress(e.target.value); clearFieldError("address") }}
+                className={`pl-10 ${errors.address ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+              />
             </div>
+            <FieldError message={errors.address} />
           </div>
         </div>
 
@@ -317,8 +407,11 @@ export default function SuperAdminClientAdd() {
           <Button type="button" variant="outline" onClick={() => router.back()} disabled={loading}>
             Discard
           </Button>
-
-          <Button type="submit" className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7" disabled={loading || isPending}>
+          <Button
+            type="submit"
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            disabled={loading || isPending}
+          >
             {loading ? "Creating..." : "Create Client"}
           </Button>
         </div>
