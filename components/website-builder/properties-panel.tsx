@@ -30,6 +30,7 @@ import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
 import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
+import FacilityHeaderSection from './sub-section/facilities/facility-header';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -151,6 +152,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.restaurantMenu && (
         <RestroHeaderSection />
+      )}
+
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.facilities && (
+        <FacilityHeaderSection />
       )}
 
       {selectedSection.type === 'hero' && (
