@@ -69,7 +69,12 @@ export const updateTemplate = async (
 
   const res = await apiClient.patch(
     `/api/v1/template/templates/${slug}/`,
-    formData
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
   );
 
   return templateSchema.parse(res.data);
