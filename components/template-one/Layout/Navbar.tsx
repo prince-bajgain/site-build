@@ -23,12 +23,12 @@ const Navbar = () => {
     const pathname = usePathname()
 
     const links: NavLink[] = [
-        { name: "About Us", path: "/about" },
-        { name: "Rooms & Suites", path: "/room" },
-        { name: "Restaurant & Menu", path: "/restaurant" },
-        { name: "Facilities", path: "/facilities" },
-        { name: "Gallery", path: "/gallery" },
-        { name: "Contact", path: "/contact" },
+        { name: "About Us", path: "/tempone-about" },
+        { name: "Rooms & Suites", path: "/tempone-room" },
+        { name: "Restaurant & Menu", path: "/tempone-restaurant" },
+        { name: "Facilities", path: "/tempone-facilities" },
+        { name: "Gallery", path: "/tempone-gallery" },
+        { name: "Contact", path: "/tempone-contact" },
     ]
 
     useEffect(() => {
@@ -73,8 +73,8 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`transition-colors font-semibold ${pathname === link.path
-                                    ? "text-[#D4CDC6]"
-                                    : "text-[#6F6357] hover:text-[#6F6357]/90"
+                                    ? "text-[#6F6357]/90"
+                                    : "text-[#6F6357] hover:text-[#6F6357]/90 "
                                     }`}
                             >
                                 {link.name}
