@@ -1,8 +1,7 @@
-
-import React from 'react'
-
-export const page = () => {
+export default function TemponeRoomsPage() {
   return (
-    <div>page</div>
+    <div>
+      Tempone Rooms Page
+    </div>
   )
 }
