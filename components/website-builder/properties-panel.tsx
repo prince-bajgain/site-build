@@ -33,6 +33,7 @@ import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
 import FacilityHeaderSection from './sub-section/facilities/facility-header';
 import FacilityValueSection from './sub-section/facilities/facility-values';
 import FacilityAddModal from './modals/facility-modal/facility-modal';
+import FacilityContactSection from './sub-section/facilities/facility-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -209,6 +210,11 @@ export default function PropertiesPanel({
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.restaurantMenu && (
         <RestroContactSection />
       )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.facilities && (
+        <FacilityContactSection />
+      )}
+
 
       {selectedSection.type === 'awards' && (
         <AwardsRecognitionSection />
