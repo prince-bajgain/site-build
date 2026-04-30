@@ -11,6 +11,7 @@ export type ClientListItem = {
     full_name: string;
     phone_number?: string;
     email?: string;
+    location?: string;
     address?: string;
     frontend_domain?: string;
     planning: string;
@@ -41,7 +42,7 @@ export const useGetClient = () => {
                 full_name: item.user?.full_name ?? item.full_name ?? item.name,
                 phone_number: item.user?.phone_number ?? "",
                 email: item.user?.email ?? "",
-                address: item.address ?? "",
+                location: item.location ?? "",
                 frontend_domain: item.frontend_domain ?? "",
                 name: item.name,
                 planning: `${item.planning || item.template?.name}` || "N/A",

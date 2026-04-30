@@ -20,7 +20,6 @@ export function StatCards({ stats }: StatCardsProps) {
   const { data: dashboardStats } = useDashboardStats()
 
   const apiData = dashboardStats?.data
-  console.log("apiData", apiData);
 
 
   // 🔥 Transform API → UI format
