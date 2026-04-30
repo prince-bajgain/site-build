@@ -5,7 +5,7 @@ import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import { MapPin, Phone, Mail } from "lucide-react"
 import Image from "next/image"
 import Container from "@/components/ui/container"
-import { useHeader } from "@/hooks/public/header"
+import { useHeader } from "@/hooks/public/contact"
 
 const Footer = () => {
   const { data } = useHeader()

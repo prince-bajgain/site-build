@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Container from "@/components/ui/container"
-import { useHeader } from "@/hooks/public/header"
+import { useHeader } from "@/hooks/public/contact"
 
 type NavLink = {
     name: string
