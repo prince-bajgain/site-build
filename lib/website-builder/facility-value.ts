@@ -1,17 +1,47 @@
 export type Facility = {
     id: string
-    dish_name: string
-    price: string
-    types: string[]
-    categories: string[]
-    available: boolean
+    Name: string
+    description:string
+    Photo?: string
+    visibleOnSite: boolean
 }
 
-export const INITIAL_VALUES: Facility[] = [
-    { id: "1", dish_name: "Title", price: "Description", types: ["Type 1"], categories: ["Category 1"], available: true },
-    { id: "2", dish_name: "Title", price: "Description", types: ["Type 2"], categories: ["Category 2"], available: false },
-    { id: "3", dish_name: "Title", price: "Description", types: ["Type 1"], categories: ["Category 1"], available: true },
-    { id: "4", dish_name: "Title", price: "Description", types: ["Type 3"], categories: ["Category 3"], available: true },
-    { id: "5", dish_name: "Title", price: "Description", types: ["Type 2"], categories: ["Category 2"], available: true },
-    { id: "6", dish_name: "Title", price: "Description", types: ["Type 1"], categories: ["Category 1"], available: false },
+const FACILITY_NAMES = [
+    "Ava Thompson",
+    "Benjamin Clarke",
+    "Chloe Bennett",
+    "Daniel Brooks",
+    "Ella Morgan",
+    "Farhan Ali",
+    "Grace Patel",
+    "Hannah Lee",
+    "Isaac Turner",
+    "Julia Ross",
 ]
+
+const FACILITY_DESCRIPTIONS = [
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+]
+
+export const FACILITY_MEMBERS: Facility[] = Array.from({ length: 60 }, (_, index) => {
+    const nameIndex = index % FACILITY_NAMES.length
+    const descriptionIndex = index % FACILITY_DESCRIPTIONS.length
+
+    return {
+        id: String(index + 1),
+        Name: FACILITY_NAMES[nameIndex],
+        description: FACILITY_DESCRIPTIONS[descriptionIndex],
+        visibleOnSite: index % 4 !== 2,
+    }
+})

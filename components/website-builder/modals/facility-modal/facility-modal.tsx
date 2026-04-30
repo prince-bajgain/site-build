@@ -15,10 +15,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 type FacilityFormValues = {
-    dish_name: string
-    price: string
-    types: string[]
-    categories: string[]
+    facility_name: string
+    description: string
 }
 
 type ModalMode = "add" | "view" | "edit"
@@ -40,49 +38,36 @@ export default function FacilityAddModal({
     onAdd,
     onUpdate,
 }: FacilityAddModalProps) {
-    const [dish, setDish] = useState("")
-    const [price, setPrice] = useState("")
-    const [types, setTypes] = useState<string[]>([])
-    const [categories, setCategories] = useState<string[]>([])
-
+    const [name, setName] = useState("")
+    const [description, setDescription] = useState("")
 
     useEffect(() => {
         if (!open) {
-            setDish("")
-            setPrice("")
-            setTypes([])
-            setCategories([])
+            setName("")
+            setDescription("")
         } else if (mode === "view" || mode === "edit") {
-            setDish(value?.dish_name || "")
-            setPrice(value?.price || "")
-            setTypes(value?.types || [])
-            setCategories(value?.categories || [])
+            setName(value?.facility_name || "")
+            setDescription(value?.description || "")
         }
     }, [open, mode, value])
 
     const handleSubmit = () => {
-        const nextDish = dish.trim()
-        const nextPrice = price.trim()
-        const nextTypes = types.map((t) => t.trim()).filter((t) => t)
-        const nextCategories = categories.map((c) => c.trim()).filter((c) => c)
-
-        if (!nextDish || !nextPrice || nextTypes.length === 0 || nextCategories.length === 0) {
+        const nextFacilityName = name.trim()
+        const nextDescription = description.trim()
+        
+        if (!nextFacilityName || !nextDescription ) {
             return
         }
 
         if (mode === "add") {
             onAdd?.({
-                dish_name: nextDish,
-                price: nextPrice,
-                types: nextTypes,
-                categories: nextCategories,
+                facility_name: nextFacilityName,
+                description: nextDescription,
             })
         } else if (mode === "edit" && value?.id) {
             onUpdate?.(value.id, {
-                dish_name: nextDish,
-                price: nextPrice,
-                types: nextTypes,
-                categories: nextCategories,
+                facility_name: nextFacilityName,
+                description: nextDescription,
             })
         }
         onOpenChange(false)
@@ -116,8 +101,8 @@ export default function FacilityAddModal({
                         </Label>
                         <Input
                             id="value-dish"
-                            value={dish}
-                            onChange={(e) => !isReadOnly && setDish(e.target.value)}
+                            value={name}
+                            onChange={(e) => !isReadOnly && setName(e.target.value)}
                             placeholder="e.g. Momo,Pizza,Burger"
                             disabled={isReadOnly}
                             className="h-11 text-base"
@@ -126,46 +111,19 @@ export default function FacilityAddModal({
 
                     <div>
                         <Label htmlFor="value-price" className="mb-2 block text-base font-medium text-foreground">
-                            Price
+                            Description
                         </Label>
                         <Input
-                            id="value-price"
+                            id="value-description"
                             type="string"
-                            value={price}
-                            onChange={(e) => !isReadOnly && setPrice(e.target.value) || 0}
+                            value={description}
+                            onChange={(e) => !isReadOnly && setDescription(e.target.value) || 0}
                             placeholder="e.g. 10.99"
                             disabled={isReadOnly}
                             className="h-11 text-base"
                         />
                     </div>
 
-                    <div>
-                        <Label htmlFor="value-types" className="mb-2 block text-base font-medium text-foreground">
-                            Types
-                        </Label>
-                        <Input
-                            id="value-types"
-                            value={types.join(", ")}
-                            onChange={(e) => !isReadOnly && setTypes(e.target.value.split(",").map((v) => v.trim()))}
-                            placeholder="e.g. Veg, Non-Veg"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
-                    </div>
-
-                    <div>
-                        <Label htmlFor="value-categories" className="mb-2 block text-base font-medium text-foreground">
-                            Categories
-                        </Label>
-                        <Input
-                            id="value-categories"
-                            value={categories.join(", ")}
-                            onChange={(e) => !isReadOnly && setCategories(e.target.value.split(",").map((v) => v.trim()))}
-                            placeholder="e.g. Main Course, Dessert"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
-                    </div>
                 </div>
 
                 <div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
@@ -182,9 +140,9 @@ export default function FacilityAddModal({
                             type="button"
                             className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
                             onClick={handleSubmit}
-                            disabled={!dish.trim() || !price.toString().trim() || types.length === 0 || categories.length === 0}
+                            disabled={!name.trim() || !description.toString().trim()}
                         >
-                            {mode === "add" ? "Add Dish" : "Update Dish"}
+                            {mode === "add" ? "Add New Facility" : "Update Facility"}
                         </Button>
                     )}
                 </div>

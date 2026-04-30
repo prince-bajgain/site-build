@@ -4,14 +4,14 @@ import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import FacilityAddModal from "@/components/website-builder/modals/facility-modal/facility-modal"
-import FacilityTable from "@/components/website-builder/builders/restro-builder/restro-table"
-import { Facility, INITIAL_VALUES } from "@/lib/website-builder/facility-value"
+import FacilityTable from "@/components/website-builder/builders/facility-builder/facility-table"
+import { Facility,FACILITY_MEMBERS } from "@/lib/website-builder/facility-value"
 
 type ModalMode = "add" | "view" | "edit"
             
 export default function FacilityValueSection() {
     const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState(INITIAL_VALUES)
+    const [values, setValues] = useState(FACILITY_MEMBERS)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedValue, setSelectedValue] = useState<Facility | null>(null)
@@ -28,7 +28,7 @@ export default function FacilityValueSection() {
         setValues((prev) =>
             prev.map((value) =>
                 value.id === id
-                    ? { ...value, available: !value.available }
+                    ? { ...value, available: !value.visibleOnSite }
                     : value
             )
         )
@@ -58,24 +58,22 @@ export default function FacilityValueSection() {
         }
     }
 
-    const handleAddValue = (newvalues: { dish_name: string; price: string, types: string[], categories: string[] }) => {
+    const handleAddValue = (newvalues: { facility_name: string; description: string, }) => {
         const newValue: Facility= {
             id: String(values.length + 1),
-            dish_name: newvalues.dish_name,
-            price: newvalues.price,
-            types: newvalues.types,
-            categories: newvalues.categories,
-            available: true,
+            Name: newvalues.facility_name,
+            description: newvalues.description,
+            visibleOnSite: true,
         }
         setValues((prev) => [...prev, newValue])
     }
 
 
-    const handleUpdatevalue = (id: string, values: { dish_name: string; price: string, types: string[], categories: string[] }) => {
+    const handleUpdatevalue = (id: string, values: { facility_name: string; description: string, }) => {
         setValues((prev) =>
             prev.map((value) =>
                 value.id === id
-                    ? { ...value, dish_name: values.dish_name, price: values.price, types: values.types, categories: values.categories }
+                    ? { ...value, Name: values.facility_name, description: values.description }
                     : value
             )
         )
@@ -104,7 +102,6 @@ export default function FacilityValueSection() {
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
-                value={selectedValue ? { ...selectedValue } : undefined}
                 onAdd={handleAddValue}
                 onUpdate={handleUpdatevalue}
             />
