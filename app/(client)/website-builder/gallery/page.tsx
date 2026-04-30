@@ -1,10 +1,8 @@
+'use client';
+
+import WebsiteBuilderEditor from '@/components/website-builder/website-builder-editor';
+import { GALLERY_SECTIONS, PAGE_TYPES } from '@/lib/website-builder/section';
+
 export default function WebsiteBuilderGalleryPage() {
-  return (
-    <div className="rounded-lg border border-border bg-background p-6">
-      <h1 className="text-2xl font-semibold text-foreground">Website Builder - Gallery</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Configure your Gallery page here.
-      </p>
-    </div>
-  )
+  return <WebsiteBuilderEditor pageTitle="Gallery" pageType={PAGE_TYPES.gallery} initialSections={GALLERY_SECTIONS} />;
 }

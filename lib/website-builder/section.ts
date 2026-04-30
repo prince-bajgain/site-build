@@ -56,3 +56,9 @@ export const FACILITIES_SECTIONS: Section[] = [
   { id: '2', name: 'Facilities', type: 'facilities' },
   { id: '5', name: 'Contact Us', type: 'contact' },
 ];
+
+export const GALLERY_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
+  { id: '2', name: 'Gallery', type: 'gallery' },
+  { id: '5', name: 'Contact Us', type: 'contact' },
+];
