@@ -276,6 +276,11 @@ export default function PropertiesPanel({
         open={isRestroMenuModalOpen}
         onOpenChange={setIsRestroMenuModalOpen}
       />
+
+      <FacilityAddModal
+        open={isFacilityModalOpen}
+        onOpenChange={setIsFacilityModalOpen}
+      />
       
     </div>
   );

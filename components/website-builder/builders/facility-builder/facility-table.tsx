@@ -34,13 +34,13 @@ export default function FacilitiesTable({
             <TableHeader className="bg-muted/30">
                 <TableRow>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                       Family Name
+                       Facility Name
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                       Family Description
+                       Facility Description
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                       Facility Image
+                       Image
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Visible On Site

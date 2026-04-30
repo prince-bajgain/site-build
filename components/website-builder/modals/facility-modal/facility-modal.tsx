@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X } from "lucide-react"
+import { Upload, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { SunEditorRichTextEditor } from "@/components/common/text-editor/sun-editor-rich-text"
 
 type FacilityFormValues = {
     facility_name: string
@@ -74,7 +75,7 @@ export default function FacilityAddModal({
     }
 
     const isReadOnly = mode === "view"
-    const modalTitle = mode === "add" ? "Add New Dish" : mode === "edit" ? "Edit Dish" : "View Dish"
+    const modalTitle = mode === "add" ? "Add New Facility" : mode === "edit" ? "Edit Facility" : "View Facility"
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -96,34 +97,52 @@ export default function FacilityAddModal({
 
                 <div className="space-y-6 px-6 py-5">
                     <div>
-                        <Label htmlFor="value-dish" className="mb-2 block text-base font-medium text-foreground">
-                            Dish Name
+                        <Label htmlFor="value-facility" className="mb-2 block text-base font-medium text-foreground">
+                            Facility Name
                         </Label>
                         <Input
-                            id="value-dish"
+                            id="value-facility"
                             value={name}
                             onChange={(e) => !isReadOnly && setName(e.target.value)}
-                            placeholder="e.g. Momo,Pizza,Burger"
+                            placeholder="e.g. Spa & Wellness"
                             disabled={isReadOnly}
                             className="h-11 text-base"
                         />
                     </div>
-
                     <div>
-                        <Label htmlFor="value-price" className="mb-2 block text-base font-medium text-foreground">
+                        <Label htmlFor="facility-description" className="mb-2 block text-base font-medium text-foreground">
                             Description
                         </Label>
-                        <Input
-                            id="value-description"
-                            type="string"
-                            value={description}
-                            onChange={(e) => !isReadOnly && setDescription(e.target.value) || 0}
-                            placeholder="e.g. 10.99"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
-                    </div>
 
+                        {isReadOnly ? (
+                            <div
+                                className="flex field-sizing-content min-h-40 w-full rounded-md border border-input bg-muted/30 px-2.5 py-2 text-base text-foreground prose prose-sm max-w-none [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:ml-4"
+                                dangerouslySetInnerHTML={{ __html: description }}
+                            />
+                        ) : (
+                            <SunEditorRichTextEditor
+                                value={description}
+                                onChange={setDescription}
+                                placeholder="e.g. Our award-winning spa offers a sanctuary of calm with a 20m heated pool, vitality pool, sauna..."
+                                minHeight={200}
+                                className="mb-0!"
+                            />
+                        )}
+                    </div>
+                    <div>
+                        <label className="text-sm font-medium text-foreground block mb-2">
+                            Facility Image
+                        </label>
+                        <div className="border border-dashed border-border min-h-44 p-8 flex flex-col items-center justify-center cursor-pointer hover:border-foreground/50 transition-colors">
+                        <Upload className="w-8 h-8 text-muted-foreground mb-2" />
+                        <p className="text-base text-foreground text-center">
+                            Click or drag and drop to upload a file
+                        </p>
+                        <p className="text-xs text-muted-foreground text-center mt-1">
+                            PNG, JPEG (Max 5 MB)
+                        </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
