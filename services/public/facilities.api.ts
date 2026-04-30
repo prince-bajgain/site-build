@@ -1,17 +1,11 @@
-import apiClient from "../axios-api-client";
-import { FacilitiesResponseSchema } from "@/schema/public/facilities";
 
+import apiClient from "@/services/axios-api-client";
+import { FacilitiesSchema } from "@/schema/public/facilities";
 
-// get facilities
 export const getFacilities = async () => {
-  const res = await apiClient.get("/api/v1/public/facilities/");
+  const res = await apiClient.get(
+    "/api/v1/public/facilities/"
+  );
 
-  return FacilitiesResponseSchema.parse(res.data);
-};
-
-// get facility by id
-export const getFacility = async (id: number) => {
-  const res = await apiClient.get(`/api/v1/public/facilities/${id}`);
-
-  return FacilitiesResponseSchema.parse(res.data);
+  return FacilitiesSchema.parse(res.data);
 };
