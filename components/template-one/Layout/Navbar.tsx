@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Container from "@/components/ui/container"
-import { useHeader } from "@/hooks/public/contact"
+import { useHeroHeader } from "@/hooks/public/hero_header"
 
 type NavLink = {
     name: string
@@ -13,9 +13,9 @@ type NavLink = {
 }
 
 const Navbar = () => {
-    const { data: headerData } = useHeader()
+  const { data: headerData } = useHeroHeader();
 
-    const header = headerData?.data
+  const header = headerData;
 
     const [menuOpen, setMenuOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)

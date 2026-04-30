@@ -5,12 +5,15 @@ import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import { MapPin, Phone, Mail } from "lucide-react"
 import Image from "next/image"
 import Container from "@/components/ui/container"
-import { useHeader } from "@/hooks/public/contact"
+import { useGetContactInfo } from "@/hooks/public/contact"
+import { useHeroHeader } from "@/hooks/public/hero_header"
 
 const Footer = () => {
-  const { data } = useHeader()
+  const { data: contactInfoData } = useGetContactInfo();
 
-  const header = data?.data
+  const { data: headerData } = useHeroHeader();
+  const header = headerData;
+  const contactInfo = contactInfoData?.data;
 
   const navLinks = [
     { label: "About Us", href: "/about" },
@@ -21,28 +24,28 @@ const Footer = () => {
     { label: "Contact Us", href: "/contact" },
   ]
 
-  const contactInfo = [
+  const contactDetails = [
     {
       icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 flex-shrink-0" />,
       text:
-        header?.address ||
+        contactInfo?.address1 ||
         "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
       icon: <Phone size={16} className="text-[#C9960C] flex-shrink-0" />,
-      text: header?.phone || "+1 (212) 888-ARCH",
+      text: contactInfo?.phone_number1 || "+1 (212) 888-ARCH",
     },
     {
       icon: <Mail size={16} className="text-[#C9960C] flex-shrink-0" />,
-      text: header?.email || "concierge@arch-ledger.com",
+      text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
   ];
 
   const socialLinks = [
-    { icon: <FaFacebookF size={17} />, href: header?.facebook_url || "#" },
-    { icon: <FaInstagram size={17} />, href: header?.instagram_url || "#" },
-    { icon: <FaTiktok size={17} />, href: header?.twitter_url || "#" },
-    { icon: <FaWhatsapp size={17} />, href: "https://wa.me/919876543210" },
+    { icon: <FaFacebookF size={17} />, href: contactInfo?.facebook_link || "#" },
+    { icon: <FaInstagram size={17} />, href: contactInfo?.insta_link || "#" },
+    { icon: <FaTiktok size={17} />, href: contactInfo?.tiktok_link || "#" },
+    { icon: <FaWhatsapp size={17} />, href: contactInfo?.whatsapp_link || "#" },
   ];
 
   return (
@@ -64,7 +67,7 @@ const Footer = () => {
           />
 
           <p className="text-himalyan-2 text-sm leading-relaxed">
-            {header?.tagline || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
+            {header?.sub_title || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
           </p>
 
           {/* SOCIAL */}
@@ -113,8 +116,8 @@ const Footer = () => {
           </h5>
 
           <ul className="flex flex-col gap-4">
-            {contactInfo.length > 0 ? (
-              contactInfo.map((item: any, index) => (
+            {contactDetails.length > 0 ? (
+              contactDetails.map((item: any, index) => (
                 <li key={index} className="flex text-himalyan-4 items-start gap-3">
                   {item.icon}
                   <span className="text-himalyan-2 text-sm leading-relaxed">
@@ -135,7 +138,7 @@ const Footer = () => {
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
           <p className="text-himalyan-2 text-xs tracking-wide">
-            © {new Date().getFullYear()} {header?.site_name || "CLASSICO THEME"}. ALL RIGHT RESERVED
+            © {new Date().getFullYear()} {header?.title || "CLASSICO THEME"}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
