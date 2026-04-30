@@ -4,6 +4,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
+import { useEffect, useState } from "react";
 
 //Skeleton Loader 
 const FacilitySkeleton = () => (
@@ -15,22 +16,22 @@ const FacilitySkeleton = () => (
                     }`}
             >
                 {/* Image skeleton */}
-                <div className="w-full md:w-1/3 relative h-64 md:h-72 lg:h-80 overflow-hidden flex-shrink-0 rounded-sm">
-                    <div className="w-full h-full bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
+                <div className="w-full md:w-1/3 relative h-64 md:h-72 lg:h-80 overflow-hidden shrink-0 rounded-sm">
+                    <div className="w-full h-full bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
                 </div>
 
                 {/* Text skeleton */}
                 <div className="w-full md:w-1/2 flex flex-col gap-4">
                     {/* Title */}
-                    <div className="h-8 w-2/3 rounded bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
+                    <div className="h-8 w-2/3 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
                     {/* Underline accent */}
                     <div className="h-[2px] w-14 bg-[#e8dfc8]" />
                     {/* Description lines */}
                     <div className="flex flex-col gap-2 mt-1">
-                        <div className="h-4 w-full rounded bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
-                        <div className="h-4 w-full rounded bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
-                        <div className="h-4 w-5/6 rounded bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
-                        <div className="h-4 w-4/6 rounded bg-gradient-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-[length:400%_100%] animate-shimmer" />
+                        <div className="h-4 w-full rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-full rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-5/6 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-4/6 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
                     </div>
                 </div>
             </div>
@@ -40,6 +41,21 @@ const FacilitySkeleton = () => (
 
 const FacilitiesPage = () => {
     const { data, isLoading } = useFacilitiesPage();
+
+      // minimum loading
+      const [minLoading, setMinLoading] = useState(true);
+    
+      useEffect(() => {
+        if (!isLoading) {
+          const timer = setTimeout(() => {
+            setMinLoading(false);
+          }, 3000);
+    
+          return () => clearTimeout(timer);
+        } else {
+          setMinLoading(true);
+        }
+      }, [isLoading]);
 
     return (
         <div>
@@ -53,7 +69,7 @@ const FacilitiesPage = () => {
             {/* Facilities Section */}
             <section className="bg-[#FDF8EE] py-16">
                 <Container>
-                    {isLoading ? (
+                    {isLoading || minLoading ? (
                         <FacilitySkeleton />
                     ) : (
                         <div className="flex flex-col gap-12">
@@ -64,7 +80,7 @@ const FacilitiesPage = () => {
                                         }`}
                                 >
                                     {/* Image */}
-                                    <div className="w-full md:w-1/3 relative h-64 md:h-72 lg:h-80 overflow-hidden flex-shrink-0">
+                                    <div className="w-full md:w-1/3 relative h-64 md:h-72 lg:h-80 overflow-hidden shrink-0">
                                         <Image
                                             src={facility.image}
                                             alt={facility.name}

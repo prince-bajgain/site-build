@@ -12,6 +12,18 @@ import {
 
 import { Gallery } from "@/schema/public/gallery";
 
+//Skeleton Loader 
+const GallerySkeleton = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {[1, 2, 3, 4, 5, 6].map((i) => (
+      <div
+        key={i}
+        className="w-full aspect-4/3 bg-gray-200 animate-pulse"
+      />
+    ))}
+  </div>
+);
+
 const GalleryPage = () => {
   const [activeCategory, setActiveCategory] =
     useState<string>("ALL");
@@ -50,9 +62,9 @@ const GalleryPage = () => {
     activeCategory === "ALL"
       ? galleries
       : galleries.filter(
-          (img: any) =>
-            img.category?.name === activeCategory
-        );
+        (img: any) =>
+          img.category?.name === activeCategory
+      );
 
   return (
     <div>
@@ -73,11 +85,10 @@ const GalleryPage = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest transition-colors duration-200 ${
-                  activeCategory === cat
-                    ? "bg-[#C9960C] text-white"
-                    : "bg-transparent text-[#15395B] hover:bg-[#C9960C]/10"
-                }`}
+                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest transition-colors duration-200 ${activeCategory === cat
+                  ? "bg-[#C9960C] text-white"
+                  : "bg-transparent text-[#15395B] hover:bg-[#C9960C]/10"
+                  }`}
               >
                 {cat}
               </button>
@@ -86,14 +97,7 @@ const GalleryPage = () => {
 
           {/* Loading Skeleton */}
           {isLoading || minLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div
-                  key={i}
-                  className="w-full aspect-4/3 bg-gray-200 animate-pulse"
-                />
-              ))}
-            </div>
+            <GallerySkeleton />
           ) : (
             /* Image Grid */
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
