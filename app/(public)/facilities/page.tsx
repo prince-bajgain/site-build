@@ -3,7 +3,7 @@
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
-import { useGetFacilities } from "@/hooks/public/facilities";
+import { useFacilitiesPage } from "@/hooks/public/facilities";
 
 //Skeleton Loader 
 const FacilitySkeleton = () => (
@@ -39,7 +39,7 @@ const FacilitySkeleton = () => (
 );
 
 const FacilitiesPage = () => {
-    const { data, isLoading } = useGetFacilities();
+    const { data, isLoading } = useFacilitiesPage();
 
     return (
         <div>

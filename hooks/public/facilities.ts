@@ -1,9 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
-import { getFacilities } from "@/services/public/facilities.api";
 
-export const useGetFacilities = () => {
+
+import { getFacilitiesPage } from "@/services/public/facilities.api";
+import { useQuery } from "@tanstack/react-query";
+
+
+export const useFacilitiesPage = () => {
   return useQuery({
-    queryKey: ["facilities"],
-    queryFn: getFacilities,
+    queryKey: ["facilities-page"],
+    queryFn: getFacilitiesPage,
   });
 };
