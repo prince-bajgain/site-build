@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Container from "@/components/ui/container"
-import { useHeader } from "@/hooks/public/header"
+import {  useHeroHeader } from "@/hooks/public/hero_header"
 
 type NavLink = {
   name: string
@@ -13,9 +13,9 @@ type NavLink = {
 }
 
 const Navbar = () => {
-  const { data: headerData } = useHeader()
+  const { data: headerData } = useHeroHeader();
 
-  const header = headerData?.data
+  const header = headerData;
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -72,11 +72,10 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors ${
-                  pathname === link.path
+                className={`transition-colors ${pathname === link.path
                     ? "text-yellow-400"
                     : "text-white/80 hover:text-yellow-400"
-                }`}
+                  }`}
               >
                 {link.name}
               </Link>
@@ -130,11 +129,10 @@ const Navbar = () => {
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg ${
-                pathname === link.path
+              className={`text-lg ${pathname === link.path
                   ? "text-yellow-400 border-b border-yellow-500 w-fit"
                   : "text-white/80 hover:text-yellow-400"
-              }`}
+                }`}
             >
               {link.name}
             </Link>

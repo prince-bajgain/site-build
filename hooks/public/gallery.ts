@@ -1,10 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
-import { getGalleries } from "@/services/public/gallery.api";
+import { getGalleries, getGalleryCategories, getGalleryCategoryBySlug } from "@/services/public/gallery.api";
 
+//Gallery
 export const useGalleries = () => {
   return useQuery({
     queryKey: ["galleries"],
     queryFn: getGalleries,
     staleTime: 1000 * 60 * 5,
+  });
+};
+
+//Gallery Category
+export const useGetGalleryCategories = () => {
+  return useQuery({
+    queryKey: ["gallery-categories"],
+    queryFn: getGalleryCategories,
+  });
+};
+
+// GET SINGLE BY SLUG
+export const useGetGalleryCategoryBySlug = (slug: string) => {
+  return useQuery({
+    queryKey: ["gallery-category", slug],
+    queryFn: () => getGalleryCategoryBySlug(slug),
+    enabled: !!slug,
   });
 };
