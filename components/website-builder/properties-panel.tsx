@@ -29,6 +29,11 @@ import RoomsContactSection from './sub-section/rooms/rooms-contact';
 import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
+import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
+import FacilityHeaderSection from './sub-section/facilities/facility-header';
+import FacilityValueSection from './sub-section/facilities/facility-values';
+import FacilityAddModal from './modals/facility-modal/facility-modal';
+import FacilityContactSection from './sub-section/facilities/facility-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -46,6 +51,7 @@ export default function PropertiesPanel({
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
   const [isRoomyRoomModalOpen, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
+  const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
 
   if (!selectedSection) {
     return (
@@ -65,6 +71,7 @@ export default function PropertiesPanel({
   const isLeadershipSection = selectedSection.type === 'leadership';
   const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
   const isRestroMenuSection = selectedSection.type === 'menu';
+  const isFacilitiesSection = selectedSection.type === 'facilities';
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -109,7 +116,15 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Value
           </button>
-        ) : isLeadershipSection ? (
+        ) : isFacilitiesSection ? (
+          <button
+            onClick={() => setIsFacilityModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Facility
+          </button>
+        ): isLeadershipSection ? (
           <button
             onClick={() => setIsLeadershipModalOpen(true)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
@@ -152,6 +167,10 @@ export default function PropertiesPanel({
         <RestroHeaderSection />
       )}
 
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.facilities && (
+        <FacilityHeaderSection />
+      )}
+
       {selectedSection.type === 'hero' && (
         <HeroSection />
       )}
@@ -160,8 +179,12 @@ export default function PropertiesPanel({
         <AboutSection />
       )}
 
-      {selectedSection.type === 'facilities' && (
+      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.home && (
         <FacilitiesSection />
+      )}
+
+      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.facilities && (
+        <FacilityValueSection />
       )}
 
       {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home && (
@@ -183,6 +206,15 @@ export default function PropertiesPanel({
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.rooms && (
         <RoomsContactSection />
       )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.restaurantMenu && (
+        <RestroContactSection />
+      )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.facilities && (
+        <FacilityContactSection />
+      )}
+
 
       {selectedSection.type === 'awards' && (
         <AwardsRecognitionSection />

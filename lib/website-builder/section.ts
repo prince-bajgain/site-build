@@ -50,3 +50,9 @@ export const RESTAURANT_SECTIONS: Section[] = [
   { id: '2', name: 'Our Menu', type: 'menu' },
   { id: '5', name: 'Contact Us', type: 'contact' },
 ];
+
+export const FACILITIES_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
+  { id: '2', name: 'Facilities', type: 'facilities' },
+  { id: '5', name: 'Contact Us', type: 'contact' },
+];
