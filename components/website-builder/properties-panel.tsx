@@ -34,6 +34,7 @@ import FacilityHeaderSection from './sub-section/facilities/facility-header';
 import FacilityValueSection from './sub-section/facilities/facility-values';
 import FacilityAddModal from './modals/facility-modal/facility-modal';
 import FacilityContactSection from './sub-section/facilities/facility-contact';
+import GalleryHeaderSection from './sub-section/gallery/gallery-header';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -169,6 +170,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.facilities && (
         <FacilityHeaderSection />
+      )}
+
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.gallery && (
+        <GalleryHeaderSection />
       )}
 
       {selectedSection.type === 'hero' && (
