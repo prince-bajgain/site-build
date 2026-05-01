@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const FacilitiesPageSchema = z.object({
+export const facilitiesSchema = z.object({
   id: z.number(),
   created_at: z.string(),
   updated_at: z.string(),
@@ -8,8 +8,9 @@ export const FacilitiesPageSchema = z.object({
   description: z.string(),
   image: z.string(),
   is_visible: z.boolean(),
+  imageOnRight: z.boolean().optional(),
 });
 
-export const FacilitiesPageListSchema = z.array(FacilitiesPageSchema);
+export const FacilitiesPageListSchema = z.array(facilitiesSchema);
 
-export type FacilitiesPage = z.infer<typeof FacilitiesPageSchema>;
+export type Facility = z.infer<typeof facilitiesSchema>;
