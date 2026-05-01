@@ -11,22 +11,7 @@ import { FacilitySkeleton } from "@/components/(public)/loader/facilities";
 const FacilitiesPage = () => {
     const { data: facilities, isLoading } = useFacilitiesPage();
 
-    // minimum loading
-    const [minLoading, setMinLoading] = useState(true);
-
-    useEffect(() => {
-        if (!isLoading) {
-            const timer = setTimeout(() => {
-                setMinLoading(false);
-            }, 3000);
-
-            return () => clearTimeout(timer);
-        } else {
-            setMinLoading(true);
-        }
-    }, [isLoading]);
-
-    return (
+        return (
         <div>
             {/* Hero Banner */}
             <PageBanner
@@ -38,7 +23,7 @@ const FacilitiesPage = () => {
             {/* Facilities Section */}
             <section className="bg-[#FDF8EE] py-16">
                 <Container>
-                    {isLoading || minLoading ? (
+                    {isLoading ? (
                         <FacilitySkeleton />
                     ) : (
                         <div className="flex flex-col gap-12">
