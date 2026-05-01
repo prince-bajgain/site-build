@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
-import RestroTable from "@/components/website-builder/builders/restro-builder/restro-table"
+import GalleryTable from "@/components/website-builder/builders/gallery-builder/gallery-table"
 import { Gallery, INITIAL_VALUES } from "@/lib/website-builder/gallery-value"
 
 type ModalMode = "add" | "view" | "edit"
@@ -72,9 +72,8 @@ export default function GalleryValueSection() {
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <RestroTable
+                <GalleryTable
                     values={paginatedValues}
-                    onToggleVisibility={toggleVisibility}
                     onViewDetails={handleViewDetails}
                     onEditDetails={handleEditDetails}
                 />
