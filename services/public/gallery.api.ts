@@ -1,10 +1,13 @@
 import apiClient from "../axios-api-client";
-import { GalleryCategoryListSchema, GalleryCategorySchema, GalleryResponseSchema } from "@/schema/public/gallery";
+import { GalleryCategoryListSchema, GalleryCategorySchema, GalleryResponseSchema,resultschema } from "@/schema/public/gallery";
 
 // GET all galleries
 export const getGalleries = async () => {
   const res = await apiClient.get("/api/v1/public/gallery-image/");
-  return GalleryResponseSchema.parse(res.data);
+  console.log("res- gallery", res.data.results[0].image);
+
+  return resultschema.parse(res.data);
+  // return res.data
 };
 
 //Get Gallery Category

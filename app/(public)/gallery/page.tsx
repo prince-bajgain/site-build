@@ -30,7 +30,8 @@ const GalleryPage = () => {
 
   // galleries
   const { data, isLoading } = useGalleries();
-  const galleries = data?.data ?? [];
+  const galleries = data?.results ?? [];
+
 
   // categories
   const { data: galleryCategories = [] } =
@@ -107,7 +108,7 @@ const GalleryPage = () => {
                   className="relative w-full aspect-4/3 overflow-hidden group"
                 >
                   <Image
-                    src={image.images}
+                    src={image.image}
                     alt={image.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

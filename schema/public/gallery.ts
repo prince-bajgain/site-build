@@ -6,8 +6,15 @@ export const GallerySchema = z.object({
   created_at: z.string(),
   updated_at: z.string(),
   name: z.string(),
-  images: z.string(), 
+  image: z.string(), 
   category: z.number(),
+});
+
+export const resultschema = z.object({
+  count: z.number(),
+  next: z.string().nullable(),
+  previous: z.string().nullable(),
+  results: z.array(GallerySchema),
 });
 
 export type Gallery = z.infer<typeof GallerySchema>;
@@ -15,7 +22,7 @@ export type Gallery = z.infer<typeof GallerySchema>;
 export const GalleryResponseSchema = z.object({
   status: z.string(),
   message: z.string(),
-  data: z.array(GallerySchema),
+  data: resultschema,
 });
 
 export type GalleryResponse = z.infer<typeof GalleryResponseSchema>;
