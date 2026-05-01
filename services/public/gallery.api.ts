@@ -1,5 +1,5 @@
 import apiClient from "../axios-api-client";
-import { GalleryCategoryListSchema, GalleryCategorySchema, GalleryResponseSchema,resultschema } from "@/schema/public/gallery";
+import { GalleryByCategoryResponseSchema, GalleryCategoryListSchema, GalleryCategorySchema, GalleryResponseSchema,resultschema } from "@/schema/public/gallery";
 
 // GET all galleries
 export const getGalleries = async () => {
@@ -26,4 +26,13 @@ export const getGalleryCategoryBySlug = async (slug: string) => {
   );
 
   return GalleryCategorySchema.parse(res.data);
+};
+
+// GET GALLERIES BY CATEGORY
+export const getGalleriesByCategory = async (slug: string) => {
+  const res = await apiClient.get(
+    `/api/v1/public/gallery-image/${slug}/from-category/`
+  );
+
+  return GalleryByCategoryResponseSchema.parse(res.data);
 };

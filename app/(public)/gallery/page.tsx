@@ -7,6 +7,7 @@ import Image from "next/image";
 
 import {
   useGalleries,
+  useGalleriesByCategory,
   useGetGalleryCategories,
 } from "@/hooks/public/gallery";
 
@@ -18,8 +19,15 @@ const GalleryPage = () => {
     useState<string>("ALL");
 
   // galleries
-  const { data, isLoading } = useGalleries();
-  const galleries = data?.results ?? [];
+  const isAll = activeCategory === "ALL";
+  const { data: allData, isLoading: isLoadingAll } = useGalleries();
+  const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
+
+  const galleries = isAll
+    ? (allData?.results ?? [])
+    : (categoryData?.data?.data ?? []);
+
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
 
   // categories
@@ -28,18 +36,12 @@ const GalleryPage = () => {
 
   // dynamic categories
   const categories = [
-    "ALL",
-    ...galleryCategories.map((cat) => cat.name),
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  // filter galleries
-  const filtered =
-    activeCategory === "ALL"
-      ? galleries
-      : galleries.filter(
-        (img: any) =>
-          img.category?.name === activeCategory
-      );
+  // filtered list (already filtered by server or "ALL")
+  const filtered = galleries;
 
   return (
     <div>
@@ -58,14 +60,14 @@ const GalleryPage = () => {
           <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
             {categories.map((cat) => (
               <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest transition-colors duration-200 ${activeCategory === cat
+                key={cat.slug}
+                onClick={() => setActiveCategory(cat.slug)}
+                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
                   ? "bg-[#C9960C] text-white"
                   : "bg-transparent text-[#15395B] hover:bg-[#C9960C]/10"
                   }`}
               >
-                {cat}
+                {cat.name}
               </button>
             ))}
           </div>
@@ -85,6 +87,7 @@ const GalleryPage = () => {
                     src={image.image}
                     alt={image.name}
                     fill
+                    unoptimized
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
