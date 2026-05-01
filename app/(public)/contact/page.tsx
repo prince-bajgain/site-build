@@ -5,7 +5,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useGetContactInfo } from "@/hooks/public/contact";
+import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 import { ContactSkeleton } from "@/components/(public)/loader/contact";
 
 
@@ -15,9 +15,12 @@ const ContactPage = () => {
         email: "",
         message: "",
     });
-
+    // Get contact info
     const { data: contactInfoData, isLoading } = useGetContactInfo();
     const contact = contactInfoData?.data;
+
+    // Create contact message
+    const contactMutation = useCreateContactMessage();
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -25,9 +28,18 @@ const ContactPage = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        console.log(formData);
+        await contactMutation.mutateAsync({
+            name: formData.fullName,
+            email: formData.email,
+            message: formData.message,
+        });
+        setFormData({
+            fullName: "",
+            email: "",
+            message: "",
+        });
     };
 
     const contactInfo = [
@@ -164,9 +176,10 @@ const ContactPage = () => {
 
                                     <Button
                                         onClick={handleSubmit}
-                                        className="w-full bg-[#C9960C] text-white text-xs font-bold tracking-widest uppercase py-5"
+                                        disabled={contactMutation.isPending}
+                                        className="w-full bg-[#C9960C] text-white text-xs font-bold tracking-widest uppercase py-5 cursor-pointer"
                                     >
-                                        Send Message
+                                        {contactMutation.isPending ? "Sending..." : "Send Message"}
                                     </Button>
                                 </div>
                             </div>
