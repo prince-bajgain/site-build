@@ -18,6 +18,8 @@ export const ContactInfoSchema = z.object({
   insta_link: z.string().nullable(),
   tiktok_link: z.string().nullable(),
   whatsapp_link: z.string().nullable(),
+  imap: z.string().nullable(),
+  short_info: z.string().nullable(),
 });
 
 export const ContactInfoResponseSchema = z.object({
