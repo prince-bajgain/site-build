@@ -5,7 +5,7 @@ import { useMemo, useState } from "react"
 import Pagination from "@/components/common/pagination"
 import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
 import RestroTable from "@/components/website-builder/builders/restro-builder/restro-table"
-import { Menu, INITIAL_VALUES } from "@/lib/website-builder/restro-menu"
+import { Gallery, INITIAL_VALUES } from "@/lib/website-builder/gallery-value"
 
 type ModalMode = "add" | "view" | "edit"
 
@@ -14,7 +14,7 @@ export default function GalleryValueSection() {
     const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<Menu | null>(null)
+    const [selectedValue, setSelectedValue] = useState<Gallery | null>(null)
     const itemsPerPage = 5
 
     const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
@@ -24,15 +24,6 @@ export default function GalleryValueSection() {
         return values.slice(start, start + itemsPerPage)
     }, [values, currentPage])
 
-    const toggleVisibility = (id: string) => {
-        setValues((prev) =>
-            prev.map((value) =>
-                value.id === id
-                    ? { ...value, available: !value.available }
-                    : value
-            )
-        )
-    }
 
     // const handleAddNew = () => {
     //     setModalMode("add")
@@ -58,24 +49,21 @@ export default function GalleryValueSection() {
         }
     }
 
-    const handleAddValue = (newvalues: { dish_name: string; price: string, types: string[], categories: string[] }) => {
-        const newValue: Menu= {
+    const handleAddValue = (newvalues: { gallery_name: string; categories: string[] }) => {
+        const newValue: Gallery= {
             id: String(values.length + 1),
-            dish_name: newvalues.dish_name,
-            price: newvalues.price,
-            types: newvalues.types,
+            gallery_name: newvalues.gallery_name,
             categories: newvalues.categories,
-            available: true,
         }
         setValues((prev) => [...prev, newValue])
     }
 
 
-    const handleUpdatevalue = (id: string, values: { dish_name: string; price: string, types: string[], categories: string[] }) => {
+    const handleUpdatevalue = (id: string, values: { gallery_name: string; categories: string[] }) => {
         setValues((prev) =>
             prev.map((value) =>
                 value.id === id
-                    ? { ...value, dish_name: values.dish_name, price: values.price, types: values.types, categories: values.categories }
+                    ? { ...value, dish_name: values.gallery_name, categories: values.categories }
                     : value
             )
         )
