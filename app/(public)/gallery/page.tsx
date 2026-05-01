@@ -11,18 +11,7 @@ import {
 } from "@/hooks/public/gallery";
 
 import { Gallery } from "@/schema/public/gallery";
-
-//Skeleton Loader 
-const GallerySkeleton = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div
-        key={i}
-        className="w-full aspect-4/3 bg-gray-200 animate-pulse"
-      />
-    ))}
-  </div>
-);
+import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 
 const GalleryPage = () => {
   const [activeCategory, setActiveCategory] =
@@ -36,21 +25,6 @@ const GalleryPage = () => {
   // categories
   const { data: galleryCategories = [] } =
     useGetGalleryCategories();
-
-  // minimum loading
-  const [minLoading, setMinLoading] = useState(true);
-
-  useEffect(() => {
-    if (!isLoading) {
-      const timer = setTimeout(() => {
-        setMinLoading(false);
-      }, 3000);
-
-      return () => clearTimeout(timer);
-    } else {
-      setMinLoading(true);
-    }
-  }, [isLoading]);
 
   // dynamic categories
   const categories = [
@@ -97,7 +71,7 @@ const GalleryPage = () => {
           </div>
 
           {/* Loading Skeleton */}
-          {isLoading || minLoading ? (
+          {isLoading ? (
             <GallerySkeleton />
           ) : (
             /* Image Grid */
