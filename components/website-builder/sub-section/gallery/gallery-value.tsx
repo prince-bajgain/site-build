@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
-import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
+import GalleryAddModal from "@/components/website-builder/modals/gallery-modal/gallery-modal"
 import GalleryTable from "@/components/website-builder/builders/gallery-builder/gallery-table"
 import { Gallery, INITIAL_VALUES } from "@/lib/website-builder/gallery-value"
 
@@ -87,7 +87,7 @@ export default function GalleryValueSection() {
                 </div>
             </div>
 
-            <MenuAddModal
+            <GalleryAddModal
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}

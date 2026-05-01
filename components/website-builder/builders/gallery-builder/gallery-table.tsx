@@ -16,7 +16,6 @@ import type { Gallery } from "@/lib/website-builder/gallery-value";
 
 type GalleryTableProps = {
   values: Gallery[];
-  onToggleVisibility: (id: string) => void;
   onViewDetails?: (id: string) => void;
   onEditDetails?: (id: string) => void;
   onMoveToTrash?: (id: string) => void;
