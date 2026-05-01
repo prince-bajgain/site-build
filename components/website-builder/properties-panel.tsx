@@ -35,6 +35,9 @@ import FacilityValueSection from './sub-section/facilities/facility-values';
 import FacilityAddModal from './modals/facility-modal/facility-modal';
 import FacilityContactSection from './sub-section/facilities/facility-contact';
 import GalleryHeaderSection from './sub-section/gallery/gallery-header';
+import GalleryContactSection from './sub-section/gallery/gallery-contact';
+import GalleryValueSection from './sub-section/gallery/gallery-value';
+import GalleryAddModal from './modals/gallery-modal/gallery-modal';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -53,6 +56,7 @@ export default function PropertiesPanel({
   const [isRoomyRoomModalOpen, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
+  const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
 
   if (!selectedSection) {
     return (
@@ -73,7 +77,8 @@ export default function PropertiesPanel({
   const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
   const isRestroMenuSection = selectedSection.type === 'menu';
   const isFacilitiesSection = selectedSection.type === 'facilities';
-
+  const isGallerySection = selectedSection.type === 'gallery';
+  
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
@@ -149,6 +154,14 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Dish
           </button>
+        ) : isGallerySection ? (
+          <button
+            onClick={() => setIsGalleryModalOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Image
+          </button>
         ) :(
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -220,6 +233,9 @@ export default function PropertiesPanel({
         <FacilityContactSection />
       )}
 
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.gallery && (
+        <GalleryContactSection />
+      )}
 
       {selectedSection.type === 'awards' && (
         <AwardsRecognitionSection />
@@ -263,6 +279,10 @@ export default function PropertiesPanel({
         <AboutValuesSection />
       )}
 
+      {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
+        <GalleryValueSection />
+      )}
+
       <LeadershipAddModal
         open={isLeadershipModalOpen}
         onOpenChange={setIsLeadershipModalOpen}
@@ -285,6 +305,11 @@ export default function PropertiesPanel({
       <FacilityAddModal
         open={isFacilityModalOpen}
         onOpenChange={setIsFacilityModalOpen}
+      />
+
+      <GalleryAddModal
+        open={isGalleryModalOpen}
+        onOpenChange={setIsGalleryModalOpen}
       />
       
     </div>
