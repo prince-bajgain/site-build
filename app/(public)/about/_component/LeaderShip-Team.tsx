@@ -1,14 +1,15 @@
 import Container from '@/components/ui/container'
+import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
 
-
-const team = [
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpgg" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
-];
-
 const LeaderShipTeam = () => {
+
+    const { data: teams = [], isLoading } = useTeams();
+    console.log(teams)
+
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
     return (
         <div>
             {/* Leadership Team Section */}
@@ -29,7 +30,7 @@ const LeaderShipTeam = () => {
 
                     {/* Team Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {team.map((member, index) => (
+                        {teams.map((member, index) => (
                             <div
                                 key={index}
                                 className="border border-[#C9960C]/30 bg-white rounded-sm overflow-hidden"
@@ -50,7 +51,7 @@ const LeaderShipTeam = () => {
                                         {member.name}
                                     </h4>
                                     <p className="text-[#AB800A] text-sm uppercase tracking-wide">
-                                        {member.role}
+                                        {member.position}
                                     </p>
                                 </div>
                             </div>
