@@ -1,24 +1,6 @@
 import Image from "next/image";
 import Container from '@/components/ui/container';
 import { useAboutUs, useCoreValues, useTeams } from "@/hooks/public/about";
-import { AboutUs } from "@/schema/public/about";
-
-type AboutStat = {
-    number: string;
-    label: string;
-    suffix?: string;
-};
-
-type AboutValue = {
-    title: string;
-    description: string;
-};
-
-type AboutTeamMember = {
-    name: string;
-    role: string;
-    image: string;
-};
 
 export type AboutTheme = {
     pageBackground: string;
@@ -42,42 +24,9 @@ export type AboutPageProps = {
     heroImage?: string;
     storyTitle?: string;
     storyText?: string;
-    stats?: AboutStat[];
-    values?: AboutValue[];
-    teamMembers?: AboutTeamMember[];
     theme?: Partial<AboutTheme>;
 };
 
-const DEFAULT_STATS: AboutStat[] = [
-    { number: '20', label: 'Team Members', suffix: '+' },
-    { number: '2026', label: 'Years of Establishment', suffix: '' },
-    { number: '400', label: 'Happy Guests', suffix: '+' },
-    { number: '50', label: 'Awards & Recognition', suffix: '+' },
-];
-
-const DEFAULT_VALUES: AboutValue[] = [
-    {
-        title: 'Passion',
-        description:
-            'Every detail is perfected with passion, from the thread count of our linens to the arrangement of fresh flowers in every room.',
-    },
-    {
-        title: 'Integrity',
-        description:
-            'We honor the art of classic hospitality with unwavering integrity, earning the trust of generations of guests.',
-    },
-    {
-        title: 'Excellence',
-        description:
-            "Our pursuit of excellence is relentless — we don't settle until every guest's experience surpasses their expectations.",
-    },
-];
-
-const DEFAULT_TEAM: AboutTeamMember[] = [
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
-    { name: 'Sir Richard Ashford', role: 'Chairman & Owner', image: '/auth/auth-girl.jpg' },
-];
 
 const DEFAULT_THEME: AboutTheme = {
     pageBackground: '#ffffff',
@@ -107,9 +56,6 @@ export default function AboutPage({
     storyTitle = 'Our Story',
     storyText =
     "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.\n\nFrom our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.",
-    stats = DEFAULT_STATS,
-    values = DEFAULT_VALUES,
-    teamMembers = DEFAULT_TEAM,
     theme,
 }: AboutPageProps) {
     const colors = mergeTheme(theme);
@@ -122,6 +68,7 @@ export default function AboutPage({
 
     return (
         <main className="min-h-screen" style={{ backgroundColor: colors.pageBackground, color: colors.textColor }}>
+            {/* Hero */}
             <section
                 className="relative overflow-hidden"
                 style={{ backgroundColor: colors.heroBackground, color: colors.heroTextColor }}
@@ -141,6 +88,7 @@ export default function AboutPage({
                 </div>
             </section>
 
+            {/* Story */}
             <section className="mb-6" style={{ backgroundColor: colors.introBackground }}>
                 <Container>
                     <div className="flex flex-col items-center justify-center gap-12 py-12 md:flex-row md:gap-20 md:py-16">
@@ -187,7 +135,7 @@ export default function AboutPage({
                                         color: colors.accentColor,
                                     }}
                                 >
-                                    {aboutUs?.team_member_counts ?? stats[0]?.number ?? '0'}
+                                    {aboutUs?.team_member_counts}
                                 </h3>
 
                                 <span
@@ -216,7 +164,7 @@ export default function AboutPage({
                                         color: colors.accentColor,
                                     }}
                                 >
-                                    {aboutUs?.year_of_establishment ?? stats[1]?.number ?? '0'}
+                                    {aboutUs?.year_of_establishment}
                                 </h3>
                             </div>
 
@@ -238,7 +186,7 @@ export default function AboutPage({
                                         color: colors.accentColor,
                                     }}
                                 >
-                                    {aboutUs?.happy_guests_count ?? stats[2]?.number ?? '0'}
+                                    {aboutUs?.happy_guests_count}
                                 </h3>
 
                                 <span
@@ -267,7 +215,7 @@ export default function AboutPage({
                                         color: colors.accentColor,
                                     }}
                                 >
-                                    {aboutUs?.awards_count ?? stats[3]?.number ?? '0'}
+                                    {aboutUs?.awards_count}
                                 </h3>
 
                                 <span
