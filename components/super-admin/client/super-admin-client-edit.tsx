@@ -235,6 +235,7 @@ export function EditClientDialog({
               <Input
                 value={phone}
                 onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                placeholder="Enter phone number"
                 className={inputClass("phone")}
               />
               <FieldError message={errors.phone} />
@@ -262,6 +263,7 @@ export function EditClientDialog({
               <Input
                 value={address}
                 onChange={(e) => { setAddress(e.target.value); clearFieldError("address") }}
+                placeholder="Enter address"
                 className={inputClass("address")}
               />
               <FieldError message={errors.address} />
