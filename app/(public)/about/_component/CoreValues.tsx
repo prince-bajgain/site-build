@@ -1,24 +1,28 @@
 import Container from '@/components/ui/container'
+import { useCoreValues } from '@/hooks/public/about';
 
-const values = [
-    {
-        title: "Passion",
-        description:
-            "Every detail is perfected with passion, from the thread count of our linens to the arrangement of fresh flowers in every room.",
-    },
-    {
-        title: "Integrity",
-        description:
-            "We honor the art of classic hospitality with unwavering integrity, earning the trust of generations of guests.",
-    },
-    {
-        title: "Excellence",
-        description:
-            "Our pursuit of excellence is relentless — we don't settle until every guest's experience surpasses their expectations.",
-    },
-];
+// const values = [
+//     {
+//         title: "Passion",
+//         description:
+//             "Every detail is perfected with passion, from the thread count of our linens to the arrangement of fresh flowers in every room.",
+//     },
+//     {
+//         title: "Integrity",
+//         description:
+//             "We honor the art of classic hospitality with unwavering integrity, earning the trust of generations of guests.",
+//     },
+//     {
+//         title: "Excellence",
+//         description:
+//             "Our pursuit of excellence is relentless — we don't settle until every guest's experience surpasses their expectations.",
+//     },
+// ];
 
 const CoreValues = () => {
+
+    const { data: coreValues = [], isLoading } = useCoreValues();
+
     return (
         <div>
             {/* Core Values Section */}
@@ -39,7 +43,7 @@ const CoreValues = () => {
 
                     {/* Values Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {values.map((value, index) => (
+                        {coreValues.map((value, index) => (
                             <div
                                 key={index}
                                 className="border border-[#C9960C]/30 bg-white rounded-sm px-8 py-10 text-center"
@@ -48,7 +52,7 @@ const CoreValues = () => {
                                     className="text-xl font-bold text-[#8F6B09] mb-4"
                                     style={{ fontFamily: 'var(--font-cormorant)' }}
                                 >
-                                    {value.title}
+                                    {value.name}
                                 </h4>
                                 <p className="text-[#AB800A] text-sm leading-relaxed">
                                     {value.description}
