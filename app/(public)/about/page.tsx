@@ -1,3 +1,5 @@
+"use client"
+
 import AboutPage from '@/components/(public)/About';
 
 export default function PublicAboutPage() {

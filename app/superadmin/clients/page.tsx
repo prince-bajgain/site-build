@@ -16,14 +16,14 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
-import { ClientListItem, useDeleteClient } from "@/hooks/super-admin/client"
+import { ClientListItem, useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 
 
 export default function ClientsPage() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
-  const [clients, setClients] = useState<ClientListItem[]>([])
+  const { data: clients = [] } = useGetClient()
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -58,10 +58,10 @@ export default function ClientsPage() {
     const filtered = clients.filter((client) => {
       const matchesSearch =
         client.id.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
-        client.name.toLowerCase().includes(searchQuery.toLowerCase())
+        client.full_name.toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesCategory =
-        selectedCategory === "All" || client.template?.name === selectedCategory
+        selectedCategory === "All" || client.plan === selectedCategory
 
       return matchesSearch && matchesCategory
     })
@@ -86,10 +86,10 @@ export default function ClientsPage() {
 
     const rows = filtered.map((c) => [
       c.id,
-      c.name,
-      c.template?.name,
-      c.created_at,
-      c.expire_date,
+      c.full_name,
+      c.planning,
+      c.purchaseDate,
+      c.expiryDate,
       c.amount,
       c.is_active ? "Active" : "Inactive",
     ])
