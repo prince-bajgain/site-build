@@ -1,3 +1,4 @@
+'use client';
 import Image from "next/image";
 import Container from '@/components/ui/container';
 import { useAboutUs, useCoreValues, useTeams } from "@/hooks/public/about";
