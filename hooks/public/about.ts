@@ -1,5 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { getCoreValues, getTeams } from "@/services/public/about.api";
+import { getAboutUs, getCoreValues, getTeams } from "@/services/public/about.api";
+
+//Get About_Us
+export const useAboutUs = () => {
+    return useQuery({
+        queryKey: ["aboutus"],
+        queryFn: getAboutUs,
+    });
+};
 
 //Get_CoreValue
 export const useCoreValues = () => {

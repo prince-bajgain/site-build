@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Container from '@/components/ui/container';
+import { useAboutUs, useCoreValues, useTeams } from "@/hooks/public/about";
+import { AboutUs } from "@/schema/public/about";
 
 type AboutStat = {
     number: string;
@@ -104,13 +106,19 @@ export default function AboutPage({
     heroImage = '/public/about-banner.png',
     storyTitle = 'Our Story',
     storyText =
-        "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.\n\nFrom our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.",
+    "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.\n\nFrom our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.",
     stats = DEFAULT_STATS,
     values = DEFAULT_VALUES,
     teamMembers = DEFAULT_TEAM,
     theme,
 }: AboutPageProps) {
     const colors = mergeTheme(theme);
+
+    const { data: coreValues = [] } = useCoreValues();
+    const { data: teams = [] } = useTeams();
+    const { data: aboutUs } = useAboutUs();
+    console.log(aboutUs);
+
 
     return (
         <main className="min-h-screen" style={{ backgroundColor: colors.pageBackground, color: colors.textColor }}>
@@ -119,14 +127,14 @@ export default function AboutPage({
                 style={{ backgroundColor: colors.heroBackground, color: colors.heroTextColor }}
             >
                 <div className="absolute inset-0">
-                    <Image src={heroImage} alt={title} fill priority className="object-cover" />
+                    <Image src={aboutUs?.banner_img || heroImage} alt={aboutUs?.banner_title || title} fill priority className="object-cover" />
                     <div className="absolute inset-0" style={{ backgroundColor: colors.heroOverlay }} />
                 </div>
 
                 <div className="relative z-10 flex min-h-60 items-center justify-center px-4 py-20 text-center md:min-h-80 md:py-28">
                     <div>
                         <h1 className="text-3xl font-bold md:text-5xl" style={{ fontFamily: 'var(--font-cormorant)' }}>
-                            {title}
+                            {aboutUs?.banner_title || title}
                         </h1>
                         <div className="mx-auto mt-4 h-0.5 w-16" style={{ backgroundColor: colors.accentColor }} />
                     </div>
@@ -141,22 +149,22 @@ export default function AboutPage({
                                 className="text-2xl font-bold md:text-3xl"
                                 style={{ fontFamily: 'var(--font-cormorant)', color: colors.headingColor }}
                             >
-                                {storyTitle}
+                                {aboutUs?.title1 || storyTitle}
                             </h2>
                             <div className="mt-3 h-0.5 w-14" style={{ backgroundColor: colors.accentColor }} />
 
                             <p className="mt-4 whitespace-pre-line leading-relaxed" style={{ color: colors.textColor }}>
-                                {storyText}
+                                {aboutUs?.title2 || storyText}
                             </p>
                         </div>
 
                         <div className="shrink-0">
                             <Image
-                                src={heroImage}
-                                alt={`${title} story image`}
-                                width={300}
-                                height={500}
-                                className="h-44 w-44 object-cover md:h-54 md:w-96 lg:h-66 lg:w-96"
+                                src={aboutUs?.section_img || heroImage}
+                                alt={`${aboutUs?.banner_title || title} story image`}
+                                width={500}
+                                height={600}
+                                className="h-44 w-44 object-cover md:h-56 md:w-96 lg:h-64 lg:w-96"
                                 priority
                             />
                         </div>
@@ -164,33 +172,125 @@ export default function AboutPage({
                 </Container>
             </section>
 
+            {/* Stats */}
             <section className="py-16 md:py-24" style={{ backgroundColor: colors.statsBackground }}>
                 <Container>
                     <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
-                        {stats.map((stat) => (
-                            <div key={stat.label} className="text-center">
-                                <div className="flex items-baseline justify-center gap-1">
-                                    <h3
-                                        className="text-4xl font-bold md:text-5xl"
-                                        style={{ fontFamily: 'var(--font-cormorant)', color: colors.accentColor }}
-                                    >
-                                        {stat.number}
-                                    </h3>
-                                    {stat.suffix ? (
-                                        <span className="text-2xl font-bold md:text-3xl" style={{ color: colors.accentColor }}>
-                                            {stat.suffix}
-                                        </span>
-                                    ) : null}
-                                </div>
-                                <p className="mt-2 text-sm md:text-base" style={{ color: colors.heroTextColor }}>
-                                    {stat.label}
-                                </p>
+
+                        {/* Team Members */}
+                        <div className="text-center">
+                            <div className="flex items-baseline justify-center gap-1">
+                                <h3
+                                    className="text-4xl font-bold md:text-5xl"
+                                    style={{
+                                        fontFamily: "var(--font-cormorant)",
+                                        color: colors.accentColor,
+                                    }}
+                                >
+                                    {aboutUs?.team_member_counts ?? stats[0]?.number ?? '0'}
+                                </h3>
+
+                                <span
+                                    className="text-2xl font-bold md:text-3xl"
+                                    style={{ color: colors.accentColor }}
+                                >
+                                    +
+                                </span>
                             </div>
-                        ))}
+
+                            <p
+                                className="mt-2 text-sm md:text-base"
+                                style={{ color: colors.heroTextColor }}
+                            >
+                                Team Members
+                            </p>
+                        </div>
+
+                        {/* Year of Establishment */}
+                        <div className="text-center">
+                            <div className="flex items-baseline justify-center gap-1">
+                                <h3
+                                    className="text-4xl font-bold md:text-5xl"
+                                    style={{
+                                        fontFamily: "var(--font-cormorant)",
+                                        color: colors.accentColor,
+                                    }}
+                                >
+                                    {aboutUs?.year_of_establishment ?? stats[1]?.number ?? '0'}
+                                </h3>
+                            </div>
+
+                            <p
+                                className="mt-2 text-sm md:text-base"
+                                style={{ color: colors.heroTextColor }}
+                            >
+                                Year of Establishment
+                            </p>
+                        </div>
+
+                        {/* Happy Guests */}
+                        <div className="text-center">
+                            <div className="flex items-baseline justify-center gap-1">
+                                <h3
+                                    className="text-4xl font-bold md:text-5xl"
+                                    style={{
+                                        fontFamily: "var(--font-cormorant)",
+                                        color: colors.accentColor,
+                                    }}
+                                >
+                                    {aboutUs?.happy_guests_count ?? stats[2]?.number ?? '0'}
+                                </h3>
+
+                                <span
+                                    className="text-2xl font-bold md:text-3xl"
+                                    style={{ color: colors.accentColor }}
+                                >
+                                    +
+                                </span>
+                            </div>
+
+                            <p
+                                className="mt-2 text-sm md:text-base"
+                                style={{ color: colors.heroTextColor }}
+                            >
+                                Happy Guests
+                            </p>
+                        </div>
+
+                        {/* Awards */}
+                        <div className="text-center">
+                            <div className="flex items-baseline justify-center gap-1">
+                                <h3
+                                    className="text-4xl font-bold md:text-5xl"
+                                    style={{
+                                        fontFamily: "var(--font-cormorant)",
+                                        color: colors.accentColor,
+                                    }}
+                                >
+                                    {aboutUs?.awards_count ?? stats[3]?.number ?? '0'}
+                                </h3>
+
+                                <span
+                                    className="text-2xl font-bold md:text-3xl"
+                                    style={{ color: colors.accentColor }}
+                                >
+                                    +
+                                </span>
+                            </div>
+
+                            <p
+                                className="mt-2 text-sm md:text-base"
+                                style={{ color: colors.heroTextColor }}
+                            >
+                                Awards & Recognition
+                            </p>
+                        </div>
+
                     </div>
                 </Container>
             </section>
 
+            {/* Core Values */}
             <section className="py-16 md:py-24" style={{ backgroundColor: colors.valuesBackground }}>
                 <Container>
                     <div className="mb-10 text-center">
@@ -207,9 +307,9 @@ export default function AboutPage({
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                        {values.map((value) => (
+                        {coreValues.slice(0, 8).map((value) => (
                             <div
-                                key={value.title}
+                                key={value.id}
                                 className="rounded-sm border px-8 py-10 text-center"
                                 style={{ backgroundColor: colors.cardBackground, borderColor: colors.borderColor }}
                             >
@@ -217,7 +317,7 @@ export default function AboutPage({
                                     className="mb-4 text-xl font-bold"
                                     style={{ fontFamily: 'var(--font-cormorant)', color: colors.mutedTextColor }}
                                 >
-                                    {value.title}
+                                    {value.name}
                                 </h4>
                                 <p className="text-sm leading-relaxed" style={{ color: colors.textColor }}>
                                     {value.description}
@@ -228,6 +328,8 @@ export default function AboutPage({
                 </Container>
             </section>
 
+
+            {/* Team */}
             <section className="py-16 md:py-24" style={{ backgroundColor: colors.teamBackground }}>
                 <Container>
                     <div className="mb-10 text-center">
@@ -244,9 +346,9 @@ export default function AboutPage({
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                        {teamMembers.map((member, index) => (
+                        {teams.slice(0, 8).map((member, index) => (
                             <div
-                                key={`${member.name}-${member.role}-${index}`}
+                                key={member.id}
                                 className="overflow-hidden rounded-sm border"
                                 style={{ backgroundColor: colors.cardBackground, borderColor: colors.borderColor }}
                             >
@@ -261,7 +363,7 @@ export default function AboutPage({
                                         {member.name}
                                     </h4>
                                     <p className="text-sm uppercase tracking-wide" style={{ color: colors.textColor }}>
-                                        {member.role}
+                                        {member.position}
                                     </p>
                                 </div>
                             </div>
