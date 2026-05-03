@@ -70,9 +70,9 @@ import Image from "next/image"
 
 
 const team = [
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/team-1.png" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/team-2.png" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/team-3.png" },
+    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
+    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
+    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
 ];
 
 const LeaderShipTeam = () => {
