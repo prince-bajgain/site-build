@@ -41,6 +41,9 @@ import GalleryAddModal from './modals/gallery-modal/gallery-modal';
 import PolicyHeaderSection from './sub-section/privacy-policy/policy-header';
 import PrivacyContactSection from './sub-section/privacy-policy/privacy-contact';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
+import TermsHeaderSection from './sub-section/terms-conditions/terms-header';
+import TermsValueSection from './sub-section/terms-conditions/terms-value';
+import TermsContactSection from './sub-section/terms-conditions/terms-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -196,6 +199,10 @@ export default function PropertiesPanel({
         <PolicyHeaderSection />
       )}
 
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.termsConditions && (
+        <TermsHeaderSection />
+      )}
+
       {selectedSection.type === 'hero' && (
         <HeroSection />
       )}
@@ -244,6 +251,10 @@ export default function PropertiesPanel({
         <GalleryContactSection />
       )}
 
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.termsConditions && (
+        <TermsContactSection />
+      )}
+
       {selectedSection.type === 'awards' && (
         <AwardsRecognitionSection />
       )}
@@ -288,6 +299,10 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (
         <PolicyValueSection />
+      )}
+
+      {selectedSection.type === 'terms-conditions' && pageType === PAGE_TYPES.termsConditions && (
+        <TermsValueSection />
       )}
 
       {selectedSection.type === 'contact' && pageType === PAGE_TYPES.privacyPolicy && (
