@@ -38,6 +38,9 @@ import GalleryHeaderSection from './sub-section/gallery/gallery-header';
 import GalleryContactSection from './sub-section/gallery/gallery-contact';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
+import PolicyHeaderSection from './sub-section/privacy-policy/policy-header';
+import PrivacyContactSection from './sub-section/privacy-policy/privacy-contact';
+import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -78,7 +81,7 @@ export default function PropertiesPanel({
   const isRestroMenuSection = selectedSection.type === 'menu';
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
-  
+
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
@@ -189,6 +192,10 @@ export default function PropertiesPanel({
         <GalleryHeaderSection />
       )}
 
+      {selectedSection.type === 'header' && pageType === PAGE_TYPES.privacyPolicy && (
+        <PolicyHeaderSection />
+      )}
+
       {selectedSection.type === 'hero' && (
         <HeroSection />
       )}
@@ -277,6 +284,14 @@ export default function PropertiesPanel({
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
         <AboutValuesSection />
+      )}
+
+      {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (
+        <PolicyValueSection />
+      )}
+
+      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.privacyPolicy && (
+        <PrivacyContactSection />
       )}
 
       {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
