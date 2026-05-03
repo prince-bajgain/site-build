@@ -27,7 +27,7 @@ const AboutContent = () => {
                     <div className="text-start mt-10">
                         <HeadingStyle
                             title="About Us"
-                            style="text-lg text-[#C9960C] text-start mb-3"
+                            style="text-lg text-[#09a9da] text-start mb-3"
                         />
                     </div>
 
@@ -36,7 +36,7 @@ const AboutContent = () => {
                         {/* Text Section */}
                         <div className="flex-1">
                             <h3
-                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2"
+                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#09a9da] after:mt-2"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                                 Our Story
@@ -79,13 +79,13 @@ const AboutContent = () => {
                             <div key={index} className="text-center">
                                 <div className="flex justify-center items-baseline gap-1">
                                     <h4
-                                        className="text-4xl md:text-5xl font-bold text-[#C9960C]"
+                                        className="text-4xl md:text-5xl font-bold text-[#09a9da]"
                                         style={{ fontFamily: "var(--font-cormorant)" }}
                                     >
                                         {stat.number}
                                     </h4>
                                     {stat.suffix && (
-                                        <span className="text-2xl md:text-3xl text-[#C9960C] font-bold">
+                                        <span className="text-2xl md:text-3xl text-[#09a9da] font-bold">
                                             {stat.suffix}
                                         </span>
                                     )}
