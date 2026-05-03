@@ -68,3 +68,9 @@ export const PRIVACY_POLICY_SECTIONS: Section[] = [
   { id: '2', name: 'Privacy Policy', type: 'privacy-policy' },
   { id: '5', name: 'Contact Us', type: 'contact' },
 ];
+
+export const TERMS_CONDITIONS_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
+  { id: '2', name: 'Terms & Conditions', type: 'terms-conditions' },
+  { id: '5', name: 'Contact Us', type: 'contact' },
+];
