@@ -5,12 +5,12 @@ export default function TermsValueSection(){
         <div className="space-y-4 p-5">
           <div>
             <label className="text-sm font-medium text-foreground block mb-2">
-              Terms & Conditions
+              Privacy Policy
             </label>
             <SunEditorRichTextEditor
                 value=""
                 onChange={() => {}}
-                placeholder="Write terms & conditions..."
+                placeholder="Write a privacy policy..."
             />
           </div>
         </div>

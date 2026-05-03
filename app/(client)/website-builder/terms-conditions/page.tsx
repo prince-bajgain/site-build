@@ -1,10 +1,10 @@
 'use client';
 
 import WebsiteBuilderEditor from '@/components/website-builder/website-builder-editor';
-import { TERMS_CONDITIONS_SECTIONS, PAGE_TYPES } from '@/lib/website-builder/section';
+import { PRIVACY_POLICY_SECTIONS, PAGE_TYPES } from '@/lib/website-builder/section';
 
-export default function WebsiteBuilderTermsConditionsPage() {
+export default function WebsiteBuilderPrivacyPolicyPage() {
   return (
-    <WebsiteBuilderEditor pageTitle="Terms & Conditions" pageType={PAGE_TYPES.termsConditions} initialSections={TERMS_CONDITIONS_SECTIONS} />
+    <WebsiteBuilderEditor pageTitle="Privacy Policy" pageType={PAGE_TYPES.privacyPolicy} initialSections={PRIVACY_POLICY_SECTIONS} />
   )
 }
