@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Contact info
 export const ContactInfoSchema = z.object({
   id: z.number(),
   created_at: z.string(),
@@ -18,6 +19,8 @@ export const ContactInfoSchema = z.object({
   insta_link: z.string().nullable(),
   tiktok_link: z.string().nullable(),
   whatsapp_link: z.string().nullable(),
+  imap: z.string().nullable(),
+  short_info: z.string().nullable(),
 });
 
 export const ContactInfoResponseSchema = z.object({
@@ -27,3 +30,23 @@ export const ContactInfoResponseSchema = z.object({
 });
 
 export type ContactInfo = z.infer<typeof ContactInfoSchema>;
+
+// Contact messages
+
+export const ContactMessageSchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  email: z.string().email(),
+  message: z.string(),
+});
+export type ContactMessage = z.infer<typeof ContactMessageSchema>;
+
+export const CreateContactMessageSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  message: z.string().min(1, "Message is required"),
+});
+
+export type CreateContactMessage = z.infer<typeof CreateContactMessageSchema>;

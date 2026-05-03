@@ -67,7 +67,7 @@ const Footer = () => {
           />
 
           <p className="text-[#FDFDFD] text-sm leading-relaxed">
-            {header?.sub_title || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
+            {contactInfo?.short_info || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
           </p>
 
           {/* SOCIAL */}

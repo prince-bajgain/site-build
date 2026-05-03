@@ -34,7 +34,6 @@ export function CreatePasswordModal({ open, setOpen }: Props) {
   const hasSymbolAndNumber =
     /[!@#$%^&*(),.?":{}|<>]/.test(password) && /\d/.test(password);
 
-  // 🔥 REAL API CALL
   const handleCreate = async () => {
     if (!(hasLength && hasUppercase && hasSymbolAndNumber)) return;
 

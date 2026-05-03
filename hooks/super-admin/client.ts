@@ -46,6 +46,8 @@ export const useGetClient = () => {
                 frontend_domain: item.frontend_domain ?? "",
                 name: item.name,
                 planning: `${item.planning || item.template?.name}` || "N/A",
+                plan: String(item.template?.id || ""),
+                template: item.template,
                 purchaseDate: item.created_at
                     ? item.created_at.split("T")[0]
                     : "",
@@ -54,7 +56,7 @@ export const useGetClient = () => {
                     : "",
                 expire_date: item.expire_date ?? "",
                 amount: item.amount ?? "0",
-                is_active: item.user.is_active ?? "",
+                is_active: item.user?.is_active ?? false,
                 status: item.is_active ? "active" : "inactive",
             }))
         }

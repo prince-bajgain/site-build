@@ -39,6 +39,7 @@ interface Props {
 }
 
 export default function SuperAdminClientsTable({
+  clients,
   onEdit,
   onDelete,
   searchQuery,
@@ -51,7 +52,6 @@ export default function SuperAdminClientsTable({
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
-  const { data: clients = [] } = useGetClient()
 
   const itemsPerPage = 10
 
