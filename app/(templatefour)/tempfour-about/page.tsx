@@ -4,7 +4,6 @@ import CoreValues from "@/app/(public)/about/_component/CoreValues";
 import LeaderShipTeam from "@/app/(public)/about/_component/LeaderShip-Team";
 import { stats } from "@/app/(public)/about/types/type";
 import HeadingStyle from "@/components/template-four/layout/HeadingStyle";
-import Navbar from "@/components/template-four/layout/Navbar";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 
@@ -26,9 +25,9 @@ const AboutContent = () => {
         <div className="absolute inset-0 bg-black/35 z-10" />
 
         {/* Transparent Navbar — sits on top of the image */}
-        <div className="relative z-20">
+        {/* <div className="relative z-20">
           <Navbar transparent />
-        </div>
+        </div> */}
 
         {/* "About Us" Heading */}
         <div className="absolute inset-0 z-20 flex items-start justify-center flex-col px-6 lg:px-16">

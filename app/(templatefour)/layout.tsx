@@ -1,6 +1,7 @@
 "use client";
 
 import Footer from "@/components/template-four/layout/Footer";
+import Navbar from "@/components/template-four/layout/Navbar";
 import React from "react";
 
 /**
@@ -17,6 +18,7 @@ export default function TemplateFourLayout({
 }) {
   return (
     <div className="template-four flex flex-col min-h-screen">
+      <Navbar transparent />
       <main className="flex-1 w-full">{children}</main>
       <Footer />
     </div>
