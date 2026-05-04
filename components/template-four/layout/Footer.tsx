@@ -5,12 +5,12 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 const exploreLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Rooms & Suites", href: "/rooms" },
-  { label: "Restaurant & Menu", href: "/restaurant" },
-  { label: "Facilities", href: "/facilities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/tempfour-about" },
+  { label: "Rooms & Suites", href: "/tempfour-rooms" },
+  { label: "Restaurant & Menu", href: "/tempfour-restaurant" },
+  { label: "Facilities", href: "/tempfour-facilities" },
+  { label: "Gallery", href: "/tempfour-gallery" },
+  { label: "Contact Us", href: "/tempfour-contact" },
 ];
 
 const legalLinks = [
@@ -72,10 +72,10 @@ export default function Footer() {
 
         {/* Brand intro */}
         <div className="text-center mb-12">
-          <h2 className="font-gill-sans text-2xl font-semibold tracking-wide mb-3">
+          <h2 className="font-playfair text-2xl font-semibold tracking-wide mb-3">
             Easy Stay
           </h2>
-          <p className="text-white/80 text-sm leading-relaxed max-w-sm mx-auto">
+          <p className="text-neutal-1 text-sm leading-relaxed max-w-sm mx-auto">
             Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler.
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function Footer() {
 
           {/* Explore */}
           <div>
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Explore
             </p>
             <ul className="space-y-3">
@@ -104,7 +104,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Legal
             </p>
             <ul className="space-y-3">
@@ -123,7 +123,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Contact
             </p>
             <ul className="space-y-4">
@@ -138,7 +138,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Get In Touch With Us
             </p>
             <ul className="space-y-3.5">
@@ -165,7 +165,7 @@ export default function Footer() {
         <Separator className="bg-white/20 mb-6" />
 
         {/* Bottom bar */}
-        <p className="text-center text-xs text-neutral-1 tracking-wide">
+        <p className="text-center text-sm text-neutral-1 tracking-wide">
           {new Date().getFullYear()} StayEasy Inn. All rights reserved.
         </p>
       </div>
