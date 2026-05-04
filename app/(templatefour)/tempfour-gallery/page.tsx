@@ -92,7 +92,7 @@ export default function GalleryPage() {
             {/* ─── Gallery Content ─── */}
             <main className="min-h-screen bg-[#FAF3EC] pb-20">
                 <Container>
-                    <div className="max-w-[960px] mx-auto px-6 pt-14">
+                    <div className="pt-14">
 
                         {/* Filter Tabs */}
                         <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
@@ -118,8 +118,7 @@ export default function GalleryPage() {
                                 <div
                                     key={img.id}
                                     onClick={() => setLightbox(img.src)}
-                                    className="relative overflow-hidden rounded-lg cursor-pointer group bg-neutral-200"
-                                    style={{ aspectRatio: "1/1" }}
+                                    className="relative overflow-hidden rounded-lg cursor-pointer group bg-neutral-200 h-40 sm:h-48 md:h-76"
                                 >
                                     <Image
                                         src={img.src}
@@ -128,6 +127,7 @@ export default function GalleryPage() {
                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                         sizes="(max-width: 768px) 50vw, 33vw"
                                     />
+
                                     {/* Hover overlay */}
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
                                 </div>
