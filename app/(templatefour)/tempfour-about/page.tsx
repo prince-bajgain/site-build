@@ -30,10 +30,10 @@ const AboutContent = () => {
           <Navbar transparent />
         </div>
 
-        {/* "About Us" Heading centered in hero */}
-        <div className="absolute inset-0 z-20 flex flex-col items-start justify-end pb-12 px-6 lg:px-16">
+        {/* "About Us" Heading */}
+        <div className="absolute inset-0 z-20 flex items-start justify-center flex-col px-6 lg:px-16">
           <h1
-            className="text-white text-5xl md:text-6xl lg:text-7xl font-bold drop-shadow-lg font-gill-sans"
+            className="text-white text-3xl md:text-4xl lg:text-5xl font-bold font-gill-sans"
           >
             About Us
           </h1>
@@ -44,10 +44,10 @@ const AboutContent = () => {
       <section className="bg-white py-14 md:py-20">
         <Container>
           {/* Heading */}
-          <div className="text-start mb-6">
+          <div className="text-start mb-4">
             <HeadingStyle
               title="About Us"
-              style="text-lg text-[#D4680A] text-start mb-3"
+              style="text-lg text-[#D4680A] text-start "
             />
           </div>
 
