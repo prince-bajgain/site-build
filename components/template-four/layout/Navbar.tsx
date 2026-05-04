@@ -1,152 +1,158 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { usePathname } from "next/navigation"
-import Container from "@/components/ui/container"
-import { useHeroHeader } from "@/hooks/public/hero_header"
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
 
-type NavLink = {
-    name: string
-    path: string
-}
+type NavbarProps = {
+  transparent?: boolean;
+};
 
-const Navbar = () => {
-  const { data: headerData } = useHeroHeader();
+const navLinks = [
+  { label: "About Us", href: "/tempfour-about" },
+  { label: "Rooms & Suites", href: "/tempfour-room" },
+  { label: "Restaurant & Menu", href: "/tempfour-restaurant" },
+  { label: "Facilities", href: "/tempfour-facilities" },
+  { label: "Gallery", href: "/tempfour-gallery" },
+  { label: "Contact", href: "/tempfour-contact" },
+];
 
-  const header = headerData;
+export default function Navbar({ transparent = false }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-    const [menuOpen, setMenuOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
+  return (
+    <header
+      className={cn(
+        "w-full z-50",
+        transparent
+          ? "absolute top-0 left-0 right-0 bg-transparent"
+          : "sticky top-0 bg-white/95 backdrop-blur-sm shadow-sm"
+      )}
+    >
+      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
 
-    const pathname = usePathname()
+        {/* Logo */}
+        <Link
+          href="/"
+          className={cn(
+            "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
+            transparent ? "text-white" : "text-neutral-1"
+          )}
+        >
+          Easy Stay
+        </Link>
 
-    const links: NavLink[] = [
-        { name: "About Us", path: "/tempone-about" },
-        { name: "Rooms & Suites", path: "/tempone-room" },
-        { name: "Restaurant & Menu", path: "/tempone-restaurant" },
-        { name: "Facilities", path: "/tempone-facilities" },
-        { name: "Gallery", path: "/tempone-gallery" },
-        { name: "Contact", path: "/tempone-contact" },
-    ]
+        {/* Desktop Nav */}
+        <NavigationMenu className="hidden lg:flex">
+          <NavigationMenuList className="gap-1">
+            {navLinks.map((link) => (
+              <NavigationMenuItem key={link.label}>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "bg-transparent hover:bg-transparent focus:bg-transparent",
+                    transparent
+                      ? "text-white hover:text-[#e07b2a]"
+                      : "text-neutral-1 hover:text-[#e07b2a]",
+                    "font-normal text-[0.875rem] tracking-wide",
+                    "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[1.5px]",
+                    "after:bg-[#e07b2a] after:scale-x-0 hover:after:scale-x-100",
+                    "after:transition-transform after:duration-250 after:origin-left",
+                    "transition-colors duration-200 px-3"
+                  )}
+                >
+                  <Link href={link.href}>{link.label}</Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50)
-        window.addEventListener("scroll", handleScroll)
-        return () => window.removeEventListener("scroll", handleScroll)
-    }, [])
+        {/* Book Now Button — Desktop */}
+        <Button
+          className="hidden lg:inline-flex rounded-full px-8 py-6 text-sm"
+        >
+          <Link href="/book">Book Now</Link>
+        </Button>
 
-    const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-        if ((e.target as HTMLDivElement).id === "overlay") {
-            setMenuOpen(false)
-        }
-    }
-
-    return (
-        <>
-            <div className="h-14 md:h-18" />
-
-            {/* NAVBAR */}
-            <nav
-                className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-[#D4CDC6]/95 backdrop-blur-md shadow-md" : "bg-[#D4CDC6]"}`}
+        {/* Mobile Hamburger */}
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+          <SheetTrigger asChild className="lg:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                "hover:text-[#e07b2a]",
+                transparent ? "text-white" : "text-neutral-700"
+              )}
+              aria-label="Open menu"
             >
-                <Container extraClasses="flex items-center justify-between h-14 md:h-18">
+              <Menu className="h-5 w-5" />
+            </Button>
+          </SheetTrigger>
 
-                    {/* LOGO */}
-                    <Link href="/" className="flex items-center">
-                        <Image
-                            src={header?.logo || "/public/HotelLogo.png"}
-                            alt="Hotel Logo"
-                            width={120}
-                            height={80}
-                            className="w-24 md:w-28 object-contain"
-                            priority
-                        />
-                    </Link>
-
-                    {/* DESKTOP MENU */}
-                    <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
-                        {links.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.path}
-                                className={`transition-colors font-semibold ${pathname === link.path
-                                    ? "text-[#6F6357]/90"
-                                    : "text-[#6F6357] hover:text-[#6F6357]/90 "
-                                    }`}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                    </div>
-
-                    {/* BOOK BUTTON */}
-                    <div className="hidden md:block">
-                        <Link href="/booking">
-                            <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
-                                BOOK NOW
-                            </button>
-                        </Link>
-                    </div>
-
-                    {/* MOBILE BUTTON */}
-                    <button
-                        onClick={() => setMenuOpen(true)}
-                        className="md:hidden text-3xl text-[#6F6357]"
-                    >
-                        ☰
-                    </button>
-                </Container>
-            </nav>
-
-            {/* OVERLAY */}
-            <div
-                id="overlay"
-                className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300
-        ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
-                onClick={handleOverlayClick}
-            />
-
-            {/* MOBILE DRAWER */}
-            <div
-                className={`fixed top-0 right-0 h-full w-72 bg-[#D4CDC6] z-50 transform transition-transform duration-300 md:hidden
-        ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
-            >
-                {/* HEADER */}
-                <div className="flex justify-between items-center p-4 border-b border-[#463F37]">
-                    <h2 className="text-lg font-semibold text-[#463F37]">Menu</h2>
-                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#6F6357]">
-                        ✕
-                    </button>
-                </div>
-
-                {/* LINKS */}
-                <div className="flex flex-col p-4 gap-4">
-                    {links.map((link) => (
-                        <Link
-                            key={link.name}
-                            href={link.path}
-                            onClick={() => setMenuOpen(false)}
-                            className={`text-lg ${pathname === link.path
-                                ? "text-[#D4CDC6]"
-                                : "text-[#6F6357] hover:text-[#6F6357]/90"
-                                }`}
-                        >
-                            {link.name}
-                        </Link>
-                    ))}
-
-                    <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
-                            BOOK NOW
-                        </button>
-                    </Link>
-                </div>
+          <SheetContent side="right" className="w-72 bg-white p-0">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100">
+              <span className="font-gill-sans text-sm text-neutral-1">
+                Easy Stay
+              </span>
+              <SheetClose asChild>
+                <Button variant="ghost" size="icon" className="text-neutral-500">
+                  <X className="h-5 w-5" />
+                </Button>
+              </SheetClose>
             </div>
-        </>
-    )
-}
 
-export default Navbar
+            <nav className="flex flex-col px-4 py-6 gap-1">
+              {navLinks.map((link) => (
+                <SheetClose asChild key={link.label}>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "px-3 py-3 rounded-lg text-[0.9rem] font-normal text-neutral-700",
+                      "hover:bg-orange-50 hover:text-[#D4680A] transition-colors duration-150"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </SheetClose>
+              ))}
+
+              <div className="mt-6 px-3">
+                <SheetClose asChild>
+                  <Button
+                    asChild
+                    className={cn(
+                      "w-full bg-[#D46801A] hover:bg-[#D4680A]/90 text-neutral-1 p-4",
+                      "rounded-full text-[0.875rem] font-medium tracking-wide p-4",
+                      "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
+                    )}
+                  >
+                    <Link href="/book">Book Now</Link>
+                  </Button>
+                </SheetClose>
+              </div>
+            </nav>
+          </SheetContent>
+        </Sheet>
+
+      </div>
+    </header>
+  );
+}

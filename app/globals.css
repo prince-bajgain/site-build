@@ -13,6 +13,7 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  --font-gill-sans: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --color-primary-1: var(--primary-1);
   --color-primary-2: var(--primary-2);
   --color-primary-3: var(--primary-3);
@@ -330,6 +331,17 @@
     @apply font-sans;
   }
 }
+
+/* ─── Template Four — Gill Sans font scope ─── */
+.template-four {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+/* Tailwind utility: font-gill-sans */
+.font-gill-sans {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
 /* Toastify custom styles for reusable app toasts */
 
 .Toastify__toast-container--top-right {

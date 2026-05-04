@@ -7,7 +7,7 @@ const HeadingStyle = ({ title, style = "" }: HeadingStyleProps) => {
   return (
     <>
       <h2
-        className={`${style} text-lg md:text-xl font-bold text-center`}
+        className={`${style} text-lg md:text-xl font-bold text-start`}
       >
         {title}
       </h2>
