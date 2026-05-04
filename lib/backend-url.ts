@@ -74,6 +74,18 @@ export const getResolvedBackendOrigin = async () => {
   const frontendHost = frontendUrl.host;
   const frontendProtocol = frontendUrl.protocol === "http:" ? "http:" : "https:";
 
+  const frontendHostname = frontendUrl.hostname;
+
+  const isDefaultAppFrontend =
+    (frontendHostname === "localhost" && (frontendUrl.port === "" || frontendUrl.port === "3000")) ||
+    frontendHostname === "app.sajilows.com";
+
+  if (isDefaultAppFrontend) {
+    const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
+    cacheOrigin(frontendHost, defaultOrigin);
+    return defaultOrigin;
+  }
+
   const cachedOrigin = readCachedOrigin(frontendHost);
   if (cachedOrigin) return cachedOrigin;
 
