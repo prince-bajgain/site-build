@@ -1,16 +1,34 @@
 "use client";
 
-import CoreValues from "@/app/(public)/about/_component/CoreValues";
-import LeaderShipTeam from "@/app/(public)/about/_component/LeaderShip-Team";
-import { stats } from "@/app/(public)/about/types/type";
-import HeadingStyle from "@/components/template-four/layout/HeadingStyle";
-import Container from "@/components/ui/container";
 import Image from "next/image";
+
+import CoreValues from "./component/Core_value";
+import LeaderShipTeam from "./component/LeaderShip_Team";
+
+const stats = [
+  {
+    value: "20+",
+    label: "Team Members",
+  },
+  {
+    value: "2026",
+    label: "Years of Establishment",
+  },
+  {
+    value: "400+",
+    label: "Happy Guests",
+  },
+  {
+    value: "50+",
+    label: "Awards & Recognition",
+  },
+];
+
 
 const AboutContent = () => {
   return (
     <div>
-      {/* ─── Hero Section with Transparent Navbar overlaid ─── */}
+      {/* ─── Hero Section ─── */}
       <section className="relative h-[340px] md:h-[400px] lg:h-[440px] overflow-hidden">
         {/* Background Image */}
         <Image
@@ -21,101 +39,83 @@ const AboutContent = () => {
           className="object-cover object-center"
         />
 
-        {/* Dark overlay for readability */}
+        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-black/35 z-10" />
 
-        {/* Transparent Navbar — sits on top of the image */}
-        {/* <div className="relative z-20">
-          <Navbar transparent />
-        </div> */}
-
-        {/* "About Us" Heading */}
-        <div className="absolute inset-0 z-20 flex items-start justify-center flex-col px-6 lg:px-16">
-          <h1
-            className="text-white text-3xl md:text-4xl lg:text-5xl font-bold font-gill-sans"
-          >
+        {/* Heading */}
+        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+          <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             About Us
           </h1>
         </div>
       </section>
 
-      {/* ─── Our Story Section ─── */}
-      <section className="bg-white py-14 md:py-20">
-        <Container>
-          {/* Heading */}
-          <div className="text-start mb-4">
-            <HeadingStyle
-              title="About Us"
-              style="text-lg text-[#D4680A] text-start "
+      {/* ─── About Story Section ─── */}
+      <section className="bg-[#F6EEE7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          {/* Top Content */}
+          <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-14 lg:grid-cols-2 lg:gap-20">
+            {/* Left */}
+            <div>
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#D4680A]">
+                About Us
+              </p>
+
+              <h2 className="text-[38px] font-semibold leading-tight text-[#1F1F1F] md:text-[46px]">
+                Our Story
+              </h2>
+            </div>
+
+            {/* Right */}
+            <div className="space-y-6 text-sm leading-7 text-neutral-600 md:text-[15px]">
+              <p>
+                Nestled in the heart of London’s Mayfair, The Royal Hotel has
+                been a beacon of sophistication since 1892. Our grand
+                architecture, impeccable service, and attention to every detail
+                create an unforgettable experience.
+              </p>
+
+              <p>
+                From our Michelin-starred restaurant to our world-class spa,
+                every moment at The Royal is designed to exceed your
+                expectations. We’ve hosted royalty, dignitaries, and discerning
+                travelers from around the globe.
+              </p>
+            </div>
+          </div>
+
+          {/* Image */}
+          <div className="relative rounded-lg h-[260px] w-full overflow-hidden  md:h-[320px] lg:h-[420px]">
+            <Image
+              src="/public/about-banner.png"
+              alt="Our Story"
+              fill
+              priority
+              className="object-cover"
             />
           </div>
 
-          {/* Content */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-16 md:gap-20">
-            {/* Text Section */}
-            <div className="flex-1">
-              <h2
-                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#D4680A] after:mt-2 font-gill-sans"
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-4 lg:pt-16">
+            {stats.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col items-center text-center"
               >
-                Our Story
-              </h2>
+                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-[#D4680A] md:text-[42px]">
+                  {item.value}
+                </h3>
 
-              <p className="text-[#15395B] leading-relaxed mt-5">
-                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel
-                has been a beacon of sophistication since 1892. Our grand
-                architecture, impeccable service, and attention to every detail
-                create an unforgettable experience.
-                <br />
-                <br />
-                From our Michelin-starred restaurant to our world-class spa,
-                every moment at The Royal is designed to exceed your
-                expectations. We&apos;ve hosted royalty, dignitaries, and
-                discerning travelers from around the globe.
-              </p>
-            </div>
-
-            {/* Image Section */}
-            <div>
-              <Image
-                src="/public/about-banner.png"
-                alt="About Easy Stay Hotel"
-                width={420}
-                height={560}
-                className="h-52 md:h-72 lg:h-80 w-52 md:w-96 lg:w-[420px] object-cover rounded-sm"
-                priority
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─── Statistics Section ─── */}
-      <section className="bg-primary-12 py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="flex justify-center items-baseline gap-1">
-                  <h3
-                    className="text-4xl md:text-5xl font-bold text-[#D4680A] font-gill-sans"
-                  >
-                    {stat.number}
-                  </h3>
-                  {stat.suffix && (
-                    <span className="text-2xl md:text-3xl text-[#D4680A] font-bold">
-                      {stat.suffix}
-                    </span>
-                  )}
-                </div>
-                <p className="text-neutral-5 text-sm md:text-base mt-2">
-                  {stat.label}
+                <p className="max-w-[170px] text-[11px] uppercase tracking-[0.15em] text-neutral-600 md:text-xs font-gill-sans">
+                  {item.label}
                 </p>
               </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
+      {/* Additional Sections */}
       <CoreValues />
       <LeaderShipTeam />
     </div>
