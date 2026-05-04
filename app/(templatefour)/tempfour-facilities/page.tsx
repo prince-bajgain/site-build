@@ -120,8 +120,8 @@ export default function FacilitiesPage() {
       </section>
 
       {/* ─── Facilities Grid ─── */}
-      <section className="bg-[#FAF3EC] py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto">
+      <section className="bg-[#FAF3EC] mx-auto px-6 lg:px-16 py-16 md:py-20">
+        <div className="max-w-[1200px] ">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px] md:auto-rows-[340px]">
             {facilities.map((facility) => (
