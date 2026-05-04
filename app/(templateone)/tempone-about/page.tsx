@@ -1,6 +1,6 @@
 "use client";
 
-
+import { useEffect } from "react";
 import CoreValues from "@/app/(public)/about/_component/CoreValues";
 import LeaderShipTeam from "@/app/(public)/about/_component/LeaderShip-Team";
 import { stats } from "@/app/(public)/about/types/type";
@@ -8,10 +8,21 @@ import HeadingStyle from "@/components/(public)/Layout/headingStyle";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
-
-
+import { getCurrentOrganization } from "@/services/auth/current-user.api";
 
 const AboutContent = () => {
+    useEffect(() => {
+        const fetchOrganization = async () => {
+            try {
+                await getCurrentOrganization();
+            } catch (error) {
+                console.error("Failed to get current organization:", error);
+            }
+        };
+        
+        fetchOrganization();
+    }, []);
+
     return (
         <div>
             {/* Hero Banner */}
