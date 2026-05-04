@@ -1,7 +1,7 @@
 "use client";
 
-import { Provider } from "react-redux";
 import store from "./index";
+import { Provider } from "react-redux";
 // import store, { persistor } from "./index";
 // import { PersistGate } from "redux-persist/integration/react";
 

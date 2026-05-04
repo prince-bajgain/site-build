@@ -1,26 +1,26 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { usePathname } from "next/navigation"
-import Container from "@/components/ui/container"
-import {  useHeroHeader } from "@/hooks/public/hero_header"
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import Container from "@/components/ui/container";
+import { useHeroHeader } from "@/hooks/public/hero_header";
 
 type NavLink = {
-  name: string
-  path: string
-}
+  name: string;
+  path: string;
+};
 
 const Navbar = () => {
   const { data: headerData } = useHeroHeader();
 
   const header = headerData;
 
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   const links: NavLink[] = [
     { name: "About Us", path: "/about" },
@@ -29,19 +29,19 @@ const Navbar = () => {
     { name: "Facilities", path: "/facilities" },
     { name: "Gallery", path: "/gallery" },
     { name: "Contact", path: "/contact" },
-  ]
+  ];
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLDivElement).id === "overlay") {
-      setMenuOpen(false)
+      setMenuOpen(false);
     }
-  }
+  };
 
   return (
     <>
@@ -53,7 +53,6 @@ const Navbar = () => {
         ${scrolled ? "bg-[#0D243A]/95 backdrop-blur-md shadow-md" : "bg-[#0D243A]"}`}
       >
         <Container extraClasses="flex items-center justify-between h-20 md:h-24">
-
           {/* LOGO */}
           <Link href="/" className="flex items-center">
             <Image
@@ -72,10 +71,11 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors ${pathname === link.path
+                className={`transition-colors ${
+                  pathname === link.path
                     ? "text-yellow-400"
                     : "text-white/80 hover:text-yellow-400"
-                  }`}
+                }`}
               >
                 {link.name}
               </Link>
@@ -117,7 +117,10 @@ const Navbar = () => {
         {/* HEADER */}
         <div className="flex justify-between items-center p-4 border-b border-white/10">
           <h2 className="text-lg font-semibold text-[#FAFAFA]">Menu</h2>
-          <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#FAFAFA]">
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="text-2xl text-[#FAFAFA]"
+          >
             ✕
           </button>
         </div>
@@ -129,10 +132,11 @@ const Navbar = () => {
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg ${pathname === link.path
+              className={`text-lg ${
+                pathname === link.path
                   ? "text-yellow-400 border-b border-yellow-500 w-fit"
                   : "text-white/80 hover:text-yellow-400"
-                }`}
+              }`}
             >
               {link.name}
             </Link>
@@ -146,7 +150,7 @@ const Navbar = () => {
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
