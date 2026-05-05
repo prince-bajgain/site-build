@@ -52,7 +52,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Logo */}
         <Link
-          href="/"
+          href="/tempfour-home"
           className={cn(
             "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
             transparent ? "text-white" : "text-neutral-1"
@@ -162,7 +162,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
                     )}
                   >
-                    <Link href="/book">Book Now</Link>
+                    <Link href="/tempfour-booking">Book Now</Link>
                   </Button>
                 </SheetClose>
               </div>
