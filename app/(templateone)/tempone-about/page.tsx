@@ -1,6 +1,6 @@
 "use client";
 
-
+import { useMemo } from "react";
 import CoreValues from "@/app/(public)/about/_component/CoreValues";
 import LeaderShipTeam from "@/app/(public)/about/_component/LeaderShip-Team";
 import { stats } from "@/app/(public)/about/types/type";
@@ -8,16 +8,44 @@ import HeadingStyle from "@/components/(public)/Layout/headingStyle";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
-
-
+import { useTemplateAbout } from "@/hooks/public/use-template-about";
 
 const AboutContent = () => {
+    const { aboutUs } = useTemplateAbout();
+
+    const aboutStats = useMemo(() => {
+        if (!aboutUs) return stats;
+
+        return [
+            {
+                number: String(aboutUs.team_member_counts ?? 0),
+                label: "Team Members",
+                suffix: "+",
+            },
+            {
+                number: String(aboutUs.year_of_establishment ?? 0),
+                label: "Years of Establishment",
+                suffix: "",
+            },
+            {
+                number: String(aboutUs.happy_guests_count ?? 0),
+                label: "Happy Guests",
+                suffix: "+",
+            },
+            {
+                number: String(aboutUs.awards_count ?? 0),
+                label: "Awards & Recognition",
+                suffix: "+",
+            },
+        ];
+    }, [aboutUs]);
+
     return (
         <div>
             {/* Hero Banner */}
             <PageBanner
                 image="/public/about-banner.png"
-                title="About Us"
+                title={aboutUs?.banner_title || "About Us"}
                 name={""}
             />
 
@@ -26,7 +54,7 @@ const AboutContent = () => {
                     {/* Heading */}
                     <div className="text-start mt-10">
                         <HeadingStyle
-                            title="About Us"
+                            title={aboutUs?.banner_title || "About Us"}
                             style="text-lg text-[#09a9da] text-start mb-3"
                         />
                     </div>
@@ -36,23 +64,22 @@ const AboutContent = () => {
                         {/* Text Section */}
                         <div className="flex-1">
                             <h3
-                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#09a9da] after:mt-2"
+                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-[#09a9da] after:mt-2"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
-                                Our Story
+                                {aboutUs?.banner_title || "Our Story"}
                             </h3>
 
                             <p className="text-[#15395B] leading-relaxed mt-3">
-                                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel
-                                has been a beacon of sophistication since 1892. Our grand
-                                architecture, impeccable service, and attention to every detail
-                                create an unforgettable experience.
-                                <br />
-                                <br />
-                                From our Michelin-starred restaurant to our world-class spa,
-                                every moment at The Royal is designed to exceed your
-                                expectations. We&apos;ve hosted royalty, dignitaries, and
-                                discerning travelers from around the globe.
+                                {aboutUs?.title1 ||
+                                    "Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience."}
+                                {aboutUs?.title2 ? (
+                                    <>
+                                        <br />
+                                        <br />
+                                        {aboutUs.title2}
+                                    </>
+                                ) : null}
                             </p>
                         </div>
                         {/* Image Section */}
@@ -75,7 +102,7 @@ const AboutContent = () => {
             <section className="bg-primary-12 py-16 md:py-24">
                 <Container>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-                        {stats.map((stat, index) => (
+                        {aboutStats.map((stat, index) => (
                             <div key={index} className="text-center">
                                 <div className="flex justify-center items-baseline gap-1">
                                     <h4

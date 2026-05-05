@@ -28,19 +28,18 @@ export default async function Page() {
   const rawHost = requestHeaders.get("host") || "";
   const hostname = rawHost.split(":")[0];
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
+  const frontendOrigin = requestHeaders.get("origin") || `${protocol}://${rawHost}`;
 
   if (LOCAL_HOSTS.has(hostname)) {
     redirect("/login");
   }
-
-  const origin = `${protocol}://${hostname}`;
 
   const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
     method: "GET",
     cache: "no-store",
     headers: {
       Accept: "application/json",
-      Origin: origin,
+      Origin: frontendOrigin,
     },
   });
 

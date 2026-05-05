@@ -18,6 +18,9 @@ export const API_ENDPOINTS = {
     CURRENT_USER_INFO: `${API_BASE_URL}/api/v1/user/auth/my-profile/`,
     CREATE_UNION: `${API_BASE_URL}/user/create-union/`,
   },
+  TEMPLATES:{
+    ABOUT_US: `/api/v1/public/aboutus/get/`,
+  }
 };
 //   UNIONS: {
 //     UNION_DASHBOARD: `${API_BASE_URL}/union/union/dashboard/`,

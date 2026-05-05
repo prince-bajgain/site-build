@@ -22,7 +22,6 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use(async (config) => {
   const requestUrl = String(config.url || "");
 
-  // Avoid a self-referential origin lookup when requesting current organization.
   if (
     requestUrl === API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION ||
     requestUrl.endsWith("/api/v1/customer/client/get-current-organization/")
