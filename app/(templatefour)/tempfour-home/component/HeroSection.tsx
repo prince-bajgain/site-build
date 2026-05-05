@@ -8,7 +8,7 @@ export default function HeroSection() {
     return (
         <main className="w-full  bg-[#FBF0E7]">
             {/* ─── Hero Section ─── */}
-            <section className="relative w-full h-[400px] lg:h-[75vh] min-h-[300px] flex items-center overflow-hidden">
+            <section className="relative w-full h-[400px] lg:h-[90vh] min-h-[400px] flex items-center overflow-hidden">
                 {/* Background Image */}
                 <Image
                     src="/goa_baech.jpg"
