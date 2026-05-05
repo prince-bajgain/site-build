@@ -31,7 +31,7 @@ export default function ContactPage() {
 
                 {/* Background Image */}
                 <Image
-                    src="/public/about-banner.png"
+                    src="/goa_baech.jpg"
                     alt="Contact Us — Easy Stay Hotel"
                     fill
                     priority

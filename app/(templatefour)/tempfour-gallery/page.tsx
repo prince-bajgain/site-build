@@ -75,7 +75,7 @@ export default function GalleryPage() {
             {/* ─── Hero Section ─── */}
             <section className="relative h-[340px] md:h-[400px] lg:h-[440px] overflow-hidden">
                 <Image
-                    src="/public/about-banner.png"
+                    src="/goa_baech.jpg"
                     alt="Gallery — Easy Stay Hotel"
                     fill
                     priority
