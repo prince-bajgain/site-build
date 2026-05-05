@@ -105,26 +105,26 @@ const rooms = [
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
-        <div className="bg-white rounded-sm overflow-hidden flex flex-col">
-            {/* Image */}
-            <div className="relative w-full aspect-4/3 overflow-hidden">
+        <div className="bg-white rounded-sm overflow-hidden flex flex-col group">
+            {/* Image — clickable */}
+            <Link href={`/tempfour-room/${room.id}`} className="relative w-full aspect-4/3 overflow-hidden block">
                 <Image
                     src={room.image}
                     alt={room.title}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                 />
-            </div>
+            </Link>
 
             {/* Content */}
             <div className="p-4 flex flex-col gap-3 flex-1">
-                <h3 className="text-lg font-semibold text-neutral-11">
-                    {room.title}
-                </h3>
+                <Link href={`/tempfour-room/${room.id}`}>
+                    <h3 className="text-lg font-semibold text-neutral-11 hover:text-[#D4680A] transition-colors">
+                        {room.title}
+                    </h3>
+                </Link>
 
-                {/* Amenities */}
-                {/* Amenities */}
                 <ul className="flex flex-wrap gap-x-3 gap-y-2">
                     {room.amenities.map((a) => (
                         <li
@@ -148,8 +148,9 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
 
                     <Button
                         className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-6"
+                        asChild
                     >
-                        <Link href={`/rooms/${room.id}`}>Book Now</Link>
+                        <Link href={`/tempfour-room/${room.id}`}>Book Now</Link>
                     </Button>
                 </div>
             </div>
