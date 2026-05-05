@@ -1,8 +1,8 @@
 export const AuthTitles = {
   login: {
-    title: "Welcome to Sajilo Webs👋",
+    title: "Welcome to Sajilo Webs",
     subtitle: "Login or Sign up to manage your hotel.",
-    buttonValue: "Continue",
+    buttonValue: "Login",
   },
   register: {
     title: "Register",
@@ -11,27 +11,30 @@ export const AuthTitles = {
   },
   reset: {
     title: "Forgot your password?",
-    subtitle: "No worries. Enter your email and we'll send a one-time code to get you back in.",
+    subtitle:
+      "No worries. Enter your email and we'll send a one-time code to get you back in.",
     buttonValue: "Continue",
   },
-  verify:{
-    title:"Check your mail",
-    subtitle:"Enter your otp that you received at your email",
-    buttonValue:"Continue"
+  verify: {
+    title: "Check your mail",
+    subtitle: "Enter your otp that you received at your email",
+    buttonValue: "Continue",
   },
   waiting: {
     title: "Check your mail",
-    subtitle: "Open the email and click the reset link. It will bring you directly to the reset password page.",
+    subtitle:
+      "Open the email and click the reset link. It will bring you directly to the reset password page.",
     buttonValue: "Continue",
   },
-  ResetPassword:{
-    title:"Reset Password",
-    subtitle:"Set a new password and confirm it to finish resetting your account.",
-    buttonValue:"Reset"
+  ResetPassword: {
+    title: "Reset Password",
+    subtitle:
+      "Set a new password and confirm it to finish resetting your account.",
+    buttonValue: "Reset",
   },
   changePassword: {
     title: "Change Password",
     subtitle: "Enter your current password and choose a new one.",
-    buttonValue: "Change Password"
-  }
+    buttonValue: "Change Password",
+  },
 };

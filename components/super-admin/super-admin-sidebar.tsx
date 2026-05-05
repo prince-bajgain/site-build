@@ -1,20 +1,22 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useState } from "react"
+import Link from "next/link";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import {
-  BriefcaseBusiness,
-  ChevronsLeft,
-  ChevronDown,
   Globe,
-  LayoutDashboard,
+  Users,
   Settings,
   ShieldCheck,
-  Users,
+  ChevronDown,
+  ChevronsLeft,
   LayoutTemplate,
-} from "lucide-react"
+  LayoutDashboard,
+  BriefcaseBusiness,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -28,36 +30,36 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from "@/components/ui/sidebar"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/sidebar";
 
 const topNavigation = [
   { title: "Dashboard", href: "/superadmin/dashboard", icon: LayoutDashboard },
-  { title: "Templates",  href: "/superadmin/templates",  icon: LayoutTemplate  },
-  { title: "Clients",    href: "/superadmin/clients",    icon: Users           },
-  { title: "Plans",      href: "/superadmin/plans",      icon: BriefcaseBusiness },
-  { title: "Staff",      href: "/superadmin/staff",      icon: Users           },
-  { title: "SEO",        href: "/superadmin/seo",        icon: ShieldCheck     },
-  { title: "Domain",     href: "/superadmin/domain",     icon: Globe           },
-]
+  { title: "Templates", href: "/superadmin/templates", icon: LayoutTemplate },
+  { title: "Clients", href: "/superadmin/clients", icon: Users },
+  { title: "Plans", href: "/superadmin/plans", icon: BriefcaseBusiness },
+  { title: "Staff", href: "/superadmin/staff", icon: Users },
+  { title: "SEO", href: "/superadmin/seo", icon: ShieldCheck },
+  { title: "Domain", href: "/superadmin/domain", icon: Globe },
+];
 
 const bottomNavigation = [
   { title: "Settings", href: "/superadmin/settings", icon: Settings },
-]
+];
 
 function matchesPath(pathname: string, href: string) {
-  if (href === "/") return pathname === "/"
-  return pathname === href || pathname.startsWith(`${href}/`)
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export default function SuperAdminSidebar() {
-  const pathname = usePathname()
-  const { toggleSidebar } = useSidebar()
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
+  const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>(
+    {},
+  );
 
   const toggleExpand = (title: string) =>
-    setExpandedItems((prev) => ({ ...prev, [title]: !prev[title] }))
+    setExpandedItems((prev) => ({ ...prev, [title]: !prev[title] }));
 
   return (
     <Sidebar
@@ -80,7 +82,7 @@ export default function SuperAdminSidebar() {
               className="rounded-md"
             />
             <p className="truncate text-lg font-bold text-primary-6 leading-tight">
-             Sajilo Webs
+              Sajilo Webs
             </p>
           </Link>
 
@@ -120,10 +122,10 @@ export default function SuperAdminSidebar() {
       <SidebarContent className="px-3 pt-4">
         <SidebarMenu className="gap-0.5">
           {topNavigation.map((item) => {
-            const active = matchesPath(pathname, item.href)
-            const Icon = item.icon
-            const hasSub = "sub" in item && Array.isArray((item as any).sub)
-            const isExpanded = expandedItems[item.title]
+            const active = matchesPath(pathname, item.href);
+            const Icon = item.icon;
+            const hasSub = "sub" in item && Array.isArray((item as any).sub);
+            const isExpanded = expandedItems[item.title];
 
             if (hasSub) {
               return (
@@ -136,31 +138,31 @@ export default function SuperAdminSidebar() {
                       "hover:bg-primary-1 hover:text-primary-6",
                     )}
                   >
-                    <Icon className="size-4" />
+                    <Icon className="size-8" />
                     <span>{item.title}</span>
                     <ChevronDown
                       className={cn(
                         "ml-auto size-4 transition-transform",
-                        isExpanded && "rotate-180"
+                        isExpanded && "rotate-180",
                       )}
                     />
                   </SidebarMenuButton>
                   {isExpanded && (
                     <SidebarMenuSub>
                       {((item as any).sub as any[]).map((subItem: any) => {
-                        const subActive = matchesPath(pathname, subItem.href)
+                        const subActive = matchesPath(pathname, subItem.href);
                         return (
                           <SidebarMenuSubItem key={subItem.href}>
                             <SidebarMenuSubButton asChild isActive={subActive}>
                               <Link href={subItem.href}>{subItem.title}</Link>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
-                        )
+                        );
                       })}
                     </SidebarMenuSub>
                   )}
                 </SidebarMenuItem>
-              )
+              );
             }
 
             return (
@@ -173,7 +175,7 @@ export default function SuperAdminSidebar() {
                     "rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
                     active
                       ? "bg-primary-1 text-primary-6 [&>svg]:text-primary-6"
-                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6"
+                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6",
                   )}
                 >
                   <Link href={item.href}>
@@ -182,7 +184,7 @@ export default function SuperAdminSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            )
+            );
           })}
         </SidebarMenu>
       </SidebarContent>
@@ -191,8 +193,8 @@ export default function SuperAdminSidebar() {
       <SidebarFooter className="px-3 pb-4">
         <SidebarMenu>
           {bottomNavigation.map((item) => {
-            const active = matchesPath(pathname, item.href)
-            const Icon = item.icon
+            const active = matchesPath(pathname, item.href);
+            const Icon = item.icon;
             return (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
@@ -203,7 +205,7 @@ export default function SuperAdminSidebar() {
                     "rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
                     active
                       ? "bg-primary-1 text-primary-6 [&>svg]:text-primary-6"
-                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6"
+                      : "text-primary-6 hover:bg-primary-1 hover:text-primary-6 [&>svg]:text-primary-6 hover:[&>svg]:text-primary-6",
                   )}
                 >
                   <Link href={item.href}>
@@ -212,10 +214,10 @@ export default function SuperAdminSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            )
+            );
           })}
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
-  )
+  );
 }
