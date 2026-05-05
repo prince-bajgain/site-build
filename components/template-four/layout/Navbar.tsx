@@ -99,7 +99,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <Button
           className="hidden lg:inline-flex rounded-full px-8 py-6 text-sm"
         >
-          <Link href="/book">Book Now</Link>
+          <Link href="/tempfour-booking">Book Now</Link>
         </Button>
 
         {/* Mobile Hamburger */}
