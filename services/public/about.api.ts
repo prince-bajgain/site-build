@@ -1,11 +1,16 @@
+import axios from "axios";
 import apiClient from "@/services/axios-api-client";
-import { AboutUsSchema, CoreValuesListSchema, TeamListSchema } from "@/schema/public/about";
+import { CoreValuesListSchema, TeamListSchema } from "@/schema/public/about";
+import { normalizeAboutUsResponse, getAboutUsUrl } from "@/services/public/about-us-normalizer";
 
 //About_Us
-export const getAboutUs = async () => {
-  const res = await apiClient.get("/api/v1/public/aboutus/get/");
+export const getAboutUs = async (domain?: string) => {
+  const url = getAboutUsUrl(domain);
+  const res = domain
+    ? await axios.get(url, { withCredentials: true })
+    : await apiClient.get(url);
 
-  return AboutUsSchema.parse(res.data.data);
+  return normalizeAboutUsResponse(res.data);
 };
 
 //Core_Value

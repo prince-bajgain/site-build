@@ -10,7 +10,7 @@ export const AboutUsSchema = z.object({
     banner_title: z.string(),
 
     title1: z.string(),
-    title2: z.string(),
+    title2: z.string().nullable(),
 
     section_img: z.string().nullable(),
 
