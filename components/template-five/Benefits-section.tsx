@@ -1,6 +1,18 @@
 "use client";
 
-const benefits = [
+type Benefit = {
+  number: string;
+  title: string;
+  description: string;
+};
+
+type BenefitsSectionProps = {
+  eyebrow?: string;
+  heading?: string;
+  benefits: Benefit[];
+};
+
+const defaultBenefits: Benefit[] = [
   {
     number: "01",
     title: "Best Rate Guarantee",
@@ -39,19 +51,23 @@ const benefits = [
   },
 ];
 
-export default function BenefitsSection() {
+export default function BenefitsSection({
+  eyebrow = "Benefits",
+  heading = "What makes us different",
+  benefits = defaultBenefits,
+}: BenefitsSectionProps) {
   return (
     <section className="w-full bg-black py-8 sm:py-10 lg:py-16">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
-        <div className="flex flex-col items-center text-center mb-16 sm:mb-20">
-          <p className="text-sm tracking-[0.3em] uppercase text-gray-500 font-medium mb-5">
-            Benefits
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+        <div className="mb-16 flex flex-col items-center text-center sm:mb-20">
+          <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-gray-500">
+            {eyebrow}
           </p>
           <h2
-            className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-light text-white tracking-tight"
-            style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+            className="text-2xl font-light tracking-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl"
+            style={{ fontFamily: "var(--font-cormorant)" }}
           >
-            What makes us different
+            {heading}
           </h2>
         </div>
 
@@ -59,28 +75,28 @@ export default function BenefitsSection() {
           {benefits.map((benefit) => (
             <div
               key={benefit.number}
-              className="flex flex-col gap-4 py-3 sm:py-6 lg:pr-24 last:border-b-0"
+              className="flex flex-col gap-4 py-3 last:border-b-0 sm:py-6 lg:pr-24"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className="text-xl text-gray-500 italic"
-                  style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                  className="italic text-xl text-gray-500"
+                  style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {benefit.number}
                 </span>
                 <h3
-                  className="text-xl sm:text-2xl font-light text-white"
-                  style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                  className="text-xl font-light text-white sm:text-2xl"
+                  style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {benefit.title}
                 </h3>
               </div>
 
-              <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+              <p className="text-sm leading-relaxed text-gray-400 sm:text-base">
                 {benefit.description}
               </p>
 
-              <div className="h-px bg-gray-800 mt-2" />
+              <div className="mt-2 h-px bg-gray-800" />
             </div>
           ))}
         </div>
