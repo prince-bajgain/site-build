@@ -3,7 +3,7 @@ import FacilitiesSection from "./component/FacilitiesSection";
 import HeroSection from "./component/HeroSection";
 
 
-export default function HomePage() {
+export default function TempFourHomePage() {
     return (
         <div>
            <HeroSection/>

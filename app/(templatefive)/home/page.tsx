@@ -9,7 +9,7 @@ import ContactSection from "./components/Get-in-touch-section";
 import FacilitiesSection from "./components/Facilities-section";
 import GuestsCarouselSection from "./components/Guests-carousel";
 
-export default function HomePage() {
+export default function TempFiveHomePage() {
   return (
     <main>
       <HeroSection />

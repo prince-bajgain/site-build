@@ -2,6 +2,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import TemplateOneAboutPage from "./(templateone)/tempone-about/page";
 import TemplateTwoAboutPage from "./(templatetwo)/temptwo-about/page";
+import TempFiveHomePage from "./(templatefive)/home/page";
+import TempFourHomePage from "./(templatefour)/tempfour-home/page";
 import { LOCAL_HOSTS } from "@/constants/local-hosts";
 import API_ENDPOINTS from "@/services/api.config";
 
@@ -10,6 +12,8 @@ const TEMPLATE_MAP: Record<number, any> = {
   28: TemplateTwoAboutPage,
   29: TemplateOneAboutPage,
   30: TemplateTwoAboutPage,
+  31: TempFiveHomePage,
+  32: TempFourHomePage
 };
 
 type ApiResponse = {
