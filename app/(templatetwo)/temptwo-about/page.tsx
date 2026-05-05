@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import CoreValues from "@/app/(public)/about/_component/CoreValues";
 import LeaderShipTeam from "@/app/(public)/about/_component/LeaderShip-Team";
 import { stats } from "@/app/(public)/about/types/type";
@@ -8,28 +8,10 @@ import HeadingStyle from "@/components/(public)/Layout/headingStyle";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
-import { getCurrentOrganization } from "@/services/auth/current-user.api";
-import { getAboutUs } from "@/services/public/about.api";
-import type { AboutUs } from "@/schema/public/about";
+import { useTemplateAbout } from "@/hooks/public/use-template-about";
 
 const AboutContent = () => {
-    const [aboutUs, setAboutUs] = useState<AboutUs | null>(null);
-
-    useEffect(() => {
-        const fetchOrganization = async () => {
-            try {
-                const organizationResponse = await getCurrentOrganization();
-                const domain = organizationResponse?.data?.domain?.domain;
-
-                const aboutResponse = await getAboutUs(domain);
-                setAboutUs(aboutResponse);
-            } catch (error) {
-                console.error("Failed to get current organization:", error);
-            }
-        };
-        
-        fetchOrganization();
-    }, []);
+    const { aboutUs } = useTemplateAbout();
 
     const aboutStats = useMemo(() => {
         if (!aboutUs) return stats;
@@ -82,7 +64,7 @@ const AboutContent = () => {
                         {/* Text Section */}
                         <div className="flex-1">
                             <h3
-                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-red-300 after:mt-2"
+                                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-red-300 after:mt-2"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                                 {aboutUs?.banner_title || "Our Story"}
