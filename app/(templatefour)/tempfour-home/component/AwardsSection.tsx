@@ -26,7 +26,8 @@ const awards: AwardsProps[] = [
 
 export default function AwardsSection() {
     return (
-        <section className="bg-neutral-1 py-12 px-6 text-center">
+        <section className="w-full bg-[#F4ECE4] py-20 lg:py-24  text-center">
+            <div className="max-w-[1180px] mx-auto ">
 
             <p className="text-xs md:text-sm tracking-[2px] font-bold text-[#C9960C] uppercase mb-4">
                 Awards
@@ -44,7 +45,7 @@ export default function AwardsSection() {
                 {awards.map((award) => (
                     <div
                         key={award.title}
-                        className="flex flex-col items-center justify-center border mt-3 p-8 lg:p-12 gap-none"
+                        className="flex flex-col items-center justify-center border border-[#D9C493]  mt-3 p-8 lg:p-12 gap-none"
                     >
                         <Award className="w-12 h-12 text-[#8F6B09] mb-6" strokeWidth={1} />
                         <h3 className="text-lg md:text-lg font-bold text-neutral-11 mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
@@ -56,7 +57,8 @@ export default function AwardsSection() {
                     </div>
                 ))}
             </div>
-      
+            </div>
+
         </section>
     );
 }
