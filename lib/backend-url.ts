@@ -5,7 +5,8 @@ import { getAccessToken } from "@/services/token-storage";
 const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
 
 const DEFAULT_BACKEND_ORIGIN =
-  process.env.NEXT_PUBLIC_SERVER_URL || "https://templates-api.hamroyouthit.com";
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  "https://templates-api.hamroyouthit.com";
 
 const isLocalHostname = (hostname: string) =>
   hostname === "localhost" ||
@@ -13,7 +14,10 @@ const isLocalHostname = (hostname: string) =>
   hostname === "[::1]" ||
   hostname.endsWith(".localhost");
 
-const normalizeOrigin = (value: string, fallbackProtocol: "http:" | "https:" = "https:") => {
+const normalizeOrigin = (
+  value: string,
+  fallbackProtocol: "http:" | "https:" = "https:",
+) => {
   try {
     return new URL(value).origin;
   } catch {
@@ -72,7 +76,8 @@ export const getResolvedBackendOrigin = async () => {
   const frontendOrigin = getFrontendOrigin();
   const frontendUrl = new URL(frontendOrigin);
   const frontendHost = frontendUrl.host;
-  const frontendProtocol = frontendUrl.protocol === "http:" ? "http:" : "https:";
+  const frontendProtocol =
+    frontendUrl.protocol === "http:" ? "http:" : "https:";
 
   const frontendHostname = frontendUrl.hostname;
 
@@ -95,14 +100,17 @@ export const getResolvedBackendOrigin = async () => {
   const requestPromise = (async () => {
     try {
       const token = getAccessToken();
-      const response = await axios.get(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
-        withCredentials: true,
-        headers: {
-          "X-Frontend-Origin": frontendOrigin,
-          "X-Frontend-Host": frontendHost,
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      const response = await axios.get(
+        API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION,
+        {
+          withCredentials: true,
+          headers: {
+            "X-Frontend-Origin": frontendOrigin,
+            "X-Frontend-Host": frontendHost,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
         },
-      });
+      );
 
       const backendDomain = getBackendDomainFromPayload(response?.data);
       if (backendDomain) {

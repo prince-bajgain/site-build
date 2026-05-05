@@ -22,8 +22,8 @@ import authReducer from "./slices/auth.slice";
 
 export const makeStore = () => {
   return configureStore({
-    reducer: { 
-      auth: authReducer 
+    reducer: {
+      auth: authReducer,
     },
     // middleware: (getDefaultMiddleware) =>
     //   getDefaultMiddleware({

@@ -1,9 +1,7 @@
 import { API_BASE_URL } from "./api.endpoint";
 
 if (!API_BASE_URL) {
-  throw new Error(
-    "NEXT_PUBLIC_SERVER_URL environment variable is not defined"
-  );
+  throw new Error("NEXT_PUBLIC_SERVER_URL environment variable is not defined");
 }
 
 export const API_ENDPOINTS = {
@@ -16,7 +14,7 @@ export const API_ENDPOINTS = {
     VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,
     REFRESH_TOKEN: `${API_BASE_URL}/api/v1/user/token/refresh/`,
     GOOGLE_LOGIN: `${API_BASE_URL}/api/v1/user/auth/login-with-google/`,
-    CURRENT_ORGANIZATION:`${API_BASE_URL}/api/v1/customer/client/get-current-organization/`,
+    CURRENT_ORGANIZATION: `${API_BASE_URL}/api/v1/customer/client/get-current-organization/`,
     CURRENT_USER_INFO: `${API_BASE_URL}/api/v1/user/auth/my-profile/`,
     CREATE_UNION: `${API_BASE_URL}/user/create-union/`,
   },
@@ -42,7 +40,6 @@ export const API_ENDPOINTS = {
 
 //     BY_SLUG: (slug: string) => `${API_BASE_URL}/news/${encodeURIComponent(slug)}/slug/`,
 //     BY_ID: (id: number | string) => `${API_BASE_URL}/news/${encodeURIComponent(String(id))}/`,
-
 
 //     EDIT: (slug: string) => `${API_BASE_URL}/news/${encodeURIComponent(slug)}/`,
 //     DELETE: (slug: string) => `${API_BASE_URL}/news/${encodeURIComponent(slug)}/`,

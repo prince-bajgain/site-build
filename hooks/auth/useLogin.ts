@@ -27,7 +27,8 @@ export const useLogin = () => {
     try {
       const result = await dispatch(loginUser(parsed.data)).unwrap();
 
-      let role: string | undefined = result?.user_data?.user_type?.toLowerCase();
+      let role: string | undefined =
+        result?.user_data?.user_type?.toLowerCase();
       try {
         const profileResponse = await getCurrentOrganization();
         role = profileResponse?.data?.user?.user_type?.toLowerCase() || role;
@@ -39,7 +40,10 @@ export const useLogin = () => {
       }
 
       try {
-        const name = result?.user_data?.first_name || result?.user_data?.username || "User";
+        const name =
+          result?.user_data?.first_name ||
+          result?.user_data?.username ||
+          "User";
         toast.success(`Welcome back, ${name}!`);
       } catch {
         toast.error("Login Error");
