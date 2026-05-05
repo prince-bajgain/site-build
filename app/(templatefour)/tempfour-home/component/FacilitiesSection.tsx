@@ -32,8 +32,7 @@ export default function FacilitiesSection() {
 
                 <h3
                     className="text-2xl md:text-3xl font-bold text-neutral-11 mb-3 
-                        after:content-[''] after:block after:w-14 after:h-[2px] 
-                        after:bg-[#D4680A] after:mt-1 after:mx-auto font-gill-sans"
+                     font-gill-sans"
 
                 >
                     Facilities

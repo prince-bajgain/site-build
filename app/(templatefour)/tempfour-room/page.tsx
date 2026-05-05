@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const tabs = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"];
 
-const rooms = [
+export const rooms = [
     {
         id: 1,
         title: "Standard Room",

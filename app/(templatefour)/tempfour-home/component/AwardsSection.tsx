@@ -33,10 +33,8 @@ export default function AwardsSection() {
                 Awards
             </p>
             <h2
-                className="text-center text-2xl md:text-3xl font-bold text-primary-12 mb-3 
-  after:content-[''] after:block after:w-14 after:h-[2px] 
-  after:bg-[#C9960C] after:mt-1 after:mx-auto"
-                style={{ fontFamily: 'var(--font-cormorant)' }}
+                className="text-center text-2xl md:text-3xl font-bold text-neutral-11 mb-3 "
+                style={{ fontFamily: 'var(--font-gill-sans)' }}
             >
                 Awards & Recognition
             </h2>
