@@ -18,13 +18,12 @@ import {
 import {
   AssignDomainFormSchema,
   type AssignDomainForm,
-  type Domain,
 } from "@/schema/super-admin/domain.schema"
 
 interface AssignDomainDialogProps {
   open: boolean
   onClose: () => void
-  onAdd: (domain: Domain) => void
+  onAdd: (form: AssignDomainForm) => void
 }
 
 export function AssignDomainDialog({
@@ -80,11 +79,7 @@ export function AssignDomainDialog({
   }
 
   const onSubmit = (data: AssignDomainForm) => {
-    onAdd({
-      id: Date.now().toString(),
-      ...data,
-      lastUpdated: new Date().toISOString().split("T")[0],
-    })
+    onAdd(data)
     reset()
     onClose()
   }

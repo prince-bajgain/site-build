@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import {
+  AssignDomainForm,
   DomainFilterSchema,
   type Domain,
   type DomainFilter,
@@ -55,6 +56,14 @@ const initialDomains: Domain[] = [
 
 const FILTERS = DomainFilterSchema.options
 
+function createDomain(form: AssignDomainForm): Domain {
+  return {
+    id: Date.now().toString(),
+    ...form,
+    lastUpdated: new Date().toISOString().split("T")[0],
+  }
+}
+
 export default function DomainPage() {
   const [domains, setDomains] = useState<Domain[]>(initialDomains)
   const [filter, setFilter] = useState<DomainFilter>("All")
@@ -70,8 +79,8 @@ export default function DomainPage() {
     return domains
   }, [domains, filter])
 
-  const handleAdd = useCallback((domain: Domain) => {
-    setDomains((prev) => [domain, ...prev])
+  const handleAdd = useCallback((form: AssignDomainForm) => {
+    setDomains((prev) => [createDomain(form), ...prev])
   }, [])
 
   const handleFilterChange = useCallback((f: DomainFilter) => {
