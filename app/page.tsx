@@ -24,11 +24,12 @@ const TEMPLATE_MAP: Record<number, () => Promise<ReactElement> | ReactElement> =
 
 type ApiResponse = {
   data?: {
-    organization?: {
+    data?: Array<{
       template?: {
         id?: number;
       };
-    };
+      frontend_domain?: string;
+    }>;
   };
 };
 
@@ -42,7 +43,7 @@ export default async function Page() {
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
   const frontendOrigin = requestHeaders.get("origin") || `${protocol}://${rawHost}`;
 
-  if (hostname === "app.sajilows") {
+  if (hostname === "app.sajilows.com") {
     redirect("https://app.sajilows.com/login");
   }
 
@@ -66,7 +67,15 @@ export default async function Page() {
 
   const data: ApiResponse = await response.json();
 
-  const templateId = data?.data?.organization?.template?.id;
+  // Extract the current organization from the list by matching frontend_domain
+  const currentFrontendOrigin = frontendOrigin.replace(/\/$/, ""); // remove trailing slash
+  const organizations = data?.data?.data ?? [];
+  const currentOrg = organizations.find((org) => {
+    const orgDomain = String(org?.frontend_domain ?? "").replace(/\/$/, "");
+    return orgDomain === currentFrontendOrigin;
+  });
+
+  const templateId = currentOrg?.template?.id;
 
   const TemplateComponent =
     (templateId && TEMPLATE_MAP[templateId]) || TemplateOneAboutPage;
