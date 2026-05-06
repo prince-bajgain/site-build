@@ -68,6 +68,8 @@ export default function HeroSection({
                     src={backgroundPreviewUrl}
                     alt="Background preview"
                     className="h-52 w-full object-cover"
+                    width={800}
+                    height={208}
                   />
                 </label>
               ) : (

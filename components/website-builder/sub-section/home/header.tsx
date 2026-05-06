@@ -36,6 +36,8 @@ export default function HeaderSection({
                   <Image
                     src={logoPreviewUrl}
                     alt="Hotel logo preview"
+                    width={800}
+                    height={208}
                     className="h-52 w-full object-cover"
                   />
                 </label>
