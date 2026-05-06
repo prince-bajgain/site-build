@@ -1,22 +1,23 @@
 import { API_BASE_URL } from "./api.endpoint";
 
-if (!API_BASE_URL) {
-  throw new Error("NEXT_PUBLIC_SERVER_URL environment variable is not defined");
-}
+const FALLBACK_API_BASE_URL =
+  "https://templates-api.hamroyouthit.com";
+
+const BASE_URL = API_BASE_URL || FALLBACK_API_BASE_URL;
 
 export const API_ENDPOINTS = {
   AUTH: {
-    LOGIN: `${API_BASE_URL}/api/v1/user/auth/login/`,
-    ISSUE_PASSWORD_RESET: `${API_BASE_URL}/api/v1/user/auth/reset-password-link/`,
-    RESET_PASSWORD: `${API_BASE_URL}/api/v1/user/auth/reset-password/`,
-    CHANGE_PASSWORD: `${API_BASE_URL}/api/v1/user/auth/change-password/`,
-    VERIFY_OTP: `${API_BASE_URL}/auth/verify-otp/`,
-    VERIFY_REGISTRATION_TOKEN: `${API_BASE_URL}/auth/verify-token-for-registration/`,
-    REFRESH_TOKEN: `${API_BASE_URL}/api/v1/user/token/refresh/`,
-    GOOGLE_LOGIN: `${API_BASE_URL}/api/v1/user/auth/login-with-google/`,
-    CURRENT_ORGANIZATION: `${API_BASE_URL}/api/v1/customer/client/get-current-organization/`,
-    CURRENT_USER_INFO: `${API_BASE_URL}/api/v1/user/auth/my-profile/`,
-    CREATE_UNION: `${API_BASE_URL}/user/create-union/`,
+    LOGIN: `${BASE_URL}/api/v1/user/auth/login/`,
+    ISSUE_PASSWORD_RESET: `${BASE_URL}/api/v1/user/auth/reset-password-link/`,
+    RESET_PASSWORD: `${BASE_URL}/api/v1/user/auth/reset-password/`,
+    CHANGE_PASSWORD: `${BASE_URL}/api/v1/user/auth/change-password/`,
+    VERIFY_OTP: `${BASE_URL}/auth/verify-otp/`,
+    VERIFY_REGISTRATION_TOKEN: `${BASE_URL}/auth/verify-token-for-registration/`,
+    REFRESH_TOKEN: `${BASE_URL}/api/v1/user/token/refresh/`,
+    GOOGLE_LOGIN: `${BASE_URL}/api/v1/user/auth/login-with-google/`,
+    CURRENT_ORGANIZATION: `${BASE_URL}/api/v1/customer/client/get-current-organization/`,
+    CURRENT_USER_INFO: `${BASE_URL}/api/v1/user/auth/my-profile/`,
+    CREATE_UNION: `${BASE_URL}/user/create-union/`,
   },
   WEBSITE_BUILDER: {
     GET_HEADER: `/api/v1/home-page/header-and-hero/get/`,

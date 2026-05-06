@@ -33,6 +33,14 @@ type ApiResponse = {
   };
 };
 
+const getHostnameFromUrl = (value: string) => {
+  try {
+    return normalizeHostname(new URL(value).hostname);
+  } catch {
+    return normalizeHostname(value.replace(/\/$/, ""));
+  }
+};
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -42,10 +50,6 @@ export default async function Page() {
   const hostname = normalizeHostname(rawHost);
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
   const frontendOrigin = requestHeaders.get("origin") || `${protocol}://${rawHost}`;
-
-  if (hostname === "app.sajilows.com") {
-    redirect("https://app.sajilows.com/login");
-  }
 
   if (isAuthFrontendHostname(hostname)) {
     redirect("/login");
@@ -67,12 +71,10 @@ export default async function Page() {
 
   const data: ApiResponse = await response.json();
 
-  // Extract the current organization from the list by matching frontend_domain
-  const currentFrontendOrigin = frontendOrigin.replace(/\/$/, ""); // remove trailing slash
   const organizations = data?.data?.data ?? [];
   const currentOrg = organizations.find((org) => {
-    const orgDomain = String(org?.frontend_domain ?? "").replace(/\/$/, "");
-    return orgDomain === currentFrontendOrigin;
+    const orgDomain = String(org?.frontend_domain ?? "");
+    return getHostnameFromUrl(orgDomain) === hostname;
   });
 
   const templateId = currentOrg?.template?.id;
