@@ -35,7 +35,6 @@ export function AssignDomainDialog({
   const {
     register,
     handleSubmit,
-    watch,
     reset,
     formState: { errors, isValid },
   } = useForm<AssignDomainForm>({
@@ -49,8 +48,7 @@ export function AssignDomainDialog({
     },
     mode: "onChange",
   })
-
-  const subdomain = watch("subdomain")
+  const [subdomain, setSubdomain] = useState("")
 
   const [file, setFile] = useState<File | null>(null)
   const [dragOver, setDragOver] = useState(false)
@@ -93,7 +91,7 @@ export function AssignDomainDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[460px] max-h-[80vh] overflow-y-auto p-0 gap-0 rounded-sm [&>button:last-child]:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <DialogContent className="sm:max-w-115 max-h-[80vh] overflow-y-auto p-0 gap-0 rounded-sm [&>button:last-child]:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         
         {/* Sticky Header */}
         <DialogHeader className="sticky top-0 z-10 flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100 bg-white">
@@ -131,7 +129,7 @@ export function AssignDomainDialog({
               <Label className="text-sm font-medium text-gray-700">Subdomain</Label>
               <Input
                 placeholder="e.g. client.yourdomain.com"
-                {...register("subdomain")}
+                {...register("subdomain", { onChange: (e) => setSubdomain(e.target.value) })}
                 className="h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
               />
               {errors.subdomain && (
