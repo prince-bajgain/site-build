@@ -1,7 +1,8 @@
-export const runtime = "nodejs";
-
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import {
+  normalizeHostname,
+} from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
 
 type TemplateLoader = () => Promise<{ default: React.ComponentType<any> }>;
@@ -17,85 +18,92 @@ const TEMPLATE_MAP: Record<number, TemplateLoader> = {
   28: () => import("./(templatetwo)/temptwo-about/page"),
 };
 
-const cleanHostname = (value: string) => {
+type ApiResponse = {
+  data?: {
+    data?: Array<{
+      template?: {
+        id?: number;
+      };
+      frontend_domain?: string;
+    }>;
+  };
+};
+
+const getHostnameFromUrl = (value: string) => {
   try {
-    return new URL(value).hostname.replace(/^www\./, "");
+    return normalizeHostname(new URL(value).hostname);
   } catch {
-    return value
-      .replace(/^https?:\/\//, "")
-      .replace(/\/$/, "")
-      .split("/")[0]
-      .replace(/^www\./, "");
+    return normalizeHostname(value.replace(/\/$/, ""));
   }
 };
 
+const getHeaderValue = (value: string | null) =>
+  (value || "").split(",")[0]?.trim() || "";
+
+const getProtocol = (value: string | null) => {
+  const raw = getHeaderValue(value).toLowerCase();
+  return raw === "https" ? "https" : "http";
+};
+
 export default async function Page() {
-  let hostname = "";
-  let frontendOrigin = "";
+  const requestHeaders = await headers();
 
-  try {
-    const h = await headers();
 
-    const rawHost =
-      h.get("x-forwarded-host") ||
-      h.get("host") ||
-      "";
+  const rawHost =
+    getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
+    getHeaderValue(requestHeaders.get("host"));
+  
+  console.log("RAW HOST:", rawHost);
+  const hostname = normalizeHostname(rawHost.split(":")[0]);
+  const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
+  const originHeader = getHeaderValue(requestHeaders.get("origin"));
+  const frontendOrigin = originHeader || `${protocol}://${hostname}`;
 
-    hostname = rawHost.split(":")[0];
-
-    const protocol =
-      h.get("x-forwarded-proto") === "https" ? "https" : "http";
-
-    frontendOrigin = `${protocol}://${hostname}`;
-  } catch (err) {
-    console.log("HEADER ERROR:", err);
-  }
-
-  // ✅ redirect auth domain
   if (
     hostname === "app.sajilows.com" ||
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
+    console.log("REDIRECT TRIGGERED");
     redirect("/login");
   }
 
-  // ✅ default fallback template
-  let Component: React.ComponentType =
-    (await import("./(templateone)/tempone-about/page")).default;
+  let ResolvedTemplateComponent: React.ComponentType = (
+    await import("./(templateone)/tempone-about/page")
+  ).default;
+  let templateLoader: TemplateLoader | null = null;
 
   try {
-    const response = await fetch(
-      API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION,
-      {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          Accept: "application/json",
-          Origin: frontendOrigin,
-        },
-      }
-    );
+    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        Origin: frontendOrigin,
+      },
+    });
 
     if (response.ok) {
-      const data = await response.json();
+      const data: ApiResponse = await response.json();
       const organizations = data?.data?.data ?? [];
-
-      const currentOrg = organizations.find((org: any) => {
-        const orgDomain = cleanHostname(org?.frontend_domain || "");
-        return orgDomain === hostname;
+      const currentOrg = organizations.find((org) => {
+        const orgDomain = String(org?.frontend_domain ?? "");
+        return getHostnameFromUrl(orgDomain) === hostname;
       });
 
       const templateId = currentOrg?.template?.id;
-
-      if (templateId && TEMPLATE_MAP[templateId]) {
-        const templateModule = await TEMPLATE_MAP[templateId]();
-        Component = templateModule.default;
+      if (templateId && templateId in TEMPLATE_MAP) {
+        templateLoader = TEMPLATE_MAP[templateId];
       }
     }
-  } catch (err) {
-    console.log("ERROR:", err);
+  } catch {
+    // Keep default template fallback when tenant lookup fails.
   }
 
-  return <Component />;
+  if (templateLoader) {
+    const templateModule = await templateLoader();
+    ResolvedTemplateComponent = templateModule.default;
+  }
+
+  return <ResolvedTemplateComponent />;
 }
