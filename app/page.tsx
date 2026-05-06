@@ -49,15 +49,23 @@ const getProtocol = (value: string | null) => {
 export default async function Page() {
   const requestHeaders = await headers();
 
+
   const rawHost =
     getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
     getHeaderValue(requestHeaders.get("host"));
-  const hostname = normalizeHostname(rawHost);
+  
+  console.log("RAW HOST:", rawHost);
+  const hostname = normalizeHostname(rawHost.split(":")[0]);
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
   const frontendOrigin = originHeader || `${protocol}://${hostname}`;
 
-  if (isAuthFrontendHostname(hostname)) {
+  if (
+    hostname === "app.sajilows.com" ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1"
+  ) {
+    console.log("REDIRECT TRIGGERED");
     redirect("/login");
   }
 
