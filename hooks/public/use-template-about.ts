@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCurrentOrganizationDomain } from "@/services/auth/current-organization.api";
 import { getAboutUs } from "@/services/public/about.api";
+import { getBackendDomain } from "@/services/token-storage";
 import type { AboutUs } from "@/schema/public/about";
 
 export const useTemplateAbout = () => {
@@ -13,7 +13,7 @@ export const useTemplateAbout = () => {
 
     const loadAboutUs = async () => {
       try {
-        const domain = await getCurrentOrganizationDomain();
+        const domain = getBackendDomain();
         const response = await getAboutUs(domain ?? undefined);
 
         if (mounted) {

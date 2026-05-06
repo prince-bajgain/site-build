@@ -4,6 +4,7 @@ export interface NormalizedAuthResponse {
   access_token: string;
   refresh_token: string;
   user_data: User;
+  backend_domain: string | null;
   message: string;
   status: string;
 }
@@ -35,6 +36,10 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
   const accessToken = payload?.access_token ?? payload?.access;
   const refreshToken = payload?.refresh_token ?? payload?.refresh;
   const rawUser = payload?.user_data ?? payload?.user;
+  const backendDomain =
+    payload?.domain?.domain ??
+    payload?.domain ??
+    null;
 
   if (!accessToken || !rawUser) {
     throw new Error(raw?.message || "Unexpected response format from auth endpoint");
@@ -44,6 +49,7 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
     access_token: String(accessToken),
     refresh_token: String(refreshToken ?? ""),
     user_data: toUser(rawUser),
+    backend_domain: backendDomain ? String(backendDomain) : null,
     message: String(raw?.message ?? "Success"),
     status: String(raw?.status ?? "success"),
   };

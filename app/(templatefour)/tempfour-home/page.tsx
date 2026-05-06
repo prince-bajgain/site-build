@@ -8,7 +8,7 @@ import HeroSection from "./component/HeroSection";
 import RoomsSection from "./component/RoomSection";
 
 
-export default function HomePage() {
+export default function TempFourHomePage() {
     return (
         <div>
             <HeroSection />

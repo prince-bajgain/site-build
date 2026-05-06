@@ -1,11 +1,10 @@
 import { useEffect, useCallback } from "react";
 import { useAppDispatch } from "@/store/hooks";
-import { loginWithGoogle, setUser } from "@/store/slices/auth.slice";
+import { loginWithGoogle } from "@/store/slices/auth.slice";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
 import { toast } from "sonner";
 import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
-import { getCurrentOrganization, getCurrentUserInfo } from "@/services/auth/current-user.api";
 
 type AuthRoutePayload = {
   user_data?: {
@@ -33,17 +32,7 @@ export const useGoogleLogin = () => {
   const router = useRouter();
 
   const routeAfterLogin = useCallback(async (result: AuthRoutePayload) => {
-    let role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
-
-    try {
-      const profileResponse = await getCurrentOrganization();
-      role = (profileResponse?.data?.user?.user_type || role).toLowerCase();
-      if (profileResponse?.data?.user) {
-        dispatch(setUser(profileResponse.data.user));
-      }
-    } catch {
-      // Fallback to login payload role if profile request fails.
-    }
+    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
 
     if (role === UserRole.ORG || role === UserRole.STAFF) {
       router.push("/dashboard");
@@ -55,7 +44,7 @@ export const useGoogleLogin = () => {
     } else {
       router.push("/");
     }
-  }, [dispatch, router]);
+  }, [router]);
 
   const handleGoogleLogin = useCallback(async (token: string) => {
     try {

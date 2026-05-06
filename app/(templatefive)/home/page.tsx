@@ -83,7 +83,7 @@ const defaultReviews = [
   },
 ];
 
-export default function HomePage() {
+export default function TempFiveHomePage() {
   return (
     <main>
       <HeroSection />

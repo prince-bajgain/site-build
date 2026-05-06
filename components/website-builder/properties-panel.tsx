@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
+import { useHomeHeaderHero } from '@/hooks/client/website-builder/use-home-header-hero';
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
@@ -63,6 +64,22 @@ export default function PropertiesPanel({
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const {
+    title,
+    setTitle,
+    subTitle,
+    setSubTitle,
+    setLogoFile,
+    setBackgroundImageFile,
+    logoPreviewName,
+    logoPreviewUrl,
+    backgroundPreviewName,
+    backgroundPreviewUrl,
+    isDirty,
+    isLoading: isHomeHeaderHeroLoading,
+    isSaving: isHomeHeaderHeroSaving,
+    save: saveHomeHeaderHero,
+  } = useHomeHeaderHero(pageType === PAGE_TYPES.home);
 
   if (!selectedSection) {
     return (
@@ -84,6 +101,7 @@ export default function PropertiesPanel({
   const isRestroMenuSection = selectedSection.type === 'menu';
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
+  const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -168,7 +186,24 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Image
           </button>
-        ) :(
+        ) : isHomeHeaderOrHero ? (
+          isDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isHomeHeaderHeroSaving || isHomeHeaderHeroLoading}
+              onClick={() => void saveHomeHeaderHero()}
+            >
+              {isHomeHeaderHeroSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
+        ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
           </button>
@@ -176,7 +211,12 @@ export default function PropertiesPanel({
       </div>
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.home && (
-        <HeaderSection />
+        <HeaderSection
+          logoPreviewName={logoPreviewName}
+          logoPreviewUrl={logoPreviewUrl}
+          onLogoChange={setLogoFile}
+          onLogoClear={() => setLogoFile(null)}
+        />
       )}
 
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.rooms && (
@@ -204,7 +244,15 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'hero' && (
-        <HeroSection />
+        <HeroSection
+          title={title}
+          subTitle={subTitle}
+          onTitleChange={setTitle}
+          onSubTitleChange={setSubTitle}
+          backgroundPreviewName={backgroundPreviewName}
+          backgroundPreviewUrl={backgroundPreviewUrl}
+          onBackgroundImageChange={setBackgroundImageFile}
+        />
       )}
 
       {selectedSection.type === 'about' && (
