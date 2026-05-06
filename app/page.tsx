@@ -1,13 +1,17 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import type { ReactElement } from "react";
 import TemplateOneAboutPage from "./(templateone)/tempone-about/page";
 import TemplateTwoAboutPage from "./(templatetwo)/temptwo-about/page";
 import TempFiveHomePage from "./(templatefive)/home/page";
 import TempFourHomePage from "./(templatefour)/tempfour-home/page";
-import { LOCAL_HOSTS } from "@/constants/local-hosts";
+import {
+  isAuthFrontendHostname,
+  normalizeHostname,
+} from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
 
-const TEMPLATE_MAP: Record<number, any> = {
+const TEMPLATE_MAP: Record<number, () => Promise<ReactElement> | ReactElement> = {
   35: TemplateOneAboutPage,
   33: TemplateTwoAboutPage,
   32: TempFiveHomePage,
@@ -31,12 +35,14 @@ type ApiResponse = {
 export default async function Page() {
   const requestHeaders = await headers();
 
-  const rawHost = requestHeaders.get("host") || "";
-  const hostname = rawHost.split(":")[0];
+  const rawHost = (requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "")
+    .split(",")[0]
+    .trim();
+  const hostname = normalizeHostname(rawHost);
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
   const frontendOrigin = requestHeaders.get("origin") || `${protocol}://${rawHost}`;
 
-  if (LOCAL_HOSTS.has(hostname)) {
+  if (isAuthFrontendHostname(hostname)) {
     redirect("/login");
   }
 

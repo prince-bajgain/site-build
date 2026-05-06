@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
 import { logout } from "@/store/slices/auth.slice";
-import { isLocalFrontendHost } from "@/lib/frontend-url";
+import { isAuthFrontendHost } from "@/lib/frontend-url";
 
 export default function ClientBody({
   children,
@@ -16,7 +16,7 @@ export default function ClientBody({
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.auth);
-  const isAuthHost = isLocalFrontendHost();
+  const isAuthHost = isAuthFrontendHost();
 
   useEffect(() => {
     document.body.className = "antialiased";
