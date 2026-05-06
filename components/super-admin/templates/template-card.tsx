@@ -1,7 +1,7 @@
 import { Eye, Pencil, Trash2, Users } from "lucide-react"
 import { Template } from "@/schema/super-admin/template.schema"
 import { TemplateThumbnail } from "./template-tumbnail"
-import { useDeleteTemplate } from "@/hooks/super-admin/template"
+// Removed unused `useDeleteTemplate` import
 
 export function TemplateCard({
     template,

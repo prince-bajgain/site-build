@@ -52,7 +52,7 @@ const normalizeRevenueData = (data: RevenueGraphItem[] = []) => {
 }
 
 //Client_Graph
-export function AreaChartSection({ data }: { data?: any[] } = {}) {
+export function AreaChartSection() {
 
     const { data: clientGraph } = useClientGraph("week")
     const rawData: ClientGraphItem[] = clientGraph ?? []

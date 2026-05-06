@@ -25,7 +25,6 @@ import { useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
 import { ClientListItem } from "@/hooks/super-admin/client"
-import { useGetClient } from "@/hooks/super-admin/client"
 
 interface Props {
   clients: ClientListItem[]
