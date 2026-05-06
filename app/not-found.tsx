@@ -1,18 +1,47 @@
+import Link from "next/link";
+
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <div className="flex min-h-screen items-center justify-center bg-white px-8">
       <div className="text-center">
-        <h3
-          className=" text-2xl md:text-3xl font-bold text-primary-12 mb-3"
-          style={{ fontFamily: 'var(--font-cormorant)' }}
+        <h1
+          className="leading-none text-[#111]"
+          style={{
+            fontSize: "clamp(5rem, 15vw, 9rem)",
+            fontWeight: 300,
+            letterSpacing: "-0.03em",
+          }}
         >
           404
-        </h3>
-        <p className=" text-2xl md:text-3xl font-bold text-primary-12 mb-3"
-          style={{ fontFamily: 'var(--font-cormorant)' }}>Oops! Page not found</p>
-        <a href="/" className="text-[#C9960C] underline cursor-pointer" style={{ fontFamily: 'var(--font-manrope)' }}>
+        </h1>
+
+        <div className="mx-auto my-7 h-px w-8 bg-[#C9960C]" />
+
+        <p
+          className="mb-2 text-[#333]"
+          style={{
+            fontSize: "clamp(1.1rem, 3vw, 1.5rem)",
+            fontWeight: 300,
+            // fontStyle: "italic",
+            letterSpacing: "0.01em",
+          }}
+        >
+          Page not found
+        </p>
+
+        <p className="mb-10 text-[12px] font-light tracking-[0.05em] text-[#999]">
+          This page doesn&apos;t exist or has been moved.
+        </p>
+
+        <Link
+          href="/"
+          className="border p-2 border-[#C9960C] text-base font-normal tracking-[0.18em] text-[#C9960C] transition-opacity duration-200 hover:opacity-60"
+          style={{
+            textTransform: "uppercase",
+          }}
+        >
           Return to Home
-        </a>
+        </Link>
       </div>
     </div>
   );
