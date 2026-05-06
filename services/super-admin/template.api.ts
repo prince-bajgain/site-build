@@ -1,4 +1,5 @@
 import apiClient from "@/services/axios-api-client";
+import { appendCompressedImage } from "@/lib/image-upload";
 import { templateSchema, templatesSchema } from "@/schema/super-admin/template.schema";
 
 //Create Template
@@ -16,7 +17,7 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
   formData.append("name", payload.name);
   formData.append("content", payload.content);
 
-  if (payload.image) formData.append("image", payload.image);
+  await appendCompressedImage(formData, "image", payload.image);
   if (payload.is_active !== undefined) {
     formData.append("is_active", String(payload.is_active));
   }
@@ -65,7 +66,7 @@ export const updateTemplate = async (
   if (payload.is_active !== undefined) {
     formData.append("is_active", String(payload.is_active));
   }
-  if (payload.image) formData.append("image", payload.image);
+  await appendCompressedImage(formData, "image", payload.image);
 
   const res = await apiClient.patch(
     `/api/v1/template/templates/${slug}/`,
