@@ -1,3 +1,4 @@
+import { TeamSkeleton } from '@/components/(public)/loader/about';
 import Container from '@/components/ui/container'
 import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
@@ -7,9 +8,7 @@ const LeaderShipTeam = () => {
     const { data: teams = [], isLoading } = useTeams();
     console.log(teams)
 
-    if (isLoading) {
-        return <div>Loading...</div>;
-    }
+   
     return (
         <div>
             {/* Leadership Team Section */}
@@ -29,6 +28,8 @@ const LeaderShipTeam = () => {
                     </div>
 
                     {/* Team Cards */}
+                    {isLoading ? <TeamSkeleton /> : (
+
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {teams.map((member, index) => (
                             <div
@@ -57,6 +58,7 @@ const LeaderShipTeam = () => {
                             </div>
                         ))}
                     </div>
+                    )}
                 </Container>
             </section>
         </div>
