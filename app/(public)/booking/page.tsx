@@ -29,7 +29,7 @@ export default function BookingPage() {
     const today = new Date().toISOString().split("T")[0];
 
 
-    const { mutate, isPending } = useCreateBooking();
+    const { mutate } = useCreateBooking();
 
     const handleContinue = () => {
         if (currentStep === 0) {

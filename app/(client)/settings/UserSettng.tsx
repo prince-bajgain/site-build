@@ -52,7 +52,7 @@ export function UserSetting() {
         </TableHeader>
 
         <TableBody>
-          {permissions.map((permission, index) => (
+          {permissions.map((permission) => (
             <TableRow
               key={permission}
               className="border-b border-gray-100 hover:bg-gray-50/40 transition-colors"

@@ -3,7 +3,6 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 
 import TableActionDropdown from "@/components/common/table-action-dropdown";
-import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,

@@ -2,8 +2,6 @@ import { Download } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
-import { DateFilterDropdown } from "../../common/date-filter-dropdown"
-
 export function RestaurantTopBar() {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -1,8 +1,7 @@
 import { Eye, Pencil, Trash2, Users } from "lucide-react"
 import { Template } from "@/schema/super-admin/template.schema"
 import { TemplateThumbnail } from "./template-tumbnail"
-import { useDeleteTemplate } from "@/hooks/super-admin/template"
-import { toast } from "sonner"
+// Removed unused `useDeleteTemplate` import
 
 export function TemplateCard({
     template,
@@ -15,8 +14,6 @@ export function TemplateCard({
     onEdit: (id: number) => void
     onDelete: (template: Template) => void
 }) {
-    const { mutateAsync: deleteTemplate, isPending } = useDeleteTemplate()
-
     // const handleDelete = async () => {
     //     try {
     //         await deleteTemplate(template.slug)

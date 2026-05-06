@@ -2,12 +2,12 @@
 import { useState } from "react";
 
 type PaymentProps = {
-  data: any;
+  data:any;
   onBack: () => void;
   onSubmit: () => void;
 };
 
-export default function Payment({ data, onBack, onSubmit }: PaymentProps) {
+export default function Payment({ onBack, onSubmit }: PaymentProps) {
   const [cardName, setCardName] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [expiry, setExpiry] = useState("");

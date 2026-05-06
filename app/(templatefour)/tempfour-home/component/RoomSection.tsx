@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { rooms } from "../../tempfour-room/page";
+import { rooms } from "../../tempfour-room/rooms-data";
 
 
 

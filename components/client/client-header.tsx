@@ -9,7 +9,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -117,11 +116,11 @@ export default function ClientHeader() {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem onClick={() => router.push("/settings") }>
+            <DropdownMenuItem onClick={() => router.push("/settings")}>
               <User className="size-4" />
               Profile
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => router.push("/settings") }>
+            <DropdownMenuItem onClick={() => router.push("/settings")}>
               <Settings className="size-4" />
               Settings
             </DropdownMenuItem>

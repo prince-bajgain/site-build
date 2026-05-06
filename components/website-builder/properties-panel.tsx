@@ -55,12 +55,12 @@ export default function PropertiesPanel({
   selectedSection,
   pageType,
 }: PropertiesPanelProps) {
-  const [isRoomModalOpen, setIsRoomModalOpen] = useState(false);
+  const [, setIsRoomModalOpen] = useState(false);
   const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
-  const [isRoomyRoomModalOpen, setIsRoomyRoomModalOpen] = useState(false);
+  const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);

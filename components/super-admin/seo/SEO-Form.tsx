@@ -11,7 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { pageSEOSchema } from "@/schema/super-admin/seo.schema"
 import { SearchEnginePreview } from "./SearchEnginePreview"
 import { Upload } from "lucide-react"
 
@@ -33,7 +32,6 @@ export function SEOForm() {
     urlSlug: "/About-us",
   })
 
-  const [errors, setErrors] = useState<Record<string, string[] | undefined>>({})
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
