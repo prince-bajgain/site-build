@@ -1,5 +1,6 @@
 import type { ChangeEvent } from 'react';
 import {Upload } from 'lucide-react';
+import Image from 'next/image';
 
 type HeroSectionProps = {
   title: string;
@@ -63,7 +64,7 @@ export default function HeroSection({
                     className="hidden"
                     onChange={handleBackgroundImageChange}
                   />
-                  <img
+                  <Image
                     src={backgroundPreviewUrl}
                     alt="Background preview"
                     className="h-52 w-full object-cover"

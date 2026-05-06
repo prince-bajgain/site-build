@@ -15,6 +15,7 @@ import {
 import { useCreateTemplate } from "@/hooks/super-admin/template";
 import { Template } from "@/schema/super-admin/template.schema";
 import { showAppToast } from "@/components/common/toaster";
+import Image from "next/image";
 
 interface AddTemplateDialogProps {
   open: boolean;
@@ -248,7 +249,7 @@ export function AddTemplateDialog({
 
             {previewImage ? (
               <div className="relative rounded-sm overflow-hidden border border-gray-200 aspect-video">
-                <img
+                <Image
                   src={previewImage}
                   alt="Preview"
                   className="w-full h-full object-cover"
