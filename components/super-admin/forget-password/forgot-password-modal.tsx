@@ -105,7 +105,6 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-white rounded-md shadow-lg">
         
-        {/* ✅ Accessible Header */}
         <DialogHeader className="mb-6">
           <DialogTitle className="text-xl font-semibold text-gray-900">
             {step === "email"

@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/select"
 import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
-import { ClientListItem, useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
+import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 
 
@@ -30,7 +30,7 @@ export default function ClientsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [currentPage, setCurrentPage] = useState(1)
 
-  const handleEditSave = (_updated: ClientListItem) => {
+  const handleEditSave = () => {
     showAppToast({
       title: "Client Updated",
       subtitle: "Client was updated successfully",

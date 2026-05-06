@@ -1,5 +1,6 @@
 import apiClient from "@/services/axios-api-client";
 import API_ENDPOINTS from "@/services/api.config";
+import { appendCompressedImage } from "@/lib/image-upload";
 import type { HeroHeader } from "@/schema/public/hero_header";
 import { HeroHeaderSchema } from "@/schema/public/hero_header";
 
@@ -41,13 +42,8 @@ export const updateHomeHeaderHero = async (
     formData.append("sub_title", payload.sub_title);
   }
 
-  if (payload.logo) {
-    formData.append("logo", payload.logo);
-  }
-
-  if (payload.background_image) {
-    formData.append("background_image", payload.background_image);
-  }
+  await appendCompressedImage(formData, "logo", payload.logo);
+  await appendCompressedImage(formData, "background_image", payload.background_image);
 
   const response = await apiClient.patch(
     API_ENDPOINTS.WEBSITE_BUILDER.UPDATE_HEADER,

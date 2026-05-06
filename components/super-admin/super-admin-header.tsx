@@ -1,6 +1,6 @@
 "use client"
 
-import { Bell, User, Settings, Lock, LogOut } from "lucide-react"
+import { Bell, User, Lock, LogOut } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 

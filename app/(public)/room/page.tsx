@@ -12,7 +12,7 @@ const categories = ["ALL", "SINGLE", "SUITE"];
 const RoomsAndSuites = () => {
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    const { data: rooms, isLoading, error } = useRooms();
+    const { data: rooms, isLoading } = useRooms();
 
 
     const mappedRooms =

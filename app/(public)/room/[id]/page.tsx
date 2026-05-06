@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/container";
-import { CheckCircle, Users, BedDouble, Square, ShieldCheck, Wifi, Coffee, Clock } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import Link from "next/link";
 import { getRoomById } from "../../../../services/public/room.api";
 

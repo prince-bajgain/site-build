@@ -14,7 +14,7 @@ export default function FacilityValueSection() {
     const [values, setValues] = useState(FACILITY_MEMBERS)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<Facility | null>(null)
+    const [, setSelectedValue] = useState<Facility | null>(null)
     const itemsPerPage = 5
 
     const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))

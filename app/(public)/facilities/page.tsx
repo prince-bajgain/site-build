@@ -4,7 +4,6 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
-import { useEffect, useState } from "react";
 import { Facility } from "@/schema/public/facilities";
 import { FacilitySkeleton } from "@/components/(public)/loader/facilities";
 

@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
-import "suneditor/dist/css/genericEditor.min.css";
 
 const GenericEditor = dynamic(
   async () => {
@@ -33,7 +32,7 @@ const GenericEditor = dynamic(
               };
             }
           }
-        } catch (e) {
+        } catch {
           // ignore per-item patch failures
         }
       });
@@ -59,7 +58,7 @@ const GenericEditor = dynamic(
           Stub2.prototype._iframeAutoHeight = function () { return null; };
           g.genericEditor = Stub2;
         }
-      } catch (e) {
+      } catch {
         // ignore
       }
     } catch (e) {
@@ -109,7 +108,7 @@ export function genericEditorRichTextEditor({
           editorRef.current?.editor?.setContents(next);
         }
       }
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, [value]);
@@ -143,10 +142,9 @@ export function genericEditorRichTextEditor({
                 instance &&
                 typeof instance._iframeAutoHeight !== "function"
               ) {
-
                 instance._iframeAutoHeight = () => { };
               }
-            } catch (e) {
+            } catch {
               // ignore
             }
             editorRef.current = { editor: instance };
@@ -156,7 +154,7 @@ export function genericEditorRichTextEditor({
             try {
               if (changeTimerRef.current)
                 window.clearTimeout(changeTimerRef.current);
-            } catch (e) { }
+            } catch { }
             // 150ms debounce (tweakable)
             changeTimerRef.current = window.setTimeout(() => onChange(String(val)), 150);
           }}

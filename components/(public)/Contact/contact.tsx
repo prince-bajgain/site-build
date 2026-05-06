@@ -62,8 +62,6 @@ const mergeTheme = (theme?: Partial<ContactTheme>): ContactTheme => ({
 });
 
 export default function ContactPage({
-    title = 'Contact Us',
-    heroImage = '/public/about-banner.png',
     storyTitle = 'Get In Touch',
     storyText = "Whether you have a question about our suites or wish to make a special request, our concierge team is at your service.",
     theme,

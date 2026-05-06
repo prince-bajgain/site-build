@@ -1,4 +1,4 @@
-const stats = [
+export const stats = [
   {
     value: "20+",
     label: "TEAM MEMBERS",

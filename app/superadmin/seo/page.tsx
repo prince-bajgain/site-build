@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { SEOForm } from "@/components/super-admin/seo/SEO-Form"
-import { Settings } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type SEOTab = "page" | "global" | "advanced"

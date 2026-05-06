@@ -3,7 +3,6 @@ import { Check, LogIn, LogOut, SquareX, type LucideIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { BookingStatus } from "@/lib/client/dashboard.data"
-import type { DnsStatus, SslStatus } from "@/schema/super-admin/domain.schema"
 
 type AppStatusBadgeProps = {
 	label: string

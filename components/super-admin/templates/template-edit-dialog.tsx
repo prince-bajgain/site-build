@@ -15,7 +15,7 @@ import { Template } from "@/schema/super-admin/template.schema";
 import { Textarea } from "@/components/ui/textarea";
 import { ImageIcon, X } from "lucide-react";
 import { toast } from "sonner";
-import { useUpdateTemplate, useGetTemplates } from "@/hooks/super-admin/template";
+import { useUpdateTemplate } from "@/hooks/super-admin/template";
 
 interface TemplateEditDialogProps {
   template: Template | null;
