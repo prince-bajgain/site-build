@@ -3,13 +3,33 @@ const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
 export const APP_FRONTEND_HOST =
   process.env.NEXT_PUBLIC_APP_FRONTEND_HOST || "app.sajilows.com";
 
+const APP_FRONTEND_HOST_ALIASES = new Set([
+  "app.sajilows.com",
+  "app.sajillows.com",
+]);
+
+const extractHostLikeValue = (value: string) => {
+  const trimmed = value.trim().toLowerCase();
+  if (!trimmed) return "";
+
+  const withoutList = trimmed.split(",")[0]?.trim() ?? "";
+  const withoutScheme = withoutList.replace(/^https?:\/\//, "");
+  const withoutPath = withoutScheme.split("/")[0] ?? "";
+  const withoutPort = withoutPath.replace(/:\d+$/, "");
+  return withoutPort;
+};
+
 export const normalizeHostname = (hostname: string) =>
-  hostname.trim().toLowerCase().replace(/:\d+$/, "");
+  extractHostLikeValue(hostname);
 
 export const isAppFrontendHostname = (hostname: string | null | undefined) => {
   if (!hostname) return false;
 
-  return normalizeHostname(hostname) === APP_FRONTEND_HOST;
+  const normalized = normalizeHostname(hostname);
+  return (
+    normalized === normalizeHostname(APP_FRONTEND_HOST) ||
+    APP_FRONTEND_HOST_ALIASES.has(normalized)
+  );
 };
 
 export const isAuthFrontendHostname = (hostname: string | null | undefined) => {
