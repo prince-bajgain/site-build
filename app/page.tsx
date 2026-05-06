@@ -1,9 +1,5 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  isAuthFrontendHostname,
-  normalizeHostname,
-} from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
 
 type TemplateLoader = () => Promise<{ default: React.ComponentType<any> }>;
@@ -22,89 +18,111 @@ const TEMPLATE_MAP: Record<number, TemplateLoader> = {
 type ApiResponse = {
   data?: {
     data?: Array<{
-      template?: {
-        id?: number;
-      };
+      template?: { id?: number };
       frontend_domain?: string;
     }>;
   };
 };
 
-const getHostnameFromUrl = (value: string) => {
+// ✅ SAFE hostname extractor
+const cleanHostname = (value: string) => {
   try {
-    return normalizeHostname(new URL(value).hostname);
+    return new URL(value).hostname.replace(/^www\./, "");
   } catch {
-    return normalizeHostname(value.replace(/\/$/, ""));
+    return value
+      .replace(/^https?:\/\//, "")
+      .replace(/\/$/, "")
+      .split("/")[0]
+      .replace(/^www\./, "");
   }
 };
 
-const getHeaderValue = (value: string | null) =>
-  (value || "").split(",")[0]?.trim() || "";
-
-const getProtocol = (value: string | null) => {
-  const raw = getHeaderValue(value).toLowerCase();
-  return raw === "https" ? "https" : "http";
-};
-
 export default async function Page() {
-  const requestHeaders = await headers();
+  let hostname = "";
+  let frontendOrigin = "";
 
+  try {
+    const h = await headers();
 
-  const rawHost =
-    getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
-    getHeaderValue(requestHeaders.get("host"));
-  
-  console.log("RAW HOST:", rawHost);
-  const hostname = normalizeHostname(rawHost.split(":")[0]);
-  const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
-  const originHeader = getHeaderValue(requestHeaders.get("origin"));
-  const frontendOrigin = originHeader || `${protocol}://${hostname}`;
+    const rawHost =
+      h.get("x-forwarded-host") ||
+      h.get("host") ||
+      "";
 
+    hostname = rawHost.split(":")[0];
+
+    const protocol =
+      h.get("x-forwarded-proto") === "https" ? "https" : "http";
+
+    frontendOrigin = `${protocol}://${hostname}`;
+
+    console.log("HOSTNAME:", hostname);
+  } catch (err) {
+    console.log("HEADER ERROR:", err);
+  }
+
+  // ✅ AUTH DOMAIN REDIRECT (SAFE)
   if (
     hostname === "app.sajilows.com" ||
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    console.log("REDIRECT TRIGGERED");
+    console.log("REDIRECT → LOGIN");
     redirect("/login");
   }
 
-  let ResolvedTemplateComponent: React.ComponentType = (
-    await import("./(templateone)/tempone-about/page")
-  ).default;
-  let templateLoader: TemplateLoader | null = null;
+  // ✅ DEFAULT TEMPLATE (SAFE FALLBACK)
+  let ResolvedTemplateComponent: React.ComponentType =
+    (await import("./(templateone)/tempone-about/page")).default;
 
   try {
-    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
-      method: "GET",
-      cache: "no-store",
-      headers: {
-        Accept: "application/json",
-        Origin: frontendOrigin,
-      },
+    const response = await fetch(
+      API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION,
+      {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          Accept: "application/json",
+          Origin: frontendOrigin,
+        },
+      }
+    );
+
+    console.log("API STATUS:", response.status);
+
+    if (!response.ok) {
+      console.log("API FAILED → USING DEFAULT TEMPLATE");
+      return <ResolvedTemplateComponent />;
+    }
+
+    const data: ApiResponse = await response.json();
+    const organizations = data?.data?.data ?? [];
+
+    console.log("ORGS COUNT:", organizations.length);
+
+    const currentOrg = organizations.find((org) => {
+      const orgDomain = cleanHostname(org?.frontend_domain || "");
+      return orgDomain === hostname;
     });
 
-    if (response.ok) {
-      const data: ApiResponse = await response.json();
-      const organizations = data?.data?.data ?? [];
-      const currentOrg = organizations.find((org) => {
-        const orgDomain = String(org?.frontend_domain ?? "");
-        return getHostnameFromUrl(orgDomain) === hostname;
-      });
-
-      const templateId = currentOrg?.template?.id;
-      if (templateId && templateId in TEMPLATE_MAP) {
-        templateLoader = TEMPLATE_MAP[templateId];
-      }
+    if (!currentOrg) {
+      console.log("NO ORG MATCH → USING DEFAULT TEMPLATE");
+      return <ResolvedTemplateComponent />;
     }
-  } catch {
-    // Keep default template fallback when tenant lookup fails.
-  }
 
-  if (templateLoader) {
-    const templateModule = await templateLoader();
-    ResolvedTemplateComponent = templateModule.default;
-  }
+    const templateId = currentOrg.template?.id;
 
-  return <ResolvedTemplateComponent />;
+    if (!templateId || !TEMPLATE_MAP[templateId]) {
+      console.log("NO TEMPLATE FOUND → USING DEFAULT");
+      return <ResolvedTemplateComponent />;
+    }
+
+    const templateModule = await TEMPLATE_MAP[templateId]();
+    return <templateModule.default />;
+  } catch (err) {
+    console.log("FATAL ERROR:", err);
+
+    // ✅ NEVER crash → always return something
+    return <ResolvedTemplateComponent />;
+  }
 }
