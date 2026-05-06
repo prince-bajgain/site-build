@@ -12,11 +12,17 @@ const facilities: FacilitiesProps[] = [
     { icon: Heart, label: "SPA" },
     { icon: Dumbbell, label: "GYM / Fitness Center" },
     { icon: UtensilsCrossed, label: "Restaurant" },
+    { icon: Wifi, label: "Free WiFi" },
+    { icon: Waves, label: "Swimming Pool" },
+    { icon: Heart, label: "SPA" },
+    { icon: Dumbbell, label: "GYM / Fitness Center" },
+    { icon: UtensilsCrossed, label: "Restaurant" },
 ];
 
 export default function FacilitiesSection() {
     return (
-        <section className="bg-neutral-1 py-16">
+        <section className="w-full bg-neutral-1 py-20 lg:py-24">
+            <div className="max-w-[1180px] mx-auto ">
 
             {/* Heading */}
             <div className="text-center mb-10">
@@ -26,8 +32,7 @@ export default function FacilitiesSection() {
 
                 <h3
                     className="text-2xl md:text-3xl font-bold text-neutral-11 mb-3 
-                        after:content-[''] after:block after:w-14 after:h-[2px] 
-                        after:bg-[#D4680A] after:mt-1 after:mx-auto font-gill-sans"
+                     font-gill-sans"
 
                 >
                     Facilities
@@ -54,6 +59,7 @@ export default function FacilitiesSection() {
                         </span>
                     </div>
                 ))}
+            </div>
             </div>
         </section>
     );

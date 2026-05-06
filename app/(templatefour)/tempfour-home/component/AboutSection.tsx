@@ -8,7 +8,7 @@ export const AboutSection = () => {
   return (
     <>
       {/* ─── About Story Section ─── */}
-      <section className="bg-[#F6EEE7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
+      <section className="bg-[#F6EEE7] py-16 md:py-20 lg:py-10 px-6 lg:px-16">
         <div className="mx-auto max-w-[1200px]">
 
           {/* Top Content */}
