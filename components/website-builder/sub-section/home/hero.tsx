@@ -9,7 +9,6 @@ type HeroSectionProps = {
   backgroundPreviewName: string | null;
   backgroundPreviewUrl: string | null;
   onBackgroundImageChange: (file: File | null) => void;
-  onBackgroundImageClear: () => void;
 };
 
 export default function HeroSection({
@@ -17,10 +16,8 @@ export default function HeroSection({
   subTitle,
   onTitleChange,
   onSubTitleChange,
-  backgroundPreviewName,
   backgroundPreviewUrl,
   onBackgroundImageChange,
-  onBackgroundImageClear,
 }: HeroSectionProps) {
   const handleBackgroundImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
@@ -71,17 +68,6 @@ export default function HeroSection({
                     alt="Background preview"
                     className="h-52 w-full object-cover"
                   />
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onBackgroundImageClear();
-                    }}
-                    className="absolute cursor-pointer right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white/95 text-foreground shadow-md transition-colors hover:bg-white"
-                    aria-label="Remove background preview"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
                 </label>
               ) : (
                 <label className="flex min-h-52 cursor-pointer flex-col items-center justify-center p-8 text-center transition-colors hover:bg-muted/70">

@@ -9,10 +9,8 @@ type HeaderSectionProps = {
 };
 
 export default function HeaderSection({
-  logoPreviewName,
   logoPreviewUrl,
   onLogoChange,
-  onLogoClear,
 }: HeaderSectionProps) {
   const handleLogoChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
@@ -39,17 +37,6 @@ export default function HeaderSection({
                     alt="Hotel logo preview"
                     className="h-52 w-full object-cover"
                   />
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onLogoClear();
-                    }}
-                    className="absolute cursor-pointer right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white/95 text-foreground shadow-md transition-colors hover:bg-white"
-                    aria-label="Remove logo preview"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
                 </label>
               ) : (
                 <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center p-8 text-center transition-colors hover:bg-muted/70">

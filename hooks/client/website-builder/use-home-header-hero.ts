@@ -147,14 +147,31 @@ export const useHomeHeaderHero = (enabled: boolean) => {
       setSubTitle(updated.sub_title ?? "");
       setLogoFile(null);
       setBackgroundImageFile(null);
-      toast.success("Header and hero updated successfully");
+      const updateMessages: string[] = [];
+      
+      if (logoFile) {
+        updateMessages.push("Header logo updated successfully");
+      }
+      
+      if (backgroundImageFile) {
+        updateMessages.push("Hero background updated successfully");
+      }
+      
+      if (title !== (data?.title ?? "") || subTitle !== (data?.sub_title ?? "")) {
+        if (!logoFile && !backgroundImageFile) {
+          updateMessages.push("Hero content updated successfully");
+        }
+      }
+      updateMessages.forEach((message) => {
+        toast.success(message);
+      });
     } catch (error) {
-      console.error("Failed to update home header and hero:", error);
-      toast.error("Failed to save header and hero changes");
+      console.error("Failed to update:", error);
+      toast.error("Failed to save the changes");
     } finally {
       setIsSaving(false);
     }
-  }, [backgroundImageFile, enabled, logoFile, subTitle, title]);
+  }, [backgroundImageFile, data?.sub_title, data?.title, enabled, logoFile, subTitle, title]);
 
   return {
     title,

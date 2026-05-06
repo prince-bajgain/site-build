@@ -101,9 +101,7 @@ export default function PropertiesPanel({
   const isRestroMenuSection = selectedSection.type === 'menu';
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
-  const isHomeHeaderOrHero =
-    pageType === PAGE_TYPES.home &&
-    (selectedSection.type === 'header' || selectedSection.type === 'hero');
+  const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -254,7 +252,6 @@ export default function PropertiesPanel({
           backgroundPreviewName={backgroundPreviewName}
           backgroundPreviewUrl={backgroundPreviewUrl}
           onBackgroundImageChange={setBackgroundImageFile}
-          onBackgroundImageClear={() => setBackgroundImageFile(null)}
         />
       )}
 
