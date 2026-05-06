@@ -14,8 +14,11 @@ import {
   clearTokens,
   getAccessToken,
   getRefreshToken,
+  getStoredUser,
+  setBackendDomain,
   setAccessToken,
   setRefreshToken,
+  setStoredUser,
 } from "@/services/token-storage";
 
 const getErrorPayload = (error: unknown) => {
@@ -41,7 +44,7 @@ const getErrorMessage = (payload: unknown, fallback: string) => {
 };
 
 const initialState: AuthState = {
-  user: null,
+  user: getStoredUser<User>() || null,
   accessToken: getAccessToken() || "",
   refreshToken: getRefreshToken() || "",
   loading: false,
@@ -99,6 +102,7 @@ const authSlice = createSlice({
   reducers: {
     setUser: (state, action: PayloadAction<User | null>) => {
       state.user = action.payload;
+      setStoredUser(action.payload);
     },
     logout: (state) => {
       state.user = null;
@@ -122,6 +126,10 @@ const authSlice = createSlice({
         state.refreshToken = action.payload.refresh_token;
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
+        setStoredUser(action.payload.user_data);
+        if (action.payload.backend_domain) {
+          setBackendDomain(action.payload.backend_domain);
+        }
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -140,6 +148,10 @@ const authSlice = createSlice({
         state.refreshToken = action.payload.refresh_token;
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
+        setStoredUser(action.payload.user_data);
+        if (action.payload.backend_domain) {
+          setBackendDomain(action.payload.backend_domain);
+        }
       })
       .addCase(loginWithGoogle.rejected, (state, action) => {
         state.loading = false;

@@ -1,4 +1,5 @@
 import apiClient from "@/services/axios-api-client";
+import API_ENDPOINTS from "@/services/api.config";
 import type { HeroHeader } from "@/schema/public/hero_header";
 import { HeroHeaderSchema } from "@/schema/public/hero_header";
 
@@ -13,34 +14,6 @@ export type UpdateHomeHeaderHeroPayload = {
   background_image?: File | null;
 };
 
-const normalizeOrigin = (value: string) => {
-  const cleanedValue = value.trim().replace(/^\/+|\/+$/g, "");
-
-  if (cleanedValue.startsWith("http://") || cleanedValue.startsWith("https://")) {
-    return cleanedValue;
-  }
-
-  return `https://${cleanedValue}`;
-};
-
-const getHomeHeaderHeroUrl = (domain?: string) => {
-  const endpoint = "/api/v1/home-page/header-and-hero";
-
-  if (!domain) {
-    return {
-      getUrl: `${endpoint}/get/`,
-      updateUrl: `${endpoint}/update/`,
-    };
-  }
-
-  const baseOrigin = normalizeOrigin(domain);
-
-  return {
-    getUrl: new URL(`${endpoint}/get/`, `${baseOrigin}/`).toString(),
-    updateUrl: new URL(`${endpoint}/update/`, `${baseOrigin}/`).toString(),
-  };
-};
-
 const parseHomeHeaderHeroResponse = (raw: unknown): HeroHeader => {
   const payload = raw && typeof raw === "object" ? (raw as HomeHeaderHeroResponse) : {};
   const data = payload?.data && typeof payload.data === "object"
@@ -50,17 +23,14 @@ const parseHomeHeaderHeroResponse = (raw: unknown): HeroHeader => {
   return HeroHeaderSchema.parse(data);
 };
 
-export const getHomeHeaderHero = async (domain?: string) => {
-  const { getUrl } = getHomeHeaderHeroUrl(domain);
-  const response = await apiClient.get(getUrl);
+export const getHomeHeaderHero = async () => {
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.GET_HEADER);
   return parseHomeHeaderHeroResponse(response.data);
 };
 
 export const updateHomeHeaderHero = async (
   payload: UpdateHomeHeaderHeroPayload,
-  domain?: string,
 ) => {
-  const { updateUrl } = getHomeHeaderHeroUrl(domain);
   const formData = new FormData();
 
   if (payload.title !== undefined) {
@@ -79,6 +49,14 @@ export const updateHomeHeaderHero = async (
     formData.append("background_image", payload.background_image);
   }
 
-  const response = await apiClient.patch(updateUrl, formData);
+  const response = await apiClient.patch(
+    API_ENDPOINTS.WEBSITE_BUILDER.UPDATE_HEADER,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    },
+  );
   return parseHomeHeaderHeroResponse(response.data);
 };

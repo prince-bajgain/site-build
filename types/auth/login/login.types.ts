@@ -6,4 +6,5 @@ export interface LoginResponse {
   refresh_token: string;
   access_token: string;
   user_data: User;
+  backend_domain: string | null;
 }

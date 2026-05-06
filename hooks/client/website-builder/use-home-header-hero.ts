@@ -2,20 +2,47 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { getCurrentOrganizationDomain } from "@/services/auth/current-organization.api";
+import { IMAGE_BASE_URL } from "@/services/api.endpoint";
+import { getBackendDomain } from "@/services/token-storage";
 import {
   getHomeHeaderHero,
   updateHomeHeaderHero,
 } from "@/services/client/website-builder/home-header-hero.api";
 import type { HeroHeader } from "@/schema/public/hero_header";
 
+const normalizeOrigin = (value: string) => {
+  const cleanedValue = value.trim().replace(/^\/+|\/+$/g, "");
+
+  if (cleanedValue.startsWith("http://") || cleanedValue.startsWith("https://")) {
+    return cleanedValue;
+  }
+
+  return `https://${cleanedValue}`;
+};
+
+const resolveImageUrl = (value: string | null, fallback?: string | null) => {
+  if (!value) return null;
+
+  if (value.startsWith("http://") || value.startsWith("https://")) {
+    return value;
+  }
+
+  const imageBaseUrl = IMAGE_BASE_URL || fallback || getBackendDomain();
+  if (!imageBaseUrl) return value;
+
+  const origin = normalizeOrigin(imageBaseUrl);
+  const path = value.startsWith("/") ? value : `/${value}`;
+  return new URL(path, `${origin}/`).toString();
+};
+
 export const useHomeHeaderHero = (enabled: boolean) => {
-  const [domain, setDomain] = useState<string | undefined>(undefined);
   const [data, setData] = useState<HeroHeader | null>(null);
   const [title, setTitle] = useState("");
   const [subTitle, setSubTitle] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [backgroundImageFile, setBackgroundImageFile] = useState<File | null>(null);
+  const [logoPreviewUrl, setLogoPreviewUrl] = useState<string | null>(null);
+  const [backgroundPreviewUrl, setBackgroundPreviewUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -28,10 +55,7 @@ export const useHomeHeaderHero = (enabled: boolean) => {
     setIsLoading(true);
 
     try {
-      const currentDomain = await getCurrentOrganizationDomain();
-      setDomain(currentDomain ?? undefined);
-
-      const headerHero = await getHomeHeaderHero(currentDomain ?? undefined);
+      const headerHero = await getHomeHeaderHero();
       setData(headerHero);
       setTitle(headerHero.title ?? "");
       setSubTitle(headerHero.sub_title ?? "");
@@ -65,6 +89,42 @@ export const useHomeHeaderHero = (enabled: boolean) => {
     return segments[segments.length - 1] || data.background_image;
   }, [backgroundImageFile, data?.background_image]);
 
+  useEffect(() => {
+    if (!logoFile) {
+      setLogoPreviewUrl(resolveImageUrl(data?.logo ?? null, getBackendDomain()));
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(logoFile);
+    setLogoPreviewUrl(objectUrl);
+
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [data?.logo, logoFile]);
+
+  useEffect(() => {
+    if (!backgroundImageFile) {
+      setBackgroundPreviewUrl(resolveImageUrl(data?.background_image ?? null, getBackendDomain()));
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(backgroundImageFile);
+    setBackgroundPreviewUrl(objectUrl);
+
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [backgroundImageFile, data?.background_image]);
+
+  const isDirty = useMemo(() => {
+    const initialTitle = data?.title ?? "";
+    const initialSubTitle = data?.sub_title ?? "";
+
+    return (
+      title !== initialTitle ||
+      subTitle !== initialSubTitle ||
+      logoFile !== null ||
+      backgroundImageFile !== null
+    );
+  }, [backgroundImageFile, data?.sub_title, data?.title, logoFile, subTitle, title]);
+
   const save = useCallback(async () => {
     if (!enabled) {
       return;
@@ -80,7 +140,6 @@ export const useHomeHeaderHero = (enabled: boolean) => {
           logo: logoFile,
           background_image: backgroundImageFile,
         },
-        domain,
       );
 
       setData(updated);
@@ -95,7 +154,7 @@ export const useHomeHeaderHero = (enabled: boolean) => {
     } finally {
       setIsSaving(false);
     }
-  }, [backgroundImageFile, domain, enabled, logoFile, subTitle, title]);
+  }, [backgroundImageFile, enabled, logoFile, subTitle, title]);
 
   return {
     title,
@@ -107,9 +166,12 @@ export const useHomeHeaderHero = (enabled: boolean) => {
     backgroundImageFile,
     setBackgroundImageFile,
     logoPreviewName,
+    logoPreviewUrl,
     backgroundPreviewName,
+    backgroundPreviewUrl,
     isLoading,
     isSaving,
+    isDirty,
     save,
   };
 };

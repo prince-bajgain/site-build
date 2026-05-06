@@ -72,7 +72,10 @@ export default function PropertiesPanel({
     setLogoFile,
     setBackgroundImageFile,
     logoPreviewName,
+    logoPreviewUrl,
     backgroundPreviewName,
+    backgroundPreviewUrl,
+    isDirty,
     isLoading: isHomeHeaderHeroLoading,
     isSaving: isHomeHeaderHeroSaving,
     save: saveHomeHeaderHero,
@@ -185,20 +188,26 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Image
           </button>
-        ) :(
-          <button
-            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-            disabled={isHomeHeaderOrHero ? isHomeHeaderHeroSaving || isHomeHeaderHeroLoading : false}
-            onClick={isHomeHeaderOrHero ? () => void saveHomeHeaderHero() : undefined}
-          >
-            {isHomeHeaderOrHero && isHomeHeaderHeroSaving ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Saving...
-              </>
-            ) : (
-              'Save Changes'
-            )}
+        ) : isHomeHeaderOrHero ? (
+          isDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isHomeHeaderHeroSaving || isHomeHeaderHeroLoading}
+              onClick={() => void saveHomeHeaderHero()}
+            >
+              {isHomeHeaderHeroSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
+        ) : (
+          <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
+            Save Changes
           </button>
         )}
       </div>
@@ -206,7 +215,9 @@ export default function PropertiesPanel({
       {selectedSection.type === 'header' && pageType === PAGE_TYPES.home && (
         <HeaderSection
           logoPreviewName={logoPreviewName}
+          logoPreviewUrl={logoPreviewUrl}
           onLogoChange={setLogoFile}
+          onLogoClear={() => setLogoFile(null)}
         />
       )}
 
@@ -241,7 +252,9 @@ export default function PropertiesPanel({
           onTitleChange={setTitle}
           onSubTitleChange={setSubTitle}
           backgroundPreviewName={backgroundPreviewName}
+          backgroundPreviewUrl={backgroundPreviewUrl}
           onBackgroundImageChange={setBackgroundImageFile}
+          onBackgroundImageClear={() => setBackgroundImageFile(null)}
         />
       )}
 

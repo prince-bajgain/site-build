@@ -4,8 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { UserRole } from "@/types/auth/roles";
-import { getCurrentOrganization } from "@/services/auth/current-user.api";
-import { logout, setUser } from "@/store/slices/auth.slice";
+import { logout } from "@/store/slices/auth.slice";
 import { isLocalFrontendHost } from "@/lib/frontend-url";
 
 export default function ClientBody({
@@ -31,33 +30,9 @@ export default function ClientBody({
     pathname === "/" || pathname === "/login" || pathname === "/register";
 
   useEffect(() => {
-    let mounted = true;
-
-    const hydrateUser = async () => {
-      if (!accessToken || user) return;
-
-      try {
-        const profileResponse = await getCurrentOrganization();
-        const currentUser = profileResponse?.data?.user ?? null;
-
-        if (!mounted) return;
-        if (currentUser) {
-          dispatch(setUser(currentUser));
-          return;
-        }
-
-        dispatch(logout());
-      } catch {
-        if (!mounted) return;
-        dispatch(logout());
-      }
-    };
-
-    hydrateUser();
-
-    return () => {
-      mounted = false;
-    };
+    if (accessToken && !user) {
+      dispatch(logout());
+    }
   }, [accessToken, dispatch, user]);
 
   useEffect(() => {
