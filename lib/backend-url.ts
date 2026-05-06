@@ -1,4 +1,6 @@
 import { getBackendDomain } from "@/services/token-storage";
+import { UserRole } from "@/types/auth/roles";
+import type { User } from "@/types/auth/user.types";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
 
@@ -56,12 +58,33 @@ const getFrontendOrigin = () => {
   return process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 };
 
+const isSuperAdminUser = () => {
+  if (typeof window === "undefined") return false;
+
+  const rawUser = window.localStorage.getItem("auth_user");
+  if (!rawUser) return false;
+
+  try {
+    const parsedUser = JSON.parse(rawUser) as User;
+    return String(parsedUser?.user_type ?? "").toLowerCase() === UserRole.ADMIN;
+  } catch {
+    return false;
+  }
+};
+
 export const getResolvedBackendOrigin = async () => {
   const frontendOrigin = getFrontendOrigin();
   const frontendUrl = new URL(frontendOrigin);
   const frontendHost = frontendUrl.host;
 
   const frontendHostname = frontendUrl.hostname;
+
+  const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
+
+  if (isSuperAdminUser()) {
+    cacheOrigin(frontendHost, defaultOrigin);
+    return defaultOrigin;
+  }
 
   const storedBackendDomain = getBackendDomain();
   if (storedBackendDomain) {
@@ -75,7 +98,6 @@ export const getResolvedBackendOrigin = async () => {
     frontendHostname === "app.sajilows.com";
 
   if (isDefaultAppFrontend) {
-    const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
     cacheOrigin(frontendHost, defaultOrigin);
     return defaultOrigin;
   }
@@ -83,7 +105,7 @@ export const getResolvedBackendOrigin = async () => {
   const cachedOrigin = readCachedOrigin(frontendHost);
   if (cachedOrigin) return cachedOrigin;
 
-  return normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
+  return defaultOrigin;
 };
 
 export const clearResolvedBackendOrigin = () => {

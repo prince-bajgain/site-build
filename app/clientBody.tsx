@@ -20,10 +20,6 @@ export default function ClientBody({
 
   useEffect(() => {
     document.body.className = "antialiased";
-
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("persist:auth");
-    }
   }, []);
 
   const isAuthEntryPage =

@@ -5,6 +5,7 @@ import type { LoginFormValues } from "@/schema/auth/login.schema";
 import { googleLoginApi } from "@/services/auth/google-login.api";
 import { refreshAccessToken } from "@/services/auth/refresh-token.api";
 import type { RefreshTokenSchemaType } from "@/schema/auth/refresh-token.schema";
+import { UserRole } from "@/types/auth/roles";
 import {
   createSlice,
   createAsyncThunk,
@@ -41,6 +42,10 @@ const getErrorMessage = (payload: unknown, fallback: string) => {
   }
 
   return fallback;
+};
+
+const shouldPersistBackendDomain = (userType?: string | null) => {
+  return String(userType ?? "").toLowerCase() !== UserRole.ADMIN;
 };
 
 const initialState: AuthState = {
@@ -127,8 +132,13 @@ const authSlice = createSlice({
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
         setStoredUser(action.payload.user_data);
-        if (action.payload.backend_domain) {
+        if (
+          action.payload.backend_domain &&
+          shouldPersistBackendDomain(action.payload.user_data?.user_type)
+        ) {
           setBackendDomain(action.payload.backend_domain);
+        } else {
+          setBackendDomain(null);
         }
       })
       .addCase(loginUser.rejected, (state, action) => {
@@ -149,8 +159,13 @@ const authSlice = createSlice({
         setAccessToken(action.payload.access_token);
         setRefreshToken(action.payload.refresh_token);
         setStoredUser(action.payload.user_data);
-        if (action.payload.backend_domain) {
+        if (
+          action.payload.backend_domain &&
+          shouldPersistBackendDomain(action.payload.user_data?.user_type)
+        ) {
           setBackendDomain(action.payload.backend_domain);
+        } else {
+          setBackendDomain(null);
         }
       })
       .addCase(loginWithGoogle.rejected, (state, action) => {

@@ -24,6 +24,21 @@ const normalizeStoredToken = (value: string | null): string | null => {
   return trimmed;
 };
 
+const sanitizeBackendDomain = (domain: unknown): string | null => {
+  if (typeof domain === "string") {
+    const trimmed = domain.trim();
+    if (!trimmed || trimmed === "[object Object]") return null;
+    return trimmed;
+  }
+
+  if (domain && typeof domain === "object") {
+    const candidate = (domain as { domain?: unknown }).domain;
+    return sanitizeBackendDomain(candidate);
+  }
+
+  return null;
+};
+
 export const getAccessToken = (): string | null => {
   if (typeof window === "undefined") return null;
   return normalizeStoredToken(localStorage.getItem(ACCESS_TOKEN_KEY));
@@ -46,12 +61,26 @@ export const setRefreshToken = (token: string): void => {
 
 export const getBackendDomain = (): string | null => {
   if (typeof window === "undefined") return null;
-  return normalizeStoredToken(localStorage.getItem(BACKEND_DOMAIN_KEY));
+  const normalized = normalizeStoredToken(localStorage.getItem(BACKEND_DOMAIN_KEY));
+
+  if (!normalized || normalized === "[object Object]") {
+    localStorage.removeItem(BACKEND_DOMAIN_KEY);
+    return null;
+  }
+
+  return normalized;
 };
 
-export const setBackendDomain = (domain: string): void => {
+export const setBackendDomain = (domain: unknown): void => {
   if (typeof window === "undefined") return;
-  localStorage.setItem(BACKEND_DOMAIN_KEY, domain);
+
+  const sanitizedDomain = sanitizeBackendDomain(domain);
+  if (!sanitizedDomain) {
+    localStorage.removeItem(BACKEND_DOMAIN_KEY);
+    return;
+  }
+
+  localStorage.setItem(BACKEND_DOMAIN_KEY, sanitizedDomain);
 };
 
 export const getStoredUser = <T>(): T | null => {
