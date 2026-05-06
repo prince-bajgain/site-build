@@ -1,8 +1,11 @@
+import API_ENDPOINTS from "@/services/api.config";
 import { getBackendDomain } from "@/services/token-storage";
 import { UserRole } from "@/types/auth/roles";
 import type { User } from "@/types/auth/user.types";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
+const resolvedTenantOrigins = new Map<string, string>();
+const pendingTenantOrigins = new Map<string, Promise<string>>();
 
 const DEFAULT_BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_SERVER_URL ||
@@ -13,6 +16,16 @@ const isLocalHostname = (hostname: string) =>
   hostname === "127.0.0.1" ||
   hostname === "[::1]" ||
   hostname.endsWith(".localhost");
+
+const isTenantFrontendHostname = (hostname: string) =>
+  hostname.endsWith(".localhost") ||
+  (hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com");
+
+const isDefaultAppFrontendHostname = (hostname: string) =>
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  hostname === "[::1]" ||
+  hostname === "app.sajilows.com";
 
 const normalizeOrigin = (
   value: string,
@@ -58,6 +71,19 @@ const getFrontendOrigin = () => {
   return process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 };
 
+const extractDomainCandidate = (payload: any): string | null => {
+  const data = payload?.data ?? payload;
+
+  const candidate =
+    data?.domain?.domain ??
+    data?.organization?.domain?.domain ??
+    data?.organization?.domain ??
+    data?.domain ??
+    null;
+
+  return typeof candidate === "string" ? candidate : null;
+};
+
 const isSuperAdminUser = () => {
   if (typeof window === "undefined") return false;
 
@@ -72,6 +98,53 @@ const isSuperAdminUser = () => {
   }
 };
 
+const resolveTenantBackendOrigin = async (
+  frontendOrigin: string,
+  frontendHost: string,
+  defaultOrigin: string,
+) => {
+  const existingPending = pendingTenantOrigins.get(frontendHost);
+  if (existingPending) return existingPending;
+
+  const requestPromise = (async () => {
+    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        Origin: frontendOrigin,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to resolve current organization backend domain");
+    }
+
+    const payload = await response.json();
+    const candidateDomain = extractDomainCandidate(payload);
+    if (!candidateDomain) {
+      throw new Error("Current organization response did not include backend domain");
+    }
+
+    const resolvedOrigin = normalizeOrigin(candidateDomain, "https:");
+    resolvedTenantOrigins.set(frontendHost, resolvedOrigin);
+    cacheOrigin(frontendHost, resolvedOrigin);
+    return resolvedOrigin;
+  })()
+    .catch(() => {
+      const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
+      resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
+      cacheOrigin(frontendHost, fallbackOrigin);
+      return fallbackOrigin;
+    })
+    .finally(() => {
+      pendingTenantOrigins.delete(frontendHost);
+    });
+
+  pendingTenantOrigins.set(frontendHost, requestPromise);
+  return requestPromise;
+};
+
 export const getResolvedBackendOrigin = async () => {
   const frontendOrigin = getFrontendOrigin();
   const frontendUrl = new URL(frontendOrigin);
@@ -81,9 +154,20 @@ export const getResolvedBackendOrigin = async () => {
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
 
+  if (typeof window === "undefined") {
+    return defaultOrigin;
+  }
+
   if (isSuperAdminUser()) {
     cacheOrigin(frontendHost, defaultOrigin);
     return defaultOrigin;
+  }
+
+  if (isTenantFrontendHostname(frontendHostname)) {
+    const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
+    if (resolvedTenantOrigin) return resolvedTenantOrigin;
+
+    return resolveTenantBackendOrigin(frontendOrigin, frontendHost, defaultOrigin);
   }
 
   const storedBackendDomain = getBackendDomain();
@@ -93,9 +177,7 @@ export const getResolvedBackendOrigin = async () => {
     return storedOrigin;
   }
 
-  const isDefaultAppFrontend =
-    (frontendHostname === "localhost" && (frontendUrl.port === "" || frontendUrl.port === "3000")) ||
-    frontendHostname === "app.sajilows.com";
+  const isDefaultAppFrontend = isDefaultAppFrontendHostname(frontendHostname);
 
   if (isDefaultAppFrontend) {
     cacheOrigin(frontendHost, defaultOrigin);
@@ -110,6 +192,9 @@ export const getResolvedBackendOrigin = async () => {
 
 export const clearResolvedBackendOrigin = () => {
   if (typeof window === "undefined") return;
+
+  resolvedTenantOrigins.clear();
+  pendingTenantOrigins.clear();
 
   const keysToDelete: string[] = [];
 

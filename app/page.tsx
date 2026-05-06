@@ -42,6 +42,10 @@ export default async function Page() {
   const protocol = requestHeaders.get("x-forwarded-proto") || "http";
   const frontendOrigin = requestHeaders.get("origin") || `${protocol}://${rawHost}`;
 
+  if (hostname === "app.sajilows") {
+    redirect("https://app.sajilows.com/login");
+  }
+
   if (isAuthFrontendHostname(hostname)) {
     redirect("/login");
   }
