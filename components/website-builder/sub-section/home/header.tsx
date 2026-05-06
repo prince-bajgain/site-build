@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { Image as ImageIcon, Upload, X } from 'lucide-react';
+import { Upload } from 'lucide-react';
 
 type HeaderSectionProps = {
   logoPreviewName: string | null;

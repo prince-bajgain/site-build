@@ -17,15 +17,6 @@ interface ViewClientDialogProps {
   onClose: () => void
 }
 
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2)
-}
-
 function formatDate(dateString: string | null | undefined): string {
   if (!dateString) return "—"
   try {

@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import {Upload, X } from 'lucide-react';
+import {Upload } from 'lucide-react';
 
 type HeroSectionProps = {
   title: string;
