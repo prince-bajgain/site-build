@@ -4,8 +4,16 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { useHeroHeader } from "@/hooks/public/hero-header";
 
 export default function HeroSection() {
+    const { data } = useHeroHeader()
+    const hero = data?.data
+    const title = hero?.title
+    const subTitle = hero?.sub_title
+    const bannerImage = hero?.background_image;
+
+
 
     const [checkIn, setCheckIn] = useState("");
     const [checkOut, setCheckOut] = useState("");
@@ -17,8 +25,8 @@ export default function HeroSection() {
             <section className="relative w-full h-[400px] lg:h-[90vh] min-h-[400px] flex items-center overflow-hidden">
                 {/* Background Image */}
                 <Image
-                    src="/goa_baech.jpg"
-                    alt="Hero — Easy Stay Hotel"
+                    src={bannerImage || "/goa_baech.jpg"}
+                    alt="Hero"
                     fill
                     priority
                     className="object-cover object-center"
@@ -30,11 +38,10 @@ export default function HeroSection() {
                 {/* Content */}
                 <div className="relative z-20  container mx-auto px-3 lg:px-7 text-center lg:text-left flex flex-col items-center lg:items-start">
                     <h1 className="text-neutral-1 text-2xl md:text-3xl lg:text-6xl font-bold font-gill-sans leading-tight mb-4 max-w-3xl">
-                        Welcome to Easy Stay
+                        {title}
                     </h1>
                     <p className="text-neutral-1/90 text-sm md:text-base lg:text-lg max-w-xl mb-12 font-gill-sans leading-relaxed">
-                        Clean, comfortable rooms in prime locations — without the premium price tag.
-                        Book direct and save up to 30%.
+                        {subTitle}
                     </p>
                 </div>
 

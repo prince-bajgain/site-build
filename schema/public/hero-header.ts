@@ -11,7 +11,7 @@ export const HeroHeaderSchema = z.object({
   title: z.string(),
   sub_title: z.string(),
 
-  background_image: z.string().nullable(),
+  background_image: z.string().optional().nullable(),
 })
 
 export type HeroHeader = z.infer<typeof HeroHeaderSchema>
