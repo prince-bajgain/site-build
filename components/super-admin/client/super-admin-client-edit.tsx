@@ -48,7 +48,6 @@ export function EditClientDialog({
   open,
   client,
   onClose,
-  onSave,
 }: EditClientDialogProps) {
   const [name, setName] = useState("")
   const [fullName, setFullName] = useState("")

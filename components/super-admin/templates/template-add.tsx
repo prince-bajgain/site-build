@@ -38,7 +38,6 @@ function FieldError({ message }: { message?: string }) {
 export function AddTemplateDialog({
   open,
   onClose,
-  onAdd,
 }: AddTemplateDialogProps) {
   const { mutate, isPending } = useCreateTemplate();
 

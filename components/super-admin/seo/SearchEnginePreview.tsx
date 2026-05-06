@@ -11,7 +11,6 @@ export function SearchEnginePreview({
     heading = "",
     description = "",
     slug = "/about-us",
-    image,
 }: SearchEnginePreviewProps) {
     const [metaHeading, setMetaHeading] = useState(heading)
     const [metaDescription, setMetaDescription] = useState(description)

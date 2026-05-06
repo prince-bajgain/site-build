@@ -100,7 +100,7 @@ export function AreaChartSection({ data }: { data?: any[] } = {}) {
 
 
 //Revenue_Graph
-export function BarChartSection({ data }: { data?: any[] } = {}) {
+export function BarChartSection() {
     const { data: revenueData } = useRevenueGraph("week")
 
     const rawData: RevenueGraphItem[] = revenueData ?? []
