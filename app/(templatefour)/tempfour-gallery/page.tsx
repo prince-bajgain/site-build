@@ -73,7 +73,7 @@ export default function GalleryPage() {
     return (
         <div>
             {/* ─── Hero Section ─── */}
-            <section className="relative h-[340px] md:h-[400px] lg:h-[440px] overflow-hidden">
+            <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
                 <Image
                     src="/goa_baech.jpg"
                     alt="Gallery — Easy Stay Hotel"
@@ -82,8 +82,8 @@ export default function GalleryPage() {
                     className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-black/35 z-10" />
-                <div className="absolute inset-0 z-20 flex items-start justify-center flex-col px-6 lg:px-16">
-                    <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-bold font-gill-sans">
+                <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+                    <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
                         Gallery
                     </h1>
                 </div>
@@ -101,10 +101,10 @@ export default function GalleryPage() {
                                     key={tab}
                                     onClick={() => setActiveTab(tab)}
                                     className={cn(
-                                        "px-5 py-1.5 rounded-full text-[0.72rem] font-semibold tracking-[0.12em] transition-all duration-200 border border-neutral-300",
+                                        "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                         activeTab === tab
-                                            ? "bg-[#D4680A] text-white border-[#D4680A] shadow-[0_2px_10px_rgba(212,104,10,0.35)]"
-                                            : "bg-transparent text-neutral-7 hover:text-neutral-7 hover:border-neutral-7 cursor-pointer"
+                                            ? "bg-[#D4680A] text-neutral-1 border-[#D4680A]"
+                                            : "bg-white text-neutral-7 border-neutral-200 hover:border-[#D4680A] hover:text-[#D4680A]"
                                     )}
                                 >
                                     {tab}
@@ -118,7 +118,7 @@ export default function GalleryPage() {
                                 <div
                                     key={img.id}
                                     onClick={() => setLightbox(img.src)}
-                                    className="relative overflow-hidden rounded-lg cursor-pointer group bg-neutral-200 h-40 sm:h-48 md:h-76"
+                                    className="relative overflow-hidden rounded-lg cursor-pointer group bg-neutral-200 h-52 sm:h-76 md:h-106"
                                 >
                                     <Image
                                         src={img.src}
