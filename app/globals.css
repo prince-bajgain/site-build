@@ -127,6 +127,10 @@
 }
 
 :root {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-playfair: Georgia, serif;
+  --font-cormorant: "Times New Roman", serif;
+
   --primary-1: #EDE8EE;
   --primary-2: #D3C8D6;
   --primary-3: #B19DB5;

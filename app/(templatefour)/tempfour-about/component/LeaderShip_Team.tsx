@@ -83,11 +83,12 @@ const LeaderShipTeam = () => {
                 <Container>
                     {/* Section Heading */}
                     <div className="text-center mb-10">
-                        <p className="text-[13px] tracking-[0.25em] text-[#D4680A] uppercase mb-2 font-gill-sans">
+                        <p className="text-[11px] font-semibold tracking-[0.22e text-[#D4680A] uppercase mb-2 font-gill-sans">
                             Our People
                         </p>
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-neutral-11 mb-3 font-gill-sans"
+                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                            className="text-[42px] lg:text-[54px] font-light text-[#1A1A1A] leading-tight"
                         >
                             Leadership Team
                         </h3>
@@ -98,7 +99,7 @@ const LeaderShipTeam = () => {
                         {team.map((member, index) => (
                             <div
                                 key={index}
-                                className="border border-[#C9960C]/30 bg-white rounded-sm overflow-hidden"
+                                className="border border-[#C9960C]/30 bg-white rounded-2xl overflow-hidden"
                             >
                                 <div className="relative h-64">
                                     <Image

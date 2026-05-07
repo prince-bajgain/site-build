@@ -29,11 +29,11 @@ export default function AwardsSection() {
         <section className="w-full bg-[#F4ECE4] py-20 lg:py-24  text-center">
             <div className="max-w-7xl mx-auto ">
 
-            <p className="text-[15px] font-medium  uppercase text-[#D4680A] mb-4 font-georgia">
+            <p className="text-[12px] font-medium  uppercase text-[#D4680A] mb-4 font-georgia">
                 AWARDS & RECOGNITION
             </p>
             <h2
-                className="text-4xl sm:text-3xl lg:text-4xl text-neutral-11 mb-6 font-bold text-center "
+                className="text-2xl sm:text-3xl lg:text-4xl text-neutral-11 mb-6 font-bold text-center "
                 style={{ fontFamily: 'var(--font-gill-sans)' }}
             >
                 Awards & Recognition
@@ -46,10 +46,10 @@ export default function AwardsSection() {
                         className="flex flex-col items-center justify-center border bg-[#FBF0E7] border-[#D4680A] rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
                     >
                         <Award className="w-12 h-12 text-[#D4680A] mb-6" strokeWidth={1} />
-                        <h3 className="text-lg md:text-[24px] font-bold text-neutral-11 mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
+                        <h3 className="text-md md:text-lg font-bold text-neutral-11 mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
                             {award.title}
                         </h3>
-                        <p className="text-lg md:text-[16px]  text-neutral-9 ">
+                        <p className="text-md md:text-[14px]  text-neutral-9 ">
                             {award.description}
                         </p>
                     </div>
