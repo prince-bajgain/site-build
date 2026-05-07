@@ -26,13 +26,13 @@ export default function FacilitiesSection() {
 
             {/* Heading */}
             <div className="text-center mb-10">
-                <p className="text-[11px]  text-[#D4680A] uppercase mb-2">
+                <p className="text-[15px] font-medium tracking-[.2em] text-[#D4680A] uppercase mb-4 font-georgia">
                     World Class
                 </p>
 
                 <h3
-                    className="text-2xl md:text-3xl font-bold text-neutral-11 mb-3 
-                     font-gill-sans"
+                    className="text-3xl sm:text-3xl lg:text-5xl font-bold text-neutral-11 mb-3 
+                     "
 
                 >
                     Facilities
@@ -49,12 +49,12 @@ export default function FacilitiesSection() {
       py-6 px-6 text-center"
                     >
                         <Icon
-                            size={26}
+                            size={30}
                             className="text-[#C9960C] mb-3"
                             strokeWidth={1.5}
                         />
 
-                        <span className="text-[12px] text-neutral-11">
+                        <span className="text-[14px] text-neutral-11">
                             {label}
                         </span>
                     </div>
