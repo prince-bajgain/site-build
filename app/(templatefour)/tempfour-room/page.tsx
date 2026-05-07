@@ -14,7 +14,7 @@ const tabs = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"];
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
-        <div className="bg-white rounded-sm overflow-hidden flex flex-col group">
+        <div className="bg-white rounded-2xl overflow-hidden flex flex-col group">
             {/* Image — clickable */}
             <Link href={`/tempfour-room/${room.id}`} className="relative w-full aspect-4/3 overflow-hidden block">
                 <Image
@@ -49,14 +49,14 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                 {/* Price + Button */}
                 <div className="flex items-center justify-between mt-auto pt-3">
                     <div>
-                        <span className="text-[#D4680A] font-semibold text-base">
+                        <span className="text-[#D4680A] font-semibold text-base ">
                             {room.price}
                         </span>
                         <span className="text-neutral-400 text-xs ml-1">/ NIGHT</span>
                     </div>
 
                     <Button
-                        className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-6"
+                        className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-5 py-3"
                         asChild
                     >
                         <Link href={`/tempfour-room/${room.id}`}>Book Now</Link>
@@ -78,7 +78,7 @@ export default function RoomsPage() {
     return (
         <main className="min-h-screen bg-[#FBF0E7]">
             {/* Hero Section */}
-            <section className="relative h-[340px] md:h-[400px] lg:h-[440px] overflow-hidden">
+            <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
                 <Image
                     src="/goa_baech.jpg"
                     alt="Rooms & Suites"
@@ -91,23 +91,23 @@ export default function RoomsPage() {
                 <div className="absolute inset-0 bg-black/40 z-10" />
 
                 {/* Heading */}
-                <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
-                    <h1 className="text-white text-3xl md:text-5xl font-bold">
+                <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+                    <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
                         Rooms & Suites
                     </h1>
                 </div>
             </section>
 
             {/* Content */}
-            <section className="bg-[#FBF0E7] mx-auto px-6 lg:px-16 py-16 md:py-20">
-                <div className="max-w-[1200px] ">
+            <section className="bg-[#FBF0E7] mx-auto px-6 lg:px-18 py-18 md:py-22">
+                <div className="max-w-7xl mx-auto ">
                     <div className="flex items-center justify-center gap-3 mb-12">
                         {tabs.map((tab) => (
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
                                 className={cn(
-                                    "px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
+                                    "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                     activeTab === tab
                                         ? "bg-[#D4680A] text-neutral-1 border-[#D4680A]"
                                         : "bg-white text-neutral-7 border-neutral-200 hover:border-[#D4680A] hover:text-[#D4680A]"
