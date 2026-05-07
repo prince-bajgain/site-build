@@ -5,7 +5,7 @@ import ContactSection from "./component/ContactSection";
 import FacilitiesSection from "./component/FacilitiesSection";
 import GuestNoteSection from "./component/GuestNoteSection";
 import HeroSection from "./component/HeroSection";
-import RoomsSection from "./component/RoomSection";
+import {RoomsSection} from "./component/RoomSection";
 
 
 export default function TempFourHomePage() {
