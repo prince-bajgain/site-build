@@ -49,14 +49,14 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                 {/* Price + Button */}
                 <div className="flex items-center justify-between mt-auto pt-3">
                     <div>
-                        <span className="text-[#D4680A] font-semibold text-base ">
+                        <span className="text-[#D4680A] font-semibold text-xl ">
                             {room.price}
                         </span>
-                        <span className="text-neutral-400 text-xs ml-1">/ NIGHT</span>
+                        <span className="text-[#D4680A] text-]xl ml-1">/ NIGHT</span>
                     </div>
 
                     <Button
-                        className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-5 py-3"
+                        className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-8 py-6 text-sm"
                         asChild
                     >
                         <Link href={`/tempfour-room/${room.id}`}>Book Now</Link>
