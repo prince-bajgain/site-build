@@ -6,7 +6,7 @@ import Image from "next/image";
 export const AboutSection = () => {
   return (
     <section className="bg-[#FBF0E7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start">
             <p
@@ -15,7 +15,7 @@ export const AboutSection = () => {
             </p>
             <h2
               // style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-[#1A1A1A] font-gill-sans"
+              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-[#1A1A1A] font-gill-sans "
             >
               Our Story
             </h2>

@@ -47,7 +47,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* ─── Booking Bar ─── */}
-                <div className="absolute bottom-10 left-16 right-16 z-20">
+                <div className="absolute bottom-10 left-17 right-17 z-20">
                     <div className="bg-white rounded-full shadow-2xl overflow-hidden grid grid-cols-[1fr_1fr_1.3fr_auto]">
 
                         {/* Check-In */}

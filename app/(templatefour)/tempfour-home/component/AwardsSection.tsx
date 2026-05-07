@@ -27,7 +27,7 @@ const awards: AwardsProps[] = [
 export default function AwardsSection() {
     return (
         <section className="w-full bg-[#F4ECE4] py-20 lg:py-24  text-center">
-            <div className="max-w-[1180px] mx-auto ">
+            <div className="max-w-7xl mx-auto ">
 
             <p className="text-[15px] font-medium  uppercase text-[#D4680A] mb-4 font-georgia">
                 AWARDS & RECOGNITION

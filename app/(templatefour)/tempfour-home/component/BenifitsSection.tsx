@@ -35,43 +35,40 @@ const benefits = [
 
 export default function BenefitsSection() {
     return (
-        <section className="w-full bg-[#F4ECE4] py-20 lg:py-24">
-            <div className="max-w-[1180px] mx-auto ">
-
-                {/* Small Label */}
-                <p className="text-center text-[13px] tracking-[0.22em] uppercase text-[#D4680A] font-medium mb-5">
+        <section className="w-full bg-[#FBF0E7] py-20 lg:py-24">
+            <div className="max-w-7xl mx-auto ">
+                <p className="text-[15px] text-center  uppercase text-[#D4680A] font-medium mb-3">
                     Benefits
                 </p>
-
-                {/* Heading */}
-                <h2 className="text-center text-[30px] lg:text-[40px] leading-none font-bold text-neutral-11 mb-16 font-playfair">
+                <h2
+                    className="text-4xl sm:text-3xl lg:text-4xl text-neutral-11 mb-6 font-bold text-center "
+                    style={{ fontFamily: 'var(--font-gill-sans)' }}
+                >
                     What makes us different
                 </h2>
 
-                {/* Benefits Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-10">
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12">
                     {benefits.map((benefit) => (
-                        <div
-                            key={benefit.title}
-                            className="flex items-start gap-4"
-                        >
-                            {/* Orange Divider */}
-                            <div className="w-[2px] h-[58px] bg-[#D4680A] mt-1 shrink-0" />
+                        <div key={benefit.title} className="flex items-start gap-5">
 
-                            {/* Content */}
+                            <div className="w-[2px] shrink-0 self-stretch bg-[#D4680A] rounded-full" />
+
                             <div>
-                                <h3 className="text-[20px] font-medium text-[#1D2433] mb-3 leading-none font-playfair">
+                                <h3
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                    className="text-[22px] font-light text-[#1A1A1A] mb-3 leading-snug"
+                                >
                                     {benefit.title}
                                 </h3>
-
-                                <p className="text-[13px] leading-[24px] text-[#5B5B5B] max-w-[470px]">
+                                <p className="text-[14px] leading-[1.85] text-[#5B5B5B] max-w-[480px]">
                                     {benefit.description}
                                 </p>
                             </div>
+
                         </div>
                     ))}
                 </div>
+
             </div>
         </section>
     );

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 export default function GuestNoteSection() {
     return (
         <section className="w-full bg-[#D4680A] py-20 lg:py-24 overflow-hidden">
-            <div className="max-w-[1180px] mx-auto px-6 flex flex-col items-center text-center">
+            <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
 
                 <p className="text-[15px] font-medium  uppercase text-neutral-1 mb-8 font-georgia">
                     A Guest&apos;s Note
