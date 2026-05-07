@@ -3,7 +3,7 @@ import { getBackendDomain } from "@/services/token-storage";
 import { UserRole } from "@/types/auth/roles";
 import type { User } from "@/types/auth/user.types";
 
-const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
+const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
 const pendingTenantOrigins = new Map<string, Promise<string>>();
 
@@ -18,8 +18,7 @@ const isLocalHostname = (hostname: string) =>
   hostname.endsWith(".localhost");
 
 const isTenantFrontendHostname = (hostname: string) =>
-  hostname.endsWith(".localhost") ||
-  (hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com");
+  hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com";
 
 const isDefaultAppFrontendHostname = (hostname: string) =>
   hostname === "localhost" ||

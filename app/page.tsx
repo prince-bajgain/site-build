@@ -5,17 +5,29 @@ import {
 } from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
 
-type TemplateLoader = () => Promise<{ default: React.ComponentType<any> }>;
+import TempOneAbout from "./(templateone)/tempone-about/page";
+import TempTwoAbout from "./(templatetwo)/temptwo-about/page";
+import TempFiveHome from "./(templatefive)/home/page";
+import TempFourHome from "./(templatefour)/tempfour-home/page";
 
-const TEMPLATE_MAP: Record<number, TemplateLoader> = {
-  35: () => import("./(templateone)/tempone-about/page"),
-  33: () => import("./(templatetwo)/temptwo-about/page"),
-  32: () => import("./(templatefive)/home/page"),
-  31: () => import("./(templatefour)/tempfour-home/page"),
-  30: () => import("./(templatefive)/home/page"),
-  29: () => import("./(templatefour)/tempfour-home/page"),
-  27: () => import("./(templateone)/tempone-about/page"),
-  28: () => import("./(templatetwo)/temptwo-about/page"),
+const TEMPLATE_MAP: Record<number, React.ComponentType<any>> = {
+  35: TempOneAbout,
+  33: TempTwoAbout,
+  32: TempFiveHome,
+  31: TempFourHome,
+  30: TempFiveHome,
+  29: TempFourHome,
+  27: TempOneAbout,
+  28: TempTwoAbout,
+  26: TempOneAbout,
+  24: TempTwoAbout,
+  25: TempFiveHome,
+  23: TempFourHome,
+  36: TempFiveHome,
+  37: TempFourHome,
+  38: TempOneAbout,
+  39: TempTwoAbout,
+  40: TempFiveHome,
 };
 
 type ApiResponse = {
@@ -68,10 +80,7 @@ export default async function Page() {
     redirect("/login");
   }
 
-  let ResolvedTemplateComponent: React.ComponentType = (
-    await import("./(templateone)/tempone-about/page")
-  ).default;
-  let templateLoader: TemplateLoader | null = null;
+  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
 
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -93,16 +102,11 @@ export default async function Page() {
 
       const templateId = currentOrg?.template?.id;
       if (templateId && templateId in TEMPLATE_MAP) {
-        templateLoader = TEMPLATE_MAP[templateId];
+        ResolvedTemplateComponent = TEMPLATE_MAP[templateId];
       }
     }
   } catch {
     // Keep default template fallback when tenant lookup fails.
-  }
-
-  if (templateLoader) {
-    const templateModule = await templateLoader();
-    ResolvedTemplateComponent = templateModule.default;
   }
 
   return <ResolvedTemplateComponent />;
