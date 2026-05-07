@@ -18,7 +18,8 @@ const isLocalHostname = (hostname: string) =>
   hostname.endsWith(".localhost");
 
 const isTenantFrontendHostname = (hostname: string) =>
-  hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com";
+  (hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com") ||
+  hostname.endsWith(".localhost");
 
 const isDefaultAppFrontendHostname = (hostname: string) =>
   hostname === "localhost" ||
@@ -70,10 +71,31 @@ const getFrontendOrigin = () => {
   return process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 };
 
-const extractDomainCandidate = (payload: any): string | null => {
+const extractDomainCandidate = (payload: any, frontendHostname: string): string | null => {
   const data = payload?.data ?? payload;
+  const organizations = data?.data ?? [];
+
+  if (Array.isArray(organizations) && organizations.length > 0) {
+    const currentOrg = organizations.find((org: any) => {
+      const orgDomain = String(org?.frontend_domain ?? "");
+      const cleaned = orgDomain.replace(/^https?:\/\//, "").split("/")[0]?.split(":")[0] || "";
+      return cleaned.toLowerCase() === frontendHostname.toLowerCase();
+    });
+
+    if (currentOrg) {
+      const candidate =
+        currentOrg?.backend_domain ??
+        currentOrg?.domain?.domain ??
+        currentOrg?.organization?.domain?.domain ??
+        currentOrg?.organization?.domain ??
+        currentOrg?.domain ??
+        null;
+      if (typeof candidate === "string") return candidate;
+    }
+  }
 
   const candidate =
+    data?.backend_domain ??
     data?.domain?.domain ??
     data?.organization?.domain?.domain ??
     data?.organization?.domain ??
@@ -120,7 +142,7 @@ const resolveTenantBackendOrigin = async (
     }
 
     const payload = await response.json();
-    const candidateDomain = extractDomainCandidate(payload);
+    const candidateDomain = extractDomainCandidate(payload, frontendHost.split(":")[0]);
     if (!candidateDomain) {
       throw new Error("Current organization response did not include backend domain");
     }

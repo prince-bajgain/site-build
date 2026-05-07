@@ -2,22 +2,22 @@ import { z } from "zod";
 
 //About_us
 export const AboutUsSchema = z.object({
-    id: z.number(),
-    created_at: z.string(),
-    updated_at: z.string(),
+    id: z.number().nullish(),
+    created_at: z.string().nullish(),
+    updated_at: z.string().nullish(),
 
-    banner_img: z.string().nullable(),
-    banner_title: z.string(),
+    banner_img: z.string().nullish(),
+    banner_title: z.string().nullish(),
 
-    title1: z.string(),
-    title2: z.string().nullable(),
+    title1: z.string().nullish(),
+    title2: z.string().nullish(),
 
-    section_img: z.string().nullable(),
+    section_img: z.string().nullish(),
 
-    team_member_counts: z.number(),
-    year_of_establishment: z.number(),
-    happy_guests_count: z.number(),
-    awards_count: z.number(),
+    team_member_counts: z.number().nullish(),
+    year_of_establishment: z.number().nullish(),
+    happy_guests_count: z.number().nullish(),
+    awards_count: z.number().nullish(),
 });
 
 export type AboutUs = z.infer<typeof AboutUsSchema>;
