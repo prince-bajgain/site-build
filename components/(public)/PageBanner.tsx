@@ -8,7 +8,7 @@ type PageBannerProps = {
 
 export default function PageBanner({ name, image, title }: PageBannerProps) {
   return (
-    <section className="relative h-34 md:h-90">
+    <section className="relative h-60 md:h-120">
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black opacity-30 z-10" />
 
@@ -24,10 +24,10 @@ export default function PageBanner({ name, image, title }: PageBannerProps) {
       {/* Content */}
       <div className="absolute inset-0 bg-black/20 flex justify-center items-center z-20">
         <div className="flex flex-col items-center gap-1">
-          <h1 className="text-neutral-1 text-3xl font-heading" style={{ fontFamily: 'var(--font-cormorant)' }}>
+          <h1 className="text-neutral-1 text-4xl md:text-7xl font-heading" style={{ fontFamily: 'var(--font-cormorant)' }}>
             {title}
           </h1>
-          <hr className="w-16 h-0.5 mb-7  bg-[#C9960C] border-0" />
+          <hr className="w-20 md:w-26 h-0.5 mb-7  bg-[#C9960C] border-0" />
         </div>
 
       </div>
