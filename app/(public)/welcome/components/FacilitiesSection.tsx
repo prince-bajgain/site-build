@@ -21,7 +21,7 @@ export default function FacilitiesSection() {
 
             {/* Heading */}
             <div className="text-center mb-10">
-                <p className="ont-bold text-[#C9960C] tracking-[.2em] uppercase mb-4 font-georgia">
+                 <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-[#C9960C] mb-5">
                     World Class
                 </p>
 
