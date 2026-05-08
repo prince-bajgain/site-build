@@ -54,7 +54,7 @@ const Navbar = () => {
       >
         <Container extraClasses="flex items-center justify-between h-20 md:h-24">
           {/* LOGO */}
-          <Link href="/" className="flex items-center">
+          <Link href="/welcome" className="flex items-center">
             <Image
               src={header?.logo || "/public/HotelLogo.png"}
               alt="Hotel Logo"
