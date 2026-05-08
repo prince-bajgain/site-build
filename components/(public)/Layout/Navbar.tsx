@@ -66,7 +66,7 @@ const Navbar = () => {
           </Link>
 
           {/* DESKTOP MENU */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-lg font-light">
             {links.map((link) => (
               <Link
                 key={link.name}
@@ -85,7 +85,7 @@ const Navbar = () => {
           {/* BOOK BUTTON */}
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-secondary-12 text-neutral-1 px-4 py-2 text-sm font-semibold rounded hover:bg-secondary-12/90 transition cursor-pointer">
+              <button className="bg-secondary-12 text-neutral-1 px-3 py-1 text-lg font-normal  hover:bg-secondary-12/90 transition cursor-pointer">
                 BOOK NOW
               </button>
             </Link>
