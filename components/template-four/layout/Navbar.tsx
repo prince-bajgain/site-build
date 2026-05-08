@@ -25,12 +25,12 @@ type NavbarProps = {
 };
 
 const navLinks = [
-  { label: "About Us", href: "/tempfour-about" },
-  { label: "Rooms & Suites", href: "/tempfour-room" },
-  { label: "Restaurant & Menu", href: "/tempfour-restaurant" },
-  { label: "Facilities", href: "/tempfour-facilities" },
-  { label: "Gallery", href: "/tempfour-gallery" },
-  { label: "Contact", href: "/tempfour-contact" },
+  { label: "About Us", href: "/our-story" },
+  { label: "Rooms & Suites", href: "/suites" },
+  { label: "Restaurant & Menu", href: "/dining" },
+  { label: "Facilities", href: "/amenities" },
+  { label: "Gallery", href: "/showcase" },
+  { label: "Contact", href: "/reach-us" },
 ];
 
 export default function Navbar({ transparent = false }: NavbarProps) {
@@ -52,7 +52,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Logo */}
         <Link
-          href="/tempfour-home"
+          href="/landing"
           className={cn(
             "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
             transparent ? "text-white" : "text-neutral-1"
@@ -99,7 +99,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <Button
           className="hidden lg:inline-flex rounded-full px-8 py-6 text-sm"
         >
-          <Link href="/tempfour-booking">Book Now</Link>
+          <Link href="/reservations">Book Now</Link>
         </Button>
 
         {/* Mobile Hamburger */}
@@ -162,7 +162,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
                     )}
                   >
-                    <Link href="/tempfour-booking">Book Now</Link>
+                    <Link href="/reservations">Book Now</Link>
                   </Button>
                 </SheetClose>
               </div>

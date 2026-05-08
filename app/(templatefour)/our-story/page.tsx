@@ -4,7 +4,8 @@ import Image from "next/image";
 
 import CoreValues from "./component/Core_value";
 import LeaderShipTeam from "./component/LeaderShip_Team";
-import ContactSection from "../tempfour-home/component/ContactSection";
+import ContactSection from "../landing/component/ContactSection";
+
 
 const stats = [
   {

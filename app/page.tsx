@@ -12,9 +12,9 @@ const TEMPLATE_MAP: Record<number, TemplateLoader> = {
   35: () => import("./(templateone)/tempone-about/page"),
   33: () => import("./(templatetwo)/temptwo-about/page"),
   32: () => import("./(templatefive)/home/page"),
-  31: () => import("./(templatefour)/tempfour-home/page"),
+  31: () => import("./(templatefour)/landing/page"),
   30: () => import("./(templatefive)/home/page"),
-  29: () => import("./(templatefour)/tempfour-home/page"),
+  29: () => import("./(templatefour)/landing/page"),
   27: () => import("./(templateone)/tempone-about/page"),
   28: () => import("./(templatetwo)/temptwo-about/page"),
 };
