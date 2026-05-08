@@ -4,12 +4,12 @@ export default function TermsAndConditionsPage() {
       <div className="max-w-7xl  mx-auto px-6 lg:px-8 py-20">
         <h1
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-4xl md:text-5xl font-light text-neutral-9 text-center mb-16"
+          className="text-4xl md:text-5xl font-light text-neutral-11 text-center mb-16"
         >
           Terms &amp; Conditions
         </h1>
 
-        <div className="space-y-10 text-[15px] leading-[1.85] text-neutral-700">
+        <div className="space-y-10 text-[15px] leading-[1.85] text-neutral-9">
 
           <section>
             <h2
@@ -143,19 +143,40 @@ export default function TermsAndConditionsPage() {
           </section>
 
           
-          <section>
+         <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl font-light text-neutal-9 mb-3"
             >
-              9. Contact Information
+              9. Contact Us
             </h2>
-            <p className=" text-[16px]">
-              If you have any questions about these terms and conditions, please contact us at 
-              Email: YouthIT@gmail.com
-              Phone: +977-9812345678
-              Address: Youth IT, Ithari, Nepal
+            <p className="mb-3">
+              If you have any questions about this Privacy Policy, please contact us at:
             </p>
+            <div className="space-y-1 text-neutral-700">
+              <p>
+                <span className="font-medium text-[#1A1A1A]">Email:</span>{" "}
+                <a
+                  href="mailto:hamroyouthit@gmail.com"
+                  className="hover:text-[#D4680A] transition-colors"
+                >
+                  hamroyouthit@gmail.com
+                </a>
+              </p>
+              <p>
+                <span className="font-medium text-[#1A1A1A]">Phone:</span>{" "}
+                <a
+                  href="tel:+9779746888890"
+                  className="hover:text-[#D4680A] transition-colors"
+                >
+                  +977 9746888890
+                </a>
+              </p>
+              <p>
+                <span className="font-medium text-[#1A1A1A]">Address:</span> Pargati Chowk,
+                Itahari, Nepal
+              </p>
+            </div>
           </section>
 
           
