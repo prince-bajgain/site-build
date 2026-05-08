@@ -19,20 +19,19 @@ export default function FacilitiesSection() {
         <section className="w-full bg-[#0B1F33] py-20 lg:py-24">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
-            {/* Heading */}
-            <div className="text-center mb-10">
-                 <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-[#C9960C] mb-5">
-                    World Class
-                </p>
-
-                <h3
-                    className="text-3xl sm:text-3xl lg:text-5xl font-bold text-neutral-1 mb-3 
-                     "
-
-                >
-                    Facilities
-                </h3>
-            </div>
+             {/* Header */}
+        <div className="flex flex-col items-center text-center mb-14">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
+            World Class 
+          </p>
+          <h2
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-4xl md:text-5xl font-light text-neutral-1 mb-4 leading-tight"
+          >
+            Facilities
+          </h2>
+          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+        </div>
 
             {/* Grid */}
             <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
