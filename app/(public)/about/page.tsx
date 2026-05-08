@@ -31,7 +31,7 @@ const AboutContent = () => {
                {/* ─── Text Section ─── */}
                <div className="flex-1">
                  {/* Label */}
-                 <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C9960C] mb-2">
+                 <p className="text-sm md:text-[13px] font-bold tracking-[0.2em] uppercase text-[#C9960C] mb-2">
                    About Us
                  </p>
      
