@@ -1,6 +1,7 @@
 import AboutSection from './components/AboutSection'
 import AwardsSection from './components/AwardsSection'
 import BenefitsSection from './components/BenifitsSection'
+import ContactSection from './components/ContactSection'
 import FacilitiesSection from './components/FacilitiesSection'
 import HeroSection from './components/HeroSection'
 import GuestReviewsSection from './components/ReviewSection'
@@ -17,6 +18,7 @@ const Welcome = () => {
    <AwardsSection/>
    <GuestReviewsSection/>
    <BenefitsSection/>
+   <ContactSection/>
    </>
   )
 }
