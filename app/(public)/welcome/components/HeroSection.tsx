@@ -41,18 +41,18 @@ export default function RoyalHotelHero() {
 
             {/* Hero Content */}
             <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
-                <h1 className="font-serif text-5xl font-light tracking-wide md:text-7xl lg:text-8xl">
+                <h1 className="font-serif text-4xl font-light tracking-wide md:text-5xl lg:text-6xl">
                     The Royal Hotel
                 </h1>
 
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-xl">
+                <p className="mt-4  text-base leading-relaxed text-white/90 md:text-lg">
                     Where world-class luxury meets the tranquil beauty of nature’s
                     finest landscapes.
                 </p>
             </div>
 
             {/* Booking Bar */}
-            <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-6xl -translate-x-1/2 rounded-md bg-white p-4 shadow-2xl lg:p-6">
+            <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-5xl -translate-x-1/2 rounded-md bg-white p-4 shadow-2xl lg:p-6">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
                     {/* Check In */}
                     <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
