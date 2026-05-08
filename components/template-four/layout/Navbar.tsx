@@ -97,7 +97,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Book Now Button — Desktop */}
         <Button
-          className="hidden lg:inline-flex rounded-full px-8 py-6 text-sm"
+          className="hidden lg:inline-flex rounded-full bg-[#e07b2a] px-8 py-6 text-sm"
         >
           <Link href="/reservations">Book Now</Link>
         </Button>
