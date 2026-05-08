@@ -30,7 +30,7 @@ const navLinks = [
   { label: "Restaurant & Menu", href: "/dining" },
   { label: "Facilities", href: "/amenities" },
   { label: "Gallery", href: "/showcase" },
-  { label: "Contact", href: "/reach-us" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export default function Navbar({ transparent = false }: NavbarProps) {
