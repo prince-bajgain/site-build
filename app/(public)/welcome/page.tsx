@@ -1,8 +1,11 @@
-import React from 'react'
+import HeroSection from './components/HeroSection'
+
 
 const Welcome = () => {
   return (
-    <div>Welcome</div>
+   <>
+   <HeroSection/>
+   </>
   )
 }
 
