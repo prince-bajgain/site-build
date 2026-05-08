@@ -30,11 +30,8 @@ export default function ContactSection() {
     <section className="bg-[#0D2137] py-20 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-          
-          {/* ───────── Left Column ───────── */}
           <div className="flex flex-col">
             
-            {/* Heading */}
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"

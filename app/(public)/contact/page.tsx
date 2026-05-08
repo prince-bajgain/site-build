@@ -78,12 +78,12 @@ const ContactPage = () => {
                             <div className="flex flex-col gap-6 md:w-1/2">
                                 <div>
                                     <h2
-                                        className="text-2xl md:text-3xl font-bold text-white mb-3"
-                                        style={{ fontFamily: "var(--font-cormorant)" }}
+                                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                        className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
                                     >
                                         Get in Touch
                                     </h2>
-                                    <p className="text-[#E9EEF2] text-sm leading-relaxed">
+                                    <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-sm">
                                         Whether you have a question about our suites or wish to make a
                                         special request, our concierge team is at your service.
                                     </p>
@@ -125,17 +125,17 @@ const ContactPage = () => {
 
                             {/* Right — Send a Message */}
                             <div className="md:w-1/2 bg-[#112E49] p-4 flex flex-col gap-6">
-                                <h2
-                                    className="text-2xl md:text-3xl font-bold text-white"
-                                    style={{ fontFamily: "var(--font-cormorant)" }}
+                                <h3
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                    className="text-3xl md:text-4xl font-light text-white mb-10"
                                 >
                                     Send a Message
-                                </h2>
+                                </h3>
 
                                 <div className="flex flex-col gap-5">
                                     <div className="flex flex-col md:flex-row gap-4">
                                         <div className="flex-1 flex flex-col gap-1">
-                                            <label className="text-[#E9EEF2] font-bold text-[10px] tracking-widest uppercase">
+                                            <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
                                                 Full Name
                                             </label>
                                             <input
@@ -148,7 +148,7 @@ const ContactPage = () => {
                                         </div>
 
                                         <div className="flex-1 flex flex-col gap-1">
-                                            <label className="text-[#E9EEF2] font-bold text-[10px] tracking-widest uppercase">
+                                            <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
                                                 Email Address
                                             </label>
                                             <input
@@ -162,7 +162,7 @@ const ContactPage = () => {
                                     </div>
 
                                     <div className="flex flex-col gap-1">
-                                        <label className="text-[#E9EEF2] font-bold text-[10px] tracking-widest uppercase">
+                                        <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
                                             Your Message
                                         </label>
                                         <textarea
@@ -177,7 +177,7 @@ const ContactPage = () => {
                                     <Button
                                         onClick={handleSubmit}
                                         disabled={contactMutation.isPending}
-                                        className="w-full bg-[#C9960C] text-white text-xs font-bold tracking-widest uppercase py-5 cursor-pointer"
+                                        className="w-full rounded-none bg-[#C9960C] hover:bg-[#9a7c24] text-white text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
                                     >
                                         {contactMutation.isPending ? "Sending..." : "Send Message"}
                                     </Button>
