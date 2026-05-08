@@ -7,9 +7,9 @@ const AboutSection = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20">
 
           {/* ─── Text Section ─── */}
-          <div className="flex-1 max-w-[380px]">
+          <div className="flex-1">
             {/* Label */}
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C9960C] mb-5">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C9960C] mb-2">
               About Us
             </p>
 
@@ -37,7 +37,7 @@ const AboutSection = () => {
 
           {/* ─── Image Section ─── */}
           <div className="shrink-0 w-full md:w-auto">
-            <div className="relative w-full md:w-[520px] h-[300px] md:h-[380px] lg:h-[420px] overflow-hidden">
+            <div className="relative w-full md:w-[560px] h-[300px] md:h-[380px] lg:h-[400px] overflow-hidden">
               <Image
                 src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"
                 alt="The Royal Hotel — Interior"
