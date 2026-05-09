@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 type NavbarProps = {
@@ -14,11 +15,12 @@ const navLinks = [
   { label: "Restaurant & Menu", href: "/restaurant" },
   { label: "Facilities", href: "/facilities" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/find-us" },
 ];
 
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="absolute top-0 left-0 right-0 z-50">
@@ -39,7 +41,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className="text-white/90 text-sm font-light tracking-wide hover:text-white transition-colors duration-200"
+                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${
+                  pathname === link.href ? "text-red-500" : "text-white/90"
+                }`}
                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 {link.label}
@@ -75,7 +79,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="text-white/85 text-sm font-light tracking-wide hover:text-white transition-colors"
+              className={`text-sm font-light tracking-wide transition-colors hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${
+                pathname === link.href ? "text-red-500" : "text-white/85"
+              }`}
                style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               {link.label}
