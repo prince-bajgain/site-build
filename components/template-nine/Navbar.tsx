@@ -27,7 +27,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         {/* Logo */}
         <Link
           href="/"
-          className="text-white text-lg font-semibold tracking-wide whitespace-nowrap"
+          className="text-neutral-1 text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Hotel Darbar
@@ -40,6 +40,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               <Link
                 href={link.href}
                 className="text-white/90 text-sm font-light tracking-wide hover:text-white transition-colors duration-200"
+                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 {link.label}
               </Link>
@@ -50,7 +51,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         {/* Book Now CTA */}
         <Link
           href="/booking"
-          className="hidden lg:flex items-center justify-center bg-red-600 hover:bg-red-700 text-white text-xs font-bold tracking-[0.15em] uppercase px-7 h-[72px] transition-colors duration-200 whitespace-nowrap"
+          className="hidden lg:flex items-center justify-center bg-light-4 text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
+           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Book Now
         </Link>
@@ -74,6 +76,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               href={link.href}
               onClick={() => setMobileOpen(false)}
               className="text-white/85 text-sm font-light tracking-wide hover:text-white transition-colors"
+               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               {link.label}
             </Link>
@@ -81,7 +84,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           <Link
             href="/booking"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
+            className="mt-2 bg-light-4 text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
+             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Book Now
           </Link>

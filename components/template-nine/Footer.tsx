@@ -19,35 +19,39 @@ const socialLinks = [
 
 export default function FooterDarbar() {
   return (
-    <footer className="bg-red-700">
+    <footer className="bg-light-4">
 
       {/* ─── Brand Name ─── */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
         <h2
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-3xl md:text-4xl font-light tracking-wide"
+          className="text-neutral-1 text-3xl md:text-4xl font-light tracking-wide"
         >
           Hotel Darbar
         </h2>
       </div>
 
       {/* Divider */}
-      <div className="border-t border-white/25" />
+      <div className="border-t border-neutral-1" />
 
       {/* ─── Main Grid ─── */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto py-8">
+        <div className="grid grid-cols-1 [17px]:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-20">
 
           {/* Tagline */}
           <div className="lg:col-span-1">
-            <p className="text-white/80 text-sm leading-relaxed max-w-[260px]">
+            <p className="text-neutral-1/80 text-lg leading-relaxed ml-6]"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler.
             </p>
           </div>
 
           {/* Explore */}
           <div>
-            <h4 className="text-white text-xs font-bold tracking-[0.2em] uppercase mb-6">
+            <h4 className="text-neutral-1 text-xs font-bold tracking-[0.2em] uppercase mb-6"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               Explore
             </h4>
             <ul className="flex flex-col gap-4">
@@ -55,7 +59,8 @@ export default function FooterDarbar() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-white/75 text-sm hover:text-white transition-colors duration-200"
+                    className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors duration-200"
+                    style={{ fontFamily: "'Cormorant Garamond'" }}
                   >
                     {link.label}
                   </Link>
@@ -66,31 +71,34 @@ export default function FooterDarbar() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white text-xs font-bold tracking-[0.2em] uppercase mb-6">
+            <h4 className="text-neutral-1 text-xs font-bold tracking-[0.2em] uppercase mb-6"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               Contact
             </h4>
             <div className="flex flex-col gap-5">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-white/70 shrink-0 mt-0.5" />
-                <span className="text-white/75 text-sm leading-relaxed">
+                <MapPin className="w-4 h-4 text-neutral-1/70 shrink-0 mt-0.5" />
+                <span className="text-neutral-1/75 text-[17px] leading-relaxed"
+                  style={{ fontFamily: "'Cormorant Garamond'" }}>
                   Kathmandu, Nepal
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white/70 shrink-0" />
+                <Phone className="w-4 h-4 text-neutral-1/70 shrink-0" />
                 <a
                   href="tel:+97712345678"
-                  className="text-white/75 text-sm hover:text-white transition-colors"
-                >
+                  className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors"
+                style={{ fontFamily: "'Cormorant Garamond'" }}>
                   +977 1 234 5678
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-white/70 shrink-0" />
+                <Mail className="w-4 h-4 text-neutral-1/70 shrink-0" />
                 <a
                   href="mailto:himalaya@company.com"
-                  className="text-white/75 text-sm hover:text-white transition-colors"
-                >
+                  className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors"
+                style={{ fontFamily: "'Cormorant Garamond'" }}>
                   himalaya@company.com
                 </a>
               </div>
@@ -99,7 +107,9 @@ export default function FooterDarbar() {
 
           {/* Follow Us On */}
           <div>
-            <h4 className="text-white text-xs font-bold tracking-[0.2em] uppercase mb-6">
+            <h4 className="text-neutral-1 text-xs font-bold tracking-[0.2em] uppercase mb-6"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               Follow Us On
             </h4>
             <ul className="flex flex-col gap-4">
@@ -109,8 +119,8 @@ export default function FooterDarbar() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/75 text-sm hover:text-white transition-colors duration-200"
-                  >
+                    className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors duration-200"
+                    style={{ fontFamily: "'Cormorant Garamond'" }}>
                     {s.label}
                   </a>
                 </li>
@@ -122,24 +132,25 @@ export default function FooterDarbar() {
       </div>
 
       {/* Divider */}
-      <div className="border-t border-white/25" />
+      <div className="border-t border-neutral-1" />
 
       {/* ─── Bottom Bar ─── */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-center">
-        <p className="text-white/60 text-xs">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex  [17px]:flex-row items-center justify-center gap-4 [17px]:gap-8 text-center">
+        <p className="text-neutral-1/60 text-[14px]" 
+        style={{ fontFamily: "'Cormorant Garamond'" }}>
           © {new Date().getFullYear()}.All rights reserved.
         </p>
         <div className="flex items-center gap-6">
           <Link
             href="/privacy"
-            className="text-white/60 text-xs hover:text-white transition-colors"
-          >
+            className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
+          style={{ fontFamily: "'Cormorant Garamond'" }}>
             Privacy Policy
           </Link>
           <Link
             href="/terms"
-            className="text-white/60 text-xs hover:text-white transition-colors"
-          >
+            className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
+          style={{ fontFamily: "'Cormorant Garamond'" }}>
             Terms & Conditions
           </Link>
         </div>
