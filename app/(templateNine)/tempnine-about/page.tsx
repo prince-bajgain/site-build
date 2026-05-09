@@ -7,7 +7,7 @@ const AboutContent = () => {
       <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
         {/* Background Image */}
         <Image
-          src="/hotel-image.jpg"
+          src="/public/hotel-image.jpg"
           alt="About Us - Hotel Darbar"
           fill
           priority
