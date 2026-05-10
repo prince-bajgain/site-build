@@ -341,8 +341,6 @@ export default function BookingPage() {
   const [step1Errors, setStep1Errors] = useState<Step1Errors>({});
   const [step2Errors, setStep2Errors] = useState<Step2Errors>({});
 
-  const today = new Date().toISOString().split("T")[0];
-
   const clearStep1Error = (field: keyof Step1Errors) =>
     setStep1Errors((prev) => ({ ...prev, [field]: undefined }));
 

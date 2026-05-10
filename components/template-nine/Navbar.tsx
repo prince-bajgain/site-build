@@ -18,7 +18,7 @@ const navLinks = [
   { label: "Contact", href: "/find-us" },
 ];
 
-export default function Navbar({ transparent = false }: NavbarProps) {
+export default function Navbar({ }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 

@@ -1,6 +1,5 @@
 "use client";
 
-import HeadingStyle from "@/components/(public)/Layout/headingStyle";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
@@ -11,7 +10,7 @@ import LeaderShipTeam from "./_component/LeaderShip-Team";
 import { useAboutUs } from "@/hooks/public/about";
 
 const AboutContent = () => {
-  const { data: aboutus, isLoading } = useAboutUs();
+  const { data: aboutus } = useAboutUs();
 
 
   return (
