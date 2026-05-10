@@ -5,6 +5,7 @@ import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 import { useHomeHeaderHero } from '@/hooks/client/website-builder/use-home-header-hero';
+import { useAboutSection } from '@/hooks/client/website-builder/use-about-section';
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
@@ -80,6 +81,17 @@ export default function PropertiesPanel({
     isSaving: isHomeHeaderHeroSaving,
     save: saveHomeHeaderHero,
   } = useHomeHeaderHero(pageType === PAGE_TYPES.home);
+
+  const {
+    title1: aboutTitle,
+    setTitle1: setAboutTitle,
+    sectionImagePreviewUrl: aboutImagePreviewUrl,
+    setSectionImageFile: setAboutImageFile,
+    isDirty: isAboutDirty,
+    isLoading: isAboutLoading,
+    isSaving: isAboutSaving,
+    save: saveAbout,
+  } = useAboutSection(pageType === PAGE_TYPES.home);
 
   if (!selectedSection) {
     return (
@@ -203,6 +215,23 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
+        ) : selectedSection.type === 'about' && pageType === PAGE_TYPES.home ? (
+          isAboutDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isAboutSaving || isAboutLoading}
+              onClick={() => void saveAbout()}
+            >
+              {isAboutSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
         ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -256,7 +285,12 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'about' && (
-        <AboutSection />
+        <AboutSection
+          story={aboutTitle}
+          onStoryChange={setAboutTitle}
+          imagePreviewUrl={aboutImagePreviewUrl}
+          onImageChange={setAboutImageFile}
+        />
       )}
 
       {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.home && (

@@ -22,6 +22,8 @@ export const API_ENDPOINTS = {
   WEBSITE_BUILDER: {
     GET_HEADER: `/api/v1/home-page/header-and-hero/get/`,
     UPDATE_HEADER: `/api/v1/home-page/header-and-hero/update/`,
+    GET_ABOUT_US: `/api/v1/aboutus/aboutus/get/`,
+    UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,
