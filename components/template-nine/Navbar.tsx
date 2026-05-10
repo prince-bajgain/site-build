@@ -14,7 +14,7 @@ const navLinks = [
   { label: "Rooms & Suites", href: "/rooms" },
   { label: "Restaurant & Menu", href: "/restaurant" },
   { label: "Facilities", href: "/facilities" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Gallery", href: "/photos" },
   { label: "Contact", href: "/find-us" },
 ];
 
