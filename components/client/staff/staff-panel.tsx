@@ -152,6 +152,7 @@ export default function StaffPanel({
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
+                staff={selectedMember ?? undefined}
                 onAdd={handleAddMembers}
                 onUpdate={handleUpdateMembers}
             />

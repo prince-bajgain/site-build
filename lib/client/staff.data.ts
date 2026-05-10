@@ -1,8 +1,8 @@
 export type Staffs = {
     id: string
     Name: string
-    email:String
-    role:string
+    email: string
+    role: string
     permissions: boolean
 }
 

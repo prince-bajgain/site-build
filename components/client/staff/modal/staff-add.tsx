@@ -1,7 +1,7 @@
 "use client"
 
-import { ChangeEvent, useEffect, useRef, useState } from "react"
-import { Upload, X } from "lucide-react"
+import { useEffect, useState } from "react"
+import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
 	Dialog,
@@ -42,7 +42,6 @@ export default function StaffAddModal({
 	const [Name, setName] = useState("")
 	const [role, setRole] = useState("")
 	const [email, setEmail] = useState("")
-	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	useEffect(() => {
 		if (!open) {
