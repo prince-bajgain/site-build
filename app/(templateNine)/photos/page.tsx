@@ -120,22 +120,8 @@ const Photos = () => {
                 </div>
 
                 {/* Decorative red SVG underline */}
-                <div className="mt-2 px-0 w-full overflow-hidden flex items-center justify-center">
-                    <svg
-                        viewBox="0 0 1400 18"
-                        className="w-[80%] h-4"
-                        fill="none"
-                        preserveAspectRatio="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M0 10 C 200 3, 400 15, 700 8 C 900 3, 1100 14, 1400 7"
-                            stroke="#cc2200"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            fill="none"
-                        />
-                    </svg>
+                <div className="mt-3 w-full overflow-hidden flex items-center justify-center">
+                    <Image src="/line.png" alt="line" width={1200} height={18} />
                 </div>
             </div>
 
