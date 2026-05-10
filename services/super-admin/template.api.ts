@@ -8,6 +8,7 @@ export interface CreateTemplatePayload {
   content: string;
   image?: File;
   is_active?: boolean;
+  unique_identifier?: string;
   version?: string;
 }
 
@@ -22,7 +23,7 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
     formData.append("is_active", String(payload.is_active));
   }
   if (payload.version) formData.append("version", payload.version);
-
+  if (payload.unique_identifier) formData.append("unique_identifier", payload.unique_identifier);
   const res = await apiClient.post(
     "/api/v1/template/templates/",
     formData,
