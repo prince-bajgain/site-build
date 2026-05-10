@@ -98,21 +98,17 @@ const Photos = () => {
             </section>
 
             {/* ─── Filter Tabs ─── */}
-            <div className="pt-14 pb-0 bg-white">
-                <div className="flex items-center justify-center gap-10 px-6 flex-wrap">
+            <div className="pt-14 pb-0 bg-neutral-2">
+                <div className="flex items-center justify-center gap-10 px-6 flex-wrap"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {categories.map((cat) => (
                         <button
                             key={cat}
                             onClick={() => setActive(cat)}
-                            className={`text-sm tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat
-                                    ? "text-red-700 font-medium"
-                                    : "text-neutral-500 hover:text-neutral-800"
+                            className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat
+                                    ? "text-light-4 font-medium"
+                                    : "text-neutral-8 hover:text-light-4"
                                 }`}
-                            style={
-                                active === cat
-                                    ? { fontFamily: "'Cormorant Garamond', serif" }
-                                    : {}
-                            }
                         >
                             {cat}
                         </button>
