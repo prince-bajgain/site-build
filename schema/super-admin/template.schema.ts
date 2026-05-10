@@ -6,6 +6,7 @@ export const templateSchema = z.object({
   content: z.string().optional().nullable(),
   image: z.string().optional().nullable(),
   is_active: z.boolean().optional().nullable(),
+  unique_identifier:z.string().optional().nullable(),
   slug: z.string(),
   version: z.string().optional().nullable(),
   used_by: z.number().optional().default(0),

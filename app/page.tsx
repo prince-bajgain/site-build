@@ -8,7 +8,7 @@ import API_ENDPOINTS from "@/services/api.config";
 import TempOneAbout from "./(templateone)/tempone-about/page";
 import TempTwoAbout from "./(templatetwo)/temptwo-about/page";
 import TempFiveHome from "./(templatefive)/home/page";
-import TempFourHome from "./(templatefour)/tempfour-home/page";
+import TempFourHome from "./(templatefour)/landing/page";
 
 const TEMPLATE_MAP: Record<number, React.ComponentType<any>> = {
   35: TempOneAbout,
