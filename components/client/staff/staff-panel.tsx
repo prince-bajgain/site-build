@@ -2,9 +2,11 @@
 
 import { useMemo,useEffect, useState, useRef } from "react"
 
+import { Plus } from "lucide-react"
 import Pagination from "@/components/common/pagination"
 import StaffAddModal from "@/components/client/staff/modal/staff-add"
 import StaffTable from "./panel/staff-table"
+import { Button } from "@/components/ui/button"
 import { INITIAL_STAFF, Staffs } from "@/lib/client/staff.data"
 type ModalMode = "add" | "view" | "edit"
 
@@ -113,7 +115,22 @@ export default function StaffPanel({
 
     return (
         <>
-            <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
+            <div className="mx-4 my-4 overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-neutral-4">
+                <div className="flex items-center justify-between border-b border-neutral-4 px-6 py-4">
+                    <h2 className="text-lg font-medium text-neutral-8">Hotel Staff</h2>
+                    <Button 
+                        onClick={() => {
+                            setModalMode("add")
+                            setSelectedMember(null)
+                            setModalOpen(true)
+                        }}
+                        className="h-10 rounded-md bg-primary-6 px-4 text-sm font-medium text-white hover:bg-primary-7"
+                    >
+                        <Plus className="mr-2 size-4" />
+                        Invite New User
+                    </Button>
+                </div>
+
                 <StaffTable
                     values={paginatedMembers}
                     onToggleVisibility={toggleVisibility}
