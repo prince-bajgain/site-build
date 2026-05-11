@@ -2,12 +2,12 @@ import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 const navLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Rooms & Suites", href: "/rooms" },
-  { label: "Restaurant & Menu", href: "/restaurant" },
-  { label: "Facilities", href: "/facilities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/heritage" },
+  { label: "Rooms & Suites", href: "/retreats" },
+  { label: "Restaurant & Menu", href: "/flavors" },
+  { label: "Facilities", href: "/privileges" },
+  { label: "Gallery", href: "/photos" },
+  { label: "Contact Us", href: "/find-us" },
 ];
 
 const socialLinks = [
@@ -142,13 +142,13 @@ export default function FooterDarbar() {
         </p>
         <div className="flex items-center gap-6">
           <Link
-            href="/privacy"
+            href="/confidential"
             className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
           style={{ fontFamily: "'Cormorant Garamond'" }}>
             Privacy Policy
           </Link>
           <Link
-            href="/terms"
+            href="/our-promise"
             className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
           style={{ fontFamily: "'Cormorant Garamond'" }}>
             Terms & Conditions

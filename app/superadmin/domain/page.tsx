@@ -9,7 +9,7 @@ export default function DomainPage() {
       <h1 className="text-2xl font-bold text-[#101828]">Domain</h1>
 
       {/* Table card */}
-      <div className="bg-white rounded-sm border border-gray-200">
+      <div className="bg-neutral-1 rounded-sm border border-gray-200">
         {/* Card header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
           <span className="text-sm font-semibold text-[#101828]">
