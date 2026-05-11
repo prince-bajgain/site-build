@@ -54,7 +54,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Book Now CTA */}
         <Link
-          href="/booking"
+          href="/your-stay"
           className="hidden lg:flex items-center justify-center bg-light-4 text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
            style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
@@ -88,7 +88,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             </Link>
           ))}
           <Link
-            href="/booking"
+            href="/your-stay"
             onClick={() => setMobileOpen(false)}
             className="mt-2 bg-light-4 text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
              style={{ fontFamily: "'Cormorant Garamond', serif" }}
