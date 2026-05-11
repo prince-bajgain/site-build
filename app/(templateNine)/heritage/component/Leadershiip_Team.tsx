@@ -12,7 +12,7 @@ const LeaderShipTeam = () => {
     return (
         <div>
             {/* Leadership Team Section */}
-            <section className="bg-neutral-1 py-16 md:py-24">
+            <section className="bg-neutral-2 py-16 md:py-24">
                 <Container>
                     {/* Section Heading */}
                     <div className="text-center mb-10">
@@ -23,7 +23,7 @@ const LeaderShipTeam = () => {
                         </p>
                         <h3
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            className="text-[42px] lg:text-[54px] font-light text-neutral-11 leading-tight"
+                            className="text-[42px] lg:text-[62px] font-light text-neutral-11 leading-tight"
                         >
                             Leadership Team
                         </h3>

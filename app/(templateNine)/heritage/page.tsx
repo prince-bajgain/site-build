@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import LeaderShipTeam from "./component/Leadershiip_Team";
+import CoreValuesSection from "./component/Core_Values";
 
 // const stats = [
 //   { value: "130+", label: "Years of Excellence" },
@@ -38,7 +39,7 @@ const Heritage = () => {
       </section>
 
       {/* ─── About Section ─── */}
-      <main className="bg-white min-h-screen py-12">
+      <main className="bg-neutral-2 min-h-screen py-12">
         
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen max-w-7xl mx-auto">
           
@@ -115,6 +116,9 @@ const Heritage = () => {
           </div>
         </div>
       </main>
+
+     {/* ─── Core Values ─── */}
+      <CoreValuesSection />
 
       {/* ─── Leadership Team ─── */}
       <LeaderShipTeam />
