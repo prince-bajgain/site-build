@@ -42,7 +42,7 @@ export default function CoreValuesSection() {
           </h3>
           {/* Decorative red SVG underline */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-            <Image src="/line.png" alt="line" width={324} height={24} />
+            <Image src="/line(2).png" alt="line" width={324} height={24} />
           </div>
         </div>
 
