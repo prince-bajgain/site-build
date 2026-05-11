@@ -52,7 +52,7 @@ export default function BenefitsSection() {
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => (
+          {benefits.map((benefit) => (
             <div
               key={benefit.title}
               className="border border-[#8F6B09]/10 bg-[#FFF8EC] p-8"

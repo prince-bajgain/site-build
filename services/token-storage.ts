@@ -2,7 +2,7 @@ const ACCESS_TOKEN_KEY = "access_token";
 const REFRESH_TOKEN_KEY = "refresh_token";
 const BACKEND_DOMAIN_KEY = "backend_domain";
 const AUTH_USER_KEY = "auth_user";
-const BACKEND_ORIGIN_STORAGE_KEY = "website-builder:backend-origin";
+const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 
 const normalizeStoredToken = (value: string | null): string | null => {
   if (!value) return null;
