@@ -38,7 +38,7 @@ export default function HotelFacilities() {
           },
 
           {
-            number: "04",
+            number: "05",
             title: "Rooftop Pool",
             description:
               "An infinity pool with panoramic city views, open year-round with heated water and poolside service.",

@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 type Room = {
+  id: number;
   name: string;
   category: "standard" | "deluxe" | "suite";
   image: string;
@@ -17,6 +19,7 @@ type RoomsGridSectionProps = {
 
 const defaultRooms: Room[] = [
   {
+    id: 1,
     name: "Standard Room",
     category: "standard",
     image:
@@ -31,6 +34,7 @@ const defaultRooms: Room[] = [
     price: 1700,
   },
   {
+    id: 2,
     name: "Standard Room",
     category: "standard",
     image:
@@ -45,6 +49,7 @@ const defaultRooms: Room[] = [
     price: 1700,
   },
   {
+    id: 3,
     name: "Deluxe Room",
     category: "deluxe",
     image:
@@ -53,6 +58,7 @@ const defaultRooms: Room[] = [
     price: 2400,
   },
   {
+    id: 4,
     name: "Deluxe Room",
     category: "deluxe",
     image:
@@ -61,6 +67,7 @@ const defaultRooms: Room[] = [
     price: 2400,
   },
   {
+    id: 5,
     name: "Penthouse Suite",
     category: "suite",
     image:
@@ -69,6 +76,7 @@ const defaultRooms: Room[] = [
     price: 5200,
   },
   {
+    id: 6,
     name: "Royal Suite",
     category: "suite",
     image:
@@ -126,7 +134,11 @@ export default function RoomsGridSection({
           style={{ padding: "0 1px" }}
         >
           {filtered.map((room, i) => (
-            <div key={i} className="group flex flex-col ">
+            <Link
+              href={`/roomsandsuites/${room.id}`}
+              key={i}
+              className="group flex flex-col"
+            >
               <div className="relative aspect-5/3 overflow-hidden">
                 <Image
                   src={room.image}
@@ -161,12 +173,12 @@ export default function RoomsGridSection({
                     </span>
                   </p>
 
-                  <button className="bg-[#1a1a1a] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#C9960C]">
+                  <button className="bg-[#1a1a1a] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-[#C9960C]">
                     Book Now
                   </button>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

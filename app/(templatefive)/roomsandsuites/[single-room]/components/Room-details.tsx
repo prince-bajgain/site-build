@@ -9,6 +9,7 @@ import {
   Wine,
   LucideIcon,
 } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
 const iconMap = {
   Waves,
@@ -33,7 +34,6 @@ type RoomDetailsProps = {
   price: number;
   currency?: string;
   facilities?: Facility[];
-  onBook?: () => void;
   onContact?: () => void;
 };
 
@@ -53,9 +53,11 @@ export default function RoomDetails({
   price,
   currency = "Rs",
   facilities = defaultFacilities,
-  onBook,
   onContact,
 }: RoomDetailsProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+
   return (
     <section className="w-full bg-white px-6 py-10 sm:px-10 lg:px-16 lg:py-14">
       <div className="mx-auto flex max-w-5xl flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
@@ -125,8 +127,8 @@ export default function RoomDetails({
 
           <div className="flex flex-col gap-3">
             <button
-              onClick={onBook}
-              className="w-full bg-[#1a1a1a] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#C9960C]"
+              onClick={() => router.push(`${pathname}/booking`)}
+              className="w-full bg-[#1a1a1a] py-3.5 text-[11px] font-medium uppercase cursor-pointer tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#C9960C]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Book Now

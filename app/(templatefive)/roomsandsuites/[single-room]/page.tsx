@@ -29,7 +29,6 @@ export default function RoomDetailPage() {
           { icon: "ShieldCheck", label: "24/7 Security" },
           { icon: "Wine", label: "Wine Cellar" },
         ]}
-        onBook={() => console.log("Book now")}
         onContact={() => console.log("Contact us")}
       />
     </>
