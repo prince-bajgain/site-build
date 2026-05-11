@@ -90,6 +90,7 @@ export default function SuperAdminClientAdd() {
 
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
 
+
     if (!email.trim()) {
       newErrors.email = "Email is required."
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -164,6 +165,10 @@ export default function SuperAdminClientAdd() {
           if (data.password) serverErrors.password = "Password must be at least 8 characters."
           if (data.phone || data.phone_number)
             serverErrors.phone = "Phone number is invalid or already exists."
+          if (data.full_name) serverErrors.fullName = "Full name is atleast 5 characters."
+          if (data.email) serverErrors.email = "Email is invalid."
+          if (data.phone_number) serverErrors.phone = "Phone number is invalid."
+          if (data.password) serverErrors.password = "Password is invalid."
           if (data.location) serverErrors.location = "Location is invalid."
           if (data.address) serverErrors.address = "Address is invalid."
 

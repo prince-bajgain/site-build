@@ -1,0 +1,18 @@
+import { Download } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+
+export function StaffTopBar() {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <h1 className="truncate text-xl mx-4 font-semibold text-foreground">Hotel Staff</h1>
+
+      <div className="flex items-center gap-2">
+        <Button className="h-9 shrink-0 rounded-md bg-primary-6 px-4 text-sm font-medium text-white hover:bg-primary-7">
+          <Download className="size-4" />
+          Export
+        </Button>
+      </div>
+    </div>
+  )
+}

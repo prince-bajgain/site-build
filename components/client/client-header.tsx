@@ -86,7 +86,7 @@ export default function ClientHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-border bg-background px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="md:hidden" />
         <p className="truncate text-sm font-semibold text-foreground sm:text-base">{headerTitle}</p>

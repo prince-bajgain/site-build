@@ -28,6 +28,7 @@ type FieldErrors = {
   content?: string;
   version?: string;
   file?: string;
+  unique_identifier?: string;
 };
 
 function FieldError({ message }: { message?: string }) {
@@ -48,6 +49,7 @@ export function AddTemplateDialog({
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [uniqueIdentifier, setUniqueIdentifier] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -59,6 +61,7 @@ export function AddTemplateDialog({
     setFile(null);
     setIsDragging(false);
     setErrors({});
+    setUniqueIdentifier("");
   };
 
   const handleClose = () => {
@@ -98,6 +101,10 @@ export function AddTemplateDialog({
     if (!version.trim()) newErrors.version = "Version is required.";
     else if (isNaN(Number(version)))
       newErrors.version = "Version must be a number.";
+    
+    if (!uniqueIdentifier.trim()) newErrors.unique_identifier = "Unique Identifier is required.";
+    else if (uniqueIdentifier.trim().length < 3)
+      newErrors.unique_identifier = "Unique Identifier must be at least 3 characters.";
 
     if (!file) {
       newErrors.file = "Template image is required.";
@@ -123,6 +130,7 @@ export function AddTemplateDialog({
         image: file!,
         is_active: true,
         version: version.trim() || "1",
+        unique_identifier: uniqueIdentifier.trim(),
       },
       {
         onSuccess: () => {
@@ -142,6 +150,7 @@ export function AddTemplateDialog({
             if (data.name) serverErrors.name = "Template name already exists.";
             if (data.version) serverErrors.version = "Version is invalid.";
             if (data.image || data.file) serverErrors.file = "Image upload failed. Try a different file.";
+            if (data.unique_identifier) serverErrors.unique_identifier = "Unique Identifier already exists.";
 
             if (Object.keys(serverErrors).length > 0) {
               setErrors((prev) => ({ ...prev, ...serverErrors }));
@@ -201,6 +210,20 @@ export function AddTemplateDialog({
             <FieldError message={errors.name} />
           </div>
 
+          {/* Unique Identifier */}
+          <div className="space-y-1.5">
+            <Label className="text-sm font-medium text-gray-700">
+              Unique Identifier <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              placeholder="Enter Unique Identifier"
+              value={uniqueIdentifier}
+              onChange={(e) => { setUniqueIdentifier(e.target.value); clearFieldError("unique_identifier"); }}
+              className={inputClass("unique_identifier")}
+            />
+            <FieldError message={errors.unique_identifier} />
+          </div>
+
           {/* Description */}
           <div className="space-y-1.5">
             <Label className="text-sm font-medium text-gray-700">
@@ -251,7 +274,8 @@ export function AddTemplateDialog({
                 <Image
                   src={previewImage}
                   alt="Preview"
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-contain"
                 />
                 <button
                   onClick={() => {

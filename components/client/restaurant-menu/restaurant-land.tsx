@@ -1,7 +1,7 @@
 import {
   menuMetrics,
   menuRows
-} from "@/lib/client/restro.data"
+} from "@/lib/client/restro/restro.data"
 
 import { RestaurantTopBar } from "./restaurant-tob-bar"
 import { RestroStatCards } from "./restro-stats"

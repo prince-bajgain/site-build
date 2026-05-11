@@ -26,17 +26,17 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 flex-shrink-0" />,
+      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 shrink-0" />,
       text:
         contactInfo?.address1 ||
         "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
-      icon: <Phone size={16} className="text-[#C9960C] flex-shrink-0" />,
+      icon: <Phone size={16} className="text-[#C9960C] shrink-0" />,
       text: contactInfo?.phone_number1 || "+1 (212) 888-ARCH",
     },
     {
-      icon: <Mail size={16} className="text-[#C9960C] flex-shrink-0" />,
+      icon: <Mail size={16} className="text-[#C9960C] shrink-0" />,
       text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
   ];
@@ -60,13 +60,13 @@ const Footer = () => {
           <Image
             src={header?.logo || "/public/HotelLogo.png"}
             alt="Hotel Logo"
-            width={100}
-            height={100}
-            className="w-24 max-w-[120px] object-contain"
+            width={120}
+            height={80}
+            className="w-24 md:w-28 object-contain"
             priority
           />
 
-          <p className="text-[#FDFDFD] text-sm leading-relaxed">
+          <p className="text-[#FDFDFD] text-[14px] md:text-[15px] leading-relaxed">
             {contactInfo?.short_info || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
           </p>
 
@@ -78,7 +78,7 @@ const Footer = () => {
                   key={index}
                   href={social.href}
                   target="_blank"
-                  className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2"
+                  className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2 text-[14px] md:text-[15px] leading-relaxed"
                 >
                   {social.icon}
                 </Link>
@@ -91,16 +91,15 @@ const Footer = () => {
 
         {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-[#C9960C] text-sm font-semibold tracking-widest uppercase">
             Explore
           </h5>
-
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-[#FDFDFD] text-sm hover:text-[#C9960C] transition-colors duration-200"
+                  className="text-[#FDFDFD] text-[14px] md:text-[15px] font-medium hover:text-[#C9960C] transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -111,22 +110,30 @@ const Footer = () => {
 
         {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-[#C9960C] text-sm font-semibold tracking-widest uppercase">
             Contact
           </h5>
 
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-5">
             {contactDetails.length > 0 ? (
               contactDetails.map((item: any, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  {item.icon}
-                  <span className="text-[#FDFDFD] text-sm leading-relaxed">
+                <li
+                  key={index}
+                  className="flex items-start gap-4 text-[14px] md:text-[16px]"
+                >
+                  <span className="mt-1 [&_svg]:w-5 [&_svg]:h-5 md:[&_svg]:w-6 md:[&_svg]:h-6 text-[#C9960C]">
+                    {item.icon}
+                  </span>
+
+                  <span className="text-[#FDFDFD] text-[14px] md:text-[15px] leading-relaxed">
                     {item.text}
                   </span>
                 </li>
               ))
             ) : (
-              <span className="text-xs text-gray-400">No contact info</span>
+              <span className="text-sm text-gray-400">
+                No contact info
+              </span>
             )}
           </ul>
         </div>
@@ -143,14 +150,14 @@ const Footer = () => {
 
           <div className="flex items-center gap-6">
             <Link
-              href="#"
+              href="/privacy-policy"
               className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
 
             <Link
-              href="#"
+              href="/terms-conditions"
               className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
             >
               TERMS & CONDITIONS

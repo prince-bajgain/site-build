@@ -1,8 +1,7 @@
-import { ArrowUp } from "lucide-react"
 import Image from "next/image"
 
 import { Card, CardContent } from "@/components/ui/card"
-import type { DashboardMetric } from "@/lib/client/dashboard.data"
+import type { DashboardMetric } from "@/lib/client/restro/restro-dash.data"
 import { cn } from "@/lib/utils"
 
 type RestroStatCardsProps = {
@@ -39,11 +38,6 @@ export function RestroStatCards({ metrics }: RestroStatCardsProps) {
 
               <div>
                 <p className="text-3xl font-semibold text-foreground">{metric.value}</p>
-                <p className="mt-0.5 flex items-center gap-1 text-xs">
-                  <span className="font-semibold text-success-9">{metric.change}</span>
-                  <ArrowUp className="size-3 text-success-9" />
-                  <span className="text-neutral-7">From Yesterday</span>
-                </p>
               </div>
             </CardContent>
           </Card>

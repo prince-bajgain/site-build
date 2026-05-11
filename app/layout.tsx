@@ -1,6 +1,5 @@
 'use client';
 
-import { Manrope, Playfair_Display, Cormorant_Garamond } from 'next/font/google';
 import { ReactNode } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { AppToaster } from '@/components/common/toaster';
@@ -10,33 +9,18 @@ import store from '@/store';
 import ClientBody from './clientBody';
 import QueryProvider from '@/components/common/QueryProvider';
 import './globals.css';
-import { cn } from "@/lib/utils";
-
-const manrope = Manrope({
-  variable: '--font-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-});
-
-const playfair = Playfair_Display({
-  variable: '--font-playfair',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-});
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={cn("font-sans", manrope.variable, playfair.variable, cormorant.variable)}>
+    <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body suppressHydrationWarning className="antialiased">
+
+      <body
+        suppressHydrationWarning
+        className="antialiased font-sans"
+      >
         <Provider store={store}>
           {/* <PersistGate loading={null} persistor={persistor}> */}
           <QueryProvider>
@@ -44,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </QueryProvider>
           {/* </PersistGate> */}
         </Provider>
+
         <Toaster position="top-center" />
         <AppToaster />
       </body>

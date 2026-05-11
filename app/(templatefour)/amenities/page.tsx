@@ -1,0 +1,124 @@
+"use client";
+
+import Image from "next/image";
+
+const facilities = [
+  {
+    id: 1,
+    title: "Spa & Wellness",
+    description:
+      "Our award-winning spa offers a sanctuary of calm with a 20m heated pool, vitality pool, sauna, steam room, and experience showers. Choose from over 50 treatments using products from La Prairie and Aromatherapy Associates.",
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=80",
+  },
+  {
+    id: 2,
+    title: "Fitness Center",
+    description: "State-of-the-art equipment with personal trainers available around the clock to help you meet your wellness goals.",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
+  },
+  {
+    id: 3,
+    title: "Grand Ballroom",
+    description: "Stunning venue for events, weddings, and galas accommodating up to 500 guests in timeless elegance.",
+    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80",
+  },
+  {
+    id: 4,
+    title: "Garden Courtyard",
+    description: "A tranquil open-air retreat surrounded by lush botanical gardens — the perfect place to unwind.",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+  },
+  {
+    id: 5,
+    title: "Rooftop Pool",
+    description: "Infinity pool with panoramic city views, heated and open year-round for guests of all ages.",
+    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
+  },
+  {
+    id: 6,
+    title: "Fine Dining",
+    description: "Michelin-starred restaurant serving contemporary European cuisine crafted from the finest seasonal ingredients.",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+  },
+];
+
+function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl group cursor-pointer h-full">
+      {/* Background Image */}
+      <Image
+        src={facility.image}
+        alt={facility.title}
+        fill
+        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+        sizes="(max-width: 768px) 23vw, 33vw"
+      />
+      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
+
+      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/50 to-black/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
+
+      <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
+        <h3
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          className="text-white text-xl font-light tracking-wide"
+        >
+          {facility.title}
+        </h3>
+      </div>
+
+      {/* Hover state — title + description */}
+      <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <h3
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          className="text-white text-xl font-light tracking-wide mb-3"
+        >
+          {facility.title}
+        </h3>
+        <p className="text-white/85 text-sm leading-relaxed line-clamp-4">
+          {facility.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function FacilitiesPage() {
+  return (
+    <div className="bg-[#FBF0E7]">
+
+      <section className="relative h-[360px] md:h-[420px] lg:h-[490px] overflow-hidden">
+        <Image
+          src="/goa_baech.jpg"
+          alt="Facilities — Easy Stay Hotel"
+          fill
+          priority
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/38 z-10" />
+        <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
+          <h1
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-white text-5xl md:text-6xl lg:text-7xl font-light"
+          >
+            Facilities
+          </h1>
+        </div>
+      </section>
+
+      {/* ─── Facilities Grid ─── */}
+      <section className="px-6 lg:px-16 py-16 md:py-20">
+        <div className="max-w-[1200px] mx-auto">
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            style={{ gridAutoRows: "320px" }}
+          >
+            {facilities.map((facility) => (
+              <FacilityCard key={facility.id} facility={facility} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+}

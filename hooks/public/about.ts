@@ -4,7 +4,7 @@ import { getAboutUs, getCoreValues, getTeams } from "@/services/public/about.api
 //Get About_Us
 export const useAboutUs = (domain?:string) => {
     return useQuery({
-        queryKey: ["aboutus"],
+        queryKey: ["aboutus", domain],
         queryFn: () => getAboutUs(domain),
         // retry:1
     });
