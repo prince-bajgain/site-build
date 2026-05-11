@@ -10,7 +10,7 @@ type NavbarProps = {
 };
 
 const navLinks = [
-  { label: "About Us", href: "/about" },
+  { label: "About Us", href: "/heritage" },
   { label: "Rooms & Suites", href: "/retreats " },
   { label: "Restaurant & Menu", href: "/flavors" },
   { label: "Facilities", href: "/privileges" },
