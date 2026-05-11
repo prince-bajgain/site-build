@@ -10,7 +10,7 @@ type NavbarProps = {
 };
 
 const navLinks = [
-  { label: "About Us", href: "/about" },
+  { label: "About Us", href: "/heritage" },
   { label: "Rooms & Suites", href: "/retreats " },
   { label: "Restaurant & Menu", href: "/flavors" },
   { label: "Facilities", href: "/privileges" },
@@ -54,7 +54,7 @@ export default function Navbar({ }: NavbarProps) {
 
         {/* Book Now CTA */}
         <Link
-          href="/booking"
+          href="/your-stay"
           className="hidden lg:flex items-center justify-center bg-light-4 text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
            style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
@@ -88,7 +88,7 @@ export default function Navbar({ }: NavbarProps) {
             </Link>
           ))}
           <Link
-            href="/booking"
+            href="/your-stay"
             onClick={() => setMobileOpen(false)}
             className="mt-2 bg-light-4 text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
              style={{ fontFamily: "'Cormorant Garamond', serif" }}
