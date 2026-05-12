@@ -64,22 +64,9 @@ const ContactContent = () => {
               Get In Touch
             </h1>
 
-            {/* Decorative underline */}
-            <div className="flex justify-center mb-6">
-              <svg
-                viewBox="0 0 200 20"
-                className="w-48 h-8"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M10 12 C 40 4, 80 18, 100 10 C 120 2, 160 16, 190 8"
-                  stroke="#cc2200"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </svg>
+               {/* Decorative red SVG underline */}
+            <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
+                <Image src="/line(2).png" alt="line" width={324} height={24} />
             </div>
 
             <p className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto" 
