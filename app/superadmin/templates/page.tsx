@@ -90,7 +90,7 @@ export default function TemplatesPage() {
         </Button>
       </div>
 
-      <div className="max-h-[70vh] no-scrollbar overflow-y-auto pr-2">
+      <div className="max-h-screen no-scrollbar pr-2 ">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {templates.length === 0 ? (
             <div className="col-span-full flex flex-col items-center justify-center py-24 border border-dashed border-gray-200 rounded-md bg-white">
