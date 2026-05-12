@@ -9,7 +9,7 @@ import { useAboutSection } from '@/hooks/client/website-builder/use-about-sectio
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
-import CommonHeaderSection from './sub-section/rooms/rooms-header';
+import CommonHeaderSection from './common/common-header';
 import ContactSection from './common/contact-us';
 import AboutSection from './sub-section/home/about-us';
 import RoomSuitesSection from './sub-section/home/room-suites';
