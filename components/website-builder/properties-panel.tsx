@@ -19,7 +19,6 @@ import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
 import BenefitsSection from './sub-section/home/benefits';
 import AboutStorySection from './sub-section/about/about-story';
 import AboutAchievementSection from './sub-section/about/about-achievement';
-import AwardAddModal from './modals/home-modal/award-add';
 import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
@@ -43,7 +42,7 @@ export default function PropertiesPanel({
   pageType,
 }: PropertiesPanelProps) {
   const [, setIsRoomModalOpen] = useState(false);
-  const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
+  const [openAwardsSignal, setOpenAwardsSignal] = useState(0);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
@@ -129,7 +128,7 @@ export default function PropertiesPanel({
           </button>
         ) : isAwardsSection ? (
           <button
-            onClick={() => setIsAwardModalOpen(true)}
+            onClick={() => setOpenAwardsSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -337,7 +336,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'awards' && (
-        <AwardsRecognitionSection />
+        <AwardsRecognitionSection openAddModalSignal={openAwardsSignal} />
       )}
 
       {selectedSection.type === 'testimonials' && (
@@ -347,11 +346,6 @@ export default function PropertiesPanel({
       {selectedSection.type === 'benefits' && (
         <BenefitsSection />
       )}
-
-      <AwardAddModal
-        open={isAwardModalOpen}
-        onOpenChange={setIsAwardModalOpen}
-      />
 
       <BenefitAddModal
         open={isBenefitModalOpen}
@@ -390,11 +384,6 @@ export default function PropertiesPanel({
         open={isLeadershipModalOpen}
         onOpenChange={setIsLeadershipModalOpen}
       />
-
-      {/* <RoomyRoomAddModal
-        open={isRoomModalOpen}
-        onOpenChange={setIsRoomModalOpen}
-      /> */}
       
       {selectedSection.type === 'menu' && (
         <RestroMenuSection />

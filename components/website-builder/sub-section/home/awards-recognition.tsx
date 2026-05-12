@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import Pagination from "@/components/common/pagination"
@@ -10,12 +10,17 @@ import { Award, INITIAL_AWARDS } from "@/lib/website-builder/awards"
 import {
     createAwardRecognition,
     deleteAwardRecognition,
+    getAwardRecognitionById,
     getAwardsRecognition,
     updateAwardRecognition,
 } from "@/services/client/website-builder/awards-recognition.api"
 import type { AwardApiItem } from "@/schema/public/awards"
 
 type ModalMode = "add" | "view" | "edit"
+
+type AwardsRecognitionSectionProps = {
+    openAddModalSignal?: number
+}
 
 const mapAward = (item: AwardApiItem): Award => ({
     id: String(item.id),
@@ -25,7 +30,7 @@ const mapAward = (item: AwardApiItem): Award => ({
     image: item.image ?? null,
 })
 
-export default function AwardsRecognitionSection() {
+export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsRecognitionSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
     const [awards, setAwards] = useState<Award[]>(INITIAL_AWARDS)
     const [modalOpen, setModalOpen] = useState(false)
@@ -33,6 +38,7 @@ export default function AwardsRecognitionSection() {
     const [selectedAward, setSelectedAward] = useState<Award | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [isSaving, setIsSaving] = useState(false)
+    const previousOpenAddModalSignal = useRef<number | undefined>(undefined)
     const itemsPerPage = 5
 
     const totalPages = Math.max(1, Math.ceil(awards.length / itemsPerPage))
@@ -56,6 +62,19 @@ export default function AwardsRecognitionSection() {
         void loadAwards()
     }, [loadAwards])
 
+    useEffect(() => {
+        if (openAddModalSignal === undefined) return
+
+        const previousSignal = previousOpenAddModalSignal.current
+        previousOpenAddModalSignal.current = openAddModalSignal
+
+        if (previousSignal === undefined || openAddModalSignal === previousSignal) return
+
+        setSelectedAward(null)
+        setModalMode("add")
+        setModalOpen(true)
+    }, [openAddModalSignal])
+
     const paginatedAwards = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage
         return awards.slice(start, start + itemsPerPage)
@@ -78,8 +97,6 @@ export default function AwardsRecognitionSection() {
         try {
             await updateAwardRecognition(id, {
                 is_visible: nextVisible,
-                title: award.title,
-                description: award.description,
             })
             toast.success("Award visibility updated")
         } catch (error) {
@@ -95,36 +112,37 @@ export default function AwardsRecognitionSection() {
         }
     }
 
-    // const handleAddNew = () => {
-    //     setModalMode("add")
-    //     setSelectedAward(null)
-    //     setModalOpen(true)
-    // }
-
-    const handleViewDetails = (id: string) => {
-        const award = awards.find((a) => a.id === id)
-        if (award) {
-            setSelectedAward(award)
+    const handleViewDetails = async (id: string) => {
+        try {
+            const award = await getAwardRecognitionById(id)
+            setSelectedAward(mapAward(award))
             setModalMode("view")
             setModalOpen(true)
+        } catch (error) {
+            console.error("Failed to load award details:", error)
+            toast.error("Failed to load award details")
         }
     }
 
-    const handleEditDetails = (id: string) => {
-        const award = awards.find((a) => a.id === id)
-        if (award) {
-            setSelectedAward(award)
+    const handleEditDetails = async (id: string) => {
+        try {
+            const award = await getAwardRecognitionById(id)
+            setSelectedAward(mapAward(award))
             setModalMode("edit")
             setModalOpen(true)
+        } catch (error) {
+            console.error("Failed to load award for editing:", error)
+            toast.error("Failed to load award for editing")
         }
     }
 
-    const handleAddAward = async (values: { title: string; description: string }) => {
+    const handleAddAward = async (values: { title: string; description: string; image?: File | null }) => {
         setIsSaving(true)
         try {
             const created = await createAwardRecognition({
                 title: values.title,
                 description: values.description,
+                image: values.image,
                 is_visible: true,
             })
             setAwards((prev) => [...prev, mapAward(created)])
@@ -138,17 +156,18 @@ export default function AwardsRecognitionSection() {
         }
     }
 
-    const handleUpdateAward = async (id: string, values: { title: string; description: string }) => {
+    const handleUpdateAward = async (id: string, values: { title: string; description: string; image?: File | null }) => {
         setIsSaving(true)
         try {
             const updated = await updateAwardRecognition(id, {
                 title: values.title,
                 description: values.description,
+                image: values.image,
             })
             setAwards((prev) =>
                 prev.map((award) =>
                     award.id === id
-                        ? { ...award, ...mapAward(updated) }
+                        ? mapAward(updated)
                         : award
                 )
             )
@@ -181,13 +200,13 @@ export default function AwardsRecognitionSection() {
                         Loading awards...
                     </div>
                 ) : (
-                <AwardsTable
-                    awards={paginatedAwards}
-                    onToggleVisibility={toggleVisibility}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
-                    onMoveToTrash={handleMoveToTrash}
-                />
+                    <AwardsTable
+                        awards={paginatedAwards}
+                        onToggleVisibility={toggleVisibility}
+                        onViewDetails={handleViewDetails}
+                        onEditDetails={handleEditDetails}
+                        onMoveToTrash={handleMoveToTrash}
+                    />
                 )}
 
                 <div className="flex items-center justify-center border-t border-border py-3">

@@ -22,6 +22,19 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use(async (config) => {
   const requestUrl = String(config.url || "");
 
+  const isFormDataRequest = typeof FormData !== "undefined" && config.data instanceof FormData;
+
+  if (isFormDataRequest && config.headers) {
+    if (config.headers instanceof Headers) {
+      config.headers.delete("Content-Type");
+    } else if (typeof (config.headers as { delete?: (name: string) => void }).delete === "function") {
+      (config.headers as { delete: (name: string) => void }).delete("Content-Type");
+    } else {
+      delete (config.headers as Record<string, unknown>)["Content-Type"];
+      delete (config.headers as Record<string, unknown>)["content-type"];
+    }
+  }
+
   if (
     requestUrl === API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION ||
     requestUrl.endsWith("/api/v1/customer/client/get-current-organization/")
