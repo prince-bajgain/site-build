@@ -58,9 +58,10 @@ export default function FacilitiesTable({
                             {member.name}
                         </TableCell>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
-                            <span className="line-clamp-2 block text-balance">
-                                {member.description}
-                            </span>
+                            <div
+                                className="line-clamp-2 block text-balance"
+                                dangerouslySetInnerHTML={{ __html: member.description ?? "" }}
+                            />
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
