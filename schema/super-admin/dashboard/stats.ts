@@ -1,13 +1,19 @@
 import { z } from "zod";
 
+const StatItemSchema = z.object({
+  today: z.number(),
+  yesterday: z.number(),
+  change_pct: z.number(),
+});
+
 export const DashboardStatsSchema = z.object({
   status: z.string(),
   message: z.string(),
   data: z.object({
-    total_users: z.number(),
-    active_users: z.number(),
-    expired_users: z.number(),
-    total_revenue: z.number(),
+    total_users: StatItemSchema,
+    active_users: StatItemSchema,
+    expired_users: StatItemSchema,
+    total_revenue: StatItemSchema,
   }),
 });
 
