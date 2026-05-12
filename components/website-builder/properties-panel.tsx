@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
@@ -53,6 +53,7 @@ export default function PropertiesPanel({
   const [isContactDirty, setIsContactDirty] = useState(false);
   const [isContactLoading, setIsContactLoading] = useState(false);
   const [isContactSaving, setIsContactSaving] = useState(false);
+  const [isContactSaveHandlerReady, setIsContactSaveHandlerReady] = useState(false);
   const contactSaveHandlerRef = useRef<null | (() => Promise<void>)>(null);
   const {
     title,
@@ -114,6 +115,12 @@ export default function PropertiesPanel({
     isDirty: isCommonDirty,
     save: saveCommonHeader,
   } = useCommonHeader(isCommonHeader ? pageType : null);
+
+  useEffect(() => {
+    if (selectedSection?.type !== 'contact') {
+      setIsContactSaveHandlerReady(false);
+    }
+  }, [selectedSection?.type]);
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -253,7 +260,7 @@ export default function PropertiesPanel({
             isContactDirty ? (
               <button
                 className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-                disabled={isContactSaving || isContactLoading || !contactSaveHandlerRef.current}
+                  disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
                 onClick={() => void contactSaveHandlerRef.current?.()}
               >
                 {isContactSaving ? (
@@ -329,6 +336,7 @@ export default function PropertiesPanel({
           onDirtyChange={setIsContactDirty}
           onRegisterSave={(save) => {
             contactSaveHandlerRef.current = save;
+            setIsContactSaveHandlerReady(true);
           }}
           onSavingChange={setIsContactSaving}
           onLoadingChange={setIsContactLoading}
