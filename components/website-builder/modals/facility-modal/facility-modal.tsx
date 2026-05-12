@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label"
 import { SunEditorRichTextEditor } from "@/components/common/text-editor/sun-editor-rich-text"
 
 type FacilityFormValues = {
-    facility_name: string
+    name: string
     description: string
 }
 
@@ -47,7 +47,7 @@ export default function FacilityAddModal({
             setName("")
             setDescription("")
         } else if (mode === "view" || mode === "edit") {
-            setName(value?.facility_name || "")
+            setName(value?.name || "")
             setDescription(value?.description || "")
         }
     }, [open, mode, value])
@@ -62,12 +62,12 @@ export default function FacilityAddModal({
 
         if (mode === "add") {
             onAdd?.({
-                facility_name: nextFacilityName,
+                name: nextFacilityName,
                 description: nextDescription,
             })
         } else if (mode === "edit" && value?.id) {
             onUpdate?.(value.id, {
-                facility_name: nextFacilityName,
+                name: nextFacilityName,
                 description: nextDescription,
             })
         }

@@ -2,7 +2,7 @@
 
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import TableActionDropdown from "@/components/common/table-action-dropdown"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Switch } from "@/components/ui/switch";
 import {
   Table,
@@ -12,15 +12,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { Facility } from "@/lib/website-builder/facility-value";
+import type { Facility } from "@/schema/public/facilities";
 import getGuestInitials from "@/utils/guest-initials"
 
 type FacilitiesTableProps = {
   values: Facility[];
-  onToggleVisibility: (id: string) => void;
-  onViewDetails?: (id: string) => void;
-  onEditDetails?: (id: string) => void;
-  onMoveToTrash?: (id: string) => void;
+    onToggleVisibility: (id: number) => void;
+    onViewDetails?: (id: number) => void;
+    onEditDetails?: (id: number) => void;
+    onMoveToTrash?: (id: number) => void;
 };
 export default function FacilitiesTable({
     values,
@@ -55,7 +55,7 @@ export default function FacilitiesTable({
                 {values.map((member) => (
                     <TableRow key={member.id}>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
-                            {member.Name}
+                            {member.name}
                         </TableCell>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
                             <span className="line-clamp-2 block text-balance">
@@ -65,8 +65,9 @@ export default function FacilitiesTable({
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
+                                    <AvatarImage src={member.image} alt={member.name} />
                                     <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
-                                        {getGuestInitials(member.Name)}
+                                        {getGuestInitials(member.name)}
                                     </AvatarFallback>
                                 </Avatar>
                             </div>
@@ -75,7 +76,7 @@ export default function FacilitiesTable({
                             <div className="flex justify-center">
                                 <Switch
                                     className="scale-110"
-                                    checked={member.visibleOnSite}
+                                    checked={member.is_visible}
                                     onCheckedChange={() => onToggleVisibility(member.id)}
                                 />
                             </div>

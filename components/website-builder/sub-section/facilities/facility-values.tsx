@@ -1,21 +1,50 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { toast } from "sonner"
 
 import Pagination from "@/components/common/pagination"
 import FacilityAddModal from "@/components/website-builder/modals/facility-modal/facility-modal"
 import FacilityTable from "@/components/website-builder/builders/facility-builder/facility-table"
-import { Facility,FACILITY_MEMBERS } from "@/lib/website-builder/facility-value"
+import type { Facility } from "@/schema/public/facilities"
+import { getFacilities } from "@/services/client/website-builder/facilities.api"
 
 type ModalMode = "add" | "view" | "edit"
             
 export default function FacilityValueSection() {
     const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState(FACILITY_MEMBERS)
+    const [values, setValues] = useState<Facility[]>([])
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [, setSelectedValue] = useState<Facility | null>(null)
+    const [selectedValue, setSelectedValue] = useState<Facility | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
     const itemsPerPage = 5
+
+    useEffect(() => {
+        let isMounted = true
+
+        const loadFacilities = async () => {
+            setIsLoading(true)
+            try {
+                const facilities = await getFacilities()
+                if (!isMounted) return
+                setValues(facilities)
+            } catch (error) {
+                console.error("Failed to fetch facilities:", error)
+                toast.error("Failed to load facilities")
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false)
+                }
+            }
+        }
+
+        void loadFacilities()
+
+        return () => {
+            isMounted = false
+        }
+    }, [])
 
     const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
 
@@ -24,11 +53,11 @@ export default function FacilityValueSection() {
         return values.slice(start, start + itemsPerPage)
     }, [values, currentPage])
 
-    const toggleVisibility = (id: string) => {
+    const toggleVisibility = (id: number) => {
         setValues((prev) =>
             prev.map((value) =>
                 value.id === id
-                    ? { ...value, available: !value.visibleOnSite }
+                    ? { ...value, is_visible: !value.is_visible }
                     : value
             )
         )
@@ -40,7 +69,7 @@ export default function FacilityValueSection() {
     //     setModalOpen(true)
     // }
 
-    const handleViewDetails = (id: string) => {
+    const handleViewDetails = (id: number) => {
         const value = values.find((a) => a.id === id)
         if (value) {
             setSelectedValue(value)
@@ -49,7 +78,7 @@ export default function FacilityValueSection() {
         }
     }
 
-    const handleEditDetails = (id: string) => {
+    const handleEditDetails = (id: number) => {
         const value = values.find((a) => a.id === id)
         if (value) {
             setSelectedValue(value)
@@ -58,24 +87,39 @@ export default function FacilityValueSection() {
         }
     }
 
-    const handleAddValue = (newvalues: { facility_name: string; description: string, }) => {
-        const newValue: Facility= {
-            id: String(values.length + 1),
-            Name: newvalues.facility_name,
+    const handleAddValue = (newvalues: { name: string; description: string }) => {
+        const maxId = values.reduce((prev, value) => Math.max(prev, value.id), 0)
+        const isoDate = new Date().toISOString()
+
+        const newValue: Facility = {
+            id: maxId + 1,
+            name: newvalues.name,
             description: newvalues.description,
-            visibleOnSite: true,
+            image: "",
+            is_visible: true,
+            created_at: isoDate,
+            updated_at: isoDate,
         }
         setValues((prev) => [...prev, newValue])
     }
 
 
-    const handleUpdatevalue = (id: string, values: { facility_name: string; description: string, }) => {
+    const handleUpdatevalue = (id: string, values: { name: string; description: string }) => {
+        const numericId = Number(id)
         setValues((prev) =>
             prev.map((value) =>
-                value.id === id
-                    ? { ...value, Name: values.facility_name, description: values.description }
+                value.id === numericId
+                    ? { ...value, name: values.name, description: values.description }
                     : value
             )
+        )
+    }
+
+    if (isLoading) {
+        return (
+            <div className="mx-4 my-4 rounded-sm border border-border bg-background p-6 text-center text-sm text-muted-foreground">
+                Loading facilities...
+            </div>
         )
     }
 
@@ -102,6 +146,7 @@ export default function FacilityValueSection() {
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
+                value={selectedValue ? { id: String(selectedValue.id), name: selectedValue.name, description: selectedValue.description } : undefined}
                 onAdd={handleAddValue}
                 onUpdate={handleUpdatevalue}
             />
