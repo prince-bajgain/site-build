@@ -10,6 +10,7 @@ import { useAboutSection } from '@/hooks/client/website-builder/use-about-sectio
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
 import CommonHeaderSection from './common/common-header';
+import { useCommonHeader } from '@/hooks/client/website-builder/use-common-header';
 import ContactSection from './common/contact-us';
 import AboutSection from './sub-section/home/about-us';
 import RoomSuitesSection from './sub-section/home/room-suites';
@@ -99,6 +100,17 @@ export default function PropertiesPanel({
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
+  const isCommonHeader = selectedSection.type === 'header' && pageType !== PAGE_TYPES.home;
+
+  const {
+    imagePreviewUrl: commonImagePreviewUrl,
+    setFile: setCommonImageFile,
+    clearFile: clearCommonImageFile,
+    isLoading: isCommonLoading,
+    isSaving: isCommonSaving,
+    isDirty: isCommonDirty,
+    save: saveCommonHeader,
+  } = useCommonHeader(isCommonHeader ? pageType : null);
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -200,6 +212,23 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
+        ) : isCommonHeader ? (
+          isCommonDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isCommonSaving || isCommonLoading}
+              onClick={() => void saveCommonHeader()}
+            >
+              {isCommonSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
         ) : selectedSection.type === 'about' && pageType === PAGE_TYPES.home ? (
           isAboutDirty ? (
             <button
@@ -234,7 +263,12 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'header' && pageType != PAGE_TYPES.home && (
-        <CommonHeaderSection pageType={pageType} />
+        <CommonHeaderSection
+          imagePreviewUrl={commonImagePreviewUrl}
+          onImageChange={setCommonImageFile}
+          onImageClear={clearCommonImageFile}
+          isLoading={isCommonLoading}
+        />
       )}
 
       {selectedSection.type === 'hero' && (
