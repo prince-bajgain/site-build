@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
@@ -51,6 +51,10 @@ export default function PropertiesPanel({
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [isContactDirty, setIsContactDirty] = useState(false);
+  const [isContactLoading, setIsContactLoading] = useState(false);
+  const [isContactSaving, setIsContactSaving] = useState(false);
+  const contactSaveHandlerRef = useRef<null | (() => Promise<void>)>(null);
   const {
     title,
     setTitle,
@@ -246,6 +250,23 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
+          ) : selectedSection.type === 'contact' ? (
+            isContactDirty ? (
+              <button
+                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+                disabled={isContactSaving || isContactLoading || !contactSaveHandlerRef.current}
+                onClick={() => void contactSaveHandlerRef.current?.()}
+              >
+                {isContactSaving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            ) : null
         ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -305,7 +326,14 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'contact' && (
-        <ContactSection />
+        <ContactSection
+          onDirtyChange={setIsContactDirty}
+          onRegisterSave={(save) => {
+            contactSaveHandlerRef.current = save;
+          }}
+          onSavingChange={setIsContactSaving}
+          onLoadingChange={setIsContactLoading}
+        />
       )}
 
       {selectedSection.type === 'awards' && (
