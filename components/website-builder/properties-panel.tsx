@@ -9,11 +9,9 @@ import { useAboutSection } from '@/hooks/client/website-builder/use-about-sectio
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
-import AboutHeaderSection from './sub-section/about/about-header';
+import CommonHeaderSection from './sub-section/rooms/rooms-header';
+import ContactSection from './common/contact-us';
 import AboutSection from './sub-section/home/about-us';
-import AboutContactSection from './sub-section/about/about-contact';
-import ContactSection from './sub-section/home/contact-us';
-import FacilitiesSection from './sub-section/home/facilties';
 import RoomSuitesSection from './sub-section/home/room-suites';
 import AwardsRecognitionSection from './sub-section/home/awards-recognition';
 import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
@@ -25,27 +23,14 @@ import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
 import LeadershipAddModal from './modals/about-modal/leadership-add';
-import RoomHeaderSection from './sub-section/rooms/rooms-header';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
-import RoomsContactSection from './sub-section/rooms/rooms-contact';
-import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
-import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
-import FacilityHeaderSection from './sub-section/facilities/facility-header';
-import FacilityValueSection from './sub-section/facilities/facility-values';
-import FacilityAddModal from './modals/facility-modal/facility-modal';
-import FacilityContactSection from './sub-section/facilities/facility-contact';
-import GalleryHeaderSection from './sub-section/gallery/gallery-header';
-import GalleryContactSection from './sub-section/gallery/gallery-contact';
+import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
-import PolicyHeaderSection from './sub-section/privacy-policy/policy-header';
-import PrivacyContactSection from './sub-section/privacy-policy/privacy-contact';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
-import TermsHeaderSection from './sub-section/terms-conditions/terms-header';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
-import TermsContactSection from './sub-section/terms-conditions/terms-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -61,9 +46,9 @@ export default function PropertiesPanel({
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
+  const [openFacilitiesSignal, setOpenFacilitiesSignal] = useState(0);
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
-  const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
   const {
     title,
@@ -160,7 +145,7 @@ export default function PropertiesPanel({
           </button>
         ) : isFacilitiesSection ? (
           <button
-            onClick={() => setIsFacilityModalOpen(true)}
+            onClick={() => setOpenFacilitiesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -248,28 +233,8 @@ export default function PropertiesPanel({
         />
       )}
 
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.rooms && (
-        <RoomHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.restaurantMenu && (
-        <RestroHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.facilities && (
-        <FacilityHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.gallery && (
-        <GalleryHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PolicyHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsHeaderSection />
+      {selectedSection.type === 'header' && pageType != PAGE_TYPES.home && (
+        <CommonHeaderSection pageType={pageType} />
       )}
 
       {selectedSection.type === 'hero' && (
@@ -293,12 +258,8 @@ export default function PropertiesPanel({
         />
       )}
 
-      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.home && (
-        <FacilitiesSection />
-      )}
-
-      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.facilities && (
-        <FacilityValueSection />
+      {selectedSection.type === 'facilities' && (
+        <FacilityValueSection openAddModalSignal={openFacilitiesSignal} />
       )}
 
       {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home && (
@@ -309,32 +270,8 @@ export default function PropertiesPanel({
         <RoomyRoomsSection />
       )}
 
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.home && (
+      {selectedSection.type === 'contact' && (
         <ContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.about && (
-        <AboutContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.rooms && (
-        <RoomsContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.restaurantMenu && (
-        <RestroContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.facilities && (
-        <FacilityContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.gallery && (
-        <GalleryContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsContactSection />
       )}
 
       {selectedSection.type === 'awards' && (
@@ -358,10 +295,6 @@ export default function PropertiesPanel({
         open={isBenefitModalOpen}
         onOpenChange={setIsBenefitModalOpen}
       />
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.about && (
-        <AboutHeaderSection />
-      )}
 
       {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (
         <AboutStorySection />
@@ -387,10 +320,6 @@ export default function PropertiesPanel({
         <TermsValueSection />
       )}
 
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PrivacyContactSection />
-      )}
-
       {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
         <GalleryValueSection />
       )}
@@ -412,11 +341,6 @@ export default function PropertiesPanel({
       <MenuAddModal
         open={isRestroMenuModalOpen}
         onOpenChange={setIsRestroMenuModalOpen}
-      />
-
-      <FacilityAddModal
-        open={isFacilityModalOpen}
-        onOpenChange={setIsFacilityModalOpen}
       />
 
       <GalleryAddModal
