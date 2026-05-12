@@ -22,6 +22,8 @@ type AwardsRecognitionSectionProps = {
     openAddModalSignal?: number
 }
 
+let cachedAwards: Award[] | null = null
+
 const mapAward = (item: AwardApiItem): Award => ({
     id: String(item.id),
     title: item.title,
@@ -32,22 +34,37 @@ const mapAward = (item: AwardApiItem): Award => ({
 
 export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsRecognitionSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
-    const [awards, setAwards] = useState<Award[]>(INITIAL_AWARDS)
+    const [awards, setAwards] = useState<Award[]>(() => cachedAwards ?? INITIAL_AWARDS)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedAward, setSelectedAward] = useState<Award | null>(null)
-    const [isLoading, setIsLoading] = useState(true)
+    const [isLoading, setIsLoading] = useState(() => cachedAwards === null)
     const [isSaving, setIsSaving] = useState(false)
     const previousOpenAddModalSignal = useRef<number | undefined>(undefined)
     const itemsPerPage = 5
 
     const totalPages = Math.max(1, Math.ceil(awards.length / itemsPerPage))
 
+    const updateAwards = useCallback((updater: (previous: Award[]) => Award[]) => {
+        setAwards((previous) => {
+            const nextAwards = updater(previous)
+            cachedAwards = nextAwards
+            return nextAwards
+        })
+    }, [])
+
     const loadAwards = useCallback(async () => {
+        if (cachedAwards) {
+            setAwards([...cachedAwards])
+            setIsLoading(false)
+            return
+        }
+
         setIsLoading(true)
         try {
             const data = await getAwardsRecognition()
             const mappedAwards = data.map(mapAward)
+            cachedAwards = mappedAwards
             setAwards(mappedAwards)
             setCurrentPage((page) => Math.min(page, Math.max(1, Math.ceil(mappedAwards.length / itemsPerPage))))
         } catch (error) {
@@ -86,8 +103,8 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
 
         const nextVisible = !award.visibleOnSite
 
-        setAwards((prev) =>
-            prev.map((item) =>
+        updateAwards((previous) =>
+            previous.map((item) =>
                 item.id === id
                     ? { ...item, visibleOnSite: nextVisible }
                     : item
@@ -101,8 +118,8 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
             toast.success("Award visibility updated")
         } catch (error) {
             console.error("Failed to update award visibility:", error)
-            setAwards((prev) =>
-                prev.map((item) =>
+            updateAwards((previous) =>
+                previous.map((item) =>
                     item.id === id
                         ? { ...item, visibleOnSite: award.visibleOnSite }
                         : item
@@ -145,7 +162,7 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
                 image: values.image,
                 is_visible: true,
             })
-            setAwards((prev) => [...prev, mapAward(created)])
+            updateAwards((previous) => [...previous, mapAward(created)])
             toast.success("Award created successfully")
         } catch (error) {
             console.error("Failed to create award:", error)
@@ -164,8 +181,8 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
                 description: values.description,
                 image: values.image,
             })
-            setAwards((prev) =>
-                prev.map((award) =>
+            updateAwards((previous) =>
+                previous.map((award) =>
                     award.id === id
                         ? mapAward(updated)
                         : award
@@ -184,7 +201,7 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
     const handleMoveToTrash = async (id: string) => {
         try {
             await deleteAwardRecognition(id)
-            setAwards((prev) => prev.filter((award) => award.id !== id))
+            updateAwards((previous) => previous.filter((award) => award.id !== id))
             toast.success("Award deleted successfully")
         } catch (error) {
             console.error("Failed to delete award:", error)

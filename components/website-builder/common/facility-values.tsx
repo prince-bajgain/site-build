@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import Pagination from "@/components/common/pagination"
@@ -20,20 +20,36 @@ type ModalMode = "add" | "view" | "edit"
 interface FacilityValueSectionProps {
     openAddModalSignal?: number
 }
-            
+
+let cachedFacilities: Facility[] | null = null
+
 export default function FacilityValueSection({
     openAddModalSignal,
 }: FacilityValueSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState<Facility[]>([])
+    const [values, setValues] = useState<Facility[]>(() => cachedFacilities ?? [])
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedValue, setSelectedValue] = useState<Facility | null>(null)
-    const [isLoading, setIsLoading] = useState(true)
+    const [isLoading, setIsLoading] = useState(() => cachedFacilities === null)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
     const itemsPerPage = 5
 
+    const updateFacilities = useCallback((updater: (previous: Facility[]) => Facility[]) => {
+        setValues((previous) => {
+            const nextFacilities = updater(previous)
+            cachedFacilities = nextFacilities
+            return nextFacilities
+        })
+    }, [])
+
     useEffect(() => {
+        if (cachedFacilities) {
+            setValues([...cachedFacilities])
+            setIsLoading(false)
+            return
+        }
+
         let isMounted = true
 
         const loadFacilities = async () => {
@@ -41,6 +57,8 @@ export default function FacilityValueSection({
             try {
                 const facilities = await getFacilities()
                 if (!isMounted) return
+
+                cachedFacilities = facilities
                 setValues(facilities)
             } catch (error) {
                 console.error("Failed to fetch facilities:", error)
@@ -86,21 +104,21 @@ export default function FacilityValueSection({
 
         const nextIsVisible = !current.is_visible
 
-        setValues((prev) =>
-            prev.map((value) =>
+        updateFacilities((previous) =>
+            previous.map((value) =>
                 value.id === id ? { ...value, is_visible: nextIsVisible } : value,
             ),
         )
 
         try {
             const updated = await updateFacility(id, { is_visible: nextIsVisible })
-            setValues((prev) =>
-                prev.map((value) => (value.id === id ? updated : value)),
+            updateFacilities((previous) =>
+                previous.map((value) => (value.id === id ? updated : value)),
             )
         } catch (error) {
             console.error("Failed to update visibility:", error)
-            setValues((prev) =>
-                prev.map((value) =>
+            updateFacilities((previous) =>
+                previous.map((value) =>
                     value.id === id ? { ...value, is_visible: current.is_visible } : value,
                 ),
             )
@@ -137,15 +155,16 @@ export default function FacilityValueSection({
     }
 
     const handleMoveToTrash = async (id: number) => {
-        const previous = values
-        setValues((prev) => prev.filter((value) => value.id !== id))
+        const previousValues = values
+        updateFacilities((currentValues) => currentValues.filter((value) => value.id !== id))
 
         try {
             await deleteFacility(id)
             toast.success("Facility moved to trash")
         } catch (error) {
             console.error("Failed to delete facility:", error)
-            setValues(previous)
+            cachedFacilities = previousValues
+            setValues(previousValues)
             toast.error("Failed to delete facility")
         }
     }
@@ -163,7 +182,7 @@ export default function FacilityValueSection({
                 image: newvalues.image,
                 is_visible: true,
             })
-            setValues((prev) => [created, ...prev])
+            updateFacilities((previous) => [created, ...previous])
             toast.success("Facility created successfully")
         } catch (error) {
             console.error("Failed to create facility:", error)
@@ -181,8 +200,8 @@ export default function FacilityValueSection({
                 image: values.image,
             })
 
-            setValues((prev) =>
-                prev.map((value) =>
+            updateFacilities((previous) =>
+                previous.map((value) =>
                     value.id === numericId ? updated : value,
                 ),
             )
@@ -204,7 +223,7 @@ export default function FacilityValueSection({
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <FacilityTable  
+                <FacilityTable
                     values={paginatedValues}
                     onToggleVisibility={toggleVisibility}
                     onViewDetails={handleViewDetails}

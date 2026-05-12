@@ -1,6 +1,21 @@
 import React, { useCallback, useEffect, useState } from "react";
 import apiClient from "@/services/axios-api-client";
 
+type ContactForm = {
+  phone_number1: string;
+  phone_number2: string;
+  email1: string;
+  email2: string;
+  address1: string;
+  address2: string;
+  facebook_link: string;
+  insta_link: string;
+  tiktok_link: string;
+  whatsapp_link: string;
+};
+
+let cachedContactForm: ContactForm | null = null;
+
 type ContactSectionProps = {
   onDirtyChange?: (dirty: boolean) => void;
   onRegisterSave?: (save: () => Promise<void>) => void;
@@ -14,20 +29,7 @@ export default function ContactSection({
   onSavingChange,
   onLoadingChange,
 }: ContactSectionProps){
-    type Form = {
-      phone_number1: string;
-      phone_number2: string;
-      email1: string;
-      email2: string;
-      address1: string;
-      address2: string;
-      facebook_link: string;
-      insta_link: string;
-      tiktok_link: string;
-      whatsapp_link: string;
-    };
-
-    const emptyForm: Form = {
+    const emptyForm: ContactForm = {
       phone_number1: "",
       phone_number2: "",
       email1: "",
@@ -40,21 +42,32 @@ export default function ContactSection({
       whatsapp_link: "",
     };
 
-    const [loading, setLoading] = useState(false);
-    const [saving, setSaving] = useState(false);
+    const [loading, setLoading] = useState(() => cachedContactForm === null);
+    const [, setSaving] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
-    const [form, setForm] = useState<Form>(emptyForm);
-    const [initialForm, setInitialForm] = useState<Form>(emptyForm);
+    const [form, setForm] = useState<ContactForm>(() => cachedContactForm ?? emptyForm);
+    const [initialForm, setInitialForm] = useState<ContactForm>(() => cachedContactForm ?? emptyForm);
     const [dirty, setDirty] = useState(false);
 
     const fetchData = useCallback(async ()=>{
+      if (cachedContactForm) {
+        setForm(cachedContactForm);
+        setInitialForm(cachedContactForm);
+        setDirty(false);
+        onDirtyChange?.(false);
+        setMessage(null);
+        setLoading(false);
+        onLoadingChange?.(false);
+        return;
+      }
+
       setLoading(true);
       onLoadingChange?.(true);
       setMessage(null);
       try{
         const res = await apiClient.get('/api/v1/contact/contact-info/get/');
         const data = res?.data?.data || {};
-        const populated: Form = {
+        const populated: ContactForm = {
           phone_number1: data.phone_number1 ?? "",
           phone_number2: data.phone_number2 ?? "",
           email1: data.email1 ?? "",
@@ -66,6 +79,7 @@ export default function ContactSection({
           tiktok_link: data.tiktok_link ?? "",
           whatsapp_link: data.whatsapp_link ?? "",
         };
+        cachedContactForm = populated;
         setForm(populated);
         setInitialForm(populated);
         setDirty(false);
@@ -80,8 +94,8 @@ export default function ContactSection({
 
     useEffect(()=>{ fetchData(); },[fetchData]);
 
-    const handleChange = (key: keyof Form, value: string)=>{
-      const next = { ...form, [key]: value } as Form;
+    const handleChange = (key: keyof ContactForm, value: string)=>{
+      const next = { ...form, [key]: value } as ContactForm;
       setForm(next);
       const nextDirty = JSON.stringify(next) !== JSON.stringify(initialForm);
       setDirty(nextDirty);
