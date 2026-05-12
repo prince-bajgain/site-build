@@ -46,7 +46,7 @@ const YourStay = () => {
 
   // Errors
   const [step1Errors, setStep1Errors] = useState<Step1Errors>({});
-  const [step2Errors, setStep2Errors] = useState<Step2Errors>({});
+  const [, setStep2Errors] = useState<Step2Errors>({});
 
   const today = new Date().toISOString().split("T")[0];
   const { mutate } = useCreateBooking();

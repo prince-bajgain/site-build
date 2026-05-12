@@ -47,7 +47,7 @@ export default function ContactSection({
     const [message, setMessage] = useState<string | null>(null);
     const [form, setForm] = useState<ContactForm>(() => cachedContactForm ?? emptyForm);
     const [initialForm, setInitialForm] = useState<ContactForm>(() => cachedContactForm ?? emptyForm);
-    const [dirty, setDirty] = useState(false);
+    const [, setDirty] = useState(false);
 
     const fetchData = useCallback(async ()=>{
       if (cachedContactForm) {

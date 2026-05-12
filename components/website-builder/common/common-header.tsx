@@ -15,7 +15,6 @@ type CommonHeaderSectionProps = {
 export default function CommonHeaderSection({
   imagePreviewUrl,
   onImageChange,
-  onImageClear,
   isLoading = false,
 }: CommonHeaderSectionProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);

@@ -38,12 +38,12 @@ export type CreateAwardRecognitionPayload = {
 };
 
 export const getAwardsRecognition = async () => {
-  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.GET_AWARDS_RECOGNITION);
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.AWARDS_RECOGNITION_BASE);
   return parseAwardsListResponse(response.data);
 };
 
 export const getAwardRecognitionById = async (id: number | string) => {
-  const response = await apiClient.get(`${API_ENDPOINTS.WEBSITE_BUILDER.GET_AWARD_RECOGNITION}${id}/`);
+  const response = await apiClient.get(`${API_ENDPOINTS.WEBSITE_BUILDER.AWARDS_RECOGNITION_BASE}${id}/`);
   return parseAwardResponse(response.data);
 };
 
@@ -83,7 +83,7 @@ export const updateAwardRecognition = async (
   await appendCompressedImage(formData, "image", payload.image);
 
   const response = await apiClient.patch(
-    `${API_ENDPOINTS.WEBSITE_BUILDER.UPDATE_AWARD_RECOGNITION}${id}/`,
+    `${API_ENDPOINTS.WEBSITE_BUILDER.AWARDS_RECOGNITION_BASE}${id}/`,
     formData,
     {
       headers: {
@@ -96,5 +96,5 @@ export const updateAwardRecognition = async (
 };
 
 export const deleteAwardRecognition = async (id: number | string) => {
-  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.DELETE_AWARD_RECOGNITION}${id}/`);
+  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.AWARDS_RECOGNITION_BASE}${id}/`);
 };
