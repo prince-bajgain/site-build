@@ -28,6 +28,11 @@ export const API_ENDPOINTS = {
     FACILITIES_BASE: `/api/v1/facilities/facilities/`,
     GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
     UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
+    GET_AWARDS_RECOGNITION: `/api/v1/home-page/awards-and-recognition/`,
+    AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,
+    GET_AWARD_RECOGNITION: `/api/v1/home-page/awards-and-recognition/`,
+    UPDATE_AWARD_RECOGNITION: `/api/v1/home-page/awards-and-recognition/`,
+    DELETE_AWARD_RECOGNITION: `/api/v1/home-page/awards-and-recognition/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

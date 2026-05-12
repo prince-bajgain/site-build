@@ -28,7 +28,8 @@ interface AwardAddModalProps {
 	mode?: ModalMode
 	award?: AwardFormValues & { id: string }
 	onAdd?: (values: AwardFormValues) => void
-	onUpdate?: (id: string, values: AwardFormValues) => void
+	onUpdate?: (id: string, values: AwardFormValues) => void | Promise<void>
+	isSaving?: boolean
 }
 
 export default function AwardAddModal({
@@ -38,6 +39,7 @@ export default function AwardAddModal({
 	award,
 	onAdd,
 	onUpdate,
+	isSaving = false,
 }: AwardAddModalProps) {
 	const [title, setTitle] = useState("")
 	const [description, setDescription] = useState("")
@@ -52,7 +54,7 @@ export default function AwardAddModal({
 		}
 	}, [open, mode, award])
 
-	const handleSubmit = () => {
+	const handleSubmit = async () => {
 		const nextTitle = title.trim()
 		const nextDescription = description.trim()
 
@@ -61,12 +63,12 @@ export default function AwardAddModal({
 		}
 
 		if (mode === "add") {
-			onAdd?.({
+			await onAdd?.({
 				title: nextTitle,
 				description: nextDescription,
 			})
 		} else if (mode === "edit" && award?.id) {
-			onUpdate?.(award.id, {
+			await onUpdate?.(award.id, {
 				title: nextTitle,
 				description: nextDescription,
 			})
@@ -146,9 +148,9 @@ export default function AwardAddModal({
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
-							disabled={!title.trim() || !description.trim()}
+							disabled={!title.trim() || !description.trim() || isSaving}
 						>
-							{mode === "add" ? "Add Award" : "Update Award"}
+							{isSaving ? "Saving..." : mode === "add" ? "Add Award" : "Update Award"}
 						</Button>
 					)}
 				</div>

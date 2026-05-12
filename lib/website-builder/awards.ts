@@ -3,6 +3,7 @@ export type Award = {
     title: string
     description: string
     visibleOnSite: boolean
+    image?: string | null
 }
 
 export const INITIAL_AWARDS: Award[] = [
