@@ -29,6 +29,7 @@ export const API_ENDPOINTS = {
     GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
     UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
     AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,
+    GUEST_TESTIMONIAL_BASE: `/api/v1/home-page/testemonail/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

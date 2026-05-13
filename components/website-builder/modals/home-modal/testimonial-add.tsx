@@ -18,6 +18,13 @@ import { Label } from "@/components/ui/label"
 type TestimonialFormValues = {
 	guestName: string
 	testimonial: string
+	guestPhoto?: File | null
+}
+
+type TestimonialModalValue = {
+	id: string
+	guestName: string
+	testimonial: string
 	guestPhoto?: string
 }
 
@@ -27,9 +34,10 @@ interface TestimonialAddModalProps {
 	open: boolean
 	onOpenChange: (open: boolean) => void
 	mode?: ModalMode
-	testimonial?: TestimonialFormValues & { id: string }
-	onAdd?: (values: TestimonialFormValues) => void
-	onUpdate?: (id: string, values: TestimonialFormValues) => void
+	testimonial?: TestimonialModalValue
+	onAdd?: (values: TestimonialFormValues) => Promise<void> | void
+	onUpdate?: (id: string, values: TestimonialFormValues) => Promise<void> | void
+	isSaving?: boolean
 }
 
 export default function TestimonialAddModal({
@@ -39,24 +47,28 @@ export default function TestimonialAddModal({
 	testimonial,
 	onAdd,
 	onUpdate,
+	isSaving = false,
 }: TestimonialAddModalProps) {
 	const [guestName, setGuestName] = useState("")
 	const [testimonialText, setTestimonialText] = useState("")
-	const [guestPhoto, setGuestPhoto] = useState<string | undefined>(undefined)
+	const [guestPhoto, setGuestPhoto] = useState<File | null>(null)
+	const [guestPhotoPreview, setGuestPhotoPreview] = useState<string | undefined>(undefined)
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	useEffect(() => {
 		if (!open) {
 			setGuestName("")
 			setTestimonialText("")
-			setGuestPhoto(undefined)
+			setGuestPhoto(null)
+			setGuestPhotoPreview(undefined)
 			return
 		}
 
 		if (mode === "view" || mode === "edit") {
 			setGuestName(testimonial?.guestName || "")
 			setTestimonialText(testimonial?.testimonial || "")
-			setGuestPhoto(testimonial?.guestPhoto)
+			setGuestPhoto(null)
+			setGuestPhotoPreview(testimonial?.guestPhoto)
 		}
 	}, [open, mode, testimonial])
 
@@ -64,11 +76,13 @@ export default function TestimonialAddModal({
 		const file = e.target.files?.[0]
 		if (!file) return
 
+		setGuestPhoto(file)
+
 		const reader = new FileReader()
 		reader.onload = (event) => {
 			const result = event.target?.result
 			if (typeof result === "string") {
-				setGuestPhoto(result)
+				setGuestPhotoPreview(result)
 			}
 		}
 		reader.readAsDataURL(file)
@@ -78,7 +92,7 @@ export default function TestimonialAddModal({
 		}
 	}
 
-	const handleSubmit = () => {
+	const handleSubmit = async () => {
 		const nextGuestName = guestName.trim()
 		const nextTestimonial = testimonialText.trim()
 
@@ -93,9 +107,9 @@ export default function TestimonialAddModal({
 		}
 
 		if (mode === "add") {
-			onAdd?.(values)
+			await onAdd?.(values)
 		} else if (mode === "edit" && testimonial?.id) {
-			onUpdate?.(testimonial.id, values)
+			await onUpdate?.(testimonial.id, values)
 		}
 
 		onOpenChange(false)
@@ -180,17 +194,20 @@ export default function TestimonialAddModal({
 							disabled={isReadOnly}
 						/>
 
-						{guestPhoto ? (
+						{guestPhotoPreview ? (
 							<div className="relative overflow-hidden rounded-md border border-border">
 								<img
-									src={guestPhoto}
+									src={guestPhotoPreview}
 									alt="Guest photo"
 									className="h-32 w-full object-cover"
 								/>
 								{!isReadOnly && (
 									<button
 										type="button"
-										onClick={() => setGuestPhoto(undefined)}
+										onClick={() => {
+											setGuestPhoto(null)
+											setGuestPhotoPreview(undefined)
+										}}
 										className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
 										aria-label="Remove photo"
 									>
@@ -227,10 +244,12 @@ export default function TestimonialAddModal({
 						<Button
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
-							onClick={handleSubmit}
-							disabled={!guestName.trim() || !testimonialText.trim()}
+							onClick={() => {
+								void handleSubmit()
+							}}
+							disabled={!guestName.trim() || !testimonialText.trim() || isSaving}
 						>
-							{submitLabel}
+							{isSaving ? "Saving..." : submitLabel}
 						</Button>
 					)}
 				</div>

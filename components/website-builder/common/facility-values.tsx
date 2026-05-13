@@ -115,6 +115,7 @@ export default function FacilityValueSection({
             updateFacilities((previous) =>
                 previous.map((value) => (value.id === id ? updated : value)),
             )
+            toast.success("Facility visibility updated")
         } catch (error) {
             console.error("Failed to update visibility:", error)
             updateFacilities((previous) =>
