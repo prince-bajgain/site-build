@@ -55,7 +55,9 @@ export default function BenefitsTable({
                             {benefit.title}
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
-                            {benefit.description}
+                            <span
+                                dangerouslySetInnerHTML={{ __html: benefit.description }}
+                            />
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">

@@ -27,8 +27,9 @@ interface BenefitAddModalProps {
 	onOpenChange: (open: boolean) => void
 	mode?: ModalMode
 	benefit?: BenefitFormValues & { id: string }
-	onAdd?: (values: BenefitFormValues) => void
-	onUpdate?: (id: string, values: BenefitFormValues) => void
+	onAdd?: (values: BenefitFormValues) => Promise<void> | void
+	onUpdate?: (id: string, values: BenefitFormValues) => Promise<void> | void
+	isSaving?: boolean
 }
 
 export default function BenefitAddModal({
@@ -38,6 +39,7 @@ export default function BenefitAddModal({
 	benefit,
 	onAdd,
 	onUpdate,
+	isSaving = false,
 }: BenefitAddModalProps) {
 	const [title, setTitle] = useState("")
 	const [description, setDescription] = useState("")
@@ -52,7 +54,7 @@ export default function BenefitAddModal({
 		}
 	}, [open, mode, benefit])
 
-	const handleSubmit = () => {
+	const handleSubmit = async () => {
 		const nextTitle = title.trim()
 		const nextDescription = description.trim()
 
@@ -61,12 +63,12 @@ export default function BenefitAddModal({
 		}
 
 		if (mode === "add") {
-			onAdd?.({
+			await onAdd?.({
 				title: nextTitle,
 				description: nextDescription,
 			})
 		} else if (mode === "edit" && benefit?.id) {
-			onUpdate?.(benefit.id, {
+			await onUpdate?.(benefit.id, {
 				title: nextTitle,
 				description: nextDescription,
 			})
@@ -145,10 +147,12 @@ export default function BenefitAddModal({
 						<Button
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
-							onClick={handleSubmit}
-							disabled={!title.trim() || !description.trim()}
+							onClick={() => {
+								void handleSubmit()
+							}}
+							disabled={!title.trim() || !description.trim() || isSaving}
 						>
-							{mode === "add" ? "Add Benefit" : "Update Benefit"}
+							{isSaving ? "Saving..." : mode === "add" ? "Add Benefit" : "Update Benefit"}
 						</Button>
 					)}
 				</div>
