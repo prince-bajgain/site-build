@@ -5,8 +5,7 @@ export interface VerifyRegistrationResponse {
   data?: {
     id: number;
     username: string;
-    first_name: string;
-    last_name: string;
+    full_name: string;
     address: string | null;
     email: string;
     profile_pic: string | null;

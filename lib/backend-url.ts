@@ -1,7 +1,7 @@
-import API_ENDPOINTS from "@/services/api.config";
-import { getBackendDomain } from "@/services/token-storage";
 import { UserRole } from "@/types/auth/roles";
+import API_ENDPOINTS from "@/services/api.config";
 import type { User } from "@/types/auth/user.types";
+import { getBackendDomain } from "@/services/token-storage";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
@@ -71,14 +71,21 @@ const getFrontendOrigin = () => {
   return process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 };
 
-const extractDomainCandidate = (payload: any, frontendHostname: string): string | null => {
+const extractDomainCandidate = (
+  payload: any,
+  frontendHostname: string,
+): string | null => {
   const data = payload?.data ?? payload;
   const organizations = data?.data ?? [];
 
   if (Array.isArray(organizations) && organizations.length > 0) {
     const currentOrg = organizations.find((org: any) => {
       const orgDomain = String(org?.frontend_domain ?? "");
-      const cleaned = orgDomain.replace(/^https?:\/\//, "").split("/")[0]?.split(":")[0] || "";
+      const cleaned =
+        orgDomain
+          .replace(/^https?:\/\//, "")
+          .split("/")[0]
+          ?.split(":")[0] || "";
       return cleaned.toLowerCase() === frontendHostname.toLowerCase();
     });
 
@@ -142,9 +149,14 @@ const resolveTenantBackendOrigin = async (
     }
 
     const payload = await response.json();
-    const candidateDomain = extractDomainCandidate(payload, frontendHost.split(":")[0]);
+    const candidateDomain = extractDomainCandidate(
+      payload,
+      frontendHost.split(":")[0],
+    );
     if (!candidateDomain) {
-      throw new Error("Current organization response did not include backend domain");
+      throw new Error(
+        "Current organization response did not include backend domain",
+      );
     }
 
     const resolvedOrigin = normalizeOrigin(candidateDomain, "https:");
@@ -188,7 +200,11 @@ export const getResolvedBackendOrigin = async () => {
     const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
     if (resolvedTenantOrigin) return resolvedTenantOrigin;
 
-    return resolveTenantBackendOrigin(frontendOrigin, frontendHost, defaultOrigin);
+    return resolveTenantBackendOrigin(
+      frontendOrigin,
+      frontendHost,
+      defaultOrigin,
+    );
   }
 
   const storedBackendDomain = getBackendDomain();

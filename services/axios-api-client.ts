@@ -1,15 +1,8 @@
 import axios, { AxiosInstance } from "axios";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
-import { setupAxiosInterceptors } from "@/services/axios-interceptor";
-import { getResolvedBackendOrigin } from "@/lib/backend-url";
 import API_ENDPOINTS from "@/services/api.config";
-import {
-  getAccessToken,
-  getRefreshToken,
-  setAccessToken,
-  setRefreshToken,
-  clearTokens,
-} from "@/services/token-storage";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { getResolvedBackendOrigin } from "@/lib/backend-url";
+import { setupAxiosInterceptors } from "@/services/axios-interceptor";
 
 const apiClient: AxiosInstance = axios.create({
   baseURL: BACKEND_URL,
@@ -36,5 +29,4 @@ apiClient.interceptors.request.use(async (config) => {
 
 setupAxiosInterceptors(apiClient);
 
-export { getAccessToken, getRefreshToken, setAccessToken, setRefreshToken, clearTokens };
 export default apiClient;

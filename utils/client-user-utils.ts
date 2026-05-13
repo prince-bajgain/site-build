@@ -1,50 +1,44 @@
-import type { User } from "@/types/auth/user.types"
+import type { User } from "@/types/auth/user.types";
 
-const normalize = (value: string | null | undefined) => value?.trim() || ""
+const normalize = (value: string | null | undefined) => value?.trim() || "";
 
 const toTitleCase = (value: string) =>
   value
     .split(/[_-]/)
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join(" ")
+    .join(" ");
 
 export const getClientDisplayName = (user: User | null) => {
-  if (!user) return "Guest"
+  if (!user) return "Guest";
 
-  const firstName = normalize(user.first_name)
-  const lastName = normalize(user.last_name)
+  if (normalize(user.username)) return user.username;
+  if (normalize(user.email)) return user.email.split("@")[0];
 
-  if (firstName || lastName) {
-    return [firstName, lastName].filter(Boolean).join(" ")
-  }
-
-  if (normalize(user.username)) return user.username
-  if (normalize(user.email)) return user.email.split("@")[0]
-
-  return "Guest"
-}
+  return "Guest";
+};
 
 export const getClientRoleLabel = (user: User | null) => {
-  if (!user) return "Not signed in"
+  if (!user) return "Not signed in";
 
-  const role = normalize(user.user_type)
-  return role ? toTitleCase(role) : "Member"
-}
+  const role = normalize(user.user_type);
+  return role ? toTitleCase(role) : "Member";
+};
 
 export const getClientAvatarInitials = (user: User | null) => {
-  const displayName = getClientDisplayName(user)
+  const displayName = getClientDisplayName(user);
 
-  if (displayName === "Guest") return "G"
+  if (displayName === "Guest") return "G";
 
   const initials = displayName
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("")
+    .join("");
 
-  return initials || displayName[0]?.toUpperCase() || "G"
-}
+  return initials || displayName[0]?.toUpperCase() || "G";
+};
 
-export const getClientAvatarSrc = (user: User | null) => normalize(user?.profile_pic) || normalize(user?.avatar)
+export const getClientAvatarSrc = (user: User | null) =>
+  normalize(user?.profile_pic) || normalize(user?.avatar);

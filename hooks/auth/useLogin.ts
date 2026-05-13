@@ -1,9 +1,9 @@
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { loginUser } from "@/store/slices/auth.slice";
-import { LoginSchema } from "@/schema/auth/login.schema";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
-import { toast } from "sonner";
+import { LoginSchema } from "@/schema/auth/login.schema";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { loginUser } from "@/store/features/authentication-slice";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 
 const getErrorMessage = (error: unknown) => {
@@ -14,7 +14,7 @@ const getErrorMessage = (error: unknown) => {
 
 export const useLogin = () => {
   const dispatch = useAppDispatch();
-  const { loading, error } = useAppSelector((state) => state.auth);
+  const { loading, error } = useAppSelector((state) => state.authentication);
   const router = useRouter();
 
   const handleLogin = async (formData: LoginFormValues) => {
@@ -31,9 +31,7 @@ export const useLogin = () => {
 
       try {
         const name =
-          result?.user_data?.first_name ||
-          result?.user_data?.username ||
-          "User";
+          result?.user_data?.full_name || result?.user_data?.username || "User";
         toast.success(`Welcome back, ${name}!`);
       } catch {
         toast.error("Login Error");

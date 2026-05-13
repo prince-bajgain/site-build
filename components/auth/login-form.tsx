@@ -11,8 +11,8 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { LoginSchema, LoginFormValues } from "@/schema/auth/login.schema";
 
 const LoginForm = () => {
-  const { handleLogin, loading } = useLogin();
   const [error, setError] = useState("");
+  const { handleLogin, loading } = useLogin();
   const [showPassword, setShowPassword] = useState(false);
 
   const {

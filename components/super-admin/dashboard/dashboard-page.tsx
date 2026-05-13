@@ -16,14 +16,14 @@ import {
 export default function DashboardPage() {
   const [showCreatePassword, setShowCreatePassword] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
-  const user = useAppSelector((state) => state.auth.user);
+  const user = useAppSelector((state) => state.authentication.user);
 
   const hour = new Date().getHours();
 
   const greeting =
     hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
 
-  const adminName = user?.first_name || user?.username || "Admin";
+  const adminName = user?.full_name || user?.username || "Admin";
 
   useEffect(() => {
     if (typeof window !== "undefined") {

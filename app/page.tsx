@@ -1,14 +1,12 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  normalizeHostname,
-} from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
+import { normalizeHostname } from "@/lib/frontend-url";
 
-import TempOneAbout from "./(templateone)/tempone-about/page";
-import TempTwoAbout from "./(templatetwo)/temptwo-about/page";
-import TempFiveHome from "./(templatefive)/home/page";
-import TempFourHome from "./(templatefour)/landing/page";
+import TempFiveHome from "@/template/(templatefive)/home/page";
+import TempFourHome from "@/template/(templatefour)/landing/page";
+import TempOneAbout from "@/template/(templateone)/tempone-about/page";
+import TempTwoAbout from "@/template/(templatetwo)/temptwo-about/page";
 
 const TEMPLATE_MAP: Record<number, React.ComponentType<any>> = {
   35: TempOneAbout,
@@ -60,12 +58,10 @@ const getProtocol = (value: string | null) => {
 export default async function Page() {
   const requestHeaders = await headers();
 
-
   const rawHost =
     getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
     getHeaderValue(requestHeaders.get("host"));
-  
-  console.log("RAW HOST:", rawHost);
+
   const hostname = normalizeHostname(rawHost.split(":")[0]);
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
