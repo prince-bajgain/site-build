@@ -130,16 +130,22 @@ export default function SuperAdminClientsTable({
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => setViewClient(client)}>
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={() => setViewClient(client)}
+                        >
                           View Details
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem onClick={() => setEditClient(client)}>
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={() => setEditClient(client)}
+                        >
                           Edit Client
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
-                          className="text-red-600"
+                          className="cursor-pointer text-red-600"
                           onClick={() => {
                             setDeleteClient(client)
                             setDeleteDialogOpen(true)
