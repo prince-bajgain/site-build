@@ -5,7 +5,7 @@ import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 import { useHomeHeaderHero } from '@/hooks/client/website-builder/use-home-header-hero';
-import { useAboutSection } from '@/hooks/client/website-builder/use-about-section';
+import { useAboutSection } from '@/hooks/client/website-builder/use-about';
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
@@ -78,11 +78,19 @@ export default function PropertiesPanel({
     setTitle1: setAboutTitle,
     sectionImagePreviewUrl: aboutImagePreviewUrl,
     setSectionImageFile: setAboutImageFile,
+    teamMemberCounts,
+    setTeamMemberCounts,
+    yearOfEstablishment,
+    setYearOfEstablishment,
+    happyGuestsCount,
+    setHappyGuestsCount,
+    awardsCount,
+    setAwardsCount,
     isDirty: isAboutDirty,
     isLoading: isAboutLoading,
     isSaving: isAboutSaving,
     save: saveAbout,
-  } = useAboutSection(pageType === PAGE_TYPES.home);
+  } = useAboutSection(pageType === PAGE_TYPES.home || pageType === PAGE_TYPES.about);
 
   if (!selectedSection) {
     return (
@@ -240,7 +248,8 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
-        ) : selectedSection.type === 'about' && pageType === PAGE_TYPES.home ? (
+        ) : (selectedSection.type === 'about' && pageType === PAGE_TYPES.home) ||
+          (pageType === PAGE_TYPES.about && (selectedSection.type === 'story' || selectedSection.type === 'achievement')) ? (
           isAboutDirty ? (
             <button
               className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
@@ -362,11 +371,25 @@ export default function PropertiesPanel({
       />
 
       {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (
-        <AboutStorySection />
+        <AboutStorySection
+          story={aboutTitle}
+          onStoryChange={setAboutTitle}
+          imagePreviewUrl={aboutImagePreviewUrl}
+          onImageChange={setAboutImageFile}
+        />
       )}
 
       {selectedSection.type === 'achievement' && pageType === PAGE_TYPES.about && (
-        <AboutAchievementSection />
+        <AboutAchievementSection
+          teamMemberCounts={teamMemberCounts}
+          yearOfEstablishment={yearOfEstablishment}
+          happyGuestsCount={happyGuestsCount}
+          awardsCount={awardsCount}
+          onTeamMemberCountsChange={setTeamMemberCounts}
+          onYearOfEstablishmentChange={setYearOfEstablishment}
+          onHappyGuestsCountChange={setHappyGuestsCount}
+          onAwardsCountChange={setAwardsCount}
+        />
       )}
 
       {selectedSection.type === 'leadership' && pageType === PAGE_TYPES.about && (

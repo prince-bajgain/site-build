@@ -32,11 +32,22 @@ const resolveImageUrl = (value: string | null, fallback?: string | null) => {
   return new URL(path, `${origin}/`).toString();
 };
 
+const toInputValue = (value?: number | null) => (value ?? 0).toString();
+
+const toNumberValue = (value: string) => {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isNaN(parsed) ? 0 : parsed;
+};
+
 export const useAboutSection = (enabled: boolean) => {
   const [data, setData] = useState<AboutUs | null>(null);
   const [title1, setTitle1] = useState("");
   const [sectionImageFile, setSectionImageFile] = useState<File | null>(null);
   const [sectionImagePreviewUrl, setSectionImagePreviewUrl] = useState<string | null>(null);
+  const [teamMemberCounts, setTeamMemberCounts] = useState("0");
+  const [yearOfEstablishment, setYearOfEstablishment] = useState("0");
+  const [happyGuestsCount, setHappyGuestsCount] = useState("0");
+  const [awardsCount, setAwardsCount] = useState("0");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -52,6 +63,10 @@ export const useAboutSection = (enabled: boolean) => {
       const aboutUs = await getAboutUs();
       setData(aboutUs);
       setTitle1(aboutUs.title1 ?? "");
+      setTeamMemberCounts(toInputValue(aboutUs.team_member_counts));
+      setYearOfEstablishment(toInputValue(aboutUs.year_of_establishment));
+      setHappyGuestsCount(toInputValue(aboutUs.happy_guests_count));
+      setAwardsCount(toInputValue(aboutUs.awards_count));
       setSectionImageFile(null);
     } catch (error) {
       console.error("Failed to load about us data:", error);
@@ -90,9 +105,24 @@ export const useAboutSection = (enabled: boolean) => {
 
     return (
       title1 !== initialTitle1 ||
-      sectionImageFile !== null
+      sectionImageFile !== null ||
+      teamMemberCounts !== toInputValue(data?.team_member_counts) ||
+      yearOfEstablishment !== toInputValue(data?.year_of_establishment) ||
+      happyGuestsCount !== toInputValue(data?.happy_guests_count) ||
+      awardsCount !== toInputValue(data?.awards_count)
     );
-  }, [data?.title1, sectionImageFile, title1]);
+  }, [
+    awardsCount,
+    data?.awards_count,
+    data?.happy_guests_count,
+    data?.team_member_counts,
+    data?.title1,
+    happyGuestsCount,
+    sectionImageFile,
+    teamMemberCounts,
+    title1,
+    yearOfEstablishment,
+  ]);
 
   const save = useCallback(async () => {
     if (!enabled) {
@@ -105,10 +135,18 @@ export const useAboutSection = (enabled: boolean) => {
       const updated = await updateAboutUs({
         title1,
         section_img: sectionImageFile,
+        team_member_counts: toNumberValue(teamMemberCounts),
+        year_of_establishment: toNumberValue(yearOfEstablishment),
+        happy_guests_count: toNumberValue(happyGuestsCount),
+        awards_count: toNumberValue(awardsCount),
       });
 
       setData(updated);
       setTitle1(updated.title1 ?? "");
+      setTeamMemberCounts(toInputValue(updated.team_member_counts));
+      setYearOfEstablishment(toInputValue(updated.year_of_establishment));
+      setHappyGuestsCount(toInputValue(updated.happy_guests_count));
+      setAwardsCount(toInputValue(updated.awards_count));
       setSectionImageFile(null);
       toast.success("About section updated successfully");
     } catch (error) {
@@ -117,7 +155,15 @@ export const useAboutSection = (enabled: boolean) => {
     } finally {
       setIsSaving(false);
     }
-  }, [enabled, sectionImageFile, title1]);
+  }, [
+    awardsCount,
+    enabled,
+    happyGuestsCount,
+    sectionImageFile,
+    teamMemberCounts,
+    title1,
+    yearOfEstablishment,
+  ]);
 
   return {
     title1,
@@ -126,6 +172,14 @@ export const useAboutSection = (enabled: boolean) => {
     setSectionImageFile,
     sectionImagePreviewName,
     sectionImagePreviewUrl,
+    teamMemberCounts,
+    setTeamMemberCounts,
+    yearOfEstablishment,
+    setYearOfEstablishment,
+    happyGuestsCount,
+    setHappyGuestsCount,
+    awardsCount,
+    setAwardsCount,
     isLoading,
     isSaving,
     isDirty,
