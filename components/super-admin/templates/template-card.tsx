@@ -31,10 +31,10 @@ export function TemplateCard({
                         {template.name}
                     </h3>
 
-                    <span className="flex items-center border border-gray-200 rounded-sm px-2 py-1 gap-1 text-xs text-[#101828]">
+                    {/* <span className="flex items-center border border-gray-200 rounded-sm px-2 py-1 gap-1 text-xs text-[#101828]">
                         <Users className="size-3.5" />
                         {(Number(template.used_by || 0) / 1000).toFixed(1)}k
-                    </span>
+                    </span> */}
                 </div>
 
                 {/* Meta Info */}
