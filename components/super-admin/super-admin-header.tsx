@@ -61,7 +61,6 @@ export default function SuperAdminHeader() {
   const dispatch = useAppDispatch()
   const [profileOpen, setProfileOpen] = useState(false)
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false)
-  const headerTitle = getHeaderTitle(pathname)
 
   const handleLogout = () => {
     dispatch(logout())
@@ -72,7 +71,7 @@ export default function SuperAdminHeader() {
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
       <div className="flex items-center gap-2">
         <SidebarTrigger className="-ml-1 md:hidden" />
-        <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">{headerTitle}</h1>
+        {/* <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">{headerTitle}</h1> */}
       </div>
 
       <div className="flex items-center gap-3">
