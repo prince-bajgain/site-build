@@ -170,7 +170,7 @@ export default function ClientsPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">All Templates</SelectItem>
-              {templates?.map((template: any) => (
+              {templates?.results?.map((template: any) => (
                 <SelectItem key={template.id} value={String(template.id)}>
                   {template.name}
                 </SelectItem>

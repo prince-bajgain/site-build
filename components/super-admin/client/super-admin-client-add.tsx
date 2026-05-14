@@ -262,7 +262,7 @@ export default function SuperAdminClientAdd() {
                 </div>
               </SelectTrigger>
               <SelectContent>
-                {templates?.map((template: any) => (
+                {templates?.results?.map((template: any) => (
                   <SelectItem key={template.id} value={String(template.id)}>
                     {template.name}
                   </SelectItem>
