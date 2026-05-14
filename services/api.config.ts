@@ -31,6 +31,7 @@ export const API_ENDPOINTS = {
     AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,
     GUEST_TESTIMONIAL_BASE: `/api/v1/home-page/testemonail/`,
     BENEFITS_BASE: `/api/v1/home-page/benefits/`,
+    ROOM_BASE: `/api/v1/rooms/rooms/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

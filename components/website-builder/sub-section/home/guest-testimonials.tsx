@@ -7,10 +7,15 @@ import Pagination from "@/components/common/pagination"
 import TestimonialAddModal from "@/components/website-builder/modals/home-modal/testimonial-add"
 import TestimonialsTable from "@/components/website-builder/builders/home-builder/testimonial-table"
 import { Testimonial } from "@/lib/website-builder/testimonial"
-import { appendCompressedImage } from "@/lib/image-upload"
-import apiClient from "@/services/axios-api-client"
-import API_ENDPOINTS from "@/services/api.config"
 import { IMAGE_BASE_URL } from "@/services/api.endpoint"
+import {
+    createGuestTestimonial,
+    deleteGuestTestimonial,
+    getGuestTestimonialById,
+    getGuestTestimonials,
+    GuestTestimonialApiItem,
+    updateGuestTestimonial,
+} from "@/services/client/website-builder/guest-testimonials.api"
 
 type ModalMode = "add" | "view" | "edit"
 
@@ -43,7 +48,7 @@ export default function GuestTestimonialsSection({
         })
     }, [])
 
-    const mapApiToTestimonial = useCallback((item: any): Testimonial => ({
+    const mapApiToTestimonial = useCallback((item: GuestTestimonialApiItem): Testimonial => ({
         id: String(item.id),
         guestName: item.name,
         testimonial: item.description,
@@ -75,7 +80,7 @@ export default function GuestTestimonialsSection({
 
         void (async () => {
             try {
-                await apiClient.patch(`${API_ENDPOINTS.WEBSITE_BUILDER.GUEST_TESTIMONIAL_BASE}${id}/`, {
+                await updateGuestTestimonial(id, {
                     is_visible: nextVisible,
                 })
                 toast.success("Testimonial visibility updated")
@@ -104,8 +109,7 @@ export default function GuestTestimonialsSection({
         const fetchTestimonials = async () => {
             setLoading(true)
             try {
-                const res = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.GUEST_TESTIMONIAL_BASE)
-                const data = res.data as any[]
+                const data = await getGuestTestimonials()
                 const mapped: Testimonial[] = data.map(mapApiToTestimonial)
                 if (mounted) {
                     cachedTestimonials = mapped
@@ -138,28 +142,32 @@ export default function GuestTestimonialsSection({
         lastHandledSignalRef.current = openAddModalSignal
     }, [openAddModalSignal])
 
-    const handleViewDetails = (id: string) => {
-        const testimonial = testimonials.find((item) => item.id === id)
-        if (testimonial) {
-            setSelectedTestimonial(testimonial)
+    const handleViewDetails = async (id: string) => {
+        try {
+            const testimonial = await getGuestTestimonialById(id)
+            setSelectedTestimonial(mapApiToTestimonial(testimonial))
             setModalMode("view")
             setModalOpen(true)
+        } catch (error) {
+            toast.error("Failed to load testimonial details")
         }
     }
 
-    const handleEditDetails = (id: string) => {
-        const testimonial = testimonials.find((item) => item.id === id)
-        if (testimonial) {
-            setSelectedTestimonial(testimonial)
+    const handleEditDetails = async (id: string) => {
+        try {
+            const testimonial = await getGuestTestimonialById(id)
+            setSelectedTestimonial(mapApiToTestimonial(testimonial))
             setModalMode("edit")
             setModalOpen(true)
+        } catch (error) {
+            toast.error("Failed to load testimonial for editing")
         }
     }
 
     const handleMoveToTrash = (id: string) => {
         void (async () => {
             try {
-                await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.GUEST_TESTIMONIAL_BASE}${id}/`)
+                await deleteGuestTestimonial(id)
                 updateTestimonials((prev) => prev.filter((item) => item.id !== id))
                 toast.success("Testimonial deleted successfully")
             } catch (err) {
@@ -175,19 +183,14 @@ export default function GuestTestimonialsSection({
     }) => {
         setIsSaving(true)
         try {
-            const formData = new FormData()
-            formData.append("name", values.guestName)
-            formData.append("description", values.testimonial)
-            formData.append("is_visible", "True")
-            await appendCompressedImage(formData, "image", values.guestPhoto)
-
-            const res = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.GUEST_TESTIMONIAL_BASE, formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
+            const created = await createGuestTestimonial({
+                name: values.guestName,
+                description: values.testimonial,
+                image: values.guestPhoto,
+                is_visible: true,
             })
-            const created: Testimonial = mapApiToTestimonial(res.data)
-            updateTestimonials((prev) => [created, ...prev])
+            const createdItem: Testimonial = mapApiToTestimonial(created)
+            updateTestimonials((prev) => [createdItem, ...prev])
             toast.success("Testimonial created successfully")
         } catch (err) {
             toast.error("Failed to create testimonial")
@@ -203,18 +206,13 @@ export default function GuestTestimonialsSection({
     ) => {
         setIsSaving(true)
         try {
-            const formData = new FormData()
-            formData.append("name", values.guestName)
-            formData.append("description", values.testimonial)
-            await appendCompressedImage(formData, "image", values.guestPhoto)
-
-            const res = await apiClient.patch(`${API_ENDPOINTS.WEBSITE_BUILDER.GUEST_TESTIMONIAL_BASE}${id}/`, formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
+            const updated = await updateGuestTestimonial(id, {
+                name: values.guestName,
+                description: values.testimonial,
+                image: values.guestPhoto,
             })
-            const updated: Testimonial = mapApiToTestimonial(res.data)
-            updateTestimonials((prev) => prev.map((it) => (it.id === id ? updated : it)))
+            const updatedItem: Testimonial = mapApiToTestimonial(updated)
+            updateTestimonials((prev) => prev.map((it) => (it.id === id ? updatedItem : it)))
             toast.success("Testimonial updated successfully")
         } catch (err) {
             toast.error("Failed to update testimonial")
