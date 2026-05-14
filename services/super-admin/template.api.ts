@@ -1,6 +1,6 @@
 import apiClient from "@/services/axios-api-client";
 import { appendCompressedImage } from "@/lib/image-upload";
-import { templateSchema, templatesSchema } from "@/schema/super-admin/template.schema";
+import { templateSchema, templatesResponseSchema } from "@/schema/super-admin/template.schema";
 
 //Create Template
 export interface CreateTemplatePayload {
@@ -38,12 +38,25 @@ export const createTemplate = async (payload: CreateTemplatePayload) => {
 };
 
 //Get Templates
-export const getTemplates = async () => {
-  const res = await apiClient.get("/api/v1/template/templates/");
-  // Extract results from paginated response
-  const data = res.data.results || res.data;
-  return templatesSchema.parse(data);
+export interface GetTemplatesParams {
+  page?: number;
+}
+
+export const getTemplates = async (
+  params?: GetTemplatesParams
+) => {
+  const res = await apiClient.get(
+    "/api/v1/template/templates/",
+    {
+      params: {
+        page: params?.page || 1,
+      },
+    }
+  );
+
+  return templatesResponseSchema.parse(res.data);
 };
+
 
 
 //Update Template

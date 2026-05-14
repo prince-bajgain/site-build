@@ -33,7 +33,7 @@ export default function Pagination({
   })()
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center justify-center gap-1.5">
       {/* Prev */}
       <Button
         variant="outline"
