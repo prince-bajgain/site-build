@@ -80,7 +80,7 @@ export default function SuperAdminClientsTable({
             <TableRow>
               <TableHead className="text-center">Client ID</TableHead>
               <TableHead className="text-left">Client Name</TableHead>
-              <TableHead className="text-center">Plan</TableHead>
+              <TableHead className="text-center">Template</TableHead>
               <TableHead className="text-center">Purchase Date</TableHead>
               <TableHead className="text-center">Expiry Date</TableHead>
               <TableHead className="text-right">Amount</TableHead>
