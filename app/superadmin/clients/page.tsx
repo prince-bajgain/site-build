@@ -165,7 +165,7 @@ export default function ClientsPage() {
               setCurrentPage(1)
             }}
           >
-            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none">
+            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>

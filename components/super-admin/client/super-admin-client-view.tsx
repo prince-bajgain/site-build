@@ -52,7 +52,7 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
             size="icon"
             className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 
              focus:outline-none focus:ring-0 focus-visible:ring-0 
-             border-0 shadow-none"
+             border-0 shadow-none cursor-pointer"
             onClick={onClose}
           >
             <X className="size-5" />
