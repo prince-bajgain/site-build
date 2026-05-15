@@ -26,6 +26,8 @@ import AboutLeadershipSection from './sub-section/about/about-leadership';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
+import RestroControls from './builders/restro-builder/restro-controls';
+import CategoryModal from './modals/restro-modal/category-modal';
 import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
@@ -51,6 +53,8 @@ export default function PropertiesPanel({
   const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
   const [openLeadershipSignal, setOpenLeadershipSignal] = useState(0);
   const [isContactDirty, setIsContactDirty] = useState(false);
@@ -209,14 +213,12 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add More Room
           </button>
-        ) :isRestroMenuSection ? (
-          <button
-            onClick={() => setIsRestroMenuModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-          >
-            <Plus className="h-4 w-4" />
-            Add New Dish
-          </button>
+        ) : isRestroMenuSection ? (
+          <RestroControls
+            onSearchChange={(v) => setSearchQuery?.(v)}
+            onAddCategory={() => setIsCategoryModalOpen(true)}
+            onAddDish={() => setIsRestroMenuModalOpen(true)}
+          />
         ) : isGallerySection ? (
           <button
             onClick={() => setIsGalleryModalOpen(true)}
@@ -431,12 +433,20 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'menu' && (
-        <RestroMenuSection />
+        <RestroMenuSection searchQuery={searchQuery} />
       )}
 
       <MenuAddModal
         open={isRestroMenuModalOpen}
         onOpenChange={setIsRestroMenuModalOpen}
+      />
+
+      <CategoryModal
+        open={isCategoryModalOpen}
+        onOpenChange={setIsCategoryModalOpen}
+        onAdd={(name) => {
+          console.log('Add new category:', name)
+        }}
       />
 
       <GalleryAddModal

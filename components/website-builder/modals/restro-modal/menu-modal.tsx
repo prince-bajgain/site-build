@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 type MenuFormValues = {
     dish_name: string
@@ -44,6 +45,28 @@ export default function MenuAddModal({
     const [price, setPrice] = useState("")
     const [types, setTypes] = useState<string[]>([])
     const [categories, setCategories] = useState<string[]>([])
+
+    const typeOptions = [
+        { value: "veg", label: "Veg" },
+        { value: "non-veg", label: "Non-Veg" },
+        { value: "spicy", label: "Spicy" },
+    ]
+
+    const categoryOptions = [
+        { value: "breakfast", label: "Breakfast" },
+        { value: "lunch", label: "Lunch" },
+        { value: "dinner", label: "Dinner" },
+        { value: "beverages", label: "Beverages" },
+    ]
+
+    const typeSelectId = "select-type"
+    const categorySelectId = "select-category"
+
+    const selectedType = types[0] ?? ""
+    const selectedCategory = categories[0] ?? ""
+
+    const onSelectedTypeChange = (val: string) => setTypes(val ? [val] : [])
+    const onSelectedCategoryChange = (val: string) => setCategories(val ? [val] : [])
 
 
     useEffect(() => {
@@ -141,30 +164,44 @@ export default function MenuAddModal({
 
                     <div>
                         <Label htmlFor="value-types" className="mb-2 block text-base font-medium text-foreground">
-                            Types
+                            Type
                         </Label>
-                        <Input
-                            id="value-types"
-                            value={types.join(", ")}
-                            onChange={(e) => !isReadOnly && setTypes(e.target.value.split(",").map((v) => v.trim()))}
-                            placeholder="e.g. Veg, Non-Veg"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
+                        <Select value={selectedType} onValueChange={onSelectedTypeChange}>
+                            <SelectTrigger
+                                id={typeSelectId}
+                                className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
+                            >
+                                <SelectValue placeholder="Select a type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {typeOptions.map((type) => (
+                                    <SelectItem key={type.value} value={type.value}>
+                                        {type.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
 
                     <div>
                         <Label htmlFor="value-categories" className="mb-2 block text-base font-medium text-foreground">
-                            Categories
+                            Category
                         </Label>
-                        <Input
-                            id="value-categories"
-                            value={categories.join(", ")}
-                            onChange={(e) => !isReadOnly && setCategories(e.target.value.split(",").map((v) => v.trim()))}
-                            placeholder="e.g. Main Course, Dessert"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
+                        <Select value={selectedCategory} onValueChange={onSelectedCategoryChange}>
+                            <SelectTrigger
+                                id={categorySelectId}
+                                className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
+                            >
+                                <SelectValue placeholder="Select a category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {categoryOptions.map((category) => (
+                                    <SelectItem key={category.value} value={category.value}>
+                                        {category.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                 </div>
 

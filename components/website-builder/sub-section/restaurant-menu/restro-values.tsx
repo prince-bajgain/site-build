@@ -4,12 +4,17 @@ import { useMemo, useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
-import RestroTable from "@/components/website-builder/builders/restro-builder/restro-table"
 import { Menu, INITIAL_VALUES } from "@/lib/website-builder/restro-menu"
+import { menuRows } from "@/lib/client/restro/restro.data"
+import { MenuPanel } from "@/components/website-builder/builders/restro-builder/restro-menu"
 
 type ModalMode = "add" | "view" | "edit"
 
-export default function RestroMenuSection() {
+interface Props {
+    searchQuery?: string
+}
+
+export default function RestroMenuSection({ searchQuery }: Props) {
     const [currentPage, setCurrentPage] = useState(1)
     const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
@@ -17,12 +22,18 @@ export default function RestroMenuSection() {
     const [selectedValue, setSelectedValue] = useState<Menu | null>(null)
     const itemsPerPage = 5
 
-    const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
+    const filtered = useMemo(() => {
+        const q = (searchQuery || "").trim().toLowerCase()
+        if (!q) return values
+        return values.filter((v) => v.dish_name.toLowerCase().includes(q))
+    }, [values, searchQuery])
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage))
 
     const paginatedValues = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage
-        return values.slice(start, start + itemsPerPage)
-    }, [values, currentPage])
+        return filtered.slice(start, start + itemsPerPage)
+    }, [filtered, currentPage])
 
     const toggleVisibility = (id: string) => {
         setValues((prev) =>
@@ -81,17 +92,19 @@ export default function RestroMenuSection() {
         )
     }
 
+    const rows = paginatedValues.map((v) => ({
+        id: v.id,
+        dishName: v.dish_name,
+        price: v.price,
+        types: v.types.join(', '),
+        available: v.available,
+    }))
+
     return (
         <>
-            <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <RestroTable
-                    values={paginatedValues}
-                    onToggleVisibility={toggleVisibility}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
-                />
-
-                <div className="flex items-center justify-center border-t border-border py-3">
+            <div className="mx-4 my-4 overflow-hidden border border-border bg-background">
+                 <MenuPanel rows={rows} />
+                 <div className="flex items-center justify-center py-3">
                     <Pagination
                         currentPage={currentPage}
                         totalPages={totalPages}
@@ -99,6 +112,7 @@ export default function RestroMenuSection() {
                     />
                 </div>
             </div>
+            
 
             <MenuAddModal
                 open={modalOpen}

@@ -51,16 +51,16 @@ export default function MenuTable({
         </TableRow>
       </TableHeader>
 
-      <TableBody>
+      <TableBody className="bg-white">
         {values.map((value) => (
-          <TableRow key={value.id}>
-            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
+          <TableRow key={value.id} className="border-b border-border">
+            <TableCell className="px-2 py-5 text-center text-sm font-medium text-foreground">
               {value.dish_name}
             </TableCell>
-            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
+            <TableCell className="px-2 py-5 text-center text-sm font-medium text-foreground">
               {value.price}
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
+            <TableCell className="px-2 py-5 text-center">
               <div className="flex flex-wrap gap-1 justify-center">
                 {value.types.map((type) => (
                   <span
@@ -72,7 +72,7 @@ export default function MenuTable({
                 ))}
               </div>
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
+            <TableCell className="px-2 py-5 text-center">
               <div className="flex justify-center">
                 <Switch 
                   className="scale-110"
@@ -81,7 +81,7 @@ export default function MenuTable({
                 />
               </div>
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
+            <TableCell className="px-2 py-5 text-center">
               <TableActionDropdown
                 items={[
                   {
