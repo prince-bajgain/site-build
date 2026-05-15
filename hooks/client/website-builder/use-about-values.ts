@@ -10,6 +10,9 @@ import {
   type CoreValue,
 } from "@/services/client/website-builder/values.api";
 
+let cachedAboutValues: CoreValue[] | null = null;
+let cachedAboutValuesPromise: Promise<CoreValue[]> | null = null;
+
 export const useAboutValues = (enabled: boolean) => {
   const [values, setValues] = useState<CoreValue[]>([]);
   const [initialValues, setInitialValues] = useState<CoreValue[]>([]);
@@ -22,12 +25,25 @@ export const useAboutValues = (enabled: boolean) => {
       return;
     }
 
+    if (cachedAboutValues) {
+      setValues(cachedAboutValues);
+      setInitialValues(cachedAboutValues);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     try {
-      const fetchedValues = await getCoreValues();
+      const fetchedValues = cachedAboutValuesPromise
+        ? await cachedAboutValuesPromise
+        : await (cachedAboutValuesPromise = getCoreValues());
+
+      cachedAboutValues = fetchedValues;
+      cachedAboutValuesPromise = null;
       setValues(fetchedValues);
       setInitialValues(fetchedValues);
     } catch (error) {
+      cachedAboutValuesPromise = null;
       console.error("Failed to load core values:", error);
       toast.error("Failed to load core values");
     } finally {
@@ -121,6 +137,8 @@ export const useAboutValues = (enabled: boolean) => {
 
       // Reload to get fresh data
       const fetchedValues = await getCoreValues();
+      cachedAboutValues = fetchedValues;
+      cachedAboutValuesPromise = null;
       setValues(fetchedValues);
       setInitialValues(fetchedValues);
       toast.success("Core values updated successfully");

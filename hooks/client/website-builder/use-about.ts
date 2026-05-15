@@ -7,6 +7,9 @@ import { getBackendDomain } from "@/services/token-storage";
 import { getAboutUs, updateAboutUs } from "@/services/client/website-builder/about-us.api";
 import type { AboutUs } from "@/schema/public/about";
 
+let cachedAboutSection: AboutUs | null = null;
+let cachedAboutSectionPromise: Promise<AboutUs> | null = null;
+
 const normalizeOrigin = (value: string) => {
   const cleanedValue = value.trim().replace(/^\/+|\/+$/g, "");
 
@@ -57,10 +60,27 @@ export const useAboutSection = (enabled: boolean) => {
       return;
     }
 
+    if (cachedAboutSection) {
+      setData(cachedAboutSection);
+      setTitle1(cachedAboutSection.title1 ?? "");
+      setTeamMemberCounts(toInputValue(cachedAboutSection.team_member_counts));
+      setYearOfEstablishment(toInputValue(cachedAboutSection.year_of_establishment));
+      setHappyGuestsCount(toInputValue(cachedAboutSection.happy_guests_count));
+      setAwardsCount(toInputValue(cachedAboutSection.awards_count));
+      setSectionImageFile(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      const aboutUs = await getAboutUs();
+      const aboutUs = cachedAboutSectionPromise
+        ? await cachedAboutSectionPromise
+        : await (cachedAboutSectionPromise = getAboutUs());
+
+      cachedAboutSection = aboutUs;
+      cachedAboutSectionPromise = null;
       setData(aboutUs);
       setTitle1(aboutUs.title1 ?? "");
       setTeamMemberCounts(toInputValue(aboutUs.team_member_counts));
@@ -69,6 +89,7 @@ export const useAboutSection = (enabled: boolean) => {
       setAwardsCount(toInputValue(aboutUs.awards_count));
       setSectionImageFile(null);
     } catch (error) {
+      cachedAboutSectionPromise = null;
       console.error("Failed to load about us data:", error);
       toast.error("Failed to load about us data");
     } finally {
@@ -141,6 +162,8 @@ export const useAboutSection = (enabled: boolean) => {
         awards_count: toNumberValue(awardsCount),
       });
 
+      cachedAboutSection = updated;
+      cachedAboutSectionPromise = null;
       setData(updated);
       setTitle1(updated.title1 ?? "");
       setTeamMemberCounts(toInputValue(updated.team_member_counts));

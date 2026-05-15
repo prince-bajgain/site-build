@@ -6,6 +6,9 @@ import { getCommonBannerImages, resolveBannerImageUrl, updateCommonBannerImage }
 import type { PageType } from "@/lib/website-builder/section";
 import type { CommonBannerImages, CommonBannerImageField } from "@/services/client/website-builder/common-header.api";
 
+let cachedCommonBannerImages: CommonBannerImages | null = null;
+let cachedCommonBannerImagesPromise: Promise<CommonBannerImages> | null = null;
+
 const getBannerField = (pageType: PageType): CommonBannerImageField | null => {
   switch (pageType) {
     case "about":
@@ -40,14 +43,32 @@ export const useCommonHeader = (pageType: PageType | null) => {
       setIsLoading(false);
       return;
     }
+
+    if (cachedCommonBannerImages) {
+      setData(cachedCommonBannerImages);
+      const url = cachedCommonBannerImages[field]
+        ? resolveBannerImageUrl(cachedCommonBannerImages[field])
+        : null;
+      setImagePreviewUrl(url);
+      setImageFile(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     try {
-      const resp = await getCommonBannerImages();
+      const resp = cachedCommonBannerImagesPromise
+        ? await cachedCommonBannerImagesPromise
+        : await (cachedCommonBannerImagesPromise = getCommonBannerImages());
+
+      cachedCommonBannerImages = resp;
+      cachedCommonBannerImagesPromise = null;
       setData(resp);
       const url = resp && resp[field] ? resolveBannerImageUrl(resp[field]) : null;
       setImagePreviewUrl(url);
       setImageFile(null);
     } catch (err) {
+      cachedCommonBannerImagesPromise = null;
       console.error("Failed to load common banner images:", err);
       toast.error("Failed to load banner image");
     } finally {
@@ -84,6 +105,8 @@ export const useCommonHeader = (pageType: PageType | null) => {
     try {
       const updated = await updateCommonBannerImage(field, imageFile);
       setData(updated as CommonBannerImages);
+      cachedCommonBannerImages = updated as CommonBannerImages;
+      cachedCommonBannerImagesPromise = null;
       setImageFile(null);
       setImagePreviewUrl(resolveBannerImageUrl(updated[field]));
       toast.success("Banner image updated successfully");
