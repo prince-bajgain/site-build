@@ -20,6 +20,8 @@ type ModalMode = "add" | "view" | "edit"
 
 const itemsPerPage = 5
 
+let cachedCoreValues: CoreValue[] | null = null
+
 const mapCoreValueToValue = (coreValue: CoreValue): Value => ({
     id: String(coreValue.id),
     title: coreValue.name,
@@ -46,11 +48,20 @@ export default function AboutValuesSection({ openAddModalSignal }: AboutValuesSe
     const [isSaving, setIsSaving] = useState(false)
 
     const loadValues = useCallback(async () => {
+        if (cachedCoreValues) {
+            const mappedCachedValues = cachedCoreValues.map(mapCoreValueToValue)
+            setValues(mappedCachedValues)
+            setCurrentPage((page) => Math.min(page, Math.max(1, Math.ceil(mappedCachedValues.length / itemsPerPage))))
+            setIsLoading(false)
+            return
+        }
+
         setIsLoading(true)
 
         try {
             const fetchedValues = await getCoreValues()
             const mappedValues = fetchedValues.map(mapCoreValueToValue)
+            cachedCoreValues = fetchedValues
             setValues(mappedValues)
             setCurrentPage((page) => Math.min(page, Math.max(1, Math.ceil(mappedValues.length / itemsPerPage))))
         } catch (error) {
@@ -101,6 +112,9 @@ export default function AboutValuesSection({ openAddModalSignal }: AboutValuesSe
                 value.id === id ? { ...value, visibleOnSite: nextVisibleOnSite } : value
             )
         )
+        cachedCoreValues = cachedCoreValues?.map((value) =>
+            value.id === Number(id) ? { ...value, is_visible: nextVisibleOnSite } : value
+        ) ?? null
 
         try {
             await updateCoreValue(Number(id), {
@@ -145,6 +159,7 @@ export default function AboutValuesSection({ openAddModalSignal }: AboutValuesSe
     const handleMoveToTrash = async (id: string) => {
         const previousValues = values
         setValues((currentValues) => currentValues.filter((value) => value.id !== id))
+        cachedCoreValues = cachedCoreValues?.filter((value) => value.id !== Number(id)) ?? null
 
         try {
             await deleteCoreValue(Number(id))
@@ -169,6 +184,7 @@ export default function AboutValuesSection({ openAddModalSignal }: AboutValuesSe
 
             const mappedValue = mapCoreValueToValue(createdValue)
             setValues((previous) => [...previous, mappedValue])
+            cachedCoreValues = [...(cachedCoreValues ?? []), createdValue]
             setCurrentPage(Math.max(1, Math.ceil((values.length + 1) / itemsPerPage)))
             toast.success("Core value created successfully")
             setModalOpen(false)
@@ -194,6 +210,9 @@ export default function AboutValuesSection({ openAddModalSignal }: AboutValuesSe
             setValues((previous) =>
                 previous.map((value) => (value.id === id ? mappedValue : value))
             )
+            cachedCoreValues = cachedCoreValues?.map((value) =>
+                value.id === Number(id) ? updatedValue : value
+            ) ?? null
             toast.success("Core value updated successfully")
             setModalOpen(false)
         } catch (error) {
