@@ -56,7 +56,6 @@ function getHeaderTitle(pathname: string) {
 }
 
 export default function SuperAdminHeader() {
-  const pathname = usePathname()
   const router = useRouter()
   const dispatch = useAppDispatch()
   const [profileOpen, setProfileOpen] = useState(false)
@@ -126,7 +125,7 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer 
-             bg-red-500 text-white 
+             bg-red-500 text-neutral-1 
              hover:bg-red-500 focus:bg-red-500 rounded-sm"
               onClick={handleLogout}
             >

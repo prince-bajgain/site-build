@@ -84,10 +84,10 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-[#F5F5F5] rounded-sm">
+      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-neutral-1 rounded-sm">
 
         <DialogHeader className="p-6 pb-2">
-          <DialogTitle className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">
+          <DialogTitle className="text-[20px] font-semibold text-neutral-11 border-b border-neutral-2 pb-4">
             Profile Settings
           </DialogTitle>
         </DialogHeader>
@@ -98,23 +98,23 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <div className="flex items-center gap-4">
             <Avatar className="size-16">
               <AvatarImage src={form.image} />
-              <AvatarFallback className="bg-[#18349B] text-white font-semibold">
+              <AvatarFallback className="bg-primary-6 text-neutral-1 font-semibold">
                 {getInitials(form.fullName)}
               </AvatarFallback>
             </Avatar>
 
             <div className="space-y-1.5">
-              <p className="text-l font-medium text-[#101828]">
+              <p className="text-[16px] font-medium text-neutral-11">
                 Profile Image
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-[12px] text-neutral-9">
                 Upload new image to change your profile image
               </p>
 
               <Button
                 size="sm"
                 onClick={handleUploadClick}
-                className="h-7 text-xs bg-[#18349B] hover:bg-[#122a7a] text-white px-5 rounded-sm mt-1 cursor-pointer"
+                className="h-7 text-xs bg-primary-6 hover:bg-primary-6/90 text-neutral-1 px-5 py-4 rounded-sm mt-1 cursor-pointer"
               >
                 Upload
               </Button>
@@ -133,26 +133,26 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           {/* Form */}
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-[#414651]">
+              <label className="text-sm font-medium text-neutral-9">
                 Full Name
               </label>
               <Input
                 name="fullName"
                 value={form.fullName}
                 onChange={handleChange}
-                className="mt-1 h-10"
+                className="mt-1 h-10 border-neutral-5 text-neutral-11 "
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium text-[#414651]">
+              <label className="text-sm font-medium text-neutral-9">
                 Email Address
               </label>
               <Input
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                className="mt-1 h-10"
+                className="mt-1 h-10 border-neutral-5 text-neutral-11 "
               />
               {errors.email && (
                 <p className="text-xs text-red-500 mt-1">
@@ -162,7 +162,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-10">
+        <div className="flex cursor-pointer justify-end gap-3 px-6 py-4 border-t border-gray-10">
           <Button
             variant="outline"
             onClick={handleDiscard}
@@ -174,7 +174,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <Button
             onClick={handleSave}
             disabled={!hasChanges || !isValid}
-            className="bg-[#18349B] hover:bg-[#122a7a] text-white rounded-sm disabled:opacity-50"
+            className="bg-primary-6 cursor-pointer hover:bg-primary-6/90 text-neutral-1 rounded-sm disabled:opacity-50"
           >
             Save Changes
           </Button>
