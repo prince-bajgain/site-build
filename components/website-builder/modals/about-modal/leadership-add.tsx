@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label"
 type LeadershipFormValues = {
 	Name: string
 	position: string
-	Photo?: string
+	Photo?: File | string
 }
 
 type ModalMode = "add" | "view" | "edit"
@@ -26,8 +26,9 @@ interface LeadershipAddModalProps {
 	onOpenChange: (open: boolean) => void
 	mode?: ModalMode
 	leadership?: LeadershipFormValues & { id: string }
-	onAdd?: (values: LeadershipFormValues) => void
-	onUpdate?: (id: string, values: LeadershipFormValues) => void
+	onAdd?: (values: LeadershipFormValues) => void | Promise<void>
+	onUpdate?: (id: string, values: LeadershipFormValues) => void | Promise<void>
+	isSaving?: boolean
 }
 
 export default function LeadershipAddModal({
@@ -37,24 +38,28 @@ export default function LeadershipAddModal({
 	leadership,
 	onAdd,
 	onUpdate,
+	isSaving = false,
 }: LeadershipAddModalProps) {
 	const [Name, setName] = useState("")
 	const [position, setPosition] = useState("")
 	const [Photo, setPhoto] = useState<string | undefined>(undefined)
 	const fileInputRef = useRef<HTMLInputElement>(null)
+	const [photoFile, setPhotoFile] = useState<File | undefined>(undefined)
 
 	useEffect(() => {
 		if (!open) {
 			setName("")
 			setPosition("")
 			setPhoto(undefined)
+						setPhotoFile(undefined)
 			return
 		}
 
 		if (mode === "view" || mode === "edit") {
 			setName(leadership?.Name || "")
 			setPosition(leadership?.position || "")
-			setPhoto(leadership?.Photo)
+			setPhoto(typeof leadership?.Photo === "string" ? leadership.Photo : undefined)
+					setPhotoFile(undefined)
 		}
 	}, [open, mode, leadership])
 
@@ -70,13 +75,14 @@ export default function LeadershipAddModal({
 			}
 		}
 		reader.readAsDataURL(file)
+		setPhotoFile(file)
 
 		if (fileInputRef.current) {
 			fileInputRef.current.value = ""
 		}
 	}
 
-	const handleSubmit = () => {
+	const handleSubmit = async () => {
 		const nextName = Name.trim()
 		const nextPosition = position.trim()
 
@@ -87,13 +93,13 @@ export default function LeadershipAddModal({
 		const values: LeadershipFormValues = {
 			Name: nextName,
 			position: nextPosition,
-			Photo: Photo,
+			Photo: photoFile ?? Photo,
 		}
 
 		if (mode === "add") {
-			onAdd?.(values)
+			await onAdd?.(values)
 		} else if (mode === "edit" && leadership?.id) {
-			onUpdate?.(leadership.id, values)
+			await onUpdate?.(leadership.id, values)
 		}
 
 		onOpenChange(false)
@@ -181,7 +187,10 @@ export default function LeadershipAddModal({
 								{!isReadOnly && (
 									<button
 										type="button"
-										onClick={() => setPhoto(undefined)}
+										onClick={() => {
+											setPhoto(undefined)
+											setPhotoFile(undefined)
+										}}
 										className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
 										aria-label="Remove photo"
 									>
@@ -219,9 +228,9 @@ export default function LeadershipAddModal({
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
-							disabled={!Name.trim() || !position.trim()}
+							disabled={!Name.trim() || !position.trim() || isSaving}
 						>
-							{submitLabel}
+							{isSaving ? "Saving..." : submitLabel}
 						</Button>
 					)}
 				</div>

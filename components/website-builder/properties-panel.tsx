@@ -23,7 +23,6 @@ import AboutAchievementSection from './sub-section/about/about-achievement';
 import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
-import LeadershipAddModal from './modals/about-modal/leadership-add';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
@@ -53,6 +52,7 @@ export default function PropertiesPanel({
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [openLeadershipSignal, setOpenLeadershipSignal] = useState(0);
   const [isContactDirty, setIsContactDirty] = useState(false);
   const [isContactLoading, setIsContactLoading] = useState(false);
   const [isContactSaving, setIsContactSaving] = useState(false);
@@ -195,7 +195,7 @@ export default function PropertiesPanel({
           </button>
         ): isLeadershipSection ? (
           <button
-            onClick={() => setIsLeadershipModalOpen(true)}
+            onClick={() => setOpenLeadershipSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -404,7 +404,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'leadership' && pageType === PAGE_TYPES.about && (
-        <AboutLeadershipSection />
+        <AboutLeadershipSection openAddModalSignal={openLeadershipSignal} />
       )}
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
@@ -430,11 +430,6 @@ export default function PropertiesPanel({
         <GalleryValueSection />
       )}
 
-      <LeadershipAddModal
-        open={isLeadershipModalOpen}
-        onOpenChange={setIsLeadershipModalOpen}
-      />
-      
       {selectedSection.type === 'menu' && (
         <RestroMenuSection />
       )}
