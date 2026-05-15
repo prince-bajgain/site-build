@@ -93,7 +93,7 @@ export default function SectionList({
               }`}
             >
               <GripVertical
-                className={`w-4 h-4 flex-shrink-0 ${
+                className={`w-4 h-4 shrink-0 ${
                   draggedItem === section.id
                     ? 'text-muted-foreground/50'
                     : selectedSectionId === section.id
@@ -116,7 +116,7 @@ export default function SectionList({
               </div>
 
               <Eye
-                className={`w-4 h-4 flex-shrink-0 ${
+                className={`w-4 h-4 shrink-0 ${
                   draggedItem === section.id
                     ? 'text-muted-foreground/50'
                     : selectedSectionId === section.id
@@ -130,7 +130,7 @@ export default function SectionList({
                   e.stopPropagation();
                   onDeleteSection(section.id);
                 }}
-                className={`p-1 transition-opacity flex-shrink-0 ${
+                className={`p-1 transition-opacity shrink-0 ${
                   draggedItem === section.id
                     ? 'opacity-50 cursor-not-allowed'
                     : selectedSectionId === section.id
