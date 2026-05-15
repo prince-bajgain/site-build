@@ -6,6 +6,7 @@ import { Loader2, Plus } from 'lucide-react';
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 import { useHomeHeaderHero } from '@/hooks/client/website-builder/use-home-header-hero';
 import { useAboutSection } from '@/hooks/client/website-builder/use-about';
+import { useAboutValues } from '@/hooks/client/website-builder/use-about-values';
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
@@ -48,6 +49,7 @@ export default function PropertiesPanel({
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
   const [openFacilitiesSignal, setOpenFacilitiesSignal] = useState(0);
+  const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
@@ -91,6 +93,15 @@ export default function PropertiesPanel({
     isSaving: isAboutSaving,
     save: saveAbout,
   } = useAboutSection(pageType === PAGE_TYPES.home || pageType === PAGE_TYPES.about);
+
+  const {
+    values: aboutValues,
+    addValue,
+    updateValue,
+    deleteValue,
+    toggleVisibility,
+    save: saveAboutValues,
+  } = useAboutValues(pageType === PAGE_TYPES.about);
 
   if (!selectedSection) {
     return (
@@ -168,7 +179,7 @@ export default function PropertiesPanel({
           </button>
         ) : isValuesSection ? (
           <button
-            onClick={() => setIsBenefitModalOpen(true)}
+            onClick={() => setOpenValuesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -397,7 +408,14 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
-        <AboutValuesSection />
+        <AboutValuesSection 
+          values={aboutValues}
+          openAddModalSignal={openValuesSignal}
+          onAddValue={addValue}
+          onUpdateValue={updateValue}
+          onDeleteValue={deleteValue}
+          onToggleVisibility={toggleVisibility}
+        />
       )}
 
       {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (

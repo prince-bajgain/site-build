@@ -42,6 +42,13 @@ export const getCoreValues = async (): Promise<CoreValue[]> => {
   return parseCoreValuesResponse(response.data);
 };
 
+export const getCoreValueById = async (id: number): Promise<CoreValue> => {
+  const response = await apiClient.get(
+    `${API_ENDPOINTS.WEBSITE_BUILDER.CORE_VALUES_BASE}${id}/`
+  );
+  return parseCoreValueResponse(response.data);
+};
+
 // export const createCoreValue = async (
 //   payload: CreateCoreValuePayload
 // ): Promise<CoreValue> => {
