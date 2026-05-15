@@ -85,8 +85,13 @@ export default function LeadershipAddModal({
 	const handleSubmit = async () => {
 		const nextName = Name.trim()
 		const nextPosition = position.trim()
+		const hasPhoto = Boolean(photoFile || Photo)
 
-		if (!nextName || !nextPosition) {
+		if (mode === "add" && (!nextName || !nextPosition || !hasPhoto)) {
+			return
+		}
+
+		if (mode === "edit" && (!nextName || !nextPosition)) {
 			return
 		}
 
@@ -115,6 +120,9 @@ export default function LeadershipAddModal({
 
 	const cancelLabel = mode === "edit" ? "Discard Changes" : "Cancel"
 	const submitLabel = mode === "add" ? "Add Member" : "Save Changes"
+	const isSubmitDisabled =
+		isSaving ||
+		(mode === "add" && (!Name.trim() || !position.trim() || !photoFile))
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -228,7 +236,7 @@ export default function LeadershipAddModal({
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
-							disabled={!Name.trim() || !position.trim() || isSaving}
+							disabled={isSubmitDisabled}
 						>
 							{isSaving ? "Saving..." : submitLabel}
 						</Button>
