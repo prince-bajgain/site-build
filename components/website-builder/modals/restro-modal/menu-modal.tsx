@@ -169,7 +169,7 @@ export default function MenuAddModal({
                         <Select value={selectedType} onValueChange={onSelectedTypeChange}>
                             <SelectTrigger
                                 id={typeSelectId}
-                                className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
+                                className="h-10 w-full rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
                             >
                                 <SelectValue placeholder="Select a type" />
                             </SelectTrigger>
@@ -190,7 +190,7 @@ export default function MenuAddModal({
                         <Select value={selectedCategory} onValueChange={onSelectedCategoryChange}>
                             <SelectTrigger
                                 id={categorySelectId}
-                                className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
+                                className="h-10 w-full rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
                             >
                                 <SelectValue placeholder="Select a category" />
                             </SelectTrigger>
