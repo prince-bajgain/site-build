@@ -13,6 +13,12 @@ import {
 let cachedCategories: RestaurantCategory[] | null = null;
 let cachedCategoriesPromise: Promise<RestaurantCategory[]> | null = null;
 
+const notifyCategoryChanged = () => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("restaurant-categories-changed"));
+  }
+};
+
 export const useRestaurantCategories = (enabled: boolean = true) => {
   const [categories, setCategories] = useState<RestaurantCategory[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -58,6 +64,7 @@ export const useRestaurantCategories = (enabled: boolean = true) => {
       const newCategory = await createRestaurantCategory({ name });
       setCategories((prev) => [newCategory, ...prev]);
       cachedCategories = [newCategory, ...(cachedCategories || [])];
+      notifyCategoryChanged();
       toast.success("Category added successfully");
       return newCategory;
     } catch (error) {
@@ -79,6 +86,7 @@ export const useRestaurantCategories = (enabled: boolean = true) => {
       cachedCategories = (cachedCategories || []).map((cat) =>
         cat.slug === slug ? updatedCategory : cat
       );
+      notifyCategoryChanged();
       toast.success("Category updated successfully");
       return updatedCategory;
     } catch (error) {
@@ -96,6 +104,7 @@ export const useRestaurantCategories = (enabled: boolean = true) => {
       await deleteRestaurantCategory(slug);
       setCategories((prev) => prev.filter((cat) => cat.slug !== slug));
       cachedCategories = (cachedCategories || []).filter((cat) => cat.slug !== slug);
+      notifyCategoryChanged();
       toast.success("Category deleted successfully");
     } catch (error) {
       console.error("Failed to delete category:", error);

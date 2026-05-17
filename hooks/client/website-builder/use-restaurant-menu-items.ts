@@ -16,6 +16,12 @@ let cachedMenuItems: RestaurantMenuItem[] | null = null;
 let cachedMenuItemsPromise: Promise<RestaurantMenuItem[]> | null = null;
 let cachedCategories: RestaurantCategory[] | null = null;
 
+const notifyMenuChanged = () => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("restaurant-menu-changed"));
+  }
+};
+
 export const useRestaurantMenuItems = (enabled: boolean = true) => {
   const [items, setItems] = useState<RestaurantMenuItem[]>([]);
   const [categories, setCategories] = useState<RestaurantCategory[]>([]);
@@ -67,14 +73,17 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
 
   useEffect(() => {
     const handler = () => {
+      cachedCategories = null;
       void loadData();
     }
     if (typeof window !== "undefined") {
       window.addEventListener("restaurant-categories-changed", handler)
+      window.addEventListener("restaurant-menu-changed", handler)
     }
     return () => {
       if (typeof window !== "undefined") {
         window.removeEventListener("restaurant-categories-changed", handler)
+        window.removeEventListener("restaurant-menu-changed", handler)
       }
     }
   }, [loadData])
@@ -97,6 +106,7 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
       });
       setItems((prev) => [newItem, ...prev]);
       cachedMenuItems = [newItem, ...(cachedMenuItems || [])];
+      notifyMenuChanged();
       toast.success("Menu item added successfully");
       return newItem;
     } catch (error) {
@@ -118,6 +128,7 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
       cachedMenuItems = (cachedMenuItems || []).map((i) =>
         i.id === id ? updatedItem : i
       );
+      notifyMenuChanged();
       toast.success("Menu item updated successfully");
       return updatedItem;
     } catch (error) {
@@ -135,6 +146,7 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
       await deleteRestaurantMenuItem(id);
       setItems((prev) => prev.filter((i) => i.id !== id));
       cachedMenuItems = (cachedMenuItems || []).filter((i) => i.id !== id);
+      notifyMenuChanged();
       toast.success("Menu item deleted successfully");
     } catch (error) {
       console.error("Failed to delete menu item:", error);
@@ -155,6 +167,7 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
       cachedMenuItems = (cachedMenuItems || []).map((i) =>
         i.id === id ? updatedItem : i
       );
+      notifyMenuChanged();
       toast.success(`Menu item ${isVisible ? "enabled" : "disabled"}`);
       return updatedItem;
     } catch (error) {

@@ -24,11 +24,11 @@ export function ConfirmDeleteDialog({
 }: ConfirmDeleteDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent overlayClassName="backdrop-blur-none" className="sm:max-w-[420px] rounded-sm p-0 gap-0 bg-[#FDFDFD] overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent overlayClassName="backdrop-blur-none" className="sm:max-w-md rounded-sm p-0 gap-0 bg-[#FDFDFD] overflow-hidden [&>button:last-child]:hidden">
 
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-3">
-          <DialogTitle className="text-[18px] font-semibold text-[#101828">
+          <DialogTitle className="text-[18px] font-semibold text-[#101828]">
             Confirm Delete
           </DialogTitle>
 

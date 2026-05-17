@@ -28,6 +28,7 @@ import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
 import RestroControls from './builders/restro-builder/restro-controls';
 import CategoryModal from './modals/restro-modal/category-modal';
+import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-restaurant-menu-items';
 import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
@@ -126,6 +127,7 @@ export default function PropertiesPanel({
   const isLeadershipSection = selectedSection.type === 'leadership';
   const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
   const isRestroMenuSection = selectedSection.type === 'menu';
+  const { addMenuItem, updateMenuItem } = useRestaurantMenuItems(isRestroMenuSection);
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
@@ -440,6 +442,8 @@ export default function PropertiesPanel({
       <MenuAddModal
         open={isRestroMenuModalOpen}
         onOpenChange={setIsRestroMenuModalOpen}
+        onAdd={addMenuItem}
+        onUpdate={updateMenuItem}
       />
 
       <CategoryModal

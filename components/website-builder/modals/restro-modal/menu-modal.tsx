@@ -77,7 +77,7 @@ export default function MenuAddModal({
         }
     }, [open, mode, value])
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         const nextName = name.trim()
         const nextPrice = parseFloat(price)
         const nextType = type.trim()
@@ -87,22 +87,26 @@ export default function MenuAddModal({
             return
         }
 
-        if (mode === "add") {
-            onAdd?.({
-                name: nextName,
-                price: nextPrice,
-                type: nextType,
-                category: nextCategoryId,
-            })
-        } else if (mode === "edit" && value?.id) {
-            onUpdate?.(value.id, {
-                name: nextName,
-                price: nextPrice,
-                type: nextType,
-                category: nextCategoryId,
-            })
+        try {
+            if (mode === "add") {
+                await onAdd?.({
+                    name: nextName,
+                    price: nextPrice,
+                    type: nextType,
+                    category: nextCategoryId,
+                })
+            } else if (mode === "edit" && value?.id) {
+                await onUpdate?.(value.id, {
+                    name: nextName,
+                    price: nextPrice,
+                    type: nextType,
+                    category: nextCategoryId,
+                })
+            }
+            onOpenChange(false)
+        } catch (error) {
+            console.error("Failed to save dish:", error)
         }
-        onOpenChange(false)
     }
 
     return (
