@@ -35,7 +35,7 @@ export const API_ENDPOINTS = {
     CORE_VALUES_BASE: `/api/v1/aboutus/core-values/`,
     TEAM_MEMBERS_BASE: `/api/v1/aboutus/teams/`,
     RESTAURANT_MENU_CATEGORY_BASE: `/api/v1/resturant-menu/menu-category/`,
-    RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu/`,
+    RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu-item/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

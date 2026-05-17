@@ -1,59 +1,101 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo, useState, useEffect } from "react"
 
 import Pagination from "@/components/common/pagination"
 import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
-import { menuRows } from "@/lib/client/restro/restro.data"
+import CategoryModal from "@/components/website-builder/modals/restro-modal/category-modal"
 import { MenuPanel } from "@/components/website-builder/builders/restro-builder/restro-menu"
 import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
+// controls moved to top properties header; no local import
 
 type ModalMode = "add" | "view" | "edit"
 
 interface Props {
     searchQuery?: string
+    vegFilter?: "all" | "veg" | "non-veg"
+    onVegFilterChange?: (value: "all" | "veg" | "non-veg") => void
 }
 
-export default function RestroMenuSection({ searchQuery }: Props) {
+export default function RestroMenuSection({ searchQuery: initialSearchQuery = "", vegFilter: externalVegFilter, onVegFilterChange }: Props) {
     const [currentPage, setCurrentPage] = useState(1)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<any | null>(null)
+    const [selectedItem, setSelectedItem] = useState<any | null>(null)
+    const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
+    const [vegFilter, setVegFilter] = useState<"all" | "veg" | "non-veg">(externalVegFilter ?? "all")
+    const [activeCategory, setActiveCategory] = useState<string>("All")
+    const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false)
     const itemsPerPage = 5
-    const { items, isLoading, isSaving, addMenuItem, updateMenuItem, removeMenuItem, toggleItemVisibility } = useRestaurantMenuItems(true)
+
+    useEffect(() => {
+        setSearchQuery(initialSearchQuery)
+    }, [initialSearchQuery])
+
+    useEffect(() => {
+        if (externalVegFilter !== undefined) setVegFilter(externalVegFilter)
+    }, [externalVegFilter])
+
+    const { items, categories, isLoading, isSaving, addMenuItem, updateMenuItem, removeMenuItem, toggleItemVisibility, getCategoryName, refetch } = useRestaurantMenuItems(true)
 
     const filtered = useMemo(() => {
-        const q = (searchQuery || "").trim().toLowerCase()
-        if (!q) return items
-        return items.filter((v) => v.dish_name.toLowerCase().includes(q))
-    }, [items, searchQuery])
+        let result = items
+
+        // Search filter
+        const q = searchQuery.trim().toLowerCase()
+        if (q) {
+            result = result.filter((item) => item.name.toLowerCase().includes(q))
+        }
+
+        // Veg/Non-veg filter
+        if (vegFilter === "veg") {
+            result = result.filter((item) => item.type === "veg")
+        } else if (vegFilter === "non-veg") {
+            result = result.filter((item) => item.type === "non-veg")
+        }
+
+            // Category filter
+            if (activeCategory && activeCategory !== "All") {
+                result = result.filter((item) => getCategoryName(item.category) === activeCategory)
+            }
+
+        return result
+    }, [items, searchQuery, vegFilter, activeCategory, categories])
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage))
 
-    const paginatedValues = useMemo(() => {
+    const paginatedItems = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage
         return filtered.slice(start, start + itemsPerPage)
     }, [filtered, currentPage])
 
+    // useRestaurantMenuItems provides getCategoryName
+
     const handleViewDetails = (id: number) => {
-        const value = items.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
+        const item = items.find((a) => a.id === id)
+        if (item) {
+            setSelectedItem(item)
             setModalMode("view")
             setModalOpen(true)
         }
     }
 
     const handleEditDetails = (id: number) => {
-        const value = items.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
+        const item = items.find((a) => a.id === id)
+        if (item) {
+            setSelectedItem(item)
             setModalMode("edit")
             setModalOpen(true)
         }
     }
 
-    const handleAddValue = async (newValues: { dish_name: string; price: string; types: string[]; categories: string[] }) => {
+    const handleAddDish = () => {
+        setSelectedItem(null)
+        setModalMode("add")
+        setModalOpen(true)
+    }
+
+    const handleAddValue = async (newValues: { name: string; price: number; type: string; category: number }) => {
         try {
             await addMenuItem(newValues)
         } catch (error) {
@@ -61,20 +103,33 @@ export default function RestroMenuSection({ searchQuery }: Props) {
         }
     }
 
-    const handleUpdatevalue = async (id: string, values: { dish_name: string; price: string; types: string[]; categories: string[] }) => {
+    const handleUpdatevalue = async (id: number, values: { name: string; price: number; type: string; category: number }) => {
         try {
-            await updateMenuItem(Number(id), values as any)
+            await updateMenuItem(id, values as any)
         } catch (error) {
             console.error("Failed to update menu item:", error)
         }
     }
 
-    const rows = paginatedValues.map((v) => ({
-        id: String(v.id),
-        dishName: v.dish_name,
-        price: v.price,
-        types: v.types.join(', '),
-        available: v.available,
+    const handleToggleVisibility = async (idStr: string) => {
+        const id = parseInt(idStr)
+        const item = items.find((i) => i.id === id)
+        if (item) {
+            try {
+                await toggleItemVisibility(id, !item.is_visible)
+            } catch (error) {
+                console.error("Failed to toggle visibility:", error)
+            }
+        }
+    }
+
+    const rows = paginatedItems.map((item) => ({
+        id: String(item.id),
+        dishName: item.name,
+        price: item.price.toString(),
+        types: item.type,
+        available: item.is_visible,
+        category: getCategoryName(item.category),
     }))
 
     if (isLoading) {
@@ -90,8 +145,18 @@ export default function RestroMenuSection({ searchQuery }: Props) {
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden border border-border bg-background">
-                 <MenuPanel rows={rows} />
-                 <div className="flex items-center justify-center py-3">
+                                <MenuPanel 
+                                    rows={rows} 
+                                    categories={categories.map((c) => c.name)}
+                                    activeCategory={activeCategory}
+                                    onCategoryChange={(cat) => setActiveCategory(cat)}
+                                    vegFilter={vegFilter}
+                                    onVegFilterChange={(v) => setVegFilter(v)}
+                                    onViewDetails={(id) => handleViewDetails(parseInt(id))}
+                                    onEditDetails={(id) => handleEditDetails(parseInt(id))}
+                                    onToggleVisibility={handleToggleVisibility}
+                                />
+                <div className="flex items-center justify-center py-3">
                     <Pagination
                         currentPage={currentPage}
                         totalPages={totalPages}
@@ -99,21 +164,26 @@ export default function RestroMenuSection({ searchQuery }: Props) {
                     />
                 </div>
             </div>
-            
 
             <MenuAddModal
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
-                value={selectedValue ? { 
-                    id: String(selectedValue.id),
-                    dish_name: selectedValue.dish_name,
-                    price: selectedValue.price,
-                    types: selectedValue.types,
-                    categories: selectedValue.categories
+                value={selectedItem ? {
+                    id: selectedItem.id,
+                    name: selectedItem.name,
+                    price: selectedItem.price,
+                    type: selectedItem.type,
+                    category: selectedItem.category,
+                    is_visible: selectedItem.is_visible,
                 } : undefined}
                 onAdd={handleAddValue}
                 onUpdate={handleUpdatevalue}
+            />
+
+            <CategoryModal
+                open={isCategoryModalOpen}
+                onOpenChange={setIsCategoryModalOpen}
             />
         </>
     )

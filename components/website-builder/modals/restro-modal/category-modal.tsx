@@ -34,6 +34,9 @@ export default function CategoryModal({ open, onOpenChange }: CategoryModalProps
         try {
             await addCategory(n)
             onOpenChange(false)
+            if (typeof window !== "undefined") {
+                window.dispatchEvent(new Event("restaurant-categories-changed"))
+            }
         } catch (error) {
             console.error("Failed to add category:", error)
         }

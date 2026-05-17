@@ -9,35 +9,48 @@ import {
   deleteRestaurantMenuItem,
   type RestaurantMenuItem,
 } from "@/services/client/website-builder/restro-menu.api";
+import { getRestaurantCategories } from "@/services/client/website-builder/restro-category.api";
+import type { RestaurantCategory } from "@/services/client/website-builder/restro-category.api";
 
 let cachedMenuItems: RestaurantMenuItem[] | null = null;
 let cachedMenuItemsPromise: Promise<RestaurantMenuItem[]> | null = null;
+let cachedCategories: RestaurantCategory[] | null = null;
 
 export const useRestaurantMenuItems = (enabled: boolean = true) => {
   const [items, setItems] = useState<RestaurantMenuItem[]>([]);
+  const [categories, setCategories] = useState<RestaurantCategory[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
-  const loadMenuItems = useCallback(async () => {
+  const loadData = useCallback(async () => {
     if (!enabled) {
-      setIsLoading(false);
-      return;
-    }
-
-    if (cachedMenuItems) {
-      setItems(cachedMenuItems);
       setIsLoading(false);
       return;
     }
 
     setIsLoading(true);
     try {
-      const fetchedItems = cachedMenuItemsPromise
-        ? await cachedMenuItemsPromise
-        : await (cachedMenuItemsPromise = getRestaurantMenuItems());
+      // Load categories
+      if (cachedCategories) {
+        setCategories(cachedCategories);
+      } else {
+        const fetchedCategories = await getRestaurantCategories();
+        cachedCategories = fetchedCategories;
+        setCategories(fetchedCategories);
+      }
 
+      // Load menu items
+      let fetchedItems: RestaurantMenuItem[];
+      if (cachedMenuItems) {
+        fetchedItems = cachedMenuItems;
+      } else if (cachedMenuItemsPromise) {
+        fetchedItems = await cachedMenuItemsPromise;
+      } else {
+        cachedMenuItemsPromise = getRestaurantMenuItems();
+        fetchedItems = await cachedMenuItemsPromise;
+        cachedMenuItemsPromise = null;
+      }
       cachedMenuItems = fetchedItems;
-      cachedMenuItemsPromise = null;
       setItems(fetchedItems);
     } catch (error) {
       cachedMenuItemsPromise = null;
@@ -49,20 +62,38 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
   }, [enabled]);
 
   useEffect(() => {
-    void loadMenuItems();
-  }, [loadMenuItems]);
+    void loadData();
+  }, [loadData]);
+
+  useEffect(() => {
+    const handler = () => {
+      void loadData();
+    }
+    if (typeof window !== "undefined") {
+      window.addEventListener("restaurant-categories-changed", handler)
+    }
+    return () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("restaurant-categories-changed", handler)
+      }
+    }
+  }, [loadData])
+
+  const getCategoryName = useCallback((categoryId: number): string => {
+    return categories.find((cat) => cat.id === categoryId)?.name || "Unknown";
+  }, [categories]);
 
   const addMenuItem = useCallback(async (item: {
-    dish_name: string;
-    price: string;
-    types: string[];
-    categories: string[];
+    name: string;
+    price: number;
+    type: string;
+    category: number;
   }) => {
     setIsSaving(true);
     try {
       const newItem = await createRestaurantMenuItem({
         ...item,
-        available: true,
+        is_visible: true,
       });
       setItems((prev) => [newItem, ...prev]);
       cachedMenuItems = [newItem, ...(cachedMenuItems || [])];
@@ -114,17 +145,17 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
     }
   }, []);
 
-  const toggleItemVisibility = useCallback(async (id: number, available: boolean) => {
+  const toggleItemVisibility = useCallback(async (id: number, isVisible: boolean) => {
     setIsSaving(true);
     try {
-      const updatedItem = await updateRestaurantMenuItem(id, { available });
+      const updatedItem = await updateRestaurantMenuItem(id, { is_visible: isVisible });
       setItems((prev) =>
         prev.map((i) => (i.id === id ? updatedItem : i))
       );
       cachedMenuItems = (cachedMenuItems || []).map((i) =>
         i.id === id ? updatedItem : i
       );
-      toast.success(`Menu item ${available ? "enabled" : "disabled"}`);
+      toast.success(`Menu item ${isVisible ? "enabled" : "disabled"}`);
       return updatedItem;
     } catch (error) {
       console.error("Failed to toggle menu item visibility:", error);
@@ -137,12 +168,14 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
 
   return {
     items,
+    categories,
     isLoading,
     isSaving,
     addMenuItem,
     updateMenuItem,
     removeMenuItem,
     toggleItemVisibility,
-    refetch: loadMenuItems,
+    getCategoryName,
+    refetch: loadData,
   };
 };

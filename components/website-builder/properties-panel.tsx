@@ -97,6 +97,7 @@ export default function PropertiesPanel({
     isSaving: isAboutSaving,
     save: saveAbout,
   } = useAboutSection(pageType === PAGE_TYPES.home || pageType === PAGE_TYPES.about);
+  const [vegFilter, setVegFilter] = useState<"all" | "veg" | "non-veg">("all");
 
   const {
     values: aboutValues,
@@ -433,7 +434,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'menu' && (
-        <RestroMenuSection searchQuery={searchQuery} />
+        <RestroMenuSection searchQuery={searchQuery} vegFilter={vegFilter} onVegFilterChange={(v) => setVegFilter(v as any)} />
       )}
 
       <MenuAddModal

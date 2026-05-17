@@ -6,53 +6,60 @@ const RestaurantMenuItemSchema = z.object({
   id: z.number(),
   created_at: z.string(),
   updated_at: z.string(),
-  dish_name: z.string(),
-  price: z.string(),
-  types: z.array(z.string()),
-  categories: z.array(z.string()),
-  available: z.boolean(),
+  name: z.string(),
+  price: z.number(),
+  type: z.string(),
+  is_visible: z.boolean(),
+  category: z.number(),
 });
-
-const RestaurantMenuItemsListSchema = z.array(RestaurantMenuItemSchema);
 
 export type RestaurantMenuItem = z.infer<typeof RestaurantMenuItemSchema>;
 
 type CreateMenuItemPayload = {
-  dish_name: string;
-  price: string;
-  types: string[];
-  categories: string[];
-  available?: boolean;
+  name: string;
+  price: number;
+  type: string;
+  category: number;
+  is_visible?: boolean;
 };
 
 type UpdateMenuItemPayload = {
-  dish_name?: string;
-  price?: string;
-  types?: string[];
-  categories?: string[];
-  available?: boolean;
+  name?: string;
+  price?: number;
+  type?: string;
+  category?: number;
+  is_visible?: boolean;
 };
 
-const parseRestaurantMenuItemsResponse = (raw: unknown): RestaurantMenuItem[] => {
-  return RestaurantMenuItemsListSchema.parse(Array.isArray(raw) ? raw : []);
-};
-
-const parseRestaurantMenuItemResponse = (raw: unknown): RestaurantMenuItem => {
-  return RestaurantMenuItemSchema.parse(raw);
+const parsePaginatedResponse = (raw: any) => {
+  return {
+    count: raw.count || 0,
+    next: raw.next || null,
+    previous: raw.previous || null,
+    results: Array.isArray(raw.results) ? raw.results : [],
+  };
 };
 
 export const getRestaurantMenuItems = async (): Promise<RestaurantMenuItem[]> => {
   const response = await apiClient.get(
-    API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE
+    `${API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE}`
   );
-  return parseRestaurantMenuItemsResponse(response.data);
+  const paginated = parsePaginatedResponse(response.data);
+  return paginated.results.map((item: any) => RestaurantMenuItemSchema.parse(item));
 };
 
 export const getRestaurantMenuItemById = async (id: number): Promise<RestaurantMenuItem> => {
   const response = await apiClient.get(
     `${API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE}${id}/`
   );
-  return parseRestaurantMenuItemResponse(response.data);
+  return RestaurantMenuItemSchema.parse(response.data);
+};
+
+export const getMenuItemsByCategory = async (categorySlug: string): Promise<RestaurantMenuItem> => {
+  const response = await apiClient.get(
+    `${API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE}${categorySlug}/from-category/`
+  );
+  return RestaurantMenuItemSchema.parse(response.data);
 };
 
 export const createRestaurantMenuItem = async (payload: CreateMenuItemPayload): Promise<RestaurantMenuItem> => {
@@ -60,7 +67,7 @@ export const createRestaurantMenuItem = async (payload: CreateMenuItemPayload): 
     API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE,
     payload
   );
-  return parseRestaurantMenuItemResponse(response.data);
+  return RestaurantMenuItemSchema.parse(response.data);
 };
 
 export const updateRestaurantMenuItem = async (
@@ -71,7 +78,7 @@ export const updateRestaurantMenuItem = async (
     `${API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE}${id}/`,
     payload
   );
-  return parseRestaurantMenuItemResponse(response.data);
+  return RestaurantMenuItemSchema.parse(response.data);
 };
 
 export const deleteRestaurantMenuItem = async (id: number): Promise<void> => {
@@ -79,3 +86,4 @@ export const deleteRestaurantMenuItem = async (id: number): Promise<void> => {
     `${API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_MENU_BASE}${id}/`
   );
 };
+

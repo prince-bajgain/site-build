@@ -14,13 +14,13 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { useRestaurantCategories } from "@/hooks/client/website-builder/use-restaurant-categories"
+import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
 
 type MenuFormValues = {
-    dish_name: string
-    price: string
-    types: string[]
-    categories: string[]
+    name: string
+    price: number
+    type: string
+    category: number
 }
 
 type ModalMode = "add" | "view" | "edit"
@@ -29,9 +29,16 @@ interface MenuAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode?: ModalMode
-    value?: MenuFormValues & { id: string }
+    value?: {
+        id: number
+        name: string
+        price: number
+        type: string
+        category: number
+        is_visible: boolean
+    }
     onAdd?: (values: MenuFormValues) => void
-    onUpdate?: (id: string, values: MenuFormValues) => void
+    onUpdate?: (id: number, values: MenuFormValues) => void
 }
 
 export default function MenuAddModal({
@@ -42,70 +49,61 @@ export default function MenuAddModal({
     onAdd,
     onUpdate,
 }: MenuAddModalProps) {
-    const [dish, setDish] = useState("")
+    const [name, setName] = useState("")
     const [price, setPrice] = useState("")
-    const [types, setTypes] = useState<string[]>([])
-    const [selectedCategory, setSelectedCategory] = useState<string>("")
-    const { categories, isLoading: isCategoriesLoading } = useRestaurantCategories(open)
+    const [type, setType] = useState("")
+    const [categoryId, setCategoryId] = useState("")
+    const { categories, isLoading: isCategoriesLoading } = useRestaurantMenuItems(open)
 
     const typeOptions = [
         { value: "veg", label: "Veg" },
         { value: "non-veg", label: "Non-Veg" },
-        { value: "spicy", label: "Spicy" },
     ]
 
-    const typeSelectId = "select-type"
-    const categorySelectId = "select-category"
-
-    const selectedType = types[0] ?? ""
-
-    const onSelectedTypeChange = (val: string) => setTypes(val ? [val] : [])
-    const onSelectedCategoryChange = (val: string) => setSelectedCategory(val)
+    const isReadOnly = mode === "view"
+    const modalTitle = mode === "add" ? "Add New Dish" : mode === "edit" ? "Edit Dish" : "View Dish"
 
     useEffect(() => {
         if (!open) {
-            setDish("")
+            setName("")
             setPrice("")
-            setTypes([])
-            setSelectedCategory("")
+            setType("")
+            setCategoryId("")
         } else if (mode === "view" || mode === "edit") {
-            setDish(value?.dish_name || "")
-            setPrice(value?.price || "")
-            setTypes(value?.types || [])
-            setSelectedCategory(value?.categories?.[0] || "")
+            setName(value?.name || "")
+            setPrice(value?.price?.toString() || "")
+            setType(value?.type || "")
+            setCategoryId(value?.category?.toString() || "")
         }
     }, [open, mode, value])
 
     const handleSubmit = () => {
-        const nextDish = dish.trim()
-        const nextPrice = price.trim()
-        const nextTypes = types.map((t) => t.trim()).filter((t) => t)
-        const nextCategories = selectedCategory ? [selectedCategory] : []
+        const nextName = name.trim()
+        const nextPrice = parseFloat(price)
+        const nextType = type.trim()
+        const nextCategoryId = parseInt(categoryId)
 
-        if (!nextDish || !nextPrice || nextTypes.length === 0 || nextCategories.length === 0) {
+        if (!nextName || !nextPrice || !nextType || !nextCategoryId) {
             return
         }
 
         if (mode === "add") {
             onAdd?.({
-                dish_name: nextDish,
+                name: nextName,
                 price: nextPrice,
-                types: nextTypes,
-                categories: nextCategories,
+                type: nextType,
+                category: nextCategoryId,
             })
         } else if (mode === "edit" && value?.id) {
             onUpdate?.(value.id, {
-                dish_name: nextDish,
+                name: nextName,
                 price: nextPrice,
-                types: nextTypes,
-                categories: nextCategories,
+                type: nextType,
+                category: nextCategoryId,
             })
         }
         onOpenChange(false)
     }
-
-    const isReadOnly = mode === "view"
-    const modalTitle = mode === "add" ? "Add New Dish" : mode === "edit" ? "Edit Dish" : "View Dish"
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -127,14 +125,14 @@ export default function MenuAddModal({
 
                 <div className="space-y-6 px-6 py-5">
                     <div>
-                        <Label htmlFor="value-dish" className="mb-2 block text-base font-medium text-foreground">
+                        <Label htmlFor="value-name" className="mb-2 block text-base font-medium text-foreground">
                             Dish Name
                         </Label>
                         <Input
-                            id="value-dish"
-                            value={dish}
-                            onChange={(e) => !isReadOnly && setDish(e.target.value)}
-                            placeholder="e.g. Momo,Pizza,Burger"
+                            id="value-name"
+                            value={name}
+                            onChange={(e) => !isReadOnly && setName(e.target.value)}
+                            placeholder="e.g. Momo, Pizza, Burger"
                             disabled={isReadOnly}
                             className="h-11 text-base"
                         />
@@ -146,9 +144,9 @@ export default function MenuAddModal({
                         </Label>
                         <Input
                             id="value-price"
-                            type="string"
+                            type="number"
                             value={price}
-                            onChange={(e) => !isReadOnly && setPrice(e.target.value) || 0}
+                            onChange={(e) => !isReadOnly && setPrice(e.target.value)}
                             placeholder="e.g. 10.99"
                             disabled={isReadOnly}
                             className="h-11 text-base"
@@ -156,20 +154,20 @@ export default function MenuAddModal({
                     </div>
 
                     <div>
-                        <Label htmlFor="value-types" className="mb-2 block text-base font-medium text-foreground">
+                        <Label htmlFor="value-type" className="mb-2 block text-base font-medium text-foreground">
                             Type
                         </Label>
-                        <Select value={selectedType} onValueChange={onSelectedTypeChange}>
+                        <Select value={type} onValueChange={setType} disabled={isReadOnly || isCategoriesLoading}>
                             <SelectTrigger
-                                id={typeSelectId}
+                                id="value-type"
                                 className="h-10 w-full rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
                             >
                                 <SelectValue placeholder="Select a type" />
                             </SelectTrigger>
                             <SelectContent>
-                                {typeOptions.map((type) => (
-                                    <SelectItem key={type.value} value={type.value}>
-                                        {type.label}
+                                {typeOptions.map((opt) => (
+                                    <SelectItem key={opt.value} value={opt.value}>
+                                        {opt.label}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -177,19 +175,19 @@ export default function MenuAddModal({
                     </div>
 
                     <div>
-                        <Label htmlFor="value-categories" className="mb-2 block text-base font-medium text-foreground">
+                        <Label htmlFor="value-category" className="mb-2 block text-base font-medium text-foreground">
                             Category
                         </Label>
-                        <Select value={selectedCategory} onValueChange={onSelectedCategoryChange} disabled={isReadOnly || isCategoriesLoading}>
+                        <Select value={categoryId} onValueChange={setCategoryId} disabled={isReadOnly || isCategoriesLoading}>
                             <SelectTrigger
-                                id={categorySelectId}
+                                id="value-category"
                                 className="h-10 w-full rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"
                             >
                                 <SelectValue placeholder={isCategoriesLoading ? "Loading categories..." : "Select a category"} />
                             </SelectTrigger>
                             <SelectContent>
                                 {categories.map((category) => (
-                                    <SelectItem key={category.slug} value={category.slug}>
+                                    <SelectItem key={category.id} value={category.id.toString()}>
                                         {category.name}
                                     </SelectItem>
                                 ))}
@@ -212,7 +210,7 @@ export default function MenuAddModal({
                             type="button"
                             className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
                             onClick={handleSubmit}
-                            disabled={!dish.trim() || !price.toString().trim() || types.length === 0 || !selectedCategory}
+                            disabled={!name.trim() || !price || !type || !categoryId}
                         >
                             {mode === "add" ? "Add Dish" : "Update Dish"}
                         </Button>
