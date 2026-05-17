@@ -444,9 +444,6 @@ export default function PropertiesPanel({
       <CategoryModal
         open={isCategoryModalOpen}
         onOpenChange={setIsCategoryModalOpen}
-        onAdd={(name) => {
-          console.log('Add new category:', name)
-        }}
       />
 
       <GalleryAddModal

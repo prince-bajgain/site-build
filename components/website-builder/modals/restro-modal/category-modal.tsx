@@ -13,25 +13,30 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useRestaurantCategories } from "@/hooks/client/website-builder/use-restaurant-categories"
 
 interface CategoryModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
-    onAdd?: (name: string) => void
 }
 
-export default function CategoryModal({ open, onOpenChange, onAdd }: CategoryModalProps) {
+export default function CategoryModal({ open, onOpenChange }: CategoryModalProps) {
     const [name, setName] = useState("")
+    const { addCategory, isSaving } = useRestaurantCategories(open)
 
     useEffect(() => {
         if (!open) setName("")
     }, [open])
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         const n = name.trim()
         if (!n) return
-        onAdd?.(n)
-        onOpenChange(false)
+        try {
+            await addCategory(n)
+            onOpenChange(false)
+        } catch (error) {
+            console.error("Failed to add category:", error)
+        }
     }
 
     return (
@@ -61,8 +66,10 @@ export default function CategoryModal({ open, onOpenChange, onAdd }: CategoryMod
                 </div>
 
                 <div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
-                    <Button type="button" variant="outline" className="h-10 min-w-28 text-base" onClick={() => onOpenChange(false)}>Cancel</Button>
-                    <Button type="button" className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5" onClick={handleSubmit} disabled={!name.trim()}>Add Category</Button>
+                    <Button type="button" variant="outline" className="h-10 min-w-28 text-base" onClick={() => onOpenChange(false)} disabled={isSaving}>Cancel</Button>
+                    <Button type="button" className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5" onClick={handleSubmit} disabled={!name.trim() || isSaving}>
+                        {isSaving ? "Adding..." : "Add Category"}
+                    </Button>
                 </div>
             </DialogContent>
         </Dialog>
