@@ -36,7 +36,7 @@ export function MenuPanel({ rows }: MenuPanelProps) {
   const [currentPage, setCurrentPage] = useState(1)
 
   return (
-    <Card className="flex flex-col gap-0 rounded-lg border-none bg-white shadow-sm ring-1 ring-neutral-4 overflow-hidden">
+    <Card className="flex flex-col gap-0 rounded-sm border-none bg-white shadow-sm ring-1 ring-neutral-4 overflow-hidden">
       <CardHeader className="p-6 pb-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <CardTitle className="text-lg font-medium text-neutral-8">Menu</CardTitle>
@@ -61,7 +61,7 @@ export function MenuPanel({ rows }: MenuPanelProps) {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-10">
-          <div className="flex items-center gap-1 p-1 bg-neutral-2 rounded-sm">
+          <div className="flex items-center gap-1 p-1 bg-neutral-2 rounded-none">
             {TABS.map((tab) => (
               <button
                 key={tab.label}
@@ -75,7 +75,7 @@ export function MenuPanel({ rows }: MenuPanelProps) {
               >
                 {tab.label}
                 {tab.count && (
-                  <span className="flex size-5 items-center justify-center rounded bg-primary-6 text-[10px] text-white">
+                  <span className="flex size-5 items-center justify-center rounded-none bg-primary-6 text-[10px] text-white">
                     {tab.count}
                   </span>
                 )}

@@ -8,7 +8,7 @@ export function RestaurantTopBar() {
       <h1 className="truncate text-xl font-semibold text-foreground">Restaurant & Menu</h1>
 
       <div className="flex items-center gap-2">
-        <Button className="h-9 shrink-0 rounded-md bg-primary-6 px-4 text-sm font-medium text-white hover:bg-primary-7">
+        <Button className="h-9 shrink-0 rounded-sm bg-primary-6 px-4 text-sm font-medium text-white hover:bg-primary-7">
           <Download className="size-4" />
           Export
         </Button>

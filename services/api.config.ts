@@ -20,10 +20,15 @@ export const API_ENDPOINTS = {
     CREATE_UNION: `${BASE_URL}/user/create-union/`,
   },
   WEBSITE_BUILDER: {
-    GET_HEADER: `/api/v1/home-page/header-and-hero/get/`,
+    GET_HOME_HEADER: `/api/v1/home-page/header-and-hero/get/`,
     UPDATE_HEADER: `/api/v1/home-page/header-and-hero/update/`,
     GET_ABOUT_US: `/api/v1/aboutus/aboutus/get/`,
     UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
+    GET_FACILITIES: `/api/v1/facilities/facilities/`,
+    FACILITIES_BASE: `/api/v1/facilities/facilities/`,
+    GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
+    UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
+    AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

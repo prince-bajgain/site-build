@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { ChangeEvent, useEffect, useRef, useState } from "react"
 import { Upload, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -16,8 +16,9 @@ import { Label } from "@/components/ui/label"
 import { SunEditorRichTextEditor } from "@/components/common/text-editor/sun-editor-rich-text"
 
 type FacilityFormValues = {
-    facility_name: string
+    name: string
     description: string
+    image?: File | null
 }
 
 type ModalMode = "add" | "view" | "edit"
@@ -26,7 +27,7 @@ interface FacilityAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode?: ModalMode
-    value?: FacilityFormValues & { id: string }
+    value?: Omit<FacilityFormValues, "image"> & { id: string; imageUrl?: string }
     onAdd?: (values: FacilityFormValues) => void
     onUpdate?: (id: string, values: FacilityFormValues) => void
 }
@@ -41,16 +42,44 @@ export default function FacilityAddModal({
 }: FacilityAddModalProps) {
     const [name, setName] = useState("")
     const [description, setDescription] = useState("")
+    const [imageFile, setImageFile] = useState<File | null>(null)
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
+    const fileInputRef = useRef<HTMLInputElement>(null)
 
     useEffect(() => {
         if (!open) {
             setName("")
             setDescription("")
+            setImageFile(null)
+            setImagePreviewUrl(null)
         } else if (mode === "view" || mode === "edit") {
-            setName(value?.facility_name || "")
+            setName(value?.name || "")
             setDescription(value?.description || "")
+            setImageFile(null)
+            setImagePreviewUrl(value?.imageUrl || null)
         }
     }, [open, mode, value])
+
+    useEffect(() => {
+        if (!imageFile) {
+            return;
+        }
+
+        const objectUrl = URL.createObjectURL(imageFile)
+        setImagePreviewUrl(objectUrl)
+
+        return () => URL.revokeObjectURL(objectUrl)
+    }, [imageFile])
+
+    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+
+        setImageFile(file)
+        if (fileInputRef.current) {
+            fileInputRef.current.value = ""
+        }
+    }
 
     const handleSubmit = () => {
         const nextFacilityName = name.trim()
@@ -62,13 +91,15 @@ export default function FacilityAddModal({
 
         if (mode === "add") {
             onAdd?.({
-                facility_name: nextFacilityName,
+                name: nextFacilityName,
                 description: nextDescription,
+                image: imageFile,
             })
         } else if (mode === "edit" && value?.id) {
             onUpdate?.(value.id, {
-                facility_name: nextFacilityName,
+                name: nextFacilityName,
                 description: nextDescription,
+                image: imageFile,
             })
         }
         onOpenChange(false)
@@ -133,15 +164,53 @@ export default function FacilityAddModal({
                         <label className="text-sm font-medium text-foreground block mb-2">
                             Facility Image
                         </label>
-                        <div className="border border-dashed border-border min-h-44 p-8 flex flex-col items-center justify-center cursor-pointer hover:border-foreground/50 transition-colors">
-                        <Upload className="w-8 h-8 text-muted-foreground mb-2" />
-                        <p className="text-base text-foreground text-center">
-                            Click or drag and drop to upload a file
-                        </p>
-                        <p className="text-xs text-muted-foreground text-center mt-1">
-                            PNG, JPEG (Max 5 MB)
-                        </p>
-                        </div>
+
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg"
+                            className="hidden"
+                            onChange={handleFileChange}
+                            disabled={isReadOnly}
+                        />
+
+                        {imagePreviewUrl ? (
+                            <div className="relative overflow-hidden rounded-md border border-border">
+                                <img
+                                    src={imagePreviewUrl}
+                                    alt="Facility preview"
+                                    className="h-32 w-full object-cover"
+                                />
+                                {!isReadOnly && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setImageFile(null)
+                                            setImagePreviewUrl(null)
+                                        }}
+                                        className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
+                                        aria-label="Remove image"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
+                            </div>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => fileInputRef.current?.click()}
+                                disabled={isReadOnly}
+                                className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
+                            >
+                                <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+                                <p className="text-center text-base text-foreground">
+                                    Click or drag and drop to upload a file
+                                </p>
+                                <p className="mt-1 text-center text-xs text-muted-foreground">
+                                    PNG, JPEG (Max 5 MB)
+                                </p>
+                            </button>
+                        )}
                     </div>
                 </div>
 
@@ -159,7 +228,7 @@ export default function FacilityAddModal({
                             type="button"
                             className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
                             onClick={handleSubmit}
-                            disabled={!name.trim() || !description.toString().trim()}
+                            disabled={!name.trim() || !description.toString().trim() || (mode === "add" && !imageFile)}
                         >
                             {mode === "add" ? "Add New Facility" : "Update Facility"}
                         </Button>
