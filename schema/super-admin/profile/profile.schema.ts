@@ -63,8 +63,8 @@ export const MyProfileResponseSchema = z.object({
 
   data: z.object({
     user: MyProfileUserSchema,
-    client: MyProfileClientSchema,
-    domain: MyProfileDomainSchema,
+    client: MyProfileClientSchema.partial().optional(),
+    domain: MyProfileDomainSchema.partial().optional(),
   }),
 });
 

@@ -10,33 +10,50 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { useMyProfile } from "@/hooks/super-admin/profile"
 
 interface Props {
   open: boolean
   setOpen: (val: boolean) => void
 }
 
-const initialData = {
-  fullName: "Parvesh Chaudhary",
-  email: "parveshchaudhary@gmail.com",
-  image: "",
-}
-
 export function ProfileSettingModal({ open, setOpen }: Props) {
+  const { data: profile } = useMyProfile()
+  console.log("profile", profile);
+
+  const user = profile?.data?.user
+  console.log("user", user?.username);
+
+  const initialData = {
+    fullName: user?.full_name || "",
+    email: user?.email || "",
+    image: "",
+  }
+
   const [form, setForm] = useState(initialData)
   const [originalForm, setOriginalForm] = useState(initialData)
   const [errors, setErrors] = useState<{ email?: string }>({})
-  const [isValid, setIsValid] = useState(true)
 
   const fileRef = useRef<HTMLInputElement | null>(null)
 
-  // detect changes
+  useEffect(() => {
+    if (user) {
+      const apiData = {
+        fullName: user.full_name || "",
+        email: user.email || "",
+        image: "",
+      }
+
+      setForm(apiData)
+      setOriginalForm(apiData)
+    }
+  }, [user])
+
   const hasChanges =
     form.fullName !== originalForm.fullName ||
     form.email !== originalForm.email ||
     form.image !== originalForm.image
 
-  // validation
   useEffect(() => {
     const newErrors: { email?: string } = {}
 
@@ -45,7 +62,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
     }
 
     setErrors(newErrors)
-    setIsValid(Object.keys(newErrors).length === 0)
   }, [form])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,6 +98,8 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
       .join("")
       .toUpperCase()
 
+  const isValid = Object.keys(errors).length === 0
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-neutral-1 rounded-sm">
@@ -99,7 +117,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
             <Avatar className="size-16">
               <AvatarImage src={form.image} />
               <AvatarFallback className="bg-primary-6 text-neutral-1 font-semibold">
-                {getInitials(form.fullName)}
+                {getInitials(form.fullName || "U")}
               </AvatarFallback>
             </Avatar>
 
@@ -119,7 +137,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
                 Upload
               </Button>
 
-              {/* Hidden input */}
               <input
                 type="file"
                 accept="image/*"
@@ -162,6 +179,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
             </div>
           </div>
         </div>
+
         <div className="flex cursor-pointer justify-end gap-3 px-6 py-4 border-t border-gray-10">
           <Button
             variant="outline"

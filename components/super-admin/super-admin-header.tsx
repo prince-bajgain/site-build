@@ -18,50 +18,32 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+
 import { persistor } from "@/store/store";
-
-const routeTitleMap: Record<string, string> = {
-  "/superadmin/dashboard": "Dashboard",
-  "/superadmin/templates": "Templates",
-  "/superadmin/clients": "Clients",
-  "/superadmin/staff": "Staff",
-  "/superadmin/seo": "SEO",
-  "/superadmin/domain": "Domain",
-  "/superadmin/settings": "Settings",
-};
-
-function toTitleCase(value: string) {
-  return value
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
-
-function getHeaderTitle(pathname: string) {
-  if (routeTitleMap[pathname]) return routeTitleMap[pathname];
-
-  const cleanPath = pathname.split("?")[0];
-  const segments = cleanPath.split("/").filter(Boolean);
-  if (!segments.length) return "Dashboard";
-
-  const [first, ...rest] = segments;
-
-  if (first === "website-builder") {
-    if (!rest.length) return "Website Builder";
-    return `Website Builder - ${toTitleCase(rest[rest.length - 1])}`;
-  }
-
-  return toTitleCase(segments[segments.length - 1]);
-}
+import { useMyProfile } from "@/hooks/super-admin/profile";
 
 export default function SuperAdminHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const dispatch = useAppDispatch();
+
   const [profileOpen, setProfileOpen] = useState(false);
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
-  const headerTitle = getHeaderTitle(pathname);
+
+  const { data: profile } = useMyProfile();
+  
+  const user = profile?.data?.user;
+  
+
+  const initials = user?.full_name
+    ? user.full_name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+    : "U";
+
+  const userFullName = user?.full_name || user?.username;
+  const userType = user?.user_type;
 
   const handleLogout = () => {
     dispatch(logout());
@@ -69,6 +51,11 @@ export default function SuperAdminHeader() {
     persistor.purge();
     router.replace("/login");
   };
+
+  const headerTitle =
+    pathname === "/superadmin/dashboard"
+      ? "Dashboard"
+      : pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
@@ -84,22 +71,22 @@ export default function SuperAdminHeader() {
           <Bell className="size-4" />
         </Button>
 
-        {/* Dropdown Start */}
+        {/* Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-sm">
               <Avatar size="sm">
                 <AvatarFallback className="bg-primary-6 text-white font-semibold">
-                  P
+                  {initials}
                 </AvatarFallback>
               </Avatar>
 
               <div className="hidden sm:block">
                 <p className="text-sm font-medium leading-tight">
-                  Parvesh Chaudhary
+                  {userFullName}
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight">
-                  Super Admin
+                  {userType}
                 </p>
               </div>
             </div>
@@ -124,7 +111,10 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem variant="destructive" onSelect={handleLogout}>
+            <DropdownMenuItem
+              variant="destructive"
+              onSelect={handleLogout}
+            >
               <LogOut className="size-4" />
               Logout
             </DropdownMenuItem>

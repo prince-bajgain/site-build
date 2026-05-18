@@ -104,7 +104,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-neutral-1 rounded-md shadow-lg">
-        
+
         <DialogHeader className="mb-6">
           <DialogTitle className="text-xl font-semibold text-neutral-11">
             {step === "email"
@@ -166,11 +166,10 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
               <button
                 disabled={timer > 0}
                 onClick={resendCode}
-                className={`font-medium ${
-                  timer > 0
+                className={`font-medium ${timer > 0
                     ? "text-gray-400 cursor-not-allowed"
                     : "text-primary-6 hover:underline"
-                }`}
+                  }`}
               >
                 Resend
               </button>
