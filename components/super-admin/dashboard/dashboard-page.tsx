@@ -16,32 +16,47 @@ import {
 export default function DashboardPage() {
   const [showCreatePassword, setShowCreatePassword] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
+
+  const [mounted, setMounted] = useState(false);
+  const [greeting, setGreeting] = useState("Hello");
+  const [adminName, setAdminName] = useState("Admin");
+
   const user = useAppSelector((state) => state.authentication.user);
 
-  const hour = new Date().getHours();
-
-  const greeting =
-    hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
-
-  const adminName = user?.full_name || user?.username || "Admin";
-
   useEffect(() => {
+    setMounted(true);
 
+    // Greeting
+    const hour = new Date().getHours();
+
+    const greetingText =
+      hour < 12
+        ? "Good Morning"
+        : hour < 18
+        ? "Good Afternoon"
+        : "Good Evening";
+
+    setGreeting(greetingText);
+
+    // Admin Name
+    setAdminName(user?.full_name || user?.username || "Admin");
+
+    // URL params
     const params = new URLSearchParams(window.location.search);
 
     if (params.get("createPassword") === "true") {
       setShowCreatePassword(true);
     }
 
-    // Show welcome modal on first visit
+    // Welcome modal
     if (!sessionStorage.getItem("welcomed")) {
       setShowWelcome(true);
       sessionStorage.setItem("welcomed", "true");
     }
-  }, []);
+  }, [user]);
 
-
-
+  // Prevent hydration mismatch
+  if (!mounted) return null;
 
   return (
     <div className="flex-1 overflow-y-auto space-y-6 bg-gray-50/50">
