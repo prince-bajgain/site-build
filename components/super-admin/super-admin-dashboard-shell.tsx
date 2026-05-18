@@ -19,7 +19,7 @@ export default function SuperAdminDashboardShell({
         style={{ "--sidebar-width-icon": "60px" } as React.CSSProperties}
       >
         <SuperAdminSidebar />
-        <SidebarInset className="min-h-svh bg-[#f5f7fb]">
+        <SidebarInset className="min-h-svh bg-neutral-2">
           <SuperAdminHeader />
           <main className="flex-1 p-4 sm:p-6">{children}</main>
         </SidebarInset>

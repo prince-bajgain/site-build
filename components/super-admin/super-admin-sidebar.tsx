@@ -36,7 +36,7 @@ const topNavigation = [
   { title: "Dashboard", href: "/superadmin/dashboard", icon: LayoutDashboard },
   { title: "Templates", href: "/superadmin/templates", icon: LayoutTemplate },
   { title: "Clients", href: "/superadmin/clients", icon: Users },
-  { title: "Plans", href: "/superadmin/plans", icon: BriefcaseBusiness },
+  { title: "Plans", href: "/superadmin/plan", icon: BriefcaseBusiness },
   { title: "Staff", href: "/superadmin/staff", icon: Users },
   { title: "SEO", href: "/superadmin/seo", icon: ShieldCheck },
   { title: "Domain", href: "/superadmin/domain", icon: Globe },
