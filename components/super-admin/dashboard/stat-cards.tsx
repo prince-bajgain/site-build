@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats"
+import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats";
 import {
   LucideIcon,
   TrendingUp,
@@ -8,27 +8,26 @@ import {
   UserCheck,
   UserX,
   DollarSign,
-} from "lucide-react"
+} from "lucide-react";
 
 type Stat = {
-  label: string
-  value: string | number
-  change: string
-  icon?: LucideIcon
-  iconBg?: string
-  iconColor?: string
-}
+  label: string;
+  value: string | number;
+  change: string;
+  icon?: LucideIcon;
+  iconBg?: string;
+  iconColor?: string;
+};
 
 type StatCardsProps = {
-  stats?: Stat[]
-}
+  stats?: Stat[];
+};
 
 export function StatCards({ stats }: StatCardsProps) {
-  const { data: dashboardStats } = useDashboardStats()
+  const { data: dashboardStats } = useDashboardStats();
 
-  const apiData = dashboardStats?.data
+  const apiData = dashboardStats?.data;
 
-  // Transform API → UI format
   const finalStats: Stat[] =
     stats ??
     (apiData
@@ -66,12 +65,12 @@ export function StatCards({ stats }: StatCardsProps) {
             iconColor: "text-red-600",
           },
         ]
-      : [])
+      : []);
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {finalStats.map((stat, index) => {
-        const Icon = stat.icon ?? TrendingUp
+        const Icon = stat.icon ?? TrendingUp;
 
         return (
           <div
@@ -85,9 +84,7 @@ export function StatCards({ stats }: StatCardsProps) {
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${
-                    stat.iconColor ?? "text-gray-500"
-                  }`}
+                  className={`h-4 w-4 ${stat.iconColor ?? "text-gray-500"}`}
                 />
               </div>
 
@@ -95,20 +92,16 @@ export function StatCards({ stats }: StatCardsProps) {
                 {stat.label}
               </span>
             </div>
-
             <div>
-              <p className="text-2xl font-bold text-[#101828]">
-                {stat.value}
-              </p>
-
+              <p className="text-2xl font-bold text-[#101828]">{stat.value}</p>
               <p className="text-xs text-green-600 font-medium mt-1 flex items-center gap-1">
                 <span>{stat.change}</span>
                 <span className="text-gray-400">↑ From Yesterday</span>
               </p>
             </div>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }

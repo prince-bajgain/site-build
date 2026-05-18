@@ -10,6 +10,9 @@ import {
 } from "@/services/client/website-builder/home-header-hero.api";
 import type { HeroHeader } from "@/schema/public/hero_header";
 
+let cachedHomeHeaderHero: HeroHeader | null = null;
+let cachedHomeHeaderHeroPromise: Promise<HeroHeader> | null = null;
+
 const normalizeOrigin = (value: string) => {
   const cleanedValue = value.trim().replace(/^\/+|\/+$/g, "");
 
@@ -52,16 +55,32 @@ export const useHomeHeaderHero = (enabled: boolean) => {
       return;
     }
 
+    if (cachedHomeHeaderHero) {
+      setData(cachedHomeHeaderHero);
+      setTitle(cachedHomeHeaderHero.title ?? "");
+      setSubTitle(cachedHomeHeaderHero.sub_title ?? "");
+      setLogoFile(null);
+      setBackgroundImageFile(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      const headerHero = await getHomeHeaderHero();
+      const headerHero = cachedHomeHeaderHeroPromise
+        ? await cachedHomeHeaderHeroPromise
+        : await (cachedHomeHeaderHeroPromise = getHomeHeaderHero());
+
+      cachedHomeHeaderHero = headerHero;
+      cachedHomeHeaderHeroPromise = null;
       setData(headerHero);
       setTitle(headerHero.title ?? "");
       setSubTitle(headerHero.sub_title ?? "");
       setLogoFile(null);
       setBackgroundImageFile(null);
     } catch (error) {
+      cachedHomeHeaderHeroPromise = null;
       console.error("Failed to load home header and hero data:", error);
       toast.error("Failed to load header and hero data");
     } finally {
@@ -142,6 +161,8 @@ export const useHomeHeaderHero = (enabled: boolean) => {
         },
       );
 
+      cachedHomeHeaderHero = updated;
+      cachedHomeHeaderHeroPromise = null;
       setData(updated);
       setTitle(updated.title ?? "");
       setSubTitle(updated.sub_title ?? "");

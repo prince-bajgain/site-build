@@ -2,7 +2,7 @@
 
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import TableActionDropdown from "@/components/common/table-action-dropdown"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Switch } from "@/components/ui/switch";
 import {
   Table,
@@ -65,6 +65,9 @@ export default function LeadershipTable({
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
+                                    {member.Photo ? (
+                                        <AvatarImage src={member.Photo} alt={member.Name} />
+                                    ) : null}
                                     <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
                                         {getGuestInitials(member.Name)}
                                     </AvatarFallback>

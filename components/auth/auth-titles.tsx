@@ -5,8 +5,8 @@ interface AuthTitleProps {
 }
 
 export default function AuthTitle({ type = "login" }: AuthTitleProps) {
-  const data = AuthTitles[type] || AuthTitles.login;
   const isReset = type === "reset";
+  const data = AuthTitles[type] || AuthTitles.login;
 
   return (
     <div className="mb-8">

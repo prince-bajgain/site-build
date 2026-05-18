@@ -27,8 +27,9 @@ interface ValueAddModalProps {
     onOpenChange: (open: boolean) => void
     mode?: ModalMode
     value?: ValueFormValues & { id: string }
-    onAdd?: (values: ValueFormValues) => void
-    onUpdate?: (id: string, values: ValueFormValues) => void
+    onAdd?: (values: ValueFormValues) => Promise<void> | void
+    onUpdate?: (id: string, values: ValueFormValues) => Promise<void> | void
+    isSaving?: boolean
 }
 
 export default function ValueAddModal({
@@ -38,6 +39,7 @@ export default function ValueAddModal({
     value,
     onAdd,
     onUpdate,
+    isSaving = false,
 }: ValueAddModalProps) {
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
@@ -52,7 +54,7 @@ export default function ValueAddModal({
         }
     }, [open, mode, value])
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         const nextTitle = title.trim()
         const nextDescription = description.trim()
 
@@ -60,18 +62,22 @@ export default function ValueAddModal({
             return
         }
 
-        if (mode === "add") {
-            onAdd?.({
-                title: nextTitle,
-                description: nextDescription,
-            })
-        } else if (mode === "edit" && value?.id) {
-            onUpdate?.(value.id, {
-                title: nextTitle,
-                description: nextDescription,
-            })
+        try {
+            if (mode === "add") {
+                await onAdd?.({
+                    title: nextTitle,
+                    description: nextDescription,
+                })
+            } else if (mode === "edit" && value?.id) {
+                await onUpdate?.(value.id, {
+                    title: nextTitle,
+                    description: nextDescription,
+                })
+            }
+            onOpenChange(false)
+        } catch (error) {
+            console.error("Failed to save value:", error)
         }
-        onOpenChange(false)
     }
 
     const isReadOnly = mode === "view"
@@ -146,7 +152,7 @@ export default function ValueAddModal({
                             type="button"
                             className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
                             onClick={handleSubmit}
-                            disabled={!title.trim() || !description.trim()}
+                            disabled={isSaving || !title.trim() || !description.trim()}
                         >
                             {mode === "add" ? "Add Value" : "Update Value"}
                         </Button>

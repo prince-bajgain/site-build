@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { GripVertical, Trash2, Plus, Eye } from 'lucide-react';
 
 import type { Section } from '@/lib/website-builder/section';
@@ -24,17 +24,28 @@ export default function SectionList({
 }: SectionListProps) {
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
   const [localSections, setLocalSections] = useState(sections);
+  const dragImageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLocalSections(sections);
   }, [sections]);
 
-  const handleDragStart = (id: string) => {
+  const handleDragStart = (id: string, e: React.DragEvent) => {
     setDraggedItem(id);
+    
+    // Create a custom drag image
+    const draggedSection = localSections.find(s => s.id === id);
+    if (draggedSection && dragImageRef.current) {
+      dragImageRef.current.textContent = draggedSection.name;
+      e.dataTransfer!.setDragImage(dragImageRef.current, 0, 0);
+    }
+    
+    e.dataTransfer!.effectAllowed = 'move';
   };
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+    e.dataTransfer!.dropEffect = 'move';
   };
 
   const handleDrop = (targetId: string) => {
@@ -51,27 +62,41 @@ export default function SectionList({
     setDraggedItem(null);
   };
 
+  const handleDragEnd = () => {
+    setDraggedItem(null);
+  };
+
   return (
     <div className="flex h-full min-h-0 flex-col px-3 pt-3 pb-3">
+      <div
+        ref={dragImageRef}
+        className="absolute -top-96 left-0 whitespace-nowrap rounded-md border border-primary-7 bg-primary-8 px-3 py-2 text-sm font-medium text-white shadow-lg"
+      />
+      
       <div className="no-scrollbar flex-1 min-h-0 overflow-y-auto pr-1">
         <div className="space-y-2">
           {localSections.map((section) => (
             <div
               key={section.id}
               draggable
-              onDragStart={() => handleDragStart(section.id)}
+              onDragStart={(e) => handleDragStart(section.id, e)}
               onDragOver={handleDragOver}
               onDrop={() => handleDrop(section.id)}
+              onDragEnd={handleDragEnd}
               onClick={() => onSectionSelect(section)}
-              className={`flex items-center gap-2 rounded-md border p-3 transition-colors group cursor-move ${
-                selectedSectionId === section.id
-                  ? 'border-primary-7 bg-primary-8 text-white'
+              className={`flex items-center gap-2 rounded-md border p-3 transition-all group cursor-move ${
+                draggedItem === section.id
+                  ? 'opacity-50 scale-95 border-primary-7/50 shadow-md'
+                  : selectedSectionId === section.id
+                  ? 'border-primary-7 bg-primary-8 text-white shadow-sm'
                   : 'border-border bg-background/80 hover:bg-background'
               }`}
             >
               <GripVertical
-                className={`w-4 h-4 ${
-                  selectedSectionId === section.id
+                className={`w-4 h-4 shrink-0 ${
+                  draggedItem === section.id
+                    ? 'text-muted-foreground/50'
+                    : selectedSectionId === section.id
                     ? 'text-primary-2'
                     : 'text-muted-foreground'
                 }`}
@@ -79,7 +104,9 @@ export default function SectionList({
               <div className="flex-1">
                 <p
                   className={`text-sm font-medium ${
-                    selectedSectionId === section.id
+                    draggedItem === section.id
+                      ? 'text-foreground/50'
+                      : selectedSectionId === section.id
                       ? 'text-white'
                       : 'text-foreground'
                   }`}
@@ -89,8 +116,10 @@ export default function SectionList({
               </div>
 
               <Eye
-                className={`w-4 h-4 ${
-                  selectedSectionId === section.id
+                className={`w-4 h-4 shrink-0 ${
+                  draggedItem === section.id
+                    ? 'text-muted-foreground/50'
+                    : selectedSectionId === section.id
                     ? 'text-primary-2'
                     : 'text-muted-foreground'
                 }`}
@@ -101,15 +130,20 @@ export default function SectionList({
                   e.stopPropagation();
                   onDeleteSection(section.id);
                 }}
-                className={`p-1 transition-opacity ${
-                  selectedSectionId === section.id
+                className={`p-1 transition-opacity shrink-0 ${
+                  draggedItem === section.id
+                    ? 'opacity-50 cursor-not-allowed'
+                    : selectedSectionId === section.id
                     ? 'hover:bg-white/10'
                     : 'opacity-0 group-hover:opacity-100 hover:bg-destructive/10'
                 }`}
+                disabled={draggedItem === section.id}
               >
                 <Trash2
                   className={`w-4 h-4 ${
-                    selectedSectionId === section.id
+                    draggedItem === section.id
+                      ? 'text-destructive/50'
+                      : selectedSectionId === section.id
                       ? 'text-primary-2'
                       : 'text-destructive'
                   }`}

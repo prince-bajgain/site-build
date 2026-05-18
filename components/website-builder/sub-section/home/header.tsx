@@ -1,6 +1,5 @@
 import type { ChangeEvent } from 'react';
 import { Upload } from 'lucide-react';
-import Image from 'next/image';
 
 type HeaderSectionProps = {
   logoPreviewName: string | null;
@@ -33,11 +32,9 @@ export default function HeaderSection({
                     className="hidden"
                     onChange={handleLogoChange}
                   />
-                  <Image
+                  <img
                     src={logoPreviewUrl}
                     alt="Hotel logo preview"
-                    width={800}
-                    height={208}
                     className="h-52 w-full object-cover"
                   />
                 </label>

@@ -1,11 +1,15 @@
-"use client"
+"use client";
 
-import { Bell, User, Lock, LogOut } from "lucide-react"
-import { usePathname, useRouter } from "next/navigation"
-import { useState } from "react"
-
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { useAppDispatch } from "@/store/hooks";
+import { Button } from "@/components/ui/button";
+import { Bell, User, Lock, LogOut } from "lucide-react";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { usePathname, useRouter } from "next/navigation";
+import { logout } from "@/store/features/authentication-slice";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal";
+import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal";
 
 import {
   DropdownMenu,
@@ -13,12 +17,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu"
-import { SidebarTrigger } from "@/components/ui/sidebar"
-import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal"
-import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal"
-import { useAppDispatch } from "@/store/hooks"
-import { logout } from "@/store/slices/auth.slice"
+} from "@/components/ui/dropdown-menu";
+import { persistor } from "@/store/store";
 
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
@@ -28,49 +28,55 @@ const routeTitleMap: Record<string, string> = {
   "/superadmin/seo": "SEO",
   "/superadmin/domain": "Domain",
   "/superadmin/settings": "Settings",
-}
+};
 
 function toTitleCase(value: string) {
   return value
     .split("-")
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ")
+    .join(" ");
 }
 
 function getHeaderTitle(pathname: string) {
-  if (routeTitleMap[pathname]) return routeTitleMap[pathname]
+  if (routeTitleMap[pathname]) return routeTitleMap[pathname];
 
-  const cleanPath = pathname.split("?")[0]
-  const segments = cleanPath.split("/").filter(Boolean)
-  if (!segments.length) return "Dashboard"
+  const cleanPath = pathname.split("?")[0];
+  const segments = cleanPath.split("/").filter(Boolean);
+  if (!segments.length) return "Dashboard";
 
-  const [first, ...rest] = segments
+  const [first, ...rest] = segments;
 
   if (first === "website-builder") {
-    if (!rest.length) return "Website Builder"
-    return `Website Builder - ${toTitleCase(rest[rest.length - 1])}`
+    if (!rest.length) return "Website Builder";
+    return `Website Builder - ${toTitleCase(rest[rest.length - 1])}`;
   }
 
-  return toTitleCase(segments[segments.length - 1])
+  return toTitleCase(segments[segments.length - 1]);
 }
 
 export default function SuperAdminHeader() {
-  const router = useRouter()
-  const dispatch = useAppDispatch()
-  const [profileOpen, setProfileOpen] = useState(false)
-  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false)
+  const pathname = usePathname();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
+  const headerTitle = getHeaderTitle(pathname);
 
   const handleLogout = () => {
-    dispatch(logout())
-    router.replace("/login")
-  }
+    dispatch(logout());
+    persistor.flush();
+    persistor.purge();
+    router.replace("/login");
+  };
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
       <div className="flex items-center gap-2">
         <SidebarTrigger className="-ml-1 md:hidden" />
-        {/* <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">{headerTitle}</h1> */}
+        <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">
+          {headerTitle}
+        </h1>
       </div>
 
       <div className="flex items-center gap-3">
@@ -102,20 +108,15 @@ export default function SuperAdminHeader() {
           <DropdownMenuContent align="end" className="w-48 rounded-sm mt-0.5">
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"
-              onClick={() => setProfileOpen(true)}
+              onSelect={() => setProfileOpen(true)}
             >
               <User className="w-4 h-4" />
               Profile
             </DropdownMenuItem>
 
-            {/* <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
-              <Settings className="w-4 h-4" />
-              Settings
-            </DropdownMenuItem> */}
-
-            <DropdownMenuItem 
+            <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"
-              onClick={() => setForgotPasswordOpen(true)}
+              onSelect={() => setForgotPasswordOpen(true)}
             >
               <Lock className="w-4 h-4" />
               Password
@@ -123,21 +124,19 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem
-              className="flex items-center gap-2 cursor-pointer 
-             bg-red-500 text-neutral-1 
-             hover:bg-red-500 focus:bg-red-500 rounded-sm"
-              onClick={handleLogout}
-            >
-              <LogOut className="w-4 h-4" />
+            <DropdownMenuItem variant="destructive" onSelect={handleLogout}>
+              <LogOut className="size-4" />
               Logout
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
         <ProfileSettingModal open={profileOpen} setOpen={setProfileOpen} />
-        <ForgotPasswordModal open={forgotPasswordOpen} setOpen={setForgotPasswordOpen} />
+        <ForgotPasswordModal
+          open={forgotPasswordOpen}
+          setOpen={setForgotPasswordOpen}
+        />
       </div>
     </header>
-  )
+  );
 }

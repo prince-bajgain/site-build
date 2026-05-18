@@ -20,6 +20,7 @@ export type MenuRow = {
   price: string
   types: string
   available: boolean
+  category?: string
 }
 
 export const menuMetrics: RestroMetric[] = [

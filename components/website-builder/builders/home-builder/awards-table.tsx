@@ -13,6 +13,8 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import type { Award } from "@/lib/website-builder/awards"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import getGuestInitials from "@/utils/guest-initials"
 
 type AwardsTableProps = {
     awards: Award[]
@@ -40,6 +42,9 @@ export default function AwardsTable({
                         Description
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
+                       Image
+                    </TableHead>
+                    <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Visible On Site
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
@@ -55,7 +60,20 @@ export default function AwardsTable({
                             {award.title}
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
-                            {award.description}
+                             <div
+                                className="line-clamp-2 block text-balance"
+                                dangerouslySetInnerHTML={{ __html: award.description ?? "" }}
+                            />
+                        </TableCell>
+                        <TableCell className="px-2 py-4 text-center">
+                            <div className="flex justify-center">
+                                <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
+                                    <AvatarImage src={award.image || ""} alt={award.title} />
+                                    <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
+                                        {getGuestInitials(award.title)}
+                                    </AvatarFallback>
+                                </Avatar>
+                            </div>
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">

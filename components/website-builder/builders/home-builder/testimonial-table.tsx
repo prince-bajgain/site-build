@@ -3,7 +3,7 @@
 import { Eye, Pencil, Trash2 } from "lucide-react"
 
 import TableActionDropdown from "@/components/common/table-action-dropdown"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Switch } from "@/components/ui/switch"
 import {
     Table,
@@ -61,12 +61,21 @@ export default function TestimonialsTable({
                         </TableCell>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
                             <span className="line-clamp-2 block text-balance">
-                                {testimonial.testimonial}
+                                <div
+                                    className="line-clamp-2 block text-balance"
+                                    dangerouslySetInnerHTML={{ __html: testimonial.testimonial ?? "" }}
+                                />
                             </span>
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
+                                    {testimonial.guestPhoto ? (
+                                        <AvatarImage
+                                            src={testimonial.guestPhoto}
+                                            alt={`${testimonial.guestName} photo`}
+                                        />
+                                    ) : null}
                                     <AvatarFallback className="bg-primary-5 text-sm font-medium text-white">
                                         {getGuestInitials(testimonial.guestName)}
                                     </AvatarFallback>

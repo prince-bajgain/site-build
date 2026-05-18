@@ -1,20 +1,17 @@
 "use client";
 
-import store from "./index";
 import { Provider } from "react-redux";
-// import store, { persistor } from "./index";
-// import { PersistGate } from "redux-persist/integration/react";
+import { persistor, store } from "./store";
+import { Toaster } from "@/components/ui/sonner";
+import { PersistGate } from "redux-persist/integration/react";
 
-export default function ReduxProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <Provider store={store}>
-      {/* <PersistGate loading={null} persistor={persistor}> */}
-      {children}
-      {/* </PersistGate> */}
+      <PersistGate loading={null} persistor={persistor}>
+        {children}
+        <Toaster richColors />
+      </PersistGate>
     </Provider>
   );
 }

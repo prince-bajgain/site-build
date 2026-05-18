@@ -1,51 +1,39 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 
 import { PAGE_TYPES, type PageType, type Section } from '@/lib/website-builder/section';
 import { useHomeHeaderHero } from '@/hooks/client/website-builder/use-home-header-hero';
-import { useAboutSection } from '@/hooks/client/website-builder/use-about-section';
+import { useAboutSection } from '@/hooks/client/website-builder/use-about';
+import { useAboutValues } from '@/hooks/client/website-builder/use-about-values';
 
 import HeroSection from './sub-section/home/hero';
 import HeaderSection from './sub-section/home/header';
-import AboutHeaderSection from './sub-section/about/about-header';
+import CommonHeaderSection from './common/common-header';
+import { useCommonHeader } from '@/hooks/client/website-builder/use-common-header';
+import ContactSection from './common/contact-us';
 import AboutSection from './sub-section/home/about-us';
-import AboutContactSection from './sub-section/about/about-contact';
-import ContactSection from './sub-section/home/contact-us';
-import FacilitiesSection from './sub-section/home/facilties';
 import RoomSuitesSection from './sub-section/home/room-suites';
 import AwardsRecognitionSection from './sub-section/home/awards-recognition';
 import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
 import BenefitsSection from './sub-section/home/benefits';
 import AboutStorySection from './sub-section/about/about-story';
 import AboutAchievementSection from './sub-section/about/about-achievement';
-import AwardAddModal from './modals/home-modal/award-add';
 import BenefitAddModal from './modals/home-modal/benefit-add';
 import AboutValuesSection from './sub-section/about/about-values';
 import AboutLeadershipSection from './sub-section/about/about-leadership';
-import LeadershipAddModal from './modals/about-modal/leadership-add';
-import RoomHeaderSection from './sub-section/rooms/rooms-header';
 import RoomyRoomsSection from './sub-section/rooms/room-suites';
-import RoomsContactSection from './sub-section/rooms/rooms-contact';
-import RestroHeaderSection from './sub-section/restaurant-menu/restro-header';
 import RestroMenuSection from './sub-section/restaurant-menu/restro-values';
 import MenuAddModal from './modals/restro-modal/menu-modal';
-import RestroContactSection from './sub-section/restaurant-menu/restro-contact';
-import FacilityHeaderSection from './sub-section/facilities/facility-header';
-import FacilityValueSection from './sub-section/facilities/facility-values';
-import FacilityAddModal from './modals/facility-modal/facility-modal';
-import FacilityContactSection from './sub-section/facilities/facility-contact';
-import GalleryHeaderSection from './sub-section/gallery/gallery-header';
-import GalleryContactSection from './sub-section/gallery/gallery-contact';
+import RestroControls from './builders/restro-builder/restro-controls';
+import CategoryModal from './modals/restro-modal/category-modal';
+import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-restaurant-menu-items';
+import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
-import PolicyHeaderSection from './sub-section/privacy-policy/policy-header';
-import PrivacyContactSection from './sub-section/privacy-policy/privacy-contact';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
-import TermsHeaderSection from './sub-section/terms-conditions/terms-header';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
-import TermsContactSection from './sub-section/terms-conditions/terms-contact';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -57,14 +45,24 @@ export default function PropertiesPanel({
   pageType,
 }: PropertiesPanelProps) {
   const [, setIsRoomModalOpen] = useState(false);
-  const [isAwardModalOpen, setIsAwardModalOpen] = useState(false);
+  const [openAwardsSignal, setOpenAwardsSignal] = useState(0);
+  const [openBenefitsSignal, setOpenBenefitsSignal] = useState(0);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
+  const [openFacilitiesSignal, setOpenFacilitiesSignal] = useState(0);
+  const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
   const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
-  const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false);
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [openLeadershipSignal, setOpenLeadershipSignal] = useState(0);
+  const [isContactDirty, setIsContactDirty] = useState(false);
+  const [isContactLoading, setIsContactLoading] = useState(false);
+  const [isContactSaving, setIsContactSaving] = useState(false);
+  const [isContactSaveHandlerReady, setIsContactSaveHandlerReady] = useState(false);
+  const contactSaveHandlerRef = useRef<null | (() => Promise<void>)>(null);
   const {
     title,
     setTitle,
@@ -87,11 +85,29 @@ export default function PropertiesPanel({
     setTitle1: setAboutTitle,
     sectionImagePreviewUrl: aboutImagePreviewUrl,
     setSectionImageFile: setAboutImageFile,
+    teamMemberCounts,
+    setTeamMemberCounts,
+    yearOfEstablishment,
+    setYearOfEstablishment,
+    happyGuestsCount,
+    setHappyGuestsCount,
+    awardsCount,
+    setAwardsCount,
     isDirty: isAboutDirty,
     isLoading: isAboutLoading,
     isSaving: isAboutSaving,
     save: saveAbout,
-  } = useAboutSection(pageType === PAGE_TYPES.home);
+  } = useAboutSection(pageType === PAGE_TYPES.home || pageType === PAGE_TYPES.about);
+  const [vegFilter, setVegFilter] = useState<"all" | "veg" | "non-veg">("all");
+
+  const {
+    values: aboutValues,
+    addValue,
+    updateValue,
+    deleteValue,
+    toggleVisibility,
+    save: saveAboutValues,
+  } = useAboutValues(pageType === PAGE_TYPES.about);
 
   if (!selectedSection) {
     return (
@@ -111,9 +127,27 @@ export default function PropertiesPanel({
   const isLeadershipSection = selectedSection.type === 'leadership';
   const isRoomyRoomsSection = selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms;
   const isRestroMenuSection = selectedSection.type === 'menu';
+  const { addMenuItem, updateMenuItem } = useRestaurantMenuItems(isRestroMenuSection);
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
+  const isCommonHeader = selectedSection.type === 'header' && pageType !== PAGE_TYPES.home;
+
+  const {
+    imagePreviewUrl: commonImagePreviewUrl,
+    setFile: setCommonImageFile,
+    clearFile: clearCommonImageFile,
+    isLoading: isCommonLoading,
+    isSaving: isCommonSaving,
+    isDirty: isCommonDirty,
+    save: saveCommonHeader,
+  } = useCommonHeader(isCommonHeader ? pageType : null);
+
+  useEffect(() => {
+    if (selectedSection?.type !== 'contact') {
+      setIsContactSaveHandlerReady(false);
+    }
+  }, [selectedSection?.type]);
 
   return (
     <div className="h-auto min-h-full p-0 overflow-visible">
@@ -128,7 +162,7 @@ export default function PropertiesPanel({
           </button>
         ) : isAwardsSection ? (
           <button
-            onClick={() => setIsAwardModalOpen(true)}
+            onClick={() => setOpenAwardsSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -144,15 +178,15 @@ export default function PropertiesPanel({
           </button>
         ) : isBenefitsSection ? (
           <button
-            onClick={() => setIsBenefitModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-secondary-4 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            onClick={() => setOpenBenefitsSignal((prev) => prev + 1)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
             Add New Benefit
           </button>
         ) : isValuesSection ? (
           <button
-            onClick={() => setIsBenefitModalOpen(true)}
+            onClick={() => setOpenValuesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -160,7 +194,7 @@ export default function PropertiesPanel({
           </button>
         ) : isFacilitiesSection ? (
           <button
-            onClick={() => setIsFacilityModalOpen(true)}
+            onClick={() => setOpenFacilitiesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -168,7 +202,7 @@ export default function PropertiesPanel({
           </button>
         ): isLeadershipSection ? (
           <button
-            onClick={() => setIsLeadershipModalOpen(true)}
+            onClick={() => setOpenLeadershipSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -182,14 +216,12 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add More Room
           </button>
-        ) :isRestroMenuSection ? (
-          <button
-            onClick={() => setIsRestroMenuModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-          >
-            <Plus className="h-4 w-4" />
-            Add New Dish
-          </button>
+        ) : isRestroMenuSection ? (
+          <RestroControls
+            onSearchChange={(v) => setSearchQuery?.(v)}
+            onAddCategory={() => setIsCategoryModalOpen(true)}
+            onAddDish={() => setIsRestroMenuModalOpen(true)}
+          />
         ) : isGallerySection ? (
           <button
             onClick={() => setIsGalleryModalOpen(true)}
@@ -215,7 +247,25 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
-        ) : selectedSection.type === 'about' && pageType === PAGE_TYPES.home ? (
+        ) : isCommonHeader ? (
+          isCommonDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isCommonSaving || isCommonLoading}
+              onClick={() => void saveCommonHeader()}
+            >
+              {isCommonSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
+        ) : (selectedSection.type === 'about' && pageType === PAGE_TYPES.home) ||
+          (pageType === PAGE_TYPES.about && (selectedSection.type === 'story' || selectedSection.type === 'achievement')) ? (
           isAboutDirty ? (
             <button
               className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
@@ -232,6 +282,23 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
+          ) : selectedSection.type === 'contact' ? (
+            isContactDirty ? (
+              <button
+                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+                  disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
+                onClick={() => void contactSaveHandlerRef.current?.()}
+              >
+                {isContactSaving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            ) : null
         ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -248,28 +315,13 @@ export default function PropertiesPanel({
         />
       )}
 
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.rooms && (
-        <RoomHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.restaurantMenu && (
-        <RestroHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.facilities && (
-        <FacilityHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.gallery && (
-        <GalleryHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PolicyHeaderSection />
-      )}
-
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsHeaderSection />
+      {selectedSection.type === 'header' && pageType != PAGE_TYPES.home && (
+        <CommonHeaderSection
+          imagePreviewUrl={commonImagePreviewUrl}
+          onImageChange={setCommonImageFile}
+          onImageClear={clearCommonImageFile}
+          isLoading={isCommonLoading}
+        />
       )}
 
       {selectedSection.type === 'hero' && (
@@ -293,12 +345,8 @@ export default function PropertiesPanel({
         />
       )}
 
-      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.home && (
-        <FacilitiesSection />
-      )}
-
-      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.facilities && (
-        <FacilityValueSection />
+      {selectedSection.type === 'facilities' && (
+        <FacilityValueSection openAddModalSignal={openFacilitiesSignal} />
       )}
 
       {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home && (
@@ -309,36 +357,20 @@ export default function PropertiesPanel({
         <RoomyRoomsSection />
       )}
 
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.home && (
-        <ContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.about && (
-        <AboutContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.rooms && (
-        <RoomsContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.restaurantMenu && (
-        <RestroContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.facilities && (
-        <FacilityContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.gallery && (
-        <GalleryContactSection />
-      )}
-
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsContactSection />
+      {selectedSection.type === 'contact' && (
+        <ContactSection
+          onDirtyChange={setIsContactDirty}
+          onRegisterSave={(save) => {
+            contactSaveHandlerRef.current = save;
+            setIsContactSaveHandlerReady(true);
+          }}
+          onSavingChange={setIsContactSaving}
+          onLoadingChange={setIsContactLoading}
+        />
       )}
 
       {selectedSection.type === 'awards' && (
-        <AwardsRecognitionSection />
+        <AwardsRecognitionSection openAddModalSignal={openAwardsSignal} />
       )}
 
       {selectedSection.type === 'testimonials' && (
@@ -346,37 +378,49 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'benefits' && (
-        <BenefitsSection />
+        <BenefitsSection openAddModalSignal={openBenefitsSignal} />
       )}
-
-      <AwardAddModal
-        open={isAwardModalOpen}
-        onOpenChange={setIsAwardModalOpen}
-      />
 
       <BenefitAddModal
         open={isBenefitModalOpen}
         onOpenChange={setIsBenefitModalOpen}
       />
 
-      {selectedSection.type === 'header' && pageType === PAGE_TYPES.about && (
-        <AboutHeaderSection />
-      )}
-
       {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (
-        <AboutStorySection />
+        <AboutStorySection
+          story={aboutTitle}
+          onStoryChange={setAboutTitle}
+          imagePreviewUrl={aboutImagePreviewUrl}
+          onImageChange={setAboutImageFile}
+        />
       )}
 
       {selectedSection.type === 'achievement' && pageType === PAGE_TYPES.about && (
-        <AboutAchievementSection />
+        <AboutAchievementSection
+          teamMemberCounts={teamMemberCounts}
+          yearOfEstablishment={yearOfEstablishment}
+          happyGuestsCount={happyGuestsCount}
+          awardsCount={awardsCount}
+          onTeamMemberCountsChange={setTeamMemberCounts}
+          onYearOfEstablishmentChange={setYearOfEstablishment}
+          onHappyGuestsCountChange={setHappyGuestsCount}
+          onAwardsCountChange={setAwardsCount}
+        />
       )}
 
       {selectedSection.type === 'leadership' && pageType === PAGE_TYPES.about && (
-        <AboutLeadershipSection />
+        <AboutLeadershipSection openAddModalSignal={openLeadershipSignal} />
       )}
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
-        <AboutValuesSection />
+        <AboutValuesSection 
+          values={aboutValues}
+          openAddModalSignal={openValuesSignal}
+          onAddValue={addValue}
+          onUpdateValue={updateValue}
+          onDeleteValue={deleteValue}
+          onToggleVisibility={toggleVisibility}
+        />
       )}
 
       {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (
@@ -387,36 +431,24 @@ export default function PropertiesPanel({
         <TermsValueSection />
       )}
 
-      {selectedSection.type === 'contact' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PrivacyContactSection />
-      )}
-
       {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
         <GalleryValueSection />
       )}
 
-      <LeadershipAddModal
-        open={isLeadershipModalOpen}
-        onOpenChange={setIsLeadershipModalOpen}
-      />
-
-      {/* <RoomyRoomAddModal
-        open={isRoomModalOpen}
-        onOpenChange={setIsRoomModalOpen}
-      /> */}
-      
       {selectedSection.type === 'menu' && (
-        <RestroMenuSection />
+        <RestroMenuSection searchQuery={searchQuery} vegFilter={vegFilter} onVegFilterChange={(v) => setVegFilter(v as any)} />
       )}
 
       <MenuAddModal
         open={isRestroMenuModalOpen}
         onOpenChange={setIsRestroMenuModalOpen}
+        onAdd={addMenuItem}
+        onUpdate={updateMenuItem}
       />
 
-      <FacilityAddModal
-        open={isFacilityModalOpen}
-        onOpenChange={setIsFacilityModalOpen}
+      <CategoryModal
+        open={isCategoryModalOpen}
+        onOpenChange={setIsCategoryModalOpen}
       />
 
       <GalleryAddModal

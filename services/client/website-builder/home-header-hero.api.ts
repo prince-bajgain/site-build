@@ -25,7 +25,7 @@ const parseHomeHeaderHeroResponse = (raw: unknown): HeroHeader => {
 };
 
 export const getHomeHeaderHero = async () => {
-  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.GET_HEADER);
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.GET_HOME_HEADER);
   return parseHomeHeaderHeroResponse(response.data);
 };
 

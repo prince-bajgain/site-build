@@ -12,18 +12,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { Menu } from "@/lib/website-builder/restro-menu";
+import type { MenuRow } from "@/lib/client/restro/restro.data";
 
 type MenuTableProps = {
-  values: Menu[];
-  onToggleVisibility: (id: string) => void;
+  rows: MenuRow[];
+  onToggleVisibility?: (id: string) => void;
   onViewDetails?: (id: string) => void;
   onEditDetails?: (id: string) => void;
   onMoveToTrash?: (id: string) => void;
 };
 
 export default function MenuTable({
-  values,
+  rows,
   onToggleVisibility,
   onViewDetails,
   onEditDetails,
@@ -40,7 +40,10 @@ export default function MenuTable({
             Price
           </TableHead>
           <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-            Types
+            Type
+          </TableHead>
+          <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
+            Category
           </TableHead>
           <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
             Available
@@ -51,54 +54,50 @@ export default function MenuTable({
         </TableRow>
       </TableHeader>
 
-      <TableBody>
-        {values.map((value) => (
-          <TableRow key={value.id}>
-            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
-              {value.dish_name}
+      <TableBody className="bg-white">
+        {rows.map((row) => (
+          <TableRow key={row.id} className="border-b border-border">
+            <TableCell className="px-2 py-5 text-center text-sm font-medium text-foreground">
+              {row.dishName}
             </TableCell>
-            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
-              {value.price}
+            <TableCell className="px-2 py-5 text-center text-sm font-medium text-foreground">
+              {row.price}
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
-              <div className="flex flex-wrap gap-1 justify-center">
-                {value.types.map((type) => (
-                  <span
-                    key={type}
-                    className="inline-flex items-center rounded-full bg-primary/10 px-2 py-1 text-xs font-medium text-primary"
-                  >
-                    {type}
-                  </span>
-                ))}
-              </div>
+            <TableCell className="px-2 py-5 text-center">
+              <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-1 text-xs font-medium text-primary">
+                {row.types}
+              </span>
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
+            <TableCell className="px-2 py-5 text-center text-sm font-medium text-foreground">
+              {row.category || "—"}
+            </TableCell>
+            <TableCell className="px-2 py-5 text-center">
               <div className="flex justify-center">
                 <Switch 
                   className="scale-110"
-                  checked={value.available}
-                  onCheckedChange={() => onToggleVisibility(value.id)}
+                  checked={row.available}
+                  onCheckedChange={() => onToggleVisibility?.(row.id)}
                 />
               </div>
             </TableCell>
-            <TableCell className="px-2 py-4 text-center">
+            <TableCell className="px-2 py-5 text-center">
               <TableActionDropdown
                 items={[
                   {
                     label: "View Dish",
                     icon: Eye,
-                    onSelect: () => onViewDetails?.(value.id),
+                    onSelect: () => onViewDetails?.(row.id),
                   },
                   {
                     label: "Edit Dish",
                     icon: Pencil,
-                    onSelect: () => onEditDetails?.(value.id),
+                    onSelect: () => onEditDetails?.(row.id),
                   },
                   {
                     label: "Move to Trash",
                     icon: Trash2,
                     destructive: true,
-                    onSelect: () => onMoveToTrash?.(value.id),
+                    onSelect: () => onMoveToTrash?.(row.id),
                   },
                 ]}
               />
