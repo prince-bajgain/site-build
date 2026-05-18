@@ -63,7 +63,7 @@ export function EmailStep({
             }
           }}
           disabled={!isValidEmail || isLoading}
-          className="h-10 px-4 curor-pointer bg-primary-6 hover:bg-primary-6/90 text-neutral-1 rounded-md disabled:opacity-50"
+          className="h-10 px-4 cursor-pointer bg-primary-6 hover:bg-primary-6/90 text-neutral-1 rounded-md disabled:opacity-50"
         >
           {isLoading ? "Sending..." : "Continue"}
         </Button>
