@@ -143,6 +143,10 @@ const resolveCurrentOrganization = (
 const APP_LOGIN_URL =
   process.env.NEXT_PUBLIC_FRONTEND_URL || "https://app.sajilows.com";
 
+const shouldRedirectToLogin = (payload?: RawOrganizationResponse | null) =>
+  payload?.status === "error" &&
+  payload?.message === "No organization found for the given origin";
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -185,17 +189,14 @@ export default async function Page() {
       },
     });
 
-    if (response.ok) {
-      const payload = (await response.json()) as RawOrganizationResponse;
-      currentOrganization = resolveCurrentOrganization(payload);
+    const payload = (await response.json()) as RawOrganizationResponse;
 
-      // if there's no organization for the origin, send user to login
-      if (
-        payload?.status === "error" &&
-        payload?.message === "No organization found for the given origin"
-      ) {
-        redirect(`${APP_LOGIN_URL}/login`);
-      }
+    if (shouldRedirectToLogin(payload)) {
+      redirect(`${APP_LOGIN_URL}/login`);
+    }
+
+    if (response.ok) {
+      currentOrganization = resolveCurrentOrganization(payload);
 
       if (
         currentOrganization.uniqueIdentifier &&
