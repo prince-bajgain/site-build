@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useAppDispatch } from '@/store/hooks';
-import { logout } from '@/store/slices/auth.slice';
+import { logout } from '@/store/features/authentication-slice';
 import BackButton from '@/components/auth/back-button';
 import { MapPin } from 'lucide-react';
 
