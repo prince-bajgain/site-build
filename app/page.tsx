@@ -163,7 +163,7 @@ export default async function Page() {
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
   let ResolvedTemplateLayout: React.ComponentType<{
     children: React.ReactNode;
-  }> = TemplateOneLayout;
+  }> =   redirect("/login");
   let currentOrganization: CurrentOrganizationPayload = {
     uniqueIdentifier: null,
     templateId: null,
