@@ -10,14 +10,16 @@ export interface NormalizedAuthResponse {
 }
 
 const toUser = (rawUser: any): User => {
-  const fullName = typeof rawUser?.full_name === "string" ? rawUser.full_name.trim() : "";
-  const [firstFromFullName, ...restNameParts] = fullName ? fullName.split(" ") : [];
+  const fullName =
+    typeof rawUser?.full_name === "string" ? rawUser.full_name.trim() : "";
+  const [firstFromFullName] = fullName ? fullName.split(" ") : [];
 
   return {
     id: Number(rawUser?.id ?? 0),
     username: String(rawUser?.username ?? ""),
-    first_name: String(rawUser?.first_name ?? firstFromFullName ?? rawUser?.username ?? ""),
-    last_name: String(rawUser?.last_name ?? restNameParts.join(" ") ?? ""),
+    full_name: String(
+      rawUser?.full_name ?? firstFromFullName ?? rawUser?.username ?? "",
+    ),
     email: String(rawUser?.email ?? ""),
     user_type: String(rawUser?.user_type ?? rawUser?.role ?? ""),
     profile_pic: rawUser?.profile_pic ?? rawUser?.avatar ?? null,
@@ -36,13 +38,12 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
   const accessToken = payload?.access_token ?? payload?.access;
   const refreshToken = payload?.refresh_token ?? payload?.refresh;
   const rawUser = payload?.user_data ?? payload?.user;
-  const backendDomain =
-    payload?.domain?.domain ??
-    payload?.domain ??
-    null;
+  const backendDomain = payload?.domain?.domain ?? payload?.domain ?? null;
 
   if (!accessToken || !rawUser) {
-    throw new Error(raw?.message || "Unexpected response format from auth endpoint");
+    throw new Error(
+      raw?.message || "Unexpected response format from auth endpoint",
+    );
   }
 
   return {

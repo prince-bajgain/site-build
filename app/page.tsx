@@ -1,52 +1,104 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  normalizeHostname,
-} from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
+import { normalizeHostname } from "@/lib/frontend-url";
+import CurrentOrganizationHydrator, {
+  type CurrentOrganizationPayload,
+} from "@/components/common/current-organization-hydrator";
 
-import TempOneHome from "./(templateone)/tempone-welcome/page";
-import TempTwoAbout from "./(templatetwo)/temptwo-about/page";
-import TempFiveHome from "./(templatefive)/home/page";
-import TempFourHome from "./(templatefour)/landing/page";
+import TempFiveHome from "@/template/(templatefive)/home/page";
+import TempFourHome from "@/template/(templatefour)/landing/page";
+import TempOneAbout from "@/template/(templateone)/tempone-about/page";
+import TempTwoAbout from "@/template/(templatetwo)/temptwo-about/page";
+import TemplateFiveLayout from "@/template/(templatefive)/layout";
+import TemplateFourLayout from "@/template/(templatefour)/layout";
+import TemplateOneLayout from "@/template/(templateone)/layout";
+import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 
-const TEMPLATE_MAP: Record<number, React.ComponentType<any>> = {
-  35: TempOneHome,
+const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
+  "template-5": TempFiveHome,
+  "template-4": TempFourHome,
+  "template-1": TempOneAbout,
+  "template-2": TempTwoAbout,
+};
+
+const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
+  string,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  "template-5": TemplateFiveLayout,
+  "template-4": TemplateFourLayout,
+  "template-1": TemplateOneLayout,
+  "template-2": TemplateTwoLayout,
+};
+
+const TEMPLATE_ID_MAP: Record<number, React.ComponentType<any>> = {
+  35: TempOneAbout,
   33: TempTwoAbout,
   32: TempFiveHome,
   31: TempFourHome,
-  30: TempFiveHome,
-  29: TempFourHome,
-  27: TempOneHome,
-  28: TempTwoAbout,
-  26: TempOneHome,
-  24: TempTwoAbout,
-  25: TempFiveHome,
-  23: TempFourHome,
-  36: TempFiveHome,
-  37: TempFourHome,
-  38: TempOneHome,
-  39: TempTwoAbout,
-  40: TempFiveHome,
 };
 
-type ApiResponse = {
+const TEMPLATE_LAYOUT_ID_MAP: Record<
+  number,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  35: TemplateOneLayout,
+  33: TemplateTwoLayout,
+  32: TemplateFiveLayout,
+  31: TemplateFourLayout,
+};
+
+type RawOrganizationResponse = {
+  status?: string;
+  message?: string;
   data?: {
-    data?: Array<{
+    organization?: {
+      id?: number;
       template?: {
         id?: number;
+        unique_identifier?: string | null;
       };
-      frontend_domain?: string;
+      frontend_domain?: string | null;
+      domain?: { domain?: string | null };
+    };
+    domain?: { domain?: string | null };
+    data?: Array<{
+      organization?: {
+        id?: number;
+        template?: {
+          id?: number;
+          unique_identifier?: string | null;
+        };
+        frontend_domain?: string | null;
+        domain?: { domain?: string | null };
+      };
     }>;
   };
 };
 
-const getHostnameFromUrl = (value: string) => {
-  try {
-    return normalizeHostname(new URL(value).hostname);
-  } catch {
-    return normalizeHostname(value.replace(/\/$/, ""));
-  }
+type OrganizationData = {
+  organization?: {
+    id?: number;
+    template?: {
+      id?: number;
+      unique_identifier?: string | null;
+    };
+    frontend_domain?: string | null;
+    domain?: { domain?: string | null };
+  };
+  domain?: { domain?: string | null };
+  data?: Array<{
+    organization?: {
+      id?: number;
+      template?: {
+        id?: number;
+        unique_identifier?: string | null;
+      };
+      frontend_domain?: string | null;
+      domain?: { domain?: string | null };
+    };
+  }>;
 };
 
 const getHeaderValue = (value: string | null) =>
@@ -57,15 +109,44 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
+const resolveCurrentOrganization = (
+  raw: RawOrganizationResponse,
+): CurrentOrganizationPayload => {
+  const payload = (raw?.data ?? raw) as OrganizationData;
+  const organization =
+    payload?.organization ??
+    (Array.isArray(payload?.data) ? payload.data[0]?.organization : null) ??
+    null;
+
+  const domain =
+    String(payload?.domain?.domain ?? payload?.domain ?? "") ||
+    String(organization?.domain?.domain ?? organization?.domain ?? "");
+
+  const template = organization?.template ?? {};
+
+  return {
+    uniqueIdentifier:
+      typeof template?.unique_identifier === "string"
+        ? template.unique_identifier
+        : null,
+    templateId: typeof template?.id === "number" ? template.id : null,
+    frontendDomain:
+      typeof organization?.frontend_domain === "string"
+        ? organization.frontend_domain
+        : null,
+    organizationId:
+      typeof organization?.id === "number" ? organization.id : null,
+    domain: domain || null,
+  };
+};
+
 export default async function Page() {
   const requestHeaders = await headers();
-
 
   const rawHost =
     getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
     getHeaderValue(requestHeaders.get("host"));
-  
-  console.log("RAW HOST:", rawHost);
+
   const hostname = normalizeHostname(rawHost.split(":")[0]);
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
@@ -76,11 +157,20 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    console.log("REDIRECT TRIGGERED");
     redirect("/login");
   }
 
-  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneHome;
+  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
+  let ResolvedTemplateLayout: React.ComponentType<{
+    children: React.ReactNode;
+  }> = TemplateOneLayout;
+  let currentOrganization: CurrentOrganizationPayload = {
+    uniqueIdentifier: null,
+    templateId: null,
+    frontendDomain: null,
+    organizationId: null,
+    domain: null,
+  };
 
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -93,21 +183,37 @@ export default async function Page() {
     });
 
     if (response.ok) {
-      const data: ApiResponse = await response.json();
-      const organizations = data?.data?.data ?? [];
-      const currentOrg = organizations.find((org) => {
-        const orgDomain = String(org?.frontend_domain ?? "");
-        return getHostnameFromUrl(orgDomain) === hostname;
-      });
+      const payload = (await response.json()) as RawOrganizationResponse;
+      currentOrganization = resolveCurrentOrganization(payload);
 
-      const templateId = currentOrg?.template?.id;
-      if (templateId && templateId in TEMPLATE_MAP) {
-        ResolvedTemplateComponent = TEMPLATE_MAP[templateId];
+      if (
+        currentOrganization.uniqueIdentifier &&
+        currentOrganization.uniqueIdentifier in TEMPLATE_IDENTIFIER_MAP
+      ) {
+        ResolvedTemplateComponent =
+          TEMPLATE_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier];
+        ResolvedTemplateLayout =
+          TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier];
+      } else if (
+        currentOrganization.templateId &&
+        currentOrganization.templateId in TEMPLATE_ID_MAP
+      ) {
+        ResolvedTemplateComponent =
+          TEMPLATE_ID_MAP[currentOrganization.templateId];
+        ResolvedTemplateLayout =
+          TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId];
       }
     }
   } catch {
     // Keep default template fallback when tenant lookup fails.
   }
 
-  return <ResolvedTemplateComponent />;
+  return (
+    <>
+      <CurrentOrganizationHydrator organization={currentOrganization} />
+      <ResolvedTemplateLayout>
+        <ResolvedTemplateComponent />
+      </ResolvedTemplateLayout>
+    </>
+  );
 }

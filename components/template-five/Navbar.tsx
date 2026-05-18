@@ -6,12 +6,12 @@ import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/rooms", label: "Rooms & Suites" },
-  { href: "/restaurant", label: "Restaurant & Menu" },
-  { href: "/facilities", label: "Facilities" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+  { href: "/aboutus", label: "About Us" },
+  { href: "/roomsandsuites", label: "Rooms & Suites" },
+  { href: "/restaurantandmenu", label: "Restaurant & Menu" },
+  { href: "/hotelfacilities", label: "Facilities" },
+  { href: "/hotelgallery", label: "Gallery" },
+  { href: "#contactus", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -22,16 +22,16 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="bg-black border-b border-gray-800">
+      <header className="bg-black border-b border-gray-800 fixed top-0 left-0 right-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
-          {/* Desktop */}
           <div className="hidden md:flex flex-col items-center gap-4">
-            <h1
+            <Link
+              href={"home"}
               className="text-4xl italic font-light tracking-wide text-white"
               style={{ fontFamily: "Georgia, serif" }}
             >
               Maison Sereno
-            </h1>
+            </Link>
             <nav className="flex gap-8 justify-center text-sm tracking-wide">
               {navLinks.map(({ href, label }) => (
                 <Link
@@ -49,7 +49,6 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* Mobile */}
           <div className="flex md:hidden items-center justify-between">
             <h1
               className="text-2xl italic font-light tracking-wide text-white"
@@ -70,7 +69,6 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Mobile breadcrumb */}
           {!open && currentPage && (
             <div className="flex md:hidden items-center gap-1.5 mt-2 text-xs text-gray-500">
               <Link href="/" className="hover:text-gray-300 transition-colors">
@@ -81,8 +79,6 @@ export default function Navbar() {
             </div>
           )}
         </div>
-
-        {/* Mobile menu */}
         {open && (
           <div className="md:hidden border-t border-gray-800">
             <nav className="flex flex-col px-6 py-4 gap-0">

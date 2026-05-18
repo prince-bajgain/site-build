@@ -1,16 +1,16 @@
-import { useEffect, useCallback } from "react";
-import { useAppDispatch } from "@/store/hooks";
-import { loginWithGoogle } from "@/store/slices/auth.slice";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { UserRole } from "@/types/auth/roles";
-import { toast } from "sonner";
+import { useEffect, useCallback } from "react";
+import { useAppDispatch } from "@/store/hooks";
+import { loginWithGoogle } from "@/store/features/authentication-slice";
 import { normalizeAuthResponse } from "@/services/auth/auth-response-normalizer";
 
 type AuthRoutePayload = {
   user_data?: {
     role?: string;
     user_type?: string;
-    first_name?: string;
+    full_name?: string;
     username?: string;
     id?: number;
   };
@@ -31,83 +31,100 @@ export const useGoogleLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const routeAfterLogin = useCallback(async (result: AuthRoutePayload) => {
-    const role = (result?.user_data?.role || result?.user_data?.user_type || "").toLowerCase();
+  const routeAfterLogin = useCallback(
+    async (result: AuthRoutePayload) => {
+      const role = (
+        result?.user_data?.role ||
+        result?.user_data?.user_type ||
+        ""
+      ).toLowerCase();
 
-    if (role === UserRole.ORG || role === UserRole.STAFF) {
-      router.push("/dashboard");
-      return;
-    }
+      if (role === UserRole.ORG || role === UserRole.STAFF) {
+        router.push("/dashboard");
+        return;
+      }
 
-    if (role === UserRole.ADMIN) {
-      router.push("/superadmin/dashboard");
-    } else {
-      router.push("/");
-    }
-  }, [router]);
+      if (role === UserRole.ADMIN) {
+        router.push("/superadmin/dashboard");
+      } else {
+        router.push("/");
+      }
+    },
+    [router],
+  );
 
-  const handleGoogleLogin = useCallback(async (token: string) => {
-    try {
-      const result = await dispatch(loginWithGoogle(token)).unwrap();
+  const handleGoogleLogin = useCallback(
+    async (token: string) => {
+      try {
+        const result = await dispatch(loginWithGoogle(token)).unwrap();
 
-      await routeAfterLogin(result);
+        await routeAfterLogin(result);
 
-      return { success: true, data: result };
-    } catch (error: unknown) {
-      const errorRecord = error as {
-        response?: {
-          data?: GoogleErrorData | string;
+        return { success: true, data: result };
+      } catch (error: unknown) {
+        const errorRecord = error as {
+          response?: {
+            data?: GoogleErrorData | string;
+          };
+          message?: string;
         };
-        message?: string;
-      };
-      const serverData = errorRecord?.response?.data;
-      const parsedServerData = isGoogleErrorData(serverData) ? serverData : null;
-      if (
-        parsedServerData &&
-        (
-          parsedServerData.status === "success" ||
-          parsedServerData.data?.access_token ||
-          parsedServerData.data?.access ||
-          parsedServerData.access_token ||
-          parsedServerData.access
-        )
-      ) {
-        const normalized = normalizeAuthResponse(parsedServerData);
+        const serverData = errorRecord?.response?.data;
+        const parsedServerData = isGoogleErrorData(serverData)
+          ? serverData
+          : null;
+        if (
+          parsedServerData &&
+          (parsedServerData.status === "success" ||
+            parsedServerData.data?.access_token ||
+            parsedServerData.data?.access ||
+            parsedServerData.access_token ||
+            parsedServerData.access)
+        ) {
+          const normalized = normalizeAuthResponse(parsedServerData);
 
-        console.info("useGoogleLogin: Received success payload in error path; routing user.", {
-          user_id: normalized.user_data?.id,
-          username: normalized.user_data?.username,
-          message: normalized.message,
-        });
-        await routeAfterLogin(normalized);
+          console.info(
+            "useGoogleLogin: Received success payload in error path; routing user.",
+            {
+              user_id: normalized.user_data?.id,
+              username: normalized.user_data?.username,
+              message: normalized.message,
+            },
+          );
+          await routeAfterLogin(normalized);
 
-        try {
-          const name = normalized.user_data?.first_name || normalized.user_data?.username || "User";
-          toast.success(`Welcome back, ${name}!`);
-        } catch {
-          toast.error("Login failed");
+          try {
+            const name =
+              normalized.user_data?.full_name ||
+              normalized.user_data?.username ||
+              "User";
+            toast.success(`Welcome back, ${name}!`);
+          } catch {
+            toast.error("Login failed");
+          }
+
+          return { success: true, data: normalized };
         }
 
-        return { success: true, data: normalized };
+        const userMessage =
+          typeof serverData === "string"
+            ? serverData
+            : errorRecord?.message || "Google login failed";
+
+        console.warn("useGoogleLogin: API Call Error:", userMessage);
+        try {
+          toast.error(userMessage);
+        } catch {
+          toast.error("Google login failed");
+        }
+
+        return {
+          success: false,
+          error: userMessage,
+        };
       }
-
-      const userMessage = typeof serverData === "string"
-        ? serverData
-        : (errorRecord?.message || "Google login failed");
-
-      console.warn("useGoogleLogin: API Call Error:", userMessage);
-      try {
-        toast.error(userMessage);
-      } catch {
-        toast.error("Google login failed");
-      }
-
-      return {
-        success: false,
-        error: userMessage,
-      };
-    }
-  }, [dispatch, routeAfterLogin]);
+    },
+    [dispatch, routeAfterLogin],
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -125,7 +142,11 @@ export const useGoogleLogin = () => {
         url.hash = "";
       }
 
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      window.history.replaceState(
+        null,
+        "",
+        url.pathname + url.search + url.hash,
+      );
     };
 
     const processLoginToken = () => {
@@ -150,11 +171,16 @@ export const useGoogleLogin = () => {
           }
         }
         if (searchParams.has("error")) {
-          console.warn("useGoogleLogin: OAuth error returned:", searchParams.get("error"));
+          console.warn(
+            "useGoogleLogin: OAuth error returned:",
+            searchParams.get("error"),
+          );
         }
 
         if (hash && !hash.includes("id_token=")) {
-          console.log("useGoogleLogin: Hash found but no id_token parameter detected");
+          console.log(
+            "useGoogleLogin: Hash found but no id_token parameter detected",
+          );
         }
       } catch (err) {
         console.error("useGoogleLogin: Error processing login token:", err);
