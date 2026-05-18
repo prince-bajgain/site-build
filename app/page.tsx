@@ -140,6 +140,9 @@ const resolveCurrentOrganization = (
   };
 };
 
+const APP_LOGIN_URL =
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://app.sajilows.com";
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -157,13 +160,13 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    redirect("/login");
+    redirect(`${APP_LOGIN_URL}/login`);
   }
 
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
   let ResolvedTemplateLayout: React.ComponentType<{
     children: React.ReactNode;
-  }> =   redirect("/login");
+  }> = TemplateOneLayout;
   let currentOrganization: CurrentOrganizationPayload = {
     uniqueIdentifier: null,
     templateId: null,
@@ -186,6 +189,14 @@ export default async function Page() {
       const payload = (await response.json()) as RawOrganizationResponse;
       currentOrganization = resolveCurrentOrganization(payload);
 
+      // if there's no organization for the origin, send user to login
+      if (
+        payload?.status === "error" &&
+        payload?.message === "No organization found for the given origin"
+      ) {
+        redirect(`${APP_LOGIN_URL}/login`);
+      }
+
       if (
         currentOrganization.uniqueIdentifier &&
         currentOrganization.uniqueIdentifier in TEMPLATE_IDENTIFIER_MAP
@@ -205,7 +216,7 @@ export default async function Page() {
       }
     }
   } catch {
-    // Keep default template fallback when tenant lookup fails.
+    // Not found
   }
 
   return (
