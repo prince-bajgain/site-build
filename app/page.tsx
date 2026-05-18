@@ -140,6 +140,16 @@ const resolveCurrentOrganization = (
   };
 };
 
+const shouldRedirectToLogin = (
+  response: Response,
+  payload?: RawOrganizationResponse | null,
+) =>
+  response.status === 403 ||
+  (payload?.status === "error" &&
+    /No organization found for the given origin|No matching query/i.test(
+      payload?.message ?? "",
+    ));
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -182,8 +192,13 @@ export default async function Page() {
       },
     });
 
+    const payload = (await response.json()) as RawOrganizationResponse;
+
+    if (shouldRedirectToLogin(response, payload)) {
+      redirect("/login");
+    }
+
     if (response.ok) {
-      const payload = (await response.json()) as RawOrganizationResponse;
       currentOrganization = resolveCurrentOrganization(payload);
 
       if (
@@ -205,7 +220,7 @@ export default async function Page() {
       }
     }
   } catch {
-    // Keep default template fallback when tenant lookup fails.
+    // Not found
   }
 
   return (

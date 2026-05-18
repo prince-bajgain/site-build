@@ -71,6 +71,10 @@ const getFrontendOrigin = () => {
   return process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 };
 
+const isNoOrganizationFoundResponse = (payload: any) =>
+  payload?.status === "error" &&
+  payload?.message === "No organization found for the given origin";
+
 const extractDomainCandidate = (
   payload: any,
   frontendHostname: string,
@@ -149,6 +153,13 @@ const resolveTenantBackendOrigin = async (
     }
 
     const payload = await response.json();
+    if (isNoOrganizationFoundResponse(payload)) {
+      const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
+      resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
+      cacheOrigin(frontendHost, fallbackOrigin);
+      return fallbackOrigin;
+    }
+
     const candidateDomain = extractDomainCandidate(
       payload,
       frontendHost.split(":")[0],
