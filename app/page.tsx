@@ -5,27 +5,27 @@ import {
 } from "@/lib/frontend-url";
 import API_ENDPOINTS from "@/services/api.config";
 
-import TempOneAbout from "./(templateone)/tempone-about/page";
+import TempOneHome from "./(templateone)/tempone-welcome/page";
 import TempTwoAbout from "./(templatetwo)/temptwo-about/page";
 import TempFiveHome from "./(templatefive)/home/page";
 import TempFourHome from "./(templatefour)/landing/page";
 
 const TEMPLATE_MAP: Record<number, React.ComponentType<any>> = {
-  35: TempOneAbout,
+  35: TempOneHome,
   33: TempTwoAbout,
   32: TempFiveHome,
   31: TempFourHome,
   30: TempFiveHome,
   29: TempFourHome,
-  27: TempOneAbout,
+  27: TempOneHome,
   28: TempTwoAbout,
-  26: TempOneAbout,
+  26: TempOneHome,
   24: TempTwoAbout,
   25: TempFiveHome,
   23: TempFourHome,
   36: TempFiveHome,
   37: TempFourHome,
-  38: TempOneAbout,
+  38: TempOneHome,
   39: TempTwoAbout,
   40: TempFiveHome,
 };
@@ -80,7 +80,7 @@ export default async function Page() {
     redirect("/login");
   }
 
-  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
+  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneHome;
 
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
