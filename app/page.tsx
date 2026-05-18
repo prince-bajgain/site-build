@@ -140,12 +140,15 @@ const resolveCurrentOrganization = (
   };
 };
 
-const APP_LOGIN_URL =
-  process.env.NEXT_PUBLIC_FRONTEND_URL || "https://app.sajilows.com";
-
-const shouldRedirectToLogin = (payload?: RawOrganizationResponse | null) =>
-  payload?.status === "error" &&
-  payload?.message === "No organization found for the given origin";
+const shouldRedirectToLogin = (
+  response: Response,
+  payload?: RawOrganizationResponse | null,
+) =>
+  response.status === 403 ||
+  (payload?.status === "error" &&
+    /No organization found for the given origin|No matching query/i.test(
+      payload?.message ?? "",
+    ));
 
 export default async function Page() {
   const requestHeaders = await headers();
@@ -164,7 +167,7 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    redirect(`${APP_LOGIN_URL}/login`);
+    redirect("/login");
   }
 
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
@@ -191,8 +194,8 @@ export default async function Page() {
 
     const payload = (await response.json()) as RawOrganizationResponse;
 
-    if (shouldRedirectToLogin(payload)) {
-      redirect(`${APP_LOGIN_URL}/login`);
+    if (shouldRedirectToLogin(response, payload)) {
+      redirect("/login");
     }
 
     if (response.ok) {
