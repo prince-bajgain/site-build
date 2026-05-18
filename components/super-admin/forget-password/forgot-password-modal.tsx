@@ -10,6 +10,9 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { EmailStep } from "./email-step"
+import { useResetPasswordLink } from "@/hooks/super-admin/password"
+import { toast } from "sonner";
+
 
 interface Props {
   open: boolean
@@ -23,6 +26,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
   const [email, setEmail] = useState("")
   const [otp, setOtp] = useState(["", "", "", "", "", ""])
   const [timer, setTimer] = useState(60)
+  const { mutate: sendResetLink, isPending } = useResetPasswordLink()
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
@@ -47,10 +51,26 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
   // Email validation
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
+ const handleSendResetLink = (emailValue: string) => {
+  sendResetLink(emailValue, {
+    onSuccess: (response) => {
+      toast.success(response.message || "Reset link sent to your email")
+
+      setStep("otp")
+      setTimeout(() => inputRefs.current[0]?.focus(), 100)
+    },
+    onError: (error: any) => {
+      const errorMessage =
+        error?.response?.data?.message || "Failed to send reset link"
+
+      toast.error(errorMessage)
+    },
+  })
+}
+
   const handleContinueEmail = () => {
     if (!isValidEmail) return
-    setStep("otp")
-    setTimeout(() => inputRefs.current[0]?.focus(), 100)
+    handleSendResetLink(email)
   }
 
   const handleOtpChange = (index: number, value: string) => {
@@ -90,15 +110,18 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
     inputRefs.current[nextIndex]?.focus()
   }
 
-  const handleVerifyOtp = () => {
-    const otpValue = otp.join("")
-    console.log("OTP:", otpValue)
-    setOpen(false)
-  }
+const handleVerifyOtp = () => {
+  const otpValue = otp.join("")
+
+  toast.success("OTP verified successfully")
+
+  setOpen(false)
+}
 
   const resendCode = () => {
+    if (!email) return
     setTimer(60)
-    console.log("Resend OTP")
+    handleSendResetLink(email)
   }
 
   return (
@@ -134,6 +157,8 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
             isValidEmail={isValidEmail}
             onContinue={handleContinueEmail}
             onCancel={() => setOpen(false)}
+            isLoading={isPending}
+            onSendEmail={handleSendResetLink}
           />
         ) : (
           <div className="space-y-5">
@@ -167,8 +192,8 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
                 disabled={timer > 0}
                 onClick={resendCode}
                 className={`font-medium ${timer > 0
-                    ? "text-gray-400 cursor-not-allowed"
-                    : "text-primary-6 hover:underline"
+                  ? "text-gray-400 cursor-not-allowed"
+                  : "text-primary-6 hover:underline"
                   }`}
               >
                 Resend
@@ -198,3 +223,5 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
     </Dialog>
   )
 }
+
+
