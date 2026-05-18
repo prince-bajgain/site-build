@@ -18,6 +18,8 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { persistor } from "@/store/store";
+
 const routeTitleMap: Record<string, string> = {
   "/superadmin/dashboard": "Dashboard",
   "/superadmin/templates": "Templates",
@@ -63,6 +65,8 @@ export default function SuperAdminHeader() {
 
   const handleLogout = () => {
     dispatch(logout());
+    persistor.flush();
+    persistor.purge();
     router.replace("/login");
   };
 
@@ -109,11 +113,6 @@ export default function SuperAdminHeader() {
               <User className="w-4 h-4" />
               Profile
             </DropdownMenuItem>
-
-            {/* <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
-              <Settings className="w-4 h-4" />
-              Settings
-            </DropdownMenuItem> */}
 
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"

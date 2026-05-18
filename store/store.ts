@@ -1,9 +1,18 @@
+import storage from "redux-persist/lib/storage";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import authentication from "./features/authentication-slice";
+import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import currentOrganization from "./features/current-organization-slice";
+
+const authPersistConfig = {
+  key: "authentication",
+  storage,
+};
 
 const rootReducer = combineReducers({
-  authentication,
+  authentication: persistReducer(authPersistConfig, authentication),
+  currentOrganization,
 });
 
 export const store = configureStore({
@@ -13,6 +22,8 @@ export const store = configureStore({
       serializableCheck: false,
     }),
 });
+
+export const persistor = persistStore(store);
 
 setupListeners(store.dispatch);
 
