@@ -30,7 +30,7 @@ export function EmailStep({
           placeholder="example@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-11 rounded-md border-gray-300 focus:border-[#18349B] focus:ring-0"
+          className="h-11 rounded-md border-gray-300 focus:border-primary-6 focus:ring-0"
         />
 
         {!isValidEmail && email && (
@@ -42,7 +42,7 @@ export function EmailStep({
         <Button
           variant="outline"
           onClick={onCancel}
-          className="h-10 px-4 rounded-md"
+          className="h-10 px-4 rounded-md cursor-pointer"
         >
           Cancel
         </Button>
@@ -50,7 +50,7 @@ export function EmailStep({
         <Button
           onClick={onContinue}
           disabled={!isValidEmail}
-          className="h-10 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white rounded-md"
+          className="h-10 px-4 curor-pointer bg-primary-6 hover:bg-primary-6/90 text-neutral-1 rounded-md"
         >
           Continue
         </Button>

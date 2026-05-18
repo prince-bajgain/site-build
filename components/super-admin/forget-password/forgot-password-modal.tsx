@@ -103,22 +103,22 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-white rounded-md shadow-lg">
+      <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-neutral-1 rounded-md shadow-lg">
         
         <DialogHeader className="mb-6">
-          <DialogTitle className="text-xl font-semibold text-gray-900">
+          <DialogTitle className="text-xl font-semibold text-neutral-11">
             {step === "email"
               ? "Forgot your password?"
               : "Enter Verification Code"}
           </DialogTitle>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-neutral-9 mt-1">
             {step === "email" ? (
               "Enter your email to receive a verification code."
             ) : (
               <>
                 Code sent to{" "}
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-neutral-11">
                   {email}
                 </span>
               </>
@@ -126,7 +126,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
           </p>
         </DialogHeader>
 
-        {/* ✅ Step Content */}
+        {/* Step Content */}
         {step === "email" ? (
           <EmailStep
             email={email}
@@ -169,7 +169,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
                 className={`font-medium ${
                   timer > 0
                     ? "text-gray-400 cursor-not-allowed"
-                    : "text-[#18349B] hover:underline"
+                    : "text-primary-6 hover:underline"
                 }`}
               >
                 Resend
@@ -188,7 +188,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
               <Button
                 onClick={handleVerifyOtp}
                 disabled={otp.some((d) => !d)}
-                className="h-10 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white rounded-md"
+                className="h-10 px-4 bg-primary-6 hover:bg-primary-6/90 cursor-pointer text-neutral-1 rounded-md"
               >
                 Verify
               </Button>
