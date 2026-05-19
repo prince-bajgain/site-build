@@ -31,15 +31,15 @@ export default function SuperAdminHeader() {
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
 
   const { data: profile } = useMyProfile();
-  
+
   const user = profile?.data?.user;
-  
+
 
   const initials = user?.full_name
     ? user.full_name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
     : "U";
 
   const userFullName = user?.full_name || user?.username;
@@ -76,7 +76,7 @@ export default function SuperAdminHeader() {
           <DropdownMenuTrigger asChild>
             <div className="flex items-center gap-2 border border-border px-2 py-1 sm:px-3 cursor-pointer rounded-sm">
               <Avatar size="sm">
-                <AvatarFallback className="bg-primary-6 text-white font-semibold">
+                <AvatarFallback className="bg-primary-6 text-white font-semibold uppercase">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -112,6 +112,7 @@ export default function SuperAdminHeader() {
             <DropdownMenuSeparator />
 
             <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer"
               variant="destructive"
               onSelect={handleLogout}
             >
