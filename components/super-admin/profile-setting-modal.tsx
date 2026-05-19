@@ -83,7 +83,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
   }
 
   const handleSave = () => {
-    console.log("Saved:", form)
     setOriginalForm(form)
     setOpen(false)
   }
@@ -99,7 +98,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-neutral-1 rounded-sm">
+      <DialogContent className="sm:max-w-110 p-0 overflow-hidden gap-0 bg-neutral-1 rounded-sm">
 
         <DialogHeader className="p-6 pb-2">
           <DialogTitle className="text-[20px] font-semibold text-neutral-11 border-b border-neutral-2 pb-4">

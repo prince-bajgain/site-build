@@ -109,6 +109,12 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
+const getFrontendLoginUrl = () =>
+  new URL(
+    "/login",
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
+  ).toString();
+
 const resolveCurrentOrganization = (
   raw: RawOrganizationResponse,
 ): CurrentOrganizationPayload => {
@@ -140,17 +146,29 @@ const resolveCurrentOrganization = (
   };
 };
 
-const shouldRedirectToLogin = (
-  response: Response,
-  payload?: RawOrganizationResponse | null,
-) =>
-  response.status === 403 ||
-  (payload?.status === "error" &&
-    /No organization found for the given origin|No matching query/i.test(
-      payload?.message ?? "",
-    ));
+// const shouldRedirectToLogin = (
+
+//   response: Response,
+//   payload?: RawOrganizationResponse | null,
+
+  
+// ) =>{
+
+//     console.log("Current Organization Payload:", payload);
+//     console.log("Current Organization Response Status:", response);
+
+//   return response.status === 403 ||
+//   (payload?.status === "error" &&
+//     /No organization found for the given origin|No matching query/i.test(
+//       payload?.message ?? "",
+
+      
+//     )
+//   );
+// };
 
 export default async function Page() {
+  const frontendLoginUrl = getFrontendLoginUrl();
   const requestHeaders = await headers();
 
   const rawHost =
@@ -167,7 +185,7 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    redirect("/login");
+    redirect(frontendLoginUrl);
   }
 
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
@@ -191,13 +209,14 @@ export default async function Page() {
         Origin: frontendOrigin,
       },
     });
-
     const payload = (await response.json()) as RawOrganizationResponse;
 
-    if (shouldRedirectToLogin(response, payload)) {
-      redirect("/login");
+    if (response.status === 400 || response.status === 403) {
+      redirect(frontendLoginUrl);
+    
     }
 
+    
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
 
@@ -219,8 +238,9 @@ export default async function Page() {
           TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId];
       }
     }
-  } catch {
-    // Not found
+  } catch (error) {
+    console.error("Error fetching current organization:", error);
+    redirect(frontendLoginUrl);
   }
 
   return (
