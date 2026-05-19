@@ -19,9 +19,7 @@ interface Props {
 
 export function ProfileSettingModal({ open, setOpen }: Props) {
   const { data: profile } = useMyProfile()
-  console.log("profile", profile);
   const user = profile?.data?.user
-  console.log("user", user?.username);
 
   const initialData = {
     fullName: user?.full_name || "",
