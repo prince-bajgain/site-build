@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     createClient,
-    updateClient,
     deleteClient,
     getClient,
+    updateCustomer,
 } from "@/services/super-admin/client.api";
-import { ClientCreatePayload } from "@/schema/super-admin/client.schema";
+import { ClientCreatePayload, UpdateCustomerPayload } from "@/schema/super-admin/client.schema";
 
 export type ClientListItem = {
     full_name: string;
@@ -78,23 +78,29 @@ export const useCreateClient = () => {
 };
 
 // UPDATE CLIENT //
-export const useUpdateClient = () => {
-    const queryClient = useQueryClient();
+export const useUpdateCustomer = () => {
+  const queryClient = useQueryClient()
 
-    return useMutation({
-        mutationFn: ({
-            id,
-            payload,
-        }: {
-            id: number;
-            payload: Partial<ClientCreatePayload>;
-        }) => updateClient(id, payload),
+  return useMutation({
+    mutationFn: async ({
+      id,
+      payload,
+    }: {
+      id: number
+      payload: UpdateCustomerPayload
+    }) => {
+      return await updateCustomer(id, payload)
+    },
 
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["client"] });
-        },
-    });
-};
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["client"],
+        refetchType: "active", // ensures immediate refetch
+      })
+    },
+  })
+}
+
 
 // DELETE CLIENT //
 export const useDeleteClient = () => {

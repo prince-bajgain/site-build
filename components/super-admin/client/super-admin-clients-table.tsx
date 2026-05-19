@@ -103,7 +103,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.planning || "—"}
+                    {client.template?.name || "—"}
                   </TableCell>
 
                   <TableCell className="text-center">
@@ -115,7 +115,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-right font-medium">
-                    Rs {Number(client.amount ?? 0).toLocaleString()}
+                    Rs {Number(client.amount).toLocaleString()}
                   </TableCell>
 
                   <TableCell className="text-center">

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Calendar, Layout } from "lucide-react"
+import { X, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -18,9 +18,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useUpdateClient } from "@/hooks/super-admin/client"
-import { useGetTemplates } from "@/hooks/super-admin/template"
+import { useUpdateCustomer } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
+import { useGetTemplates } from "@/hooks/super-admin/template"
+
 
 interface EditClientDialogProps {
   open: boolean
@@ -37,6 +38,7 @@ type FieldErrors = {
   address?: string
   expiryDate?: string
   amount?: string
+  template?: string
 }
 
 function FieldError({ message }: { message?: string }) {
@@ -48,7 +50,6 @@ export function EditClientDialog({
   open,
   client,
   onClose,
-  onSave,
 }: EditClientDialogProps) {
   const [name, setName] = useState("")
   const [fullName, setFullName] = useState("")
@@ -59,10 +60,14 @@ export function EditClientDialog({
   const [expiryDate, setExpiryDate] = useState("")
   const [amount, setAmount] = useState("")
   const [template, setTemplate] = useState("")
+  const [password, setPassword] = useState("")
+  const [location, setLocation] = useState("")
+
+
   const [errors, setErrors] = useState<FieldErrors>({})
 
-  const { mutate: updateClient } = useUpdateClient()
-  const { data: templates } = useGetTemplates()
+  const { mutate: updateCustomer } = useUpdateCustomer()
+  const { data: templates, isLoading: isTemplatesLoading } = useGetTemplates()
 
   useEffect(() => {
     if (client) {
@@ -72,9 +77,11 @@ export function EditClientDialog({
       setPhone(client.phone_number ?? "")
       setEmail(client.email ?? "")
       setAddress(client.address ?? "")
-      setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
+      setExpiryDate(client.expire_date ?? "")
       setAmount(String(client.amount ?? 0))
-      setTemplate(client.template?.id ? String(client.template.id) : "")
+      setTemplate(String(client.template?.id ?? ""))
+      setLocation(client.location ?? "")
+      setPassword("")
       setErrors({})
     }
   }, [client])
@@ -92,13 +99,15 @@ export function EditClientDialog({
     if (!email.trim()) newErrors.email = "Email is required."
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       newErrors.email = "Enter a valid email address."
+
     if (!address.trim()) newErrors.address = "Address is required."
     if (!expiryDate) newErrors.expiryDate = "Expiry date is required."
     if (!amount) newErrors.amount = "Amount is required."
-    else if (isNaN(Number(amount)) || Number(amount) <= 0)
-      newErrors.amount = "Enter a valid positive amount."
+
+    if (!template.trim()) newErrors.template = "Template is required."
 
     setErrors(newErrors)
+
     return Object.keys(newErrors).length === 0
   }
 
@@ -106,71 +115,73 @@ export function EditClientDialog({
     if (!client) return
     if (!validate()) return
 
-    updateClient(
+    updateCustomer(
       {
         id: client.id,
         payload: {
-          name,
           full_name: fullName,
-          is_active: status === "active",
-          phone_number: phone,
+          name,
+          amount,
           email,
+          phone_number: phone,
+          password,
           address,
+          location,
           expire_date: expiryDate,
-          amount: Number(amount),
+          is_active: status === "active",
+          template: Number(template),
         },
       },
       {
         onSuccess: () => {
-          // Create updated client object with all changes including template
-          const updatedTemplate = template !== String(client.template?.id) 
-            ? templates?.results?.find((t: any) => String(t.id) === template)
-            : client.template
+          showAppToast({
+            title: "Client Updated",
+            subtitle: "Client details updated successfully",
+          })
 
-          const updatedClient = {
-            ...client,
-            name,
-            full_name: fullName,
-            is_active: status === "active",
-            phone_number: phone,
-            email,
-            address,
-            expire_date: expiryDate,
-            expiryDate: expiryDate,
-            amount: Number(amount),
-            template: updatedTemplate,
-            planning: updatedTemplate?.name || client.planning,
-            plan: updatedTemplate?.id ? String(updatedTemplate.id) : client.plan,
-          }
-          
-          // Call onSave to update the parent table
-          onSave(updatedClient)
           onClose()
         },
+
         onError: (error: any) => {
           const data = error?.response?.data
 
           if (data && typeof data === "object") {
             const serverErrors: FieldErrors = {}
 
-            if (data.email) serverErrors.email = "Email is already registered."
+            if (data.email)
+              serverErrors.email = "Email is already registered."
+
             if (data.phone || data.phone_number)
-              serverErrors.phone = "Phone number is invalid or already exists."
-            if (data.address) serverErrors.address = "Address is invalid."
-            if (data.name) serverErrors.name = "Client name is already taken."
+              serverErrors.phone =
+                "Phone number is invalid or already exists."
+
+            if (data.address)
+              serverErrors.address = "Address is invalid."
+
+            if (data.name)
+              serverErrors.name = "Client name is already taken."
 
             if (Object.keys(serverErrors).length > 0) {
               setErrors((prev) => ({ ...prev, ...serverErrors }))
             } else {
               const message = Object.entries(data)
-                .map(([field, errs]) =>
-                  `${field}: ${Array.isArray(errs) ? errs.join(", ") : errs}`
+                .map(
+                  ([field, errs]) =>
+                    `${field}: ${Array.isArray(errs) ? errs.join(", ") : errs
+                    }`
                 )
                 .join(" | ")
-              showAppToast({ title: "Error", subtitle: message })
+
+              showAppToast({
+                title: "Error",
+                subtitle: message,
+              })
             }
           } else {
-            showAppToast({ title: "Error", subtitle: "Failed to update client." })
+            showAppToast({
+              title: "Error",
+              subtitle: "Failed to update client.",
+            })
           }
         },
       }
@@ -178,7 +189,10 @@ export function EditClientDialog({
   }
 
   const inputClass = (field: keyof FieldErrors) =>
-    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""}`
+    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field]
+      ? " border-red-400 focus-visible:ring-red-300"
+      : ""
+    }`
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -189,6 +203,7 @@ export function EditClientDialog({
           <DialogTitle className="text-[17px] font-bold text-gray-900">
             Edit Client Details
           </DialogTitle>
+
           <Button
             variant="ghost"
             size="icon"
@@ -210,11 +225,16 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Client Name <span className="text-red-500">*</span>
               </Label>
+
               <Input
                 value={name}
-                onChange={(e) => { setName(e.target.value); clearFieldError("name") }}
+                onChange={(e) => {
+                  setName(e.target.value)
+                  clearFieldError("name")
+                }}
                 className={inputClass("name")}
               />
+
               <FieldError message={errors.name} />
             </div>
 
@@ -223,21 +243,30 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Full Name <span className="text-red-500">*</span>
               </Label>
+
               <Input
                 value={fullName}
-                onChange={(e) => { setFullName(e.target.value); clearFieldError("fullName") }}
+                onChange={(e) => {
+                  setFullName(e.target.value)
+                  clearFieldError("fullName")
+                }}
                 className={inputClass("fullName")}
               />
+
               <FieldError message={errors.fullName} />
             </div>
 
             {/* Status */}
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">Status</Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Status
+              </Label>
+
               <Select value={status} onValueChange={setStatus}>
                 <SelectTrigger className="h-10 text-sm border-gray-200">
                   <SelectValue />
                 </SelectTrigger>
+
                 <SelectContent>
                   <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="inactive">Inactive</SelectItem>
@@ -250,12 +279,17 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Phone Number <span className="text-red-500">*</span>
               </Label>
+
               <Input
                 value={phone}
-                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                onChange={(e) => {
+                  setPhone(e.target.value)
+                  clearFieldError("phone")
+                }}
                 placeholder="Enter phone number"
                 className={inputClass("phone")}
               />
+
               <FieldError message={errors.phone} />
             </div>
 
@@ -264,12 +298,17 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Email Address <span className="text-red-500">*</span>
               </Label>
+
               <Input
                 type="email"
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); clearFieldError("email") }}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  clearFieldError("email")
+                }}
                 className={inputClass("email")}
               />
+
               <FieldError message={errors.email} />
             </div>
 
@@ -278,12 +317,17 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Address <span className="text-red-500">*</span>
               </Label>
+
               <Input
                 value={address}
-                onChange={(e) => { setAddress(e.target.value); clearFieldError("address") }}
+                onChange={(e) => {
+                  setAddress(e.target.value)
+                  clearFieldError("address")
+                }}
                 placeholder="Enter address"
                 className={inputClass("address")}
               />
+
               <FieldError message={errors.address} />
             </div>
 
@@ -292,15 +336,21 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Expiry Date <span className="text-red-500">*</span>
               </Label>
+
               <div className="relative">
                 <Input
                   type="date"
                   value={expiryDate}
-                  onChange={(e) => { setExpiryDate(e.target.value); clearFieldError("expiryDate") }}
+                  onChange={(e) => {
+                    setExpiryDate(e.target.value)
+                    clearFieldError("expiryDate")
+                  }}
                   className={`${inputClass("expiryDate")} pr-9`}
                 />
+
                 <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
               </div>
+
               <FieldError message={errors.expiryDate} />
             </div>
 
@@ -309,44 +359,53 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Amount <span className="text-red-500">*</span>
               </Label>
+
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">
                   Rs
                 </span>
+
                 <Input
                   type="number"
                   value={amount}
-                  onChange={(e) => { setAmount(e.target.value); clearFieldError("amount") }}
+                  onChange={(e) => {
+                    setAmount(e.target.value)
+                    clearFieldError("amount")
+                  }}
                   className={`${inputClass("amount")} pl-10`}
                 />
               </div>
+
               <FieldError message={errors.amount} />
             </div>
 
             {/* Template */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">
-                Template
+                Template <span className="text-red-500">*</span>
               </Label>
-              <Select 
-                value={template} 
-                onValueChange={(val) => { setTemplate(val) }}
+
+              <Select
+                value={template}
+                onValueChange={(value) => {
+                  setTemplate(value)
+                  clearFieldError("template")
+                }}
               >
                 <SelectTrigger className="h-10 text-sm border-gray-200">
-                  <div className="flex items-center gap-2">
-                    <Layout className="size-4 text-gray-400" />
-                    <SelectValue placeholder="Select a template" />
-                  </div>
+                  <SelectValue placeholder="Select template" />
                 </SelectTrigger>
-               <SelectContent>
-                {templates?.results?.map((tmpl: any) => (
-                  <SelectItem key={tmpl.id} value={String(tmpl.id)}>
-                    {tmpl.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
+
+                <SelectContent>
+                  {templates?.results?.map((template: any) => (
+                    <SelectItem key={template.id} value={String(template.id)}>
+                      {template.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
-              <p className="text-xs text-gray-500">For reference only - template changes are managed separately</p>
+
+              <FieldError message={errors.template} />
             </div>
 
           </div>
@@ -361,6 +420,7 @@ export function EditClientDialog({
           >
             Discard Changes
           </Button>
+
           <Button
             className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
             onClick={handleSave}

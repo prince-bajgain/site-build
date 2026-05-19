@@ -94,3 +94,20 @@ export const ClientCreateSchema = ClientSchema.omit({
 });
 
 export type ClientCreatePayload = z.infer<typeof ClientCreateSchema>;
+
+export const UpdateCustomerSchema = z.object({
+  logo: z.any().optional().nullable(),
+  full_name: z.string(),
+  name: z.string(),
+  amount: z.string(),
+  email: z.string(),
+  phone_number: z.string(),
+  password: z.string(),
+  address: z.string(),
+  location: z.string(),
+  expire_date: z.string(),
+  is_active: z.boolean(),
+  template: z.number(),
+})
+
+export type UpdateCustomerPayload = z.infer<typeof UpdateCustomerSchema>

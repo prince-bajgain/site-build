@@ -1,6 +1,6 @@
 // client.api.ts
 import apiClient from "../axios-api-client";
-import { ClientResponseSchema, ClientCreatePayload } from "@/schema/super-admin/client.schema";
+import { ClientResponseSchema, ClientCreatePayload, UpdateCustomerPayload } from "@/schema/super-admin/client.schema";
 
 /* GET */
 export const getClient = async () => {
@@ -15,16 +15,42 @@ export const createClient = async (payload: ClientCreatePayload) => {
 };
 
 /* UPDATE */
-export const updateClient = async (
+export const updateCustomer = async (
   id: number,
-  payload: Partial<ClientCreatePayload>
+  payload: UpdateCustomerPayload
 ) => {
-  const res = await apiClient.patch(
+  const formData = new FormData()
+
+  if (payload.logo) {
+    formData.append("logo", payload.logo)
+  }
+
+  formData.append("amount", payload.amount)
+  formData.append("full_name", payload.full_name)
+  formData.append("email", payload.email)
+  formData.append("phone_number", payload.phone_number)
+  formData.append("password", payload.password)
+  formData.append("address", payload.address)
+  formData.append("location", payload.location)
+  formData.append("expire_date", payload.expire_date)
+  formData.append("is_active", String(payload.is_active))
+  formData.append("template", String(payload.template))
+
+
+
+  const response = await apiClient.patch(
     `/api/v1/customer/client/${id}/update-organization-info/`,
-    payload
-  );
-  return ClientResponseSchema.parse(res.data);
-};
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  )
+
+  return response.data
+}
+
 
 /* DELETE */
 export const deleteClient = async (id: number) => {
