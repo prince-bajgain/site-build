@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Calendar } from "lucide-react"
+import { X, Calendar, Layout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useUpdateClient } from "@/hooks/super-admin/client"
+import { useGetTemplates } from "@/hooks/super-admin/template"
 import { showAppToast } from "@/components/common/toaster"
 
 interface EditClientDialogProps {
@@ -36,7 +37,6 @@ type FieldErrors = {
   address?: string
   expiryDate?: string
   amount?: string
-  planning?: string
 }
 
 function FieldError({ message }: { message?: string }) {
@@ -48,6 +48,7 @@ export function EditClientDialog({
   open,
   client,
   onClose,
+  onSave,
 }: EditClientDialogProps) {
   const [name, setName] = useState("")
   const [fullName, setFullName] = useState("")
@@ -57,10 +58,11 @@ export function EditClientDialog({
   const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState("")
   const [amount, setAmount] = useState("")
-  const [planning, setPlanning] = useState("")
+  const [template, setTemplate] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
 
   const { mutate: updateClient } = useUpdateClient()
+  const { data: templates } = useGetTemplates()
 
   useEffect(() => {
     if (client) {
@@ -72,7 +74,7 @@ export function EditClientDialog({
       setAddress(client.address ?? "")
       setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
       setAmount(String(client.amount ?? 0))
-      setPlanning(client.planning ?? "")
+      setTemplate(client.template?.id ? String(client.template.id) : "")
       setErrors({})
     }
   }, [client])
@@ -95,7 +97,6 @@ export function EditClientDialog({
     if (!amount) newErrors.amount = "Amount is required."
     else if (isNaN(Number(amount)) || Number(amount) <= 0)
       newErrors.amount = "Enter a valid positive amount."
-    if (!planning.trim()) newErrors.planning = "Plan is required."
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -117,15 +118,33 @@ export function EditClientDialog({
           address,
           expire_date: expiryDate,
           amount: Number(amount),
-          planning,
         },
       },
       {
         onSuccess: () => {
-          showAppToast({
-            title: "Client Updated",
-            subtitle: "Client details updated successfully",
-          })
+          // Create updated client object with all changes including template
+          const updatedTemplate = template !== String(client.template?.id) 
+            ? templates?.results?.find((t: any) => String(t.id) === template)
+            : client.template
+
+          const updatedClient = {
+            ...client,
+            name,
+            full_name: fullName,
+            is_active: status === "active",
+            phone_number: phone,
+            email,
+            address,
+            expire_date: expiryDate,
+            expiryDate: expiryDate,
+            amount: Number(amount),
+            template: updatedTemplate,
+            planning: updatedTemplate?.name || client.planning,
+            plan: updatedTemplate?.id ? String(updatedTemplate.id) : client.plan,
+          }
+          
+          // Call onSave to update the parent table
+          onSave(updatedClient)
           onClose()
         },
         onError: (error: any) => {
@@ -304,18 +323,30 @@ export function EditClientDialog({
               <FieldError message={errors.amount} />
             </div>
 
-            {/* Plan */}
+            {/* Template */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">
-                Plan <span className="text-red-500">*</span>
+                Template
               </Label>
-              <Input
-                value={planning}
-                onChange={(e) => { setPlanning(e.target.value); clearFieldError("planning") }}
-                className={inputClass("planning")}
-                placeholder="Enter planning"
-              />
-              <FieldError message={errors.planning} />
+              <Select 
+                value={template} 
+                onValueChange={(val) => { setTemplate(val) }}
+              >
+                <SelectTrigger className="h-10 text-sm border-gray-200">
+                  <div className="flex items-center gap-2">
+                    <Layout className="size-4 text-gray-400" />
+                    <SelectValue placeholder="Select a template" />
+                  </div>
+                </SelectTrigger>
+               <SelectContent>
+                {templates?.results?.map((tmpl: any) => (
+                  <SelectItem key={tmpl.id} value={String(tmpl.id)}>
+                    {tmpl.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+              </Select>
+              <p className="text-xs text-gray-500">For reference only - template changes are managed separately</p>
             </div>
 
           </div>
