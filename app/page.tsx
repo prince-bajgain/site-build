@@ -109,10 +109,14 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
-const getFrontendLoginUrl = () =>
+const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
+
+const getFrontendLoginUrl = (origin: string, hostname: string) =>
   new URL(
     "/login",
-    process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
+    LOCAL_HOSTNAMES.has(hostname)
+      ? origin
+      : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
   ).toString();
 
 const resolveCurrentOrganization = (
@@ -146,29 +150,7 @@ const resolveCurrentOrganization = (
   };
 };
 
-// const shouldRedirectToLogin = (
-
-//   response: Response,
-//   payload?: RawOrganizationResponse | null,
-
-  
-// ) =>{
-
-//     console.log("Current Organization Payload:", payload);
-//     console.log("Current Organization Response Status:", response);
-
-//   return response.status === 403 ||
-//   (payload?.status === "error" &&
-//     /No organization found for the given origin|No matching query/i.test(
-//       payload?.message ?? "",
-
-      
-//     )
-//   );
-// };
-
 export default async function Page() {
-  const frontendLoginUrl = getFrontendLoginUrl();
   const requestHeaders = await headers();
 
   const rawHost =
@@ -178,7 +160,8 @@ export default async function Page() {
   const hostname = normalizeHostname(rawHost.split(":")[0]);
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
-  const frontendOrigin = originHeader || `${protocol}://${hostname}`;
+  const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
+  const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
 
   if (
     hostname === "app.sajilows.com" ||
