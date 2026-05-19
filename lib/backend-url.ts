@@ -1,7 +1,6 @@
 import { UserRole } from "@/types/auth/roles";
 import API_ENDPOINTS from "@/services/api.config";
-import type { User } from "@/types/auth/user.types";
-import { getBackendDomain } from "@/services/token-storage";
+import { getBackendDomain, getStoredUser } from "@/services/token-storage";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
@@ -119,15 +118,8 @@ const extractDomainCandidate = (
 const isSuperAdminUser = () => {
   if (typeof window === "undefined") return false;
 
-  const rawUser = window.localStorage.getItem("auth_user");
-  if (!rawUser) return false;
-
-  try {
-    const parsedUser = JSON.parse(rawUser) as User;
-    return String(parsedUser?.user_type ?? "").toLowerCase() === UserRole.ADMIN;
-  } catch {
-    return false;
-  }
+  const storedUser = getStoredUser();
+  return String(storedUser?.user_type ?? "").toLowerCase() === UserRole.ADMIN;
 };
 
 const resolveTenantBackendOrigin = async (
@@ -207,6 +199,13 @@ export const getResolvedBackendOrigin = async () => {
     return defaultOrigin;
   }
 
+  const storedBackendDomain = getBackendDomain();
+  if (storedBackendDomain) {
+    const storedOrigin = normalizeOrigin(storedBackendDomain, "https:");
+    cacheOrigin(frontendHost, storedOrigin);
+    return storedOrigin;
+  }
+
   if (isTenantFrontendHostname(frontendHostname)) {
     const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
     if (resolvedTenantOrigin) return resolvedTenantOrigin;
@@ -216,13 +215,6 @@ export const getResolvedBackendOrigin = async () => {
       frontendHost,
       defaultOrigin,
     );
-  }
-
-  const storedBackendDomain = getBackendDomain();
-  if (storedBackendDomain) {
-    const storedOrigin = normalizeOrigin(storedBackendDomain, "https:");
-    cacheOrigin(frontendHost, storedOrigin);
-    return storedOrigin;
   }
 
   const isDefaultAppFrontend = isDefaultAppFrontendHostname(frontendHostname);

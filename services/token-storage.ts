@@ -23,8 +23,8 @@ export const setRefreshTokenRedux = (token: string): void => {
   store.dispatch(setRefreshToken(token));
 };
 
-export const getStoredUser = <T>(): T | null => {
-  return store.getState().authentication.user as T | null;
+export const getStoredUser = (): User | null => {
+  return store.getState().authentication.user;
 };
 
 export const setStoredUser = (user: User): void => {
