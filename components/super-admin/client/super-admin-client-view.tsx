@@ -68,7 +68,7 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
                   {client?.full_name ?? "—"}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  {client?.phone_number ?? "—"}
+                  {client?.phone ?? "—"}
                   {client?.email && (
                     <>
                       <span className="mx-2">•</span>

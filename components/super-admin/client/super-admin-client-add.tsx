@@ -132,7 +132,7 @@ export default function SuperAdminClientAdd() {
 
       full_name: fullName.trim(),
       email: email.trim(),
-      phone_number: phone.trim(),
+      phone: phone.trim(),
       password,
       location: location.trim(),
       address: address.trim(),
@@ -163,11 +163,10 @@ export default function SuperAdminClientAdd() {
           if (data.email) serverErrors.email = "Email is already registered."
           if (data.frontend_domain) serverErrors.frontendDomain = "Frontend domain already exists."
           if (data.password) serverErrors.password = "Password must be at least 8 characters."
-          if (data.phone || data.phone_number)
-            serverErrors.phone = "Phone number is invalid or already exists."
+          if (data.phone) serverErrors.phone = "Phone number is invalid or already exists."
           if (data.full_name) serverErrors.fullName = "Full name is atleast 5 characters."
           if (data.email) serverErrors.email = "Email is invalid."
-          if (data.phone_number) serverErrors.phone = "Phone number is invalid."
+          if (data.phone) serverErrors.phone = "Phone number is invalid."
           if (data.password) serverErrors.password = "Password is invalid."
           if (data.location) serverErrors.location = "Location is invalid."
           if (data.address) serverErrors.address = "Address is invalid."

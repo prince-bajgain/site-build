@@ -74,9 +74,9 @@ export function EditClientDialog({
       setName(client.name ?? "")
       setFullName(client.full_name ?? "")
       setStatus(client.is_active ? "active" : "inactive")
-      setPhone(client.phone_number ?? "")
+      setPhone(client.phone ?? "")
+      setAddress(client.address || "")
       setEmail(client.email ?? "")
-      setAddress(client.address ?? "")
       setExpiryDate(client.expire_date ?? "")
       setAmount(String(client.amount ?? 0))
       setTemplate(String(client.template?.id ?? ""))
@@ -123,7 +123,7 @@ export function EditClientDialog({
           name,
           amount,
           email,
-          phone_number: phone,
+          phone: phone,
           password,
           address,
           location,

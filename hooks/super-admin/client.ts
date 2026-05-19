@@ -9,7 +9,7 @@ import { ClientCreatePayload, UpdateCustomerPayload } from "@/schema/super-admin
 
 export type ClientListItem = {
     full_name: string;
-    phone_number?: string;
+    phone?: string;
     email?: string;
     location?: string;
     address?: string;
@@ -40,7 +40,8 @@ export const useGetClient = () => {
             return api.data.map((item: any) => ({
                 id: item.id,
                 full_name: item.user?.full_name ?? item.full_name ?? item.name,
-                phone_number: item.user?.phone_number ?? "",
+                phone: item.user?.phone ?? "",
+                address: item.user?.address ?? "",
                 email: item.user?.email ?? "",
                 location: item.location ?? "",
                 frontend_domain: item.frontend_domain ?? "",
@@ -79,26 +80,26 @@ export const useCreateClient = () => {
 
 // UPDATE CLIENT //
 export const useUpdateCustomer = () => {
-  const queryClient = useQueryClient()
+    const queryClient = useQueryClient()
 
-  return useMutation({
-    mutationFn: async ({
-      id,
-      payload,
-    }: {
-      id: number
-      payload: UpdateCustomerPayload
-    }) => {
-      return await updateCustomer(id, payload)
-    },
+    return useMutation({
+        mutationFn: async ({
+            id,
+            payload,
+        }: {
+            id: number
+            payload: UpdateCustomerPayload
+        }) => {
+            return await updateCustomer(id, payload)
+        },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["client"],
-        refetchType: "active", // ensures immediate refetch
-      })
-    },
-  })
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ["client"],
+                refetchType: "active", // ensures immediate refetch
+            })
+        },
+    })
 }
 
 

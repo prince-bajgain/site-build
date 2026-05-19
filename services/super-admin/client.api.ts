@@ -28,7 +28,7 @@ export const updateCustomer = async (
   formData.append("amount", payload.amount)
   formData.append("full_name", payload.full_name)
   formData.append("email", payload.email)
-  formData.append("phone_number", payload.phone_number)
+  formData.append("phone", payload.phone)
   formData.append("password", payload.password)
   formData.append("address", payload.address)
   formData.append("location", payload.location)
