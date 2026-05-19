@@ -1,7 +1,5 @@
-export default function AnalyticsPage() {
-  return (
-    <div className="rounded-lg border border-border bg-background p-6">
-      <h1 className="text-2xl font-semibold text-foreground">Analytics</h1>
-    </div>
-  )
+import { AnalyticsLandPageContent } from "@/components/client/analytics/analytics-landing"
+
+export default function ClientAnalyticsPage() {
+  return <AnalyticsLandPageContent />
 }
