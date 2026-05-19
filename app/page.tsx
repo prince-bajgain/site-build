@@ -109,6 +109,12 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
+const getFrontendLoginUrl = () =>
+  new URL(
+    "/login",
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
+  ).toString();
+
 const resolveCurrentOrganization = (
   raw: RawOrganizationResponse,
 ): CurrentOrganizationPayload => {
@@ -162,6 +168,7 @@ const resolveCurrentOrganization = (
 // };
 
 export default async function Page() {
+  const frontendLoginUrl = getFrontendLoginUrl();
   const requestHeaders = await headers();
 
   const rawHost =
@@ -178,7 +185,7 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    redirect("/login");
+    redirect(frontendLoginUrl);
   }
 
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
@@ -204,11 +211,8 @@ export default async function Page() {
     });
     const payload = (await response.json()) as RawOrganizationResponse;
 
-    console.log(response.status)
-
     if (response.status === 400 || response.status === 403) {
-      console.log("printed ")
-      redirect("/login");
+      redirect(frontendLoginUrl);
     
     }
 
@@ -236,7 +240,7 @@ export default async function Page() {
     }
   } catch (error) {
     console.error("Error fetching current organization:", error);
-    redirect("http://localhost:3000/login");
+    redirect(frontendLoginUrl);
   }
 
   return (
