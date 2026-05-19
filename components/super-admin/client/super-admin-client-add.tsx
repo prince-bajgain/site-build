@@ -335,8 +335,13 @@ export default function SuperAdminClientAdd() {
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
+                type="email"
+                autoComplete="email"
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); clearFieldError("email") }}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  clearFieldError("email")
+                }}
                 placeholder="admin@example.com"
                 className={`pl-10 ${errors.email ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
@@ -350,9 +355,14 @@ export default function SuperAdminClientAdd() {
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
+                type="tel"
+                autoComplete="tel"
                 placeholder="+977 9800000000"
                 value={phone}
-                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                onChange={(e) => {
+                  setPhone(e.target.value)
+                  clearFieldError("phone")
+                }}
                 className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
