@@ -1,88 +1,49 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 
 import Pagination from "@/components/common/pagination"
 import GalleryAddModal from "@/components/website-builder/modals/gallery-modal/gallery-modal"
-import GalleryTable from "@/components/website-builder/builders/gallery-builder/gallery-table"
-import { Gallery, INITIAL_VALUES } from "@/lib/website-builder/gallery-value"
+import GalleryPanel from "@/components/website-builder/builders/gallery-builder/gallery-panel"
 
-type ModalMode = "add" | "view" | "edit"
+type GalleryItem = {
+    id: string
+    gallery_name: string
+    categories: string[]
+}
+
+const INITIAL_VALUES: GalleryItem[] = [
+    {
+        id: "1",
+        gallery_name: "Gallery 1",
+        categories: ["Main"],
+    },
+]
 
 export default function GalleryValueSection() {
-    const [currentPage, setCurrentPage] = useState(1)
     const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
-    const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<Gallery | null>(null)
-    const itemsPerPage = 5
-
-    const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
-
-    const paginatedValues = useMemo(() => {
-        const start = (currentPage - 1) * itemsPerPage
-        return values.slice(start, start + itemsPerPage)
-    }, [values, currentPage])
 
 
-    // const handleAddNew = () => {
-    //     setModalMode("add")
-    //     setSelectedvalue(null)
-    //     setModalOpen(true)
-    // }
-
-    const handleViewDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("view")
-            setModalOpen(true)
-        }
-    }
-
-    const handleEditDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("edit")
-            setModalOpen(true)
-        }
-    }
-
-    const handleAddValue = (newvalues: { gallery_name: string; categories: string[] }) => {
-        const newValue: Gallery= {
+    const handleAddValue = (newValues: { gallery_name: string; categories: string[] }) => {
+        const newValue: GalleryItem = {
             id: String(values.length + 1),
-            gallery_name: newvalues.gallery_name,
-            categories: newvalues.categories,
+            gallery_name: newValues.gallery_name,
+            categories: newValues.categories,
         }
         setValues((prev) => [...prev, newValue])
-    }
-
-
-    const handleUpdatevalue = (id: string, values: { gallery_name: string; categories: string[] }) => {
-        setValues((prev) =>
-            prev.map((value) =>
-                value.id === id
-                    ? { ...value, dish_name: values.gallery_name, categories: values.categories }
-                    : value
-            )
-        )
     }
 
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <GalleryTable
-                    values={paginatedValues}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
-                />
+                <GalleryPanel />
 
                 <div className="flex items-center justify-center border-t border-border py-3">
                     <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onPageChange={setCurrentPage}
+                        currentPage={1}
+                        totalPages={1}
+                        onPageChange={() => undefined}
                     />
                 </div>
             </div>
@@ -90,10 +51,8 @@ export default function GalleryValueSection() {
             <GalleryAddModal
                 open={modalOpen}
                 onOpenChange={setModalOpen}
-                mode={modalMode}
-                value={selectedValue ? { ...selectedValue } : undefined}
+                mode="add"
                 onAdd={handleAddValue}
-                onUpdate={handleUpdatevalue}
             />
         </>
     )
