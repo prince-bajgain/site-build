@@ -34,6 +34,7 @@ import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
+import { usePolicyContent } from '@/hooks/client/website-builder/use-policy-content';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -63,6 +64,10 @@ export default function PropertiesPanel({
   const [isContactSaving, setIsContactSaving] = useState(false);
   const [isContactSaveHandlerReady, setIsContactSaveHandlerReady] = useState(false);
   const contactSaveHandlerRef = useRef<null | (() => Promise<void>)>(null);
+  const policyPageType =
+    pageType === PAGE_TYPES.privacyPolicy || pageType === PAGE_TYPES.termsConditions
+      ? pageType
+      : null;
   const {
     title,
     setTitle,
@@ -108,6 +113,14 @@ export default function PropertiesPanel({
     toggleVisibility,
     save: saveAboutValues,
   } = useAboutValues(pageType === PAGE_TYPES.about);
+  const {
+    content: policyContent,
+    setContent: setPolicyContent,
+    isLoading: isPolicyLoading,
+    isSaving: isPolicySaving,
+    isDirty: isPolicyDirty,
+    save: savePolicyContent,
+  } = usePolicyContent(policyPageType);
 
   if (!selectedSection) {
     return (
@@ -132,6 +145,9 @@ export default function PropertiesPanel({
   const isGallerySection = selectedSection.type === 'gallery';
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
   const isCommonHeader = selectedSection.type === 'header' && pageType !== PAGE_TYPES.home;
+  const isPolicySection =
+    (selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy) ||
+    (selectedSection.type === 'terms-conditions' && pageType === PAGE_TYPES.termsConditions);
 
   const {
     imagePreviewUrl: commonImagePreviewUrl,
@@ -299,6 +315,23 @@ export default function PropertiesPanel({
                 )}
               </button>
             ) : null
+          ) : isPolicySection ? (
+            isPolicyDirty ? (
+              <button
+                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+                disabled={isPolicySaving || isPolicyLoading}
+                onClick={() => void savePolicyContent()}
+              >
+                {isPolicySaving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            ) : null
         ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -424,11 +457,19 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PolicyValueSection />
+        <PolicyValueSection
+          content={policyContent}
+          onContentChange={setPolicyContent}
+          isLoading={isPolicyLoading}
+        />
       )}
 
       {selectedSection.type === 'terms-conditions' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsValueSection />
+        <TermsValueSection
+          content={policyContent}
+          onContentChange={setPolicyContent}
+          isLoading={isPolicyLoading}
+        />
       )}
 
       {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
