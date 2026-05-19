@@ -1,23 +1,22 @@
 import { headers } from "next/headers";
 import API_ENDPOINTS from "@/services/api.config";
 import { normalizeHostname } from "@/lib/frontend-url";
+import TemplateOneLayout from "@/template/(templateone)/layout";
+import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import TempFourRooms from "@/template/(templatefour)/suites/page";
+import TemplateFiveLayout from "@/template/(templatefive)/layout";
+import TemplateFourLayout from "@/template/(templatefour)/layout";
+import TempOneRooms from "@/template/(templateone)/tempone-rooms/page";
+import TempTwoRooms from "@/template/(templatetwo)/temptwo-about/page";
+import TempFiveRooms from "@/template/(templatefive)/roomsandsuites/page";
 import CurrentOrganizationHydrator, {
   type CurrentOrganizationPayload,
 } from "@/components/common/current-organization-hydrator";
 
-import TempFiveRooms from "@/template/(templatefive)/roomsandsuites/page";
-import TempFourRooms from "@/template/(templatefour)/suites/page";
-import TempOneRooms from "@/template/(templateone)/tempone-rooms/page";
-import TempTwoRooms from "@/template/(templatetwo)/temptwo-about/page";
-import TemplateFiveLayout from "@/template/(templatefive)/layout";
-import TemplateFourLayout from "@/template/(templatefour)/layout";
-import TemplateOneLayout from "@/template/(templateone)/layout";
-import TemplateTwoLayout from "@/template/(templatetwo)/layout";
-
 const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
   "template-5": TempFiveRooms,
   "template-4": TempFourRooms,
-  "template-1": TempOneRooms,
+  "template-1": TempOneRooms, 
   "template-2": TempTwoRooms,
 };
 

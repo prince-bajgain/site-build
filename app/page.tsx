@@ -2,18 +2,17 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import API_ENDPOINTS from "@/services/api.config";
 import { normalizeHostname } from "@/lib/frontend-url";
-import CurrentOrganizationHydrator, {
-  type CurrentOrganizationPayload,
-} from "@/components/common/current-organization-hydrator";
-
 import TempFiveHome from "@/template/(templatefive)/home/page";
+import TemplateOneLayout from "@/template/(templateone)/layout";
+import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import TemplateFiveLayout from "@/template/(templatefive)/layout";
+import TemplateFourLayout from "@/template/(templatefour)/layout";
 import TempFourHome from "@/template/(templatefour)/landing/page";
 import TempOneAbout from "@/template/(templateone)/tempone-about/page";
 import TempTwoAbout from "@/template/(templatetwo)/temptwo-about/page";
-import TemplateFiveLayout from "@/template/(templatefive)/layout";
-import TemplateFourLayout from "@/template/(templatefour)/layout";
-import TemplateOneLayout from "@/template/(templateone)/layout";
-import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import CurrentOrganizationHydrator, {
+  type CurrentOrganizationPayload,
+} from "@/components/common/current-organization-hydrator";
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
   "template-5": TempFiveHome,
