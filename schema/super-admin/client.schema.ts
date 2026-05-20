@@ -24,7 +24,7 @@ export const ClientSchema = z.object({
   id: z.number(),
   template: TemplateSchema,
   frontend_domain: z.string(),
-  phone: z.string(),
+  phone_number: z.string(),
   location: z.string(),
   address: z.string(),
   email: z.string().optional(),

@@ -132,7 +132,7 @@ export default function SuperAdminClientAdd() {
 
       full_name: fullName.trim(),
       email: email.trim(),
-      phone: phone.trim(),
+      phone_number: phone.trim(),
       password,
       location: location.trim(),
       address: address.trim(),
@@ -163,10 +163,11 @@ export default function SuperAdminClientAdd() {
           if (data.email) serverErrors.email = "Email is already registered."
           if (data.frontend_domain) serverErrors.frontendDomain = "Frontend domain already exists."
           if (data.password) serverErrors.password = "Password must be at least 8 characters."
-          if (data.phone) serverErrors.phone = "Phone number is invalid or already exists."
+          if (data.phone || data.phone_number)
+            serverErrors.phone = "Phone number is invalid or already exists."
           if (data.full_name) serverErrors.fullName = "Full name is atleast 5 characters."
           if (data.email) serverErrors.email = "Email is invalid."
-          if (data.phone) serverErrors.phone = "Phone number is invalid."
+          if (data.phone_number) serverErrors.phone = "Phone number is invalid."
           if (data.password) serverErrors.password = "Password is invalid."
           if (data.location) serverErrors.location = "Location is invalid."
           if (data.address) serverErrors.address = "Address is invalid."
@@ -334,13 +335,8 @@ export default function SuperAdminClientAdd() {
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
-                type="email"
-                autoComplete="email"
                 value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  clearFieldError("email")
-                }}
+                onChange={(e) => { setEmail(e.target.value); clearFieldError("email") }}
                 placeholder="admin@example.com"
                 className={`pl-10 ${errors.email ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
@@ -354,14 +350,9 @@ export default function SuperAdminClientAdd() {
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
-                type="tel"
-                autoComplete="tel"
                 placeholder="+977 9800000000"
                 value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value)
-                  clearFieldError("phone")
-                }}
+                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
                 className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>

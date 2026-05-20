@@ -71,7 +71,6 @@ export function EditClientDialog({
 
   useEffect(() => {
     if (client) {
-      setName(client.name ?? "")
       setFullName(client.full_name ?? "")
       setStatus(client.is_active ? "active" : "inactive")
       setPhone(client.phone ?? "")
@@ -227,13 +226,14 @@ export function EditClientDialog({
               </Label>
 
               <Input
-                value={name}
+                value={fullName}
                 onChange={(e) => {
-                  setName(e.target.value)
-                  clearFieldError("name")
+                  setFullName(e.target.value)
+                  clearFieldError("fullName")
                 }}
-                className={inputClass("name")}
+                className={inputClass("fullName")}
               />
+
 
               <FieldError message={errors.name} />
             </div>

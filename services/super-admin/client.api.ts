@@ -5,6 +5,8 @@ import { ClientResponseSchema, ClientCreatePayload, UpdateCustomerPayload } from
 /* GET */
 export const getClient = async () => {
   const res = await apiClient.get("/api/v1/customer/client/");
+  console.log("res",res.data);
+  
   return ClientResponseSchema.parse(res.data);
 };
 
