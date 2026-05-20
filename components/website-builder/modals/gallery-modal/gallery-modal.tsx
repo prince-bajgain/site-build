@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X } from "lucide-react"
+import { Upload, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -96,20 +96,6 @@ export default function GalleryAddModal({
                 </DialogHeader>
 
                 <div className="space-y-6 px-6 py-5">
-                    <div>
-                        <Label htmlFor="value-dish" className="mb-2 block text-base font-medium text-foreground">
-                            Gallery Name
-                        </Label>
-                        <Input
-                            id="value-name"
-                            value={name}
-                            onChange={(e) => !isReadOnly && setName(e.target.value)}
-                            placeholder="Photos"
-                            disabled={isReadOnly}
-                            className="h-11 text-base"
-                        />
-                    </div>
-
 
                     <div>
                         <Label htmlFor="value-categories" className="mb-2 block text-base font-medium text-foreground">
@@ -123,6 +109,20 @@ export default function GalleryAddModal({
                             disabled={isReadOnly}
                             className="h-11 text-base"
                         />
+                    </div>
+                    <div>
+                        <label className="text-sm font-medium text-foreground block mb-2">
+                         Gallery Image
+                        </label>
+                        <div className="border border-dashed border-border min-h-44 p-8 flex flex-col items-center justify-center cursor-pointer hover:border-foreground/50 transition-colors">
+                        <Upload className="w-8 h-8 text-muted-foreground mb-2" />
+                        <p className="text-base text-foreground text-center">
+                            Click or drag and drop to upload a file
+                        </p>
+                        <p className="text-xs text-muted-foreground text-center mt-1">
+                            PNG, JPEG (Max 5 MB)
+                        </p>
+                        </div>
                     </div>
                 </div>
 
