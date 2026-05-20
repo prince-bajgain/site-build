@@ -36,6 +36,7 @@ export const API_ENDPOINTS = {
     TEAM_MEMBERS_BASE: `/api/v1/aboutus/teams/`,
     RESTAURANT_MENU_CATEGORY_BASE: `/api/v1/resturant-menu/menu-category/`,
     RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu-item/`,
+    GALLERY_CATEGORY_BASE: `/api/v1/gallery/gallery-category/`,
     GET_PRIVACY_POLICY: `/api/v1/terms-and-conditions/privacy-policy/get/`,
     UPDATE_PRIVACY_POLICY: `/api/v1/terms-and-conditions/privacy-policy/update/`,
     GET_TERMS_CONDITIONS: `/api/v1/terms-and-conditions/terms-and-conditions/get/`,
