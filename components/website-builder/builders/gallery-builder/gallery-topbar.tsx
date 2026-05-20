@@ -13,16 +13,12 @@ type GalleryTopbarProps = {
   categories?: GalleryCategory[]
   activeCategory?: string
   onCategoryChange?: (category: string) => void
-  onAddCategory?: () => void
-  onAddImage?: () => void
 }
 
 export default function GalleryTopbar({
   categories = [],
   activeCategory = "All",
   onCategoryChange,
-  onAddCategory,
-  onAddImage,
 }: GalleryTopbarProps) {
   const tabs = [{ name: "All", slug: "All" }, ...categories]
 
@@ -46,24 +42,7 @@ export default function GalleryTopbar({
           ))}
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          <Button
-            variant="outline"
-            className="h-10 rounded-md border-neutral-4 bg-neutral-2 px-4 text-sm font-medium text-neutral-8 hover:bg-neutral-3"
-            onClick={() => onAddCategory?.()}
-          >
-            <Plus className="mr-2 size-4" />
-            Add Category
-          </Button>
-
-          <Button
-            className="h-10 rounded-md bg-primary-6 px-4 text-sm font-medium text-white hover:bg-primary-7"
-            onClick={() => onAddImage?.()}
-          >
-            <Plus className="mr-2 size-4" />
-            Add Image
-          </Button>
-        </div>
+        <div className="ml-auto" />
       </div>
     </div>
   )

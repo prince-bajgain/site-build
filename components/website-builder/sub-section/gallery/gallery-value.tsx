@@ -6,7 +6,6 @@ import Pagination from "@/components/common/pagination"
 import GalleryAddModal from "@/components/website-builder/modals/gallery-modal/gallery-modal"
 import GalleryPanel from "@/components/website-builder/builders/gallery-builder/gallery-panel"
 import GalleryTopbar from "@/components/website-builder/builders/gallery-builder/gallery-topbar"
-import GalleryCategoryModal from "@/components/website-builder/modals/gallery-modal/category-modal"
 import { useGalleryCategories } from "@/hooks/client/website-builder/use-gallery-categories"
 
 type GalleryItem = {
@@ -26,7 +25,6 @@ const INITIAL_VALUES: GalleryItem[] = [
 export default function GalleryValueSection() {
     const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
-    const [categoryModalOpen, setCategoryModalOpen] = useState(false)
     const [activeCategory, setActiveCategory] = useState("All")
     const { categories } = useGalleryCategories(true)
 
@@ -47,8 +45,6 @@ export default function GalleryValueSection() {
                     categories={categories.map((category) => ({ name: category.name, slug: category.slug }))}
                     activeCategory={activeCategory}
                     onCategoryChange={setActiveCategory}
-                    onAddCategory={() => setCategoryModalOpen(true)}
-                    onAddImage={() => setModalOpen(true)}
                 />
 
                 <GalleryPanel />
@@ -69,10 +65,7 @@ export default function GalleryValueSection() {
                 onAdd={handleAddValue}
             />
 
-            <GalleryCategoryModal
-                open={categoryModalOpen}
-                onOpenChange={setCategoryModalOpen}
-            />
+            {/* Category modal moved to PropertiesPanel for gallery section */}
         </>
     )
 }

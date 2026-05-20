@@ -32,6 +32,7 @@ import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-resta
 import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
+import GalleryCategoryModal from './modals/gallery-modal/category-modal';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
 import { usePolicyContent } from '@/hooks/client/website-builder/use-policy-content';
@@ -58,6 +59,7 @@ export default function PropertiesPanel({
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [isGalleryCategoryModalOpen, setIsGalleryCategoryModalOpen] = useState(false);
   const [openLeadershipSignal, setOpenLeadershipSignal] = useState(0);
   const [isContactDirty, setIsContactDirty] = useState(false);
   const [isContactLoading, setIsContactLoading] = useState(false);
@@ -239,13 +241,22 @@ export default function PropertiesPanel({
             onAddDish={() => setIsRestroMenuModalOpen(true)}
           />
         ) : isGallerySection ? (
-          <button
-            onClick={() => setIsGalleryModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-          >
-            <Plus className="h-4 w-4" />
-            Add New Image
-          </button>
+          <div className="inline-flex items-center gap-2">
+            <button
+              onClick={() => setIsGalleryCategoryModalOpen(true)}
+              className="inline-flex items-center gap-2 border border-neutral-4 px-4 py-2 text-sm font-medium text-neutral-8 bg-neutral-2 hover:bg-neutral-3"
+            >
+              <Plus className="h-4 w-4" />
+              Add Category
+            </button>
+            <button
+              onClick={() => setIsGalleryModalOpen(true)}
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            >
+              <Plus className="h-4 w-4" />
+              Add New Image
+            </button>
+          </div>
         ) : isHomeHeaderOrHero ? (
           isDirty ? (
             <button
@@ -495,6 +506,10 @@ export default function PropertiesPanel({
       <GalleryAddModal
         open={isGalleryModalOpen}
         onOpenChange={setIsGalleryModalOpen}
+      />
+      <GalleryCategoryModal
+        open={isGalleryCategoryModalOpen}
+        onOpenChange={setIsGalleryCategoryModalOpen}
       />
       
     </div>

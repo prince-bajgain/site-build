@@ -56,6 +56,13 @@ export const useGalleryCategories = (enabled: boolean = true) => {
 
   useEffect(() => {
     void loadCategories();
+    const onChanged = () => {
+      void loadCategories();
+    };
+    window.addEventListener("gallery-categories-changed", onChanged);
+    return () => {
+      window.removeEventListener("gallery-categories-changed", onChanged);
+    };
   }, [loadCategories]);
 
   const addCategory = useCallback(async (name: string) => {
