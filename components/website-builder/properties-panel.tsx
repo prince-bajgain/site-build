@@ -29,6 +29,8 @@ import MenuAddModal from './modals/restro-modal/menu-modal';
 import RestroControls from './builders/restro-builder/restro-controls';
 import CategoryModal from './modals/restro-modal/category-modal';
 import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-restaurant-menu-items';
+import { useGalleryCategories } from '@/hooks/client/website-builder/use-gallery-categories';
+import { useGalleryImages } from '@/hooks/client/website-builder/use-gallery-images';
 import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
@@ -145,6 +147,8 @@ export default function PropertiesPanel({
   const { addMenuItem, updateMenuItem } = useRestaurantMenuItems(isRestroMenuSection);
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
+  const { categories: galleryCategories } = useGalleryCategories(isGallerySection);
+  const { addImage: addImageFromPanel } = useGalleryImages(isGallerySection);
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
   const isCommonHeader = selectedSection.type === 'header' && pageType !== PAGE_TYPES.home;
   const isPolicySection =
@@ -506,12 +510,20 @@ export default function PropertiesPanel({
       <GalleryAddModal
         open={isGalleryModalOpen}
         onOpenChange={setIsGalleryModalOpen}
-      />
+        categories={galleryCategories}
+        onAdd={async (file, categoryId) => {
+          try {
+            await addImageFromPanel(file, categoryId);
+            setIsGalleryModalOpen(false);
+          } catch (e) {
+            console.error(e);
+          }
+        }}
+        />
       <GalleryCategoryModal
         open={isGalleryCategoryModalOpen}
         onOpenChange={setIsGalleryCategoryModalOpen}
-      />
-      
+      />      
     </div>
   );
 }

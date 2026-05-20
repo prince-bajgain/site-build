@@ -2,40 +2,35 @@
 
 import { useState } from "react"
 
-import Pagination from "@/components/common/pagination"
 import GalleryAddModal from "@/components/website-builder/modals/gallery-modal/gallery-modal"
 import GalleryPanel from "@/components/website-builder/builders/gallery-builder/gallery-panel"
 import GalleryTopbar from "@/components/website-builder/builders/gallery-builder/gallery-topbar"
 import { useGalleryCategories } from "@/hooks/client/website-builder/use-gallery-categories"
+import { useGalleryImages } from "@/hooks/client/website-builder/use-gallery-images"
 
-type GalleryItem = {
-    id: string
-    gallery_name: string
-    categories: string[]
-}
-
-const INITIAL_VALUES: GalleryItem[] = [
-    {
-        id: "1",
-        gallery_name: "Gallery 1",
-        categories: ["Main"],
-    },
-]
 
 export default function GalleryValueSection() {
-    const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
     const [activeCategory, setActiveCategory] = useState("All")
     const { categories } = useGalleryCategories(true)
+    const { images, isLoading, isSaving, addImage, removeImage } = useGalleryImages(true, activeCategory)
 
 
-    const handleAddValue = (newValues: { gallery_name: string; categories: string[] }) => {
-        const newValue: GalleryItem = {
-            id: String(values.length + 1),
-            gallery_name: newValues.gallery_name,
-            categories: newValues.categories,
+    const handleAddValue = async (file: File, categoryId: number) => {
+        try {
+            await addImage(file, categoryId)
+            setModalOpen(false)
+        } catch (error) {
+            console.error(error)
         }
-        setValues((prev) => [...prev, newValue])
+    }
+
+    const handleDelete = async (id: string) => {
+        try {
+            await removeImage(Number(id))
+        } catch (error) {
+            console.error(error)
+        }
     }
 
     return (
@@ -47,15 +42,11 @@ export default function GalleryValueSection() {
                     onCategoryChange={setActiveCategory}
                 />
 
-                <GalleryPanel />
-
-                <div className="flex items-center justify-center border-t border-border py-3">
-                    <Pagination
-                        currentPage={1}
-                        totalPages={1}
-                        onPageChange={() => undefined}
-                    />
-                </div>
+                <GalleryPanel
+                    images={images.map((i) => ({ id: String(i.id), image: i.image }))}
+                    onDelete={handleDelete}
+                    isSaving={isSaving}
+                />
             </div>
 
             <GalleryAddModal
@@ -63,9 +54,10 @@ export default function GalleryValueSection() {
                 onOpenChange={setModalOpen}
                 mode="add"
                 onAdd={handleAddValue}
+                categories={categories}
+                
             />
 
-            {/* Category modal moved to PropertiesPanel for gallery section */}
         </>
     )
 }
