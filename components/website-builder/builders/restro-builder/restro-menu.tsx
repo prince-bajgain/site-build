@@ -1,9 +1,6 @@
 "use client"
 
-import { useState } from "react"
-import { Switch } from "@/components/ui/switch"
 import type { MenuRow } from "@/lib/client/restro/restro.data"
-import { cn } from "@/lib/utils"
 import MenuTable from "./restro-table"
 
 type MenuPanelProps = {
