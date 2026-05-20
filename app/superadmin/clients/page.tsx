@@ -24,6 +24,7 @@ export default function ClientsPage() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
   const { data: clients = [] } = useGetClient()
+
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -87,7 +88,7 @@ export default function ClientsPage() {
     const rows = filtered.map((c) => [
       c.id,
       c.full_name,
-      c.planning,
+      c.plan,
       c.purchaseDate,
       c.expiryDate,
       c.amount,

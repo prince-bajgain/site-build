@@ -51,12 +51,12 @@ export default function SuperAdminClientsTable({
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
-
   const itemsPerPage = 10
 
   const filteredClients = clients.filter((client) => {
     const matchesSearch =
       client?.id?.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
+      client?.full_name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       client?.name?.toLowerCase().includes(searchQuery.toLowerCase())
 
     const matchesCategory =
@@ -99,7 +99,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-left font-medium">
-                    {client.full_name}
+                    {client.name}
                   </TableCell>
 
                   <TableCell className="text-center">
@@ -111,16 +111,20 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center">
-                    {client.expiryDate || "—"}
+                    {client.expiryDate || client.expire_date || "—"}
                   </TableCell>
 
                   <TableCell className="text-right font-medium">
-                    Rs {Number(client.amount).toLocaleString()}
+                    Rs{" "}
+                    {Number(client.amount || 0).toLocaleString()}
                   </TableCell>
 
                   <TableCell className="text-center">
-                    <StatusBadge status={client.is_active ? "active" : "inactive"} />
+                    <StatusBadge
+                      status={client.is_active ? "active" : "inactive"}
+                    />
                   </TableCell>
+
                   <TableCell className="text-center">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -208,7 +212,7 @@ export default function SuperAdminClientsTable({
 
       <ConfirmDeleteDialog
         open={deleteDialogOpen}
-        itemName={deleteClient?.name || "this client"}
+        itemName={deleteClient?.name || deleteClient?.full_name || "this client"}
         onClose={() => {
           setDeleteDialogOpen(false)
           setDeleteClient(null)
