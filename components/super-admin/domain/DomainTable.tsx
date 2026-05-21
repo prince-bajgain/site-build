@@ -66,7 +66,7 @@ export function DomainTable() {
                 </TableCell>
 
                 <TableCell className="p-3 text-[13px]  text-neutral-11">
-                  {domain.full_name}
+                  {domain.name}
                 </TableCell>
 
                 <TableCell className="p-3 text-[13px] text-neutral-11">
