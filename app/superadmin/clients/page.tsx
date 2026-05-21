@@ -24,7 +24,6 @@ export default function ClientsPage() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
   const { data: clients = [] } = useGetClient()
-
   const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
@@ -113,93 +112,97 @@ export default function ClientsPage() {
     })
   }
 
-return (
-  <div className="flex flex-col gap-4">
+  return (
+   <div className="flex flex-col gap-1">
 
-    {/* HEADER */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center px-4 py-3">
+  {/* HEADER */}
+  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-4 py-3">
 
-      {/* LEFT: TITLE */}
-      <h1 className="text-lg font-semibold text-[#101828]">
-        Clients
-      </h1>
+    {/* LEFT TITLE */}
+    <h1 className="text-lg font-semibold text-[#101828] shrink-0">
+      Clients
+    </h1>
 
-      {/* CENTER: SEARCH */}
-      <div className="relative w-full">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
+    {/* CENTER SEARCH */}
+    <div className="relative flex-1 w-full lg:max-w-sm flex items-center gap-2">
+      <div className="flex flex-1 w-full items-center gap-2">
 
-        <Input
-          placeholder="Search Client by Client ID or Name"
-          className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
-          value={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.target.value)
-            setCurrentPage(1)
-          }}
-        />
-      </div>
+        <div className="relative w-full">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
 
-      {/* RIGHT: ACTIONS */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:flex md:justify-end gap-2 w-full">
-
-        {/* Add Client */}
-        <Button
-          onClick={() => router.push("/superadmin/clients/new")}
-          className="h-9 w-full text-sm rounded-sm bg-primary-6 hover:bg-primary-7 text-neutral-1"
-        >
-          <Plus className="size-4 mr-1" />
-          Add
-        </Button>
-
-        {/* Category Filter */}
-        <Select
-          value={selectedCategory}
-          onValueChange={(val) => {
-            setSelectedCategory(val)
-            setCurrentPage(1)
-          }}
-        >
-          <SelectTrigger className="h-9 w-full text-sm rounded-sm shadow-none cursor-pointer">
-            <SelectValue placeholder="Category" />
-          </SelectTrigger>
-
-          <SelectContent>
-            <SelectItem value="All">All Templates</SelectItem>
-            {templates?.results?.map((template: any) => (
-              <SelectItem key={template.id} value={String(template.id)}>
-                {template.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        {/* Date Range */}
-        <div className="h-9 w-full">
-          <DateRangePage />
+          <Input
+            placeholder="Search Client by Client ID or Name"
+            className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value)
+              setCurrentPage(1)
+            }}
+          />
         </div>
-
-        {/* Export */}
-        <Button
-          onClick={handleExport}
-          className="h-9 w-full text-sm rounded-sm bg-primary-6 hover:bg-primary-7 text-neutral-1"
-        >
-          <Download className="size-4 mr-1" />
-          Export
-        </Button>
 
       </div>
     </div>
 
-    {/* TABLE */}
-    <SuperAdminClientsTable
-      clients={clients}
-      onEdit={handleEditSave}
-      onDelete={handleDelete}
-      searchQuery={searchQuery}
-      selectedCategory={selectedCategory}
-      currentPage={currentPage}
-      setCurrentPage={setCurrentPage}
-    />
+    {/* RIGHT FILTERS */}
+    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+
+      {/* Add Client Button */}
+      <Button
+        onClick={() => router.push("/superadmin/clients/new")}
+        className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 w-full sm:w-auto"
+      >
+        <Plus className="size-4 mr-1" />
+        Add Client
+      </Button>
+
+      {/* Category Filter */}
+      <Select
+        value={selectedCategory}
+        onValueChange={(val) => {
+          setSelectedCategory(val)
+          setCurrentPage(1)
+        }}
+      >
+        <SelectTrigger className="h-9 w-full sm:w-45 text-sm rounded-sm shadow-none cursor-pointer">
+          <SelectValue placeholder="Category" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="All">All Templates</SelectItem>
+          {templates?.results?.map((template: any) => (
+            <SelectItem key={template.id} value={String(template.id)}>
+              {template.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      {/* DATE RANGE */}
+      <div className="h-9 w-full sm:w-auto">
+        <DateRangePage />
+      </div>
+
+      <Button
+        onClick={handleExport}
+        className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 w-full sm:w-auto"
+      >
+        <Download className="size-4 mr-1" />
+        Export
+      </Button>
+
+    </div>
   </div>
-)
+
+  {/* TABLE */}
+  <SuperAdminClientsTable
+    clients={clients}
+    onEdit={handleEditSave}
+    onDelete={handleDelete}
+    searchQuery={searchQuery}
+    selectedCategory={selectedCategory}
+    currentPage={currentPage}
+    setCurrentPage={setCurrentPage}
+  />
+</div>
+  )
 }
