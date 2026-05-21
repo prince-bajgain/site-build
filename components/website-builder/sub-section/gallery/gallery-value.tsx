@@ -1,100 +1,63 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 
-import Pagination from "@/components/common/pagination"
 import GalleryAddModal from "@/components/website-builder/modals/gallery-modal/gallery-modal"
-import GalleryTable from "@/components/website-builder/builders/gallery-builder/gallery-table"
-import { Gallery, INITIAL_VALUES } from "@/lib/website-builder/gallery-value"
+import GalleryPanel from "@/components/website-builder/builders/gallery-builder/gallery-panel"
+import GalleryTopbar from "@/components/website-builder/builders/gallery-builder/gallery-topbar"
+import { useGalleryCategories } from "@/hooks/client/website-builder/use-gallery-categories"
+import { useGalleryImages } from "@/hooks/client/website-builder/use-gallery-images"
 
-type ModalMode = "add" | "view" | "edit"
 
 export default function GalleryValueSection() {
-    const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState(INITIAL_VALUES)
     const [modalOpen, setModalOpen] = useState(false)
-    const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<Gallery | null>(null)
-    const itemsPerPage = 5
-
-    const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
-
-    const paginatedValues = useMemo(() => {
-        const start = (currentPage - 1) * itemsPerPage
-        return values.slice(start, start + itemsPerPage)
-    }, [values, currentPage])
+    const [activeCategory, setActiveCategory] = useState("All")
+    const { categories } = useGalleryCategories(true)
+    const { images, isLoading, isSaving, addImage, removeImage } = useGalleryImages(true, activeCategory)
 
 
-    // const handleAddNew = () => {
-    //     setModalMode("add")
-    //     setSelectedvalue(null)
-    //     setModalOpen(true)
-    // }
-
-    const handleViewDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("view")
-            setModalOpen(true)
+    const handleAddValue = async (file: File, categoryId: number) => {
+        try {
+            await addImage(file, categoryId)
+            setModalOpen(false)
+        } catch (error) {
+            console.error(error)
         }
     }
 
-    const handleEditDetails = (id: string) => {
-        const value = values.find((a) => a.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("edit")
-            setModalOpen(true)
+    const handleDelete = async (id: string) => {
+        try {
+            await removeImage(Number(id))
+        } catch (error) {
+            console.error(error)
         }
-    }
-
-    const handleAddValue = (newvalues: { gallery_name: string; categories: string[] }) => {
-        const newValue: Gallery= {
-            id: String(values.length + 1),
-            gallery_name: newvalues.gallery_name,
-            categories: newvalues.categories,
-        }
-        setValues((prev) => [...prev, newValue])
-    }
-
-
-    const handleUpdatevalue = (id: string, values: { gallery_name: string; categories: string[] }) => {
-        setValues((prev) =>
-            prev.map((value) =>
-                value.id === id
-                    ? { ...value, dish_name: values.gallery_name, categories: values.categories }
-                    : value
-            )
-        )
     }
 
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <GalleryTable
-                    values={paginatedValues}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
+                <GalleryTopbar
+                    categories={categories.map((category) => ({ name: category.name, slug: category.slug }))}
+                    activeCategory={activeCategory}
+                    onCategoryChange={setActiveCategory}
                 />
 
-                <div className="flex items-center justify-center border-t border-border py-3">
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onPageChange={setCurrentPage}
-                    />
-                </div>
+                <GalleryPanel
+                    images={images.map((i) => ({ id: String(i.id), image: i.image }))}
+                    onDelete={handleDelete}
+                    isSaving={isSaving}
+                />
             </div>
 
             <GalleryAddModal
                 open={modalOpen}
                 onOpenChange={setModalOpen}
-                mode={modalMode}
-                value={selectedValue ? { ...selectedValue } : undefined}
+                mode="add"
                 onAdd={handleAddValue}
-                onUpdate={handleUpdatevalue}
+                categories={categories}
+                
             />
+
         </>
     )
 }

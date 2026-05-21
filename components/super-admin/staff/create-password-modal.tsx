@@ -58,7 +58,7 @@ export function CreatePasswordModal({ open, setOpen }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
-        className="sm:max-w-[480px] p-6 sm:p-8 gap-0"
+        className="sm:max-w-120 p-6 sm:p-8 gap-0"
         onInteractOutside={(e) => e.preventDefault()}
       >
         <DialogHeader className="mb-6">

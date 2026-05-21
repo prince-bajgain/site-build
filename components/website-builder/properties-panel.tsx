@@ -29,11 +29,15 @@ import MenuAddModal from './modals/restro-modal/menu-modal';
 import RestroControls from './builders/restro-builder/restro-controls';
 import CategoryModal from './modals/restro-modal/category-modal';
 import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-restaurant-menu-items';
+import { useGalleryCategories } from '@/hooks/client/website-builder/use-gallery-categories';
+import { useGalleryImages } from '@/hooks/client/website-builder/use-gallery-images';
 import FacilityValueSection from './common/facility-values';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
+import GalleryCategoryModal from './modals/gallery-modal/category-modal';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
+import { usePolicyContent } from '@/hooks/client/website-builder/use-policy-content';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -57,12 +61,17 @@ export default function PropertiesPanel({
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [isGalleryCategoryModalOpen, setIsGalleryCategoryModalOpen] = useState(false);
   const [openLeadershipSignal, setOpenLeadershipSignal] = useState(0);
   const [isContactDirty, setIsContactDirty] = useState(false);
   const [isContactLoading, setIsContactLoading] = useState(false);
   const [isContactSaving, setIsContactSaving] = useState(false);
   const [isContactSaveHandlerReady, setIsContactSaveHandlerReady] = useState(false);
   const contactSaveHandlerRef = useRef<null | (() => Promise<void>)>(null);
+  const policyPageType =
+    pageType === PAGE_TYPES.privacyPolicy || pageType === PAGE_TYPES.termsConditions
+      ? pageType
+      : null;
   const {
     title,
     setTitle,
@@ -108,6 +117,14 @@ export default function PropertiesPanel({
     toggleVisibility,
     save: saveAboutValues,
   } = useAboutValues(pageType === PAGE_TYPES.about);
+  const {
+    content: policyContent,
+    setContent: setPolicyContent,
+    isLoading: isPolicyLoading,
+    isSaving: isPolicySaving,
+    isDirty: isPolicyDirty,
+    save: savePolicyContent,
+  } = usePolicyContent(policyPageType);
 
   if (!selectedSection) {
     return (
@@ -130,8 +147,13 @@ export default function PropertiesPanel({
   const { addMenuItem, updateMenuItem } = useRestaurantMenuItems(isRestroMenuSection);
   const isFacilitiesSection = selectedSection.type === 'facilities';
   const isGallerySection = selectedSection.type === 'gallery';
+  const { categories: galleryCategories } = useGalleryCategories(isGallerySection);
+  const { addImage: addImageFromPanel } = useGalleryImages(isGallerySection);
   const isHomeHeaderOrHero = pageType === PAGE_TYPES.home && (selectedSection.type === 'header' || selectedSection.type === 'hero');
   const isCommonHeader = selectedSection.type === 'header' && pageType !== PAGE_TYPES.home;
+  const isPolicySection =
+    (selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy) ||
+    (selectedSection.type === 'terms-conditions' && pageType === PAGE_TYPES.termsConditions);
 
   const {
     imagePreviewUrl: commonImagePreviewUrl,
@@ -223,13 +245,22 @@ export default function PropertiesPanel({
             onAddDish={() => setIsRestroMenuModalOpen(true)}
           />
         ) : isGallerySection ? (
-          <button
-            onClick={() => setIsGalleryModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-          >
-            <Plus className="h-4 w-4" />
-            Add New Image
-          </button>
+          <div className="inline-flex items-center gap-2">
+            <button
+              onClick={() => setIsGalleryCategoryModalOpen(true)}
+              className="inline-flex items-center gap-2 border border-neutral-4 px-4 py-2 text-sm font-medium text-neutral-8 bg-neutral-2 hover:bg-neutral-3"
+            >
+              <Plus className="h-4 w-4" />
+              Add Category
+            </button>
+            <button
+              onClick={() => setIsGalleryModalOpen(true)}
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            >
+              <Plus className="h-4 w-4" />
+              Add New Image
+            </button>
+          </div>
         ) : isHomeHeaderOrHero ? (
           isDirty ? (
             <button
@@ -290,6 +321,23 @@ export default function PropertiesPanel({
                 onClick={() => void contactSaveHandlerRef.current?.()}
               >
                 {isContactSaving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            ) : null
+          ) : isPolicySection ? (
+            isPolicyDirty ? (
+              <button
+                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+                disabled={isPolicySaving || isPolicyLoading}
+                onClick={() => void savePolicyContent()}
+              >
+                {isPolicySaving ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Saving...
@@ -424,11 +472,19 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'privacy-policy' && pageType === PAGE_TYPES.privacyPolicy && (
-        <PolicyValueSection />
+        <PolicyValueSection
+          content={policyContent}
+          onContentChange={setPolicyContent}
+          isLoading={isPolicyLoading}
+        />
       )}
 
       {selectedSection.type === 'terms-conditions' && pageType === PAGE_TYPES.termsConditions && (
-        <TermsValueSection />
+        <TermsValueSection
+          content={policyContent}
+          onContentChange={setPolicyContent}
+          isLoading={isPolicyLoading}
+        />
       )}
 
       {selectedSection.type === 'gallery' && pageType === PAGE_TYPES.gallery && (
@@ -454,8 +510,20 @@ export default function PropertiesPanel({
       <GalleryAddModal
         open={isGalleryModalOpen}
         onOpenChange={setIsGalleryModalOpen}
-      />
-      
+        categories={galleryCategories}
+        onAdd={async (file, categoryId) => {
+          try {
+            await addImageFromPanel(file, categoryId);
+            setIsGalleryModalOpen(false);
+          } catch (e) {
+            console.error(e);
+          }
+        }}
+        />
+      <GalleryCategoryModal
+        open={isGalleryCategoryModalOpen}
+        onOpenChange={setIsGalleryCategoryModalOpen}
+      />      
     </div>
   );
 }
