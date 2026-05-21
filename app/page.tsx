@@ -223,7 +223,7 @@ export default async function Page() {
     }
   } catch (error) {
     console.error("Error fetching current organization:", error);
-    redirect(frontendLoginUrl);
+    redirect("http://localhost:3000/login");
   }
 
   return (
