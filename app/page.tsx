@@ -168,7 +168,8 @@ export default async function Page() {
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    redirect(frontendLoginUrl);
+    console.log("Redirecting to login page due to hostname:", hostname);
+    redirect("/login");
   }
 
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
@@ -222,7 +223,8 @@ export default async function Page() {
       }
     }
   } catch (error) {
-    console.error("Error fetching current organization:", error);
+    // console.error("Error fetching current organization:", error);
+    console.log(frontendLoginUrl)
     redirect("http://localhost:3000/login");
   }
 
