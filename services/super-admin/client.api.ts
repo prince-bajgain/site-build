@@ -47,7 +47,7 @@ export const updateCustomer = async (
 
   appendIfExists("amount", payload.amount)
   appendIfExists("full_name", payload.full_name)
-  appendIfExists("name", payload.name)
+  appendIfExists("schema_name", payload.name)
 
   appendIfExists("email", payload.email)
 
