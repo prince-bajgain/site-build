@@ -40,7 +40,7 @@ export default function SuperAdminHeader() {
       .split(" ")
       .map((n) => n[0])
       .join("")
-    : "U";
+    : user?.full_name;
 
   const userFullName = user?.full_name || user?.username;
   const userType = user?.user_type;
