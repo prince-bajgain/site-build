@@ -109,16 +109,6 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
-const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
-
-const getFrontendLoginUrl = (origin: string, hostname: string) =>
-  new URL(
-    "/login",
-    LOCAL_HOSTNAMES.has(hostname)
-      ? origin
-      : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
-  ).toString();
-
 const resolveCurrentOrganization = (
   raw: RawOrganizationResponse,
 ): CurrentOrganizationPayload => {
@@ -150,6 +140,27 @@ const resolveCurrentOrganization = (
   };
 };
 
+// const shouldRedirectToLogin = (
+
+//   response: Response,
+//   payload?: RawOrganizationResponse | null,
+
+  
+// ) =>{
+
+//     console.log("Current Organization Payload:", payload);
+//     console.log("Current Organization Response Status:", response);
+
+//   return response.status === 403 ||
+//   (payload?.status === "error" &&
+//     /No organization found for the given origin|No matching query/i.test(
+//       payload?.message ?? "",
+
+      
+//     )
+//   );
+// };
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -160,15 +171,13 @@ export default async function Page() {
   const hostname = normalizeHostname(rawHost.split(":")[0]);
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
-  const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
-  const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
+  const frontendOrigin = originHeader || `${protocol}://${hostname}`;
 
   if (
     hostname === "app.sajilows.com" ||
     hostname === "localhost" ||
     hostname === "127.0.0.1"
   ) {
-    console.log("Redirecting to login page due to hostname:", hostname);
     redirect("/login");
   }
 
@@ -195,8 +204,11 @@ export default async function Page() {
     });
     const payload = (await response.json()) as RawOrganizationResponse;
 
+    console.log(response.status)
+
     if (response.status === 400 || response.status === 403) {
-      redirect(frontendLoginUrl);
+      console.log("printed ")
+      redirect("/login");
     
     }
 
@@ -223,8 +235,7 @@ export default async function Page() {
       }
     }
   } catch (error) {
-    // console.error("Error fetching current organization:", error);
-    console.log(frontendLoginUrl)
+    console.error("Error fetching current organization:", error);
     redirect("http://localhost:3000/login");
   }
 
