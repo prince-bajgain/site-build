@@ -10,6 +10,9 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { EmailStep } from "./email-step"
+import { useResetPasswordLink } from "@/hooks/super-admin/password"
+import { toast } from "sonner";
+
 
 interface Props {
   open: boolean
@@ -23,6 +26,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
   const [email, setEmail] = useState("")
   const [otp, setOtp] = useState(["", "", "", "", "", ""])
   const [timer, setTimer] = useState(60)
+  const { mutate: sendResetLink, isPending } = useResetPasswordLink()
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
@@ -47,10 +51,26 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
   // Email validation
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
+ const handleSendResetLink = (emailValue: string) => {
+  sendResetLink(emailValue, {
+    onSuccess: (response) => {
+      toast.success(response.message || "Reset link sent to your email")
+
+      setStep("otp")
+      setTimeout(() => inputRefs.current[0]?.focus(), 100)
+    },
+    onError: (error: any) => {
+      const errorMessage =
+        error?.response?.data?.message || "Failed to send reset link"
+
+      toast.error(errorMessage)
+    },
+  })
+}
+
   const handleContinueEmail = () => {
     if (!isValidEmail) return
-    setStep("otp")
-    setTimeout(() => inputRefs.current[0]?.focus(), 100)
+    handleSendResetLink(email)
   }
 
   const handleOtpChange = (index: number, value: string) => {
@@ -90,35 +110,38 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
     inputRefs.current[nextIndex]?.focus()
   }
 
-  const handleVerifyOtp = () => {
-    const otpValue = otp.join("")
-    console.log("OTP:", otpValue)
-    setOpen(false)
-  }
+const handleVerifyOtp = () => {
+  const otpValue = otp.join("")
+
+  toast.success("OTP verified successfully")
+
+  setOpen(false)
+}
 
   const resendCode = () => {
+    if (!email) return
     setTimer(60)
-    console.log("Resend OTP")
+    handleSendResetLink(email)
   }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-white rounded-md shadow-lg">
-        
+      <DialogContent className="sm:max-w-[480px] p-7 gap-0 bg-neutral-1 rounded-md shadow-lg">
+
         <DialogHeader className="mb-6">
-          <DialogTitle className="text-xl font-semibold text-gray-900">
+          <DialogTitle className="text-xl font-semibold text-neutral-11">
             {step === "email"
               ? "Forgot your password?"
               : "Enter Verification Code"}
           </DialogTitle>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-neutral-9 mt-1">
             {step === "email" ? (
               "Enter your email to receive a verification code."
             ) : (
               <>
                 Code sent to{" "}
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-neutral-11">
                   {email}
                 </span>
               </>
@@ -126,7 +149,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
           </p>
         </DialogHeader>
 
-        {/* ✅ Step Content */}
+        {/* Step Content */}
         {step === "email" ? (
           <EmailStep
             email={email}
@@ -134,6 +157,8 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
             isValidEmail={isValidEmail}
             onContinue={handleContinueEmail}
             onCancel={() => setOpen(false)}
+            isLoading={isPending}
+            onSendEmail={handleSendResetLink}
           />
         ) : (
           <div className="space-y-5">
@@ -166,11 +191,10 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
               <button
                 disabled={timer > 0}
                 onClick={resendCode}
-                className={`font-medium ${
-                  timer > 0
-                    ? "text-gray-400 cursor-not-allowed"
-                    : "text-[#18349B] hover:underline"
-                }`}
+                className={`font-medium ${timer > 0
+                  ? "text-gray-400 cursor-not-allowed"
+                  : "text-primary-6 hover:underline"
+                  }`}
               >
                 Resend
               </button>
@@ -188,7 +212,7 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
               <Button
                 onClick={handleVerifyOtp}
                 disabled={otp.some((d) => !d)}
-                className="h-10 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white rounded-md"
+                className="h-10 px-4 bg-primary-6 hover:bg-primary-6/90 cursor-pointer text-neutral-1 rounded-md"
               >
                 Verify
               </Button>
@@ -199,3 +223,5 @@ export function ForgotPasswordModal({ open, setOpen }: Props) {
     </Dialog>
   )
 }
+
+

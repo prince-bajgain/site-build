@@ -1,7 +1,6 @@
 import { Eye, Pencil, Trash2, Users } from "lucide-react"
 import { Template } from "@/schema/super-admin/template.schema"
 import { TemplateThumbnail } from "./template-tumbnail"
-// Removed unused `useDeleteTemplate` import
 
 export function TemplateCard({
     template,
@@ -14,20 +13,16 @@ export function TemplateCard({
     onEdit: (id: number) => void
     onDelete: (template: Template) => void
 }) {
-    // const handleDelete = async () => {
-    //     try {
-    //         await deleteTemplate(template.slug)
-    //         onDelete(template.slug)
-    //         toast.success("Template deleted successfully")
-    //     } catch (error) {
-    //         console.error("Failed to delete template:", error)
-    //     }
-    // }
-
     return (
-        <div className="rounded-tl border bg-white overflow-hidden flex flex-col">
+        <div className="rounded-sm overflow-hidden border flex flex-col">
 
-            <TemplateThumbnail src={template.image || ""} name={template.name} />
+            {/* Image Wrapper */}
+            <div className="w-full overflow-hidden">
+                <TemplateThumbnail
+                    src={template.image || ""}
+                    name={template.name}
+                />
+            </div>
 
             <div className="p-4">
                 {/* Top Section */}
@@ -36,10 +31,10 @@ export function TemplateCard({
                         {template.name}
                     </h3>
 
-                    <span className="flex items-center border border-gray-200 rounded-sm px-2 py-1 gap-1 text-xs text-[#101828]">
+                    {/* <span className="flex items-center border border-gray-200 rounded-sm px-2 py-1 gap-1 text-xs text-[#101828]">
                         <Users className="size-3.5" />
                         {(Number(template.used_by || 0) / 1000).toFixed(1)}k
-                    </span>
+                    </span> */}
                 </div>
 
                 {/* Meta Info */}

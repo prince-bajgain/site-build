@@ -80,7 +80,7 @@ export default function SuperAdminClientsTable({
             <TableRow>
               <TableHead className="text-center">Client ID</TableHead>
               <TableHead className="text-left">Client Name</TableHead>
-              <TableHead className="text-center">Plan</TableHead>
+              <TableHead className="text-center">Template</TableHead>
               <TableHead className="text-center">Purchase Date</TableHead>
               <TableHead className="text-center">Expiry Date</TableHead>
               <TableHead className="text-right">Amount</TableHead>
@@ -130,16 +130,22 @@ export default function SuperAdminClientsTable({
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => setViewClient(client)}>
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={() => setViewClient(client)}
+                        >
                           View Details
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem onClick={() => setEditClient(client)}>
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={() => setEditClient(client)}
+                        >
                           Edit Client
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
-                          className="text-red-600"
+                          className="cursor-pointer text-red-600"
                           onClick={() => {
                             setDeleteClient(client)
                             setDeleteDialogOpen(true)

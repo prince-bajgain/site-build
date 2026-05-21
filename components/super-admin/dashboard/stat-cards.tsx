@@ -87,6 +87,7 @@ export function StatCards({ stats }: StatCardsProps) {
                   className={`h-4 w-4 ${stat.iconColor ?? "text-gray-500"}`}
                 />
               </div>
+
               <span className="text-sm text-gray-500 font-medium">
                 {stat.label}
               </span>

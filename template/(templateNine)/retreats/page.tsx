@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const categories = ["All", "Standard Room", "Deluxe Room", "Suites"];
 
@@ -81,8 +82,11 @@ const rooms = [
 ];
 
 function RoomCard({ room }: { room: (typeof rooms)[number] }) {
+    const router = useRouter();
     return (
-        <div className="flex flex-col group border border-gray-100 shadow-xl  cursor-pointer">
+        <div className="flex flex-col group border border-gray-100 shadow-xl  cursor-pointer"
+            onClick={() => router.push(`/retreats/${room.id}`)}
+        >
             {/* Image */}
             <div
                 className="relative overflow-hidden"

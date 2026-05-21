@@ -17,12 +17,22 @@ export const useCreateTemplate = () => {
 };
 
 //Get Template
-export const useGetTemplates = () => {
+export const useGetTemplates = (
+  page: number = 1
+) => {
   return useQuery({
-    queryKey: ["templates"],
-    queryFn: getTemplates,
+    queryKey: ["templates", page],
+
+    queryFn: () =>
+      getTemplates({
+        page,
+      }),
+
     staleTime: 5 * 60 * 1000, // 5 minutes
-    gcTime: 10 * 60 * 1000, // 10 minutes (keeps data in cache)
+
+    gcTime: 10 * 60 * 1000, // 10 minutes
+
+    placeholderData: (previousData) => previousData,
   });
 };
 

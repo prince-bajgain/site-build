@@ -42,6 +42,11 @@ const getErrorMessage = (payload: unknown, fallback: string) => {
 const shouldPersistBackendDomain = (userType?: string | null) =>
   String(userType ?? "").toLowerCase() !== UserRole.ADMIN;
 
+const resolveBackendDomain = (
+  backendDomain?: string | null,
+  userBackendDomain?: string | null,
+) => backendDomain ?? userBackendDomain ?? null;
+
 /* ---------------- extended state ---------------- */
 
 type AuthStateUnified = AuthState & {
@@ -126,12 +131,16 @@ const authenticationSlice = createSlice({
         access: string;
         refresh: string;
         user: User;
+        backendDomain?: string | null;
       }>,
     ) => {
       state.accessToken = action.payload.access;
       state.refreshToken = action.payload.refresh;
       state.user = action.payload.user;
-      state.backendDomain = action.payload.user.backend_domain ?? null;
+      state.backendDomain = resolveBackendDomain(
+        action.payload.backendDomain,
+        action.payload.user.backend_domain,
+      );
 
       state.isLoggedIn = true;
       state.email = action.payload.user.email;
@@ -166,20 +175,23 @@ const authenticationSlice = createSlice({
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
 
-        state.user = action.payload.user_data;
+        const backendDomain = resolveBackendDomain(
+          action.payload.backend_domain,
+          action.payload.user_data?.backend_domain,
+        );
+
+        state.user = action.payload.user_data
+          ? {
+              ...action.payload.user_data,
+              backend_domain: backendDomain,
+            }
+          : action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
 
-        if (
-          action.payload.backend_domain &&
-          shouldPersistBackendDomain(action.payload.user_data?.user_type)
-        ) {
-          // intentionally kept logic, but no persistence layer
-        }
-
         state.isLoggedIn = true;
         state.email = action.payload.user_data?.email ?? "";
-        state.backendDomain = action.payload.user_data?.backend_domain ?? null;
+        state.backendDomain = backendDomain;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -194,20 +206,23 @@ const authenticationSlice = createSlice({
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         state.loading = false;
 
-        state.user = action.payload.user_data;
+        const backendDomain = resolveBackendDomain(
+          action.payload.backend_domain,
+          action.payload.user_data?.backend_domain,
+        );
+
+        state.user = action.payload.user_data
+          ? {
+              ...action.payload.user_data,
+              backend_domain: backendDomain,
+            }
+          : action.payload.user_data;
         state.accessToken = action.payload.access_token;
         state.refreshToken = action.payload.refresh_token;
 
-        if (
-          action.payload.backend_domain &&
-          shouldPersistBackendDomain(action.payload.user_data?.user_type)
-        ) {
-          // same here: no storage side-effect
-        }
-
         state.isLoggedIn = true;
         state.email = action.payload.user_data?.email ?? "";
-        state.backendDomain = action.payload.user_data?.backend_domain ?? null;
+        state.backendDomain = backendDomain;
       })
       .addCase(loginWithGoogle.rejected, (state, action) => {
         state.loading = false;

@@ -95,7 +95,7 @@ export default function LuxuryRoomsSection() {
           >
             Luxury Rooms &amp; Suites
           </h2>
-          <span className="block w-16 h-0.5 bg-[#C9960C]" />
+          <span className="block w-16 h-[2px] bg-[#C9960C]" />
         </div>
 
         {/* Cards Grid */}

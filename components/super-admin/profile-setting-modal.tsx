@@ -10,33 +10,47 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { useMyProfile } from "@/hooks/super-admin/profile"
 
 interface Props {
   open: boolean
   setOpen: (val: boolean) => void
 }
 
-const initialData = {
-  fullName: "Parvesh Chaudhary",
-  email: "parveshchaudhary@gmail.com",
-  image: "",
-}
-
 export function ProfileSettingModal({ open, setOpen }: Props) {
+  const { data: profile } = useMyProfile()
+  const user = profile?.data?.user
+
+  const initialData = {
+    fullName: user?.full_name || "",
+    email: user?.email || "",
+    image: "",
+  }
+
   const [form, setForm] = useState(initialData)
   const [originalForm, setOriginalForm] = useState(initialData)
   const [errors, setErrors] = useState<{ email?: string }>({})
-  const [isValid, setIsValid] = useState(true)
 
   const fileRef = useRef<HTMLInputElement | null>(null)
 
-  // detect changes
+  useEffect(() => {
+    if (user) {
+      const apiData = {
+        fullName: user.full_name || "",
+        email: user.email || "",
+        image: "",
+      }
+
+      setForm(apiData)
+      setOriginalForm(apiData)
+    }
+  }, [user])
+
   const hasChanges =
     form.fullName !== originalForm.fullName ||
     form.email !== originalForm.email ||
     form.image !== originalForm.image
 
-  // validation
   useEffect(() => {
     const newErrors: { email?: string } = {}
 
@@ -45,7 +59,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
     }
 
     setErrors(newErrors)
-    setIsValid(Object.keys(newErrors).length === 0)
   }, [form])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -70,7 +83,6 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
   }
 
   const handleSave = () => {
-    console.log("Saved:", form)
     setOriginalForm(form)
     setOpen(false)
   }
@@ -82,12 +94,14 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
       .join("")
       .toUpperCase()
 
+  const isValid = Object.keys(errors).length === 0
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0 bg-[#F5F5F5] rounded-sm">
+      <DialogContent className="sm:max-w-110 p-0 overflow-hidden gap-0 bg-neutral-1 rounded-sm">
 
         <DialogHeader className="p-6 pb-2">
-          <DialogTitle className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">
+          <DialogTitle className="text-[20px] font-semibold text-neutral-11 border-b border-neutral-2 pb-4">
             Profile Settings
           </DialogTitle>
         </DialogHeader>
@@ -98,28 +112,27 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <div className="flex items-center gap-4">
             <Avatar className="size-16">
               <AvatarImage src={form.image} />
-              <AvatarFallback className="bg-[#18349B] text-white font-semibold">
-                {getInitials(form.fullName)}
+              <AvatarFallback className="bg-primary-6 text-neutral-1 font-semibold">
+                {getInitials(form.fullName || "U")}
               </AvatarFallback>
             </Avatar>
 
             <div className="space-y-1.5">
-              <p className="text-l font-medium text-[#101828]">
+              <p className="text-[16px] font-medium text-neutral-11">
                 Profile Image
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-[12px] text-neutral-9">
                 Upload new image to change your profile image
               </p>
 
               <Button
                 size="sm"
                 onClick={handleUploadClick}
-                className="h-7 text-xs bg-[#18349B] hover:bg-[#122a7a] text-white px-5 rounded-sm mt-1 cursor-pointer"
+                className="h-7 text-xs bg-primary-6 hover:bg-primary-6/90 text-neutral-1 px-5 py-4 rounded-sm mt-1 cursor-pointer"
               >
                 Upload
               </Button>
 
-              {/* Hidden input */}
               <input
                 type="file"
                 accept="image/*"
@@ -133,26 +146,26 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           {/* Form */}
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-[#414651]">
+              <label className="text-sm font-medium text-neutral-9">
                 Full Name
               </label>
               <Input
                 name="fullName"
                 value={form.fullName}
                 onChange={handleChange}
-                className="mt-1 h-10"
+                className="mt-1 h-10 border-neutral-5 text-neutral-11 "
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium text-[#414651]">
+              <label className="text-sm font-medium text-neutral-9">
                 Email Address
               </label>
               <Input
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                className="mt-1 h-10"
+                className="mt-1 h-10 border-neutral-5 text-neutral-11 "
               />
               {errors.email && (
                 <p className="text-xs text-red-500 mt-1">
@@ -162,7 +175,8 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-10">
+
+        <div className="flex cursor-pointer justify-end gap-3 px-6 py-4 border-t border-gray-10">
           <Button
             variant="outline"
             onClick={handleDiscard}
@@ -174,7 +188,7 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <Button
             onClick={handleSave}
             disabled={!hasChanges || !isValid}
-            className="bg-[#18349B] hover:bg-[#122a7a] text-white rounded-sm disabled:opacity-50"
+            className="bg-primary-6 cursor-pointer hover:bg-primary-6/90 text-neutral-1 rounded-sm disabled:opacity-50"
           >
             Save Changes
           </Button>

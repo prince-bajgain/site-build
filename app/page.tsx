@@ -139,6 +139,27 @@ const resolveCurrentOrganization = (
   };
 };
 
+// const shouldRedirectToLogin = (
+
+//   response: Response,
+//   payload?: RawOrganizationResponse | null,
+
+  
+// ) =>{
+
+//     console.log("Current Organization Payload:", payload);
+//     console.log("Current Organization Response Status:", response);
+
+//   return response.status === 403 ||
+//   (payload?.status === "error" &&
+//     /No organization found for the given origin|No matching query/i.test(
+//       payload?.message ?? "",
+
+      
+//     )
+//   );
+// };
+
 export default async function Page() {
   const requestHeaders = await headers();
 
@@ -180,9 +201,18 @@ export default async function Page() {
         Origin: frontendOrigin,
       },
     });
+    const payload = (await response.json()) as RawOrganizationResponse;
 
+    console.log(response.status)
+
+    if (response.status === 400 || response.status === 403) {
+      console.log("printed ")
+      redirect("/login");
+    
+    }
+
+    
     if (response.ok) {
-      const payload = (await response.json()) as RawOrganizationResponse;
       currentOrganization = resolveCurrentOrganization(payload);
 
       if (
@@ -203,8 +233,9 @@ export default async function Page() {
           TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId];
       }
     }
-  } catch {
-    // Keep default template fallback when tenant lookup fails.
+  } catch (error) {
+    console.error("Error fetching current organization:", error);
+    redirect("http://localhost:3000/login");
   }
 
   return (

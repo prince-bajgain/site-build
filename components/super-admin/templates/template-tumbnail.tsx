@@ -8,19 +8,14 @@ export function TemplateThumbnail({
   name: string
 }) {
   return (
-    <div className="w-full rounded-none overflow-hidden bg-gray-900">
-
-      {/* Image  */}
-      <div className="relative w-full aspect-[16/9]">
-        <Image
-          src={src}
-          alt={name}
-          fill
-          className="object-cover rounded-none"
-          unoptimized
-        />
-      </div>
-
+    <div className="relative w-full h-[190px] overflow-hidden rounded-sm bg-gray-100">
+      <Image
+        src={src || "/placeholder.png"}
+        alt={name}
+        fill
+        className="object-cover"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+      />
     </div>
   )
 }

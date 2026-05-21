@@ -2,6 +2,7 @@
 
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { toast } from "sonner";
 
 interface EmailStepProps {
   email: string
@@ -9,6 +10,8 @@ interface EmailStepProps {
   isValidEmail: boolean
   onContinue: () => void
   onCancel: () => void
+  isLoading?: boolean
+  onSendEmail?: (email: string) => void
 }
 
 export function EmailStep({
@@ -17,7 +20,10 @@ export function EmailStep({
   isValidEmail,
   onContinue,
   onCancel,
+  isLoading = false,
+  onSendEmail,
 }: EmailStepProps) {
+  
   return (
     <div className="space-y-5">
       <div className="space-y-1.5">
@@ -30,7 +36,7 @@ export function EmailStep({
           placeholder="example@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-11 rounded-md border-gray-300 focus:border-[#18349B] focus:ring-0"
+          className="h-11 rounded-md border-gray-300 focus:border-primary-6 focus:ring-0"
         />
 
         {!isValidEmail && email && (
@@ -42,17 +48,24 @@ export function EmailStep({
         <Button
           variant="outline"
           onClick={onCancel}
-          className="h-10 px-4 rounded-md"
+          className="h-10 px-4 rounded-md cursor-pointer"
+          disabled={isLoading}
         >
           Cancel
         </Button>
 
         <Button
-          onClick={onContinue}
-          disabled={!isValidEmail}
-          className="h-10 px-4 bg-[#18349B] hover:bg-[#122a7a] text-white rounded-md"
+          onClick={() => {
+            if (onSendEmail) {
+              onSendEmail(email)
+            } else {
+              onContinue()
+            }
+          }}
+          disabled={!isValidEmail || isLoading}
+          className="h-10 px-4 cursor-pointer bg-primary-6 hover:bg-primary-6/90 text-neutral-1 rounded-md disabled:opacity-50"
         >
-          Continue
+          {isLoading ? "Sending..." : "Continue"}
         </Button>
       </div>
     </div>
