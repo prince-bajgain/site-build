@@ -1,11 +1,10 @@
 import axios, { AxiosInstance } from "axios";
 import API_ENDPOINTS from "@/services/api.config";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
-import { getResolvedBackendOrigin } from "@/lib/backend-url";
 import { setupAxiosInterceptors } from "@/services/axios-interceptor";
+import { getResolvedBackendOrigin, DEFAULT_BACKEND_ORIGIN } from "@/lib/backend-url";
 
 const apiClient: AxiosInstance = axios.create({
-  baseURL: BACKEND_URL,
+  baseURL: DEFAULT_BACKEND_ORIGIN,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
@@ -32,7 +31,7 @@ apiClient.interceptors.request.use(async (config) => {
     requestUrl === API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION ||
     requestUrl.endsWith("/api/v1/customer/client/get-current-organization/")
   ) {
-    config.baseURL = BACKEND_URL;
+    config.baseURL = DEFAULT_BACKEND_ORIGIN;
     return config;
   }
 

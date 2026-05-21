@@ -87,7 +87,7 @@ export default function ClientsPage() {
     const rows = filtered.map((c) => [
       c.id,
       c.full_name,
-      c.planning,
+      c.plan,
       c.purchaseDate,
       c.expiryDate,
       c.amount,
@@ -113,97 +113,96 @@ export default function ClientsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+   <div className="flex flex-col gap-1">
 
-      {/* HEADER */}
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
-        {/* LEFT TITLE */}
-        <h1 className="text-lg font-semibold text-[#101828] shrink-0">
-          Clients
-        </h1>
+  {/* HEADER */}
+  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-4 py-3">
 
-        {/* CENTER SEARCH */}
-        <div className="relative flex-1 max-w-sm flex items-center gap-2">
+    {/* LEFT TITLE */}
+    <h1 className="text-lg font-semibold text-[#101828] shrink-0">
+      Clients
+    </h1>
 
-          <div className="flex flex-1 max-w-sm items-center gap-2">
+    {/* CENTER SEARCH */}
+    <div className="relative flex-1 w-full lg:max-w-sm flex items-center gap-2">
+      <div className="flex flex-1 w-full items-center gap-2">
 
-            {/* SEARCH INPUT */}
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
+        <div className="relative w-full">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
 
-              <Input
-                placeholder="Search Client by Client ID or Name"
-                className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value)
-                  setCurrentPage(1)
-                }}
-              />
-            </div>
-          </div>
-
-        </div>
-
-        {/* RIGHT FILTERS */}
-        <div className="flex items-center gap-2 shrink-0">
-
-          {/* Add Client Button */}
-          <Button
-            onClick={() => router.push("/superadmin/clients/new")}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Plus className="size-4 mr-1" />
-            Add Client
-          </Button>
-
-          {/* Category Filter */}
-          <Select
-            value={selectedCategory}
-            onValueChange={(val) => {
-              setSelectedCategory(val)
+          <Input
+            placeholder="Search Client by Client ID or Name"
+            className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value)
               setCurrentPage(1)
             }}
-          >
-            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
-              <SelectValue placeholder="Category" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Templates</SelectItem>
-              {templates?.results?.map((template: any) => (
-                <SelectItem key={template.id} value={String(template.id)}>
-                  {template.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {/* DATE RANGE */}
-          <div className="h-9">
-            <DateRangePage />
-          </div>
-
-          <Button
-            onClick={handleExport}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Download className="size-4 mr-1" />
-            Export
-          </Button>
-
+          />
         </div>
+
+      </div>
+    </div>
+
+    {/* RIGHT FILTERS */}
+    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+
+      {/* Add Client Button */}
+      <Button
+        onClick={() => router.push("/superadmin/clients/new")}
+        className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 w-full sm:w-auto"
+      >
+        <Plus className="size-4 mr-1" />
+        Add Client
+      </Button>
+
+      {/* Category Filter */}
+      <Select
+        value={selectedCategory}
+        onValueChange={(val) => {
+          setSelectedCategory(val)
+          setCurrentPage(1)
+        }}
+      >
+        <SelectTrigger className="h-9 w-full sm:w-45 text-sm rounded-sm shadow-none cursor-pointer">
+          <SelectValue placeholder="Category" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="All">All Templates</SelectItem>
+          {templates?.results?.map((template: any) => (
+            <SelectItem key={template.id} value={String(template.id)}>
+              {template.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      {/* DATE RANGE */}
+      <div className="h-9 w-full sm:w-auto">
+        <DateRangePage />
       </div>
 
-      {/* TABLE */}
-      <SuperAdminClientsTable
-        clients={clients}
-        onEdit={handleEditSave}
-        onDelete={handleDelete}
-        searchQuery={searchQuery}
-        selectedCategory={selectedCategory}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
-      />
+      <Button
+        onClick={handleExport}
+        className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 w-full sm:w-auto"
+      >
+        <Download className="size-4 mr-1" />
+        Export
+      </Button>
+
     </div>
+  </div>
+
+  {/* TABLE */}
+  <SuperAdminClientsTable
+    clients={clients}
+    onEdit={handleEditSave}
+    onDelete={handleDelete}
+    searchQuery={searchQuery}
+    selectedCategory={selectedCategory}
+    currentPage={currentPage}
+    setCurrentPage={setCurrentPage}
+  />
+</div>
   )
 }

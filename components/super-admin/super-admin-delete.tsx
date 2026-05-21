@@ -57,14 +57,14 @@ export function ConfirmDeleteDialog({
         <div className="flex justify-end gap-3 px-6 pb-5">
           <Button
             variant="outline"
-            className="h-9 px-5 text-sm rounded-sm font-medium border-gray-300 text-gray-700 hover:bg-gray-50"
+            className="h-9 px-5 text-sm rounded-sm font-medium cursor-pointer border-gray-300 text-gray-700 hover:bg-gray-50"
             onClick={onClose}
           >
             No, Cancel
           </Button>
 
           <Button
-            className="h-9 px-5 text-sm rounded-sm font-medium bg-red-600 hover:bg-red-700 text-white"
+            className="h-9 px-5 text-sm rounded-sm font-medium cursor-pointer bg-red-600 hover:bg-red-700 text-white"
             onClick={() => {
               onConfirm()
               onClose()
