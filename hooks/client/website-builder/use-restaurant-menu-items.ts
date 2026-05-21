@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   getRestaurantMenuItems,
@@ -72,21 +72,29 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
   }, [loadData]);
 
   useEffect(() => {
-    const handler = () => {
+    const handleCategoryChanged = () => {
       cachedCategories = null;
       void loadData();
-    }
+    };
+
+    const handleMenuChanged = () => {
+      if (cachedMenuItems) {
+        setItems(cachedMenuItems);
+      }
+    };
+
     if (typeof window !== "undefined") {
-      window.addEventListener("restaurant-categories-changed", handler)
-      window.addEventListener("restaurant-menu-changed", handler)
+      window.addEventListener("restaurant-categories-changed", handleCategoryChanged);
+      window.addEventListener("restaurant-menu-changed", handleMenuChanged);
     }
+
     return () => {
       if (typeof window !== "undefined") {
-        window.removeEventListener("restaurant-categories-changed", handler)
-        window.removeEventListener("restaurant-menu-changed", handler)
+        window.removeEventListener("restaurant-categories-changed", handleCategoryChanged);
+        window.removeEventListener("restaurant-menu-changed", handleMenuChanged);
       }
-    }
-  }, [loadData])
+    };
+  }, [loadData]);
 
   const getCategoryName = useCallback((categoryId: number): string => {
     return categories.find((cat) => cat.id === categoryId)?.name || "Unknown";

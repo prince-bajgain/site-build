@@ -20,6 +20,7 @@ import TableActionDropdown from "@/components/common/table-action-dropdown"
 import type { MenuRow } from "@/lib/client/restro/restro.data"
 import { cn } from "@/lib/utils"
 import { Eye, Pencil, Trash2 } from "lucide-react"
+import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
 
 type MenuPanelProps = {
   rows: MenuRow[]
@@ -33,7 +34,6 @@ type MenuPanelProps = {
 
 export function MenuPanel({
   rows,
-  categories = [],
   onAddCategory,
   onAddDish,
   onViewDetails,
@@ -45,7 +45,10 @@ export function MenuPanel({
   const [vegOnly, setVegOnly] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
 
-  const tabs = useMemo(() => ["All", ...categories], [categories])
+  const { items, categories,toggleItemVisibility} = useRestaurantMenuItems(true)
+  
+  const tabs = useMemo(() => ["All", ...categories.map((category) => category.name)], [categories])
+
 
   const filteredRows = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
@@ -78,6 +81,18 @@ export function MenuPanel({
   }, [currentPage, filteredRows])
 
   const totalPages = Math.max(1, Math.ceil(filteredRows.length / 10))
+
+  const handleToggleVisibility = async (idStr: string) => {
+    const id = parseInt(idStr)
+    const item = items.find((i) => i.id === id)
+    if (item) {
+        try {
+            await toggleItemVisibility(id, !item.is_visible)
+        } catch (error) {
+            console.error("Failed to toggle visibility:", error)
+        }
+    }
+  }
 
   return (
     <Card className="flex flex-col gap-0 rounded-sm border-none bg-white shadow-sm ring-1 ring-neutral-4 overflow-hidden">
@@ -149,7 +164,7 @@ export function MenuPanel({
               <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Dish Name</TableHead>
               <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Price</TableHead>
               <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Types</TableHead>
-              {/* <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Available</TableHead> */}
+              <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Available</TableHead>
               <TableHead className="px-6 py-4 text-sm font-medium text-neutral-6">Category</TableHead>
               <TableHead className="px-6 py-4 text-right text-sm font-medium text-neutral-6">Actions</TableHead>
             </TableRow>
@@ -168,9 +183,13 @@ export function MenuPanel({
                     {row.types}
                   </Badge>
                 </TableCell>
-                {/* <TableCell className="px-6 py-4 text-sm text-neutral-7">
-                  {row.available ? "Yes" : "No"}
-                </TableCell> */}
+                <TableCell className="px-6 py-4">
+                  <Switch
+                    checked={row.available}
+                    onCheckedChange={() => handleToggleVisibility(row.id)}
+                    className="data-[state=checked]:bg-primary-6"
+                  />
+                </TableCell>
                 <TableCell className="px-6 py-4 text-sm text-neutral-7">{row.category || "—"}</TableCell>
                 <TableCell className="px-6 py-4 text-right">
                   <TableActionDropdown

@@ -48,8 +48,6 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
         // Veg/Non-veg filter
         if (vegFilter === "veg") {
             result = result.filter((item) => item.type === "veg")
-        } else if (vegFilter === "non-veg") {
-            result = result.filter((item) => item.type === "non-veg")
         }
 
         // Category filter
