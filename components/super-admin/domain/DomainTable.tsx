@@ -17,22 +17,22 @@ export function DomainTable() {
   const { data: clients = [] } = useGetClient()
 
   return (
-    <div className="">
+    <div className="bg-white border border-gray-200 rounded-sm">
       <Table className="w-full cursor-pointer">
-        
+
         {/* HEADER */}
         <TableHeader>
           <TableRow className="bg-neutral-2 hover:bg-neutral-2 border-b border-gray-100 px-2">
-            <TableHead className="text-xs p-5 font-semibold text-neutral-8 py-3">
+            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
               Client ID
             </TableHead>
-            <TableHead className="text-xs p-5 font-semibold text-neutral-8 py-3">
+            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
               Client Name
             </TableHead>
-            <TableHead className="text-xs p-5 font-semibold text-neutral-8 py-3">
+            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
               Frontend Domain
             </TableHead>
-            <TableHead className="text-xs p-5 font-semibold text-neutral-8 py-3">
+            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
               Last Updated
             </TableHead>
           </TableRow>
@@ -51,19 +51,19 @@ export function DomainTable() {
                     : ""
                 )}
               >
-                <TableCell className="p-5  text-[12px] font-semibold text-neutral-11">
+                <TableCell className="p-3 text-[13px] text-neutral-11">
                   {domain.id}
                 </TableCell>
 
-                <TableCell className="p-5 text-[12px] font-semibold text-neutral-11">
+                <TableCell className="p-3 text-[13px]  text-neutral-11">
                   {domain.full_name}
                 </TableCell>
 
-                <TableCell className="p-5 text-[12px] font-semibold text-neutral-11">
+                <TableCell className="p-3 text-[13px] text-neutral-11">
                   {domain.frontend_domain || "N/A"}
                 </TableCell>
 
-                <TableCell className="p-5 text-[12px] font-semibold text-neutral-11">
+                <TableCell className="p-3 text-[13px] text-neutral-11">
                   {domain.purchaseDate}
                 </TableCell>
               </TableRow>
