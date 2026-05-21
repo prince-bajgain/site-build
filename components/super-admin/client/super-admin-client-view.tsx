@@ -31,7 +31,7 @@ export function ViewClientDialog({ open, onClose, client }: ViewClientDialogProp
 
   const fields = [
     { label: "Client ID", value: `#${client?.id ?? "—"}` },
-    { label: "Client Name", value: client?.full_name ?? "—" },
+    { label: "Client Name", value: client?.name?? "—" },
     { label: "Template", value: client?.template?.name ?? "—" },
     { label: "Purchase Date", value: formatDate(client?.purchaseDate) },
     { label: "Expiry Date", value: formatDate(client?.expiryDate) },
