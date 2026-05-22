@@ -191,7 +191,7 @@ export default async function Page() {
   let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
   let ResolvedTemplateLayout: React.ComponentType<{
     children: React.ReactNode;
-  }> = TemplateOneLayout;
+  }> = TemplateTwoLayout;
   let currentOrganization: CurrentOrganizationPayload = {
     uniqueIdentifier: null,
     templateId: null,

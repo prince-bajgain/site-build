@@ -57,11 +57,11 @@ const Navbar = () => {
                     {/* LOGO */}
                     <Link href="/" className="flex items-center">
                         <Image
-                            src={header?.logo || "/public/HotelLogo.png"}
+                            src={header?.logo || "/public/Logo.png"}
                             alt="Hotel Logo"
-                            width={120}
-                            height={80}
-                            className="w-24 md:w-28 object-contain"
+                            width={100}
+                            height={100}
+                            className="w-24 h-38 md:w-28 object-contain"
                             priority
                         />
                     </Link>
@@ -72,7 +72,7 @@ const Navbar = () => {
                             <Link
                                 key={link.name}
                                 href={link.path}
-                                className={`transition-colors ${pathname === link.path
+                                className={`transition-colors font-[12px] text-[16px] ${pathname === link.path
                                     ? "text-[#6F6357]/90"
                                     : "text-[#6F6357] hover:text-[#6F6357]/90 "
                                     }`}
@@ -85,8 +85,8 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
-                                
+                            <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] ">
+                                BOOK NOW
                             </button>
                         </Link>
                     </div>
@@ -129,7 +129,7 @@ const Navbar = () => {
                             key={link.name}
                             href={link.path}
                             onClick={() => setMenuOpen(false)}
-                            className={`text-lg ${pathname === link.path
+                            className={`text-lg font-light text-[15px] ${pathname === link.path
                                 ? "text-[#D4CDC6]"
                                 : "text-[#6F6357] hover:text-[#6F6357]/90"
                                 }`}
@@ -139,7 +139,7 @@ const Navbar = () => {
                     ))}
 
                     <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
+                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] ">
                             BOOK NOW
                         </button>
                     </Link>
