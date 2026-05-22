@@ -1,13 +1,17 @@
 "use client"
 
-import { useMemo,useEffect, useState, useRef } from "react"
+import { useMemo, useEffect, useState, useRef, useCallback } from "react"
+import { isAxiosError } from "axios"
 
 import { Plus } from "lucide-react"
+import { toast } from "sonner"
 import Pagination from "@/components/common/pagination"
 import StaffAddModal from "@/components/client/staff/modal/staff-add"
 import StaffTable from "./panel/staff-table"
 import { Button } from "@/components/ui/button"
-import { INITIAL_STAFF, Staffs } from "@/lib/client/staff.data"
+import { createStaff, deleteStaff, getStaff } from "@/services/client/hotel-staff/hotel-staff.api"
+import type { Staff } from "@/schema/super-admin/staff.schema"
+import type { Staffs } from "@/lib/client/staff.data"
 type ModalMode = "add" | "view" | "edit"
 
 interface StaffPanelprops {
@@ -18,12 +22,71 @@ export default function StaffPanel({
     openAddModalSignal,
 }: StaffPanelprops) {
     const [currentPage, setCurrentPage] = useState(1)
-    const [members, setMembers] = useState(INITIAL_STAFF)
+    const [members, setMembers] = useState<Staffs[]>([])
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedMember, setSelectedMember] = useState<Staffs | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
+    const [isSaving, setIsSaving] = useState(false)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
     const itemsPerPage = 6
+
+    const mapStaffToMember = useCallback((staff: Staff): Staffs => {
+        return {
+            id: String(staff.id),
+            Name: staff.user.full_name,
+            email: staff.user.email,
+            role: staff.role,
+            permissions: staff.user.is_active,
+        }
+    }, [])
+
+    const getApiErrorMessage = useCallback((error: unknown, fallback: string) => {
+        if (!isAxiosError(error)) {
+            return fallback
+        }
+
+        const responseData = error.response?.data
+        if (!responseData || typeof responseData !== "object") {
+            return fallback
+        }
+
+        const message = (responseData as { message?: unknown }).message
+        if (typeof message === "string" && message.trim()) {
+            return message
+        }
+
+        const data = (responseData as { data?: unknown }).data
+        if (data && typeof data === "object") {
+            for (const value of Object.values(data as Record<string, unknown>)) {
+                if (typeof value === "string" && value.trim()) {
+                    return value
+                }
+                if (Array.isArray(value) && typeof value[0] === "string") {
+                    return value[0]
+                }
+            }
+        }
+
+        return fallback
+    }, [])
+
+    const loadMembers = useCallback(async () => {
+        setIsLoading(true)
+        try {
+            const data = await getStaff()
+            setMembers(data.map(mapStaffToMember))
+        } catch (error) {
+            console.error("Failed to load staff:", error)
+            toast.error(getApiErrorMessage(error, "Failed to load staff"))
+        } finally {
+            setIsLoading(false)
+        }
+    }, [getApiErrorMessage, mapStaffToMember])
+
+    useEffect(() => {
+        void loadMembers()
+    }, [loadMembers])
 
     const totalPages = Math.max(1, Math.ceil(members.length / itemsPerPage))
 
@@ -36,7 +99,7 @@ export default function StaffPanel({
         setMembers((prev) =>
             prev.map((member) =>
                 member.id === id
-                    ? { ...member, visibleOnSite: !member.permissions }
+                    ? { ...member, permissions: !member.permissions }
                     : member
             )
         )
@@ -74,25 +137,49 @@ export default function StaffPanel({
         }
     }
 
-    const handleMoveToTrash = (id: string) => {
-        setMembers((prev) => prev.filter((item) => item.id !== id))
+    const handleMoveToTrash = async (id: string) => {
+        setIsSaving(true)
+        try {
+            await deleteStaff(Number(id))
+            setMembers((prev) => prev.filter((item) => item.id !== id))
+            toast.success("Staff deleted successfully")
+        } catch (error) {
+            console.error("Failed to delete staff:", error)
+            toast.error(getApiErrorMessage(error, "Failed to delete staff"))
+        } finally {
+            setIsSaving(false)
+        }
     }
 
-    const handleAddMembers = (values: {
+    const handleAddMembers = async (values: {
         Name: string
         role: string
         email: string
+        password?: string
     }) => {
-        const newMember: Staffs = {
-            id: String(members.length + 1),
-            Name: values.Name,
-            email: values.email,
-            role: values.role,
-            permissions: true,
-
+        if (!values.password) {
+            toast.error("Password is required")
+            return
         }
 
-        setMembers((prev) => [newMember, ...prev])
+        setIsSaving(true)
+        try {
+            const response = await createStaff({
+                full_name: values.Name,
+                email: values.email,
+                role: values.role.trim().toLowerCase(),
+                password: values.password,
+            })
+            const newMember = mapStaffToMember(response.data)
+            setMembers((prev) => [newMember, ...prev])
+            toast.success("Staff created successfully")
+        } catch (error) {
+            console.error("Failed to create staff:", error)
+            toast.error(getApiErrorMessage(error, "Failed to create staff"))
+            throw error
+        } finally {
+            setIsSaving(false)
+        }
     }
 
     const handleUpdateMembers = (
@@ -131,13 +218,19 @@ export default function StaffPanel({
                     </Button>
                 </div>
 
-                <StaffTable
-                    values={paginatedMembers}
-                    onToggleVisibility={toggleVisibility}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
-                    onMoveToTrash={handleMoveToTrash}
-                />
+                {isLoading ? (
+                    <div className="flex items-center justify-center py-10 text-sm text-neutral-6">
+                        Loading staff...
+                    </div>
+                ) : (
+                    <StaffTable
+                        values={paginatedMembers}
+                        onToggleVisibility={toggleVisibility}
+                        onViewDetails={handleViewDetails}
+                        onEditDetails={handleEditDetails}
+                        onMoveToTrash={handleMoveToTrash}
+                    />
+                )}
 
                 <div className="flex items-center justify-center border-t border-border py-3">
                     <Pagination
@@ -155,6 +248,7 @@ export default function StaffPanel({
                 staff={selectedMember ?? undefined}
                 onAdd={handleAddMembers}
                 onUpdate={handleUpdateMembers}
+                isSaving={isSaving}
             />
         </>
     )
