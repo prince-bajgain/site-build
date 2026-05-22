@@ -1,127 +1,113 @@
-"use client";
-
-import { useMemo } from "react";
 import Image from "next/image";
-import Container from "@/components/ui/container";
-import PageBanner from "@/components/(public)/PageBanner";
-import HeadingStyle from "@/components/(public)/Layout/headingStyle";
-import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { Inter } from "next/font/google";
+import CoreValuesHimalaya from "./core_value/page";
+import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
 
-const AboutContent = () => {
-  const { aboutUs } = useTemplateAbout();
+const inter = Inter({ subsets: ["latin"] })
 
-  const aboutStats = useMemo(() => {
-    return [
-      {
-        number: "50", // exact number
-        label: "Team Members",
-        suffix: "+",
-      },
-      {
-        number: "2015", // exact year
-        label: "Years of Establishment",
-        suffix: "",
-      },
-      {
-        number: "1200",
-        label: "Happy Guests",
-        suffix: "+",
-      },
-      {
-        number: "15",
-        label: "Awards & Recognition",
-        suffix: "+",
-      },
-    ];
-  }, []);
+const stats = [
+  { value: "20+", label: "Team Members" },
+  { value: "2026", label: "Years of Establishment" },
+  { value: "400+", label: "Happy Guests" },
+  { value: "50+", label: "Awards & Recognition" },
+];
 
+
+export default function AboutUsPage() {
   return (
-    <div>
-      {/* Hero Banner */}
-      <PageBanner
-        image="/public/about-banner.png"
-        title={aboutUs?.banner_title || "About Us"}
-        name={""}
-      />
+    <main className="bg-white min-h-screen">
 
-      <section className="bg-white mb-6">
-        <Container>
-          {/* Heading */}
-          <div className="text-start mt-10">
-            <HeadingStyle
-              title={aboutUs?.banner_title || "About Us"}
-              style="text-lg text-red-700 text-start mb-3"
-            />
-          </div>
+      {/* ─── Hero Banner ─── */}
+      <section className="relative w-full h-80 md:h-125 overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          alt="About Us — Hotel"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 flex items-end px-8 lg:px-16 pb-10">
+          <h1
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className={` ${inter.className}  text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
+          >
+            About Us
+          </h1>
+        </div>
+      </section>
 
-          {/* Content */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-20">
-            {/* Text Section */}
-            <div className="flex-1">
-              <h3
-                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-red-300 after:mt-2"
-                style={{ fontFamily: "var(--font-cormorant)" }}
-              >
-                {aboutUs?.banner_title || "Our Story"}
-              </h3>
+      {/* ─── Main Content ─── */}
+      <section className="max-w-7xl mx-auto  py-16">
+        <div className="grid grid-cols-1 gap-10">
 
-              <p className="text-red-800 leading-relaxed mt-3">
-                {aboutUs?.title1 ||
-                  "Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience."}
-                {aboutUs?.title2 ? (
-                  <>
-                    <br />
-                    <br />
-                    {aboutUs.title2}
-                  </>
-                ) : null}
+          <div>
+            {/* Label */}
+            <p className="text-[13px] px-3 font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3">
+              About Us
+            </p>
+
+            {/* Heading */}
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight"
+            >
+              Our Story
+            </h2>
+
+            {/* Body */}
+            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl">
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl`}>
+                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
+                sophistication since 1892. Our grand architecture, impeccable service, and attention
+                to every detail create an unforgettable experience.
+              </p>
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl`}>
+                From our Michelin-starred restaurant to our world-class spa, every moment at The
+                Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
+                and discerning travelers from around the globe.
               </p>
             </div>
-            {/* Image Section */}
-            <div className=" ">
+
+            {/* Interior Image */}
+            <div className="relative w-full overflow-hidden " style={{ height: "420px" }}>
               <Image
-                src="/public/about-banner.png"
-                alt="about-image"
-                // fill
-                width={300}
-                height={500}
-                className="h-44 md:h-54 lg:h-66 w-44 md:w-96 lg:w-96"
-                priority
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"
+                alt="Hotel Interior"
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 70vw"
               />
             </div>
           </div>
-        </Container>
-      </section>
 
-      {/* Statistics Section */}
-      <section className="bg-secondary-8 py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {aboutStats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="flex justify-center items-baseline gap-1">
-                  <h4
-                    className="text-4xl md:text-5xl font-bold text-red-700"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
-                  >
-                    {stat.number}
-                  </h4>
-                  {stat.suffix && (
-                    <span className="text-2xl md:text-3xl text-red-700 font-bold">
-                      {stat.suffix}
-                    </span>
-                  )}
-                </div>
-                <p className="text-neutral-5 text-sm md:text-base mt-2">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+
+        </div>
+
+          <div className="border mt-10 border-neutral-200 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-neutral-200">
+      {stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="flex flex-col items-center justify-center py-10 px-6 text-center"
+        >
+          <p
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-4xl md:text-5xl font-light text-[#1A1A2E] mb-3 leading-none"
+          >
+            {stat.value}
+          </p>
+          <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-[#6F6357]">
+            {stat.label}
+          </p>
+        </div>
+      ))}
     </div>
-  );
-};
+      </section>
+      <CoreValuesHimalaya />
+      <LeaderShipTeamHimalya />
 
-export default AboutContent;
+
+    </main>
+  );
+}
