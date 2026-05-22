@@ -120,8 +120,9 @@ export default function ContactSection({
           whatsapp_link: form.whatsapp_link || null,
         };
         await apiClient.patch('/api/v1/contact/contact-info/update/', payload);
-        setMessage('Saved successfully');
-        await fetchData();
+          setMessage('Saved successfully');
+          cachedContactForm = null;
+          await fetchData();
         setDirty(false);
         onDirtyChange?.(false);
       }catch(err){

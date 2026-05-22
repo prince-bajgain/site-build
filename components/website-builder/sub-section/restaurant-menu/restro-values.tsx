@@ -7,8 +7,6 @@ import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-
 import CategoryModal from "@/components/website-builder/modals/restro-modal/category-modal"
 import { MenuPanel } from "@/components/website-builder/builders/restro-builder/restro-menu"
 import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
-// controls moved to top properties header; no local import
-
 type ModalMode = "add" | "view" | "edit"
 
 interface Props {
@@ -50,14 +48,12 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
         // Veg/Non-veg filter
         if (vegFilter === "veg") {
             result = result.filter((item) => item.type === "veg")
-        } else if (vegFilter === "non-veg") {
-            result = result.filter((item) => item.type === "non-veg")
         }
 
-            // Category filter
-            if (activeCategory && activeCategory !== "All") {
-                result = result.filter((item) => getCategoryName(item.category) === activeCategory)
-            }
+        // Category filter
+        if (activeCategory && activeCategory !== "All") {
+            result = result.filter((item) => getCategoryName(item.category) === activeCategory)
+        }
 
         return result
     }, [items, searchQuery, vegFilter, activeCategory, categories])
@@ -69,8 +65,7 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
         return filtered.slice(start, start + itemsPerPage)
     }, [filtered, currentPage])
 
-    // useRestaurantMenuItems provides getCategoryName
-
+    
     const handleViewDetails = (id: number) => {
         const item = items.find((a) => a.id === id)
         if (item) {
@@ -87,12 +82,6 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
             setModalMode("edit")
             setModalOpen(true)
         }
-    }
-
-    const handleAddDish = () => {
-        setSelectedItem(null)
-        setModalMode("add")
-        setModalOpen(true)
     }
 
     const handleAddValue = async (newValues: { name: string; price: number; type: string; category: number }) => {
@@ -145,17 +134,17 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden border border-border bg-background">
-                                <MenuPanel 
-                                    rows={rows} 
-                                    categories={categories.map((c) => c.name)}
-                                    activeCategory={activeCategory}
-                                    onCategoryChange={(cat) => setActiveCategory(cat)}
-                                    vegFilter={vegFilter}
-                                    onVegFilterChange={(v) => setVegFilter(v)}
-                                    onViewDetails={(id) => handleViewDetails(parseInt(id))}
-                                    onEditDetails={(id) => handleEditDetails(parseInt(id))}
-                                    onToggleVisibility={handleToggleVisibility}
-                                />
+                            <MenuPanel 
+                                rows={rows} 
+                                categories={categories.map((c) => c.name)}
+                                activeCategory={activeCategory}
+                                onCategoryChange={(cat) => setActiveCategory(cat)}
+                                vegFilter={vegFilter}
+                                onVegFilterChange={(v) => setVegFilter(v)}
+                                onViewDetails={(id) => handleViewDetails(parseInt(id))}
+                                onEditDetails={(id) => handleEditDetails(parseInt(id))}
+                                onToggleVisibility={handleToggleVisibility}
+                            />
                 <div className="flex items-center justify-center py-3">
                     <Pagination
                         currentPage={currentPage}

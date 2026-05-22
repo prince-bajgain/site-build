@@ -43,6 +43,9 @@ export const API_ENDPOINTS = {
     GET_TERMS_CONDITIONS: `/api/v1/terms-and-conditions/terms-and-conditions/get/`,
     UPDATE_TERMS_CONDITIONS: `/api/v1/terms-and-conditions/terms-and-conditions/update/`,
   },
+  STAFF: {
+    STAFF_BASE: `/api/v1/staff/staff/`,
+  },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   }

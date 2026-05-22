@@ -58,7 +58,7 @@ export default function StaffTable({
                         </TableCell>
                         <TableCell className="px-6 py-4">
                             <Badge className="bg-primary-1 text-primary-6 hover:bg-primary-1 border-none px-3 py-1 rounded-md text-xs font-medium">
-                                Badge
+                                {member.role}
                             </Badge>
                         </TableCell>
                         <TableCell className="px-6 py-4">
