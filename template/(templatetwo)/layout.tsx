@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Navbar from "@/components/(public)/Layout/Navbar";
-import Footer from "@/components/(public)/Layout/Footer";
+import Navbar from "@/components/temp-two/Navbar";
+import Footer from "@/components/temp-two/Footer";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
