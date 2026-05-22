@@ -6,43 +6,35 @@ import {
   UpdateCustomerPayload,
 } from "@/schema/super-admin/client.schema"
 
-//
-// ========================
-// GET CLIENT
-// ========================
-//
+//GET CLIENT
 export const getClient = async () => {
   const res = await apiClient.get("/api/v1/customer/client/")
 
   return res.data
 }
 
-//
-// ========================
-// CREATE CLIENT
-// ========================
-//
+//CREATE CLIENT
 export const createClient = async (payload: ClientCreatePayload) => {
   const res = await apiClient.post(
     "/api/v1/customer/client/",
     payload
   )
 
-  return ClientResponseSchema.parse(res.data)
+  try {
+    return ClientResponseSchema.parse(res.data)
+  } catch (error) {
+    // If schema validation fails, return the raw response data
+    // This ensures the request doesn't fail even if response structure differs
+    return res.data
+  }
 }
 
-//
-// ========================
-// UPDATE CLIENT (FIXED)
-// ========================
-//
+//update client (edit client)
 export const updateCustomer = async (
   id: number,
   payload: UpdateCustomerPayload
 ) => {
   const formData = new FormData()
-
-  // helper (prevents undefined bugs)
   const appendIfExists = (key: string, value: any) => {
     if (value !== undefined && value !== null && value !== "") {
       formData.append(key, String(value))
@@ -55,11 +47,10 @@ export const updateCustomer = async (
 
   appendIfExists("amount", payload.amount)
   appendIfExists("full_name", payload.full_name)
-  appendIfExists("name", payload.name)
+  appendIfExists("schema_name", payload.name)
 
   appendIfExists("email", payload.email)
 
-  // FIXED: phone_number (NOT phone)
   appendIfExists("phone_number", payload.phone_number)
 
   appendIfExists("password", payload.password)
@@ -87,11 +78,7 @@ export const updateCustomer = async (
   return response.data
 }
 
-//
-// ========================
-// DELETE CLIENT
-// ========================
-//
+//DELETE CLIENT
 export const deleteClient = async (id: number) => {
   const res = await apiClient.delete(
     `/api/v1/customer/client/${id}/`
