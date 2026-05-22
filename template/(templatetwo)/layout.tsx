@@ -3,6 +3,7 @@
 import React from "react";
 import Navbar from "@/components/temp-two/Navbar";
 import Footer from "@/components/temp-two/Footer";
+import AboutSection from "@/template/(templatetwo)/temptwo-about/page";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,9 +12,10 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       <Navbar />
 
       {/* Page Content */}
-      <main className="flex-1 w-full">
+      {/* <main className="flex-1 w-full">
         {children}
-      </main>
+      </main> */}
+            <AboutSection />
 
       <Footer />
     </div>

@@ -1,5 +1,10 @@
+"use client";
+
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
+
+const inter = Inter({ subsets: ["latin"] });
 
 const navLinks = [
   { label: "About Us", href: "/about" },
@@ -50,16 +55,14 @@ export default function HimalayaFooter() {
             {/* Logo box */}
             <div className="inline-block border border-white/40 px-5 py-2.5 w-fit">
               <span
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-white text-lg font-light tracking-[0.35em] uppercase"
+                className={`${inter.className} text-white text-lg font-light tracking-[0.35em] uppercase`}
               >
                 Himalaya
               </span>
             </div>
 
             {/* Tagline */}
-            <p className="text-white/55 text-lg leading-relaxed max-w-85"
-             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            <p className={`${inter.className} text-white/55 text-[15px] leading-relaxed max-w-85`}>
               Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler.
             </p>
 
@@ -86,8 +89,7 @@ export default function HimalayaFooter() {
           {/* ─── Explore Links ─── */}
           <div className="flex flex-col flex-1 min-w-55 items-center text-center">
 
-            <h4 className="text-[12px] font-semibold tracking-[0.22em] uppercase text-white/50 mb-4"
-             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            <h4 className={`${inter.className} text-[12px] font-semibold tracking-[0.22em] uppercase text-white/50 mb-4`}>
               Explore
             </h4>
 
@@ -96,8 +98,7 @@ export default function HimalayaFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-white/75 text-[16px] hover:text-white transition-colors duration-200"
-                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className={`${inter.className} text-white/75 text-[15px] hover:text-white transition-colors duration-200`}
                   >
                     {link.label}
                   </Link>
@@ -109,8 +110,7 @@ export default function HimalayaFooter() {
           {/* ─── Contact ─── */}
           <div className="flex flex-col flex-1 min-w-65 items-center text-center">
 
-            <h4 className="text-[12px] font-semibold tracking-[0.22em] uppercase text-white/50 mb-4"
-             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            <h4 className={`${inter.className} text-[12px] font-semibold tracking-[0.22em] uppercase text-white/50 mb-4`}>
               Contact
             </h4>
 
@@ -118,7 +118,7 @@ export default function HimalayaFooter() {
 
               <div className="flex items-center gap-4">
                 <MapPin className="w-4 h-4 text-white/50 shrink-0" />
-                <span className="text-white/75 text-[16px]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                <span className={`${inter.className} text-white/75 text-[15px]`}>
                   Kathmandu, Nepal
                 </span>
               </div>
@@ -127,8 +127,7 @@ export default function HimalayaFooter() {
                 <Phone className="w-4 h-4 text-white/50 shrink-0" />
                 <a
                   href="tel:+97712345678"
-                  className="text-white/75 text-[16px] hover:text-white transition-colors"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className={`${inter.className} text-white/75 text-[15px] hover:text-white transition-colors`}
                 >
                   +977 1 234 5678
                 </a>
@@ -138,8 +137,7 @@ export default function HimalayaFooter() {
                 <Mail className="w-4 h-4 text-white/50 shrink-0" />
                 <a
                   href="mailto:himalaya@company.com"
-                  className="text-white/75 text-[16px] hover:text-white transition-colors"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className={`${inter.className} text-white/75 text-[15px]] hover:text-white transition-colors`}
                 >
                   himalaya@company.com
                 </a>

@@ -7,15 +7,19 @@ import { usePathname } from "next/navigation"
 import Container from "@/components/ui/container"
 import { useHeroHeader } from "@/hooks/public/hero_header"
 
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
+
 type NavLink = {
     name: string
     path: string
 }
 
 const Navbar = () => {
-  const { data: headerData } = useHeroHeader();
+    const { data: headerData } = useHeroHeader();
 
-  const header = headerData;
+    const header = headerData;
 
     const [menuOpen, setMenuOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
@@ -49,7 +53,7 @@ const Navbar = () => {
 
             {/* NAVBAR */}
             <nav
-                className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
+                className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300
         ${scrolled ? "bg-[#D4CDC6]/95 backdrop-blur-md shadow-md" : "bg-[#D4CDC6]"}`}
             >
                 <Container extraClasses="flex items-center justify-between h-14 md:h-18">
@@ -75,7 +79,8 @@ const Navbar = () => {
                                 className={`transition-colors font-[12px] text-[16px] ${pathname === link.path
                                     ? "text-[#6F6357]/90"
                                     : "text-[#6F6357] hover:text-[#6F6357]/90 "
-                                    }`}
+                                    }`
+                                }
                             >
                                 {link.name}
                             </Link>
@@ -85,7 +90,7 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] ">
+                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] `}>
                                 BOOK NOW
                             </button>
                         </Link>

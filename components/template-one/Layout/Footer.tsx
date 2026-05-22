@@ -62,7 +62,7 @@ const Footer = () => {
             alt="Hotel Logo"
             width={100}
             height={100}
-            className="w-24 max-w-[120px] object-contain"
+            className="w-24 max-w-30 object-contain"
             priority
           />
 
