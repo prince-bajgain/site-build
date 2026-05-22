@@ -22,10 +22,21 @@ export default function DateRangePage({ value = "today", onChange }: DateRangePa
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="today">Today</SelectItem>
-                <SelectItem value="week">This Week</SelectItem>
-                <SelectItem value="month">This Month</SelectItem>
-                <SelectItem value="year">This Year</SelectItem>
+                <SelectItem value="today" className="cursor-pointer">
+                    Today
+                </SelectItem>
+
+                <SelectItem value="week" className="cursor-pointer">
+                    This Week
+                </SelectItem>
+
+                <SelectItem value="month" className="cursor-pointer">
+                    This Month
+                </SelectItem>
+
+                <SelectItem value="year" className="cursor-pointer">
+                    This Year
+                </SelectItem>
             </SelectContent>
         </Select>
     )
