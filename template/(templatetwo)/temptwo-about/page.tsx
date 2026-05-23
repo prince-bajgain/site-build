@@ -31,7 +31,7 @@ export default function AboutUsPage() {
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className={`${inter.className} text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
+            className={`text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
           >
             About Us
           </h1>
