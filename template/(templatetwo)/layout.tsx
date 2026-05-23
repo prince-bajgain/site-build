@@ -5,6 +5,7 @@ import Navbar from "@/components/temp-two/Navbar";
 import Footer from "@/components/temp-two/Footer";
 import AboutSection from "@/template/(templatetwo)/temptwo-about/page";
 import RoomsSuites from "./temptwo-rooms/page";
+import Restaurant from "./temptwo-resturant/page";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       </main> */}
       <AboutSection />
       <RoomsSuites />
+      <Restaurant/>
 
       <Footer />
     </div>
