@@ -15,7 +15,7 @@ const stats = [
 
 export default function AboutUsPage() {
   return (
-    <main className="bg-neutral-1 min-h-screen">
+    <main className="bg-himalyan-2 min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -31,7 +31,7 @@ export default function AboutUsPage() {
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className={`text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
+            className={`text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide`}
           >
             About Us
           </h1>

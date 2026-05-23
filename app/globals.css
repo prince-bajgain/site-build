@@ -13,6 +13,7 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  --font-playfair: var(--font-playfair);
   --font-gill-sans: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --color-primary-1: var(--primary-1);
   --color-primary-2: var(--primary-2);
@@ -129,7 +130,6 @@
 
 :root {
   --font-sans: Arial, Helvetica, sans-serif;
-  --font-playfair: Georgia, serif;
   --font-cormorant: "Times New Roman", serif;
 
   --primary-1: #EDE8EE;

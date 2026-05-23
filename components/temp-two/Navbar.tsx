@@ -49,7 +49,7 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="h-14 md:h-18" />
+            <div className="h-14 md:h-18 max-w-7xl mx-auto " />
 
             {/* NAVBAR */}
             <nav
@@ -90,7 +90,7 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] `}>
+                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 ml-2 text-sm font-light text-[15px] `}>
                                 BOOK NOW
                             </button>
                         </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { ReactNode } from "react";
 import ClientBody from "./clientBody";
@@ -10,7 +10,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { AppToaster } from "@/components/common/toaster";
 import QueryProvider from "@/components/common/QueryProvider";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="icon" href="/favicon.ico" />
       </head>
 
-      <body suppressHydrationWarning className={`${inter.className} antialiased font-sans`}>
+      <body suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${inter.className} antialiased font-sans`}>
         <Provider store={store}>
           {/* <PersistGate loading={null} persistor={persistor}> */}
           <QueryProvider>

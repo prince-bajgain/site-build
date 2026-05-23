@@ -4,6 +4,7 @@ import React from "react";
 import Navbar from "@/components/temp-two/Navbar";
 import Footer from "@/components/temp-two/Footer";
 import AboutSection from "@/template/(templatetwo)/temptwo-about/page";
+import RoomsSuites from "./temptwo-rooms/page";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,7 +16,8 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       {/* <main className="flex-1 w-full">
         {children}
       </main> */}
-            <AboutSection />
+      <AboutSection />
+      <RoomsSuites />
 
       <Footer />
     </div>
