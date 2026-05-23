@@ -178,7 +178,7 @@ export const useGoogleLogin = () => {
         }
 
         if (hash && !hash.includes("id_token=")) {
-          console.log(
+          console.error(
             "useGoogleLogin: Hash found but no id_token parameter detected",
           );
         }

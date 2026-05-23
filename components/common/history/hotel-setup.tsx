@@ -67,7 +67,7 @@ export default function HotelSetupPage() {
     setIsLoading(true);
     try {     
       await new Promise((resolve) => setTimeout(resolve, 1000));  
-      console.log('Hotel info saved:', formData);
+      // console.log('Hotel info saved:', formData);
       router.push('/dashboard');
     } catch (error) {
       console.error('Error saving hotel info:', error);
