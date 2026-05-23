@@ -15,7 +15,7 @@ const stats = [
 
 export default function AboutUsPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-neutral-1 min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -28,10 +28,10 @@ export default function AboutUsPage() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 flex items-end px-8 lg:px-16 pb-10">
+        <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className={` ${inter.className}  text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
+            className={`${inter.className} text-neutral-1 text-4xl md:text-7xl font-semibold tracking-wide`}
           >
             About Us
           </h1>
@@ -44,26 +44,26 @@ export default function AboutUsPage() {
 
           <div>
             {/* Label */}
-            <p className="text-[13px] px-3 font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3">
+            <p className="text-[13px] px-3 font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3 ml-2">
               About Us
             </p>
 
             {/* Heading */}
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight"
+              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight ml-2"
             >
               Our Story
             </h2>
 
             {/* Body */}
-            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl">
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl`}>
+            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl ml-2">
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl ml-2`}>
                 Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
                 sophistication since 1892. Our grand architecture, impeccable service, and attention
                 to every detail create an unforgettable experience.
               </p>
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl`}>
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl ml-2`}>
                 From our Michelin-starred restaurant to our world-class spa, every moment at The
                 Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
                 and discerning travelers from around the globe.
@@ -71,7 +71,7 @@ export default function AboutUsPage() {
             </div>
 
             {/* Interior Image */}
-            <div className="relative w-full overflow-hidden " style={{ height: "420px" }}>
+            <div className="relative w-full overflow-hidden ml-2 " style={{ height: "420px" }}>
               <Image
                 src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"
                 alt="Hotel Interior"
@@ -85,24 +85,24 @@ export default function AboutUsPage() {
 
         </div>
 
-          <div className="border mt-10 border-neutral-200 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-neutral-200">
-      {stats.map((stat) => (
-        <div
-          key={stat.label}
-          className="flex flex-col items-center justify-center py-10 px-6 text-center"
-        >
-          <p
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#1A1A2E] mb-3 leading-none"
-          >
-            {stat.value}
-          </p>
-          <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-[#6F6357]">
-            {stat.label}
-          </p>
+        <div className="border mt-10 border-neutral-200 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-neutral-200">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center justify-center py-10 px-6 text-center"
+            >
+              <p
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-4xl md:text-5xl font-light text-[#1A1A2E] mb-3 leading-none"
+              >
+                {stat.value}
+              </p>
+              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-[#6F6357]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
       </section>
       <CoreValuesHimalaya />
       <LeaderShipTeamHimalya />

@@ -27,19 +27,19 @@ export default function CoreValuesHimalaya() {
 
                 {/* Header */}
                 <div className="mb-10">
-                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-[#594F46] mb-4`}>
+                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-[#594F46] mb-4 ml-2`}>
                         What We Believe
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight"
+                        className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight ml-2"
                     >
                         Our Core Values
                     </h2>
                 </div>
 
                 {/* Cards Grid */}
-                <div className="grid grid-cols-1 bg-[#F5F3F2] md:grid-cols-3 border border-neutral-300">
+                <div className="grid grid-cols-1 bg-[#F5F3F2] md:grid-cols-3 border border-neutral-300 ml-2">
                     {values.map((value, index) => (
                         <div
                             key={value.title}
