@@ -31,19 +31,19 @@ export default function LeadershipTeamSection() {
 
                 {/* Header */}
                 <div className="mb-10">
-                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-[#594F46] mb-4 ml-2`}>
+                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-[#594F46] mb-4 `}>
                         What We Believe
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight ml-2 "
+                        className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight  "
                     >
                         Our Core Values
                     </h2>
                 </div>
 
                 {/* Team Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ml-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
                     {team.map((member) => (
                         <div key={member.id} className="flex flex-col group cursor-pointer">
 

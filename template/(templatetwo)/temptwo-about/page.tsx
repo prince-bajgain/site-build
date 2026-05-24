@@ -28,10 +28,11 @@ export default function AboutUsPage() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/45" />
+
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className={`text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide`}
+            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             About Us
           </h1>
@@ -44,26 +45,26 @@ export default function AboutUsPage() {
 
           <div>
             {/* Label */}
-            <p className="text-[13px] px-3 font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3 ml-2">
+            <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3 ">
               About Us
             </p>
 
             {/* Heading */}
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight ml-2"
+              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight "
             >
               Our Story
             </h2>
 
             {/* Body */}
-            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl ml-2">
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl ml-2`}>
+            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl ">
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
                 Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
                 sophistication since 1892. Our grand architecture, impeccable service, and attention
                 to every detail create an unforgettable experience.
               </p>
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl ml-2`}>
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
                 From our Michelin-starred restaurant to our world-class spa, every moment at The
                 Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
                 and discerning travelers from around the globe.
@@ -71,7 +72,7 @@ export default function AboutUsPage() {
             </div>
 
             {/* Interior Image */}
-            <div className="relative w-full overflow-hidden ml-2 " style={{ height: "420px" }}>
+            <div className="relative w-full overflow-hidden  " style={{ height: "420px" }}>
               <Image
                 src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"
                 alt="Hotel Interior"
