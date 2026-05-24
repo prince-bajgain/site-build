@@ -8,6 +8,7 @@ import RoomsSuites from "./temptwo-rooms/page";
 import Restaurant from "./temptwo-resturant/page";
 import Facility from "./temptwo-facilities/page";
 import Gallery from "./temptwo-gallery/page";
+import Contact from "./temptwo-contact/page";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,6 +25,7 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       <Restaurant/>
       <Facility />
       <Gallery />
+      <Contact />
 
       <Footer />
     </div>
