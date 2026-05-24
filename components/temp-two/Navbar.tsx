@@ -56,7 +56,7 @@ const Navbar = () => {
                 className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300
         ${scrolled ? "bg-[#D4CDC6]/95 backdrop-blur-md shadow-md" : "bg-[#D4CDC6]"}`}
             >
-                <Container extraClasses="flex items-center justify-between h-14 md:h-18">
+                <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto ">
 
                     {/* LOGO */}
                     <Link href="/" className="flex items-center">
@@ -103,7 +103,7 @@ const Navbar = () => {
                     >
                         ☰
                     </button>
-                </Container>
+                </div>
             </nav>
 
             {/* OVERLAY */}
