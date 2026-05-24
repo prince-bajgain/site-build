@@ -1,6 +1,6 @@
 "use client"
 
-import { roomBookingRows } from "@/lib/client/dashboard.data"
+import { useDashboardRoomBookings } from "@/hooks/client/dashboard/useDashboardRoomBookings"
 import { useDashboardKpi } from "@/hooks/client/dashboard/useDashboardKpi"
 
 import { BookingTopBar } from "./booking-top-bar"
@@ -10,6 +10,7 @@ import { KpiStatCards } from "../dashboard/kpi-stat-cards"
 
 export function ClientBookingPageContent() {
   const { metrics, isLoading } = useDashboardKpi()
+  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings()
 
   return (
     <section className="space-y-4">
@@ -17,7 +18,7 @@ export function ClientBookingPageContent() {
       <KpiStatCards metrics={metrics} isLoading={isLoading} />
 
       <QuickActionsPanel />
-      <RoomBookingsPanel rows={roomBookingRows} />
+      <RoomBookingsPanel rows={rows} isLoading={isBookingsLoading} />
     </section>
   )
 }

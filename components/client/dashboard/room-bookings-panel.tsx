@@ -31,9 +31,34 @@ import { RoomBookingsFilterPanel } from "./table/filter-panel"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
+  isLoading?: boolean
 }
 
-export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
+  if (isLoading) {
+    return (
+      <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
+        <CardHeader className="border-b border-border/40 py-3">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-center gap-2">
+              <CardTitle className="text-xl font-semibold text-foreground">Room Bookings</CardTitle>
+              <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
+                Loading...
+              </Badge>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
+          <div className="space-y-2 p-4">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-10 bg-neutral-3 rounded animate-pulse" />
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
   const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
