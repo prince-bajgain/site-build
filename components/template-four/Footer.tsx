@@ -5,12 +5,12 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 const exploreLinks = [
-  { label: "About Us", href: "/tempfour-about" },
-  { label: "Rooms & Suites", href: "/tempfour-rooms" },
-  { label: "Restaurant & Menu", href: "/tempfour-restaurant" },
-  { label: "Facilities", href: "/tempfour-facilities" },
-  { label: "Gallery", href: "/tempfour-gallery" },
-  { label: "Contact Us", href: "/tempfour-contact" },
+  { label: "About Us", href: "/aboutus" },
+  { label: "Rooms & Suites", href: "/hotelrooms" },
+  { label: "Restaurant & Menu", href: "/menu" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const legalLinks = [

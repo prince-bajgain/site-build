@@ -160,7 +160,7 @@ export default function RoomDetail() {
             Room not found
           </h1>
           <Link
-            href="/tempfour-room"
+            href="/hotelrooms"
             className="text-[#D4680A] underline underline-offset-4 hover:text-[#b85a08] transition-colors"
           >
             ← Back to Rooms
@@ -292,7 +292,7 @@ export default function RoomDetail() {
                   className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
                   asChild
                 >
-                  <Link href="/tempfour-room">Book Now</Link>
+                  <Link href="/contact">Book Now</Link>
                 </Button>
 
                 {/* Contact Us */}
@@ -301,7 +301,7 @@ export default function RoomDetail() {
                   className="w-full border-[#D4680A]/40 text-[#D4680A] hover:bg-[#D4680A]/10 hover:text-[#D4680A] py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
                   asChild
                 >
-                  <Link href="/tempfour-contact">Contact Us</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </div>
             </div>

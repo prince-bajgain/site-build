@@ -23,9 +23,9 @@ const Navbar = () => {
   const pathname = usePathname();
 
   const links: NavLink[] = [
-    { name: "About Us", path: "/about" },
-    { name: "Rooms & Suites", path: "/room" },
-    { name: "Restaurant & Menu", path: "/restaurant" },
+    { name: "About Us", path: "/aboutus" },
+    { name: "Rooms & Suites", path: "/hotelrooms" },
+    { name: "Restaurant & Menu", path: "/menu" },
     { name: "Facilities", path: "/facilities" },
     { name: "Gallery", path: "/gallery" },
     { name: "Contact", path: "/contact" },

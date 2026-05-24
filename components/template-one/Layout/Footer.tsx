@@ -16,8 +16,8 @@ const Footer = () => {
   const contactInfo = contactInfoData?.data;
 
   const navLinks = [
-    { label: "About Us", href: "/about" },
-    { label: "Rooms & Suites", href: "/rooms" },
+    { label: "About Us", href: "/aboutus" },
+    { label: "Rooms & Suites", href: "/hotelrooms" },
     { label: "Restaurant & Menu", href: "/menu" },
     { label: "Facilities", href: "/facilities" },
     { label: "Gallery", href: "/gallery" },
