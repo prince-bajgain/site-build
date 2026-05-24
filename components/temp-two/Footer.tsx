@@ -45,7 +45,7 @@ export default function HimalayaFooter() {
   return (
     <footer className="bg-[#3D3028]">
       {/* ─── Main Content ─── */}
-      <div className="max-w-7xl mx-auto py-16 px-4">
+      <div className="max-w-7xl mx-auto py-16 ">
 
         {/* Changed Grid → Flex */}
         <div className="flex flex-col sm:flex-row flex-wrap justify-between items-start gap-12 lg:gap-8">
