@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
 
 const facilities = [
   {
@@ -78,7 +81,7 @@ function FacilityCard({
           {facility.title}
         </h3>
 
-        <p className="text-[12px] md:text-[16px] text-[#6F6357] leading-[1.85]">
+        <p className={` ${inter.className}text-[12px] md:text-[16px] text-[#6F6357] leading-[1.85]`}>
           {facility.description}
         </p>
       </div>
