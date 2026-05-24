@@ -82,7 +82,7 @@ export default function Gallery() {
             </section>
 
             {/* FILTER BUTTONS */}
-            <div className="max-w-7xl mx-auto py-16 ">
+            <div className="max-w-7xl mx-auto py-12 ">
                 <div className="flex flex-wrap gap-3">
                     {categories.map((cat) => (
                         <button
