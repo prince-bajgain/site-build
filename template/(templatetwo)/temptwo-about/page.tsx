@@ -13,43 +13,49 @@ const AboutContent = () => {
   const aboutStats = useMemo(() => {
     return [
       {
-        number: "50", // exact number
+        number: aboutUs?.team_member_counts ?? 0,
         label: "Team Members",
         suffix: "+",
       },
       {
-        number: "2015", // exact year
+        number: aboutUs?.year_of_establishment ?? 0,
         label: "Years of Establishment",
         suffix: "",
       },
       {
-        number: "1200",
+        number: aboutUs?.happy_guests_count ?? 0,
         label: "Happy Guests",
         suffix: "+",
       },
       {
-        number: "15",
+        number: aboutUs?.awards_count ?? 0,
         label: "Awards & Recognition",
         suffix: "+",
       },
     ];
-  }, []);
+  }, [aboutUs]);
+
+  const bannerImage = aboutUs?.banner_img || "/public/about-banner.png";
+  const sectionImage = aboutUs?.section_img || bannerImage;
+  const sectionTitle = aboutUs?.banner_title || "";
+  const storyText =
+    aboutUs?.title1 ||
+    "";
+  const storyTextTwo =
+    aboutUs?.title2 || "";
+  const storyHtml = `${storyText}${storyTextTwo ? `<br /><br />${storyTextTwo}` : ""}`;
 
   return (
     <div>
       {/* Hero Banner */}
-      <PageBanner
-        image="/public/about-banner.png"
-        title={aboutUs?.banner_title || "About Us"}
-        name={""}
-      />
+      <PageBanner image={bannerImage} title={sectionTitle} name={sectionTitle} />
 
       <section className="bg-white mb-6">
         <Container>
           {/* Heading */}
           <div className="text-start mt-10">
             <HeadingStyle
-              title={aboutUs?.banner_title || "About Us"}
+              title={sectionTitle}
               style="text-lg text-red-700 text-start mb-3"
             />
           </div>
@@ -62,30 +68,22 @@ const AboutContent = () => {
                 className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-red-300 after:mt-2"
                 style={{ fontFamily: "var(--font-cormorant)" }}
               >
-                {aboutUs?.banner_title || "Our Story"}
+                {sectionTitle}
               </h3>
 
-              <p className="text-red-800 leading-relaxed mt-3">
-                {aboutUs?.title1 ||
-                  "Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience."}
-                {aboutUs?.title2 ? (
-                  <>
-                    <br />
-                    <br />
-                    {aboutUs.title2}
-                  </>
-                ) : null}
-              </p>
+              <div
+                className="text-red-800 leading-relaxed mt-3 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:text-primary-12 [&_h2]:mb-3 [&_h2_i]:italic [&_h2_i]:text-red-700"
+                dangerouslySetInnerHTML={{ __html: storyHtml }}
+              />
             </div>
             {/* Image Section */}
-            <div className=" ">
+            <div className="shrink-0">
               <Image
-                src="/public/about-banner.png"
+                src={sectionImage}
                 alt="about-image"
-                // fill
-                width={300}
-                height={500}
-                className="h-44 md:h-54 lg:h-66 w-44 md:w-96 lg:w-96"
+                width={520}
+                height={420}
+                className="h-44 md:h-64 lg:h-72 w-44 md:w-96 lg:w-130 object-cover"
                 priority
               />
             </div>
