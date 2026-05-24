@@ -5,9 +5,10 @@ import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
+import { Inter } from "next/font/google";
 
-// your hooks
-// import { useGetContactInfo, useCreateContactMessage } from "...";
+const inter = Inter({ subsets: ["latin"] })
+
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -186,7 +187,7 @@ const Contact = () => {
                 <div className="flex flex-col md:flex-row gap-4">
 
                   <div className="flex-1 flex flex-col gap-1">
-                    <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-[#594F46] mb-3">
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-[#5f554a] mb-3`}>
                       Full Name
                     </label>
 
@@ -195,12 +196,12 @@ const Contact = () => {
                       name="fullName"
                       value={formData.fullName}
                       onChange={handleChange}
-                      className="bg-transparent border-b border-[#594F46] text-[#594F46] text-sm py-2 outline-none"
+                      className="bg-transparent border-0 border-b border-[#463F37] focus:border-[#463F37] text-[#463F37] text-sm py-2 outline-none transition-all duration-300"
                     />
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1">
-                    <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-[#594F46] mb-3">
+                     <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-[#5f554a] mb-3`}>
                       Email Address
                     </label>
 
@@ -209,7 +210,7 @@ const Contact = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className="bg-transparent border-b border-[#594F46] text-[#594F46] text-sm py-2 outline-none"
+                      className="bg-transparent border-0 border-b border-[#463F37] focus:border-[#463F37] text-[#463F37] text-sm py-2 outline-none transition-all duration-300"
                     />
                   </div>
 
@@ -217,7 +218,7 @@ const Contact = () => {
 
                 {/* Message */}
                 <div className="flex flex-col gap-1">
-                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-[#594F46] mb-3">
+                   <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-[#5f554a] mb-3`}>
                     Your Message
                   </label>
 
@@ -226,7 +227,7 @@ const Contact = () => {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="bg-transparent border-b border-[#594F46] text-[#594F46] text-sm py-2 outline-none resize-none"
+                    className="bg-transparent border-0 border-b border-[#463F37] focus:border-[#463F37] text-[#463F37] text-sm py-2 outline-none transition-all duration-300"
                   />
                 </div>
 
@@ -234,7 +235,7 @@ const Contact = () => {
                 <Button
                   onClick={handleSubmit}
                   disabled={contactMutation.isPending}
-                  className="w-full rounded-none bg-[#463F37] hover:bg-[#5f554a] text-[#FDFDFD] text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
+                  className="w-full rounded-none bg-[#463F37] hover:bg-[#5f554a] text-[#FDFDFD] text-[11px] font-medium tracking-[0.22em] uppercase py-6 cursor-pointer"
                 >
                   {contactMutation.isPending
                     ? "Sending..."
