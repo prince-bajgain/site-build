@@ -125,7 +125,7 @@ const Contact = () => {
                   Get in Touch
                 </h2>
 
-                <p className="text-[#463F37]/60 text-sm leading-relaxed mb-10 max-w-sm">
+                <p className={` ${inter.className} text-[#463F37]/60 text-sm leading-relaxed mb-10 max-w-sm`}>
                   Whether you have a question about our suites or wish to
                   make a special request, our concierge team is at your
                   service.
@@ -143,7 +143,7 @@ const Contact = () => {
                       {item.icon}
                     </span>
 
-                    <span className="text-[#463F37] text-sm leading-relaxed mt-1">
+                    <span className={` ${inter.className} text-[#463F37] text-sm leading-relaxed mt-1`}>
                       {item.text}
                     </span>
                   </li>
@@ -235,6 +235,7 @@ const Contact = () => {
                 <Button
                   onClick={handleSubmit}
                   disabled={contactMutation.isPending}
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   className="w-full rounded-none bg-[#463F37] hover:bg-[#5f554a] text-[#FDFDFD] text-[11px] font-medium tracking-[0.22em] uppercase py-6 cursor-pointer"
                 >
                   {contactMutation.isPending
