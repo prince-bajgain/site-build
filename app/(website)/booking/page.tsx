@@ -3,7 +3,7 @@ import TemplateOneBookingPage from "@/template/(templateone)/tempone-booking/pag
 // import TemplateTwoBookingPage from "@/template/(templatetwo)/temptwo-booking/page";
 // import TemplateFourBookingPage from "@/template/(templatefour)/tempfour-booking/page";
 // import TemplateFiveBookingPage from "@/template/(templatefour)/templatefive-booking/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

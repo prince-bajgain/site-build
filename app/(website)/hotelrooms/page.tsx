@@ -3,7 +3,7 @@ import TemplateFourRoomsPage from "@/template/(templatefour)/suites/page";
 import TempNineRoomsPage from "@/template/(templateNine)/retreats/page";
 // import TempOneRoomsPage from "@/template/(templateone)/tempone-rooms/page";
 // import TemplateTwoRoomsPage from "@/template/(templatetwo)/temptwo-rooms/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function RoomsPage() {
   const { currentOrganization } = await getPublicTemplateContext();

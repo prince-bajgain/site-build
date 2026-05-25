@@ -3,7 +3,7 @@ import TemplateFourAboutPage from "@/template/(templatefour)/our-story/page";
 import TemplateOneAboutPage from "@/template/(templateone)/tempone-about/page";
 import TemplateTwoAboutPage from "@/template/(templatetwo)/temptwo-about/page";
 import TemplateNineAboutPage from "@/template/(templateNine)/heritage/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function AboutUsPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();

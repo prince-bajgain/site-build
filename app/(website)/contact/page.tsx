@@ -3,7 +3,7 @@ import TemplateOneContactPage from "@/template/(templateone)/tempone-contact/pag
 import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
 // import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function ContactPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();

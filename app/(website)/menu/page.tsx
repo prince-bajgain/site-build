@@ -1,6 +1,6 @@
 import TemplateFiveMenuPage from "@/template/(templatefive)/restaurantandmenu/page";
 import TemplateFourMenuPage from "@/template/(templatefour)/dining/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

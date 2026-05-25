@@ -2,8 +2,8 @@ import TemplateFourHomePage from "@/template/(templatefour)/landing/page";
 import TemplateOneHomePage from "@/template/(templateone)/templateone-home/page";
 // import TemplateTwoHomePage from "@/template/(templatetwo)/temptwo-home/page";
 // import TemplateNineHomePage from "@/template/(templateNine)/"
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
 import TempFiveHomePage from "@/template/(templatefive)/home/page";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function LandingPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();

@@ -3,7 +3,7 @@ import TemplateFourFacilitiesPage from "@/template/(templatefour)/amenities/page
 // import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/facilities/page";
 // import TemplateOneFacilitiesPage from "@/template/(templateone)/facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
-import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function FacilitiesRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
