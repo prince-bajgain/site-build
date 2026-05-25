@@ -1,7 +1,7 @@
-// import TemplateFiveTermsPage from "@/template/(templatefive)/privacyandpolicy/page";
+import TemplateFiveTermsPage from "@/template/(templatefive)/privacy/page";
 import TemplateFourPrivacyPage from "@/template/(templatefour)/privacy/page";
 import TemplateNinePrivacyPage from "@/template/(templateNine)/confidential/page";
-// import TemplateTwoTermsPage from "@/template/(templatetwo)/privacypolicy/page";
+import TemplateTwoPrivacyPage from "@/template/(templatetwo)/temptwo-privacy/page";
 import TemplateOnePrivacyPage from "@/template/(templateone)/tempone-privacy/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
@@ -12,7 +12,7 @@ export default async function PrivacyPolicyRoutePage() {
     currentOrganization.uniqueIdentifier === "template-5" ||
     currentOrganization.templateId === 32
   ) {
-    // return <TemplateFiveTermsPage />;
+    return <TemplateFiveTermsPage />;
   }
 
   if (
@@ -33,7 +33,7 @@ export default async function PrivacyPolicyRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoPrivacyPage />;
+    return <TemplateTwoPrivacyPage />;
   }
 
     if (

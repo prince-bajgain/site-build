@@ -1,7 +1,7 @@
-// import TemplateFiveTermsPage from "@/template/(templatefive)/termsandconditions/page";
+import TemplateFiveTermsPage from "@/template/(templatefive)/terms&conditions/page";
 import TemplateFourTermsPage from "@/template/(templatefour)/terms/page";
 import TemplateNineTermsPage from "@/template/(templateNine)/our-promise/page";
-// import TemplateTwoTermsPage from "@/template/(templatetwo)/terms/page";
+import TemplateTwoTermsPage from "@/template/(templatetwo)/temptwo-terms/page";
 import TemplateOneTermsPage from "@/template/(templateone)/tempone-terms&conditions/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
@@ -12,7 +12,7 @@ export default async function TermsRoutePage() {
     currentOrganization.uniqueIdentifier === "template-5" ||
     currentOrganization.templateId === 32
   ) {
-    // return <TemplateFiveTermsPage />;
+    return <TemplateFiveTermsPage />;
   }
 
   if (
@@ -33,7 +33,7 @@ export default async function TermsRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoTermsPage />;
+    return <TemplateTwoTermsPage />;
   }
 
     if (
