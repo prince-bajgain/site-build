@@ -104,17 +104,17 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<number, TemplateLayoutComponent> = {
 };
 
 const TEMPLATE_ABOUT_IDENTIFIER_MAP: Record<string, TemplatePageComponent> = {
-  "template-5": TempFiveAbout,
+  "template-5": TempFiveHome,
   "template-4": TempFourHome,
-  "template-1": TempOneAbout,
-  "template-2": TempTwoAbout,
+  "template-1": TempOneHome,
+  "template-2": TempTwoHome,
   "template-9": TempNineHome,
 };
 
 const TEMPLATE_ABOUT_ID_MAP: Record<number, TemplatePageComponent> = {
-  35: TempOneAbout,
-  33: TempTwoAbout,
-  32: TempFiveAbout,
+  35: TempOneHome,
+  33: TempTwoHome,
+  32: TempFiveHome,
   31: TempFourHome,
   22: TempNineHome,
 };
@@ -140,7 +140,7 @@ export const getPublicTemplateContext = async () => {
   };
 
   let TemplateLayout: TemplateLayoutComponent = TemplateOneLayout;
-  let TemplateAboutPage: TemplatePageComponent = TempOneAbout;
+  let TemplateHomePage: TemplatePageComponent = TempOneHHome;
 
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -163,24 +163,24 @@ export const getPublicTemplateContext = async () => {
       ) {
         TemplateLayout =
           TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier];
-        TemplateAboutPage =
+        TemplateHomePage =
           TEMPLATE_ABOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier];
       } else if (
         currentOrganization.templateId &&
         currentOrganization.templateId in TEMPLATE_LAYOUT_ID_MAP
       ) {
         TemplateLayout = TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId];
-        TemplateAboutPage = TEMPLATE_ABOUT_ID_MAP[currentOrganization.templateId];
+        TemplateHomePage = TEMPLATE_ABOUT_ID_MAP[currentOrganization.templateId];
       }
     }
   } catch {
     TemplateLayout = TemplateOneLayout;
-    TemplateAboutPage = TempOneAbout;
+    TemplateHomePage = TempOneHome;
   }
 
   return {
     currentOrganization,
     TemplateLayout,
-    TemplateAboutPage,
+    TemplateHomePage,
   };
 };
