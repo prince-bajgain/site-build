@@ -9,6 +9,7 @@ import Restaurant from "./temptwo-resturant/page";
 import Facility from "./temptwo-facilities/page";
 import Gallery from "./temptwo-gallery/page";
 import Contact from "./temptwo-contact/page";
+import BookingPage from "./temptwo-booking/page";
 
 export default function TemplateTwoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -26,6 +27,7 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       <Facility />
       <Gallery />
       <Contact />
+      <BookingPage />
 
       <Footer />
     </div>
