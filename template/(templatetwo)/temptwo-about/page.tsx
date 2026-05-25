@@ -1,125 +1,114 @@
-"use client";
-
-import { useMemo } from "react";
 import Image from "next/image";
-import Container from "@/components/ui/container";
-import PageBanner from "@/components/(public)/PageBanner";
-import HeadingStyle from "@/components/(public)/Layout/headingStyle";
-import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { Inter } from "next/font/google";
+import CoreValuesHimalaya from "./core_value/page";
+import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
 
-const AboutContent = () => {
-  const { aboutUs } = useTemplateAbout();
+const inter = Inter({ subsets: ["latin"] })
 
-  const aboutStats = useMemo(() => {
-    return [
-      {
-        number: aboutUs?.team_member_counts ?? 0,
-        label: "Team Members",
-        suffix: "+",
-      },
-      {
-        number: aboutUs?.year_of_establishment ?? 0,
-        label: "Years of Establishment",
-        suffix: "",
-      },
-      {
-        number: aboutUs?.happy_guests_count ?? 0,
-        label: "Happy Guests",
-        suffix: "+",
-      },
-      {
-        number: aboutUs?.awards_count ?? 0,
-        label: "Awards & Recognition",
-        suffix: "+",
-      },
-    ];
-  }, [aboutUs]);
+const stats = [
+  { value: "20+", label: "Team Members" },
+  { value: "2026", label: "Years of Establishment" },
+  { value: "400+", label: "Happy Guests" },
+  { value: "50+", label: "Awards & Recognition" },
+];
 
-  const bannerImage = aboutUs?.banner_img || "/public/about-banner.png";
-  const sectionImage = aboutUs?.section_img || bannerImage;
-  const sectionTitle = aboutUs?.banner_title || "";
-  const storyText =
-    aboutUs?.title1 ||
-    "";
-  const storyTextTwo =
-    aboutUs?.title2 || "";
-  const storyHtml = `${storyText}${storyTextTwo ? `<br /><br />${storyTextTwo}` : ""}`;
 
+export default function AboutUsPage() {
   return (
-    <div>
-      {/* Hero Banner */}
-      <PageBanner image={bannerImage} title={sectionTitle} name={sectionTitle} />
+    <main className="bg-himalyan-2 min-h-screen">
 
-      <section className="bg-white mb-6">
-        <Container>
-          {/* Heading */}
-          <div className="text-start mt-10">
-            <HeadingStyle
-              title={sectionTitle}
-              style="text-lg text-red-700 text-start mb-3"
-            />
-          </div>
+      {/* ─── Hero Banner ─── */}
+      <section className="relative w-full h-80 md:h-125 overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          alt="About Us — Hotel"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/45" />
 
-          {/* Content */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-20">
-            {/* Text Section */}
-            <div className="flex-1">
-              <h3
-                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-red-300 after:mt-2"
-                style={{ fontFamily: "var(--font-cormorant)" }}
-              >
-                {sectionTitle}
-              </h3>
+        <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
+          <h1
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+          >
+            About Us
+          </h1>
+        </div>
+      </section>
 
-              <div
-                className="text-red-800 leading-relaxed mt-3 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:text-primary-12 [&_h2]:mb-3 [&_h2_i]:italic [&_h2_i]:text-red-700"
-                dangerouslySetInnerHTML={{ __html: storyHtml }}
-              />
+      {/* ─── Main Content ─── */}
+      <section className="max-w-7xl mx-auto  py-16">
+        <div className="grid grid-cols-1 gap-10">
+
+          <div>
+            {/* Label */}
+            <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3 ">
+              About Us
+            </p>
+
+            {/* Heading */}
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight "
+            >
+              Our Story
+            </h2>
+
+            {/* Body */}
+            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl ">
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
+                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
+                sophistication since 1892. Our grand architecture, impeccable service, and attention
+                to every detail create an unforgettable experience.
+              </p>
+              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
+                From our Michelin-starred restaurant to our world-class spa, every moment at The
+                Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
+                and discerning travelers from around the globe.
+              </p>
             </div>
-            {/* Image Section */}
-            <div className="shrink-0">
+
+            {/* Interior Image */}
+            <div className="relative w-full overflow-hidden  " style={{ height: "420px" }}>
               <Image
-                src={sectionImage}
-                alt="about-image"
-                width={520}
-                height={420}
-                className="h-44 md:h-64 lg:h-72 w-44 md:w-96 lg:w-130 object-cover"
-                priority
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"
+                alt="Hotel Interior"
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 70vw"
               />
             </div>
           </div>
-        </Container>
-      </section>
 
-      {/* Statistics Section */}
-      <section className="bg-secondary-8 py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {aboutStats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="flex justify-center items-baseline gap-1">
-                  <h4
-                    className="text-4xl md:text-5xl font-bold text-red-700"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
-                  >
-                    {stat.number}
-                  </h4>
-                  {stat.suffix && (
-                    <span className="text-2xl md:text-3xl text-red-700 font-bold">
-                      {stat.suffix}
-                    </span>
-                  )}
-                </div>
-                <p className="text-neutral-5 text-sm md:text-base mt-2">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
+
+        </div>
+
+        <div className="border mt-10 border-neutral-200 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-neutral-200">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center justify-center py-10 px-6 text-center"
+            >
+              <p
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-4xl md:text-5xl font-light text-[#1A1A2E] mb-3 leading-none"
+              >
+                {stat.value}
+              </p>
+              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-[#6F6357]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
-    </div>
+      <CoreValuesHimalaya />
+      <LeaderShipTeamHimalya />
+
+
+    </main>
   );
-};
-
-export default AboutContent;
+}
