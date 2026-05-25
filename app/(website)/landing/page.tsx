@@ -1,7 +1,7 @@
 import TemplateFourHomePage from "@/template/(templatefour)/landing/page";
 import TemplateOneHomePage from "@/template/(templateone)/templateone-home/page";
-// import TemplateTwoHomePage from "@/template/(templatetwo)/temptwo-home/page";
-// import TemplateNineHomePage from "@/template/(templateNine)/"
+import TemplateTwoHomePage from "@/template/(templatetwo)/temptwo-home/page";
+import TemplateNineHomePage from "@/template/(templateNine)/landing/page"
 import TempFiveHomePage from "@/template/(templatefive)/home/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
@@ -26,14 +26,14 @@ export default async function LandingPageRoute() {
     currentOrganization.uniqueIdentifier === "template-9" ||
     currentOrganization.templateId === 22
   ) {
-    // return <TemplateNineHomePage />;
+    return <TemplateNineHomePage />;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoHomePage />;
+    return <TemplateTwoHomePage />;
   }
 
   if (

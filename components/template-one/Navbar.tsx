@@ -138,7 +138,7 @@ const Navbar = () => {
                         </Link>
                     ))}
 
-                    <Link href="/bookings" onClick={() => setMenuOpen(false)}>
+                    <Link href="/booking" onClick={() => setMenuOpen(false)}>
                         <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition">
                             BOOK NOW
                         </button>

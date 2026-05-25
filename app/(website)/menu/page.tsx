@@ -1,5 +1,8 @@
 import TemplateFiveMenuPage from "@/template/(templatefive)/restaurantandmenu/page";
 import TemplateFourMenuPage from "@/template/(templatefour)/dining/page";
+import TemplateNineMenuPage from "@/template/(templateNine)/flavors/page";
+import TemplateTwoMenuPage from "@/template/(templatetwo)/temptwo-resturant/page";
+import TemplateOneMenuPage from "@/template/(templateone)/tempone-menu/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function MenuRoutePage() {
@@ -23,21 +26,21 @@ export default async function MenuRoutePage() {
     currentOrganization.uniqueIdentifier === "template-9" ||
     currentOrganization.templateId === 22
   ) {
-    // return <TemplateNineMenuPage />;
+    return <TemplateNineMenuPage />;
   }
 
     if (
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoMenuPage />;
+    return <TemplateTwoMenuPage />;
   }
 
     if (
     currentOrganization.uniqueIdentifier === "template-1" ||
     currentOrganization.templateId === 35
   ) {
-    // return <TemplateOneMenuPage />;
+    return <TemplateOneMenuPage />;
   }
 
   return (
