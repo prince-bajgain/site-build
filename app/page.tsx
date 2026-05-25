@@ -8,7 +8,7 @@ import CurrentOrganizationHydrator, {
 import TempNineHome from "@/template/(templateNine)/heritage/page";
 import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
-import TempOneHome from "@/template/(templateone)/tempone-home/page";
+import TempOneHome from "@/template/(templateone)/templateone-home/page";
 import TempTwoHome from "@/template/(templatetwo)/temptwo-home/page";
 import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
@@ -193,7 +193,7 @@ export default async function Page() {
     redirect("/login");
   }
 
-  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneAbout;
+  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: React.ComponentType<{
     children: React.ReactNode;
   }> = TemplateTwoLayout;

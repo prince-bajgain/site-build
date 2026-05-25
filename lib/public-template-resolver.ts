@@ -3,10 +3,10 @@ import API_ENDPOINTS from "@/services/api.config";
 import { normalizeHostname } from "@/lib/frontend-url";
 import type { CurrentOrganizationPayload } from "@/components/common/current-organization-hydrator";
 
-import TempFiveAbout from "@/template/(templatefive)/aboutus/page";
+import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
-import TempOneAbout from "@/template/(templateone)/tempone-about/page";
-import TempTwoAbout from "@/template/(templatetwo)/temptwo-about/page";
+import TempOneHome from "@/template/(templateone)/templateone-home/page";
+import TempTwoHome from "@/template/(templatetwo)/temptwo-home/page";
 import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
 import TemplateOneLayout from "@/template/(templateone)/layout";
@@ -140,7 +140,7 @@ export const getPublicTemplateContext = async () => {
   };
 
   let TemplateLayout: TemplateLayoutComponent = TemplateOneLayout;
-  let TemplateHomePage: TemplatePageComponent = TempOneHHome;
+  let TemplateHomePage: TemplatePageComponent = TempOneHome;
 
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
