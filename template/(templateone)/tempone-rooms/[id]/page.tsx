@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/container";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Users, BedDouble, Square, ShieldCheck, Wifi, Coffee, Clock } from "lucide-react";
 import Link from "next/link";
 import { getRoomById } from "../../../../services/public/room.api";
-import { Button } from "@/components/ui/button";
 
 
 type Props = {
@@ -149,9 +148,9 @@ export default async function RoomDetails({ params }: Props) {
                   >
                     Book Now
                   </Link>
-                  <Button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#C9960C] hover:text-white transition-all duration-300">
+                  <button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#C9960C] hover:text-white transition-all duration-300">
                     Contact Us
-                  </Button>
+                  </button>
                 </div>
               </div>
             </div>
