@@ -1,6 +1,7 @@
 import DefaultContactPage from "./default-contact-page";
 import TemplateFourContactPage from "@/template/(templatefour)/contact-us/page";
 import TemplateOneContactPage from "@/template/(templateone)/tempone-contact/page";
+import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
 
 export default async function ContactPageRoute() {
@@ -11,6 +12,13 @@ export default async function ContactPageRoute() {
     currentOrganization.templateId === 32
   ) {
     return null;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-9" ||
+    currentOrganization.templateId === 22
+  ) {
+    return <TemplateNineContactPage />;
   }
 
   if (

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 const navLinks = [
-  { label: "About Us", href: "/heritage" },
-  { label: "Rooms & Suites", href: "/retreats" },
-  { label: "Restaurant & Menu", href: "/flavors" },
-  { label: "Facilities", href: "/privileges" },
-  { label: "Gallery", href: "/photos" },
-  { label: "Contact Us", href: "/find-us" },
+  { label: "About Us", href: "/aboutus" },
+  { label: "Rooms & Suites", href: "/hotelrooms" },
+  { label: "Restaurant & Menu", href: "/menu" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact Us", href: "/contact" },
 ];
+
 
 const socialLinks = [
   { label: "Facebook", href: "https://facebook.com" },

@@ -10,12 +10,12 @@ type NavbarProps = {
 };
 
 const navLinks = [
-  { label: "About Us", href: "/heritage" },
-  { label: "Rooms & Suites", href: "/retreats " },
-  { label: "Restaurant & Menu", href: "/flavors" },
-  { label: "Facilities", href: "/privileges" },
-  { label: "Gallery", href: "/photos" },
-  { label: "Contact", href: "/find-us" },
+  { label: "About Us", href: "/aboutus" },
+  { label: "Rooms & Suites", href: "/hotelrooms" },
+  { label: "Restaurant & Menu", href: "/menu" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar({ }: NavbarProps) {

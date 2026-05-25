@@ -1,6 +1,7 @@
 import FacilitiesPage from "@/template/(templatefive)/hotelfacilities/page";
 import TemplateFourFacilitiesPage from "@/template/(templatefour)/amenities/page";
 import FacilitiesSection from "@/template/(templateone)/templateone-home/component/FacilitesSection";
+import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
 import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
 
 export default async function FacilitiesRoutePage() {
@@ -11,6 +12,13 @@ export default async function FacilitiesRoutePage() {
     currentOrganization.templateId === 32
   ) {
     return <FacilitiesPage />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-9" ||
+    currentOrganization.templateId === 22
+  ) {
+    return <TemplateNineFacilitiesPaage />;
   }
 
   if (
