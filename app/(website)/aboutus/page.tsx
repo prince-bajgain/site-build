@@ -36,5 +36,19 @@ export default async function AboutUsPageRoute() {
     return <TemplateTwoAboutPage />;
   }
 
-  return <TemplateOneAboutPage />;
+  if (
+    currentOrganization.uniqueIdentifier === "template-1" ||
+    currentOrganization.templateId === 35
+  ) {
+    return <TemplateOneAboutPage />;
+  }
+
+  return (
+    <div className="py-16 md:py-24 px-6 text-center">
+      <h1 className="text-3xl md:text-4xl font-semibold">About Us</h1>
+      <p className="mt-4 text-sm md:text-base text-neutral-600">
+        This about us view is not configured for the active template yet.
+      </p>
+    </div>
+  );
 }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 import { ContactSkeleton } from "@/components/(public)/loader/contact";
 
-export default function DefaultContactPage() {
+export default function ContactPage() {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
