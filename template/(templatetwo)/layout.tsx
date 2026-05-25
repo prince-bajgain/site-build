@@ -18,17 +18,10 @@ export default function TemplateTwoLayout({ children }: { children: React.ReactN
       <Navbar />
 
       {/* Page Content */}
-      {/* <main className="flex-1 w-full">
+      <main className="flex-1 w-full">
         {children}
-      </main> */}
-      <AboutSection />
-      <RoomsSuites />
-      <Restaurant/>
-      <Facility />
-      <Gallery />
-      <Contact />
-      <BookingPage />
-
+      </main>
+      
       <Footer />
     </div>
   );
