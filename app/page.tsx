@@ -5,7 +5,7 @@ import { normalizeHostname } from "@/lib/frontend-url";
 import CurrentOrganizationHydrator, {
   type CurrentOrganizationPayload,
 } from "@/components/common/current-organization-hydrator";
-
+import TempNineHome from "@/template/(templateNine)/heritage/page";
 import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
 import TempOneAbout from "@/template/(templateone)/tempone-about/page";
@@ -14,18 +14,21 @@ import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
 import TemplateOneLayout from "@/template/(templateone)/layout";
 import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import TemplateNineLayout from "@/template/(templateNine)/layout";
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
   "template-5": TempFiveHome,
   "template-4": TempFourHome,
   "template-1": TempOneAbout,
   "template-2": TempTwoAbout,
+  "template-9": TempNineHome,
 };
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
   React.ComponentType<{ children: React.ReactNode }>
 > = {
+  "template-9": TemplateNineLayout,
   "template-5": TemplateFiveLayout,
   "template-4": TemplateFourLayout,
   "template-1": TemplateOneLayout,
@@ -37,6 +40,7 @@ const TEMPLATE_ID_MAP: Record<number, React.ComponentType<any>> = {
   33: TempTwoAbout,
   32: TempFiveHome,
   31: TempFourHome,
+  22: TempNineHome,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
@@ -47,6 +51,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<
   33: TemplateTwoLayout,
   32: TemplateFiveLayout,
   31: TemplateFourLayout,
+  22: TemplateNineLayout,
 };
 
 type RawOrganizationResponse = {
