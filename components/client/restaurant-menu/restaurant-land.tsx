@@ -74,8 +74,8 @@ export function RestaurantLandPageContent() {
       <RestaurantTopBar />
       <RestroStatCards metrics={menuMetrics} />
       {isLoading ? (
-        <div className="rounded-sm border border-border bg-background px-6 py-8 text-sm text-neutral-6">
-          Loading restaurant menu items...
+        <div className="rounded-none border border-border bg-background px-6 py-8 text-sm text-neutral-6">
+          Loading menu items...
         </div>
       ) : (
         <MenuPanel

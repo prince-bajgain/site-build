@@ -15,9 +15,9 @@ const socialLinks = [
 ];
 
 const exploreLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/rooms", label: "Rooms & Suites" },
-  { href: "/restaurant", label: "Restaurant & Menu" },
+  { href: "/aboutus", label: "About Us" },
+  { href: "/hotelrooms", label: "Rooms & Suites" },
+  { href: "/menu", label: "Restaurant & Menu" },
   { href: "/facilities", label: "Facilities" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },

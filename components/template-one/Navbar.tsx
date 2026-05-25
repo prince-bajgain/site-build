@@ -23,12 +23,12 @@ const Navbar = () => {
     const pathname = usePathname()
 
     const links: NavLink[] = [
-        { name: "About Us", path: "/tempone-about" },
-        { name: "Rooms & Suites", path: "/tempone-room" },
-        { name: "Restaurant & Menu", path: "/tempone-restaurant" },
-        { name: "Facilities", path: "/tempone-facilities" },
-        { name: "Gallery", path: "/tempone-gallery" },
-        { name: "Contact", path: "/tempone-contact" },
+        { name: "About Us", path: "/aboutus" },
+        { name: "Rooms & Suites", path: "/hotelrooms" },
+        { name: "Restaurant & Menu", path: "/menu" },
+        { name: "Facilities", path: "/facilities" },
+        { name: "Gallery", path: "/gallery" },
+        { name: "Contact", path: "/contact" },
     ]
 
     useEffect(() => {

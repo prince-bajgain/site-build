@@ -1,8 +1,38 @@
-export default function RoomsPage() {
+import GalleryPage from "@/template/(templatefive)/hotelgallery/page";
+import TemplateFourGalleryPage from "@/template/(templatefour)/showcase/page";
+import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/page";
+import { getPublicTemplateContext } from "../../../lib/public-template-resolver";
+
+export default async function GalleryRoutePage() {
+  const { currentOrganization } = await getPublicTemplateContext();
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-5" ||
+    currentOrganization.templateId === 32
+  ) {
+    return <GalleryPage />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-4" ||
+    currentOrganization.templateId === 31
+  ) {
+    return <TemplateFourGalleryPage />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-1" ||
+    currentOrganization.templateId === 35
+  ) {
+    return <TemplateOneGalleryPage />;
+  }
+
   return (
-    <div>
-      <h1>Rooms</h1>
-      <p>Welcome to the rooms page!</p>
+    <div className="py-16 md:py-24 px-6 text-center">
+      <h1 className="text-3xl md:text-4xl font-semibold">Gallery</h1>
+      <p className="mt-4 text-sm md:text-base text-neutral-600">
+        This gallery view is not configured for the active template yet.
+      </p>
     </div>
   );
 }

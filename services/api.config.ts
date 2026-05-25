@@ -46,6 +46,9 @@ export const API_ENDPOINTS = {
   STAFF: {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
+  BOOKING: {
+    DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
+  },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   }

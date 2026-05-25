@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/aboutus", label: "About Us" },
-  { href: "/roomsandsuites", label: "Rooms & Suites" },
-  { href: "/restaurantandmenu", label: "Restaurant & Menu" },
-  { href: "/hotelfacilities", label: "Facilities" },
-  { href: "/hotelgallery", label: "Gallery" },
-  { href: "#contactus", label: "Contact" },
+  { href: "/hotelrooms", label: "Rooms & Suites" },
+  { href: "/menu", label: "Restaurant & Menu" },
+  { href: "/facilities", label: "Facilities" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {

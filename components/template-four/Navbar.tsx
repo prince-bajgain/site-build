@@ -25,12 +25,12 @@ type NavbarProps = {
 };
 
 const navLinks = [
-  { label: "About Us", href: "/our-story" },
-  { label: "Rooms & Suites", href: "/suites" },
-  { label: "Restaurant & Menu", href: "/dining" },
-  { label: "Facilities", href: "/amenities" },
-  { label: "Gallery", href: "/showcase" },
-  { label: "Contact", href: "/contact-us" },
+  { label: "About Us", href: "/aboutus" },
+  { label: "Rooms & Suites", href: "/hotelrooms" },
+  { label: "Restaurant & Menu", href: "/menu" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar({ transparent = false }: NavbarProps) {
