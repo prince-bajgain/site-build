@@ -99,7 +99,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         <Button
           className="hidden lg:inline-flex rounded-full bg-[#e07b2a] px-8 py-6 text-sm"
         >
-          <Link href="/reservations">Book Now</Link>
+          <Link href="/booking">Book Now</Link>
         </Button>
 
         {/* Mobile Hamburger */}
@@ -162,7 +162,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
                     )}
                   >
-                    <Link href="/reservations">Book Now</Link>
+                    <Link href="/booking">Book Now</Link>
                   </Button>
                 </SheetClose>
               </div>

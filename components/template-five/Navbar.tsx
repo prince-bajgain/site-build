@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="hidden md:flex flex-col items-center gap-4">
             <Link
-              href={"home"}
+              href={"/landing"}
               className="text-4xl italic font-light tracking-wide text-white"
               style={{ fontFamily: "Georgia, serif" }}
             >
@@ -71,7 +71,7 @@ export default function Navbar() {
 
           {!open && currentPage && (
             <div className="flex md:hidden items-center gap-1.5 mt-2 text-xs text-gray-500">
-              <Link href="/" className="hover:text-gray-300 transition-colors">
+              <Link href="/landing" className="hover:text-gray-300 transition-colors">
                 Home
               </Link>
               <span>/</span>

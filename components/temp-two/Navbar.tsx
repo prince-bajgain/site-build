@@ -59,7 +59,7 @@ const Navbar = () => {
                 <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto ">
 
                     {/* LOGO */}
-                    <Link href="/" className="flex items-center">
+                    <Link href="/landing" className="flex items-center">
                         <Image
                             src={header?.logo || "/public/Logo.png"}
                             alt="Hotel Logo"
@@ -143,7 +143,7 @@ const Navbar = () => {
                         </Link>
                     ))}
 
-                    <Link href="/bookings" onClick={() => setMenuOpen(false)}>
+                    <Link href="/booking" onClick={() => setMenuOpen(false)}>
                         <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] ">
                             BOOK NOW
                         </button>
