@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getAboutUs } from "@/services/public/about.api";
-import { getBackendDomain } from "@/services/token-storage";
+import { getTemplateAboutUs } from "@/services/public/template-about.api";
 import type { AboutUs } from "@/schema/public/about";
 
-export const useTemplateAbout = () => {
+export const useTemplateAbout = (domain?: string) => {
   const [aboutUs, setAboutUs] = useState<AboutUs | null>(null);
 
   useEffect(() => {
@@ -13,8 +12,7 @@ export const useTemplateAbout = () => {
 
     const loadAboutUs = async () => {
       try {
-        const domain = getBackendDomain();
-        const response = await getAboutUs(domain ?? undefined);
+        const response = await getTemplateAboutUs(domain);
 
         if (mounted) {
           setAboutUs(response);
@@ -29,7 +27,7 @@ export const useTemplateAbout = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [domain]);
 
   return { aboutUs };
 };
