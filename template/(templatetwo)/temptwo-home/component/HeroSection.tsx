@@ -40,7 +40,7 @@ export default function TempTwoHeroSection() {
                     The Himalaya Hotel
                 </h1>
 
-                <p className={`${inter.className} max-w-md mt-4 text-base leading-3 text-white/90 md:text-[18px] font-light`}>
+                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-white/90 md:text-[18px] font-light`}>
                     Where world-class luxury meets the tranquil beauty of nature's finest landscapes.
                 </p>
             </div>
