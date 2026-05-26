@@ -1,4 +1,5 @@
 import AboutSection from "./component/AboutSection";
+import FacilitesSection from "./component/FacilitesSection";
 import HeroSection from "./component/HeroSection";
 
 export default function TempTwoHomePage() {
@@ -6,6 +7,7 @@ export default function TempTwoHomePage() {
         <div>
             <HeroSection />
             <AboutSection />
+            <FacilitesSection />
         </div>
     )
 }
