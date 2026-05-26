@@ -33,16 +33,16 @@ export function DomainTable() {
         {/* HEADER */}
         <TableHeader>
           <TableRow className="bg-neutral-2 hover:bg-neutral-2 border-b border-gray-100 px-2">
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Client ID
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Client Name
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Frontend Domain
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Last Updated
             </TableHead>
           </TableRow>
@@ -61,19 +61,19 @@ export function DomainTable() {
                     : ""
                 )}
               >
-                <TableCell className="p-3 text-[13px] text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.id}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px]  text-neutral-11">
+                <TableCell className="p-3 text-[14px]  text-neutral-11">
                   {domain.name}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px] text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.frontend_domain || "N/A"}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px] text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.purchaseDate}
                 </TableCell>
               </TableRow>
