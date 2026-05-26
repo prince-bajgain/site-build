@@ -19,12 +19,19 @@ export function DomainTable() {
   const [currentPage, setCurrentPage] = useState(1)
   const { data: clients = [] } = useGetClient()
 
-  // Calculate pagination
+  // Filter clients with valid frontend domain
+  const filteredClients = clients.filter(
+    (client) =>
+      client.frontend_domain &&
+      client.frontend_domain.trim() !== ""
+  )
+
+
   const itemsPerPage = 10
-  const totalPages = Math.ceil(clients.length / itemsPerPage)
+  const totalPages = Math.ceil(filteredClients.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
   const endIndex = startIndex + itemsPerPage
-  const paginatedClients = clients.slice(startIndex, endIndex)
+  const paginatedClients = filteredClients.slice(startIndex, endIndex)
 
   return (
     <div className="bg-white border border-gray-200 rounded-sm">
@@ -33,16 +40,19 @@ export function DomainTable() {
         {/* HEADER */}
         <TableHeader>
           <TableRow className="bg-neutral-2 hover:bg-neutral-2 border-b border-gray-100 px-2">
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Client ID
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Client Name
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Frontend Domain
             </TableHead>
-            <TableHead className="text-xs p-3 font-semibold text-neutral-8 ">
+
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
               Last Updated
             </TableHead>
           </TableRow>
@@ -61,19 +71,19 @@ export function DomainTable() {
                     : ""
                 )}
               >
-                <TableCell className="p-3 text-[13px] text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.id}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px]  text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.name}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px] text-neutral-11">
-                  {domain.frontend_domain || "N/A"}
+                <TableCell className="p-3 text-[14px] text-neutral-11">
+                  {domain.frontend_domain}
                 </TableCell>
 
-                <TableCell className="p-3 text-[13px] text-neutral-11">
+                <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.purchaseDate}
                 </TableCell>
               </TableRow>
