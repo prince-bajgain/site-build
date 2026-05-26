@@ -50,7 +50,7 @@ export default function CoreValuesSection() {
                 >
                   {value.title}
                 </h3>
-                <p className="text-[14px] leading-[1.85] text-neutral-500 max-w-[480px]">
+                <p className="text-[14px] leading-[1.85] text-neutral-500 max-w-120">
                   {value.description}
                 </p>
               </div>
