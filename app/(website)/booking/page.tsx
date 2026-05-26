@@ -9,38 +9,33 @@ export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
 
   if (
-    currentOrganization.uniqueIdentifier === "template-9" ||
-    currentOrganization.templateId === 22
+    currentOrganization.uniqueIdentifier === "template-9" 
   ) {
     return <TemplateNineBookingPage />;
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-2" ||
-    currentOrganization.templateId === 33
+      currentOrganization.uniqueIdentifier === "template-2" 
   ) {
     return <TemplateTwoBookingPage />;
   }
 
 
   if (
-    currentOrganization.uniqueIdentifier === "template-5" ||
-    currentOrganization.templateId === 32
+    currentOrganization.uniqueIdentifier === "template-5" 
   ) {
     return <TemplateFiveBookingPage />;
   }
 
   
   if (
-    currentOrganization.uniqueIdentifier === "template-4" ||
-    currentOrganization.templateId === 31
+    currentOrganization.uniqueIdentifier === "template-4" 
   ) {
     return <TemplateFourBookingPage />;
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-1" ||
-    currentOrganization.templateId === 35
+    currentOrganization.uniqueIdentifier === "template-1" 
   ) {
     return <TemplateOneBookingPage />;
   }
