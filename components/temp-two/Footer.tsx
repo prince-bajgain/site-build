@@ -1,4 +1,7 @@
 "use client"
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
 
 import Link from "next/link"
 import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa"
@@ -26,17 +29,17 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 shrink-0" />,
+      icon: <MapPin size={16} className="text-himalyan-4 mt-0.5 shrink-0" />,
       text:
         contactInfo?.address1 ||
         "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
-      icon: <Phone size={16} className="text-[#C9960C] shrink-0" />,
+      icon: <Phone size={16} className="text-himalyan-4 shrink-0" />,
       text: contactInfo?.phone_number1 || "+1 (212) 888-ARCH",
     },
     {
-      icon: <Mail size={16} className="text-[#C9960C] shrink-0" />,
+      icon: <Mail size={16} className="text-himalyan-4 shrink-0" />,
       text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
   ];
@@ -54,11 +57,12 @@ const Footer = () => {
       {/* MAIN FOOTER */}
       <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
 
+
         {/* BRAND */}
         <div className="flex flex-col gap-5">
 
           <Image
-            src={header?.logo || "/public/HotelLogo.png"}
+            src={header?.logo || "/public/Logo.png"}
             alt="Hotel Logo"
             width={100}
             height={100}
@@ -66,7 +70,7 @@ const Footer = () => {
             priority
           />
 
-          <p className="text-himalyan-2 text-sm leading-relaxed">
+          <p className={`${inter.className} text-himalyan-2 text-sm leading-relaxed`}>
             {header?.sub_title || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
           </p>
 
@@ -91,7 +95,7 @@ const Footer = () => {
 
         {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
+          <h5 className={` ${inter.className} text-himalyan-4 text-xs font-semibold tracking-widest uppercase`}>
             Explore
           </h5>
 
@@ -100,7 +104,7 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-himalyan-2 text-sm hover:text-himalyan-3 transition-colors duration-200"
+                  className={`${inter.className} text-himalyan-2 text-[14px] hover:text-himalyan-3 transition-colors duration-200`}
                 >
                   {link.label}
                 </Link>
@@ -111,7 +115,7 @@ const Footer = () => {
 
         {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
+          <h5 className={`${inter.className} text-himalyan-4 text-xs font-semibold tracking-widest uppercase`}>
             Contact
           </h5>
 
@@ -120,7 +124,7 @@ const Footer = () => {
               contactDetails.map((item: any, index) => (
                 <li key={index} className="flex text-himalyan-4 items-start gap-3">
                   {item.icon}
-                  <span className="text-himalyan-2 text-sm leading-relaxed">
+                  <span className={` ${inter.className} text-himalyan-2 text-[14px] leading-relaxed`}>
                     {item.text}
                   </span>
                 </li>
@@ -137,21 +141,21 @@ const Footer = () => {
       <div className="border-t border-himalyan-3">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className="text-himalyan-2 text-xs tracking-wide">
+          <p className={`${inter.className} text-himalyan-2 text-xs tracking-wide`}>
             © {new Date().getFullYear()} {header?.title || "CLASSICO THEME"}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="privacy-policy"
-              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
+              className={` ${inter.className} text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200`}
             >
               PRIVACY POLICY
             </Link>
 
             <Link
               href="terms&conditions"
-              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
+              className={` ${inter.className} text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200`}
             >
               TERMS & CONDITIONS
             </Link>

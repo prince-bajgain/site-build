@@ -4,10 +4,10 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import Container from "@/components/ui/container"
 import { useHeroHeader } from "@/hooks/public/hero_header"
 
 import { Inter } from "next/font/google";
+import { link } from "fs"
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -71,16 +71,15 @@ const Navbar = () => {
                     </Link>
 
                     {/* DESKTOP MENU */}
-                    <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
+                    <div className="hidden md:flex items-center gap-6 lg:gap-8 ">
                         {links.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.path}
-                                className={`transition-colors font-[12px] text-[16px] ${pathname === link.path
-                                    ? "text-[#6F6357]/90"
-                                    : "text-[#6F6357] hover:text-[#6F6357]/90 "
-                                    }`
-                                }
+                                className={`${inter.className} transition-colors  text-[14px] font-medium ${pathname === link.path
+                                        ? "text-[#463F37]"
+                                        : "text-[#6F6357] hover:text-[#6F6357]/90"
+                                    }`}
                             >
                                 {link.name}
                             </Link>
@@ -134,8 +133,8 @@ const Navbar = () => {
                             key={link.name}
                             href={link.path}
                             onClick={() => setMenuOpen(false)}
-                            className={`text-lg font-light text-[15px] ${pathname === link.path
-                                ? "text-[#D4CDC6]"
+                            className={`${inter.className} text-lg font-light text-[15px] ${pathname === link.path
+                                ? "text-[#463F37]"
                                 : "text-[#6F6357] hover:text-[#6F6357]/90"
                                 }`}
                         >
