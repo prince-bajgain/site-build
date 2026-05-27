@@ -5,6 +5,7 @@ import ContactSection from "./component/ContactSection";
 import FacilitesSection from "./component/FacilitesSection";
 import GuestSection from "./component/GuestSection";
 import HeroSection from "./component/HeroSection";
+import RoomSection from "./component/RoomSection";
 
 export default function TempTwoHomePage() {
     return (
@@ -12,6 +13,7 @@ export default function TempTwoHomePage() {
             <HeroSection />
             <AboutSection />
             <FacilitesSection />
+            <RoomSection />
             <AwardsSection />
             <GuestSection />
             <BenefitsSection />
