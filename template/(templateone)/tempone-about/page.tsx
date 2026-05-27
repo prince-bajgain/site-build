@@ -5,6 +5,8 @@ import { useMemo } from "react";
 import Container from "@/components/ui/container";
 import PageBanner from "@/components/(public)/PageBanner";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import LeaderShipTeam from "./component/LeaderShip_Team";
+import CoreValues from "./component/CoreValues";
 
 type AboutContentProps = {
   domain?: string;
@@ -181,6 +183,9 @@ const AboutContent = ({ domain }: AboutContentProps) => {
             </div>
           </div>
         </Container>
+        <CoreValues />
+        <LeaderShipTeam />
+
       </section>
     </div>
   );
