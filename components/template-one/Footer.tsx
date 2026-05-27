@@ -68,7 +68,7 @@ const Footer = () => {
           />
 
           <p className=" text-[#FDFDFD] text-sm leading-relaxed">
-            {header?.sub_title}
+            {contactInfo?.short_info}
             
             {/* A sanctuary for the refined traveler. */}
           </p>

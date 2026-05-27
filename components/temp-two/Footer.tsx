@@ -72,7 +72,7 @@ const Footer = () => {
             />
 
             <p className={`${inter.className} text-himalyan-2 text-sm leading-relaxed`}>
-              {header?.sub_title || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
+              {contactInfo?.short_info || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
             </p>
 
             {/* SOCIAL */}
