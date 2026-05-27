@@ -1,23 +1,25 @@
-"use client"
-
 import Link from "next/link"
 import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import { MapPin, Phone, Mail } from "lucide-react"
 import Image from "next/image"
-import Container from "@/components/ui/container"
+import Container from "../ui/container"
 import { useGetContactInfo } from "@/hooks/public/contact"
 import { useHeroHeader } from "@/hooks/public/hero_header"
 
+
 const Footer = () => {
+
   const { data: contactInfoData } = useGetContactInfo();
+  console.log(contactInfoData);
+  
 
   const { data: headerData } = useHeroHeader();
   const header = headerData;
   const contactInfo = contactInfoData?.data;
-
+  
   const navLinks = [
-    { label: "About Us", href: "/aboutus" },
-    { label: "Rooms & Suites", href: "/hotelrooms" },
+    { label: "About Us", href: "/about" },
+    { label: "Rooms & Suites", href: "/rooms" },
     { label: "Restaurant & Menu", href: "/menu" },
     { label: "Facilities", href: "/facilities" },
     { label: "Gallery", href: "/gallery" },
@@ -26,30 +28,29 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 flex-shrink-0" />,
-      text:
-        contactInfo?.address1 ||
+      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 shrink-0" />,
+      text: contactInfo?.address1 ||
         "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
-      icon: <Phone size={16} className="text-[#C9960C] flex-shrink-0" />,
-      text: contactInfo?.phone_number1 || "+1 (212) 888-ARCH",
+      icon: <Phone size={16} className="text-[#C9960C] shrink-0" />,
+      text: contactInfo?.phone_number1 ||"+1 (212) 888-ARCH",
     },
     {
-      icon: <Mail size={16} className="text-[#C9960C] flex-shrink-0" />,
+      icon: <Mail size={16} className="text-[#C9960C] shrink-0" />,
       text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
-  ];
+  ]
 
-  const socialLinks = [
-    { icon: <FaFacebookF size={17} />, href: contactInfo?.facebook_link || "#" },
-    { icon: <FaInstagram size={17} />, href: contactInfo?.insta_link || "#" },
-    { icon: <FaTiktok size={17} />, href: contactInfo?.tiktok_link || "#" },
-    { icon: <FaWhatsapp size={17} />, href: contactInfo?.whatsapp_link || "#" },
-  ];
+const socialLinks = [
+  { icon: <FaFacebookF size={17} />, href: "https://www.facebook.com/" },
+  { icon: <FaTiktok size={17} />, href: "https://www.tiktok.com/" },
+  { icon: <FaInstagram size={17} />, href: "https://www.instagram.com/" },
+  { icon: <FaWhatsapp size={17} />, href: "https://wa.me/" },
+];
 
   return (
-    <footer className="bg-himalyan-1">
+    <footer className="bg-primary-12">
 
       {/* MAIN FOOTER */}
       <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -58,7 +59,7 @@ const Footer = () => {
         <div className="flex flex-col gap-5">
 
           <Image
-            src={header?.logo || "/public/HotelLogo.png"}
+            src="/public/HotelLogo.png"
             alt="Hotel Logo"
             width={100}
             height={100}
@@ -66,32 +67,31 @@ const Footer = () => {
             priority
           />
 
-          <p className="text-himalyan-2 text-sm leading-relaxed">
-            {header?.sub_title || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
+          <p className="text-[#FDFDFD] text-sm leading-relaxed">
+            Defining excellence in luxury hospitality since 1995.
+            <br />
+            A sanctuary for the refined traveler.
           </p>
 
           {/* SOCIAL */}
           <div className="flex items-center gap-4 mt-1">
-            {socialLinks.length > 0 ? (
-              socialLinks.map((social, index) => (
-                <Link
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-himalyan-4 p-2"
-                >
-                  {social.icon}
-                </Link>
-              ))
-            ) : (
-              <span className="text-xs text-gray-400">No social links</span>
-            )}
+            {socialLinks.map((social, index) => (
+              <Link
+                key={index}
+                href={social.href}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2"
+              >
+                {social.icon}
+              </Link>
+            ))}
           </div>
         </div>
 
         {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
             Explore
           </h5>
 
@@ -100,10 +100,10 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-himalyan-2 text-sm hover:text-himalyan-3 transition-colors duration-200"
+                  className="text-[#FDFDFD] text-sm hover:text-[#C9960C] transition-colors duration-200"
                 >
                   {link.label}
-                </Link>
+                </Link> 
               </li>
             ))}
           </ul>
@@ -111,47 +111,43 @@ const Footer = () => {
 
         {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-himalyan-4 text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
             Contact
           </h5>
 
           <ul className="flex flex-col gap-4">
-            {contactDetails.length > 0 ? (
-              contactDetails.map((item: any, index) => (
-                <li key={index} className="flex text-himalyan-4 items-start gap-3">
-                  {item.icon}
-                  <span className="text-himalyan-2 text-sm leading-relaxed">
-                    {item.text}
-                  </span>
-                </li>
-              ))
-            ) : (
-              <span className="text-xs text-gray-400">No contact info</span>
-            )}
+            {contactDetails.map((item, index) => (
+              <li key={index} className="flex items-start gap-3">
+                {item.icon}
+                <span className="text-[#FDFDFD] text-sm leading-relaxed">
+                  {item.text}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
 
       </Container>
 
       {/* BOTTOM BAR */}
-      <div className="border-t border-himalyan-3">
+      <div className="border-t border-[#C9960C]/20 font-bold">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className="text-himalyan-2 text-xs tracking-wide">
-            © {new Date().getFullYear()} {header?.title || "CLASSICO THEME"}. ALL RIGHT RESERVED
+          <p className="text-[#FDFDFD] text-xs tracking-wide">
+            © {new Date().getFullYear()} CLASSICO THEME. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
-              href="/privacy-policy"
-              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
+              href="#"
+              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
 
             <Link
-              href="/terms&conditions"
-              className="text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200"
+              href="#"
+              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
             >
               TERMS & CONDITIONS
             </Link>
