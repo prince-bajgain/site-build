@@ -2,7 +2,7 @@ import TemplateFourContactPage from "@/template/(templatefour)/contact-us/page";
 import TemplateOneContactPage from "@/template/(templateone)/tempone-contact/page";
 import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
-// import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
+import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function ContactPageRoute() {
@@ -26,7 +26,7 @@ export default async function ContactPageRoute() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoContactPage />;
+    return <TemplateTwoContactPage />;
   }
 
 

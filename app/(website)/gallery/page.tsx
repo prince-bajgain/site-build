@@ -2,7 +2,7 @@ import GalleryPage from "@/template/(templatefive)/hotelgallery/page";
 import TemplateFourGalleryPage from "@/template/(templatefour)/showcase/page";
 import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/page";
 import TemplateNineGalleryPage from "@/template/(templateNine)/photos/page";
-// import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
+import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function GalleryRoutePage() {
@@ -40,8 +40,8 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    return null;
-    // return <TemplateTwoGalleryPage />;
+    // return null;
+    return <TemplateTwoGalleryPage />;
   }
 
   return (

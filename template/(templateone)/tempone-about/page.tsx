@@ -6,33 +6,43 @@ import Container from "@/components/ui/container";
 import PageBanner from "@/components/(public)/PageBanner";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
 
-const AboutContent = () => {
-  const { aboutUs } = useTemplateAbout();
+type AboutContentProps = {
+  domain?: string;
+};
+
+const defaultStory =
+  "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.";
+
+const defaultStoryTwo =
+  "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
+
+const AboutContent = ({ domain }: AboutContentProps) => {
+  const { aboutUs } = useTemplateAbout(domain);
 
   const aboutStats = useMemo(() => {
     return [
       {
-        number: "50", // exact number
+        number: `${aboutUs?.team_member_counts || 0}`,
         label: "Team Members",
         suffix: "+",
       },
       {
-        number: "2015", // exact year
+        number: `${aboutUs?.year_of_establishment || 0}`,
         label: "Years of Establishment",
         suffix: "",
       },
       {
-        number: "1200",
+        number: `${aboutUs?.happy_guests_count || 0}`,
         label: "Happy Guests",
         suffix: "+",
       },
       {
-        number: "15",
+        number: `${aboutUs?.awards_count || 0}`,
         label: "Awards & Recognition",
         suffix: "+",
       },
     ];
-  }, []);
+  }, [aboutUs?.awards_count, aboutUs?.happy_guests_count, aboutUs?.team_member_counts, aboutUs?.year_of_establishment]);
 
   return (
     <div>
@@ -60,20 +70,16 @@ const AboutContent = () => {
                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
                    className="text-4xl md:text-5xl font-light text-[#0D2137] mb-3 leading-tight"
                  >
-                   Our Story
+                   {aboutUs?.title1 || "Our Story"}
                  </h2>
                  <span className="block w-16 h-[2px] bg-[#C9960C] mb-8" />
      
                  {/* Body */}
                  <p className="text-[#15395B] leading-[1.9] text-sm md:text-[15px]">
-                   Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
-                   sophistication since 1892. Our grand architecture, impeccable service, and attention
-                   to every detail create an unforgettable experience.
+                   {aboutUs?.title1 || defaultStory}
                  </p>
                  <p className="text-[#15395B] leading-[1.9] text-sm md:text-[15px] mt-5">
-                   From our Michelin-starred restaurant to our world-class spa, every moment at The
-                   Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
-                   and discerning travelers from around the globe.
+                   {aboutUs?.title2 || defaultStoryTwo}
                  </p>
                </div>
      
@@ -81,8 +87,8 @@ const AboutContent = () => {
                <div className="shrink-0 w-full md:w-auto">
                  <div className="relative w-full md:w-[560px] h-[300px] md:h-[380px] lg:h-[400px] overflow-hidden">
                    <Image
-                     src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"
-                     alt="The Royal Hotel — Interior"
+                     src={aboutUs?.section_img || "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"}
+                     alt={aboutUs?.banner_title || "The Royal Hotel — Interior"}
                      fill
                      className="object-cover object-center"
                      priority

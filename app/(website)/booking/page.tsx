@@ -1,8 +1,8 @@
 import TemplateNineBookingPage from "@/template/(templateNine)/your-stay/page";
 import TemplateOneBookingPage from "@/template/(templateone)/tempone-booking/page"
-// import TemplateTwoBookingPage from "@/template/(templatetwo)/temptwo-booking/page";
-// import TemplateFourBookingPage from "@/template/(templatefour)/tempfour-booking/page";
-// import TemplateFiveBookingPage from "@/template/(templatefour)/templatefive-booking/page";
+import TemplateTwoBookingPage from "@/template/(templatetwo)/temptwo-booking/page";
+import TemplateFourBookingPage from "@/template/(templatefour)/reservations/page";
+import TemplateFiveBookingPage from "@/template/(templatefive)/booking/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function MenuRoutePage() {
@@ -19,7 +19,7 @@ export default async function MenuRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoBookingPage />;
+    return <TemplateTwoBookingPage />;
   }
 
 
@@ -27,7 +27,7 @@ export default async function MenuRoutePage() {
     currentOrganization.uniqueIdentifier === "template-5" ||
     currentOrganization.templateId === 32
   ) {
-    // return <TemplateFiveBookingPage />;
+    return <TemplateFiveBookingPage />;
   }
 
   
@@ -35,7 +35,7 @@ export default async function MenuRoutePage() {
     currentOrganization.uniqueIdentifier === "template-4" ||
     currentOrganization.templateId === 31
   ) {
-    // return <TemplateFourBookingPage />;
+    return <TemplateFourBookingPage />;
   }
 
   if (

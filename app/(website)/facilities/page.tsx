@@ -1,7 +1,7 @@
 import FacilitiesPage from "@/template/(templatefive)/hotelfacilities/page";
 import TemplateFourFacilitiesPage from "@/template/(templatefour)/amenities/page";
-// import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/facilities/page";
-// import TemplateOneFacilitiesPage from "@/template/(templateone)/facilities/page";
+import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/temptwo-facilities/page";
+import TemplateOneFacilitiesPage from "@/template/(templateone)/tempone-facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
@@ -33,14 +33,14 @@ export default async function FacilitiesRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoFacilitiesPage />;
+    return <TemplateTwoFaciltiesPage />;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1" ||
     currentOrganization.templateId === 35
   ) {
-    // return <TemplateOneFacilitiesPage />;
+    return <TemplateOneFacilitiesPage />;
   }
 
 

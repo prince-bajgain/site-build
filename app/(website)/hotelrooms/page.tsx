@@ -1,8 +1,8 @@
 import RoomsAndSuitesPage from "@/template/(templatefive)/roomsandsuites/page";
 import TemplateFourRoomsPage from "@/template/(templatefour)/suites/page";
 import TempNineRoomsPage from "@/template/(templateNine)/retreats/page";
-// import TempOneRoomsPage from "@/template/(templateone)/tempone-rooms/page";
-// import TemplateTwoRoomsPage from "@/template/(templatetwo)/temptwo-rooms/page";
+import TempOneRoomsPage from "@/template/(templateone)/tempone-rooms/page";
+import TemplateTwoRoomsPage from "@/template/(templatetwo)/temptwo-rooms/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function RoomsPage() {
@@ -33,14 +33,14 @@ export default async function RoomsPage() {
     currentOrganization.uniqueIdentifier === "template-2" ||
     currentOrganization.templateId === 33
   ) {
-    // return <TemplateTwoRoomsPage />;
+    return <TemplateTwoRoomsPage />;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1" ||
     currentOrganization.templateId === 35
   ) {
-    // return <TempOneRoomsPage />;
+    return <TempOneRoomsPage />;
   }
 
   return (
