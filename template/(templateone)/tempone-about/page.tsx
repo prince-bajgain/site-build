@@ -55,11 +55,12 @@ const AboutContent = ({ domain }: AboutContentProps) => {
 
             {/* ─── Image Section ─── */}
             <div className="shrink-0 w-full md:w-auto">
-              <div className="relative w-full md:w-[560px] h-[300px] md:h-[380px] lg:h-[400px] overflow-hidden">
+              <div className="relative w-full md:w-140 h-75 md:h-95 lg:h-100 overflow-hidden">
                 <Image
                   src={aboutUs?.section_img || "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"}
                   alt={aboutUs?.banner_title || "The Royal Hotel — Interior"}
                   fill
+                  unoptimized
                   className="object-cover object-center"
                   priority
                 />
@@ -93,7 +94,7 @@ const AboutContent = ({ domain }: AboutContentProps) => {
 
             {/* Team Members */}
             <div className="flex flex-col items-center text-center">
-              <div className="flex justify-center items-baseline gap-1 min-h-[70px]">
+              <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
                   className="text-4xl md:text-5xl font-bold text-[#C9960C]"
                   style={{ fontFamily: "var(--font-cormorant)" }}
@@ -133,7 +134,7 @@ const AboutContent = ({ domain }: AboutContentProps) => {
 
             {/* Awards */}
             <div className="flex flex-col items-center text-center">
-              <div className="flex justify-center items-baseline gap-1 min-h-[70px]">
+              <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
                   className="text-4xl md:text-5xl font-bold text-[#C9960C]"
                   style={{ fontFamily: "var(--font-cormorant)" }}

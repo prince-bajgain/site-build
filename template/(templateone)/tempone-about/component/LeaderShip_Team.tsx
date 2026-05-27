@@ -20,7 +20,7 @@ const LeaderShipTeam = () => {
                             Our People
                         </p>
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C]  after:mt-2 after:mx-auto"
+                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-[#C9960C]  after:mt-2 after:mx-auto"
                             style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Leadership Team
@@ -41,6 +41,7 @@ const LeaderShipTeam = () => {
                                         src={member.image}
                                         alt={member.name}
                                         fill
+                                        unoptimized
                                         className="object-cover"
                                     />
                                 </div>
