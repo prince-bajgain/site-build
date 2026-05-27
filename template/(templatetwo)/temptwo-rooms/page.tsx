@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -100,9 +101,13 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
       </div>
 
       {/* Button */}
-      <button className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer`}>
+      <Link
+        href={`/room/${room.id}`}
+        className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
+      >
         Book Now
-      </button>
+      </Link>
+
     </div>
   );
 }
