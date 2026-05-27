@@ -42,12 +42,12 @@ const Footer = () => {
     },
   ]
 
-const socialLinks = [
-  { icon: <FaFacebookF size={17} />, href: "https://www.facebook.com/" },
-  { icon: <FaTiktok size={17} />, href: "https://www.tiktok.com/" },
-  { icon: <FaInstagram size={17} />, href: "https://www.instagram.com/" },
-  { icon: <FaWhatsapp size={17} />, href: "https://wa.me/" },
-];
+  const socialLinks = [
+    { icon: <FaFacebookF size={17} />, href: contactInfo?.facebook_link || "#" },
+    { icon: <FaInstagram size={17} />, href: contactInfo?.insta_link || "#" },
+    { icon: <FaTiktok size={17} />, href: contactInfo?.tiktok_link || "#" },
+    { icon: <FaWhatsapp size={17} />, href: contactInfo?.whatsapp_link || "#" },
+  ];
 
   return (
     <footer className="bg-primary-12">
@@ -59,7 +59,7 @@ const socialLinks = [
         <div className="flex flex-col gap-5">
 
           <Image
-            src="/public/HotelLogo.png"
+            src={header?.logo || "/public/HotelLogo.png"}
             alt="Hotel Logo"
             width={100}
             height={100}
@@ -67,10 +67,10 @@ const socialLinks = [
             priority
           />
 
-          <p className="text-[#FDFDFD] text-sm leading-relaxed">
-            Defining excellence in luxury hospitality since 1995.
-            <br />
-            A sanctuary for the refined traveler.
+          <p className=" text-[#FDFDFD] text-sm leading-relaxed">
+            {header?.sub_title}
+            
+            {/* A sanctuary for the refined traveler. */}
           </p>
 
           {/* SOCIAL */}
@@ -134,7 +134,7 @@ const socialLinks = [
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
           <p className="text-[#FDFDFD] text-xs tracking-wide">
-            © {new Date().getFullYear()} CLASSICO THEME. ALL RIGHT RESERVED
+            © {new Date().getFullYear()} {header?.title }. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
