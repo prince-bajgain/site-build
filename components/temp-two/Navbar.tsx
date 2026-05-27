@@ -58,7 +58,6 @@ const Navbar = () => {
             >
                 <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto ">
 
-                    {/* LOGO */}
                     <Link href="/landing" className="flex items-center">
                         <Image
                             src={header?.logo || "/public/Logo.png"}
