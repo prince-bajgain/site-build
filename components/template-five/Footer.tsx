@@ -15,9 +15,9 @@ const socialLinks = [
 ];
 
 const exploreLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/rooms", label: "Rooms & Suites" },
-  { href: "/restaurant", label: "Restaurant & Menu" },
+  { href: "/aboutus", label: "About Us" },
+  { href: "/hotelrooms", label: "Rooms & Suites" },
+  { href: "/menu", label: "Restaurant & Menu" },
   { href: "/facilities", label: "Facilities" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },
@@ -147,13 +147,13 @@ export default function Footer() {
             </p>
             <div className="flex gap-6">
               <Link
-                href="/privacy"
+                href="/privacy-policy"
                 className="hover:text-gray-300 transition-colors duration-200 tracking-wide"
               >
                 Privacy Policy
               </Link>
               <Link
-                href="/terms"
+                href="/terms&conditions"
                 className="hover:text-gray-300 transition-colors duration-200 tracking-wide"
               >
                 Terms & Conditions

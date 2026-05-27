@@ -1,7 +1,6 @@
 import { API_BASE_URL } from "./api.endpoint";
 
-const FALLBACK_API_BASE_URL =
-  "https://templates-api.hamroyouthit.com";
+const FALLBACK_API_BASE_URL = "https://templates-api.hamroyouthit.com";
 
 const BASE_URL = API_BASE_URL || FALLBACK_API_BASE_URL;
 
@@ -43,9 +42,15 @@ export const API_ENDPOINTS = {
     GET_TERMS_CONDITIONS: `/api/v1/terms-and-conditions/terms-and-conditions/get/`,
     UPDATE_TERMS_CONDITIONS: `/api/v1/terms-and-conditions/terms-and-conditions/update/`,
   },
-  TEMPLATES:{
+  STAFF: {
+    STAFF_BASE: `/api/v1/staff/staff/`,
+  },
+  BOOKING: {
+    DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
+  },
+  TEMPLATES: {
     ABOUT_US: `/api/v1/public/aboutus/get/`,
-  }
+  },
 };
 
 export default API_ENDPOINTS;

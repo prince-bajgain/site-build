@@ -93,7 +93,7 @@ export default function PricingPage() {
                                 {plan.features.map((feature) => (
                                     <li key={feature} className="flex items-center gap-3">
                                         <span
-                                            className="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 transition-colors duration-300 bg-primary-6 text-neutral-1 group-hover:bg-neutral-1 group-hover:text-primary-6"
+                                            className="w-5.5 h-5.5 rounded-full flex items-center justify-center shrink-0 transition-colors duration-300 bg-primary-6 text-neutral-1 group-hover:bg-neutral-1 group-hover:text-primary-6"
                                         >
                                             <Check className="w-3.5 h-3.5" strokeWidth={3} />
                                         </span>

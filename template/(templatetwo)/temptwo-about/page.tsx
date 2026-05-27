@@ -1,125 +1,125 @@
 "use client";
 
-import { useMemo } from "react";
 import Image from "next/image";
-import Container from "@/components/ui/container";
-import PageBanner from "@/components/(public)/PageBanner";
-import HeadingStyle from "@/components/(public)/Layout/headingStyle";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
 
-const AboutContent = () => {
-  const { aboutUs } = useTemplateAbout();
+import CoreValues from "./core_value/page";
+import LeaderShipTeam from "./LeaderShip_Team/page";
 
-  const aboutStats = useMemo(() => {
-    return [
-      {
-        number: "50", // exact number
-        label: "Team Members",
-        suffix: "+",
-      },
-      {
-        number: "2015", // exact year
-        label: "Years of Establishment",
-        suffix: "",
-      },
-      {
-        number: "1200",
-        label: "Happy Guests",
-        suffix: "+",
-      },
-      {
-        number: "15",
-        label: "Awards & Recognition",
-        suffix: "+",
-      },
-    ];
-  }, []);
+type AboutPageProps = {
+  domain?: string;
+};
+
+const defaultStory =
+  "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.";
+
+const defaultStoryTwo =
+  "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
+
+const AboutContent = ({ domain }: AboutPageProps) => {
+  const { aboutUs } = useTemplateAbout(domain);
+
+  const aboutStats = [
+    {
+      value: `${aboutUs?.team_member_counts || 0}`,
+      label: "Team Members",
+    },
+    {
+      value: `${aboutUs?.year_of_establishment || 0}`,
+      label: "Years of Establishment",
+    },
+    {
+      value: `${aboutUs?.happy_guests_count || 0}`,
+      label: "Happy Guests",
+    },
+    {
+      value: `${aboutUs?.awards_count || 0}`,
+      label: "Awards & Recognition",
+    },
+  ];
 
   return (
     <div>
-      {/* Hero Banner */}
-      <PageBanner
-        image="/public/about-banner.png"
-        title={aboutUs?.banner_title || "About Us"}
-        name={""}
-      />
+      {/* ─── Hero Section ─── */}
+      <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
+        {/* Background Image */}
+        <Image
+          src={aboutUs?.banner_img || "/goa_baech.jpg"}
+          alt={aboutUs?.banner_title || "About Us — Easy Stay Hotel"}
+          fill
+          priority
+          className="object-cover object-center"
+        />
 
-      <section className="bg-white mb-6">
-        <Container>
-          {/* Heading */}
-          <div className="text-start mt-10">
-            <HeadingStyle
-              title={aboutUs?.banner_title || "About Us"}
-              style="text-lg text-red-700 text-start mb-3"
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/35 z-10" />
+
+        {/* Heading */}
+        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+          <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+            {aboutUs?.banner_title || "About Us"}
+          </h1>
+        </div>
+      </section>
+
+      {/* ─── About Story Section ─── */}
+      <section className="bg-[#F6EEE7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
+            <div className="flex flex-col justify-start">
+              <p className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-[#D4680A] font-georgia">
+                About Us
+              </p>
+              <h2 className="text-[42px] md:text-[52px] font-light leading-[1.1] text-[#1A1A1A] font-gill-sans">
+                {aboutUs?.title1 || "Our Story"}
+              </h2>
+            </div>
+
+            {/* Right — Body Text */}
+            <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
+              <p>
+                {aboutUs?.title1 || defaultStory}
+              </p>
+              <p>
+                {aboutUs?.title2 || defaultStoryTwo}
+              </p>
+            </div>
+          </div>
+
+          {/* Full-width Image */}
+          <div className="relative w-full h-65 md:h-90 lg:h-115 overflow-hidden rounded-xl">
+            <Image
+              src={aboutUs?.section_img || "/goa_baech.jpg"}
+              alt={aboutUs?.banner_title || "Easy Stay Hotel — interior"}
+              fill
+              priority
+              className="object-cover object-center"
             />
           </div>
 
-          {/* Content */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-20">
-            {/* Text Section */}
-            <div className="flex-1">
-              <h3
-                className="text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-red-300 after:mt-2"
-                style={{ fontFamily: "var(--font-cormorant)" }}
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-4 lg:pt-16">
+            {aboutStats.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col items-center text-center"
               >
-                {aboutUs?.banner_title || "Our Story"}
-              </h3>
+                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-[#D4680A] md:text-[42px]">
+                  {item.value}
+                </h3>
 
-              <p className="text-red-800 leading-relaxed mt-3">
-                {aboutUs?.title1 ||
-                  "Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience."}
-                {aboutUs?.title2 ? (
-                  <>
-                    <br />
-                    <br />
-                    {aboutUs.title2}
-                  </>
-                ) : null}
-              </p>
-            </div>
-            {/* Image Section */}
-            <div className=" ">
-              <Image
-                src="/public/about-banner.png"
-                alt="about-image"
-                // fill
-                width={300}
-                height={500}
-                className="h-44 md:h-54 lg:h-66 w-44 md:w-96 lg:w-96"
-                priority
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Statistics Section */}
-      <section className="bg-secondary-8 py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {aboutStats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="flex justify-center items-baseline gap-1">
-                  <h4
-                    className="text-4xl md:text-5xl font-bold text-red-700"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
-                  >
-                    {stat.number}
-                  </h4>
-                  {stat.suffix && (
-                    <span className="text-2xl md:text-3xl text-red-700 font-bold">
-                      {stat.suffix}
-                    </span>
-                  )}
-                </div>
-                <p className="text-neutral-5 text-sm md:text-base mt-2">
-                  {stat.label}
+                <p className="max-w-42.5 text-[11px] uppercase tracking-[0.15em] text-neutral-600 md:text-xs font-gill-sans">
+                  {item.label}
                 </p>
               </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
+
+      {/* Additional Sections */}
+      <CoreValues />
+      <LeaderShipTeam />
     </div>
   );
 };

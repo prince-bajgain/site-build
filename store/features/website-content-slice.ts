@@ -1,0 +1,129 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+
+type HeaderAndHero = {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  logo: string | null;
+  title: string;
+  sub_title: string;
+  background_image: string | null;
+};
+
+type AboutUs = {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  banner_title: string;
+  title1: string;
+  title2: string | null;
+  section_img: string | null;
+  team_member_counts: number;
+  year_of_establishment: number;
+  happy_guests_count: number;
+  awards_count: number;
+};
+
+type RoomType = {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  slug: string;
+  starting_price: number;
+  image: string | null;
+};
+
+type ContactInfo = {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  phone_number1: string;
+  phone_number2: string | null;
+  email1: string;
+  email2: string | null;
+  address1: string | null;
+  address2: string | null;
+  facebook_link: string | null;
+  insta_link: string | null;
+  tiktok_link: string | null;
+  whatsapp_link: string | null;
+  imap: string | null;
+  short_info: string | null;
+};
+
+type WebsiteContentState = {
+  header_and_hero: HeaderAndHero | null;
+  awards_and_recognition: Array<Record<string, unknown>>;
+  benefits: Array<Record<string, unknown>>;
+  testemonials: Array<Record<string, unknown>>;
+  facilities_home_page: Array<Record<string, unknown>>;
+  about_us: AboutUs | null;
+  room_types: RoomType[];
+  contact_info: ContactInfo | null;
+  status: "idle" | "loading" | "succeeded" | "failed";
+  error: string | null;
+};
+
+const initialState: WebsiteContentState = {
+  header_and_hero: null,
+  awards_and_recognition: [],
+  benefits: [],
+  testemonials: [],
+  facilities_home_page: [],
+  about_us: null,
+  room_types: [],
+  contact_info: null,
+  status: "idle",
+  error: null,
+};
+
+const websiteContentSlice = createSlice({
+  name: "websiteContent",
+  initialState,
+  reducers: {
+    setWebsiteContent: (
+      state,
+      action: PayloadAction<Omit<WebsiteContentState, "status" | "error">>,
+    ) => {
+      state.header_and_hero = action.payload.header_and_hero;
+      state.awards_and_recognition = action.payload.awards_and_recognition;
+      state.benefits = action.payload.benefits;
+      state.testemonials = action.payload.testemonials;
+      state.facilities_home_page = action.payload.facilities_home_page;
+      state.about_us = action.payload.about_us;
+      state.room_types = action.payload.room_types;
+      state.contact_info = action.payload.contact_info;
+      state.status = "succeeded";
+      state.error = null;
+    },
+    setWebsiteContentLoading: (state) => {
+      state.status = "loading";
+      state.error = null;
+    },
+    setWebsiteContentError: (state, action: PayloadAction<string>) => {
+      state.status = "failed";
+      state.error = action.payload;
+    },
+    clearWebsiteContent: () => ({
+      ...initialState,
+    }),
+  },
+});
+
+export const {
+  setWebsiteContent,
+  setWebsiteContentLoading,
+  setWebsiteContentError,
+  clearWebsiteContent,
+} = websiteContentSlice.actions;
+
+export type {
+  HeaderAndHero,
+  AboutUs,
+  RoomType,
+  ContactInfo,
+  WebsiteContentState,
+};
+
+export default websiteContentSlice.reducer;

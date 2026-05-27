@@ -1,7 +1,7 @@
 "use client";
 
-import Footer from "@/components/template-one/Layout/Footer";
-import Navbar from "@/components/template-one/Layout/Navbar";
+import Footer from "@/components/template-one/Footer";
+import Navbar from "@/components/template-one/Navbar";
 import React from "react";
 
 export default function TemplateOneLayout({ children }: { children: React.ReactNode }) {

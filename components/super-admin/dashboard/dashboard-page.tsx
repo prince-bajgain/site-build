@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
-import WelcomeBackModal from "./welcome-back-modal";
+// import WelcomeBackModal from "./welcome-back-modal";
 import DateRangePage from "../super-admin-date-range";
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards";
 import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal";
@@ -65,11 +65,11 @@ export default function DashboardPage() {
         setOpen={setShowCreatePassword}
       />
 
-      <WelcomeBackModal
+      {/* <WelcomeBackModal
         open={showWelcome}
         setOpen={setShowWelcome}
         userName={adminName}
-      />
+      /> */}
 
       <div className="flex items-center justify-between">
         <div>
