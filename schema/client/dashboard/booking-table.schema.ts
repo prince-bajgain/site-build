@@ -2,15 +2,25 @@ import { z } from "zod";
 
 export const ClientDashboardRoomDetailsSchema = z.object({
 	id: z.number(),
+	created_at: z.string(),
+	updated_at: z.string(),
+	name: z.string(),
+	slug: z.string(),
+	price: z.number(),
+	main_image: z.string().nullable(),
+	capacity: z.number(),
 	room_number: z.string(),
-	room_type: z.string(),
-	price_per_night: z.string(),
+	is_booked: z.boolean(),
+	room_type: z.number(),
+	floor: z.number(),
+	facilities: z.array(z.number()),
 });
 
 export const ClientDashboardBookingSchema = z.object({
 	id: z.number(),
-	room: z.number(),
-	room_details: ClientDashboardRoomDetailsSchema,
+	room: ClientDashboardRoomDetailsSchema,
+	created_at: z.string(),
+	updated_at: z.string(),
 	full_name: z.string(),
 	email: z.string(),
 	phone: z.string(),
@@ -19,7 +29,15 @@ export const ClientDashboardBookingSchema = z.object({
 	guests: z.number(),
 	total_price: z.string(),
 	status: z.enum(["pending", "booked", "checked_in", "checked_out", "canceled", "cancelled"]),
-	created_at: z.string(),
+	is_extended: z.boolean(),
+	booking_type: z.string(),
+	before_extended_check_out: z.string().nullable(),
+	special_request: z.string().nullable(),
 });
 
-export const ClientDashboardBookingListSchema = z.array(ClientDashboardBookingSchema);
+export const ClientDashboardBookingListSchema = z.object({
+	count: z.number(),
+	next: z.string().nullable(),
+	previous: z.string().nullable(),
+	results: z.array(ClientDashboardBookingSchema),
+});

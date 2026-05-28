@@ -1,76 +1,114 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
+
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+import { showAppToast } from "@/components/common/toaster"
+import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+import { extendBookingStay } from "@/services/client/dashboard/extend-stay.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
   ExtendStayForm,
-  type ExtendStayRoomDetails,
 } from "../sub-modals/extend-stay/extend-stay-form"
 
 type ExtendStayModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
+  initialBookingId?: string | null
 }
 
-const extendStayRoomOptions: ExtendStayRoomDetails[] = [
-  {
-    value: "room-202",
-    label: "Room - 202",
-    guestName: "Pramesh Katuwal",
-    guestPhone: "9815364055",
-    checkedInDate: "2082-03-10",
-    checkedOutDate: "2082-03-14",
-    nights: "3 nights",
-    roomCharges: "Rs 16,000",
-    foodServices: "Rs 1,000",
-    extraAmountToPay: "Rs 4,000",
-    totalAmount: "Rs 21,000",
-  },
-  {
-    value: "room-101",
-    label: "Room - 101",
-    guestName: "Pramesh Katuwal",
-    guestPhone: "9815364055",
-    checkedInDate: "2082-03-12",
-    checkedOutDate: "2082-03-16",
-    nights: "4 nights",
-    roomCharges: "Rs 18,000",
-    foodServices: "Rs 2,000",
-    extraAmountToPay: "Rs 5,000",
-    totalAmount: "Rs 25,000",
-  },
-]
-
-export function ExtendStayModal({ open, onOpenChange }: ExtendStayModalProps) {
-  const [selectedRoom, setSelectedRoom] = useState("")
+export function ExtendStayModal({ open, onOpenChange, initialBookingId }: ExtendStayModalProps) {
+  const [selectedBookingId, setSelectedBookingId] = useState("")
   const roomSelectId = useId()
+  const queryClient = useQueryClient()
+  const { rows, isLoading } = useBookingTable()
 
-  const selectedRoomDetails = extendStayRoomOptions.find((room) => room.value === selectedRoom)
+  useEffect(() => {
+    if (!open) {
+      setSelectedBookingId("")
+      return
+    }
+
+    if (initialBookingId) {
+      setSelectedBookingId(initialBookingId)
+    }
+  }, [initialBookingId, open])
+
+  const roomOptions = useMemo(
+    () =>
+      rows.map((booking) => ({
+        value: booking.id,
+        label: `Room - ${booking.roomNo} · ${booking.guestName}`,
+      })),
+    [rows]
+  )
+
+  const selectedBooking = rows.find((booking) => booking.id === selectedBookingId) ?? null
 
   const handleModalOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {
-      setSelectedRoom("")
+      setSelectedBookingId("")
     }
 
     onOpenChange(nextOpen)
   }
+
+  const extendStayMutation = useMutation({
+    mutationFn: async (newCheckOutDate: string) => {
+      if (!selectedBooking) {
+        throw new Error("Select a booking before extending the stay.")
+      }
+
+      return extendBookingStay(selectedBooking.id, {
+        new_check_out_date: newCheckOutDate,
+      })
+    },
+    onSuccess: async (response) => {
+      await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
+
+      showAppToast({
+        title: "Extend Stay",
+        subtitle: response.message || "Stay extended successfully",
+      })
+
+      handleModalOpenChange(false)
+    },
+    onError: () => {
+      showAppToast({
+        title: "Extend Stay",
+        subtitle: "Failed to extend stay",
+      })
+    },
+  })
 
   return (
     <QuickActionModalShell
       open={open}
       onOpenChange={handleModalOpenChange}
       title="Extend Stay"
-      description="Select a room and extend the stay."
-      selectLabel="Select Hotel Room"
-      selectedRoom={selectedRoom}
-      onSelectedRoomChange={setSelectedRoom}
-      roomOptions={extendStayRoomOptions}
+      description="Select a booking and extend the stay."
+      selectLabel="Select Booking"
+      selectedRoom={selectedBookingId}
+      onSelectedRoomChange={setSelectedBookingId}
+      roomOptions={roomOptions}
       roomSelectId={roomSelectId}
-      selectPlaceholder="Option"
+      selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
     >
-      {selectedRoomDetails && (
-        <ExtendStayForm room={selectedRoomDetails} onCancel={() => handleModalOpenChange(false)} />
+      {selectedBooking ? (
+        <ExtendStayForm
+          booking={selectedBooking}
+          isSaving={extendStayMutation.isPending}
+          onCancel={() => handleModalOpenChange(false)}
+          onSubmit={async (newCheckOutDate) => {
+            await extendStayMutation.mutateAsync(newCheckOutDate)
+          }}
+        />
+      ) : (
+        <div className="rounded-none border border-dashed border-border/60 p-4 text-sm text-muted-foreground">
+          Select a booking to extend its stay.
+        </div>
       )}
     </QuickActionModalShell>
   )
