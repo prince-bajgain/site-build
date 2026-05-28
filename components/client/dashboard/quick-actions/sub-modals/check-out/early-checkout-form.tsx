@@ -1,13 +1,4 @@
-import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 
 import {
   CheckOutRoomSummary,
@@ -16,16 +7,14 @@ import {
 
 type EarlyCheckOutFormProps = {
   room: CheckOutRoomDetails
+  isSaving?: boolean
   onCancel: () => void
+  onSubmit: () => Promise<void> | void
 }
 
-export function EarlyCheckOutForm({ room, onCancel }: EarlyCheckOutFormProps) {
-  const handleCheckOutClick = () => {
-    onCancel()
-    showAppToast({
-      title: "Checked Out",
-      subtitle: "Guest checked out successfully",
-    })
+export function EarlyCheckOutForm({ room, isSaving, onCancel, onSubmit }: EarlyCheckOutFormProps) {
+  const handleCheckOutClick = async () => {
+    await onSubmit()
   }
 
   return (
@@ -33,26 +22,9 @@ export function EarlyCheckOutForm({ room, onCancel }: EarlyCheckOutFormProps) {
       <div className="space-y-2 border border-border/60 p-3">
         <h3 className="text-lg font-semibold text-neutral-9">Early Checkout</h3>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">How many days early is the guest leaving?</label>
-            <Input placeholder="Enter days leaving early" className="h-10 rounded-none" />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Refund Percentage</label>
-            <Select>
-              <SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
-                <SelectValue placeholder="Choose Refund Percentage" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="10">10%</SelectItem>
-                <SelectItem value="20">20%</SelectItem>
-                <SelectItem value="30">30%</SelectItem>
-                <SelectItem value="40">40%</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <p className="text-sm text-muted-foreground">
+          Checkout is now handled by the booking checkout endpoint.
+        </p>
       </div>
 
       <CheckOutRoomSummary room={room} />
@@ -74,10 +46,11 @@ export function EarlyCheckOutForm({ room, onCancel }: EarlyCheckOutFormProps) {
         </Button>
         <Button
           type="button"
+          disabled={isSaving}
           className="h-10 min-w-41 rounded-none bg-primary-6 text-white hover:bg-primary-7"
           onClick={handleCheckOutClick}
         >
-          Check Out Guest
+          {isSaving ? "Updating..." : "Check Out Guest"}
         </Button>
       </div>
     </div>

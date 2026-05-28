@@ -1,6 +1,12 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
+
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+import { showAppToast } from "@/components/common/toaster"
+import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+import { checkOutBooking } from "@/services/client/dashboard/check-out.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 
@@ -13,6 +19,7 @@ import {
 type CheckOutModalProps = {
 	open: boolean
 	onOpenChange: (open: boolean) => void
+	initialBookingId?: string | null
 }
 
 const checkOutTabs = [
@@ -22,56 +29,108 @@ const checkOutTabs = [
 
 type CheckOutType = (typeof checkOutTabs)[number]["id"]
 
-const checkOutRoomOptions: CheckOutRoomDetails[] = [
-	{
-		value: "checked-in-room-202",
-		label: "Room - 202",
-		guestName: "Pramesh Katuwal",
-		guestPhone: "9815364055",
-		guestCheckInDate: "2082-03-10",
-		guestCheckOutDate: "2082-03-14",
-		nights: "3 nights",
-		roomCharges: "Rs 16,000",
-		foodServices: "Rs 1,000",
-		amountPaid: "",
-		totalAmount: "Rs 17,000",
-		refundAmount: "Rs 4,000",
-	},
-	{
-		value: "checked-in-room-101",
-		label: "Room - 101",
-		guestName: "Pramesh Katuwal",
-		guestPhone: "9815364055",
-		guestCheckInDate: "2082-03-12",
-		guestCheckOutDate: "2082-03-16",
-		nights: "4 nights",
-		roomCharges: "Rs 18,000",
-		foodServices: "Rs 2,000",
-		amountPaid: "",
-		totalAmount: "Rs 20,000",
-		refundAmount: "Rs 5,000",
-	},
-]
+const calculateNights = (checkIn: string, checkOut: string) => {
+	const start = new Date(checkIn)
+	const end = new Date(checkOut)
 
-export function CheckOutModal({ open, onOpenChange }: CheckOutModalProps) {
-	const [activeTab, setActiveTab] = useState<CheckOutType>("timely")
-	const [selectedRoom, setSelectedRoom] = useState<string>("")
-	const roomSelectId = useId()
-
-	const selectedRoomDetails = checkOutRoomOptions.find((room) => room.value === selectedRoom)
-
-	const handleTabChange = (tabId: CheckOutType) => {
-		setActiveTab(tabId)
+	if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+		return "1 night"
 	}
+
+	const diffDays = Math.max(1, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)))
+
+	return `${diffDays} night${diffDays === 1 ? "" : "s"}`
+}
+
+const formatCurrency = (value: string) => {
+	const amount = Number(value)
+
+	if (!Number.isFinite(amount)) {
+		return value
+	}
+
+	return new Intl.NumberFormat("en-NP", {
+		style: "currency",
+		currency: "NPR",
+		minimumFractionDigits: 0,
+		maximumFractionDigits: 2,
+	}).format(amount)
+}
+
+export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOutModalProps) {
+	const [activeTab, setActiveTab] = useState<CheckOutType>("timely")
+	const [selectedBookingId, setSelectedBookingId] = useState<string>("")
+	const roomSelectId = useId()
+	const queryClient = useQueryClient()
+	const { rows, isLoading } = useBookingTable()
+
+	useEffect(() => {
+		if (!open) {
+			setActiveTab("timely")
+			setSelectedBookingId("")
+			return
+		}
+
+		if (initialBookingId) {
+			setSelectedBookingId(initialBookingId)
+		}
+	}, [initialBookingId, open])
+
+	const roomOptions: CheckOutRoomDetails[] = useMemo(
+		() =>
+			rows.map((booking) => ({
+				value: booking.id,
+				label: `Room - ${booking.roomNo}`,
+				guestName: booking.guestName,
+				guestPhone: booking.raw.phone,
+				guestCheckInDate: booking.checkIn,
+				guestCheckOutDate: booking.checkOut,
+				nights: calculateNights(booking.checkIn, booking.checkOut),
+				roomCharges: booking.amount,
+				foodServices: formatCurrency("0"),
+				amountPaid: booking.amount,
+				totalAmount: booking.amount,
+				refundAmount: formatCurrency("0"),
+			})),
+		[rows]
+	)
+
+	const selectedRoomDetails = roomOptions.find((room) => room.value === selectedBookingId)
 
 	const handleModalOpenChange = (nextOpen: boolean) => {
 		if (!nextOpen) {
 			setActiveTab("timely")
-			setSelectedRoom("")
+			setSelectedBookingId("")
 		}
 
 		onOpenChange(nextOpen)
 	}
+
+	const checkOutMutation = useMutation({
+		mutationFn: async () => {
+			if (!selectedBookingId) {
+				throw new Error("Select a booking before checking out.")
+			}
+
+			return checkOutBooking(selectedBookingId)
+		},
+		onSuccess: async (response) => {
+			await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
+
+			showAppToast({
+				title: "Checked Out",
+				subtitle: response.message || "Guest checked out successfully",
+			})
+
+			handleModalOpenChange(false)
+		},
+		onError: () => {
+			showAppToast({
+				title: "Checked Out",
+				subtitle: "Failed to check out guest",
+			})
+		},
+	})
 
 	return (
 		<QuickActionModalShell
@@ -81,29 +140,41 @@ export function CheckOutModal({ open, onOpenChange }: CheckOutModalProps) {
 			description="Choose a checkout type and select a checked-in room."
 			tabs={checkOutTabs}
 			activeTab={activeTab}
-			onTabChange={(tabId) => handleTabChange(tabId as CheckOutType)}
+			onTabChange={(tabId) => setActiveTab(tabId as CheckOutType)}
 			selectLabel="Select Hotel Room"
-			selectedRoom={selectedRoom}
-			onSelectedRoomChange={setSelectedRoom}
-			roomOptions={checkOutRoomOptions}
+			selectedRoom={selectedBookingId}
+			onSelectedRoomChange={setSelectedBookingId}
+			roomOptions={roomOptions}
 			roomSelectId={roomSelectId}
-			selectPlaceholder="Choose room"
+			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
-			{selectedRoomDetails && (
+			{selectedRoomDetails ? (
 				<div className="space-y-3">
 					{activeTab === "timely" ? (
 						<TimelyCheckOutForm
-							key={`timely-${selectedRoom}`}
+							key={`timely-${selectedBookingId}`}
 							room={selectedRoomDetails}
+							isSaving={checkOutMutation.isPending}
 							onCancel={() => handleModalOpenChange(false)}
+							onSubmit={async () => {
+								await checkOutMutation.mutateAsync()
+							}}
 						/>
 					) : (
 						<EarlyCheckOutForm
-							key={`early-${selectedRoom}`}
+							key={`early-${selectedBookingId}`}
 							room={selectedRoomDetails}
+							isSaving={checkOutMutation.isPending}
 							onCancel={() => handleModalOpenChange(false)}
+							onSubmit={async () => {
+								await checkOutMutation.mutateAsync()
+							}}
 						/>
 					)}
+				</div>
+			) : (
+				<div className="rounded-none border border-dashed border-border/60 p-4 text-sm text-muted-foreground">
+					Select a booking to continue.
 				</div>
 			)}
 		</QuickActionModalShell>
