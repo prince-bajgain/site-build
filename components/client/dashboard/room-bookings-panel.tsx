@@ -36,6 +36,13 @@ type RoomBookingsPanelProps = {
 
 export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
+  const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
+  const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
+  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
+  const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
+  const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
+  const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+
   if (isLoading) {
     return (
       <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
@@ -59,13 +66,6 @@ export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
       </Card>
     )
   }
-
-  const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
-  const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
-  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
-  const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
-  const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
-  const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
 
   const openBookingDetails = (booking: BookingRow) => {
     setSelectedBooking(booking)
