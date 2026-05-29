@@ -1,71 +1,105 @@
-const benefits = [
+
+"use client";
+
+import Image from "next/image";
+
+const values = [
   {
-    title: "Best Rate Guarantee",
+    number: "1",
+    title: "Passion",
     description:
       "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
   {
-    title: "24/7 Concierge Service",
+    number: "2",
+    title: "Integrity",
     description:
-      "Our dedicated concierge team is available around the clock to arrange theatre tickets, restaurant reservations, and bespoke experiences.",
+      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
   {
-    title: "Prime Location",
+    number: "3",
+    title: "Excellence",
     description:
-      "Situated in the heart of Mayfair, steps away from Hyde Park, Bond Street, and London's finest cultural landmarks.",
+      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
   {
-    title: "Personalised Experience",
+    number: "4",
+    title: "Passion",
     description:
-      "From pillow preferences to dietary requirements, we remember every detail to tailor your stay perfectly.",
+      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
   {
-    title: "Complimentary Upgrades",
+    number: "5",
+    title: "Integrity",
     description:
-      "Loyalty members enjoy complimentary room upgrades, late checkout, and exclusive access to our private lounge.",
+      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
   {
-    title: "Wellness & Wellbeing",
+    number: "6",
+    title: "Excellence",
     description:
-      "Enjoy complimentary access to our spa facilities, morning yoga sessions, and a curated wellness minibar in every room.",
+      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
   },
 ];
 
-export default function BenefitsSection() {
+const BenifitsSection = () => {
   return (
-    <section className="bg-[#FAF5E7] py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-1 lg:px-2">
+    <section className="bg-neutral-2 py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
-            Benefits
+          <p
+            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Benifits
           </p>
+
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary-12 mb-4 leading-tight"
+            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
           >
-            What makes us different
+            What Makes&apos;s Us Different
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+
+          {/* Decorative line */}
+          <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
+            <Image
+              src="/line(2).png"
+              alt="line"
+              width={280}
+              height={24}
+            />
+          </div>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 min-h-87.5 ">
+          {values.map((value) => (
             <div
-              key={benefit.title}
-              className="border border-[#8F6B09]/10 bg-[#FFF8EC] p-8"
+              key={value.number}
+              className="relative bg-neutral-1 px-10 py-12 flex flex-col shadow-xl hover:shadow-2xl"
             >
-              <h3
+              {/* Large faded number */}
+              <span className="absolute top-2 left-8 text-[90px] font-light text-neutral-5 leading-none select-none"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-xl md:text-2xl font-bold text-[#8F6B09] mb-5 leading-snug"
               >
-                {benefit.title}
-              </h3>
-              <p className="text-[14px] leading-[1.85] text-[#AB800A]">
-                {benefit.description}
-              </p>
+                {value.number}
+              </span>
+
+              <div className="relative z-10 mt-16">
+                <h3 className="text-xl font-bold text-neutral-11 mb-4"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  {value.title}
+                </h3>
+                <p className="text-sm text-neutral-9 leading-[1.85]"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  {value.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -73,4 +107,6 @@ export default function BenefitsSection() {
       </div>
     </section>
   );
-}
+};
+
+export default BenifitsSection;
