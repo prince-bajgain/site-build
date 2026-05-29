@@ -9,6 +9,5 @@ export type CheckOutResponse = {
 
 export const checkOutBooking = async (bookingId: string) => {
 	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING.BOOKINGS}${bookingId}/checkout/`);
-
 	return response.data as CheckOutResponse;
 };
