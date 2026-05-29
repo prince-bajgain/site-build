@@ -1,80 +1,143 @@
+
+"use client";
+
 import Image from "next/image";
 
 const reviews = [
   {
     id: 1,
+    name: "James Thorton",
     quote:
       '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    name: "James Thornton",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
   },
   {
     id: 2,
+    name: "James Thorton",
     quote:
-      '"In 20 years of reviewing luxury hotels worldwide, The Royal remains my gold standard. The service is intuitive, warm, and genuinely exceptional."',
-    name: "Lady Catherine Pembroke",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80",
+      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
   },
   {
     id: 3,
+    name: "James Thorton",
     quote:
-      '"A masterclass in hospitality. The culinary program alone is worth the visit, but paired with the spa and impeccable rooms, it\'s an unrivalled experience."',
-    name: "Dr. Sophia Chen",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80",
+      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
+    avatar:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80",
+  },
+  {
+    id: 4,
+    name: "James Thorton",
+    quote:
+      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
+  },
+  {
+    id: 5,
+    name: "James Thorton",
+    quote:
+      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
+  },
+  {
+    id: 6,
+    name: "James Thorton",
+    quote:
+      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
+    avatar:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80",
   },
 ];
 
-export default function GuestReviewsSection() {
+function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
   return (
-    <section className="bg-[#0D2137] py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-1 lg:px-2">
+    <div className="flex flex-col items-center text-center  py-10 bg-neutral-1 shadow-xl">
+      {/* Avatar */}
+      <div className="relative w-16 h-16 rounded-full overflow-hidden mb-5 shrink-0">
+        <Image
+          src={review.avatar}
+          alt={review.name}
+          fill
+          className="object-cover object-center grayscale"
+          sizes="64px"
+        />
+      </div>
+
+      {/* Name */}
+      <h3
+        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        className="text-2xl font-light text-neutral-11 mb-0"
+      >
+        {review.name}
+      </h3>
+
+      {/* Decorative line */}
+      <div className="mb-3 overflow-hidden flex items-center justify-center">
+        <Image
+          src="/line(2).png"
+          alt="line"
+          width={280}
+          height={24}
+        />
+      </div>
+
+      {/* Quote */}
+      <p className="text-sm text-neutral-9 leading-normal font-light"
+        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+      >
+        {review.quote}
+      </p>
+    </div>
+  );
+}
+
+const GuestSection = () => {
+  return (
+    <section className="bg-neutral-2 py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-         <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
+          <p
+            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
             Guest Review
           </p>
+
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
+            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
           >
-            What our Guests Say
+            What our customer says
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+
+          {/* Decorative line */}
+          <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
+            <Image
+              src="/line(2).png"
+              alt="line"
+              width={280}
+              height={24}
+            />
+          </div>
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((review) => (
-            <div
-              key={review.id}
-              className="border border-white/10 bg-white/5 p-8 flex flex-col justify-between gap-10 hover:bg-white/8 transition-colors duration-300 cursor-pointer"
-            >
-              {/* Quote */}
-              <p className="text-white/85 text-[15px] leading-[1.85] font-light">
-                {review.quote}
-              </p>
-
-              {/* Author */}
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 shrink-0 overflow-hidden">
-                  <Image
-                    src={review.avatar}
-                    alt={review.name}
-                    fill
-                    className="object-cover object-center"
-                    sizes="40px"
-                  />
-                </div>
-                <span className="text-white text-[11px] font-semibold tracking-wide">
-                  {review.name}
-                </span>
-              </div>
-            </div>
+            <ReviewCard key={review.id} review={review} />
           ))}
         </div>
 
       </div>
     </section>
   );
-}
+};
+
+export default GuestSection;
