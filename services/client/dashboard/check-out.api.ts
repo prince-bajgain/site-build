@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from "@/services/api.config";
 import apiClient from "@/services/axios-api-client";
 
 export type CheckOutResponse = {
@@ -7,7 +8,7 @@ export type CheckOutResponse = {
 };
 
 export const checkOutBooking = async (bookingId: string) => {
-	const response = await apiClient.post(`/api/v1/booking/bookings/${bookingId}/check-out/`);
+	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING.BOOKINGS}${bookingId}/checkout/`);;
 
 	return response.data as CheckOutResponse;
 };
