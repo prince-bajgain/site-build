@@ -5,7 +5,7 @@ import { normalizeHostname } from "@/lib/frontend-url";
 import CurrentOrganizationHydrator, {
   type CurrentOrganizationPayload,
 } from "@/components/common/current-organization-hydrator";
-import TempNineHome from "@/template/(templateNine)/heritage/page";
+import TempNineHome from "@/template/(templateNine)/landing/page";
 import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
 import TempOneHome from "@/template/(templateone)/templateone-home/page";
