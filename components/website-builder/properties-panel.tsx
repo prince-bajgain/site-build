@@ -48,7 +48,7 @@ export default function PropertiesPanel({
   selectedSection,
   pageType,
 }: PropertiesPanelProps) {
-  const [, setIsRoomModalOpen] = useState(false);
+  const [openRoomTypeSignal, setOpenRoomTypeSignal] = useState(0);
   const [openAwardsSignal, setOpenAwardsSignal] = useState(0);
   const [openBenefitsSignal, setOpenBenefitsSignal] = useState(0);
   const [isBenefitModalOpen, setIsBenefitModalOpen] = useState(false);
@@ -177,10 +177,10 @@ export default function PropertiesPanel({
         <h2 className="text-2xl font-medium text-foreground">{selectedSection.name}</h2>
         {isRoomsSection ? (
           <button className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-            onClick={() => setIsRoomModalOpen(true)}
+            onClick={() => setOpenRoomTypeSignal((prev) => prev + 1)}
             >
             <Plus className="h-4 w-4" />
-            Add More Room
+            Add New Room Type
           </button>
         ) : isAwardsSection ? (
           <button
@@ -398,7 +398,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'rooms' && pageType === PAGE_TYPES.home && (
-        <RoomSuitesSection />
+        <RoomSuitesSection openAddModalSignal={openRoomTypeSignal} />
       )}
 
       {selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms && (
