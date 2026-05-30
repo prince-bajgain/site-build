@@ -14,7 +14,7 @@ import CommonHeaderSection from './common/common-header';
 import { useCommonHeader } from '@/hooks/client/website-builder/use-common-header';
 import ContactSection from './common/contact-us';
 import AboutSection from './sub-section/home/about-us';
-import RoomSuitesSection from './sub-section/home/room-suites';
+import RoomSuitesSection from './sub-section/home/home-room-suites';
 import AwardsRecognitionSection from './sub-section/home/awards-recognition';
 import GuestTestimonialsSection from './sub-section/home/guest-testimonials';
 import BenefitsSection from './sub-section/home/benefits';

@@ -9,11 +9,13 @@ export type RoomApiItem = {
   name: string;
   slug: string;
   price: number;
-  main_image?: File | null | undefined;
+  main_image?: string | File | null | undefined;
   capacity: number;
   room_number: string;
   floor:number;
   facilities: string[];
+  room_type?: string;
+  is_visible?: boolean;
 };
 
 export type CreateRoomPayload = {
