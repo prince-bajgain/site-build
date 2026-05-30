@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from "@/services/api.config";
 import apiClient from "@/services/axios-api-client";
 
 export type ExtendStayPayload = {
@@ -11,7 +12,6 @@ export type ExtendStayResponse = {
 };
 
 export const extendBookingStay = async (bookingId: string, payload: ExtendStayPayload) => {
-	const response = await apiClient.post(`/api/v1/booking/bookings/${bookingId}/extend-stay/`, payload);
-
+	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING}/${bookingId}/extend-stay/`, payload);
 	return response.data as ExtendStayResponse;
 };
