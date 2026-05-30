@@ -6,4 +6,3 @@ export const getDashboardStats = async () => {
 
   return DashboardStatsSchema.parse(res.data);
 };
-n

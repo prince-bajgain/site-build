@@ -1,40 +1,50 @@
-import { store } from "@/store/store";
-import {
-  setAccessToken,
-  setRefreshToken,
-  setUser,
-  setBackendDomain,
-} from "@/store/features/authentication-slice";
 import { User } from "@/types/auth/user.types";
 
-export const getAccessToken = (): string | null => {
-  return store.getState().authentication.accessToken;
+const PERSISTED_AUTH_KEY = `persist:authentication`;
+
+const readPersistedAuth = (): Record<string, any> | null => {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = window.localStorage.getItem(PERSISTED_AUTH_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+
+    // redux-persist may serialize nested objects as JSON strings; try to parse common fields
+    const tryParse = (value: unknown) => {
+      if (typeof value !== "string") return value;
+      try {
+        return JSON.parse(value);
+      } catch {
+        return value;
+      }
+    };
+
+    return Object.fromEntries(
+      Object.entries(parsed).map(([k, v]) => [k, tryParse(v)]),
+    );
+  } catch {
+    return null;
+  }
 };
 
-export const setAccessTokenRedux = (token: string): void => {
-  store.dispatch(setAccessToken(token));
+export const getAccessToken = (): string | null => {
+  const auth = readPersistedAuth();
+  return auth?.accessToken ?? null;
 };
 
 export const getRefreshToken = (): string | null => {
-  return store.getState().authentication.refreshToken;
-};
-
-export const setRefreshTokenRedux = (token: string): void => {
-  store.dispatch(setRefreshToken(token));
+  const auth = readPersistedAuth();
+  return auth?.refreshToken ?? null;
 };
 
 export const getStoredUser = (): User | null => {
-  return store.getState().authentication.user;
-};
-
-export const setStoredUser = (user: User): void => {
-  store.dispatch(setUser(user));
+  const auth = readPersistedAuth();
+  return (auth?.user as User) ?? null;
 };
 
 export const getBackendDomain = (): string | null => {
-  return store.getState().authentication.backendDomain;
-};
-
-export const setBackendDomainRedux = (domain: string | null): void => {
-  store.dispatch(setBackendDomain(domain));
+  const auth = readPersistedAuth();
+  return (auth?.backendDomain as string) ?? null;
 };

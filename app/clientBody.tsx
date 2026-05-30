@@ -6,6 +6,7 @@ import { logout } from "@/store/features/authentication-slice";
 import { isAuthFrontendHost } from "@/lib/frontend-url";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchCommonHomePageData } from "@/store/features/website-content-slice";
 
 export default function ClientBody({
   children,
@@ -17,6 +18,9 @@ export default function ClientBody({
   const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.authentication);
   const isAuthHost = isAuthFrontendHost();
+  const websiteContentStatus = useAppSelector(
+    (state) => state.websiteContent.status,
+  );
 
   useEffect(() => {
     document.body.className = "antialiased";
@@ -50,6 +54,16 @@ export default function ClientBody({
       }
     }
   }, [pathname, accessToken, router, isAuthEntryPage, user, isAuthHost]);
+
+  useEffect(() => {
+    // Fetch common home page data on client startup for all hosts except the restricted auth host
+    if (
+      !isAuthHost &&
+      (websiteContentStatus === "idle" || websiteContentStatus === "failed")
+    ) {
+      dispatch(fetchCommonHomePageData());
+    }
+  }, [dispatch, isAuthHost, websiteContentStatus]);
 
   // if (!accessToken && !isPublic) {
   //   return null;

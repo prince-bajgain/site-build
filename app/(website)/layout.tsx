@@ -1,8 +1,46 @@
-import type { ReactNode } from "react";
-import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+"use client";
 
-export default async function WebsiteLayout({ children }: { children: ReactNode }) {
-  const { TemplateLayout } = await getPublicTemplateContext();
+import { useAppSelector } from "@/store/hooks";
+import TemplateOneLayout from "@/template/(templateone)/layout";
+import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import TemplateFiveLayout from "@/template/(templatefive)/layout";
+import TemplateFourLayout from "@/template/(templatefour)/layout";
 
-  return <TemplateLayout>{children}</TemplateLayout>;
+const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
+  string,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  "template-5": TemplateFiveLayout,
+  "template-4": TemplateFourLayout,
+  "template-1": TemplateOneLayout,
+  "template-2": TemplateTwoLayout,
+};
+
+const TEMPLATE_LAYOUT_ID_MAP: Record<
+  number,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  32: TemplateFiveLayout,
+  31: TemplateFourLayout,
+  35: TemplateOneLayout,
+  33: TemplateTwoLayout,
+};
+
+export default function WebsiteLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const currentOrganization = useAppSelector(
+    (state) => state.currentOrganization,
+  );
+
+  const LayoutComponent =
+    (currentOrganization.uniqueIdentifier &&
+      TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier]) ||
+    (currentOrganization.templateId &&
+      TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId]) ||
+    TemplateOneLayout;
+
+  return <LayoutComponent>{children}</LayoutComponent>;
 }

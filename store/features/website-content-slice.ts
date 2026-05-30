@@ -1,4 +1,12 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
+import {
+  getCommonHomePageData,
+  type CommonHomePageData,
+} from "@/services/public/common-home-page.api";
 
 type HeaderAndHero = {
   id: number;
@@ -78,22 +86,45 @@ const initialState: WebsiteContentState = {
   error: null,
 };
 
+export const fetchCommonHomePageData = createAsyncThunk(
+  "websiteContent/fetchCommonHomePageData",
+  async () => {
+    return await getCommonHomePageData();
+  },
+);
+
+const normalizeWebsiteContentPayload = (payload: any) => {
+  if (
+    payload &&
+    typeof payload === "object" &&
+    payload.data &&
+    typeof payload.data === "object" &&
+    "header_and_hero" in payload.data
+  ) {
+    return payload.data;
+  }
+  return payload;
+};
+
 const websiteContentSlice = createSlice({
   name: "websiteContent",
   initialState,
   reducers: {
     setWebsiteContent: (
       state,
-      action: PayloadAction<Omit<WebsiteContentState, "status" | "error">>,
+      action:
+        | PayloadAction<Omit<WebsiteContentState, "status" | "error">>
+        | any,
     ) => {
-      state.header_and_hero = action.payload.header_and_hero;
-      state.awards_and_recognition = action.payload.awards_and_recognition;
-      state.benefits = action.payload.benefits;
-      state.testemonials = action.payload.testemonials;
-      state.facilities_home_page = action.payload.facilities_home_page;
-      state.about_us = action.payload.about_us;
-      state.room_types = action.payload.room_types;
-      state.contact_info = action.payload.contact_info;
+      const responsePayload = normalizeWebsiteContentPayload(action.payload);
+      state.header_and_hero = responsePayload.header_and_hero;
+      state.awards_and_recognition = responsePayload.awards_and_recognition;
+      state.benefits = responsePayload.benefits;
+      state.testemonials = responsePayload.testemonials;
+      state.facilities_home_page = responsePayload.facilities_home_page;
+      state.about_us = responsePayload.about_us;
+      state.room_types = responsePayload.room_types;
+      state.contact_info = responsePayload.contact_info;
       state.status = "succeeded";
       state.error = null;
     },
@@ -108,6 +139,30 @@ const websiteContentSlice = createSlice({
     clearWebsiteContent: () => ({
       ...initialState,
     }),
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchCommonHomePageData.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(fetchCommonHomePageData.fulfilled, (state, action) => {
+        const responsePayload = normalizeWebsiteContentPayload(action.payload);
+        state.header_and_hero = responsePayload.header_and_hero;
+        state.awards_and_recognition = responsePayload.awards_and_recognition;
+        state.benefits = responsePayload.benefits;
+        state.testemonials = responsePayload.testemonials;
+        state.facilities_home_page = responsePayload.facilities_home_page;
+        state.about_us = responsePayload.about_us;
+        state.room_types = responsePayload.room_types;
+        state.contact_info = responsePayload.contact_info;
+        state.status = "succeeded";
+        state.error = null;
+      })
+      .addCase(fetchCommonHomePageData.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message ?? "Failed to load website content";
+      });
   },
 });
 
@@ -124,6 +179,7 @@ export type {
   RoomType,
   ContactInfo,
   WebsiteContentState,
+  CommonHomePageData,
 };
 
 export default websiteContentSlice.reducer;
