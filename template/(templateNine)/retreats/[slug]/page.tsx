@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
     Waves,
     Dumbbell,
@@ -10,13 +10,13 @@ import {
     ShieldCheck,
     Wine,
 } from "lucide-react";
-import router from "next/router";
 
 /* ─── Static room data (mirrors the listing page) ─── */
 const rooms = [
     {
         id: 1,
-        name: "Room 101",
+        name: "Standard Room",
+        slug: "standard-room-101",
         guests: 2,
         type: "Standard Room",
         price: 5000,
@@ -33,7 +33,8 @@ const rooms = [
     },
     {
         id: 2,
-        name: "Room 102",
+        name: "Standard Room",
+        slug: "standard-room-102",
         guests: 2,
         type: "Standard Room",
         price: 5000,
@@ -50,7 +51,8 @@ const rooms = [
     },
     {
         id: 3,
-        name: "Room 103",
+        name: "Standard Room",
+        slug: "standard-room-103",
         guests: 2,
         type: "Standard Room",
         price: 5000,
@@ -67,7 +69,8 @@ const rooms = [
     },
     {
         id: 4,
-        name: "Room 201",
+        name: "Deluxe Room",
+        slug: "deluxe-room-201",
         guests: 2,
         type: "Deluxe Room",
         price: 8000,
@@ -78,7 +81,8 @@ const rooms = [
     },
     {
         id: 5,
-        name: "Room 202",
+        name: "Deluxe Room",
+        slug: "deluxe-room-202",
         guests: 2,
         type: "Deluxe Room",
         price: 8000,
@@ -89,7 +93,8 @@ const rooms = [
     },
     {
         id: 6,
-        name: "Room 203",
+        name: "Deluxe Room",
+        slug: "deluxe-room-203",
         guests: 3,
         type: "Deluxe Room",
         price: 10000,
@@ -110,10 +115,9 @@ const facilities = [
     { label: "Wine Cellar", icon: Wine },
 ];
 
-export default function RoomDetailPage() {
-    const params = useParams();
-    const roomId = Number(params?.id);
-    const room = rooms.find((r) => r.id === roomId);
+export default function RoomDetailPage({ slug }: { slug: string }) {
+    const router = useRouter();
+    const room = rooms.find((r) => r.slug === slug);
 
     if (!room) {
         return (
@@ -132,7 +136,7 @@ export default function RoomDetailPage() {
         <div className="min-h-screen bg-neutral-1 mx-auto max-w-7xl py-10 lg:pt-24">
             <div className="flex flex-col lg:flex-row">
                 
-                <div className="relative w-full lg:w-1/2 h-[400px] sm:h-[500px] lg:h-screen lg:sticky lg:top-0">
+                <div className="relative w-full lg:w-1/2 h-100 sm:h-125 lg:h-screen lg:sticky lg:top-0">
                     {/* Dark Overlay */}
                     <div className="absolute inset-0 bg-black/30 rounded-none"></div>
                     <Image
@@ -209,7 +213,7 @@ export default function RoomDetailPage() {
                         <button
                             className="w-full py-4 bg-light-4 hover:bg-red-800 text-neutral-1 text-[12px] tracking-[0.2em] uppercase font-light transition-colors duration-200 cursor-pointer mb-4"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            onClick={() => {router.push(`/retreats/${roomId}/booking`)}}
+                            onClick={() => { router.push(`/hotelrooms/${room.slug}/booking`); }}
                         >
                             Book Now
                         </button>

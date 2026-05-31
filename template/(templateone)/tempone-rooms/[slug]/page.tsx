@@ -6,14 +6,10 @@ import Link from "next/link";
 import { getRoomById } from "../../../../services/public/room.api";
 
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
 
-export default async function RoomDetails({ params }: Props) {
-  const { id } = await params;
 
-  const rawRoom = await getRoomById(id);
+export default async function RoomDetails({ slug }: { slug: string }) {
+  const rawRoom = await getRoomById(slug);
 
   if (!rawRoom) return notFound();
 
@@ -53,7 +49,7 @@ export default async function RoomDetails({ params }: Props) {
             </div>
 
             {/* RIGHT SIDE */}
-            <div className="hidden md:grid grid-rows-2 gap-3 h-[250px] md:h-[400px] lg:h-[450px]">
+            <div className="hidden md:grid grid-rows-2 gap-3 h-62.5 md:h-100 lg:h-112.5">
 
               {galleryImages.slice(1, 3).map((img, idx) => (
                 <div key={idx} className="relative h-full">

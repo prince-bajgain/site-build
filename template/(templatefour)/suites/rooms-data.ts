@@ -1,6 +1,7 @@
 export const rooms = [
     {
         id: 1,
+        slug: "standard-room",
         title: "Standard Room",
         category: "DELUXE ROOM",
         price: "$1,700",
@@ -16,7 +17,8 @@ export const rooms = [
     },
     {
         id: 2,
-        title: "Standard Room",
+        slug: "room-202",
+        title: "Room 202",
         category: "DELUXE ROOM",
         price: "$1,700",
         image:
@@ -31,6 +33,7 @@ export const rooms = [
     },
     {
         id: 3,
+        slug: "premium-suite",
         title: "Premium Suite",
         category: "PREMIUM SUITE",
         price: "$2,500",
@@ -46,6 +49,7 @@ export const rooms = [
     },
     {
         id: 4,
+        slug: "luxury-room",
         title: "Luxury Room",
         category: "DELUXE ROOM",
         price: "$1,900",
@@ -61,6 +65,7 @@ export const rooms = [
     },
     {
         id: 5,
+        slug: "executive-suite",
         title: "Executive Suite",
         category: "PREMIUM SUITE",
         price: "$3,200",
@@ -76,6 +81,7 @@ export const rooms = [
     },
     {
         id: 6,
+        slug: "presidential-villa",
         title: "Presidential Villa",
         category: "PRESIDENTIAL VILLA",
         price: "$5,500",

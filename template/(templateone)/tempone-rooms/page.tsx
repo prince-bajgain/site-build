@@ -154,7 +154,7 @@ const RoomsAndSuites = () => {
                                         </div>
 
                                         <Link
-                                            href={`/room/${room.id}`}
+                                            href={`/hotelrooms/${room.id}`}
                                             className="bg-[#C9960C] text-white text-[10px] px-4 py-2"
                                         >
                                             Book Now
