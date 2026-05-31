@@ -1,6 +1,7 @@
 import apiClient from "@/services/axios-api-client";
 import API_ENDPOINTS from "@/services/api.config";
 import { appendCompressedImage } from "@/lib/image-upload";
+import { CreateRoomPayload, UpdateRoomPayload, RoomApiItem } from "@/types/client/website-builder/room-payload.types";
 
 export const getRooms = async () => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE);
