@@ -14,63 +14,6 @@ const unwrapData = <T>(raw: unknown): T => {
   return raw as T;
 };
 
-export type RoomTypeApiItem = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  slug: string;
-  starting_price: number;
-  image: string | null;
-  is_visible?: boolean;
-};
-
-export type RoomFacilityItemApiItem = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  category: number;
-};
-
-export type RoomImageApiItem = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  image: string;
-  room: number;
-};
-
-export type CreateRoomTypePayload = {
-  name: string;
-  startingPrice: string | number;
-};
-
-export type UpdateRoomTypePayload = {
-  name?: string;
-  startingPrice?: string | number;
-  isVisible?: boolean;
-};
-
-export type CreateRoomFacilityItemPayload = {
-  name: string;
-  category: number;
-};
-
-export type UpdateRoomFacilityItemPayload = {
-  name?: string;
-};
-
-export type CreateRoomImagePayload = {
-  room: number;
-  image: File;
-};
-
-export type UpdateRoomImagePayload = {
-  room?: number;
-  image?: File | null;
-};
-
 export const getRoomTypes = async (): Promise<RoomTypeApiItem[]> => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_TYPE_BASE);
   const payload = unwrapData<unknown>(response.data);
