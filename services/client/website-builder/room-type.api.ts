@@ -1,7 +1,7 @@
 import apiClient from "@/services/axios-api-client";
 import API_ENDPOINTS from "@/services/api.config";
 import { appendCompressedImage } from "@/lib/image-upload";
-import { CreateRoomFacilityItemPayload, CreateRoomImagePayload, CreateRoomTypePayload, RoomFacilityItemApiItem, RoomImageApiItem, RoomTypeApiItem, UpdateRoomFacilityItemPayload, UpdateRoomImagePayload, UpdateRoomTypePayload } from "@/types/client/website-builder/room.types";
+import { CreateRoomFacilityItemPayload, CreateRoomImagePayload, CreateRoomTypePayload, RoomFacilityItemApiItem, RoomImageApiItem, RoomTypeApiItem, UpdateRoomFacilityItemPayload, UpdateRoomImagePayload, UpdateRoomTypePayload } from "@/types/client/website-builder/room-categories.types";
 
 type ApiWrappedResponse
 <T> = {
