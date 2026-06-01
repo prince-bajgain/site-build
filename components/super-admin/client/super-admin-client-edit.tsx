@@ -18,10 +18,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-
-import { useUpdateCustomer } from "@/hooks/super-admin/client"
+import { useUpdateClient } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
-import { useGetTemplates } from "@/hooks/super-admin/template"
 
 interface EditClientDialogProps {
   open: boolean
@@ -38,7 +36,7 @@ type FieldErrors = {
   address?: string
   expiryDate?: string
   amount?: string
-  template?: string
+  planning?: string
 }
 
 function FieldError({ message }: { message?: string }) {
@@ -51,44 +49,33 @@ export function EditClientDialog({
   client,
   onClose,
 }: EditClientDialogProps) {
-
-  const [fullName, setFullName] = useState("")
   const [name, setName] = useState("")
+  const [fullName, setFullName] = useState("")
   const [status, setStatus] = useState("")
   const [phone, setPhone] = useState("")
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState("")
   const [amount, setAmount] = useState("")
-  const [template, setTemplate] = useState("")
-  const [location, setLocation] = useState("")
-
+  const [planning, setPlanning] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
 
-  const { mutate: updateCustomer } = useUpdateCustomer()
-  const { data: templates } = useGetTemplates()
+  const { mutate: updateClient } = useUpdateClient()
 
-useEffect(() => {
-  if (client) {
-    setName(client.name ?? "")
-    setFullName(client.full_name ?? "")
-    setStatus(client.is_active ? "active" : "inactive")
-
-    setPhone(client.phone ?? "")
-    setEmail(client.email ?? "")
-    setAddress(client.address ?? "")
-
-    setExpiryDate(client.expiryDate ?? "")
-    setAmount(String(client.amount ?? ""))
-
-    setTemplate(String(client.template?.id ?? ""))
-    setLocation(client.location ?? "")
-
-    setErrors({})
-  }
-
-  console.log("editclient", client)
-}, [client])
+  useEffect(() => {
+    if (client) {
+      setName(client.name ?? "")
+      setFullName(client.full_name ?? "")
+      setStatus(client.is_active ? "active" : "inactive")
+      setPhone(client.phone_number ?? "")
+      setEmail(client.email ?? "")
+      setAddress(client.address ?? "")
+      setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
+      setAmount(String(client.amount ?? 0))
+      setPlanning(client.planning ?? "")
+      setErrors({})
+    }
+  }, [client])
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
@@ -97,78 +84,82 @@ useEffect(() => {
   const validate = (): boolean => {
     const newErrors: FieldErrors = {}
 
-    if (!name.trim()) newErrors.name = "Name is required."
+    if (!name.trim()) newErrors.name = "Client name is required."
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
     if (!phone.trim()) newErrors.phone = "Phone number is required."
     if (!email.trim()) newErrors.email = "Email is required."
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      newErrors.email = "Enter a valid email address."
     if (!address.trim()) newErrors.address = "Address is required."
     if (!expiryDate) newErrors.expiryDate = "Expiry date is required."
     if (!amount) newErrors.amount = "Amount is required."
-    if (!template) newErrors.template = "Template is required."
+    else if (isNaN(Number(amount)) || Number(amount) <= 0)
+      newErrors.amount = "Enter a valid positive amount."
+    if (!planning.trim()) newErrors.planning = "Plan is required."
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
- const handleSave = () => {
-  if (!client || !validate()) return
+  const handleSave = () => {
+    if (!client) return
+    if (!validate()) return
 
-  const payload = {
-    full_name: fullName,
-    name: name,
-    amount,
-    email,
-    phone_number: phone,
-    address,
-    location,
-    expire_date: expiryDate,
-    is_active: status === "active",
-    template: Number(template),
+    updateClient(
+      {
+        id: client.id,
+        payload: {
+          name,
+          full_name: fullName,
+          is_active: status === "active",
+          phone_number: phone,
+          email,
+          address,
+          expire_date: expiryDate,
+          amount: Number(amount),
+          planning,
+        },
+      },
+      {
+        onSuccess: () => {
+          showAppToast({
+            title: "Client Updated",
+            subtitle: "Client details updated successfully",
+          })
+          onClose()
+        },
+        onError: (error: any) => {
+          const data = error?.response?.data
+
+          if (data && typeof data === "object") {
+            const serverErrors: FieldErrors = {}
+
+            if (data.email) serverErrors.email = "Email is already registered."
+            if (data.phone || data.phone_number)
+              serverErrors.phone = "Phone number is invalid or already exists."
+            if (data.address) serverErrors.address = "Address is invalid."
+            if (data.name) serverErrors.name = "Client name is already taken."
+
+            if (Object.keys(serverErrors).length > 0) {
+              setErrors((prev) => ({ ...prev, ...serverErrors }))
+            } else {
+              const message = Object.entries(data)
+                .map(([field, errs]) =>
+                  `${field}: ${Array.isArray(errs) ? errs.join(", ") : errs}`
+                )
+                .join(" | ")
+              showAppToast({ title: "Error", subtitle: message })
+            }
+          } else {
+            showAppToast({ title: "Error", subtitle: "Failed to update client." })
+          }
+        },
+      }
+    )
   }
 
-  updateCustomer(
-    {
-      id: client.id,
-      payload,
-    },
-    {
-      onSuccess: (response) => {
-        console.log("Update Success:", response)
-
-        showAppToast({
-          title: "Client Updated",
-          subtitle: "Client details updated successfully",
-        })
-
-        onClose()
-      },
-
-      onError: (error: any) => {
-        console.log("Update Error:", error)
-        console.log("Error Response:", error?.response?.data)
-
-        const data = error?.response?.data
-
-        if (data?.email) {
-          setErrors((p) => ({
-            ...p,
-            email: "Email already exists",
-          }))
-        }
-
-        if (data?.phone_number) {
-          setErrors((p) => ({
-            ...p,
-            phone: "Phone already exists",
-          }))
-        }
-      },
-    }
-  )
-}
   const inputClass = (field: keyof FieldErrors) =>
-    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""
-    }`
+    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""}`
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -179,8 +170,14 @@ useEffect(() => {
           <DialogTitle className="text-[17px] font-bold text-gray-900">
             Edit Client Details
           </DialogTitle>
-
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 
+             focus:outline-none focus:ring-0 focus-visible:ring-0 
+             border-0 shadow-none"
+            onClick={onClose}
+          >
             <X className="size-5" />
           </Button>
         </DialogHeader>
@@ -189,16 +186,14 @@ useEffect(() => {
         <div className="px-6 py-5">
           <div className="grid grid-cols-2 gap-x-5 gap-y-4">
 
-            {/* Name */}
+            {/* Client Name */}
             <div className="space-y-1.5">
-              <Label>Client Name <span className="text-red-500">*</span> </Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Client Name <span className="text-red-500">*</span>
+              </Label>
               <Input
                 value={name}
-                placeholder="Enter client name"
-                onChange={(e) => {
-                  setName(e.target.value)
-                  clearFieldError("name")
-                }}
+                onChange={(e) => { setName(e.target.value); clearFieldError("name") }}
                 className={inputClass("name")}
               />
               <FieldError message={errors.name} />
@@ -206,14 +201,12 @@ useEffect(() => {
 
             {/* Full Name */}
             <div className="space-y-1.5">
-              <Label>Full Name <span className="text-red-500">*</span> </Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Full Name <span className="text-red-500">*</span>
+              </Label>
               <Input
-                placeholder="Enter full name"
                 value={fullName}
-                onChange={(e) => {
-                  setFullName(e.target.value)
-                  clearFieldError("fullName")
-                }}
+                onChange={(e) => { setFullName(e.target.value); clearFieldError("fullName") }}
                 className={inputClass("fullName")}
               />
               <FieldError message={errors.fullName} />
@@ -221,9 +214,9 @@ useEffect(() => {
 
             {/* Status */}
             <div className="space-y-1.5">
-              <Label>Status</Label>
+              <Label className="text-sm font-medium text-gray-700">Status</Label>
               <Select value={status} onValueChange={setStatus}>
-                <SelectTrigger className="h-10">
+                <SelectTrigger className="h-10 text-sm border-gray-200">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -235,14 +228,13 @@ useEffect(() => {
 
             {/* Phone */}
             <div className="space-y-1.5">
-              <Label>Phone <span className="text-red-500">*</span> </Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Phone Number <span className="text-red-500">*</span>
+              </Label>
               <Input
-                placeholder="Enter your phone number"
                 value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value)
-                  clearFieldError("phone")
-                }}
+                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                placeholder="Enter phone number"
                 className={inputClass("phone")}
               />
               <FieldError message={errors.phone} />
@@ -250,14 +242,13 @@ useEffect(() => {
 
             {/* Email */}
             <div className="space-y-1.5">
-              <Label>Email <span className="text-red-500">*</span> </Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Email Address <span className="text-red-500">*</span>
+              </Label>
               <Input
-                placeholder="Enter your email"
+                type="email"
                 value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  clearFieldError("email")
-                }}
+                onChange={(e) => { setEmail(e.target.value); clearFieldError("email") }}
                 className={inputClass("email")}
               />
               <FieldError message={errors.email} />
@@ -265,81 +256,84 @@ useEffect(() => {
 
             {/* Address */}
             <div className="space-y-1.5">
-              <Label>Address <span className="text-red-500">*</span> </Label>
+              <Label className="text-sm font-medium text-gray-700">
+                Address <span className="text-red-500">*</span>
+              </Label>
               <Input
-                placeholder="Enter your address"
                 value={address}
-                onChange={(e) => {
-                  setAddress(e.target.value)
-                  clearFieldError("address")
-                }}
+                onChange={(e) => { setAddress(e.target.value); clearFieldError("address") }}
+                placeholder="Enter address"
                 className={inputClass("address")}
               />
               <FieldError message={errors.address} />
             </div>
 
-            {/* Expiry */}
+            {/* Expiry Date */}
             <div className="space-y-1.5">
-              <Label>Expiry Date <span className="text-red-500">*</span> </Label>
-              <Input
-                type="date"
-                value={expiryDate}
-                onChange={(e) => {
-                  setExpiryDate(e.target.value)
-                  clearFieldError("expiryDate")
-                }}
-                className={inputClass("expiryDate")}
-              />
+              <Label className="text-sm font-medium text-gray-700">
+                Expiry Date <span className="text-red-500">*</span>
+              </Label>
+              <div className="relative">
+                <Input
+                  type="date"
+                  value={expiryDate}
+                  onChange={(e) => { setExpiryDate(e.target.value); clearFieldError("expiryDate") }}
+                  className={`${inputClass("expiryDate")} pr-9`}
+                />
+                <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+              </div>
               <FieldError message={errors.expiryDate} />
             </div>
 
             {/* Amount */}
             <div className="space-y-1.5">
-              <Label>Amount <span className="text-red-500">*</span> </Label>
-              <Input
-                type="number"
-                value={amount}
-                onChange={(e) => {
-                  setAmount(e.target.value)
-                  clearFieldError("amount")
-                }}
-                className={inputClass("amount")}
-              />
+              <Label className="text-sm font-medium text-gray-700">
+                Amount <span className="text-red-500">*</span>
+              </Label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">
+                  Rs
+                </span>
+                <Input
+                  type="number"
+                  value={amount}
+                  onChange={(e) => { setAmount(e.target.value); clearFieldError("amount") }}
+                  className={`${inputClass("amount")} pl-10`}
+                />
+              </div>
               <FieldError message={errors.amount} />
             </div>
 
-            {/* Template */}
+            {/* Plan */}
             <div className="space-y-1.5">
-              <Label>Template <span className="text-red-500">*</span> </Label>
-
-              <Select value={template} onValueChange={setTemplate}>
-                <SelectTrigger className="h-10">
-                  <SelectValue />
-                </SelectTrigger>
-
-                <SelectContent>
-                  {templates?.results?.map((t: any) => (
-                    <SelectItem key={t.id} value={String(t.id)}>
-                      {t.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <FieldError message={errors.template} />
+              <Label className="text-sm font-medium text-gray-700">
+                Plan <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                value={planning}
+                onChange={(e) => { setPlanning(e.target.value); clearFieldError("planning") }}
+                className={inputClass("planning")}
+                placeholder="Enter planning"
+              />
+              <FieldError message={errors.planning} />
             </div>
-
 
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-100 cursor-pointer">
-          <Button className="cursor-pointer" variant="outline" onClick={onClose}>
-            Cancel
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100">
+          <Button
+            variant="outline"
+            className="h-10 px-6 text-sm font-medium border-gray-200 text-[#101828]"
+            onClick={onClose}
+          >
+            Discard Changes
           </Button>
-
-          <Button className="cursor-pointer"   onClick={handleSave}>
+          <Button
+            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            onClick={handleSave}
+          >
             Save Changes
           </Button>
         </div>
