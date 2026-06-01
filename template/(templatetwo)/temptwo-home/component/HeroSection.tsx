@@ -1,118 +1,108 @@
-"use client";
+"use client"
 
-import { ChevronDown } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import { useHeroHeader } from "@/hooks/public/hero-header";
-import { useAppSelector } from "@/store/hooks";
+import * as React from "react"
+import { Button } from "@/components/ui/button"
 
-export default function HeroSection() {
-  const { data } = useHeroHeader();
-  const commonHomePageData = useAppSelector(
-    (state) => state.websiteContent,
-  ) as any;
-  const hero = commonHomePageData?.hero ?? data?.data;
-  const title = hero?.title || hero?.name || "Welcome to Easy Stay";
-  const subTitle =
-    hero?.subtitle ||
-    hero?.sub_title ||
-    hero?.description ||
-    "Clean, comfortable rooms in prime locations — without the premium price tag. Book direct and save up to 30%.";
-  const bannerImage = hero?.background_image || hero?.backgroundImage;
+import { Inter } from "next/font/google";
 
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [category, setCategory] = useState("Deluxe Room");
+const inter = Inter({ subsets: ["latin"] });
 
-  return (
-    <main className="w-full bg-[#FBF0E7]">
-      {/* ─── Hero Section ─── */}
-      <section className="relative w-full min-h-190 flex items-center overflow-hidden">
-        {/* Background Image */}
-        <Image
-          src={bannerImage || "/goa_baech.jpg"}
-          alt="Easy Stay Hero"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-linear-to-b from-black/40 via-black/30 to-black/50 z-10" />
+export default function TempTwoHeroSection() {
+    const [checkIn, setCheckIn] = React.useState("")
+    const [checkOut, setCheckOut] = React.useState("")
 
-        {/* Hero Text */}
-        <div className="relative z-20 px-16 -mt-15">
-          <h1
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-white text-6xl lg:text-8xl font-light leading-[1.05] max-w-2xl mb-5 tracking-tight"
-          >
-            {title}
-          </h1>
-          <p className="text-white/85 text-base lg:text-lg font-light max-w-md leading-relaxed">
-            {subTitle}
-          </p>
-        </div>
+    return (
+        <section className="relative min-h-screen w-full overflow-hidden text-white">
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{
+                    backgroundImage:
+                        "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop')",
+                }}
+            />
 
-        {/* ─── Booking Bar ─── */}
-        <div className="absolute bottom-10 left-17 right-17 z-20">
-          <div className="bg-white rounded-full shadow-2xl overflow-hidden grid grid-cols-[1fr_1fr_1.3fr_auto]">
-            {/* Check-In */}
-            <div className="flex flex-col justify-center px-9 py-5 border-r border-[#ede8e2]">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-neutral-11 font-medium mb-1.5">
-                Check-In
-              </label>
-              <input
-                type="date"
-                value={checkIn}
-                onChange={(e) => setCheckIn(e.target.value)}
-                className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
-              />
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/50" />
+
+            {/* Hero Content */}
+            <div className="max-w-7xl mx-auto relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
+                <h1 className="font-serif text-5xl font-light tracking-wide md:text-6xl lg:text-8xl"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    The Himalaya Hotel
+                </h1>
+
+                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-white/90 md:text-[18px] font-light`}>
+                    Where world-class luxury meets the tranquil beauty of nature's finest landscapes.
+                </p>
             </div>
 
-            {/* Check-Out */}
-            <div className="flex flex-col justify-center px-9 py-5 border-r border-[#ede8e2]">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-neutral-11 font-medium mb-1.5">
-                Check-Out
-              </label>
-              <input
-                type="date"
-                value={checkOut}
-                onChange={(e) => setCheckOut(e.target.value)}
-                className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
-              />
-            </div>
+            {/* Booking Bar */}
+            <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-7xl -translate-x-1/2 bg-[#F5F3F2] p-4   lg:p-7">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+                    {/* Check In */}
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                            Check-In
+                        </label>
 
-            {/* Room Category */}
-            <div className="relative flex flex-col justify-center px-9 py-5 border-r border-[#ede8e2]">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-neutral-11 font-medium mb-1.5">
-                Room Category
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer appearance-none w-full pr-6"
-              >
-                <option value="Deluxe Room">Deluxe Room</option>
-                <option value="Superior Room">Superior Room</option>
-                <option value="Junior Suite">Junior Suite</option>
-                <option value="Executive Suite">Executive Suite</option>
-                <option value="Presidential Suite">Presidential Suite</option>
-              </select>
-              <ChevronDown
-                className="absolute right-8 bottom-5.5 w-4 h-4 text-neutral-11 pointer-events-none"
-                strokeWidth={1.5}
-              />
-            </div>
+                        <input
+                            type="date"
+                            value={checkIn}
+                            onChange={(e) => setCheckIn(e.target.value)}
+                            className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
+                        />
+                    </div>
 
-            {/* CTA */}
-            <div className="flex items-center px-3 py-3">
-              <button className="bg-[#D4680A] text-white text-sm font-medium tracking-wide rounded-full px-8 cursor-pointer hover:bg-[#b85c09] transition-colors duration-200 whitespace-nowrap h-full min-h-13">
-                Check Availability
-              </button>
+                    {/* Check Out */}
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                            Check-Out
+                        </label>
+
+                        <input
+                            type="date"
+                            value={checkOut}
+                            onChange={(e) => setCheckOut(e.target.value)}
+                            className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
+                        />
+                    </div>
+
+                    {/* Room Category */}
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                            Room Category
+                        </label>
+
+                        <Select>
+                            <SelectTrigger className="border-0 p-0 text-lg text-[#463F37] shadow-none ">
+                                <SelectValue placeholder="Deluxe Room" />
+                            </SelectTrigger>
+
+                            <SelectContent className="">
+                                <SelectItem value="deluxe">Deluxe Room</SelectItem>
+                                <SelectItem value="executive">Executive Suite</SelectItem>
+                                <SelectItem value="luxury">Luxury Suite</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    {/* Button */}
+                    <div className="flex items-center justify-center px-2">
+                        <Button className="h-14 w-full rounded-none bg-himalyan-1 text-sm font-semibold uppercase tracking-wide text-[#F5F3F2] hover:bg-himalyan-2">
+                            Check Availability
+                        </Button>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+        </section>
+    )
 }

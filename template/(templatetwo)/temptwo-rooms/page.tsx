@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -11,6 +12,7 @@ const categories = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"]
 const rooms = [
   {
     id: 1,
+    slug: "room-202-standard",
     name: "Room 202",
     guests: "2 Guest",
     type: "Standard Room",
@@ -20,6 +22,7 @@ const rooms = [
   },
   {
     id: 2,
+    slug: "room-202-deluxe",
     name: "Room 202",
     guests: "2 Guest",
     type: "Standard Room",
@@ -29,6 +32,7 @@ const rooms = [
   },
   {
     id: 3,
+    slug: "room-202-premium",
     name: "Room 202",
     guests: "2 Guest",
     type: "Standard Room",
@@ -38,6 +42,7 @@ const rooms = [
   },
   {
     id: 4,
+    slug: "room-305-premium",
     name: "Room 305",
     guests: "3 Guest",
     type: "Premium Suite",
@@ -47,6 +52,7 @@ const rooms = [
   },
   {
     id: 5,
+    slug: "villa-01-presidential",
     name: "Villa 01",
     guests: "4 Guest",
     type: "Presidential Villa",
@@ -56,6 +62,7 @@ const rooms = [
   },
   {
     id: 6,
+    slug: "villa-02-presidential",
     name: "Villa 02",
     guests: "4 Guest",
     type: "Presidential Villa",
@@ -100,9 +107,13 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
       </div>
 
       {/* Button */}
-      <button className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer`}>
+      <Link
+        href={`/hotelrooms/${room.slug}`}
+        className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
+      >
         Book Now
-      </button>
+      </Link>
+
     </div>
   );
 }

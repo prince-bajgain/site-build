@@ -16,7 +16,7 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
         <div className="bg-white rounded-2xl overflow-hidden flex flex-col group">
             {/* Image — clickable */}
-            <Link href={`/tempfour-room/${room.id}`} className="relative w-full aspect-4/3 overflow-hidden block">
+            <Link href={`/tempfour-room/${room.slug}`} className="relative w-full aspect-4/3 overflow-hidden block">
                 <Image
                     src={room.image}
                     alt={room.title}
@@ -28,7 +28,7 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
 
             {/* Content */}
             <div className="p-4 flex flex-col gap-3 flex-1">
-                <Link href={`/tempfour-room/${room.id}`}>
+                <Link href={`/tempfour-room/${room.slug}`}>
                     <h3 className="text-lg font-semibold text-neutral-11 hover:text-[#D4680A] transition-colors">
                         {room.title}
                     </h3>
@@ -59,7 +59,7 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                         className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-8 py-6 text-sm"
                         asChild
                     >
-                        <Link href={`/tempfour-room/${room.id}`}>Book Now</Link>
+                        <Link href={`/tempfour-room/${room.slug}`}>Book Now</Link>
                     </Button>
                 </div>
             </div>

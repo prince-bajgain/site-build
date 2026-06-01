@@ -1,114 +1,103 @@
+
+"use client";
+
 import Image from "next/image";
 
 const rooms = [
   {
     id: 1,
     title: "Standard Room",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80",
-    amenities: ["Wifi", "Hair dryer", "Wardrobe", "Air Conditioning", "Hot Shower"],
+    image: "/room.jpg",
+    price: "$1500",
   },
   {
     id: 2,
-    title: "Deluxe Room",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=80",
-    amenities: ["Wifi", "Hair dryer", "Wardrobe", "Mini Bar", "City View"],
+    title: "Standard Room",
+    image: "/room.jpg",
+    price: "$1500",
   },
   {
     id: 3,
-    title: "Royal Suites",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80",
-    amenities: ["Wifi", "Butler Service", "Jacuzzi", "Private Lounge", "Sea View"],
+    title: "Standard Room",
+    image: "/room.jpg",
+    price: "$1500",
   },
 ];
 
-function RoomCard({ room }: { room: (typeof rooms)[number] }) {
+const RoomSection = () => {
   return (
-    <div className="relative group cursor-pointer h-full gap-6">
-      {/* Image */}
-      <Image
-        src={room.image}
-        alt={room.title}
-        fill
-        className="object-cover object-center"
-        sizes="(max-width: 768px) 100vw, 33vw"
-      />
-
-      {/* Default gradient */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
-
-      {/* Hover gradient */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/55 to-black/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
-
-      {/* Default — price + title only */}
-      <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
-        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#C9960C] mb-1">
-          From <span>{room.price}</span>
-        </p>
-        <h3
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-3xl font-light leading-tight"
-        >
-          {room.title}
-        </h3>
-      </div>
-
-      {/* Hover — price + title + amenities */}
-      <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#C9960C] mb-1">
-          From <span>{room.price}</span>
-        </p>
-        <h3
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-3xl font-light leading-tight mb-4"
-        >
-          {room.title}
-        </h3>
-        <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-          {room.amenities.map((a) => (
-            <span key={a} className="flex items-center gap-1.5 text-white/85 text-xs">
-              <span className="w-1 h-1 rounded-full bg-[#C9960C] shrink-0" />
-              {a}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function LuxuryRoomsSection() {
-  return (
- <section className="w-full bg-neutral-1 py-20 lg:py-24">
-            <div className="max-w-7xl mx-auto px-1 lg:px-2">
+    <section className="bg-neutral-2 py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto">
 
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-[#C9960C] mb-5">
+        <div className="flex flex-col items-center text-center mb-14">
+          <p
+            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
             Accommodations
           </p>
+
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#0D2137] mb-4 leading-tight"
+            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
           >
-            Luxury Rooms &amp; Suites
+            Rooms & Suites
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+
+          {/* Decorative line */}
+          <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
+            <Image src="/line(2).png" alt="line" width={280} height={24} />
+          </div>
         </div>
 
-        {/* Cards Grid */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          style={{ height: "460px" }}
-        >
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+
           {rooms.map((room) => (
-            <RoomCard key={room.id} room={room} />
+            <div
+              key={room.id}
+              className="shadow-sm hover:shadow-lg transition  overflow-hidden bg-neutral-1"
+            >
+              {/* Image */}
+              <div className="relative h-80 w-full">
+                <Image
+                  src={room.image}
+                  alt={room.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3
+                  className="text-2xl md:text-3xl font-light mb-3"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  {room.title}
+                </h3>
+
+                <p className="text-sm text-neutral-9 mb-4"
+                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  Wifi &nbsp; | &nbsp; Hair dryer &nbsp; | &nbsp; Wardrobe &nbsp; | &nbsp; Air Conditioning
+                  <br />
+                  Hot Shower
+                </p>
+
+                <p className="text-light-4 font-light tracking-wide"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  FROM {room.price}/NIGHT
+                </p>
+              </div>
+            </div>
           ))}
+
         </div>
 
       </div>
     </section>
   );
-}
+};
+
+export default RoomSection;

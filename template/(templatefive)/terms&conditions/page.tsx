@@ -1,155 +1,198 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
+"use client"
 import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] })
 
-const categories = [
-  "ALL",
-  "BREAKFAST",
-  "LUNCH",
-  "DINNER",
-  "DESERTS",
-  "BEVERAGES",
-];
-
-const menuItems = [
-  { id: 1, name: "Lobster Bisque", price: "Rs 1250", category: "DINNER" },
-  { id: 2, name: "Eggs Benedict", price: "Rs 650", category: "BREAKFAST" },
-  { id: 3, name: "Grilled Salmon", price: "Rs 1,450", category: "DINNER" },
-  { id: 4, name: "Crème Brûlée", price: "Rs 480", category: "DESERTS" },
-  { id: 5, name: "Iced Matcha Latte", price: "Rs 320", category: "BEVERAGES" },
-  { id: 6, name: "French Onion Soup", price: "Rs 890", category: "LUNCH" },
-  { id: 7, name: "Avocado Toast", price: "Rs 520", category: "BREAKFAST" },
-  { id: 8, name: "Caesar Salad", price: "Rs 720", category: "LUNCH" },
-  { id: 9, name: "Chocolate Fondant", price: "Rs 560", category: "DESERTS" },
-  { id: 10, name: "Fresh Mango Juice", price: "Rs 260", category: "BEVERAGES" },
-  { id: 11, name: "Truffle Pasta", price: "Rs 1,350", category: "DINNER" },
-  { id: 12, name: "Cheese Platter", price: "Rs 980", category: "LUNCH" },
-  { id: 13, name: "Pancake Stack", price: "Rs 450", category: "BREAKFAST" },
-  { id: 14, name: "Tiramisu", price: "Rs 520", category: "DESERTS" },
-  { id: 15, name: "Cold Brew Coffee", price: "Rs 290", category: "BEVERAGES" },
-  { id: 16, name: "Beef Tenderloin", price: "Rs 2,200", category: "DINNER" },
-];
-
-function MenuItem({
-  name,
-  price,
-}: {
-  name: string;
-  price: string;
-}) {
+export default function TermsAndConditionsPage() {
   return (
-    <div className="bg-neutral-1 px-5 py-4 flex items-center gap-3 hover:bg-neutral-50 transition-colors duration-200 cursor-pointer">
+    <div className="bg-neutral-1 min-h-screen">
+      <div className="max-w-7xl mx-auto py-18 md:py-43">
+        <h1
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          className="text-4xl md:text-5xl font-light text-[#000000] text-center mb-6"
+        >
+          Terms &amp; Conditions
+        </h1>
 
-      {/* Name */}
-      <span
-        className={`${inter.className} text-[#463F37] text-[16px]  whitespace-nowrap shrink-0`}
-      >
-        {name}
-      </span>
+        <div className="space-y-8 text-[15px] leading-[1.85] text-[#131313]">
 
-      {/* Dotted Line */}
-      <span className="flex-1 border-b border-dotted border-[#463F37]/40 mb-0.5" />
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              1. Acceptance of Terms
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              By accessing and using the Youth IT website, you accept and agree to be bound by the
+              terms and provision of this agreement. If you do not agree to abide by the above,
+              please do not use this service.
+            </p>
+          </section>
 
-      {/* Price */}
-      <span className={` ${inter.className} text-[#463F37] text-[16px]   whitespace-nowrap shrink-0`}>
-        {price}
-      </span>
-    </div>
-  );
-}
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              2. Use License
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              Permission is granted to temporarily download one copy of the materials on Youth IT&apos;s
+              website for personal, non-commercial transitory viewing only. This is the grant of a
+              license, not a transfer of title, and under this license you may not:
+            </p>
+            <ul className={` ${inter.className} text-[#131313] text-[16px] `}>
+              {[
+                "Modify or copy the materials",
+                "Use the materials for any commercial purpose or for any public display",
+                "Attempt to decompile or reverse engineer any software contained on Youth IT's website",
+                "Remove any copyright or other proprietary notations from the materials",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-3 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-export default function Restaurant() {
-  const [active, setActive] = useState("ALL");
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              3. Services
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              Youth IT provides IT training courses, software development services, web development,
+              and related IT services. All services are subject to availability and our standard terms
+              and conditions. Course fees, schedules, and content are subject to change without notice.
+            </p>
+          </section>
 
-  const filtered =
-    active === "ALL"
-      ? menuItems
-      : menuItems.filter((item) => item.category === active);
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              4. User Accounts
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              If you create an account on our website, you are responsible for maintaining the security
+              of your account and password. Youth IT cannot and will not be liable for any loss or
+              damage from your failure to comply with this security obligation.
+            </p>
+          </section>
 
-  const half = Math.ceil(filtered.length / 2);
 
-  const leftCol = filtered.slice(0, half);
-  const rightCol = filtered.slice(half);
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              5. Payment Terms
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              All course fees and service charges are due at the time of enrollment or service
+              agreement. We accept major credit cards and bank transfers. Refunds are processed
+              according to our refund policy outlined at the time of purchase.
+            </p>
+          </section>
 
-  return (
-    <div className="bg-himalyan-2 min-h-screen">
+          {/* 6 */}
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              6.Intellectual Property
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              The materials on Youth IT&apos;s website are provided on an &apos;as is&apos; basis. Youth IT makes
+              no warranties, expressed or implied, and hereby disclaims and negates all other
+              warranties including, without limitation, implied warranties or conditions of
+              merchantability, fitness for a particular purpose, or non-infringement of intellectual
+              property or other violation of rights.
+            </p>
+          </section>
 
-      {/* ─── Hero Banner ─── */}
-      <section className="relative w-full h-80 md:h-125 overflow-hidden">
-        <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
-          alt="Restaurant & Menu"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
 
-        <div className="absolute inset-0 bg-black/45" />
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              7. Limitations of Liability
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              In no event shall Youth IT or its suppliers be liable for any damages (including,
+              without limitation, damages for loss of data or profit, or due to business interruption)
+              arising out of the use or inability to use the materials on Youth IT&apos;s website.
+            </p>
+          </section>
 
-        <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
-          <h1
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
-          >
-            Restaurant & Menu
-          </h1>
-        </div>
-      </section>
 
-      {/* ─── Menu Section ─── */}
-      <main className="bg-[#F5F3F2] min-h-screen">
-        <div className="max-w-7xl mx-auto py-12">
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              8. Changes to Terms
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              Youth IT reserves the right to revise these terms of service at any time without notice.
+              By using this website you are agreeing to be bound by the then current version of these
+              Terms and Conditions of Use.
+            </p>
+          </section>
 
-          {/* Filter Tabs */}
-          <div className="flex items-center gap-3 flex-wrap mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat
-                  ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                  : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
-                  }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
 
-          {/* Menu Grid */}
-          <div className="bg-[#E7E3DF] border border-[#C1B6AB] p-7 ">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-              <div className="flex flex-col gap-3">
-                {leftCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={item.price}
-                  />
-                ))}
-              </div>
-
-              <div className="flex flex-col gap-3">
-                {rightCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={item.price}
-                  />
-                ))}
-              </div>
-
+          <section>
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-2xl font-light text-[#131313] mb-1"
+            >
+              9. Contact Us
+            </h2>
+            <p className={` ${inter.className} text-[#131313] text-[16px] `}>
+              If you have any questions about this Privacy Policy, please contact us at:
+            </p>
+            <div className="space-y-1 text-[#131313] ">
+              <p>
+                <span className={` ${inter.className} font-medium text-[#131313]  `}>Email:</span>{" "}
+                <a
+                  href="mailto:hamroyouthit@gmail.com"
+                  className="hover:text-[#879674] transition-colors"
+                >
+                  hamroyouthit@gmail.com
+                </a>
+              </p>
+              <p>
+                <span className={` ${inter.className} font-medium text-[#131313]  `}>Phone:</span>{" "}
+                <a
+                  href="tel:+9779746888890"
+                  className="hover:text-[#879674] transition-colors"
+                >
+                  +977 9746888890
+                </a>
+              </p>
+              <p>
+                <span className={` ${inter.className} font-medium text-[#131313]  `}>Address:</span> Pargati Chowk,
+                Itahari, Nepal
+              </p>
             </div>
-          </div>
+          </section>
+
+
+
+          {/* Last updated */}
+          <p className={` ${inter.className} text-[16px] text-[#131313] pt-4 `}  >
+            Last updated: January 2025
+          </p>
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }

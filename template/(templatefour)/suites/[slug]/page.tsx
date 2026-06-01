@@ -19,6 +19,7 @@ import {
 const rooms = [
   {
     id: 1,
+    slug: "standard-room",
     title: "Standard Room",
     subtitle: "Standard Room",
     guests: 3,
@@ -40,6 +41,7 @@ const rooms = [
   },
   {
     id: 2,
+    slug: "room-202",
     title: "Room 202",
     subtitle: "Standard Room",
     guests: 3,
@@ -61,6 +63,7 @@ const rooms = [
   },
   {
     id: 3,
+    slug: "premium-suite",
     title: "Premium Suite",
     subtitle: "Premium Suite",
     guests: 2,
@@ -82,6 +85,7 @@ const rooms = [
   },
   {
     id: 4,
+    slug: "luxury-room",
     title: "Luxury Room",
     subtitle: "Deluxe Room",
     guests: 2,
@@ -103,6 +107,7 @@ const rooms = [
   },
   {
     id: 5,
+    slug: "executive-suite",
     title: "Executive Suite",
     subtitle: "Premium Suite",
     guests: 2,
@@ -124,6 +129,7 @@ const rooms = [
   },
   {
     id: 6,
+    slug: "presidential-villa",
     title: "Presidential Villa",
     subtitle: "Presidential Villa",
     guests: 4,
@@ -147,8 +153,8 @@ const rooms = [
 
 export default function RoomDetail() {
   const params = useParams();
-  const roomId = Number(params.id);
-  const room = rooms.find((r) => r.id === roomId);
+  const slug = String(params.slug);
+  const room = rooms.find((r) => r.slug === slug);
 
   const [activeImage, setActiveImage] = useState(0);
 

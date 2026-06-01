@@ -16,11 +16,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               1. Introduction
             </h2>
-            <p>
+            <p className={` text-[16px] text-neutral-9`}>
               Youth IT (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy. This
               Privacy Policy explains how we collect, use, disclose, and safeguard your information
               when you visit our website and use our services.
@@ -30,15 +30,15 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9 "
             >
               2. Information We Collect
             </h2>
-            <p className="mb-4">
+            <p className=" text-[16px] text-neutral-9">
               We may collect information about you in a variety of ways. The information we may
               collect includes:
             </p>
-            <ul className="space-y-2 pl-2">
+            <ul className="ext-[16px] space-y-2 text-neutral-9">
               {[
                 "Personal Data: Name, email address, phone number, mailing address, and other contact information",
                 "Payment Information: Credit card numbers, billing addresses, and other financial information necessary to process payments",
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
                 "Technical Data: IP address, browser type, device information, and other technical identifiers",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-2.25 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -56,14 +56,14 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               3. How We Use Your Information
             </h2>
-            <p className="mb-4">
+            <p className=" text-[16px] text-neutral-9">
               We use the information we collect for various purposes, including:
             </p>
-            <ul className="space-y-2 pl-2">
+            <ul className=" text-[16px] text-neutral-9 space-y-2 ">
               {[
                 "To provide, maintain, and improve our services",
                 "To process your registrations and payments",
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
                 "To comply with legal obligations",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-2.25 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -83,15 +83,15 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               4. Information Sharing and Disclosure
             </h2>
-            <p className="mb-4">
+            <p className=" text-[16px] text-neutral-9">
               We do not sell, trade, or rent your personal information to third parties. We may share
               your information only in the following circumstances:
             </p>
-            <ul className="space-y-2 pl-2">
+            <ul className=" text-[16px] text-neutral-9 space-y-2 ">
               {[
                 "With service providers who assist us in operating our website and conducting our business",
                 "When required by law or to respond to legal process",
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
                 "In connection with a merger, acquisition, or sale of all or a portion of our assets",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-2.25 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -109,11 +109,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               5. Data Security
             </h2>
-            <p>
+            <p className=" text-[16px] text-neutral-9">
               We implement appropriate technical and organizational security measures to protect your
               personal information against unauthorized access, alteration, disclosure, or
               destruction. However, no method of transmission over the Internet or electronic storage
@@ -125,11 +125,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               6. Cookies and Tracking Technologies
             </h2>
-            <p>
+            <p className=" text-[16px] text-neutral-9">
               We use cookies and similar tracking technologies to track activity on our website and
               hold certain information. You can instruct your browser to refuse all cookies or to
               indicate when a cookie is being sent.
@@ -139,15 +139,15 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               7. Your Rights
             </h2>
-            <p className="mb-4">
+            <p className=" text-[16px] text-neutral-9">
               Depending on your location, you may have certain rights regarding your personal
               information, including:
             </p>
-            <ul className="space-y-2 pl-2">
+            <ul className=" text-[16px] text-neutral-9 space-y-2 ">
               {[
                 "The right to access your personal information",
                 "The right to correct inaccurate information",
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
                 "The right to data portability",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-2.25 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -166,11 +166,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               8. Children&apos;s Privacy
             </h2>
-            <p>
+            <p className=" text-[16px] text-neutral-9">
               Our services are not directed to individuals under the age of 13. We do not knowingly
               collect personal information from children under 13. If you become aware that a child
               has provided us with personal information, please contact us.
@@ -180,11 +180,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               9. Changes to This Privacy Policy
             </h2>
-            <p>
+            <p className=" text-[16px] text-neutral-9">
               We may update our Privacy Policy from time to time. We will notify you of any changes
               by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
             </p>
@@ -193,19 +193,19 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutal-9"
             >
               10. Contact Us
             </h2>
-            <p className="mb-3">
+            <p className=" text-[16px] text-neutral-9">
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
-            <div className="space-y-1 text-neutral-700">
+            <div className=" text-[16px] text-neutral-9 space-y-2  ">
               <p>
                 <span className="font-medium text-[#1A1A1A]">Email:</span>{" "}
                 <a
                   href="mailto:hamroyouthit@gmail.com"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-[#D4680A] "
                 >
                   hamroyouthit@gmail.com
                 </a>
@@ -214,7 +214,7 @@ export default function PrivacyPolicyPage() {
                 <span className="font-medium text-[#1A1A1A]">Phone:</span>{" "}
                 <a
                   href="tel:+9779746888890"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-[#D4680A] "
                 >
                   +977 9746888890
                 </a>

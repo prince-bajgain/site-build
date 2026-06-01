@@ -14,11 +14,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               1. Acceptance of Terms
             </h2>
-            <p className=" text-[16px]" >
+            <p className=" text-[16px] text-neutral-9" >
               By accessing and using the Youth IT website, you accept and agree to be bound by the
               terms and provision of this agreement. If you do not agree to abide by the above,
               please do not use this service.
@@ -28,16 +28,16 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               2. Use License
             </h2>
-            <p className="mb-4 text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               Permission is granted to temporarily download one copy of the materials on Youth IT&apos;s
               website for personal, non-commercial transitory viewing only. This is the grant of a
               license, not a transfer of title, and under this license you may not:
             </p>
-            <ul className="space-y-2 pl-2">
+            <ul className=" text-[16px] text-neutral-9 space-y-2">
               {[
                 "Modify or copy the materials",
                 "Use the materials for any commercial purpose or for any public display",
@@ -45,7 +45,7 @@ export default function TermsAndConditionsPage() {
                 "Remove any copyright or other proprietary notations from the materials",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-1.75 w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -55,11 +55,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               3. Services
             </h2>
-            <p className=" text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               Youth IT provides IT training courses, software development services, web development,
               and related IT services. All services are subject to availability and our standard terms
               and conditions. Course fees, schedules, and content are subject to change without notice.
@@ -69,11 +69,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               4. User Accounts
             </h2>
-            <p className=" text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               If you create an account on our website, you are responsible for maintaining the security
               of your account and password. Youth IT cannot and will not be liable for any loss or
               damage from your failure to comply with this security obligation.
@@ -84,11 +84,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               5. Payment Terms
             </h2>
-            <p className=" text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               All course fees and service charges are due at the time of enrollment or service
               agreement. We accept major credit cards and bank transfers. Refunds are processed
               according to our refund policy outlined at the time of purchase.
@@ -99,11 +99,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               6.Intellectual Property
             </h2>
-            <p className=" text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               The materials on Youth IT&apos;s website are provided on an &apos;as is&apos; basis. Youth IT makes
               no warranties, expressed or implied, and hereby disclaims and negates all other
               warranties including, without limitation, implied warranties or conditions of
@@ -116,11 +116,11 @@ export default function TermsAndConditionsPage() {
           <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               7. Limitations of Liability
             </h2>
-            <p className=" text-[16px]" >
+            <p className=" text-[16px] text-neutral-9" >
               In no event shall Youth IT or its suppliers be liable for any damages (including,
               without limitation, damages for loss of data or profit, or due to business interruption)
               arising out of the use or inability to use the materials on Youth IT&apos;s website.
@@ -131,11 +131,11 @@ export default function TermsAndConditionsPage() {
        <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutral-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               8. Changes to Terms
             </h2>
-            <p className=" text-[16px]">
+            <p className=" text-[16px] text-neutral-9">
               Youth IT reserves the right to revise these terms of service at any time without notice.
               By using this website you are agreeing to be bound by the then current version of these
               Terms and Conditions of Use.
@@ -146,11 +146,11 @@ export default function TermsAndConditionsPage() {
          <section>
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl font-light text-neutal-9 mb-3"
+              className="text-xl md:text-2xl font-light text-neutral-9"
             >
               9. Contact Us
             </h2>
-            <p className="mb-3">
+            <p className=" text-[16px] text-neutral-9">
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
             <div className="space-y-1 text-neutral-700">
@@ -158,7 +158,7 @@ export default function TermsAndConditionsPage() {
                 <span className="font-medium text-[#1A1A1A]">Email:</span>{" "}
                 <a
                   href="mailto:hamroyouthit@gmail.com"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-[#D4680A] "
                 >
                   hamroyouthit@gmail.com
                 </a>
@@ -167,7 +167,7 @@ export default function TermsAndConditionsPage() {
                 <span className="font-medium text-[#1A1A1A]">Phone:</span>{" "}
                 <a
                   href="tel:+9779746888890"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-[#D4680A]"
                 >
                   +977 9746888890
                 </a>

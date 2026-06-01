@@ -26,7 +26,7 @@ const ContactContent = () => {
   return (
     <div>
       {/* ─── Hero Section ─── */}
-      <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
+      <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         
         {/* Background Image */}
         <Image
@@ -53,7 +53,7 @@ const ContactContent = () => {
 
       {/* ─── Contact Section ─── */}
       <main className="bg-neutral-1 min-h-screen py-20 px-6 lg:px-8">
-        <div className="max-w-[1200px] mx-auto">
+        <div className="max-w-7xl mx-auto">
 
           {/* Header */}
           <div className="text-center mb-14">

@@ -10,6 +10,7 @@ const rooms = [
     {
         id: 1,
         name: "Standard Room",
+        slug: "standard-room-101",
         price: "FROM $1500/NIGHT",
         category: "Standard Room",
         image:
@@ -25,6 +26,7 @@ const rooms = [
     {
         id: 2,
         name: "Standard Room",
+        slug: "standard-room-102",
         price: "FROM $1500/NIGHT",
         category: "Standard Room",
         image:
@@ -40,6 +42,7 @@ const rooms = [
     {
         id: 3,
         name: "Standard Room",
+        slug: "standard-room-103",
         price: "FROM $1500/NIGHT",
         category: "Standard Room",
         image:
@@ -55,6 +58,7 @@ const rooms = [
     {
         id: 4,
         name: "Deluxe Room",
+        slug: "deluxe-room-201",
         price: "FROM $1500/NIGHT",
         category: "Deluxe Room",
         image:
@@ -64,6 +68,7 @@ const rooms = [
     {
         id: 5,
         name: "Deluxe Room",
+        slug: "deluxe-room-202",
         price: "FROM $1500/NIGHT",
         category: "Deluxe Room",
         image:
@@ -73,6 +78,7 @@ const rooms = [
     {
         id: 6,
         name: "Deluxe Room",
+        slug: "deluxe-room-203",
         price: "FROM $1500/NIGHT",
         category: "Deluxe Room",
         image:
@@ -85,7 +91,7 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
     const router = useRouter();
     return (
         <div className="flex flex-col group border border-gray-100 shadow-xl  cursor-pointer"
-            onClick={() => router.push(`/retreats/${room.id}`)}
+            onClick={() => router.push(`/hotelrooms/${room.slug}`)}
         >
             {/* Image */}
             <div
@@ -147,7 +153,7 @@ const Retreats = () => {
     return (
         <div>
             {/* ─── Hero Section ─── */}
-            <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
+            <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
                 {/* Background Image */}
                 <Image
                     src="/public/hotel-image.jpg"
@@ -198,7 +204,7 @@ const Retreats = () => {
                 <div className="max-w-7xl mx-auto  py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                         {filtered.map((room) => (
-                            <RoomCard key={room.id} room={room} />
+                            <RoomCard key={room.slug} room={room} />
                         ))}
                     </div>
                 </div>

@@ -4,10 +4,10 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import Container from "@/components/ui/container"
 import { useHeroHeader } from "@/hooks/public/hero_header"
 
 import { Inter } from "next/font/google";
+import { link } from "fs"
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -70,16 +70,15 @@ const Navbar = () => {
                     </Link>
 
                     {/* DESKTOP MENU */}
-                    <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
+                    <div className="hidden md:flex items-center gap-6 lg:gap-8 ">
                         {links.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.path}
-                                className={`transition-colors font-[12px] text-[16px] ${pathname === link.path
-                                    ? "text-[#6F6357]/90"
-                                    : "text-[#6F6357] hover:text-[#6F6357]/90 "
-                                    }`
-                                }
+                                className={`${inter.className} transition-colors  text-[14px] font-medium ${pathname === link.path
+                                        ? "text-[#463F37]"
+                                        : "text-[#6F6357] hover:text-[#6F6357]/90"
+                                    }`}
                             >
                                 {link.name}
                             </Link>
@@ -89,7 +88,7 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 ml-2 text-sm font-light text-[15px] `}>
+                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 ml-2 text-sm font-light text-[15px] cursor-pointer `}>
                                 BOOK NOW
                             </button>
                         </Link>
@@ -98,7 +97,7 @@ const Navbar = () => {
                     {/* MOBILE BUTTON */}
                     <button
                         onClick={() => setMenuOpen(true)}
-                        className="md:hidden text-3xl text-[#6F6357]"
+                        className="md:hidden text-3xl text-[#6F6357] cursor-pointer"
                     >
                         ☰
                     </button>
@@ -121,7 +120,7 @@ const Navbar = () => {
                 {/* HEADER */}
                 <div className="flex justify-between items-center p-4 border-b border-[#463F37]">
                     <h2 className="text-lg font-semibold text-[#463F37]">Menu</h2>
-                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#6F6357]">
+                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#6F6357] cursor-pointer">
                         ✕
                     </button>
                 </div>
@@ -133,8 +132,8 @@ const Navbar = () => {
                             key={link.name}
                             href={link.path}
                             onClick={() => setMenuOpen(false)}
-                            className={`text-lg font-light text-[15px] ${pathname === link.path
-                                ? "text-[#D4CDC6]"
+                            className={`${inter.className} text-lg font-light text-[15px] ${pathname === link.path
+                                ? "text-[#463F37]"
                                 : "text-[#6F6357] hover:text-[#6F6357]/90"
                                 }`}
                         >
@@ -143,7 +142,7 @@ const Navbar = () => {
                     ))}
 
                     <Link href="/booking" onClick={() => setMenuOpen(false)}>
-                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] ">
+                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] cursor-pointer ">
                             BOOK NOW
                         </button>
                     </Link>

@@ -1,190 +1,235 @@
+
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-
-export default function ContactSection() {
-  const [form, setForm] = useState({
+const ContactSection = () => {
+const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Get contact info
+  const { data: contactInfoData } = useGetContactInfo();
+  const contact = contactInfoData?.data;
+
+  // Create contact message
+  const contactMutation = useCreateContactMessage();
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
     e.preventDefault();
 
-    console.log(form);
+    await contactMutation.mutateAsync({
+      name: formData.fullName,
+      email: formData.email,
+      message: formData.message,
+    });
 
-    setForm({
+    setFormData({
       fullName: "",
       email: "",
       message: "",
     });
   };
 
-  return (
-    <section className="bg-[#0D2137] py-20 md:py-24">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-          <div className="flex flex-col">
-            
-            <h2
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
-            >
-              Get in Touch
-            </h2>
 
-            <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-sm">
+
+  return (
+    <section className="bg-neutral-2 py-6 lg:py-10">
+      <main className="bg-neutral-2 min-h-screen py-16 px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+
+          {/* Header */}
+          <div className="text-center mb-14">
+            <h1
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-5xl md:text-6xl font-light text-neutral-11 mb-2 leading-tight"
+            >
+              Get In Touch
+            </h1>
+
+            {/* Decorative red SVG underline */}
+            <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
+              <Image
+                src="/line(2).png"
+                alt="line"
+                width={324}
+                height={24}
+              />
+            </div>
+
+            <p
+              className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               Whether you have a question about our suites or wish to make a
               special request, our concierge team is at your service.
             </p>
-
-            {/* Contact Info */}
-            <div className="flex flex-col gap-6 mb-10">
-              
-              {/* Address */}
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-white" />
-                </div>
-
-                <div>
-                  <p className="text-white text-sm leading-relaxed">
-                    450 Lexicon Avenue, Financial District
-                  </p>
-
-                  <p className="text-white/70 text-sm">
-                    New York, NY 10004
-                  </p>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-white" />
-                </div>
-
-                <a
-                  href="tel:+12128884724"
-                  className="text-white text-sm hover:text-[#C9960C] transition-colors"
-                >
-                  +1 (212) 888-ARCH
-                </a>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5 text-white" />
-                </div>
-
-                <a
-                  href="mailto:concierge@arch-ledger.com"
-                  className="text-white text-sm hover:text-[#C9960C] transition-colors"
-                >
-                  concierge@arch-ledger.com
-                </a>
-              </div>
-            </div>
-
-            {/* Map */}
-            <div className="w-full overflow-hidden rounded-lg flex-1 min-h-[220px]">
-              <iframe
-                title="The Royal Hotel Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2!2d-74.0060!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a165bedccab%3A0x2cb2ddf003b5ae01!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1716000000000!5m2!1sen!2s"
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: "220px" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
           </div>
 
-          {/* ───────── Right Column ───────── */}
-          <div className="flex flex-col bg-primary-12 p-7">
-            <h3
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-4xl font-light text-white mb-10"
-            >
-              Send a Message
-            </h3>
+          {/* Main Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6">
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-              
-              {/* Full Name + Email */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                
-                {/* Full Name */}
+            {/* Left — Form */}
+            <div className="border border-neutral-2  shadow-sm p-8 lg:p-10">
+              <h2
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-3xl font-light text-neutral-11 mb-8"
+              >
+                Send a Message
+              </h2>
+
+              <form
+
+                className="flex flex-col gap-8"
+              >
+
+                {/* Full Name & Email */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+                  <div>
+                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      Full name
+                    </label>
+
+                    <input
+                      type="text"
+                      name="fullName"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-9 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      Email address
+                    </label>
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                    />
+                  </div>
+                </div>
+
+                {/* Message */}
                 <div>
-                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
-                    Full Name
+                  <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    Message
                   </label>
 
-                  <Input
-                    type="text"
-                    placeholder="John Doe"
-                    value={form.fullName}
-                    onChange={(e) =>
-                      setForm({ ...form, fullName: e.target.value })
-                    }
-                    className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 h-auto text-sm text-white placeholder:text-white/35 focus-visible:ring-0 focus-visible:border-[#C9960C]"
+                  <textarea
+                    rows={6}
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors resize-none"
                   />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  onClick={handleSubmit}
+                  className="w-full bg-light-4 hover:bg-red-800 text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+            {/* Right — Contact Info */}
+            <div className="flex flex-col gap-0">
+
+              {/* Contact Info */}
+              <div className=" flex flex-col gap-6 pb-4">
+
+                {/* Address */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-light-4" />
+                  </div>
+
+                  <span className="text-[16px] text-neutral-11" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    {contact?.address1}
+                  </span>
+                </div>
+
+                {/* Phone */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0"
+                  >
+                    <Phone className="w-4 h-4 text-light-4" />
+                  </div>
+
+                  <a
+                    href="tel:+97712345678"
+                    className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors" style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    {contact?.phone_number1}
+                  </a>
                 </div>
 
                 {/* Email */}
-                <div>
-                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
-                    Email Address
-                  </label>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-light-4" />
+                  </div>
 
-                  <Input
-                    type="email"
-                    placeholder="john@example.com"
-                    value={form.email}
-                    onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
-                    }
-                    className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 h-auto text-sm text-white placeholder:text-white/35 focus-visible:ring-0 focus-visible:border-[#C9960C]"
-                  />
+                  <a
+                    href="mailto:himalaya@company.com"
+                    className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }} >
+                    {contact?.email1}
+                  </a>
                 </div>
               </div>
 
-              {/* Message */}
-              <div>
-                <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
-                  Your Message
-                </label>
-
-                <Textarea
-                  rows={6}
-                  placeholder="How can we help you?"
-                  value={form.message}
-                  onChange={(e) =>
-                    setForm({ ...form, message: e.target.value })
-                  }
-                  className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 min-h-[140px] text-sm text-white placeholder:text-white/35 resize-none focus-visible:ring-0 focus-visible:border-[#C9960C]"
-                />
+              {/* Map */}
+              <div className="border border-neutral-200 flex-1 min-h-70">
+                {contact?.imap && (
+                  <iframe
+                    src={
+                      contact.imap?.match(/src="([^"]+)"/)?.[1] ||
+                      contact.imap?.replace(/"/g, "").trim()
+                    }
+                    className="w-full h-full border-0 rounded-sm"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Hotel Location"
+                  />
+                )}
               </div>
-
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                className="w-full rounded-none bg-[#C9960C] hover:bg-[#9a7c24] text-white text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
-              >
-                Send Message
-              </Button>
-            </form>
+            </div>
           </div>
+
         </div>
-      </div>
+      </main>
     </section>
   );
-}
+};
+
+export default ContactSection;

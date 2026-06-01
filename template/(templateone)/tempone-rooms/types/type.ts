@@ -7,6 +7,7 @@ export const RoomSchema = z.object({
     type: z.string(),
     price: z.string(),
     image: z.string(),
+    slug: z.string(),
     images: z.array(z.string()).optional(),
     category: z.string().optional(),
     description: z.string().optional(),
@@ -19,6 +20,7 @@ export type Room = z.infer<typeof RoomSchema>;
 export const rooms: Room[] = [
     {
         id: 1,
+        slug:"deluxe-ocean-view",
         name: "Deluxe Ocean View",
         guests: 2,
         type: "Deluxe Room",
@@ -31,6 +33,7 @@ export const rooms: Room[] = [
     },
     {
         id: 2,
+        slug:"standard-comfort-room",
         name: "Standard Comfort Room",
         guests: 2,
         type: "Standard Room",
@@ -43,6 +46,7 @@ export const rooms: Room[] = [
     },
     {
         id: 3,
+        slug:"royal-suite-luxury",
         name: "Royal Suite luxury",
         guests: 4,
         type: "Royal Suites",
@@ -55,6 +59,7 @@ export const rooms: Room[] = [
     },
     {
         id: 4,
+        slug:"executive-deluxe-room",
         name: "Executive Deluxe Room",
         guests: 2,
         type: "Deluxe Room",
@@ -66,6 +71,7 @@ export const rooms: Room[] = [
     },
     {
         id: 5,
+        slug:"presidential-royal-suite",
         name: "Presidential Royal Suite",
         guests: 6,
         type: "Royal Suites",
@@ -77,6 +83,7 @@ export const rooms: Room[] = [
     },
     {
         id: 6,
+        slug:"classic-standard-room",
         name: "Classic Standard Room",
         guests: 2,
         type: "Standard Room",

@@ -1,0 +1,41 @@
+import TempNineRoomDetail from "@/template/(templateNine)/retreats/[slug]/page";
+import TempOneRoomDetail from "@/template/(templateone)/tempone-rooms/[slug]/page";
+import TemplateTwoRoomDetail from "@/template/(templatetwo)/temptwo-rooms/[slug]/page";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+
+export default async function RoomDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { currentOrganization } = await getPublicTemplateContext();
+  const { slug } = await params;
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-2" ||
+    currentOrganization.templateId === 33
+  ) {
+    return <TemplateTwoRoomDetail slug={slug} />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-9" ||
+    currentOrganization.templateId === 22
+  ) {
+    return <TempNineRoomDetail slug={slug} />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-1" ||
+    currentOrganization.templateId === 35
+  ) {
+    return <TempOneRoomDetail slug={slug} />;
+  }
+
+  // TODO: Add other templates here as needed
+
+  return (
+    <div className="py-16 md:py-24 px-6 text-center">
+      <h1 className="text-3xl md:text-4xl font-semibold">Room Detail</h1>
+      <p className="mt-4 text-sm md:text-base text-neutral-600">
+        This room view is not configured for the active template yet.
+      </p>
+    </div>
+  );
+}
