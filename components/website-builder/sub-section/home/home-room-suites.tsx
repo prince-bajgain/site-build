@@ -130,7 +130,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             id: String(aggregate.roomType.id),
             roomName: aggregate.roomType.name,
             price: String(aggregate.roomType.starting_price),
-            facilities: aggregate.facilities.map((item) => item.name),
+            // facilities: aggregate.facilities.map((item) => item.name),
             roomPhotoUrl: aggregate.imageUrl,
         }
     }, [])
@@ -165,12 +165,12 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     }
 
     const handleAddRoomType = async (values: RoomTypeFormValues) => {
-        const nextFacilities = normalizeFacilityNames(values.facilities)
+        // const nextFacilities = normalizeFacilityNames(values.facilities)
 
-        if (nextFacilities.length === 0) {
-            toast.error("Please add at least one facility")
-            return
-        }
+        // if (nextFacilities.length === 0) {
+        //     toast.error("Please add at least one facility")
+        //     return
+        // }
 
         setIsSaving(true)
 
@@ -180,14 +180,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
                 startingPrice: values.price,
             })
 
-            await Promise.all(
-                nextFacilities.map((name) =>
-                    createRoomFacilityItem({
-                        name,
-                        category: createdRoomType.id,
-                    }),
-                ),
-            )
+            // await Promise.all(
+            //     nextFacilities.map((name) =>
+            //         createRoomFacilityItem({
+            //             name,
+            //             category: createdRoomType.id,
+            //         }),
+            //     ),
+            // )
 
             if (values.roomPhoto) {
                 try {
@@ -211,12 +211,12 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
 
     const handleUpdateRoomType = async (id: string, values: RoomTypeFormValues) => {
         const numericId = Number(id)
-        const nextFacilities = normalizeFacilityNames(values.facilities)
+        // const nextFacilities = normalizeFacilityNames(values.facilities)
 
-        if (nextFacilities.length === 0) {
-            toast.error("Please add at least one facility")
-            return
-        }
+        // if (nextFacilities.length === 0) {
+        //     toast.error("Please add at least one facility")
+        //     return
+        // }
 
         setIsSaving(true)
 
@@ -225,39 +225,6 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
                 name: values.roomName,
                 startingPrice: values.price,
             })
-
-            const existingFacilities = facilityItems.filter((item) => item.category === numericId)
-            const existingByLowerName = new Map(
-                existingFacilities.map((item) => [item.name.toLowerCase(), item]),
-            )
-
-            const nextLowerSet = new Set(nextFacilities.map((item) => item.toLowerCase()))
-
-            const facilitiesToDelete = existingFacilities.filter(
-                (item) => !nextLowerSet.has(item.name.toLowerCase()),
-            )
-            const facilitiesToCreate = nextFacilities.filter(
-                (name) => !existingByLowerName.has(name.toLowerCase()),
-            )
-            const facilitiesToRename = nextFacilities
-                .map((name) => ({
-                    targetName: name,
-                    existing: existingByLowerName.get(name.toLowerCase()),
-                }))
-                .filter(
-                    (entry): entry is { targetName: string; existing: RoomFacilityItemApiItem } =>
-                        Boolean(entry.existing && entry.existing.name !== entry.targetName),
-                )
-
-            await Promise.all([
-                ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
-                ...facilitiesToCreate.map((name) => createRoomFacilityItem({ name, category: numericId })),
-                ...facilitiesToRename.map((entry) =>
-                    updateRoomFacilityItem(entry.existing.id, {
-                        name: entry.targetName,
-                    }),
-                ),
-            ])
 
             if (values.roomPhoto) {
                 try {

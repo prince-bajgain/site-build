@@ -19,7 +19,7 @@ type ModalMode = "add" | "view" | "edit"
 export type RoomTypeFormValues = {
     roomName: string
     price: string
-    facilities: string[]
+    // facilities: string[]
     roomPhoto: File | null
 }
 
@@ -27,7 +27,7 @@ export type RoomTypeModalValue = {
     id: string
     roomName: string
     price: string
-    facilities: string[]
+    // facilities: string[]
     roomPhotoUrl?: string | null
 }
 
@@ -86,7 +86,7 @@ export default function RoomTypeModal({
 
         setRoomName(room?.roomName || "")
         setPrice(room?.price || "")
-        setFacilities(room?.facilities.length ? room.facilities : [""])
+        // setFacilities(room?.facilities.length ? room.facilities : [""])
         setRoomPhoto(null)
         setRoomPhotoPreview(room?.roomPhotoUrl || undefined)
     }, [open, room, mode])
@@ -113,34 +113,34 @@ export default function RoomTypeModal({
         }
     }
 
-    const handleAddFacility = () => {
-        setFacilities((prev) => [...prev, ""])
-    }
+    // const handleAddFacility = () => {
+    //     setFacilities((prev) => [...prev, ""])
+    // }
 
-    const handleFacilityChange = (index: number, value: string) => {
-        setFacilities((prev) => prev.map((item, itemIndex) => (itemIndex === index ? value : item)))
-    }
+    // const handleFacilityChange = (index: number, value: string) => {
+    //     setFacilities((prev) => prev.map((item, itemIndex) => (itemIndex === index ? value : item)))
+    // }
 
-    const handleRemoveFacility = (index: number) => {
-        setFacilities((prev) => {
-            const nextFacilities = prev.filter((_, itemIndex) => itemIndex !== index)
-            return nextFacilities.length > 0 ? nextFacilities : [""]
-        })
-    }
+    // const handleRemoveFacility = (index: number) => {
+    //     setFacilities((prev) => {
+    //         const nextFacilities = prev.filter((_, itemIndex) => itemIndex !== index)
+    //         return nextFacilities.length > 0 ? nextFacilities : [""]
+    //     })
+    // }
 
     const handleSubmit = async () => {
         const nextRoomName = roomName.trim()
         const nextPrice = price.trim()
-        const nextFacilities = normalizeFacilities(facilities)
+        // const nextFacilities = normalizeFacilities(facilities)
 
-        if (!nextRoomName || !nextPrice || nextFacilities.length === 0) {
+        if (!nextRoomName || !nextPrice ) {
             return
         }
 
         const values: RoomTypeFormValues = {
             roomName: nextRoomName,
             price: nextPrice,
-            facilities: nextFacilities,
+            // facilities: nextFacilities,
             roomPhoto,
         }
 
@@ -172,23 +172,7 @@ export default function RoomTypeModal({
                 </DialogHeader>
 
                 <div className="space-y-5 px-6 py-5">
-                    {facilityCategories.length > 0 && (
-                        <div className="space-y-2">
-                            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                                Available room facility categories
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                                {facilityCategories.map((category) => (
-                                    <span
-                                        key={category}
-                                        className="rounded-full border border-border bg-muted/30 px-3 py-1 text-xs text-foreground"
-                                    >
-                                        {category}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                  
 
                     <div className="space-y-2">
                         <Label htmlFor="room-type-name" className="block text-sm font-medium text-foreground">
@@ -221,54 +205,6 @@ export default function RoomTypeModal({
                                 className="h-11 pl-12 text-base"
                             />
                         </div>
-                    </div>
-
-                    <div className="space-y-2">
-                        <Label className="block text-sm font-medium text-foreground">
-                            Room Facilities
-                        </Label>
-
-                        <div className="space-y-2 rounded-md border border-border bg-muted/10 p-3">
-                            {facilities.map((facility, index) => (
-                                <div key={`${index}-${facility}`} className="flex items-center gap-2">
-                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-                                        <GripVertical className="h-4 w-4" />
-                                    </span>
-                                    <Input
-                                        value={facility}
-                                        onChange={(event) => !isReadOnly && handleFacilityChange(index, event.target.value)}
-                                        placeholder="Enter room facility"
-                                        disabled={isReadOnly}
-                                        className="h-11 text-base"
-                                    />
-                                    {!isReadOnly && (
-                                        <button
-                                            type="button"
-                                            onClick={() => handleRemoveFacility(index)}
-                                            className="flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
-                                            aria-label={`Remove facility ${index + 1}`}
-                                        >
-                                            <X className="h-4 w-4" />
-                                        </button>
-                                    )}
-                                </div>
-                            ))}
-
-                            {!isReadOnly && (
-                                <button
-                                    type="button"
-                                    onClick={handleAddFacility}
-                                    className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-dashed border-primary-6/40 bg-background text-sm text-primary-6 transition-colors hover:bg-primary-6/5"
-                                >
-                                    <Plus className="h-4 w-4" />
-                                    Add New Facility
-                                </button>
-                            )}
-                        </div>
-
-                        {facilityCount > 0 && (
-                            <p className="text-xs text-muted-foreground">{facilityCount} facility item{facilityCount === 1 ? "" : "s"} configured</p>
-                        )}
                     </div>
 
                     <div className="space-y-2">
@@ -341,7 +277,7 @@ export default function RoomTypeModal({
                             onClick={() => {
                                 void handleSubmit()
                             }}
-                            disabled={!roomName.trim() || !price.trim() || normalizeFacilities(facilities).length === 0 || isSaving}
+                            disabled={!roomName.trim() || !price.trim() || isSaving}
                         >
                             {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                             {isSaving ? "Saving..." : submitLabel}
