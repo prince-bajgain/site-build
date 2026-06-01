@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -8,35 +8,31 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 
-import { cn } from "@/lib/utils"
-import { useGetClient } from "@/hooks/super-admin/client"
-import { Database } from "lucide-react"
-import Pagination from "@/components/common/pagination"
+import { cn } from "@/lib/utils";
+import { useGetClient } from "@/hooks/super-admin/client";
+import { Database } from "lucide-react";
+import Pagination from "@/components/common/pagination";
 
 export function DomainTable() {
-  const [currentPage, setCurrentPage] = useState(1)
-  const { data: clients = [] } = useGetClient()
+  const [currentPage, setCurrentPage] = useState(1);
+  const { data: clients = [] } = useGetClient();
 
   // Filter clients with valid frontend domain
   const filteredClients = clients.filter(
-    (client) =>
-      client.frontend_domain &&
-      client.frontend_domain.trim() !== ""
-  )
+    (client) => client.frontend_domain && client.frontend_domain.trim() !== "",
+  );
 
-
-  const itemsPerPage = 10
-  const totalPages = Math.ceil(filteredClients.length / itemsPerPage)
-  const startIndex = (currentPage - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
-  const paginatedClients = filteredClients.slice(startIndex, endIndex)
+  const itemsPerPage = 10;
+  const totalPages = Math.ceil(filteredClients.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedClients = filteredClients.slice(startIndex, endIndex);
 
   return (
     <div className="bg-white border border-gray-200 rounded-sm">
       <Table className="w-full cursor-pointer">
-
         {/* HEADER */}
         <TableHeader>
           <TableRow className="bg-neutral-2 hover:bg-neutral-2 border-b border-gray-100 px-2">
@@ -68,7 +64,7 @@ export function DomainTable() {
                   "hover:bg-neutral-2 transition-colors",
                   index < paginatedClients.length - 1
                     ? "border-b border-gray-100"
-                    : ""
+                    : "",
                 )}
               >
                 <TableCell className="p-3 text-[14px] text-neutral-11">
@@ -115,5 +111,5 @@ export function DomainTable() {
         />
       </div>
     </div>
-  )
+  );
 }

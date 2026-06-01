@@ -21,7 +21,7 @@ export type RoomTypeRow = {
     roomType: string
     roomNumber: string
     price: string
-    facilities: string[]
+    // facilities: string[]
     imageUrl: string | null
     visibleOnSite: boolean
     floor: string
@@ -70,8 +70,8 @@ export default function RoomTypesTable({
 
             <TableBody>
                 {rooms.map((room) => {
-                    const visibleFacilities = room.facilities.slice(0, 3)
-                    const extraFacilities = Math.max(0, room.facilities.length - visibleFacilities.length)
+                    // const visibleFacilities = room.facilities.slice(0, 3)
+                    // const extraFacilities = Math.max(0, room.facilities.length - visibleFacilities.length)
 
                     return (
                         <TableRow key={room.id} className="align-top">

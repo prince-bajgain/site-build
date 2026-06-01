@@ -1,5 +1,4 @@
 import { Mutex } from "async-mutex";
-import { store } from "@/store/store";
 import { AxiosInstance, AxiosHeaders } from "axios";
 import { logout, setRefreshToken } from "@/store/features/authentication-slice";
 
@@ -7,14 +6,20 @@ export const setupAxiosInterceptors = (axiosInstance: AxiosInstance) => {
   const refreshMutex = new Mutex();
 
   // Attach access token to every request
-  axiosInstance.interceptors.request.use((config) => {
-    const token = store.getState().authentication.accessToken;
-    if (token) {
-      if (!config.headers) config.headers = new AxiosHeaders();
-      else if (!(config.headers instanceof AxiosHeaders))
-        config.headers = new AxiosHeaders(config.headers);
-      config.headers.set("Authorization", `Bearer ${token}`);
+  axiosInstance.interceptors.request.use(async (config) => {
+    try {
+      const { store } = await import("@/store/store");
+      const token = store.getState().authentication.accessToken;
+      if (token) {
+        if (!config.headers) config.headers = new AxiosHeaders();
+        else if (!(config.headers instanceof AxiosHeaders))
+          config.headers = new AxiosHeaders(config.headers);
+        config.headers.set("Authorization", `Bearer ${token}`);
+      }
+    } catch (e) {
+      // If store isn't available yet, continue without token
     }
+
     return config;
   });
 
@@ -29,6 +34,7 @@ export const setupAxiosInterceptors = (axiosInstance: AxiosInstance) => {
 
         try {
           const result = await refreshMutex.runExclusive(async () => {
+            const { store } = await import("@/store/store");
             const refreshTok = store.getState().authentication.refreshToken;
             if (!refreshTok) throw new Error("No refresh token available");
             return store.dispatch(setRefreshToken(refreshTok));
@@ -44,7 +50,13 @@ export const setupAxiosInterceptors = (axiosInstance: AxiosInstance) => {
           originalRequest.headers.set("Authorization", `Bearer ${newToken}`);
           return axiosInstance(originalRequest);
         } catch (err) {
-          store.dispatch(logout());
+          try {
+            const { store } = await import("@/store/store");
+            store.dispatch(logout());
+          } catch (e) {
+            // ignore
+          }
+
           if (typeof window !== "undefined") window.location.href = "/login";
           return Promise.reject(err);
         }

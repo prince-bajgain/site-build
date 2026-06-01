@@ -4,6 +4,7 @@ import TemplateTwoHomePage from "@/template/(templatetwo)/temptwo-home/page";
 import TemplateNineHomePage from "@/template/(templateNine)/landing/page"
 import TempFiveHomePage from "@/template/(templatefive)/home/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteHomePageDataLoader from "@/components/common/PublicWebsiteHomePageDataLoader";
 
 export default async function LandingPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,31 +12,56 @@ export default async function LandingPageRoute() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <TempFiveHomePage />;
+    return (
+      <>
+        <PublicWebsiteHomePageDataLoader />
+        <TempFiveHomePage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourHomePage />;
+    return (
+      <>
+        <PublicWebsiteHomePageDataLoader />
+        <TemplateFourHomePage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineHomePage />;
+    return (
+      <>
+        <PublicWebsiteHomePageDataLoader />
+        <TemplateNineHomePage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoHomePage />;
+    return (
+      <>
+        <PublicWebsiteHomePageDataLoader />
+        <TemplateTwoHomePage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneHomePage />;
+    return (
+      <>
+        <PublicWebsiteHomePageDataLoader />
+        <TemplateOneHomePage />
+      </>
+    );
   }
   
   return (

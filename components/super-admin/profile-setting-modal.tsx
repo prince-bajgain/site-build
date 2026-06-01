@@ -112,8 +112,8 @@ export function ProfileSettingModal({ open, setOpen }: Props) {
           <div className="flex items-center gap-4">
             <Avatar className="size-16">
               <AvatarImage src={form.image} />
-              <AvatarFallback className="bg-primary-6 text-neutral-1 font-semibold uppercase">
-                {getInitials(form.fullName) }
+              <AvatarFallback className="bg-primary-6 text-neutral-1 font-semibold">
+                {getInitials(form.fullName || "U")}
               </AvatarFallback>
             </Avatar>
 

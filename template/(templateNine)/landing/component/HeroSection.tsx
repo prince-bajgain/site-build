@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button"
 import { ChevronDown } from "lucide-react";
@@ -11,14 +10,14 @@ export default function HotelDarbarHero() {
     const [category, setCategory] = useState("Deluxe Room");
 
     return (
-        <section className="relative h-107.5 md:h-107.5 lg:h-197.5 overflow-hidden">
+        <section className="relative min-h-screen w-full overflow-hidden text-white">
             {/* Background Image */}
-            <Image
-                src="/public/hotel-image.jpg"
-                alt="Rooms & Suites - Hotel Darbar"
-                fill
-                priority
-                className="object-cover object-center"
+            <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{
+                    backgroundImage:
+                        "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop')",
+                }}
             />
 
             {/* Dark Overlay */}

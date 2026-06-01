@@ -6,7 +6,7 @@ const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
 const pendingTenantOrigins = new Map<string, Promise<string>>();
 
-export const DEFAULT_BACKEND_ORIGIN =
+const DEFAULT_BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   "https://templates-api.hamroyouthit.com";
 

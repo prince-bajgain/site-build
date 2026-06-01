@@ -15,6 +15,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "jsx": "preserve",
     "incremental": true,
     "plugins": [
       {
@@ -25,8 +26,7 @@
       "@/*": [
         "./*"
       ]
-    },
-    "jsx": "react-jsx"
+    }
   },
   "include": [
     "next-env.d.ts",

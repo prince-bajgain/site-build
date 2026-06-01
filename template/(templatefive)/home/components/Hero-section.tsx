@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
+import { useAppSelector } from "@/store/hooks";
 
 const roomCategories = [
   "Deluxe Room",
@@ -17,14 +18,29 @@ export default function HeroSection() {
   const [checkOut, setCheckOut] = useState("");
   const [category, setCategory] = useState("Deluxe Room");
 
+  const commonHomePageData = useAppSelector(
+    (state) => state.websiteContent,
+  ) as any;
+  const hero = commonHomePageData?.hero;
+  const heroTitle = hero?.title || hero?.name || "The Maison Sereno";
+  const heroSubtitle =
+    hero?.subtitle ||
+    hero?.sub_title ||
+    hero?.description ||
+    "Where world-class luxury meets the tranquil beauty of nature’s finest landscapes.";
+  const heroImage =
+    hero?.background_image ||
+    hero?.backgroundImage ||
+    "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80";
+
   return (
     <section className="relative w-full h-screen min-h-150">
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"
+          src={heroImage}
           fill
-          alt="Maison Sereno luxury interior"
+          alt={heroTitle}
           className="w-full h-full object-cover grayscale"
         />
         {/* Dark overlay */}
@@ -37,11 +53,10 @@ export default function HeroSection() {
           className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-light text-white tracking-tight leading-none mb-5"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
         >
-          The Maison Sereno
+          {heroTitle}
         </h1>
         <p className="text-sm sm:text-base text-gray-300 max-w-md leading-relaxed font-light">
-          Where world-class luxury meets the tranquil beauty of nature&apos;s
-          finest landscapes.
+          {heroSubtitle}
         </p>
       </div>
 

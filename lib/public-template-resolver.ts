@@ -119,7 +119,7 @@ const TEMPLATE_ABOUT_ID_MAP: Record<number, TemplatePageComponent> = {
   22: TempNineHome,
 };
 
-export const getPublicTemplateContext = async () => {
+export const    getPublicTemplateContext = async () => {
   const requestHeaders = await headers();
 
   const rawHost =
