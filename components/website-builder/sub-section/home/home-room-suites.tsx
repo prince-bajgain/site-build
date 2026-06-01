@@ -16,7 +16,7 @@ import {
     getRoomTypes,
     // updateRoomFacilityItem,
     updateRoomType,
-} from "@/services/client/website-builder/room-type.api"
+} from "@/services/client/website-builder/rooms/room-type.api"
 import { RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import RoomTypesTable from "../../builders/home-builder/room-types-table"
 import RoomTypeModal, { type RoomTypeFormValues, type RoomTypeModalValue } from "../../modals/home-modal/room-type-modal"

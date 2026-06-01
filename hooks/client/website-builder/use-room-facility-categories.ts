@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import {
   getRoomFacilityCategories,
   type RoomFacilityCategory,
-} from "@/services/client/website-builder/room-facility-category.api";
+} from "@/services/client/website-builder/rooms/room-facility-category.api";
 
 let cachedCategories: RoomFacilityCategory[] | null = null;
 let cachedCategoriesPromise: Promise<RoomFacilityCategory[]> | null = null;
