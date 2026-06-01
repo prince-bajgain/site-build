@@ -6,7 +6,6 @@ import Image from "next/image"
 const LeaderShipTeam = () => {
 
     const { data: teams = [], isLoading } = useTeams();
-    console.log(teams)
 
    
     return (

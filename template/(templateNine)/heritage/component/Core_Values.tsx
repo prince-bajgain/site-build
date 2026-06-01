@@ -1,28 +1,11 @@
+import { useCoreValues } from '@/hooks/public/about';
 import Image from 'next/image'
 
 
-const values = [
-  {
-    number: "1",
-    title: "Passion",
-    description:
-      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-  },
-  {
-    number: "2",
-    title: "Integrity",
-    description:
-      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-  },
-  {
-    number: "3",
-    title: "Excellence",
-    description:
-      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-  },
-];
-
 export default function CoreValuesSection() {
+
+  const { data: coreValues = [], isLoading } = useCoreValues();
+  
   return (
     <section className="bg-neutral-2 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto  ">
@@ -47,17 +30,17 @@ export default function CoreValuesSection() {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 h-[350px] shadow-2xl shadow-black/10">
-          {values.map((value) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 h-87.5 shadow-2xl shadow-black/10">
+          {coreValues.map((value) => (
             <div
-              key={value.number}
+              key={value.id}
               className="relative bg-neutral-1 px-10 py-12 flex flex-col border-r border-neutral-500/10 shadow-lg last:border-r-0"
             >
               {/* Large faded number */}
-              <span className="absolute top-2 left-8 text-[100px] font-light text-neutral-5 leading-none select-none"
+              <span className="absolute top-2 left-8 text-[80px] font-light text-neutral-5 leading-none select-none"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
-                {value.number}
+                {value.id}
               </span>
 
               {/* Content — sits above the number */}
@@ -65,7 +48,7 @@ export default function CoreValuesSection() {
                 <h3 className="text-xl font-bold text-neutral-11 mb-4"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
-                  {value.title}
+                  {value.name}
                 </h3>
                 <p className="text-sm text-neutral-9 leading-[1.85]"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}

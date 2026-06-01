@@ -1,14 +1,10 @@
 import Container from '@/components/ui/container'
+import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
 
 
-const team = [
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
-    { name: "Sir Richard Ashford", role: "Chairman & Owner", image: "/auth/auth-girl.jpg" },
-];
-
 const LeaderShipTeam = () => {
+    const { data: teams = [], isLoading } = useTeams();
     return (
         <div>
             {/* Leadership Team Section */}
@@ -36,15 +32,16 @@ const LeaderShipTeam = () => {
 
                     {/* Team Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {team.map((member, index) => (
+                        {teams.map((member, index) => (
                             <div
                                 key={index}
-                                className="border border-neutral-1 shadow-md overflow-hidden"
+                                className="border border-neutral-1 shadow-sm overflow-hidden"
                             >
                                 <div className="relative h-74">
                                     <Image
                                         src={member.image}
                                         alt={member.name}
+                                        unoptimized
                                         fill
                                         className="object-cover"
                                     />
@@ -58,7 +55,7 @@ const LeaderShipTeam = () => {
                                     </h4>
                                     <p className="text-light-4 text-sm tracking-wide "
                                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                        {member.role}
+                                        {member.position}
                                     </p>
                                 </div>
                             </div>
