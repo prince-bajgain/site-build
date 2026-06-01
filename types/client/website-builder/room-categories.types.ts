@@ -28,12 +28,14 @@ export type RoomImageApiItem = {
 export type CreateRoomTypePayload = {
   name: string;
   startingPrice: string | number;
+  image?: File | null;
 };
 
 export type UpdateRoomTypePayload = {
   name?: string;
   startingPrice?: string | number;
   isVisible?: boolean;
+  image?: File | null;
 };
 
 export type CreateRoomFacilityItemPayload = {

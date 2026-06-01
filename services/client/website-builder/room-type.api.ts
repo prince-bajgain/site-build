@@ -31,6 +31,7 @@ export const createRoomType = async (payload: CreateRoomTypePayload): Promise<Ro
   const formData = new FormData();
   formData.append("name", payload.name);
   formData.append("starting_price", String(payload.startingPrice));
+  await appendCompressedImage(formData, "image", payload.image);
 
   const response = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_TYPE_BASE, formData, {
     headers: {
@@ -54,6 +55,8 @@ export const updateRoomType = async (
   if (payload.startingPrice !== undefined) {
     formData.append("starting_price", String(payload.startingPrice));
   }
+
+  await appendCompressedImage(formData, "image", payload.image);
 
   if (payload.isVisible !== undefined) {
     formData.append("is_visible", String(payload.isVisible));

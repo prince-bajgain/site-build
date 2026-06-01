@@ -6,7 +6,6 @@ import { toast } from "sonner"
 import Pagination from "@/components/common/pagination"
 import {
     createRoomFacilityItem,
-    createRoomImage,
     createRoomType,
     deleteRoomFacilityItem,
     deleteRoomImage,
@@ -15,8 +14,7 @@ import {
     getRoomImages,
     getRoomTypeById,
     getRoomTypes,
-    updateRoomFacilityItem,
-    updateRoomImage,
+    // updateRoomFacilityItem,
     updateRoomType,
 } from "@/services/client/website-builder/room-type.api"
 import { RoomFacilityItemApiItem, RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
@@ -64,11 +62,11 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             ])
 
             cachedRoomTypes = fetchedRoomTypes
-            cachedFacilityItems = fetchedFacilityItems
+            // cachedFacilityItems = fetchedFacilityItems
             cachedRoomImages = fetchedRoomImages
 
             setRoomTypes(fetchedRoomTypes)
-            setFacilityItems(fetchedFacilityItems)
+            // setFacilityItems(fetchedFacilityItems)
             setRoomImages(fetchedRoomImages)
         } catch (error) {
             console.error("Failed to load room type data:", error)
@@ -113,7 +111,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             return {
                 roomType,
                 facilities: typeFacilities,
-                imageUrl: typeImage?.image ?? roomType.image,
+                imageUrl: roomType.image ?? typeImage?.image ?? null,
             }
         })
     }, [roomTypes, facilityItems, roomImages])
@@ -153,17 +151,6 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         return normalized
     }
 
-    const upsertRoomImage = async (roomId: number, imageFile: File) => {
-        const existingImage = roomImages.find((image) => image.room === roomId)
-
-        if (existingImage) {
-            await updateRoomImage(existingImage.id, { room: roomId, image: imageFile })
-            return
-        }
-
-        await createRoomImage({ room: roomId, image: imageFile })
-    }
-
     const handleAddRoomType = async (values: RoomTypeFormValues) => {
         // const nextFacilities = normalizeFacilityNames(values.facilities)
 
@@ -178,6 +165,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             const createdRoomType = await createRoomType({
                 name: values.roomName,
                 startingPrice: values.price,
+                image: values.roomPhoto,
             })
 
             // await Promise.all(
@@ -188,15 +176,6 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             //         }),
             //     ),
             // )
-
-            if (values.roomPhoto) {
-                try {
-                    await upsertRoomImage(createdRoomType.id, values.roomPhoto)
-                } catch (imageError) {
-                    console.error("Failed to upload room image:", imageError)
-                    toast.error("Room type saved, but image upload failed")
-                }
-            }
 
             await loadRoomData()
             toast.success("Room type created successfully")
@@ -224,16 +203,8 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             await updateRoomType(numericId, {
                 name: values.roomName,
                 startingPrice: values.price,
+                image: values.roomPhoto,
             })
-
-            if (values.roomPhoto) {
-                try {
-                    await upsertRoomImage(numericId, values.roomPhoto)
-                } catch (imageError) {
-                    console.error("Failed to update room image:", imageError)
-                    toast.error("Room type updated, but image update failed")
-                }
-            }
 
             await loadRoomData()
             toast.success("Room type updated successfully")
@@ -257,7 +228,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
                 mapToModalValue({
                     roomType,
                     facilities: matchingFacilities,
-                    imageUrl: matchingImage?.image ?? roomType.image,
+                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("view")
@@ -279,7 +250,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
                 mapToModalValue({
                     roomType,
                     facilities: matchingFacilities,
-                    imageUrl: matchingImage?.image ?? roomType.image,
+                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("edit")

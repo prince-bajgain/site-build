@@ -53,9 +53,9 @@ export default function RoomTypesTable({
                     <TableHead className="h-11 px-3 text-left text-sm font-medium text-muted-foreground">
                         Price
                     </TableHead>
-                    <TableHead className="h-11 px-3 text-left text-sm font-medium text-muted-foreground">
+                    {/* <TableHead className="h-11 px-3 text-left text-sm font-medium text-muted-foreground">
                         Facilities
-                    </TableHead>
+                    </TableHead> */}
                     <TableHead className="h-11 px-3 text-center text-sm font-medium text-muted-foreground">
                         Image
                     </TableHead>
@@ -87,7 +87,7 @@ export default function RoomTypesTable({
                                     <div className="text-xs text-muted-foreground">Per Night</div>
                                 </div>
                             </TableCell>
-                            <TableCell className="px-3 py-4 text-left text-sm text-foreground">
+                            {/* <TableCell className="px-3 py-4 text-left text-sm text-foreground">
                                 <div className="space-y-1.5">
                                     <p className="line-clamp-2 text-sm text-foreground">
                                         {visibleFacilities.length > 0 ? visibleFacilities.join(", ") : "-"}
@@ -96,7 +96,7 @@ export default function RoomTypesTable({
                                         <p className="text-xs text-muted-foreground">+{extraFacilities} more</p>
                                     )}
                                 </div>
-                            </TableCell>
+                            </TableCell> */}
                             <TableCell className="px-3 py-4 text-center">
                                 <div className="flex justify-center">
                                     {room.imageUrl ? (
