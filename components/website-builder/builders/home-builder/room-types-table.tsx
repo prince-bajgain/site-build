@@ -78,7 +78,7 @@ export default function RoomTypesTable({
                             <TableCell className="px-3 py-4 text-left text-sm font-medium text-foreground">
                                 <div className="space-y-1">
                                     <div>{room.roomName}</div>
-                                    <div className="text-xs text-muted-foreground">{room.roomNumber}</div>
+                                    {/* <div className="text-xs text-muted-foreground">{room.roomNumber}</div> */}
                                 </div>
                             </TableCell>
                             <TableCell className="px-3 py-4 text-left text-sm font-medium text-foreground">
