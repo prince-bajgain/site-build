@@ -41,9 +41,9 @@ export default function RoomsTable({
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Room Photo
                     </TableHead>
-                    <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
+                    {/* <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Facilities
-                    </TableHead>
+                    </TableHead> */}
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Price
                     </TableHead>
@@ -66,14 +66,6 @@ export default function RoomsTable({
                             {room.roomName}
                         </TableCell>
                         <TableCell className="px-4 py-4 text-left text-sm font-medium text-foreground">
-                            <span className="line-clamp-2 block text-balance">
-                                <div
-                                    className="line-clamp-2 block text-balance"
-                                    dangerouslySetInnerHTML={{ __html: room.facilities ?? "" }}
-                                />
-                            </span>
-                        </TableCell>
-                        <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Avatar className="size-10 border-0 bg-primary-5 text-white after:border-0">
                                     {room.roomPhoto ? (
@@ -88,6 +80,11 @@ export default function RoomsTable({
                                 </Avatar>
                             </div>
                         </TableCell>
+                        {/* <TableCell className="px-2 py-4 text-center">
+                            <span className="line-clamp-2 block text-balance text-left">
+                                {room.facilities.length > 0 ? room.facilities.join(", ") : "-"}
+                            </span>
+                        </TableCell> */}
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Switch

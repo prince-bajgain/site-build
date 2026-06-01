@@ -36,6 +36,10 @@ export const API_ENDPOINTS = {
     TEAM_MEMBERS_BASE: `/api/v1/aboutus/teams/`,
     RESTAURANT_MENU_CATEGORY_BASE: `/api/v1/resturant-menu/menu-category/`,
     RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu-item/`,
+    ROOM_FACILITIES_CATEGORY_BASE: `/api/v1/room/room-facilities-categories/`,
+    ROOM_FACILITIES_ITEM_BASE: `/api/v1/room/room-facilities-items/`,
+    ROOM_TYPE_BASE: `/api/v1/room/room-type/`,
+    ROOM_IMAGE_BASE: `/api/v1/room/room-image/`,
     GALLERY_CATEGORY_BASE: `/api/v1/gallery/gallery-category/`,
     GALLERY_IMAGE_BASE: `/api/v1/gallery/gallery-image/`,
     GET_PRIVACY_POLICY: `/api/v1/terms-and-conditions/privacy-policy/get/`,
@@ -48,6 +52,7 @@ export const API_ENDPOINTS = {
   },
   BOOKING: {
     DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
+    BOOKINGS: `/api/v1/booking/bookings/`,
   },
   TEMPLATES:{
     ABOUT_US: `/api/v1/public/aboutus/get/`,

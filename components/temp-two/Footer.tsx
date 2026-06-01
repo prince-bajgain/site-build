@@ -32,7 +32,7 @@ const Footer = () => {
       icon: <MapPin size={16} className="text-himalyan-4 mt-0.5 shrink-0" />,
       text:
         contactInfo?.address1 ||
-        "450 Lexicon Avenue, Financial District, New York, NY 10004",
+        "450 New York, Financial District, New York, NY 10004",
     },
     {
       icon: <Phone size={16} className="text-himalyan-4 shrink-0" />,

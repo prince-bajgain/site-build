@@ -34,6 +34,8 @@ type RoomBookingsPanelProps = {
 }
 
 export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
+  const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
+  const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
   const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false)
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
@@ -66,11 +68,13 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
     }
 
     if (action === "check-out") {
+      setSelectedCheckOutBookingId(booking.id)
       setIsCheckOutModalOpen(true)
       return
     }
 
     if (action === "extend-stay") {
+      setSelectedExtendBookingId(booking.id)
       setIsExtendStayModalOpen(true)
       return
     }
@@ -187,8 +191,28 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
         booking={selectedBooking}
       />
       <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
-      <CheckOutModal open={isCheckOutModalOpen} onOpenChange={setIsCheckOutModalOpen} />
-      <ExtendStayModal open={isExtendStayModalOpen} onOpenChange={setIsExtendStayModalOpen} />
+      <CheckOutModal
+        open={isCheckOutModalOpen}
+        onOpenChange={(nextOpen) => {
+          setIsCheckOutModalOpen(nextOpen)
+
+          if (!nextOpen) {
+            setSelectedCheckOutBookingId(null)
+          }
+        }}
+        initialBookingId={selectedCheckOutBookingId}
+      />
+      <ExtendStayModal
+        open={isExtendStayModalOpen}
+        onOpenChange={(nextOpen) => {
+          setIsExtendStayModalOpen(nextOpen)
+
+          if (!nextOpen) {
+            setSelectedExtendBookingId(null)
+          }
+        }}
+        initialBookingId={selectedExtendBookingId}
+      />
       <CancelReservationModal
         open={isCancelReservationModalOpen}
         onOpenChange={setIsCancelReservationModalOpen}

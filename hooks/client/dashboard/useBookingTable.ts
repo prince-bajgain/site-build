@@ -10,11 +10,12 @@ import type {
 } from "@/types/client/dashboard/booking-table.types";
 
 const toUiStatus = (status: ClientDashboardBooking["status"]): ClientDashboardBookingStatus => {
+	if (status === "pending") return "pending";
 	if (status === "checked_in") return "checked-in";
 	if (status === "checked_out") return "checked-out";
 	if (status === "cancelled") return "canceled";
 	if (status === "canceled") return "canceled";
-	if (status === "pending") return "pending";
+	if (status === "completed") return "checked-out";
 	return "booked";
 };
 
@@ -38,7 +39,7 @@ const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 		id: String(booking.id),
 		guestId: `GST-${String(booking.id).padStart(4, "0")}`,
 		guestName: booking.full_name,
-		roomNo: booking.room_details?.room_number || String(booking.room),
+		roomNo: booking.room?.room_number || String(booking.room),
 		checkIn: booking.check_in,
 		checkOut: booking.check_out,
 		amount: formatAmount(booking.total_price),

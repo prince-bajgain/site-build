@@ -28,7 +28,7 @@ export type QuickAction = {
   icon: LucideIcon
 }
 
-export type BookingStatus = "booked" | "checked-out" | "checked-in" | "canceled"
+export type BookingStatus = "pending" | "booked" | "checked-out" | "checked-in" | "canceled"
 
 export type BookingRow = {
   id: string

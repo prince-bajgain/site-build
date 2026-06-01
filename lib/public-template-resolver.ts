@@ -96,10 +96,10 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<string, TemplateLayoutComponent> = 
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<number, TemplateLayoutComponent> = {
-  35: TemplateOneLayout,
-  33: TemplateTwoLayout,
-  32: TemplateFiveLayout,
-  31: TemplateFourLayout,
+  4: TemplateOneLayout,
+  21: TemplateTwoLayout,
+  6: TemplateFiveLayout,
+  5: TemplateFourLayout,
   22: TemplateNineLayout,
 };
 
@@ -112,10 +112,10 @@ const TEMPLATE_ABOUT_IDENTIFIER_MAP: Record<string, TemplatePageComponent> = {
 };
 
 const TEMPLATE_ABOUT_ID_MAP: Record<number, TemplatePageComponent> = {
-  35: TempOneHome,
-  33: TempTwoHome,
-  32: TempFiveHome,
-  31: TempFourHome,
+  4: TempOneHome,
+  21: TempTwoHome,
+  6: TempFiveHome,
+  5: TempFourHome,
   22: TempNineHome,
 };
 

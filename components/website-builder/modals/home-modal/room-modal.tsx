@@ -36,6 +36,7 @@ interface RoomAddModalProps {
     onOpenChange: (open: boolean) => void
     mode?: ModalMode
     room?: RoomModalValue
+    facilityCategories?: string[]
     onAdd?: (values: RoomFormValues) => Promise<void> | void
     onUpdate?: (id: string, values: RoomFormValues) => Promise<void> | void
     isSaving?: boolean
@@ -46,6 +47,7 @@ export default function RoomAddModal({
     onOpenChange,
     mode = "add",
     room,
+    facilityCategories = [],
     onAdd,
     onUpdate,
     isSaving = false,
@@ -146,6 +148,24 @@ export default function RoomAddModal({
                 </DialogHeader>
 
                 <div className="space-y-5 px-6 py-5">
+                    {facilityCategories.length > 0 && (
+                        <div>
+                            <Label className="mb-2 block text-base font-medium text-foreground">
+                                Facility Categories
+                            </Label>
+                            <div className="flex flex-wrap gap-2 rounded-md border border-border bg-muted/20 p-3">
+                                {facilityCategories.map((category) => (
+                                    <span
+                                        key={category}
+                                        className="rounded-full border border-border bg-background px-3 py-1 text-xs text-foreground"
+                                    >
+                                        {category}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
                     <div>
                         <Label htmlFor="guest-name" className="mb-2 block text-base font-medium text-foreground">
                             Room Name

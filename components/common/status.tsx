@@ -26,6 +26,10 @@ const roundedClass: Record<NonNullable<AppStatusBadgeProps["rounded"]>, string> 
 }
 
 const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
+	pending: {
+		label: "Pending",
+		className: "border-warning-3 bg-warning-1 text-warning-8",
+	},
 	booked: {
 		label: "Booked",
 		icon: Check,
