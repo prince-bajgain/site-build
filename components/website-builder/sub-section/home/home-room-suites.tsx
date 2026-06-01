@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import Pagination from "@/components/common/pagination"
 import {
-    createRoomFacilityItem,
+    // createRoomFacilityItem,
     createRoomType,
     deleteRoomFacilityItem,
     deleteRoomImage,
@@ -29,12 +29,12 @@ interface RoomSuitesSectionProps {
 
 type RoomTypeAggregate = {
     roomType: RoomTypeApiItem
-    facilities: RoomFacilityItemApiItem[]
+    // facilities: RoomFacilityItemApiItem[]
     imageUrl: string | null
 }
 
 let cachedRoomTypes: RoomTypeApiItem[] | null = null
-let cachedFacilityItems: RoomFacilityItemApiItem[] | null = null
+// const cachedFacilityItems: RoomFacilityItemApiItem[] | null = null
 let cachedRoomImages: RoomImageApiItem[] | null = null
 
 export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSectionProps) {
@@ -43,10 +43,10 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedRoom, setSelectedRoom] = useState<RoomTypeModalValue | null>(null)
     const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>(() => cachedRoomTypes ?? [])
-    const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? [])
+    // const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? [])
     const [roomImages, setRoomImages] = useState<RoomImageApiItem[]>(() => cachedRoomImages ?? [])
     const [isLoading, setIsLoading] = useState(
-        () => cachedRoomTypes === null || cachedFacilityItems === null || cachedRoomImages === null,
+        () => cachedRoomTypes === null || cachedRoomImages === null, // || cachedFacilityItems === null ,
     )
     const [isSaving, setIsSaving] = useState(false)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
@@ -77,9 +77,9 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     }, [])
 
     useEffect(() => {
-        if (cachedRoomTypes && cachedFacilityItems && cachedRoomImages) {
+        if (cachedRoomTypes && cachedRoomImages) {
             setRoomTypes(cachedRoomTypes)
-            setFacilityItems(cachedFacilityItems)
+            // setFacilityItems(cachedFacilityItems)
             setRoomImages(cachedRoomImages)
             setIsLoading(false)
             return
@@ -105,16 +105,16 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const itemsPerPage = 8
     const roomTypeAggregates = useMemo<RoomTypeAggregate[]>(() => {
         return roomTypes.map((roomType) => {
-            const typeFacilities = facilityItems.filter((item) => item.category === roomType.id)
+            // const typeFacilities = facilityItems.filter((item) => item.category === roomType.id)
             const typeImage = roomImages.find((image) => image.room === roomType.id)
 
             return {
                 roomType,
-                facilities: typeFacilities,
+                // facilities: typeFacilities,
                 imageUrl: roomType.image ?? typeImage?.image ?? null,
             }
         })
-    }, [roomTypes, facilityItems, roomImages])
+    }, [roomTypes,  roomImages])
 
     const totalPages = Math.max(1, Math.ceil(roomTypeAggregates.length / itemsPerPage))
 
@@ -221,13 +221,13 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         try {
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
-            const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
+            // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
             const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
-                    facilities: matchingFacilities,
+                    // facilities: matchingFacilities,
                     imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
@@ -243,13 +243,13 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         try {
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
-            const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
+            // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
             const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
-                    facilities: matchingFacilities,
+                    // facilities: matchingFacilities,
                     imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
@@ -267,11 +267,11 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
 
         try {
             const imagesToDelete = roomImages.filter((image) => image.room === numericId)
-            const facilitiesToDelete = facilityItems.filter((item) => item.category === numericId)
+            // const facilitiesToDelete = facilityItems.filter((item) => item.category === numericId)
 
             await Promise.all([
                 ...imagesToDelete.map((image) => deleteRoomImage(image.id)),
-                ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
+                // ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
             ])
 
             await deleteRoomType(numericId)
@@ -335,7 +335,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
                         roomType: entry.roomType.slug,
                         roomNumber: entry.roomType.slug,
                         price: String(entry.roomType.starting_price),
-                        facilities: entry.facilities.map((item) => item.name),
+                        // facilities: entry.facilities.map((item) => item.name),
                         imageUrl: entry.imageUrl,
                         visibleOnSite: entry.roomType.is_visible ?? true,
                         floor: "",
