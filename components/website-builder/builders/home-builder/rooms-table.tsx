@@ -41,9 +41,9 @@ export default function RoomsTable({
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Room Photo
                     </TableHead>
-                    <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
+                    {/* <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Facilities
-                    </TableHead>
+                    </TableHead> */}
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Price
                     </TableHead>
@@ -80,11 +80,11 @@ export default function RoomsTable({
                                 </Avatar>
                             </div>
                         </TableCell>
-                        <TableCell className="px-2 py-4 text-center">
+                        {/* <TableCell className="px-2 py-4 text-center">
                             <span className="line-clamp-2 block text-balance text-left">
                                 {room.facilities.length > 0 ? room.facilities.join(", ") : "-"}
                             </span>
-                        </TableCell>
+                        </TableCell> */}
                         <TableCell className="px-2 py-4 text-center">
                             <div className="flex justify-center">
                                 <Switch
