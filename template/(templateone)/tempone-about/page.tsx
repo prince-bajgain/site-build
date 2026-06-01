@@ -6,6 +6,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import LeaderShipTeam from "./component/LeaderShip_Team";
 import CoreValues from "./component/CoreValues";
+import { useHomePageData } from "@/hooks/public/home";
 
 type AboutContentProps = {
   domain?: string;
@@ -13,13 +14,20 @@ type AboutContentProps = {
 
 const AboutContent = ({ domain }: AboutContentProps) => {
   const { aboutUs } = useTemplateAbout(domain);
+  const {data} = useHomePageData();
+  const bgImage = data?.data?.header_and_hero?.background_image;
+  console.log(bgImage, "bg image");
+  
+  // const title = data?.data?.header_and_hero?.title;
+  const sub_title = data?.data?.header_and_hero?.sub_title;
+  
 
   return (
     <div>
       {/* Hero Banner */}
       <PageBanner
-        image={aboutUs?.banner_img || "/public/about-banner.png"}
-        title={aboutUs?.banner_title || "About Us"}
+        image={bgImage || "/public/about-banner.png"}
+        title={sub_title || "About Us"}
         name=""
       />
 
@@ -43,11 +51,6 @@ const AboutContent = ({ domain }: AboutContentProps) => {
                 {aboutUs?.title1 || "Our Story"}
               </h2>
               <span className="block w-16 h-0.5 bg-[#C9960C] mb-8" />
-
-              {/* Body */}
-              <p className="text-[#15395B] leading-[1.9] text-sm md:text-[15px]">
-                {aboutUs?.title1 }
-              </p>
               <p className="text-[#15395B] leading-[1.9] text-sm md:text-[15px] mt-5">
                 {aboutUs?.title2 }
               </p>
