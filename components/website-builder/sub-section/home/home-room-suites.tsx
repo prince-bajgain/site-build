@@ -7,17 +7,17 @@ import Pagination from "@/components/common/pagination"
 import {
     // createRoomFacilityItem,
     createRoomType,
-    deleteRoomFacilityItem,
-    deleteRoomImage,
+    // deleteRoomFacilityItem,
+    // deleteRoomImage,
     deleteRoomType,
-    getRoomFacilityItems,
-    getRoomImages,
+    // getRoomFacilityItems,
+    // getRoomImages,
     getRoomTypeById,
     getRoomTypes,
     // updateRoomFacilityItem,
     updateRoomType,
 } from "@/services/client/website-builder/room-type.api"
-import { RoomFacilityItemApiItem, RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
+import { RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import RoomTypesTable from "../../builders/home-builder/room-types-table"
 import RoomTypeModal, { type RoomTypeFormValues, type RoomTypeModalValue } from "../../modals/home-modal/room-type-modal"
 
@@ -55,19 +55,19 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         setIsLoading(true)
 
         try {
-            const [fetchedRoomTypes, fetchedFacilityItems, fetchedRoomImages] = await Promise.all([
+            const [fetchedRoomTypes ] = await Promise.all([
                 getRoomTypes(),
-                getRoomFacilityItems(),
-                getRoomImages(),
+                // getRoomFacilityItems(),
+                // getRoomImages(),
             ])
 
             cachedRoomTypes = fetchedRoomTypes
             // cachedFacilityItems = fetchedFacilityItems
-            cachedRoomImages = fetchedRoomImages
+            // cachedRoomImages = fetchedRoomImages
 
             setRoomTypes(fetchedRoomTypes)
             // setFacilityItems(fetchedFacilityItems)
-            setRoomImages(fetchedRoomImages)
+            // setRoomImages(fetchedRoomImages)
         } catch (error) {
             console.error("Failed to load room type data:", error)
             toast.error("Failed to load room types")
@@ -266,13 +266,13 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         setIsSaving(true)
 
         try {
-            const imagesToDelete = roomImages.filter((image) => image.room === numericId)
+            // const imagesToDelete = roomImages.filter((image) => image.room === numericId)
             // const facilitiesToDelete = facilityItems.filter((item) => item.category === numericId)
 
-            await Promise.all([
-                ...imagesToDelete.map((image) => deleteRoomImage(image.id)),
-                // ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
-            ])
+            // await Promise.all([
+            //      ...imagesToDelete.map((image) => deleteRoomImage(image.id)),
+            //      ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
+            // ])
 
             await deleteRoomType(numericId)
             await loadRoomData()

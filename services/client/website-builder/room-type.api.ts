@@ -79,38 +79,38 @@ export const deleteRoomType = async (id: number | string): Promise<void> => {
   await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_TYPE_BASE}${id}/`);
 };
 
-export const getRoomFacilityItems = async (): Promise<RoomFacilityItemApiItem[]> => {
-  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE);
-  const payload = unwrapData<unknown>(response.data);
-  return Array.isArray(payload) ? (payload as RoomFacilityItemApiItem[]) : [];
-};
+// export const getRoomFacilityItems = async (): Promise<RoomFacilityItemApiItem[]> => {
+//   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE);
+//   const payload = unwrapData<unknown>(response.data);
+//   return Array.isArray(payload) ? (payload as RoomFacilityItemApiItem[]) : [];
+// };
 
-export const createRoomFacilityItem = async (
-  payload: CreateRoomFacilityItemPayload,
-): Promise<RoomFacilityItemApiItem> => {
-  const response = await apiClient.post(
-    API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE,
-    payload,
-  );
+// export const createRoomFacilityItem = async (
+//   payload: CreateRoomFacilityItemPayload,
+// ): Promise<RoomFacilityItemApiItem> => {
+//   const response = await apiClient.post(
+//     API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE,
+//     payload,
+//   );
 
-  return unwrapData<RoomFacilityItemApiItem>(response.data);
-};
+//   return unwrapData<RoomFacilityItemApiItem>(response.data);
+// };
 
-export const updateRoomFacilityItem = async (
-  id: number | string,
-  payload: UpdateRoomFacilityItemPayload,
-): Promise<RoomFacilityItemApiItem> => {
-  const response = await apiClient.patch(
-    `${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE}${id}/`,
-    payload,
-  );
+// export const updateRoomFacilityItem = async (
+//   id: number | string,
+//   payload: UpdateRoomFacilityItemPayload,
+// ): Promise<RoomFacilityItemApiItem> => {
+//   const response = await apiClient.patch(
+//     `${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE}${id}/`,
+//     payload,
+//   );
 
-  return unwrapData<RoomFacilityItemApiItem>(response.data);
-};
+//   return unwrapData<RoomFacilityItemApiItem>(response.data);
+// };
 
-export const deleteRoomFacilityItem = async (id: number | string): Promise<void> => {
-  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE}${id}/`);
-};
+// export const deleteRoomFacilityItem = async (id: number | string): Promise<void> => {
+//   await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_ITEM_BASE}${id}/`);
+// };
 
 export const getRoomImages = async (): Promise<RoomImageApiItem[]> => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_IMAGE_BASE);
