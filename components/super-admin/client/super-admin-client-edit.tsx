@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Calendar } from "lucide-react"
+import { X, Calendar, Layout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select"
 import { useUpdateClient } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
+import { useGetTemplates } from "@/hooks/super-admin/template"
 
 interface EditClientDialogProps {
   open: boolean
@@ -37,6 +38,7 @@ type FieldErrors = {
   expiryDate?: string
   amount?: string
   planning?: string
+  selectedTemplate?: string
 }
 
 function FieldError({ message }: { message?: string }) {
@@ -58,9 +60,11 @@ export function EditClientDialog({
   const [expiryDate, setExpiryDate] = useState("")
   const [amount, setAmount] = useState("")
   const [planning, setPlanning] = useState("")
+  const [selectedTemplate, setSelectedTemplate] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
 
   const { mutate: updateClient } = useUpdateClient()
+  const { data: templates } = useGetTemplates()
 
   useEffect(() => {
     if (client) {
@@ -73,6 +77,7 @@ export function EditClientDialog({
       setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
       setAmount(String(client.amount ?? 0))
       setPlanning(client.planning ?? "")
+      setSelectedTemplate(String(client.template?.id ?? ""))
       setErrors({})
     }
   }, [client])
@@ -85,6 +90,7 @@ export function EditClientDialog({
     const newErrors: FieldErrors = {}
 
     if (!name.trim()) newErrors.name = "Client name is required."
+
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
     if (!phone.trim()) newErrors.phone = "Phone number is required."
     if (!email.trim()) newErrors.email = "Email is required."
@@ -96,6 +102,7 @@ export function EditClientDialog({
     else if (isNaN(Number(amount)) || Number(amount) <= 0)
       newErrors.amount = "Enter a valid positive amount."
     if (!planning.trim()) newErrors.planning = "Plan is required."
+    if (!selectedTemplate) newErrors.selectedTemplate = "Please select a template."
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -117,6 +124,7 @@ export function EditClientDialog({
           address,
           expire_date: expiryDate,
           amount: Number(amount),
+          template: Number(selectedTemplate),
           planning,
         },
       },
@@ -304,19 +312,44 @@ export function EditClientDialog({
               <FieldError message={errors.amount} />
             </div>
 
-            {/* Plan */}
-            <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">
-                Plan <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                value={planning}
-                onChange={(e) => { setPlanning(e.target.value); clearFieldError("planning") }}
-                className={inputClass("planning")}
-                placeholder="Enter planning"
-              />
-              <FieldError message={errors.planning} />
-            </div>
+         {/* Template */}
+<div className="space-y-1.5">
+  <Label className="text-sm font-medium text-gray-700">
+    Template <span className="text-red-500">*</span>
+  </Label>
+
+  <Select
+    value={selectedTemplate}
+    defaultValue={selectedTemplate}
+    onValueChange={(val) => {
+      setSelectedTemplate(val);
+      clearFieldError("selectedTemplate");
+    }}
+  >
+    <SelectTrigger
+      className={`h-11 bg-gray-50/30 border-gray-200 ${
+        errors.selectedTemplate
+          ? "border-red-400 focus-visible:ring-red-300"
+          : ""
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        <Layout className="size-4 text-gray-400" />
+        <SelectValue placeholder="Select a template" />
+      </div>
+    </SelectTrigger>
+
+    <SelectContent>
+      {templates?.results?.map((template: any) => (
+        <SelectItem key={template.id} value={String(template.id)}>
+          {template.name}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+
+  <FieldError message={errors.selectedTemplate} />
+</div>
 
           </div>
         </div>

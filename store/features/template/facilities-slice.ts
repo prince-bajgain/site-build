@@ -79,6 +79,10 @@ export const {
   clearFacilities,
 } = facilitiesSlice.actions;
 
+export const selectFacilities = (state: { facilities: FacilitiesState }) => state.facilities.facilities;
+export const selectFacilitiesStatus = (state: { facilities: FacilitiesState }) => state.facilities.status;
+export const selectFacilitiesError = (state: { facilities: FacilitiesState }) => state.facilities.error;
+
 export type {
   Facility,
   FacilitiesState,
