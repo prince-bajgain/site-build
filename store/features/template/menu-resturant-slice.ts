@@ -6,7 +6,7 @@ import {
 } from "@reduxjs/toolkit";
 
 // Types
-export type MenuItem = {
+ type MenuItem = {
   id: number;
   created_at: string;
   updated_at: string;
@@ -17,7 +17,7 @@ export type MenuItem = {
   category: number;
 };
 
-export type MenuCategory = {
+ type MenuCategory = {
   id: number;
   created_at: string;
   updated_at: string;
@@ -127,4 +127,9 @@ export const {
   clearRestaurantMenu,
 } = restaurantMenuSlice.actions;
 
+export type {
+  MenuItem,
+  MenuCategory,
+  RestaurantMenuState
+}
 export default restaurantMenuSlice.reducer;
