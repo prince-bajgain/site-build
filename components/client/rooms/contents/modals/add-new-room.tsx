@@ -33,10 +33,12 @@ import {
 } from "@/services/client/website-builder/rooms/room-facility-item.api"
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api"
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
+import { createRoom } from "@/services/client/website-builder/rooms/room.api"
 
 type AddNewRoomModalProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
+    onSuccess?: () => void
 }
 
 const roomFacilityGroups = [
@@ -68,10 +70,15 @@ const roomFacilityGroups = [
     },
 ] as const
 
-export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
+export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomModalProps) {
+    const [roomName, setRoomName] = useState("")
+    const [roomNumber, setRoomNumber] = useState("")
     const [roomStatus, setRoomStatus] = useState("")
     const [roomType, setRoomType] = useState("")
     const [floor, setFloor] = useState("")
+    const [capacity, setCapacity] = useState("")
+    const [price, setPrice] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const [selectedFacilities, setSelectedFacilities] = useState<string[]>([])
     const [selectedImages, setSelectedImages] = useState<File[]>([])
     const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>([])
@@ -149,6 +156,10 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
     }
 
     const resetForm = () => {
+        setRoomName("")
+        setRoomNumber("")
+        setCapacity("")
+        setPrice("")
         setRoomStatus("")
         setRoomType("")
         setFloor("")
@@ -177,12 +188,47 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
         onOpenChange(nextOpen)
     }
 
-    const handleSubmit = () => {
-        handleModalOpenChange(false)
-        showAppToast({
-            title: "Room Added",
-            subtitle: "New room was added successfully",
-        })
+    const handleSubmit = async () => {
+        if (!roomName || !roomType || !floor || !price || !capacity || !roomNumber) {
+            showAppToast({
+                title: "Validation Error",
+                subtitle: "Please fill in all required fields",
+                type: "error"
+            })
+            return
+        }
+
+        setIsSubmitting(true)
+        try {
+            await createRoom({
+                name: roomName,
+                room_type: roomType,
+                floor: floor,
+                price: Number(price),
+                main_image: selectedImages.length > 0 ? selectedImages[0] : null,
+                facilities: selectedFacilities,
+                capacity: capacity,
+                room_number: roomNumber
+            })
+            
+            showAppToast({
+                title: "Room Added",
+                subtitle: "New room was added successfully",
+            })
+            handleModalOpenChange(false)
+            if (onSuccess) {
+                onSuccess()
+            }
+        } catch (error) {
+            console.error("Failed to create room:", error)
+            showAppToast({
+                title: "Error",
+                subtitle: "Failed to create room",
+                type: "error"
+            })
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     return (
@@ -200,10 +246,25 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
                     <section className="space-y-3">
                         <h3 className="text-sm font-medium text-neutral-9">Room Information</h3>
 
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div className="space-y-1 sm:col-span-2">
+                                <label className="text-xs text-muted-foreground">Room Name</label>
+                                <Input 
+                                    className="h-10 rounded-none" 
+                                    placeholder="Enter Room Name" 
+                                    value={roomName}
+                                    onChange={(e) => setRoomName(e.target.value)}
+                                />
+                            </div>
+
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Number</label>
-                                <Input className="h-10 rounded-none" placeholder="Enter Room Number" />
+                                <Input 
+                                    className="h-10 rounded-none" 
+                                    placeholder="Enter Room Number" 
+                                    value={roomNumber}
+                                    onChange={(e) => setRoomNumber(e.target.value)}
+                                />
                             </div>
 
                             <div className="space-y-1">
@@ -266,12 +327,24 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Max Occupancy</label>
-                                <Input className="h-10 rounded-none" placeholder="Enter maximum occupancy" />
+                                <Input 
+                                    className="h-10 rounded-none" 
+                                    type="number"
+                                    placeholder="Enter maximum occupancy" 
+                                    value={capacity}
+                                    onChange={(e) => setCapacity(e.target.value)}
+                                />
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Price (Per Night)</label>
-                                <Input className="h-10 rounded-none" placeholder="Enter room price per night" />
+                                <Input 
+                                    className="h-10 rounded-none" 
+                                    type="number"
+                                    placeholder="Enter room price per night" 
+                                    value={price}
+                                    onChange={(e) => setPrice(e.target.value)}
+                                />
                             </div>
                         </div>
                     </section>
@@ -386,8 +459,9 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
                             type="button"
                             className="h-10 min-w-24 rounded-none bg-primary-6 text-white hover:bg-primary-7"
                             onClick={handleSubmit}
+                            disabled={isSubmitting}
                         >
-                            Add Room
+                            {isSubmitting ? "Adding..." : "Add Room"}
                         </Button>
                     </div>
                 </div>
