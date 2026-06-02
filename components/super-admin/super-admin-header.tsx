@@ -52,19 +52,19 @@ export default function SuperAdminHeader() {
     router.replace("/login");
   };
 
-  const headerTitle =
-    pathname === "/superadmin/dashboard"
-      ? "Dashboard"
-      : pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
+  // const headerTitle =
+  //   pathname === "/superadmin/dashboard"
+  //     ? "Dashboard"
+  //     : pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
-      <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-border bg-background px-4 sm:px-10">
+      {/* <div className="flex items-center gap-2">
         <SidebarTrigger className="-ml-1 md:hidden" />
         <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">
           {headerTitle}
         </h1>
-      </div>
+      </div> */}
 
       <div className="flex items-center gap-3">
         <Button size="icon-sm" variant="ghost" aria-label="Notifications">
