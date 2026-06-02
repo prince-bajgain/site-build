@@ -22,7 +22,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card"
-import { getFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api"
+import {getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api"
 import {
     getRoomFacilityCategories,
     type RoomFacilityCategory,
@@ -95,7 +95,7 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
             try {
                 const [fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
                     getRoomTypes(),
-                    getFloors(),
+                    getRoomFloors(),
                     getRoomFacilityCategories(),
                     getRoomFacilityItems(),
                 ])

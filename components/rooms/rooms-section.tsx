@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { createRoom, deleteRoom, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
-import { getFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api";
+import { getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api";
 import {
   getRoomFacilityCategories,
   type RoomFacilityCategory,
@@ -342,7 +342,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
         cachedRooms ? Promise.resolve(cachedRooms) : getRooms(),
         cachedRoomTypes ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
-        cachedFloors ? Promise.resolve(cachedFloors) : getFloors(),
+        cachedFloors ? Promise.resolve(cachedFloors) : getRoomFloors(),
         cachedFacilityCategories ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
         cachedFacilityItems ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
       ]);
