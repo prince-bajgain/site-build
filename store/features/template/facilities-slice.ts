@@ -35,6 +35,19 @@ export const fetchFacilities = createAsyncThunk(
   }
 );
 
+const normalizePayload = (payload: any) => {
+  if (
+    payload &&
+    typeof payload === "object" &&
+    payload.data &&
+    typeof payload.data === "object" &&
+    "facilities" in payload.data
+  ) {
+    return payload.data;
+  }
+  return payload;
+};
+
 const facilitiesSlice = createSlice({
   name: "facilities",
   initialState,
@@ -51,7 +64,7 @@ const facilitiesSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchFacilities.fulfilled, (state, action) => {
-        state.facilities = action.payload;
+        state.facilities = normalizePayload(action.payload);
         state.status = "succeeded";
       })
       .addCase(fetchFacilities.rejected, (state, action) => {

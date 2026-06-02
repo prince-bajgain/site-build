@@ -4,6 +4,7 @@ import authentication from "./features/authentication-slice";
 import websiteContent from "./features/website-content-slice";
 import contact from "./features/template/contact-slice";
 import gallery from "./features/template/gallery-slice";
+import facilities from "./features/template/facilities-slice";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import currentOrganization from "./features/current-organization-slice";
@@ -19,6 +20,7 @@ const rootReducer = combineReducers({
   websiteContent,
   contact,
   gallery,
+  facilities,
 });
 
 export const store = configureStore({
