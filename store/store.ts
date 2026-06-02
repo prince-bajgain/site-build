@@ -2,6 +2,7 @@ import storage from "redux-persist/lib/storage";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import authentication from "./features/authentication-slice";
 import websiteContent from "./features/website-content-slice";
+import contact from "./features/template/contact-slice";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import currentOrganization from "./features/current-organization-slice";
@@ -15,6 +16,7 @@ const rootReducer = combineReducers({
   authentication: persistReducer(authPersistConfig, authentication),
   currentOrganization,
   websiteContent,
+  contact,
 });
 
 export const store = configureStore({
