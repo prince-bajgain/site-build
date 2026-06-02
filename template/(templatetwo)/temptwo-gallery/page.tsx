@@ -1,59 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "@/store/store";
+import { 
+    fetchGalleries, 
+    fetchGalleryCategories,
+    selectGalleries,
+    selectCategories,
+    selectGalleryStatus
+} from "@/store/features/template/gallery-slice";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const categories = ["ALL", "ROOMS", "RESTAURANT & BAR", "FACILITIES"];
-
-const images = [
-    {
-        id: 1,
-        src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80",
-        category: "ROOMS",
-        size: "large",
-    },
-    {
-        id: 2,
-        src: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900",
-        category: "ROOMS",
-        size: "small",
-    },
-    {
-        id: 3,
-        src: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900",
-        category: "ROOMS",
-        size: "small",
-    },
-    {
-        id: 4,
-        src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900",
-        category: "RESTAURANT & BAR",
-        size: "small",
-    },
-    {
-        id: 5,
-        src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900",
-        category: "RESTAURANT & BAR",
-        size: "small",
-    },
-    {
-        id: 6,
-        src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900",
-        category: "FACILITIES",
-        size: "large",
-    },
-];
-
 export default function Gallery() {
+    const dispatch = useDispatch<AppDispatch>();
     const [active, setActive] = useState("ALL");
 
-    const filtered =
-        active === "ALL"
-            ? images
-            : images.filter((img) => img.category === active);
+    // Redux selectors
+    const galleries = useSelector((state: RootState) => selectGalleries(state));
+    const categories = useSelector((state: RootState) => selectCategories(state));
+    const status = useSelector((state: RootState) => selectGalleryStatus(state));
+
+    // Fetch data on mount
+    useEffect(() => {
+        dispatch(fetchGalleries());
+        dispatch(fetchGalleryCategories());
+    }, [dispatch]);
+
+    // Map galleries to category names based on category IDs
+    const categoryMap: { [key: number]: string } = {};
+    categories.forEach((cat: any) => {
+        categoryMap[cat.id] = cat.name;
+    });
+
+    // Add "ALL" to categories for filtering
+    const displayCategories = ["ALL", ...categories.map((cat: any) => cat.name)];
+
+    // Filter galleries by active category
+    const filtered = active === "ALL"
+        ? galleries
+        : galleries.filter((gallery: any) => {
+            const galleryCategory = categoryMap[gallery.category];
+            return galleryCategory === active;
+        });
 
     return (
         <div className="bg-himalyan-2 min-h-screen">
@@ -84,7 +76,7 @@ export default function Gallery() {
             {/* FILTER BUTTONS */}
             <div className="max-w-7xl mx-auto py-12 ">
                 <div className="flex flex-wrap gap-3">
-                    {categories.map((cat) => (
+                    {displayCategories.map((cat) => (
                         <button
                             key={cat}
                             onClick={() => setActive(cat)}
@@ -102,25 +94,29 @@ export default function Gallery() {
 
             {/* GRID */}
             <div className="max-w-7xl mx-auto min-h-screen ">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    {filtered.map((img) => (
-                        <div
-                            key={img.id}
-                            className={`relative overflow-hidden group w-full h-72 cursor-pointer`}
-                        >
-                            <Image
-                                src={img.src}
-                                alt="gallery image"
-                                fill
-                                unoptimized
-                                sizes="(max-width: 768px) 100vw, 33vw"
-                                className="object-cover transition duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    ))}
-
-                </div>
+                {status === "loading" ? (
+                    <div className="flex items-center justify-center min-h-screen">
+                        <p className="text-[#857668] text-lg">Loading gallery...</p>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {filtered.map((gallery: any) => (
+                            <div
+                                key={gallery.id}
+                                className={`relative overflow-hidden group w-full h-72 cursor-pointer`}
+                            >
+                                <Image
+                                    src={gallery.image}
+                                    alt={gallery.name}
+                                    fill
+                                    unoptimized
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    className="object-cover transition duration-500 group-hover:scale-105"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     );
