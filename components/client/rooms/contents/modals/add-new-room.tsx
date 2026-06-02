@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import type { ChangeEvent } from "react"
 import { ImagePlus, X } from "lucide-react"
 
@@ -22,6 +22,17 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card"
+import { getFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api"
+import {
+    getRoomFacilityCategories,
+    type RoomFacilityCategory,
+} from "@/services/client/website-builder/rooms/room-facility-category.api"
+import {
+    getRoomFacilityItems,
+    type RoomFacilityItemApiItem,
+} from "@/services/client/website-builder/rooms/room-facility-item.api"
+import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api"
+import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 
 type AddNewRoomModalProps = {
     open: boolean
@@ -63,8 +74,73 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
     const [floor, setFloor] = useState("")
     const [selectedFacilities, setSelectedFacilities] = useState<string[]>([])
     const [selectedImages, setSelectedImages] = useState<File[]>([])
+    const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>([])
+    const [floors, setFloors] = useState<RoomFloorApiItem[]>([])
+    const [facilityCategories, setFacilityCategories] = useState<RoomFacilityCategory[]>([])
+    const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>([])
+    const [isLoadingOptions, setIsLoadingOptions] = useState(false)
     const imageInputId = useId()
     const imageInputRef = useRef<HTMLInputElement>(null)
+
+    useEffect(() => {
+        if (!open) {
+            return
+        }
+
+        let isMounted = true
+
+        const loadOptions = async () => {
+            setIsLoadingOptions(true)
+
+            try {
+                const [fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
+                    getRoomTypes(),
+                    getFloors(),
+                    getRoomFacilityCategories(),
+                    getRoomFacilityItems(),
+                ])
+
+                if (!isMounted) {
+                    return
+                }
+
+                setRoomTypes(fetchedRoomTypes)
+                setFloors(fetchedFloors)
+                setFacilityCategories(fetchedFacilityCategories)
+                setFacilityItems(fetchedFacilityItems)
+            } catch (error) {
+                console.error("Failed to load room modal options:", error)
+                showAppToast({
+                    title: "Failed to load room options",
+                    subtitle: "Please try again",
+                })
+            } finally {
+                if (isMounted) {
+                    setIsLoadingOptions(false)
+                }
+            }
+        }
+
+        void loadOptions()
+
+        return () => {
+            isMounted = false
+        }
+    }, [open])
+
+    const facilityGroups = useMemo(() => {
+        return facilityCategories
+            .map((category) => ({
+                category,
+                items: facilityItems.filter((item) => item.category === category.id),
+            }))
+            .filter((group) => group.items.length > 0)
+    }, [facilityCategories, facilityItems])
+
+    const uncategorizedFacilities = useMemo(() => {
+        const knownCategoryIds = new Set(facilityCategories.map((category) => category.id))
+        return facilityItems.filter((item) => !knownCategoryIds.has(item.category))
+    }, [facilityCategories, facilityItems])
 
     const toggleFacility = (facility: string) => {
         setSelectedFacilities((prev) =>
@@ -137,10 +213,17 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
                                         <SelectValue placeholder="Choose floor" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="ground">Ground Floor</SelectItem>
-                                        <SelectItem value="first">First Floor</SelectItem>
-                                        <SelectItem value="second">Second Floor</SelectItem>
-                                        <SelectItem value="third">Third Floor</SelectItem>
+                                        {isLoadingOptions ? (
+                                            <SelectItem value="loading" disabled>
+                                                Loading floors...
+                                            </SelectItem>
+                                        ) : (
+                                            floors.map((item) => (
+                                                <SelectItem key={item.id} value={String(item.id)}>
+                                                    {item.name}
+                                                </SelectItem>
+                                            ))
+                                        )}
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -152,10 +235,17 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
                                         <SelectValue placeholder="Choose room type" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="standard">Standard Room</SelectItem>
-                                        <SelectItem value="deluxe">Deluxe Room</SelectItem>
-                                        <SelectItem value="family">Family Room</SelectItem>
-                                        <SelectItem value="suite">Suite</SelectItem>
+                                        {isLoadingOptions ? (
+                                            <SelectItem value="loading" disabled>
+                                                Loading room types...
+                                            </SelectItem>
+                                        ) : (
+                                            roomTypes.map((item) => (
+                                                <SelectItem key={item.id} value={String(item.id)}>
+                                                    {item.name}
+                                                </SelectItem>
+                                            ))
+                                        )}
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -237,26 +327,50 @@ export function AddNewRoomModal({ open, onOpenChange }: AddNewRoomModalProps) {
                     </section>
 
                     <div className="space-y-3 border-t border-border pt-3">
-                        {roomFacilityGroups.map((group) => (
-                            <section key={group.title} className="space-y-2">
-                                <h3 className="text-sm font-medium text-neutral-9">{group.title}</h3>
+                        {facilityGroups.map((group) => (
+                            <section key={group.category.id} className="space-y-2">
+                                <h3 className="text-sm font-medium text-neutral-9">{group.category.name}</h3>
 
                                 <div className="flex flex-wrap gap-2">
                                     {group.items.map((facility) => {
-                                        const isSelected = selectedFacilities.includes(facility)
+                                        const isSelected = selectedFacilities.includes(String(facility.id))
 
                                         return (
                                             <FacilityCard
-                                                key={facility}
-                                                label={facility}
+                                                key={facility.id}
+                                                label={facility.name}
                                                 selected={isSelected}
-                                                onClick={() => toggleFacility(facility)}
+                                                onClick={() => toggleFacility(String(facility.id))}
                                             />
                                         )
                                     })}
                                 </div>
                             </section>
                         ))}
+
+                        {!isLoadingOptions && facilityGroups.length === 0 && uncategorizedFacilities.length > 0 && (
+                            <section className="space-y-2">
+                                <h3 className="text-sm font-medium text-neutral-9">Facilities</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {uncategorizedFacilities.map((facility) => {
+                                        const isSelected = selectedFacilities.includes(String(facility.id))
+
+                                        return (
+                                            <FacilityCard
+                                                key={facility.id}
+                                                label={facility.name}
+                                                selected={isSelected}
+                                                onClick={() => toggleFacility(String(facility.id))}
+                                            />
+                                        )
+                                    })}
+                                </div>
+                            </section>
+                        )}
+
+                        {!isLoadingOptions && facilityGroups.length === 0 && uncategorizedFacilities.length === 0 && (
+                            <p className="text-sm text-muted-foreground">No facilities available</p>
+                        )}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">

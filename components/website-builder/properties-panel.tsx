@@ -56,7 +56,6 @@ export default function PropertiesPanel({
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
   const [openFacilitiesSignal, setOpenFacilitiesSignal] = useState(0);
   const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
-  const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -232,7 +231,7 @@ export default function PropertiesPanel({
           </button>
         ) : isRoomyRoomsSection ? (
           <button
-            onClick={() => setIsRoomyRoomModalOpen(true)}
+            onClick={() => setOpenRoomTypeSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -402,7 +401,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms && (
-        <RoomyRoomsSection />
+        <RoomyRoomsSection openAddModalSignal={openRoomTypeSignal} />
       )}
 
       {selectedSection.type === 'contact' && (

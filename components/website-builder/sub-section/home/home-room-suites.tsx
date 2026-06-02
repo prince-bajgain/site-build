@@ -35,7 +35,7 @@ type RoomTypeAggregate = {
 
 let cachedRoomTypes: RoomTypeApiItem[] | null = null
 // const cachedFacilityItems: RoomFacilityItemApiItem[] | null = null
-let cachedRoomImages: RoomImageApiItem[] | null = null
+// let cachedRoomImages: RoomImageApiItem[] | null = null
 
 export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
@@ -44,9 +44,9 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const [selectedRoom, setSelectedRoom] = useState<RoomTypeModalValue | null>(null)
     const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>(() => cachedRoomTypes ?? [])
     // const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? [])
-    const [roomImages, setRoomImages] = useState<RoomImageApiItem[]>(() => cachedRoomImages ?? [])
+    // const [roomImages, setRoomImages] = useState<RoomImageApiItem[]>(() => cachedRoomImages ?? [])
     const [isLoading, setIsLoading] = useState(
-        () => cachedRoomTypes === null || cachedRoomImages === null, // || cachedFacilityItems === null ,
+        () => cachedRoomTypes === null // || cachedRoomImages === null, // || cachedFacilityItems === null ,
     )
     const [isSaving, setIsSaving] = useState(false)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
@@ -77,10 +77,10 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     }, [])
 
     useEffect(() => {
-        if (cachedRoomTypes && cachedRoomImages) {
+        if (cachedRoomTypes ) {
             setRoomTypes(cachedRoomTypes)
             // setFacilityItems(cachedFacilityItems)
-            setRoomImages(cachedRoomImages)
+            // setRoomImages(cachedRoomImages)
             setIsLoading(false)
             return
         }
@@ -106,15 +106,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const roomTypeAggregates = useMemo<RoomTypeAggregate[]>(() => {
         return roomTypes.map((roomType) => {
             // const typeFacilities = facilityItems.filter((item) => item.category === roomType.id)
-            const typeImage = roomImages.find((image) => image.room === roomType.id)
+            // const typeImage = roomImages.find((image) => image.room === roomType.id)
 
             return {
                 roomType,
-                // facilities: typeFacilities,
-                imageUrl: roomType.image ?? typeImage?.image ?? null,
+                imageUrl: roomType.image ?? null,
             }
         })
-    }, [roomTypes,  roomImages])
+    }, [roomTypes])
 
     const totalPages = Math.max(1, Math.ceil(roomTypeAggregates.length / itemsPerPage))
 
@@ -222,13 +221,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
             // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
-            const matchingImage = roomImages.find((image) => image.room === numericId)
+            // const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
+                    imageUrl: roomType.image ?? null,
                     // facilities: matchingFacilities,
-                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
+                    // imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("view")
@@ -244,13 +244,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
             // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
-            const matchingImage = roomImages.find((image) => image.room === numericId)
+            // const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
+                    imageUrl: roomType.image ?? null,
                     // facilities: matchingFacilities,
-                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
+                    // imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("edit")
