@@ -124,15 +124,15 @@ const gallerySlice = createSlice({
   name: "gallery",
   initialState,
   reducers: {
-    setGalleries: (state, action: PayloadAction<Gallery[]>) => {
+    setGalleries: (state, action: PayloadAction<Gallery[] | any>) => {
       const responsePayload = normalizeGalleryPayload(action.payload);
-      state.galleries = responsePayload.galleries;
+      state.galleries = Array.isArray(responsePayload) ? responsePayload : (responsePayload.results || responsePayload.galleries || []);
       state.status = "succeeded";
       state.error = null;
     },
-    setGalleryCategories: (state, action: PayloadAction<GalleryCategory[]>) => {
+    setGalleryCategories: (state, action: PayloadAction<GalleryCategory[] | any>) => {
       const responsePayload = normalizeGalleryPayload(action.payload);
-      state.categories = responsePayload.categories;
+      state.categories = Array.isArray(responsePayload) ? responsePayload : (responsePayload.categories || responsePayload.results || []);
       state.status = "succeeded";
       state.error = null;
     },
@@ -158,7 +158,7 @@ const gallerySlice = createSlice({
       })
       .addCase(fetchGalleryCategories.fulfilled, (state, action) => {
         const responsePayload = normalizeGalleryPayload(action.payload);
-        state.categories = responsePayload.categories;
+        state.categories = Array.isArray(responsePayload) ? responsePayload : (responsePayload.categories || responsePayload.results || []);
         state.status = "succeeded";
       })
       .addCase(fetchGalleryCategories.rejected, (state, action) => {
@@ -183,7 +183,11 @@ const gallerySlice = createSlice({
       })
       .addCase(fetchGalleryCategoryBySlug.fulfilled, (state, action) => {
         const responsePayload = normalizeGalleryPayload(action.payload);
-        state.categories = responsePayload.data;
+        if (responsePayload && typeof responsePayload === "object" && "id" in responsePayload) {
+          state.categories = [responsePayload];
+        } else {
+          state.categories = Array.isArray(responsePayload) ? responsePayload : [];
+        }
         state.status = "succeeded";
       })
       .addCase(fetchGalleryCategoryBySlug.rejected, (state, action) => {
@@ -194,6 +198,11 @@ const gallerySlice = createSlice({
 });
 
 export const { setGalleries, setGalleryCategories, clearGalleries } = gallerySlice.actions;
+
+export const selectGalleries = (state: { gallery: GalleryState }) => state.gallery.galleries;
+export const selectCategories = (state: { gallery: GalleryState }) => state.gallery.categories;
+export const selectGalleryStatus = (state: { gallery: GalleryState }) => state.gallery.status;
+export const selectGalleryError = (state: { gallery: GalleryState }) => state.gallery.error;
 
 export type { Gallery, GalleryCategory, GalleryResponse, GalleryCategoryList, GalleryState, };
 

@@ -3,6 +3,7 @@ import { setupListeners } from "@reduxjs/toolkit/query";
 import authentication from "./features/authentication-slice";
 import websiteContent from "./features/website-content-slice";
 import contact from "./features/template/contact-slice";
+import gallery from "./features/template/gallery-slice";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import currentOrganization from "./features/current-organization-slice";
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   currentOrganization,
   websiteContent,
   contact,
+  gallery,
 });
 
 export const store = configureStore({
