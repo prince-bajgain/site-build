@@ -8,20 +8,22 @@ type RoomsApiResponse = {
   data?: RoomApiItem[];
 };
 
-const normalizeRoomsResponse = (raw: unknown): RoomApiItem[] => {
+const normalizeRoomsResponse = (raw: any): RoomApiItem[] => {
   if (Array.isArray(raw)) {
     return raw as RoomApiItem[];
   }
 
   if (raw && typeof raw === "object") {
-    const response = raw as RoomsApiResponse;
-
-    if (Array.isArray(response.results)) {
-      return response.results;
+    if (Array.isArray(raw.results)) {
+      return raw.results;
     }
 
-    if (Array.isArray(response.data)) {
-      return response.data;
+    if (Array.isArray(raw.data)) {
+      return raw.data;
+    }
+
+    if (raw.data && typeof raw.data === "object" && Array.isArray(raw.data.results)) {
+      return raw.data.results;
     }
   }
 

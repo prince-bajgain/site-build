@@ -384,16 +384,28 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
   const roomRows = useMemo<RoomViewModel[]>(() => {
     return rooms.map((room) => {
-      const roomType = roomTypeMap.get(Number(room.room_type)) ?? null;
-      const floor = floorMap.get(Number(room.floor)) ?? null;
+      const roomTypeId = typeof room.room_type === "object" && room.room_type !== null ? Number((room.room_type as any).id) : Number(room.room_type);
+      const roomType = roomTypeMap.get(roomTypeId) ?? null;
+      const roomTypeName = typeof room.room_type === "object" && room.room_type !== null ? (room.room_type as any).name : roomType?.name ?? `Type ${room.room_type}`;
+
+      const floorId = typeof room.floor === "object" && room.floor !== null ? Number((room.floor as any).id) : Number(room.floor);
+      const floor = floorMap.get(floorId) ?? null;
+      const floorName = typeof room.floor === "object" && room.floor !== null ? (room.floor as any).name : floor?.name ?? `Floor ${room.floor}`;
+
+      const facilityNames = (room.facilities ?? [])
+        .map((facility) => {
+          if (typeof facility === "object" && facility !== null) {
+            return (facility as any).name;
+          }
+          return facilityMap.get(Number(facility))?.name;
+        })
+        .filter((name): name is string => Boolean(name));
 
       return {
         ...room,
-        roomTypeName: roomType?.name ?? `Type ${room.room_type}`,
-        floorName: floor?.name ?? `Floor ${room.floor}`,
-        facilityNames: (room.facilities ?? [])
-          .map((facilityId) => facilityMap.get(Number(facilityId))?.name)
-          .filter((name): name is string => Boolean(name)),
+        roomTypeName,
+        floorName,
+        facilityNames,
         imageUrl: getImageUrl(room.main_image),
       };
     });
@@ -405,11 +417,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     return roomRows.filter((room) => {
       const searchMatch =
         query === "" ||
-        room.name.toLowerCase().includes(query) ||
-        room.room_number.toLowerCase().includes(query) ||
-        room.roomTypeName.toLowerCase().includes(query) ||
-        room.floorName.toLowerCase().includes(query) ||
-        room.facilityNames.join(" ").toLowerCase().includes(query);
+        room.name.toLowerCase().includes(query)
 
       const floorMatch = floorFilter === "all" || String(room.floor) === floorFilter;
       const roomTypeMatch = roomTypeFilter === "all" || String(room.room_type) === roomTypeFilter;
@@ -557,7 +565,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_180px_180px]">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search by room name, number, or facility" className="pl-9" />
+            <Input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search by room name" className="pl-9" />
           </div>
 
           <Select value={floorFilter} onValueChange={setFloorFilter}>

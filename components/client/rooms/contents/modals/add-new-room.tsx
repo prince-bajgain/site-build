@@ -193,7 +193,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             showAppToast({
                 title: "Validation Error",
                 subtitle: "Please fill in all required fields",
-                type: "error"
+                
             })
             return
         }
@@ -224,7 +224,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             showAppToast({
                 title: "Error",
                 subtitle: "Failed to create room",
-                type: "error"
+                
             })
         } finally {
             setIsSubmitting(false)
