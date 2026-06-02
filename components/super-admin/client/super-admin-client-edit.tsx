@@ -192,11 +192,11 @@ export function EditClientDialog({
                 Client Name <span className="text-red-500">*</span>
               </Label>
               <Input
-                value={name}
-                onChange={(e) => { setName(e.target.value); clearFieldError("name") }}
-                className={inputClass("name")}
+                value={fullName}
+                onChange={(e) => { setFullName(e.target.value); clearFieldError("fullName") }}
+                className={inputClass("fullName")}
               />
-              <FieldError message={errors.name} />
+              <FieldError message={errors.fullName} />
             </div>
 
             {/* Full Name */}
