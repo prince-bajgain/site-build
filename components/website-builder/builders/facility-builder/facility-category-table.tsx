@@ -30,7 +30,7 @@ export default function FacilityCategoryTable({
                 <thead className="border-b border-border bg-muted/50">
                     <tr>
                         <th className="px-6 py-3 text-left font-semibold text-foreground">Category Name</th>
-                        <th className="px-6 py-3 text-left font-semibold text-foreground">Visible On Site</th>
+                        <th className="px-6 py-3 text-left font-semibold text-foreground">Slug Value</th>
                         <th className="px-6 py-3 text-right font-semibold text-foreground">Actions</th>
                     </tr>
                 </thead>
@@ -45,15 +45,7 @@ export default function FacilityCategoryTable({
                         values.map((value) => (
                             <tr key={value.id} className="border-b border-border hover:bg-muted/30">
                                 <td className="px-6 py-4 text-foreground">{value.name}</td>
-                                {/* <td className="px-6 py-4">
-                                    <Toggle
-                                        pressed={value.is_visible}
-                                        onPressedChange={() => onToggleVisibility(value.id)}
-                                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
-                                    >
-                                        <div className={`h-5 w-9 rounded-full border-2 transition-all ${value.is_visible ? "border-primary bg-primary" : "border-muted-foreground bg-muted-foreground/20"}`} />
-                                    </Toggle>
-                                </td> */}
+                                <td className="px-6 py-4 text-foreground">{value.slug}</td>
                                 <td className="px-6 py-4 text-right">
                                     <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
