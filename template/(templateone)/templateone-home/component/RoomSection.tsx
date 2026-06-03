@@ -44,7 +44,7 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
 
       {/* Default — price + title only */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
-        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-accent mb-1">
+        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-secondary mb-1">
           From <span>{room.price}</span>
         </p>
         <h3
@@ -68,7 +68,7 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
         </h3>
         <div className="flex flex-wrap gap-x-3 gap-y-1.5">
           {room.amenities.map((a) => (
-            <span key={a} className="flex items-center gap-1.5 text-foregorund/5 text-xs">
+            <span key={a} className="flex items-center gap-1.5 text-background text-xs">
               <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
               {a}
             </span>

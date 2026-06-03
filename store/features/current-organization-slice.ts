@@ -1,3 +1,4 @@
+import { DEFAULT_THEME } from "@/components/client/configure-theme/types";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type CurrentOrganizationState = {
@@ -40,7 +41,7 @@ const currentOrganizationSlice = createSlice({
       state.organizationId = action.payload.organizationId;
       state.domain = action.payload.domain;
       state.isLoaded = true;
-      state.theme = action.payload.theme
+      state.theme = action.payload.theme || DEFAULT_THEME
     },
     clearCurrentOrganization: () => ({
       ...initialState,

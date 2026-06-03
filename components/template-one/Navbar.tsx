@@ -69,8 +69,8 @@ const Navbar = () => {
                 href={link.path}
                 className={`transition-colors ${
                   pathname === link.path
-                    ? "text-primary"
-                    : "text-foreground/20 hover:text-primary"
+                    ? "text-background"
+                    : "text-background hover:text-primary"
                 }`}
               >
                 {link.name}
