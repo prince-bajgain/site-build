@@ -7,6 +7,7 @@ import { QuickActionModalShell } from "../quick-action-modal-shell"
 import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
 import { useQuery } from "@tanstack/react-query"
 import { getRooms } from "@/services/client/website-builder/rooms/room.api"
+import { getRoomFacilityItems } from "@/services/client/website-builder/rooms/room-facility-item.api"
 import {
   CheckInRoomSummary,
   type CheckInRoomDetails,
@@ -100,11 +101,28 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   const [selectedRoom, setSelectedRoom] = useState<string>("")
   const roomSelectId = useId()
 
-  const { data: rooms = [], isLoading } = useQuery({
+  const { data: rooms = [], isLoading: isLoadingRooms } = useQuery({
     queryKey: ["client", "dashboard", "rooms"],
     queryFn: getRooms,
     enabled: open,
   })
+
+  const { data: facilityItems = [], isLoading: isLoadingFacilities } = useQuery({
+    queryKey: ["client", "dashboard", "facility-items"],
+    queryFn: getRoomFacilityItems,
+    enabled: open,
+  })
+
+  const isLoading = isLoadingRooms || isLoadingFacilities
+
+  const facilityMap = useMemo(() => {
+    const map = new Map<number | string, string>()
+    for (const item of facilityItems) {
+      map.set(item.id, item.name)
+      map.set(String(item.id), item.name)
+    }
+    return map
+  }, [facilityItems])
 
   const isReservedTab = activeTab === "reserved"
 
@@ -117,7 +135,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
       nightlyRate: `Rs ${room.price}`,
       maxOccupancy: String(room.capacity),
       status: "Available",
-      facilities: room.facilities?.map((f: any) => f.name ?? f) ?? [],
+      facilities: room.facilities?.map((f: any) => facilityMap.get(f) ?? facilityMap.get(String(f)) ?? String(f)) ?? [],
       totalAmount: `Rs ${room.price}`,
       amountLeftToPay: `Rs ${room.price}`,
       // map mock fields for reserved tab
@@ -129,7 +147,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
       guestSpecialNote: isReservedTab ? "Needs extra bed" : undefined,
       guestAmountPaid: isReservedTab ? "Rs 0" : undefined,
     }))
-  }, [rooms, isReservedTab])
+  }, [rooms, isReservedTab, facilityMap])
 
   const selectedRoomDetails = roomOptions.find((room) => room.value === selectedRoom)
   const hasSelectedRoom = Boolean(selectedRoomDetails)
