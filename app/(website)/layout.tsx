@@ -5,6 +5,7 @@ import TemplateOneLayout from "@/template/(templateone)/layout";
 import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
+import TemplateNineLayout from "@/template/(templateNine)/layout";
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
@@ -14,6 +15,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   "template-4": TemplateFourLayout,
   "template-1": TemplateOneLayout,
   "template-2": TemplateTwoLayout,
+  "template-9": TemplateNineLayout,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
@@ -24,6 +26,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<
   31: TemplateFourLayout,
   35: TemplateOneLayout,
   33: TemplateTwoLayout,
+  37: TemplateNineLayout,
 };
 
 export default function WebsiteLayout({

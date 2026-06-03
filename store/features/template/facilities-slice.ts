@@ -52,10 +52,28 @@ const facilitiesSlice = createSlice({
   name: "facilities",
   initialState,
   reducers: {
-    setFacilities: (state, action: PayloadAction<Facility[]>) => {
-      state.facilities = action.payload;
+    setFacilities: (
+      state,
+      action:
+        | PayloadAction<Omit<FacilitiesState, "status" | "error">>
+        | any,
+    ) => {
+      const responsePayload = normalizePayload(action.payload);
+      state.facilities = responsePayload.facilities;
+      state.status = "succeeded";
+      state.error = null;
     },
-    clearFacilities: () => initialState,
+    setWebsiteContentLoading: (state) => {
+      state.status = "loading";
+      state.error = null;
+    },
+    setWebsiteContentError: (state, action: PayloadAction<string>) => {
+      state.status = "failed";
+      state.error = action.payload;
+    },
+    clearWebsiteContent: () => ({
+      ...initialState,
+    }),
   },
   extraReducers: (builder) => {
     builder
@@ -64,24 +82,24 @@ const facilitiesSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchFacilities.fulfilled, (state, action) => {
-        state.facilities = normalizePayload(action.payload);
+        const responsePayload = normalizePayload(action.payload);
+        state.facilities = responsePayload.facilities;
         state.status = "succeeded";
+        state.error = null;
       })
       .addCase(fetchFacilities.rejected, (state, action) => {
         state.status = "failed";
-        state.error = action.error.message ?? "Failed to load facilities";
+        state.error = action.error.message ?? "Failed to load website content";
       });
   },
 });
 
 export const {
   setFacilities,
-  clearFacilities,
+  setWebsiteContentLoading,
+  setWebsiteContentError,
+  clearWebsiteContent,
 } = facilitiesSlice.actions;
-
-export const selectFacilities = (state: { facilities: FacilitiesState }) => state.facilities.facilities;
-export const selectFacilitiesStatus = (state: { facilities: FacilitiesState }) => state.facilities.status;
-export const selectFacilitiesError = (state: { facilities: FacilitiesState }) => state.facilities.error;
 
 export type {
   Facility,
