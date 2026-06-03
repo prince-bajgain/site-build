@@ -4,6 +4,7 @@ import TemplateNineMenuPage from "@/template/(templateNine)/flavors/page";
 import TemplateTwoMenuPage from "@/template/(templatetwo)/temptwo-resturant/page";
 import TemplateOneMenuPage from "@/template/(templateone)/tempone-menu/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteMenuAndResturantPageDataLoader from "@/components/common/public/publicWebsiteMenu&ResturantLoader";
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,7 +12,8 @@ export default async function MenuRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <TemplateFiveMenuPage />;
+    return <>  <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateFiveMenuPage /></>;
   }
 
   if (
@@ -26,13 +28,13 @@ export default async function MenuRoutePage() {
     return <TemplateNineMenuPage />;
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
     return <TemplateTwoMenuPage />;
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
     return <TemplateOneMenuPage />;

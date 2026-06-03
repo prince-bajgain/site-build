@@ -5,6 +5,7 @@ import websiteContent from "./features/website-content-slice";
 import contact from "./features/template/contact-slice";
 import gallery from "./features/template/gallery-slice";
 import facilities from "./features/template/facilities-slice";
+import restaurantMenuSlice from "./features/template/menu-resturant-slice";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import currentOrganization from "./features/current-organization-slice";
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   contact,
   gallery,
   facilities,
+  restaurantMenuSlice
 });
 
 export const store = configureStore({
