@@ -39,7 +39,7 @@ const MenuPage = () => {
             />
 
             {/* Menu Section */}
-            <section className="bg-[#FDF8EE] py-16 min-h-screen">
+            <section className="bg-background py-16 min-h-screen">
                 <Container>
                     {isLoading ? (
                         <MenuSkeleton />
@@ -47,7 +47,7 @@ const MenuPage = () => {
                         <div className="max-w-2xl mx-auto">
                             {/* Page Title */}
                             <h3
-                                className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-[#C9960C] after:mt-2 after:mx-auto"
+                                className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-primary after:mt-2 after:mx-auto"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                                 Our Menu
@@ -63,7 +63,7 @@ const MenuPage = () => {
                                             {/* Category Header */}
                                             <button
                                                 onClick={() => toggle(category.label)}
-                                                className="w-full flex items-center justify-center gap-2 py-3 text-[#C9960C] hover:opacity-80 transition-opacity"
+                                                className="w-full flex items-center justify-center gap-2 py-3 text-primary hover:opacity-80 transition-opacity"
                                             >
                                                 <span
                                                     className="text-lg font-bold"
@@ -83,18 +83,18 @@ const MenuPage = () => {
                                                         category.items.map((item) => (
                                                             <div
                                                                 key={item.id}
-                                                                className="flex items-center justify-between py-3 border-b border-[#15395B]/10 last:border-0"
+                                                                className="flex items-center justify-between py-3 border-b border-foreground last:border-0"
                                                             >
-                                                                <span className="text-sm text-[#15395B]">
+                                                                <span className="text-sm text-foreground/80">
                                                                     {item.name}
                                                                 </span>
-                                                                <span className="text-sm text-[#15395B] font-medium">
+                                                                <span className="text-sm text-foreground/80 font-medium">
                                                                     Rs {item.price}
                                                                 </span>
                                                             </div>
                                                         ))
                                                     ) : (
-                                                        <div className="py-3 text-center text-sm text-gray-400">
+                                                        <div className="py-3 text-center text-sm text-foreground/20">
                                                             No menu items available
                                                         </div>
                                                     )}

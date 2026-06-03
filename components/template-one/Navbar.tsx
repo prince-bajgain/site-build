@@ -45,7 +45,7 @@ const Navbar = () => {
       {/* NAVBAR */}
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-[#0D243A]/95 backdrop-blur-md shadow-md" : "bg-[#0D243A]"}`}
+        ${scrolled ? "bg-foreground/95 backdrop-blur-md shadow-md" : "bg-foreground"}`}
       >
         <Container extraClasses="flex items-center justify-between h-20 md:h-24">
 
@@ -69,8 +69,8 @@ const Navbar = () => {
                 href={link.path}
                 className={`transition-colors ${
                   pathname === link.path
-                    ? "text-yellow-400"
-                    : "text-white/80 hover:text-yellow-400"
+                    ? "text-primary"
+                    : "text-foreground/20 hover:text-primary"
                 }`}
               >
                 {link.name}
@@ -81,7 +81,7 @@ const Navbar = () => {
           {/* BOOK BUTTON */}
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-yellow-500 text-[#FDFDFD] px-4 py-2 text-sm font-semibold rounded hover:bg-yellow-400 transition cursor-pointer">
+              <button className="bg-primary text-background px-4 py-2 text-sm font-semibold rounded hover:bg-primary transition cursor-pointer">
                 BOOK NOW
               </button>
             </Link>
@@ -90,7 +90,7 @@ const Navbar = () => {
           {/* MOBILE BUTTON */}
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden text-3xl text-white"
+            className="md:hidden text-3xl text-background"
           >
             ☰
           </button>
@@ -100,20 +100,20 @@ const Navbar = () => {
       {/* OVERLAY */}
       <div
         id="overlay"
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300
+        className={`fixed inset-0 z-40 bg-foreground/50 transition-opacity duration-300
         ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
         onClick={handleOverlayClick}
       />
 
       {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-[#0A1F44] z-50 transform transition-transform duration-300 md:hidden
+        className={`fixed top-0 right-0 h-full w-72 bg-foreground/80 z-50 transform transition-transform duration-300 md:hidden
         ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* HEADER */}
-        <div className="flex justify-between items-center p-4 border-b border-white/10">
-          <h2 className="text-lg font-semibold text-[#FAFAFA]">Menu</h2>
-          <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#FAFAFA]">
+        <div className="flex justify-between items-center p-4 border-b border-foreground/90">
+          <h2 className="text-lg font-semibold text-background">Menu</h2>
+          <button onClick={() => setMenuOpen(false)} className="text-2xl text-background">
             ✕
           </button>
         </div>
@@ -127,8 +127,8 @@ const Navbar = () => {
               onClick={() => setMenuOpen(false)}
               className={`text-lg ${
                 pathname === link.path
-                  ? "text-yellow-400 border-b border-yellow-500 w-fit"
-                  : "text-white/80 hover:text-yellow-400"
+                  ? "text-primary border-b border-primary w-fit"
+                  : "text-foreground/30 hover:text-primary"
               }`}
             >
               {link.name}
@@ -136,7 +136,7 @@ const Navbar = () => {
           ))}
 
           <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-            <button className="bg-yellow-500 text-[#0A1F44] w-full py-2 mt-4 font-semibold rounded">
+            <button className="bg-primary text-foreground/80 w-full py-2 mt-4 font-semibold rounded">
               BOOK NOW
             </button>
           </Link>
