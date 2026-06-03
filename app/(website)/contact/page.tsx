@@ -4,6 +4,7 @@ import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
 import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteContactDataLoader from "@/components/common/public/PublicWebsiteContactDataLoader";
 
 export default async function ContactPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,32 +12,46 @@ export default async function ContactPageRoute() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <TemplateFiveContactPage />;
+    return <>
+      <PublicWebsiteContactDataLoader />
+      <TemplateFiveContactPage />
+    </>
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-9" 
+    currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineContactPage />;
+    return <>
+      <PublicWebsiteContactDataLoader />
+      <TemplateNineContactPage />
+    </>
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-2" 
+    currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoContactPage />;
+    return <>
+      <PublicWebsiteContactDataLoader />
+      <TemplateTwoContactPage />
+    </>
   }
 
 
   if (
-    currentOrganization.uniqueIdentifier === "template-4" 
+    currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourContactPage />;
+    return <> <PublicWebsiteContactDataLoader />
+      <TemplateFourContactPage />
+    </>
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneContactPage />;
+    return <>
+      <PublicWebsiteContactDataLoader />
+      <TemplateOneContactPage />
+    </>
   }
 
   return (

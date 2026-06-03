@@ -30,14 +30,14 @@ type ContactInfo = {
 };
 
 // Contact Info Response
- type ContactInfoResponse = {
+type ContactInfoResponse = {
   status: string;
   message: string;
   data: ContactInfo;
 };
 
 // Contact Message
- type ContactMessage = {
+type ContactMessage = {
   id: number;
   created_at: string;
   updated_at: string;
@@ -47,7 +47,7 @@ type ContactInfo = {
 };
 
 // Create Contact Message
- type CreateContactMessage = {
+type CreateContactMessage = {
   name: string;
   email: string;
   message: string;
@@ -79,11 +79,11 @@ export const fetchContactInfo = createAsyncThunk(
 
 // Create contact message
 export const addContactMessage = createAsyncThunk(
-    "contact/addContactMessage",
-    async (payload: CreateContactMessage) => {
-        const response = await createContactMessage(payload);
-        return response;
-    }
+  "contact/addContactMessage",
+  async (payload: CreateContactMessage) => {
+    const response = await createContactMessage(payload);
+    return response;
+  }
 );
 
 
@@ -96,53 +96,53 @@ const normalizeContactInfoPayload = (payload: any): ContactInfo | null => {
 };
 
 const contactSlice = createSlice({
-    name: "contact",
-    initialState,
-    reducers: {
-       setContactInfo: (
-         state,
-         action: PayloadAction<ContactInfo | ContactInfoResponse | any>,
-       ) => {
-         state.contactInfo = normalizeContactInfoPayload(action.payload);
-         state.status = "idle";
-         state.error = null;
-       },
-       setContactMessages: (state, action: PayloadAction<ContactMessage[]>) => {
-         state.contactMessages = action.payload;
-       },
-       setStatus: (state, action: PayloadAction<"idle" | "loading" | "succeeded" | "failed">) => {
-         state.status = action.payload;
-       },
-       setError: (state, action: PayloadAction<string | null>) => {
-         state.error = action.payload;
-       },
-       clearContactState: () => initialState,
+  name: "contact",
+  initialState,
+  reducers: {
+    setContactInfo: (
+      state,
+      action: PayloadAction<ContactInfo | ContactInfoResponse | any>,
+    ) => {
+      state.contactInfo = normalizeContactInfoPayload(action.payload);
+      state.status = "idle";
+      state.error = null;
     },
-    extraReducers: (builder) => {
-        builder
-            .addCase(fetchContactInfo.pending, (state) => {
-                state.status = "loading";
-            })
-            .addCase(fetchContactInfo.fulfilled, (state, action) => {
-                state.contactInfo = normalizeContactInfoPayload(action.payload);
-                state.status = "succeeded";
-            })
-            .addCase(fetchContactInfo.rejected, (state, action) => {
-                state.status = "failed";
-                state.error = action.error.message ?? "Failed to load contact info";
-            })
-            .addCase(addContactMessage.pending, (state) => {
-                state.status = "loading";
-            })
-            .addCase(addContactMessage.fulfilled, (state, action) => {
-                state.contactMessages.push(action.payload);
-                state.status = "succeeded";
-            })
-            .addCase(addContactMessage.rejected, (state, action) => {
-                state.status = "failed";
-                state.error = action.error.message ?? "Failed to send contact message";
-            })
-    }
+    setContactMessages: (state, action: PayloadAction<ContactMessage[]>) => {
+      state.contactMessages = action.payload;
+    },
+    setStatus: (state, action: PayloadAction<"idle" | "loading" | "succeeded" | "failed">) => {
+      state.status = action.payload;
+    },
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
+    },
+    clearContactState: () => initialState,
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchContactInfo.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(fetchContactInfo.fulfilled, (state, action) => {
+        state.contactInfo = normalizeContactInfoPayload(action.payload);
+        state.status = "succeeded";
+      })
+      .addCase(fetchContactInfo.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message ?? "Failed to load contact info";
+      })
+      .addCase(addContactMessage.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(addContactMessage.fulfilled, (state, action) => {
+        state.contactMessages.push(action.payload);
+        state.status = "succeeded";
+      })
+      .addCase(addContactMessage.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message ?? "Failed to send contact message";
+      })
+  }
 });
 
 export const { setContactInfo, setContactMessages, setStatus, setError, clearContactState } = contactSlice.actions;
@@ -152,6 +152,6 @@ export const selectContactMessages = (state: { contact: contactState }) => state
 export const selectStatus = (state: { contact: contactState }) => state.contact.status;
 export const selectError = (state: { contact: contactState }) => state.contact.error;
 
-export type {CreateContactMessage,contactState,ContactInfo,ContactMessage,ContactInfoResponse};
+export type { CreateContactMessage, contactState, ContactInfo, ContactMessage, ContactInfoResponse };
 
 export default contactSlice.reducer;
