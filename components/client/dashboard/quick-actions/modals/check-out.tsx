@@ -6,7 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
-import { checkOutBooking } from "@/services/client/dashboard/check-out.api"
+import { checkOutBooking, updateBooking } from "@/services/client/dashboard/check-out.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 
@@ -107,9 +107,25 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 	}
 
 	const checkOutMutation = useMutation({
-		mutationFn: async () => {
+		mutationFn: async (data?: { checkOutDate?: string }) => {
 			if (!selectedBookingId) {
 				throw new Error("Select a booking before checking out.")
+			}
+
+			if (data?.checkOutDate && activeTab === "early") {
+				const bookingRow = rows.find(r => r.id === selectedBookingId);
+				if (bookingRow?.raw) {
+					const { raw } = bookingRow
+					await updateBooking(selectedBookingId, {
+						room: typeof raw.room === 'object' ? raw.room.id : raw.room,
+						full_name: raw.full_name,
+						email: raw.email,
+						phone: raw.phone,
+						check_in: raw.check_in,
+						check_out: data.checkOutDate,
+						guests: raw.guests,
+					});
+				}
 			}
 
 			return checkOutBooking(selectedBookingId)
@@ -124,10 +140,10 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 
 			handleModalOpenChange(false)
 		},
-		onError: () => {
+		onError: (error: any) => {
 			showAppToast({
-				title: "Checked Out",
-				subtitle: "Failed to check out guest",
+				title: "Check Out Error",
+				subtitle: error?.response?.data?.check_out?.[0] || error?.message || "Failed to check out guest",
 			})
 		},
 	})
@@ -157,7 +173,7 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 							isSaving={checkOutMutation.isPending}
 							onCancel={() => handleModalOpenChange(false)}
 							onSubmit={async () => {
-								await checkOutMutation.mutateAsync()
+								await checkOutMutation.mutateAsync({})
 							}}
 						/>
 					) : (
@@ -166,8 +182,8 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 							room={selectedRoomDetails}
 							isSaving={checkOutMutation.isPending}
 							onCancel={() => handleModalOpenChange(false)}
-							onSubmit={async () => {
-								await checkOutMutation.mutateAsync()
+							onSubmit={async (data) => {
+								await checkOutMutation.mutateAsync(data)
 							}}
 						/>
 					)}

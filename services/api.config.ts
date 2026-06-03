@@ -51,6 +51,7 @@ export const API_ENDPOINTS = {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
   BOOKING: {
+    BASE: `/api/v1/booking/bookings/`,
     DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
     BOOKINGS: `/api/v1/booking/bookings/`,
   },

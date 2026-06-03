@@ -5,6 +5,8 @@ import { useId, useMemo, useState } from "react"
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 
 import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
+import { useQuery } from "@tanstack/react-query"
+import { getRooms } from "@/services/client/website-builder/rooms/room.api"
 import {
   CheckInRoomSummary,
   type CheckInRoomDetails,
@@ -98,12 +100,36 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   const [selectedRoom, setSelectedRoom] = useState<string>("")
   const roomSelectId = useId()
 
+  const { data: rooms = [], isLoading } = useQuery({
+    queryKey: ["client", "dashboard", "rooms"],
+    queryFn: getRooms,
+    enabled: open,
+  })
+
   const isReservedTab = activeTab === "reserved"
 
-  const roomOptions = useMemo(
-    () => (isReservedTab ? reservedRoomOptions : walkInRoomOptions),
-    [isReservedTab]
-  )
+  const roomOptions: CheckInRoomDetails[] = useMemo(() => {
+    return rooms.map((room) => ({
+      value: String(room.id),
+      label: `Room - ${room.room_number}`,
+      roomType: room.name ?? "Standard Room",
+      floor: `Floor ${room.floor}`,
+      nightlyRate: `Rs ${room.price}`,
+      maxOccupancy: String(room.capacity),
+      status: "Available",
+      facilities: room.facilities?.map((f: any) => f.name ?? f) ?? [],
+      totalAmount: `Rs ${room.price}`,
+      amountLeftToPay: `Rs ${room.price}`,
+      // map mock fields for reserved tab
+      guestName: isReservedTab ? "Reserved Guest" : undefined,
+      guestPhone: isReservedTab ? "9812345678" : undefined,
+      guestCheckInDate: isReservedTab ? new Date().toISOString().split("T")[0] : undefined,
+      guestCheckOutDate: isReservedTab ? new Date().toISOString().split("T")[0] : undefined,
+      guestCount: isReservedTab ? "2" : undefined,
+      guestSpecialNote: isReservedTab ? "Needs extra bed" : undefined,
+      guestAmountPaid: isReservedTab ? "Rs 0" : undefined,
+    }))
+  }, [rooms, isReservedTab])
 
   const selectedRoomDetails = roomOptions.find((room) => room.value === selectedRoom)
   const hasSelectedRoom = Boolean(selectedRoomDetails)
@@ -138,7 +164,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
       onSelectedRoomChange={setSelectedRoom}
       roomOptions={roomOptions}
       roomSelectId={roomSelectId}
-      selectPlaceholder="Option"
+      selectPlaceholder={isLoading ? "Loading rooms..." : "Option"}
     >
       {hasSelectedRoom && selectedRoomDetails && (
         <div className="space-y-3">
