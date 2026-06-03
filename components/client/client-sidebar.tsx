@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Users,
   Wrench,
+  Settings2,
 } from "lucide-react"
 
 import {
@@ -59,6 +60,7 @@ const topNavigation = [
   { title: "Plans", href: "/plans", icon: BriefcaseBusiness },
   { title: "SEO", href: "/seo", icon: ShieldCheck },
   { title: "Domain", href: "/domain", icon: Globe },
+  { title: "Configure Theme", href: "/configure-theme", icon: Settings2},
 ]
 
 const bottomNavigation = [{ title: "Settings", href: "/settings", icon: Settings }]

@@ -15,6 +15,7 @@ import TemplateFourLayout from "@/template/(templatefour)/layout";
 import TemplateOneLayout from "@/template/(templateone)/layout";
 import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
+import ThemeWrapper from "@/components/client/ThemeWrapper";
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
   "template-5": TempFiveHome,
@@ -104,6 +105,13 @@ type OrganizationData = {
       domain?: { domain?: string | null };
     };
   }>;
+  theme: {
+    primary_color: string;
+    secondary_color: string;
+    accent_color: string;
+    background_color: string;
+    foreground_color: string;
+  } | null;
 };
 
 const getHeaderValue = (value: string | null) =>
@@ -139,6 +147,8 @@ const resolveCurrentOrganization = (
 
   const template = organization?.template ?? {};
 
+  const theme = payload?.theme;
+
   return {
     uniqueIdentifier:
       typeof template?.unique_identifier === "string"
@@ -152,6 +162,7 @@ const resolveCurrentOrganization = (
     organizationId:
       typeof organization?.id === "number" ? organization.id : null,
     domain: domain || null,
+    theme: theme,
   };
 };
 
@@ -186,6 +197,7 @@ export default async function Page() {
     frontendDomain: null,
     organizationId: null,
     domain: null,
+    theme: null,
   };
 
   try {
@@ -197,6 +209,7 @@ export default async function Page() {
         Origin: frontendOrigin,
       },
     });
+
     const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.status === 400 || response.status === 403) {
@@ -231,10 +244,13 @@ export default async function Page() {
 
   return (
     <>
-      <CurrentOrganizationHydrator organization={currentOrganization} />
-      <ResolvedTemplateLayout>
-        <ResolvedTemplateComponent />
-      </ResolvedTemplateLayout>
+      <ThemeWrapper theme={currentOrganization.theme}>
+        <CurrentOrganizationHydrator organization={currentOrganization} />
+
+        <ResolvedTemplateLayout>
+          <ResolvedTemplateComponent />
+        </ResolvedTemplateLayout>
+      </ThemeWrapper>
     </>
   );
 }
