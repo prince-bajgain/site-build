@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+//Get All Room
 export const RoomSchema = z.object({
   id: z.number(),
   created_at: z.string(),
@@ -34,3 +35,58 @@ export const RoomsResponseSchema = z.object({
 });
 
 export type RoomsResponse = z.infer<typeof RoomsResponseSchema>;
+
+//Get Single Room
+export const RoomTypeSchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  slug: z.string(),
+  starting_price: z.number(),
+  image: z.string().nullable(),
+});
+
+
+export const FloorSchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  slug: z.string(),
+});
+
+
+export const FacilitySchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  category: z.number(),
+});
+
+
+export const RoomDetailSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  slug: z.string(),
+  price: z.number(),
+  capacity: z.number(),
+  room_number: z.string(),
+  main_image: z.string().nullable(),
+
+  room_type: RoomTypeSchema,
+  floor: FloorSchema,
+
+  facilities: z.array(FacilitySchema),
+  room_image: z.array(z.any()),
+});
+
+
+export const RoomDetailResponseSchema = z.object({
+  status: z.string(),
+  message: z.string(),
+  data: RoomDetailSchema,
+});
+
+export type RoomDetail = z.infer<typeof RoomDetailSchema>;

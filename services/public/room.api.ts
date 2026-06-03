@@ -1,8 +1,18 @@
-import { RoomsResponseSchema } from "@/schema/public/room";
+import { RoomDetailResponseSchema, RoomsResponseSchema } from "@/schema/public/room";
 import apiClient from "../axios-api-client";
 
+//Get All Room
 export const getRooms = async () => {
   const res = await apiClient.get("/api/v1/public/rooms/");
 
   return RoomsResponseSchema.parse(res.data);
+};
+
+//Get Single Room By Slug
+export const getRoomBySlug = async (slug: string) => {
+  const res = await apiClient.get(
+    `/api/v1/public/rooms/${slug}/`
+  );
+
+  return RoomDetailResponseSchema.parse(res.data);
 };
