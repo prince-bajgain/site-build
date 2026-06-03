@@ -79,5 +79,5 @@ export const updateRoomFloor = async (
 };
 
 export const deleteRoomFloor = async (id: number | string): Promise<void> => {
-  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FLOORS_BASE}${id}`);
+  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FLOORS_BASE}${id}/`);
 };

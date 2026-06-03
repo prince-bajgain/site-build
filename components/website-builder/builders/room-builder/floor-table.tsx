@@ -1,5 +1,4 @@
 import { MoreVertical } from "lucide-react"
-// import { Toggle } from "@/components/ui/toggle"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -11,7 +10,6 @@ import type { RoomFloorApiItem } from "@/types/client/website-builder/floor-item
 
 interface FloorTableProps {
     values: RoomFloorApiItem[]
-    onToggleVisibility: (id: number) => Promise<void>
     onViewDetails: (id: number) => void
     onEditDetails: (id: number) => void
     onMoveToTrash: (id: number) => void
@@ -19,7 +17,6 @@ interface FloorTableProps {
 
 export default function FloorTable({
     values,
-    onToggleVisibility,
     onViewDetails,
     onEditDetails,
     onMoveToTrash,

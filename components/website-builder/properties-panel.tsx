@@ -41,6 +41,7 @@ import GalleryCategoryModal from './modals/gallery-modal/category-modal';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
 import { usePolicyContent } from '@/hooks/client/website-builder/use-policy-content';
+import FloorAddModal from './modals/room-modal/floor-modal';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -61,6 +62,7 @@ export default function PropertiesPanel({
   const [openFacilityCategorySignal, setOpenFacilityCategorySignal] = useState(0);
   const [openFacilityItemSignal, setOpenFacilityItemSignal] = useState(0);
   const [openRoomFloorSignal, setOpenRoomFloorSignal] = useState(0);
+  const [isFloorModalOpen, setIsFloorModalOpen] = useState(false);
   const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
@@ -482,6 +484,12 @@ export default function PropertiesPanel({
       <BenefitAddModal
         open={isBenefitModalOpen}
         onOpenChange={setIsBenefitModalOpen}
+      />
+
+      <FloorAddModal
+        open={isFloorModalOpen}
+        onOpenChange={setIsFloorModalOpen}
+        mode={"add"}
       />
 
       {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (

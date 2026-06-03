@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -34,6 +34,15 @@ export default function FacilityCategoryAddModal({
         slug: value?.slug || "",
     })
     const [isLoading, setIsLoading] = useState(false)
+
+    useEffect(() => {
+        if (open) {
+            setFormData({
+                name: value?.name || "",
+                slug: value?.slug || "",
+            })
+        }
+    }, [open, value])
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value: inputValue } = e.target

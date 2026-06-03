@@ -1,7 +1,6 @@
 "use client"
 
-import { useState } from "react"
-import { X } from "lucide-react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -11,15 +10,14 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog"
-import { Textarea } from "@/components/ui/textarea"
 
 interface FloorAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode: "add" | "view" | "edit"
-    value?: { id: string; name: string; description: string; level?: number }
-    onAdd?: (values: { name: string; description: string; level?: number }) => Promise<void>
-    onUpdate?: (id: string, values: { name: string; description: string; level?: number }) => Promise<void>
+    value?: { id: string; name: string; slug: string;}
+    onAdd?: (values: { name: string; slug: string;}) => Promise<void>
+    onUpdate?: (id: string, values: { name: string; slug: string;}) => Promise<void>
 }
 
 export default function FloorAddModal({
@@ -32,10 +30,18 @@ export default function FloorAddModal({
 }: FloorAddModalProps) {
     const [formData, setFormData] = useState({
         name: value?.name || "",
-        description: value?.description || "",
-        level: value?.level?.toString() || "",
+        slug: value?.slug || "",
     })
     const [isLoading, setIsLoading] = useState(false)
+
+    useEffect(() => {
+        if (open) {
+            setFormData({
+                name: value?.name || "",
+                slug: value?.slug || "",
+            })
+        }
+    }, [open, value])
 
     const handleInputChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -54,8 +60,7 @@ export default function FloorAddModal({
         try {
             const submitData = {
                 name: formData.name,
-                description: formData.description,
-                level: formData.level ? Number(formData.level) : undefined,
+                slug: formData.slug,
             }
 
             if (mode === "add" && onAdd) {
@@ -64,7 +69,7 @@ export default function FloorAddModal({
                 await onUpdate(value.id, submitData)
             }
             onOpenChange(false)
-            setFormData({ name: "", description: "", level: "" })
+            setFormData({ name: "", slug: "" })
         } finally {
             setIsLoading(false)
         }
@@ -72,7 +77,7 @@ export default function FloorAddModal({
 
     const handleOpenChange = (newOpen: boolean) => {
         if (!newOpen) {
-            setFormData({ name: "", description: "", level: "" })
+            setFormData({ name: "", slug: "" })
         }
         onOpenChange(newOpen)
     }
@@ -96,7 +101,7 @@ export default function FloorAddModal({
                             id="name"
                             name="name"
                             value={formData.name}
-                            onChange={handleInputChange}
+                            onChange={(e) => !isViewMode && !isLoading && handleInputChange(e)}
                             disabled={isViewMode || isLoading}
                             placeholder="Enter floor name"
                             className="mt-1"
@@ -104,33 +109,16 @@ export default function FloorAddModal({
                     </div>
 
                     <div>
-                        <Label htmlFor="description" className="text-sm font-medium">
-                            Description
-                        </Label>
-                        <Textarea
-                            id="description"
-                            name="description"
-                            value={formData.description}
-                            onChange={handleInputChange}
-                            disabled={isViewMode || isLoading}
-                            placeholder="Enter description"
-                            className="mt-1"
-                            rows={3}
-                        />
-                    </div>
-
-                    <div>
-                        <Label htmlFor="level" className="text-sm font-medium">
-                            Level (Optional)
+                        <Label htmlFor="slug" className="text-sm font-medium">
+                            Slug Value
                         </Label>
                         <Input
-                            id="level"
-                            name="level"
-                            type="number"
-                            value={formData.level}
+                            id="slug"
+                            name="slug"
+                            value={formData.slug}
                             onChange={handleInputChange}
                             disabled={isViewMode || isLoading}
-                            placeholder="Enter floor level"
+                            placeholder="Enter slug"
                             className="mt-1"
                         />
                     </div>

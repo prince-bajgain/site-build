@@ -181,7 +181,6 @@ export default function FloorValueSection({
             <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
                 <FloorTable
                     values={paginatedValues}
-                    onToggleVisibility={toggleVisibility}
                     onViewDetails={handleViewDetails}
                     onEditDetails={handleEditDetails}
                     onMoveToTrash={handleMoveToTrash}
@@ -200,7 +199,7 @@ export default function FloorValueSection({
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
-                value={selectedValue ? { id: String(selectedValue.id), name: selectedValue.name, description: "" } : undefined}
+                value={selectedValue ? { id: String(selectedValue.id), name: selectedValue.name, slug: selectedValue.slug } : undefined}
                 onAdd={handleAddValue}
                 onUpdate={handleUpdatevalue}
             />
