@@ -5,10 +5,12 @@ import websiteContent from "./features/website-content-slice";
 import contact from "./features/template/contact-slice";
 import gallery from "./features/template/gallery-slice";
 import facilities from "./features/template/facilities-slice";
-import restaurantMenuSlice from "./features/template/menu-resturant-slice";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import currentOrganization from "./features/current-organization-slice";
+import restaurantMenuSlice from "./features/template/menu-resturant-slice";
+import planPolicySlice from "./features/template/plan-policy-slice";
+import termsAndConditionsSlice from "./features/template/terms-conditions-slice";
 
 const authPersistConfig = {
   key: "authentication",
@@ -21,8 +23,10 @@ const rootReducer = combineReducers({
   websiteContent,
   contact,
   gallery,
+  restaurantMenuSlice,
   facilities,
-  restaurantMenuSlice
+  planPolicySlice,
+  termsAndConditionsSlice,
 });
 
 export const store = configureStore({
