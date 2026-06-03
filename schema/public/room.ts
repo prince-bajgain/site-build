@@ -1,22 +1,36 @@
-
 import { z } from "zod";
 
 export const RoomSchema = z.object({
   id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  slug: z.string(),
+  price: z.number(),
+  main_image: z.string().nullable(),
+  capacity: z.number(),
   room_number: z.string(),
-  floor: z.string().optional(),
-  room_type: z.enum(["single", "double", "suite"]).optional(), 
-  status: z.enum(["available", "occupied", "maintenance"]).optional(),
-  max_occupancy: z.number().optional(),
-  price_per_night: z.string(), 
-  room_facilities: z.array(z.any()).optional(),
-  food_and_dining: z.array(z.any()).optional(),
-  leisure_and_wellness: z.array(z.any()).optional(),
-  images: z.array(z.any()).optional(),
- created_at: z.string().optional(),
-  updated_at: z.string().optional(),
+  is_booked: z.boolean(),
+  room_type: z.number(),
+  floor: z.number(),
+  facilities: z.array(z.number()),
 });
 
-export const RoomsSchema = z.array(RoomSchema);
-
 export type Room = z.infer<typeof RoomSchema>;
+
+export const RoomsPaginatedSchema = z.object({
+  count: z.number(),
+  total_pages: z.number(),
+  current_page: z.number(),
+  next_page: z.string().nullable(),
+  previous_page: z.string().nullable(),
+  data: z.array(RoomSchema),
+});
+
+export const RoomsResponseSchema = z.object({
+  status: z.string(),
+  data: RoomsPaginatedSchema,
+  message: z.string(),
+});
+
+export type RoomsResponse = z.infer<typeof RoomsResponseSchema>;
