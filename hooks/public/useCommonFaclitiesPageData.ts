@@ -6,9 +6,9 @@ import { fetchFacilities } from "@/store/features/template/facilities-slice";
 
 export const useCommonFacilitiesPageData = () => {
   const dispatch = useAppDispatch();
-  const status = useAppSelector((state) => state.websiteContent.status);
-  const commonFacilitiesPageData = useAppSelector((state) => state.websiteContent);
-  const error = useAppSelector((state) => state.websiteContent.error);
+  const status = useAppSelector((state) => state.facilities.status);
+  const commonFacilitiesPageData = useAppSelector((state) => state.facilities);
+  const error = useAppSelector((state) => state.facilities.error);
 
   useEffect(() => {
     if (status === "idle" || status === "failed") {

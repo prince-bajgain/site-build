@@ -63,15 +63,15 @@ const facilitiesSlice = createSlice({
       state.status = "succeeded";
       state.error = null;
     },
-    setWebsiteContentLoading: (state) => {
+    setFacilitiesLoading: (state) => {
       state.status = "loading";
       state.error = null;
     },
-    setWebsiteContentError: (state, action: PayloadAction<string>) => {
+    setFacilitiesError: (state, action: PayloadAction<string>) => {
       state.status = "failed";
       state.error = action.payload;
     },
-    clearWebsiteContent: () => ({
+    clearFacilities: () => ({
       ...initialState,
     }),
   },
@@ -96,9 +96,9 @@ const facilitiesSlice = createSlice({
 
 export const {
   setFacilities,
-  setWebsiteContentLoading,
-  setWebsiteContentError,
-  clearWebsiteContent,
+  setFacilitiesLoading,
+  setFacilitiesError,
+  clearFacilities,
 } = facilitiesSlice.actions;
 
 export type {
