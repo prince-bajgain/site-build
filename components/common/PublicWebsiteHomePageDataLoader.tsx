@@ -1,8 +1,8 @@
 "use client";
 
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 export default function PublicWebsiteHomePageDataLoader() {
-  useCommonGalleryPageData();
+  useCommonHomePageData();
   return null;
 }

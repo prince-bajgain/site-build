@@ -4,7 +4,7 @@ import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/pag
 import TemplateNineGalleryPage from "@/template/(templateNine)/photos/page";
 import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
-import PublicWebsiteHomePageDataLoader from "@/components/common/PublicWebsiteHomePageDataLoader";
+import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
 
 export default async function GalleryRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -13,7 +13,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
     return <>
-    <PublicWebsiteHomePageDataLoader />
+    <PublicWebsiteGalleryDataLoader />
       <GalleryPage />
     </>
   }
@@ -22,7 +22,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
     return <>  
-    <PublicWebsiteHomePageDataLoader />
+    <PublicWebsiteGalleryDataLoader />
       <TemplateFourGalleryPage />
     </>
   }
@@ -31,7 +31,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
     return <>  
-    <PublicWebsiteHomePageDataLoader />
+    <PublicWebsiteGalleryDataLoader />
       <TemplateNineGalleryPage />
     </>
   }
@@ -40,7 +40,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
     return <>  
-    <PublicWebsiteHomePageDataLoader />
+    <PublicWebsiteGalleryDataLoader />
       <TemplateOneGalleryPage />
     </>
   }
@@ -49,7 +49,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
     return <>  
-    <PublicWebsiteHomePageDataLoader />
+    <PublicWebsiteGalleryDataLoader />
       <TemplateTwoGalleryPage />
     </>
   }
