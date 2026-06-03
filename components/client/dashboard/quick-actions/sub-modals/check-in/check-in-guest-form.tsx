@@ -39,7 +39,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         check_in: formData.checkIn,
         check_out: formData.checkOut,
         guests: formData.guests,
-      })
+      },  room.value ?? "")
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })

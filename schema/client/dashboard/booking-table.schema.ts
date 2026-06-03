@@ -18,7 +18,7 @@ export const ClientDashboardRoomDetailsSchema = z.object({
 
 export const ClientDashboardBookingSchema = z.object({
 	id: z.number(),
-	room: ClientDashboardRoomDetailsSchema,
+	room: z.union([ClientDashboardRoomDetailsSchema, z.number()]),
 	created_at: z.string(),
 	updated_at: z.string(),
 	full_name: z.string(),
@@ -29,8 +29,8 @@ export const ClientDashboardBookingSchema = z.object({
 	guests: z.number(),
 	total_price: z.string(),
 	status: z.enum(["pending", "booked", "checked_in", "checked_out", "canceled", "cancelled"]),
-	is_extended: z.boolean(),
-	booking_type: z.string(),
+	is_extended: z.boolean().optional().default(false),
+	booking_type: z.string().optional().default(""),
 	before_extended_check_out: z.string().nullable(),
 	special_request: z.string().nullable(),
 });

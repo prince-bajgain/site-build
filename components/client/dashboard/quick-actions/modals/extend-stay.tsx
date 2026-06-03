@@ -2,11 +2,12 @@
 
 import { useEffect, useId, useMemo, useState } from "react"
 
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
 import { extendBookingStay } from "@/services/client/dashboard/extend-stay.api"
+import { getRooms } from "@/services/client/website-builder/rooms/room.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
@@ -23,7 +24,18 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
   const [selectedBookingId, setSelectedBookingId] = useState("")
   const roomSelectId = useId()
   const queryClient = useQueryClient()
-  const { rows, isLoading } = useBookingTable()
+  const { rows, isLoading: isLoadingBookings } = useBookingTable({
+    enabled: open,
+    statuses: ["checked_in"],
+  })
+
+  const { isLoading: isLoadingRooms } = useQuery({
+    queryKey: ["client", "dashboard", "rooms"],
+    queryFn: getRooms,
+    enabled: open,
+  })
+
+  const isLoading = isLoadingBookings || isLoadingRooms
 
   useEffect(() => {
     if (!open) {

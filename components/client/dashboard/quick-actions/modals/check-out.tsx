@@ -2,10 +2,11 @@
 
 import { useEffect, useId, useMemo, useState } from "react"
 
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+import { getRooms } from "@/services/client/website-builder/rooms/room.api"
 import { checkOutBooking, updateBooking } from "@/services/client/dashboard/check-out.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
@@ -62,7 +63,18 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 	const [selectedBookingId, setSelectedBookingId] = useState<string>("")
 	const roomSelectId = useId()
 	const queryClient = useQueryClient()
-	const { rows, isLoading } = useBookingTable()
+	const { rows, isLoading: isLoadingBookings } = useBookingTable({
+		enabled: open,
+		statuses: ["checked_in"],
+	})
+
+	const { isLoading: isLoadingRooms } = useQuery({
+		queryKey: ["client", "dashboard", "rooms"],
+		queryFn: getRooms,
+		enabled: open,
+	})
+
+	const isLoading = isLoadingBookings || isLoadingRooms
 
 	useEffect(() => {
 		if (!open) {
@@ -117,7 +129,7 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 				if (bookingRow?.raw) {
 					const { raw } = bookingRow
 					await updateBooking(selectedBookingId, {
-						room: typeof raw.room === 'object' ? raw.room.id : raw.room,
+						room: typeof raw.room === "object" ? raw.room.id : Number(raw.room),
 						full_name: raw.full_name,
 						email: raw.email,
 						phone: raw.phone,

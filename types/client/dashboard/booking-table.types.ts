@@ -32,7 +32,7 @@ export type ClientDashboardRoomDetails = {
 
 export type ClientDashboardBooking = {
 	id: number;
-	room: ClientDashboardRoomDetails;
+	room: ClientDashboardRoomDetails | number;
 	created_at: string;
 	updated_at: string;
 	full_name: string;

@@ -34,12 +34,20 @@ const formatAmount = (totalPrice: string) => {
 	}).format(value);
 };
 
+const getRoomNumber = (booking: ClientDashboardBooking) => {
+	if (typeof booking.room === "object" && booking.room !== null) {
+		return booking.room.room_number;
+	}
+
+	return String(booking.room);
+};
+
 const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 	return {
 		id: String(booking.id),
 		guestId: `GST-${String(booking.id).padStart(4, "0")}`,
 		guestName: booking.full_name,
-		roomNo: booking.room?.room_number || String(booking.room),
+		roomNo: getRoomNumber(booking),
 		checkIn: booking.check_in,
 		checkOut: booking.check_out,
 		amount: formatAmount(booking.total_price),
@@ -49,16 +57,29 @@ const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 	};
 };
 
-export const useBookingTable = () => {
+type UseBookingTableOptions = {
+	enabled?: boolean;
+	statuses?: ClientDashboardBooking["status"][];
+};
+
+export const useBookingTable = (options?: UseBookingTableOptions) => {
 	const query = useQuery({
 		queryKey: ["client", "dashboard", "bookings"],
 		queryFn: getBookingTableData,
+		enabled: options?.enabled ?? true,
 	});
 
 	const rows = useMemo(() => {
 		if (!query.data) return [];
-		return query.data.map(mapBookingToRow);
-	}, [query.data]);
+
+		const mapped = query.data.map(mapBookingToRow);
+
+		if (!options?.statuses?.length) {
+			return mapped;
+		}
+
+		return mapped.filter((row) => options.statuses!.includes(row.raw.status));
+	}, [query.data, options?.statuses]);
 
 	return {
 		...query,

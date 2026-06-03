@@ -1,7 +1,10 @@
 "use client"
 
 import { useId, useState, useMemo } from "react"
+import { useQuery } from "@tanstack/react-query"
+
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+import { getRooms } from "@/services/client/website-builder/rooms/room.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
@@ -46,7 +49,18 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 	const [selectedBookingId, setSelectedBookingId] = useState("")
 	const roomSelectId = useId()
 	
-	const { rows, isLoading } = useBookingTable()
+	const { rows, isLoading: isLoadingBookings } = useBookingTable({
+		enabled: open,
+		statuses: ["pending", "booked"],
+	})
+
+	const { isLoading: isLoadingRooms } = useQuery({
+		queryKey: ["client", "dashboard", "rooms"],
+		queryFn: getRooms,
+		enabled: open,
+	})
+
+	const isLoading = isLoadingBookings || isLoadingRooms
 
 	const roomOptions: CancelReservationRoomDetails[] = useMemo(
 		() =>
