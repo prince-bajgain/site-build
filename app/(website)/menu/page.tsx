@@ -12,32 +12,46 @@ export default async function MenuRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <>  <PublicWebsiteMenuAndResturantPageDataLoader />
-      <TemplateFiveMenuPage /></>;
+    return <>  
+    <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateFiveMenuPage />
+      </>;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourMenuPage />;
+    return <>
+      <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateFourMenuPage />
+    </>;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineMenuPage />;
+    return <> 
+    <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateNineMenuPage />
+      </>;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoMenuPage />;
+    return <>  
+    <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateTwoMenuPage />
+      </>;
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneMenuPage />;
+    return <>  
+    <PublicWebsiteMenuAndResturantPageDataLoader />
+      <TemplateOneMenuPage />
+      </>;
   }
 
   return (
