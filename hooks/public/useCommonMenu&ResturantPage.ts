@@ -40,6 +40,7 @@ export const useCommonMenuAndRestaurantPageData = () => {
 
   return {
     restaurantMenuData,
+    resturantMenuCategoryList: restaurantMenuData?.menu_categories,
     error,
   };
 };
