@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
-import { checkInWalkBooking } from "@/services/client/dashboard/check-in.api"
+import { checkInWalkBooking, checkInReservedBooking } from "@/services/client/dashboard/check-in.api"
 
 type CheckInGuestFormProps = {
   room: CheckInRoomDetails
@@ -19,7 +19,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
   const [formData, setFormData] = useState({
     fullName: isReservedGuest ? room.guestName ?? "Pramesh Katuwal" : "",
     phone: isReservedGuest ? room.guestPhone ?? "9815364055" : "",
-    email: "",
+    email:  isReservedGuest ? room.guestEmail ?? "pramesh.katuwal@example.com" : "",
     checkIn: isReservedGuest ? room.guestCheckInDate ?? "" : new Date().toISOString().split("T")[0],
     checkOut: isReservedGuest ? room.guestCheckOutDate ?? "" : "",
     guests: isReservedGuest ? room.guestCount ?? "" : "1",
@@ -31,7 +31,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
 
   const checkInMutation = useMutation({
     mutationFn: async () => {
-      return checkInWalkBooking({
+      const payload = {
         room: Number(room.value),
         full_name: formData.fullName,
         email: formData.email,
@@ -39,7 +39,13 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         check_in: formData.checkIn,
         check_out: formData.checkOut,
         guests: formData.guests,
-      })
+      }
+
+      if (isReservedGuest && room.bookingId) {
+        return checkInReservedBooking(payload, room.bookingId)
+      }
+
+      return checkInWalkBooking(payload)
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })

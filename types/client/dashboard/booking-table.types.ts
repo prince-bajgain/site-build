@@ -1,6 +1,7 @@
 export type ClientDashboardBookingApiStatus =
 	| "pending"
 	| "booked"
+	| "confirmed"
 	| "checked_in"
 	| "checked_out"
 	| "canceled"

@@ -28,7 +28,7 @@ export const ClientDashboardBookingSchema = z.object({
 	check_out: z.string(),
 	guests: z.number(),
 	total_price: z.string(),
-	status: z.enum(["pending", "booked", "checked_in", "checked_out", "canceled", "cancelled"]),
+	status: z.enum(["pending", "booked", "confirmed", "checked_in", "checked_out", "canceled", "cancelled"]),
 	is_extended: z.boolean().optional().default(false),
 	booking_type: z.string().optional().default(""),
 	before_extended_check_out: z.string().nullable(),

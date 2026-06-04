@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { BookingRow } from "@/lib/client/dashboard.data"
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
 
 import {
   type RoomBookingAction,
@@ -130,7 +130,7 @@ export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
           <div className="flex items-center gap-2">
             <CardTitle className="text-xl font-semibold text-foreground">Room Bookings</CardTitle>
             <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
-              10 New Bookings
+              {rows.length} {rows.length === 1 ? "Booking" : "Bookings"}
             </Badge>
           </div>
 

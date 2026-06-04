@@ -2,7 +2,7 @@ import { Check, LogIn, LogOut, SquareX, type LucideIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
-import type { BookingStatus } from "@/lib/client/dashboard.data"
+import type { ClientDashboardBookingStatus as BookingStatus } from "@/types/client/dashboard/booking-table.types"
 
 type AppStatusBadgeProps = {
 	label: string
