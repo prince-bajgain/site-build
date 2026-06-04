@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
-import { checkInBooking } from "@/services/client/dashboard/check-in.api"
+import { checkInWalkBooking } from "@/services/client/dashboard/check-in.api"
 
 type CheckInGuestFormProps = {
   room: CheckInRoomDetails
@@ -31,7 +31,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
 
   const checkInMutation = useMutation({
     mutationFn: async () => {
-      return checkInBooking({
+      return checkInWalkBooking({
         room: Number(room.value),
         full_name: formData.fullName,
         email: formData.email,
@@ -39,7 +39,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         check_in: formData.checkIn,
         check_out: formData.checkOut,
         guests: formData.guests,
-      },  room.value ?? "")
+      })
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })

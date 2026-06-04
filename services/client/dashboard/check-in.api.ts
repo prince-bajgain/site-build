@@ -11,7 +11,12 @@ export type CheckInPayload = {
 	guests: string | number;
 };
 
-export const checkInBooking = async (payload: CheckInPayload, bookingId: string) => {
+export const checkInWalkBooking = async (payload: CheckInPayload) => {
+	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING.BOOKINGS}`, payload);
+	return response.data;
+};
+
+export const checkInReservedBooking = async (payload: CheckInPayload, bookingId: string) => {
 	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING.BOOKINGS}${bookingId}/confirm-booking/`, payload);
 	return response.data;
 };
