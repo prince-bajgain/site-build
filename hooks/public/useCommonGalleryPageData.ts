@@ -22,5 +22,5 @@ export const useCommonGalleryPageData = () => {
     }
   }, [dispatch, status, categoriesStatus]);
 
-  return { commonGalleryPageData, loading, error };
+  return { galleryList: commonGalleryPageData.galleries, galleryCategoriesList: commonGalleryPageData.categories, galleryStatus: commonGalleryPageData.galleriesStatus, loading, error };
 };
