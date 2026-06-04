@@ -14,18 +14,32 @@ export const useCommonMenuAndRestaurantPageData = () => {
     (state) => state.restaurantMenuSlice
   );
 
-  const { status, error } = restaurantMenuData;
+  const { error } = restaurantMenuData;
 
   useEffect(() => {
-    if (status === "idle" || status === "failed") {
+    if (
+      restaurantMenuData.menu_items.length === 0 &&
+      restaurantMenuData.menuStatus === "idle"
+    ) {
       dispatch(fetchRestaurantMenu());
+    }
+
+    if (
+      restaurantMenuData.menu_categories.length === 0 &&
+      restaurantMenuData.categoryStatus === "idle"
+    ) {
       dispatch(fetchRestaurantMenuCategories());
     }
-  }, [dispatch, status]);
+  }, [
+    dispatch,
+    restaurantMenuData.menu_items.length,
+    restaurantMenuData.menu_categories.length,
+    restaurantMenuData.menuStatus,
+    restaurantMenuData.categoryStatus,
+  ]);
 
   return {
     restaurantMenuData,
-    status,
     error,
   };
 };

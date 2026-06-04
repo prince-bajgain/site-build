@@ -6,7 +6,7 @@ import {
 } from "@reduxjs/toolkit";
 
 // Types
- type MenuItem = {
+type MenuItem = {
   id: number;
   created_at: string;
   updated_at: string;
@@ -17,7 +17,7 @@ import {
   category: number;
 };
 
- type MenuCategory = {
+type MenuCategory = {
   id: number;
   created_at: string;
   updated_at: string;
@@ -28,7 +28,19 @@ import {
 type RestaurantMenuState = {
   menu_categories: MenuCategory[];
   menu_items: MenuItem[];
-  status: "idle" | "loading" | "succeeded" | "failed";
+
+  menuStatus:
+  | "idle"
+  | "loading"
+  | "succeeded"
+  | "failed";
+
+  categoryStatus:
+  | "idle"
+  | "loading"
+  | "succeeded"
+  | "failed";
+
   error: string | null;
 };
 
@@ -37,6 +49,7 @@ export const fetchRestaurantMenu = createAsyncThunk(
   "restaurantMenu/fetchRestaurantMenu",
   async () => {
     const response = await getMenuItems();
+    // console.log("API Response:", response.results);
     return response.results;
   }
 );
@@ -52,7 +65,10 @@ export const fetchRestaurantMenuCategories = createAsyncThunk(
 const initialState: RestaurantMenuState = {
   menu_categories: [],
   menu_items: [],
-  status: "idle",
+
+  menuStatus: "idle",
+  categoryStatus: "idle",
+
   error: null,
 };
 
@@ -80,44 +96,33 @@ const restaurantMenuSlice = createSlice({
 
       // Menu Items
       .addCase(fetchRestaurantMenu.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.menuStatus = "loading";
       })
 
       .addCase(fetchRestaurantMenu.fulfilled, (state, action) => {
         state.menu_items = action.payload;
-        state.status = "succeeded";
+        state.menuStatus = "succeeded";
       })
 
       .addCase(fetchRestaurantMenu.rejected, (state, action) => {
-        state.status = "failed";
-        state.error =
-          action.error.message ?? "Failed to load menu items";
+        state.menuStatus = "failed";
+        state.error = action.error.message ?? "Failed";
       })
 
       // Categories
       .addCase(fetchRestaurantMenuCategories.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.categoryStatus = "loading";
       })
 
-      .addCase(
-        fetchRestaurantMenuCategories.fulfilled,
-        (state, action) => {
-          state.menu_categories = action.payload;
-          state.status = "succeeded";
-        }
-      )
+      .addCase(fetchRestaurantMenuCategories.fulfilled, (state, action) => {
+        state.menu_categories = action.payload;
+        state.categoryStatus = "succeeded";
+      })
 
-      .addCase(
-        fetchRestaurantMenuCategories.rejected,
-        (state, action) => {
-          state.status = "failed";
-          state.error =
-            action.error.message ??
-            "Failed to load menu categories";
-        }
-      );
+      .addCase(fetchRestaurantMenuCategories.rejected, (state, action) => {
+        state.categoryStatus = "failed";
+        state.error = action.error.message ?? "Failed";
+      })
   },
 });
 

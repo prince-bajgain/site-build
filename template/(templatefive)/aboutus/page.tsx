@@ -4,10 +4,6 @@ import BenefitsSection from "@/components/template-five/Benefits-section";
 import TeamCarouselSection from "@/components/template-five/Teams-carousel";
 import { getTemplateAboutUs } from "@/services/public/template-about.api";
 
-type AboutPageProps = {
-  domain?: string;
-};
-
 const OurCoreValues = [
   {
     number: "01",
@@ -67,8 +63,8 @@ const defaultStory =
 const defaultStoryTwo =
   "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
 
-export default async function AboutUS({ domain }: AboutPageProps) {
-  const aboutUs = await getTemplateAboutUs(domain);
+export default async function AboutUS() {
+  const aboutUs = await getTemplateAboutUs();
 
   const aboutStats = [
     {

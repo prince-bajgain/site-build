@@ -5,18 +5,14 @@ import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import LeaderShipTeam from "./component/Leadershiip_Team";
 import CoreValuesSection from "./component/Core_Values";
 
-type AboutPageProps = {
-  domain?: string;
-};
-
 const defaultStory =
   "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.";
 
 const defaultStoryTwo =
   "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
 
-const Heritage = ({ domain }: AboutPageProps) => {
-  const { aboutUs } = useTemplateAbout(domain);
+const Heritage = () => {
+  const { aboutUs } = useTemplateAbout();
 
   const aboutStats = [
     {

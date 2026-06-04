@@ -6,10 +6,6 @@ import LeaderShipTeamHimalya from "./component/LeaderShip_Team";
 
 const inter = Inter({ subsets: ["latin"] });
 
-type AboutPageProps = {
-  domain?: string;
-};
-
 const stats = [
   { value: "20+", label: "Team Members" },
   { value: "2026", label: "Years of Establishment" },
@@ -23,8 +19,8 @@ const defaultStory =
 const defaultStoryTwo =
   "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
 
-export default async function AboutContent({ domain }: AboutPageProps) {
-  const aboutUs = await getTemplateAboutUs(domain);
+export default async function AboutContent() {
+  const aboutUs = await getTemplateAboutUs();
 
   const aboutStats = [
     {

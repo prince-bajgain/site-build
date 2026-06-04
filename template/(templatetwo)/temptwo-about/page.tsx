@@ -13,7 +13,7 @@ const stats = [
 ];
 
 
-export default function AboutUsPage({ domain }: { domain?: string }) {
+export default function AboutUsPage() {
   return (
     <main className="bg-himalyan-2 min-h-screen">
 
