@@ -1,84 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 
-const inter = Inter({ subsets: ["latin"] })
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import type { Room } from "@/schema/public/room";
 
-const categories = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"];
+const inter = Inter({ subsets: ["latin"] });
 
-const rooms = [
-  {
-    id: 1,
-    slug: "room-202-standard",
-    name: "Room 202",
-    guests: "2 Guest",
-    type: "Standard Room",
-    price: "$1000/NIGHT",
-    category: "DELUXE ROOM",
-    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-  },
-  {
-    id: 2,
-    slug: "room-202-deluxe",
-    name: "Room 202",
-    guests: "2 Guest",
-    type: "Standard Room",
-    price: "$1000/NIGHT",
-    category: "DELUXE ROOM",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
-  },
-  {
-    id: 3,
-    slug: "room-202-premium",
-    name: "Room 202",
-    guests: "2 Guest",
-    type: "Standard Room",
-    price: "$1000/NIGHT",
-    category: "PREMIUM SUITE",
-    image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
-  },
-  {
-    id: 4,
-    slug: "room-305-premium",
-    name: "Room 305",
-    guests: "3 Guest",
-    type: "Premium Suite",
-    price: "$2000/NIGHT",
-    category: "PREMIUM SUITE",
-    image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80",
-  },
-  {
-    id: 5,
-    slug: "villa-01-presidential",
-    name: "Villa 01",
-    guests: "4 Guest",
-    type: "Presidential Villa",
-    price: "$5000/NIGHT",
-    category: "PRESIDENTIAL VILLA",
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
-  },
-  {
-    id: 6,
-    slug: "villa-02-presidential",
-    name: "Villa 02",
-    guests: "4 Guest",
-    type: "Presidential Villa",
-    price: "$5500/NIGHT",
-    category: "PRESIDENTIAL VILLA",
-    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-  },
-];
-
-function RoomCard({ room }: { room: (typeof rooms)[number] }) {
+function RoomCard({ room }: { room: Room }) {
   return (
     <div className="flex flex-col bg-[#E7E3DF] p-2 overflow-hidden group">
-      {/* Image */}
       <div className="relative overflow-hidden h-70">
         <Image
-          src={room.image}
+          src={room.main_image || "/placeholder-room.jpg"}
           alt={room.name}
           fill
           className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
@@ -86,7 +23,6 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
         />
       </div>
 
-      {/* Info */}
       <div className="px-5 pt-5 pb-3">
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
@@ -97,23 +33,21 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
           </h3>
 
           <span className="text-sm font-semibold text-[#6F6357] whitespace-nowrap mt-1">
-            {room.price}
+            ${room.price}/NIGHT
           </span>
         </div>
 
         <p className="text-xs text-[#6F6357] mb-4">
-          {room.guests} <span className="mx-1.5">·</span> {room.type}
+          {room.capacity} Guest
         </p>
       </div>
 
-      {/* Button */}
       <Link
         href={`/hotelrooms/${room.slug}`}
-        className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
+        className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-center text-xs tracking-[0.2em] uppercase py-4`}
       >
         Book Now
       </Link>
-
     </div>
   );
 }
@@ -121,15 +55,29 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
 export default function RoomsSuites() {
   const [active, setActive] = useState("ALL");
 
-  const filtered =
-    active === "ALL"
-      ? rooms
-      : rooms.filter((r) => r.category === active);
+  const {
+    roomData = [],
+    categories = [],
+  } = useCommonRoomPageData();
+
+
+  const filtered = useMemo(() => {
+    if (active === "ALL") return roomData;
+
+    return roomData.filter((room: any) => {
+      const roomCategory =
+        room.category_name ||
+        room.category?.name ||
+        room.room_category_name ||
+        "";
+
+      return roomCategory.toUpperCase() === active;
+    });
+  }, [active, roomData]);
 
   return (
     <div className="bg-himalyan-2 min-h-screen">
-
-      {/* ─── Hero Banner ─── */}
+      {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
@@ -152,29 +100,41 @@ export default function RoomsSuites() {
         </div>
       </section>
 
-      {/* ─── Rooms Section ─── */}
+      {/* CONTENT */}
       <main className="bg-[#F5F0EA] min-h-screen px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto">
 
-          {/* Filter Tabs */}
+          {/* CATEGORY BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat
+            <button
+              onClick={() => setActive("ALL")}
+              className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border ${
+                active === "ALL"
                   ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                  : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
-                  }`}
+                  : "text-[#857668] border-[#463F37]/40"
+              }`}
+            >
+              ALL
+            </button>
+
+            {categories.map((cat: any) => (
+              <button
+                key={cat.id}
+                onClick={() => setActive(cat.name.toUpperCase())}
+                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition ${
+                  active === cat.name.toUpperCase()
+                    ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
+                    : "text-[#857668] border-[#463F37]/40"
+                }`}
               >
-                {cat}
+                {cat.name}
               </button>
             ))}
           </div>
 
-          {/* Rooms Grid */}
+          {/* GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((room) => (
+            {filtered.map((room: Room) => (
               <RoomCard key={room.id} room={room} />
             ))}
           </div>

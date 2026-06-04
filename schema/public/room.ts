@@ -90,3 +90,27 @@ export const RoomDetailResponseSchema = z.object({
 });
 
 export type RoomDetail = z.infer<typeof RoomDetailSchema>;
+
+//Get All Room Facility Category
+
+export const RoomFacilityCategorySchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  slug: z.string(),
+});
+
+export const RoomFacilityCategoryListSchema = z.array(
+  RoomFacilityCategorySchema
+);
+
+export const RoomFacilityCategoryResponseSchema = z.object({
+  status: z.string(),
+  message: z.string().optional(),
+  data: RoomFacilityCategoryListSchema,
+});
+
+export type RoomFacilityCategory = z.infer<
+  typeof RoomFacilityCategorySchema
+>;

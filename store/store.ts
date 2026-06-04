@@ -12,6 +12,7 @@ import restaurantMenuSlice from "./features/template/menu-resturant-slice";
 import planPolicySlice from "./features/template/plan-policy-slice";
 import termsAndConditionsSlice from "./features/template/terms-conditions-slice";
 import aboutContentSlice from "./features/template/about-content-slice";
+import roomContentSlice from "./features/template/room-content-slice";
 
 const authPersistConfig = {
   key: "authentication",
@@ -28,7 +29,8 @@ const rootReducer = combineReducers({
   facilities,
   planPolicySlice,
   termsAndConditionsSlice,
-  aboutContentSlice
+  aboutContentSlice,
+  roomContentSlice,
 });
 
 export const store = configureStore({
