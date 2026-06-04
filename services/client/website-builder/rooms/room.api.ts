@@ -35,6 +35,16 @@ export const getRooms = async () => {
   return normalizeRoomsResponse(response.data);
 };
 
+export const getRoomsbyParams = async (isBooked?: boolean) => {
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, {
+    params: {
+      is_booked: isBooked,
+    },
+  });
+
+  return normalizeRoomsResponse(response.data);
+};
+
 export const getRoomById = async (id: number | string) => {
   const response = await apiClient.get(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE}${id}/`);
   return response.data as RoomApiItem;
