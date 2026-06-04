@@ -27,7 +27,7 @@ export const useAboutPageData = () => {
   }, [dispatch, loading, aboutContent]);
 
   return {
-    aboutContent,
+    aboutData : aboutContent,
     loading,
     error,
   };
