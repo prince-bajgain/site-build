@@ -12,7 +12,7 @@ import React from "react";
  * - About page: transparent navbar overlaid on the hero image (Figma design)
  * - Other pages: standard sticky white navbar
  */
-export default function TemplateFourLayout({
+export default function TemplateNineLayout({
   children,
 }: {
   children: React.ReactNode;

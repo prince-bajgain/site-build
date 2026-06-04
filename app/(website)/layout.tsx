@@ -5,6 +5,9 @@ import TemplateOneLayout from "@/template/(templateone)/layout";
 import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
+import ThemeWrapper from "@/components/client/ThemeWrapper";
+import TemplateNineLayout from "@/template/(templateNine)/layout";
+import { useEffect, useState } from "react";
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
@@ -14,6 +17,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   "template-4": TemplateFourLayout,
   "template-1": TemplateOneLayout,
   "template-2": TemplateTwoLayout,
+  "template-9": TemplateNineLayout,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
@@ -31,6 +35,7 @@ export default function WebsiteLayout({
 }: {
   children: React.ReactNode;
 }) {
+
   const currentOrganization = useAppSelector(
     (state) => state.currentOrganization,
   );
@@ -42,5 +47,9 @@ export default function WebsiteLayout({
       TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId]) ||
     TemplateOneLayout;
 
-  return <LayoutComponent>{children}</LayoutComponent>;
+  return (
+    <ThemeWrapper theme={currentOrganization.theme}>
+      <LayoutComponent>{children}</LayoutComponent>
+    </ThemeWrapper>
+  );
 }

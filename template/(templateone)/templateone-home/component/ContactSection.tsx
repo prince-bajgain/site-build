@@ -27,19 +27,19 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="bg-[#0D2137] py-20 md:py-24">
+    <section className="bg-foreground py-20 md:py-24">
       <div className="max-w-[7xl] mx-auto px-6 lg:px-13">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           <div className="flex flex-col">
             
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
+              className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
             >
               Get in Touch
             </h2>
 
-            <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-sm">
+            <p className="text-foreground/20 text-sm leading-relaxed mb-10 max-w-sm">
               Whether you have a question about our suites or wish to make a
               special request, our concierge team is at your service.
             </p>
@@ -49,16 +49,16 @@ export default function ContactSection() {
               
               {/* Address */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-white" />
+                <div className="w-11 h-11 rounded-lg bg-primary flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-background" />
                 </div>
 
                 <div>
-                  <p className="text-white text-sm leading-relaxed">
+                  <p className="text-background text-sm leading-relaxed">
                     450 Lexicon Avenue, Financial District
                   </p>
 
-                  <p className="text-white/70 text-sm">
+                  <p className="text-foreground/20 text-sm">
                     New York, NY 10004
                   </p>
                 </div>
@@ -66,13 +66,13 @@ export default function ContactSection() {
 
               {/* Phone */}
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-white" />
+                <div className="w-11 h-11 rounded-lg bg-primary flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5 text-background" />
                 </div>
 
                 <a
                   href="tel:+12128884724"
-                  className="text-white text-sm hover:text-[#C9960C] transition-colors"
+                  className="text-background text-sm hover:text-priamry transition-colors"
                 >
                   +1 (212) 888-ARCH
                 </a>
@@ -80,13 +80,13 @@ export default function ContactSection() {
 
               {/* Email */}
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-lg bg-[#C9960C] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5 text-white" />
+                <div className="w-11 h-11 rounded-lg bg-primary flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5 text-background" />
                 </div>
 
                 <a
                   href="mailto:concierge@arch-ledger.com"
-                  className="text-white text-sm hover:text-[#C9960C] transition-colors"
+                  className="text-background text-sm hover:text-primary transition-colors"
                 >
                   concierge@arch-ledger.com
                 </a>
@@ -112,7 +112,7 @@ export default function ContactSection() {
           <div className="flex flex-col bg-primary-12 p-7">
             <h3
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-4xl font-light text-white mb-10"
+              className="text-3xl md:text-4xl font-light text-background mb-10"
             >
               Send a Message
             </h3>
@@ -124,7 +124,7 @@ export default function ContactSection() {
                 
                 {/* Full Name */}
                 <div>
-                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
+                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
                     Full Name
                   </label>
 
@@ -135,13 +135,13 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 h-auto text-sm text-white placeholder:text-white/35 focus-visible:ring-0 focus-visible:border-[#C9960C]"
+                    className="bg-transparent border-0 border-b border-foreground/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-foreground/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
+                  <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
                     Email Address
                   </label>
 
@@ -152,14 +152,14 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 h-auto text-sm text-white placeholder:text-white/35 focus-visible:ring-0 focus-visible:border-[#C9960C]"
+                    className="bg-transparent border-0 border-b border-foreground/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-foreground/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-white mb-3">
+                <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
                   Your Message
                 </label>
 
@@ -170,14 +170,14 @@ export default function ContactSection() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="bg-transparent border-0 border-b border-white/30 rounded-none px-0 pb-3 min-h-[140px] text-sm text-white placeholder:text-white/35 resize-none focus-visible:ring-0 focus-visible:border-[#C9960C]"
+                  className="bg-transparent border-0 border-b border-foreground/20 rounded-none px-0 pb-3 min-h-[140px] text-sm text-background placeholder:text-foreground/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
                 />
               </div>
 
               {/* Submit Button */}
               <Button
                 type="submit"
-                className="w-full rounded-none bg-[#C9960C] hover:bg-[#9a7c24] text-white text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
+                className="w-full rounded-none bg-primary hover:bg-primary text-background text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
               >
                 Send Message
               </Button>

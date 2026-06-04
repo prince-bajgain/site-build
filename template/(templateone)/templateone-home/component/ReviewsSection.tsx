@@ -31,16 +31,16 @@ export default function GuestReviewsSection() {
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-         <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
+         <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-primary">
             Guest Review
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
+            className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
           >
             What our Guests Say
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+          <span className="block w-16 h-[2px] bg-primary" />
         </div>
 
         {/* Reviews Grid */}
@@ -48,10 +48,10 @@ export default function GuestReviewsSection() {
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="border border-white/10 bg-white/5 p-8 flex flex-col justify-between gap-10 hover:bg-white/8 transition-colors duration-300 cursor-pointer"
+              className="border border-foreground/90 bg-foreground/85 p-8 flex flex-col justify-between gap-10 hover:bg-foreground/90 transition-colors duration-300 cursor-pointer"
             >
               {/* Quote */}
-              <p className="text-white/85 text-[15px] leading-[1.85] font-light">
+              <p className="text-background text-[15px] leading-[1.85] font-light">
                 {review.quote}
               </p>
 
@@ -66,7 +66,7 @@ export default function GuestReviewsSection() {
                     sizes="40px"
                   />
                 </div>
-                <span className="text-white text-[11px] font-semibold tracking-wide">
+                <span className="text-background text-[11px] font-semibold tracking-wide">
                   {review.name}
                 </span>
               </div>

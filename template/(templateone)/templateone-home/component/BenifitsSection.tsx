@@ -33,12 +33,12 @@ const benefits = [
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-[#FAF5E7] py-20 md:py-28">
+    <section className="bg-background py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-primary">
             Benefits
           </p>
           <h2
@@ -47,7 +47,7 @@ export default function BenefitsSection() {
           >
             What makes us different
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+          <span className="block w-16 h-0.5 bg-primary" />
         </div>
 
         {/* Cards Grid */}
@@ -55,15 +55,15 @@ export default function BenefitsSection() {
           {benefits.map((benefit) => (
             <div
               key={benefit.title}
-              className="border border-[#8F6B09]/10 bg-[#FFF8EC] p-8"
+              className="border border-foreground bg-background p-8"
             >
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-xl md:text-2xl font-bold text-[#8F6B09] mb-5 leading-snug"
+                className="text-xl md:text-2xl font-bold text-primary mb-5 leading-snug"
               >
                 {benefit.title}
               </h3>
-              <p className="text-[14px] leading-[1.85] text-[#AB800A]">
+              <p className="text-[14px] leading-[1.85] text-primary">
                 {benefit.description}
               </p>
             </div>

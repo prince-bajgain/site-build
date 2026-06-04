@@ -24,7 +24,7 @@ export default function Navbar({ }: NavbarProps) {
 
   return (
     <header className="absolute top-0 left-0 right-0 z-50">
-      <nav className="flex items-center justify-between px-6 lg:px-10 h-[72px]">
+      <nav className="flex items-center justify-between px-6 lg:px-10 h-18">
 
         {/* Logo */}
         <Link

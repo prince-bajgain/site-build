@@ -91,7 +91,7 @@ export default function GuestInfo({
 
   return (
     <>
-      <h2 className="text-xl font-bold text-[#2a2218] mb-7 font-serif">
+      <h2 className="text-xl font-bold text-foreground mb-7 font-serif">
         Guest Information
       </h2>
 
@@ -99,14 +99,14 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-6">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-[#AB800A]">
+          <label className="text-[10px] uppercase font-bold text-primary">
             First Name
           </label>
           <input
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
-            className="border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-primary py-2 text-sm outline-none"
           />
           {showError("firstName", firstName) && (
             <p className="text-red-500 text-xs">Required</p>
@@ -114,14 +114,14 @@ export default function GuestInfo({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-[#AB800A]">
+          <label className="text-[10px] uppercase font-bold text-primary">
             Last Name
           </label>
           <input
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
-            className="border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-primary py-2 text-sm outline-none"
           />
           {showError("lastName", lastName) && (
             <p className="text-red-500 text-xs">Required</p>
@@ -133,7 +133,7 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-6">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-[#AB800A]">
+          <label className="text-[10px] uppercase font-bold text-primary">
             Phone Number
           </label>
 
@@ -141,7 +141,7 @@ export default function GuestInfo({
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-            className="border-b border-[#AB800A] py-2 text-sm outline-none"
+            className="border-b border-primary py-2 text-sm outline-none"
           />
 
           {touched.phoneNumber && !phoneNumber && (
@@ -154,13 +154,13 @@ export default function GuestInfo({
         </div>
 
         <div>
-          <label className="text-[10px] uppercase font-bold text-[#AB800A]">
+          <label className="text-[10px] uppercase font-bold text-primary">
             Special Requests
           </label>
           <textarea
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
-            className="border-b border-[#AB800A] text-sm outline-none"
+            className="border-b border-primary text-sm outline-none"
           />
         </div>
       </div>
@@ -170,7 +170,7 @@ export default function GuestInfo({
 
         <button
           onClick={onBack}
-          className="border border-[#AB800A] text-[#AB800A] px-7 py-2 text-xs"
+          className="border border-primary text-primary px-7 py-2 text-xs"
         >
           Back
         </button>
@@ -178,7 +178,7 @@ export default function GuestInfo({
         <button
           onClick={handleContinueClick}
           disabled={isPending}
-          className="bg-[#C9960C] text-white px-7 py-2 text-xs"
+          className="bg-primary text-background px-7 py-2 text-xs"
         >
           {isPending ? "Saving..." : "Continue"}
         </button>
