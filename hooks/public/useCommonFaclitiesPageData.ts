@@ -1,22 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchFacilities } from "@/store/features/template/facilities-slice";
 
 export const useCommonFacilitiesPageData = () => {
   const dispatch = useAppDispatch();
-  const status = useAppSelector((state) => state.facilities.status);
-  const commonFacilitiesPageData = useAppSelector((state) => state.facilities);
-  const error = useAppSelector((state) => state.facilities.error);
+
+  const { facilities, status, error } = useAppSelector(
+    (state) => state.facilities
+  );
+
+  const hasFetched = useRef(false);
 
   useEffect(() => {
-    if (status === "idle" || status === "failed") {
+    if (status === "idle" && !hasFetched.current) {
+      hasFetched.current = true;
       dispatch(fetchFacilities());
     }
   }, [dispatch, status]);
 
-  return { commonFacilitiesPageData, status, error };
+  return { facilities, status, error };
 };
-
-
