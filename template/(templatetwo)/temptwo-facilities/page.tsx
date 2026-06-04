@@ -23,6 +23,7 @@ function FacilityCard({
         <Image
           src={facility.image}
           alt={facility.name}
+          unoptimized
           fill
           className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 50vw"
