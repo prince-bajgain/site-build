@@ -1,77 +1,56 @@
+
+
 import { getAboutUs } from "@/services/public/about.api";
 import {
-  createAsyncThunk,
-  createSlice,
-  type PayloadAction,
+    createAsyncThunk,
+    createSlice,
+    type PayloadAction,
 } from "@reduxjs/toolkit";
-
-type AboutUs = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-
-  banner_img: string;
-  banner_title: string;
-
-  title1: string;
-  title2: string | null;
-
-  section_img: string | null;
-
-  team_member_counts: number ;
-  year_of_establishment: number ;
-  happy_guests_count: number ;
-  awards_count: number ;
-};
+import type { AboutUs } from "@/schema/public/about";
 
 type AboutContentState = {
     aboutUs: AboutUs | null;
-    loading: boolean;
+    aboutStatus:
+    | "idle"
+    | "loading"
+    | "succeeded"
+    | "failed";
+    
+
     error: string | null;
+
 };
 
 const initialState: AboutContentState = {
     aboutUs: null,
-    loading: false,
-    error: null,
+    aboutStatus: 'idle',
+    error: null
+
 };
 
+// API action
 export const fetchAboutContent = createAsyncThunk(
     "aboutContent/fetchAboutContent",
     async () => {
-       const res= await getAboutUs();
-       return res;
+        const res = await getAboutUs();
+        return res;
     },
 );
 
-const normalizeAboutContentPayload = (payload: any) => {
-    if (
-        payload &&
-        typeof payload === "object" &&
-        payload.data &&
-        typeof payload.data === "object" &&
-        "header_and_hero" in payload.data
-    ) {
-        return payload.data;
-    }
-    return payload;
-};
-
+//slice
 const aboutContentSlice = createSlice({
     name: "aboutContent",
     initialState,
     reducers: {
         setAboutContent: (state, action: PayloadAction<AboutUs>) => {
             state.aboutUs = action.payload;
-            state.loading = false;
-            state.error = null;
+            state.aboutStatus = "succeeded";
         },
         setAboutContentLoading: (state) => {
-            state.loading = true;
-            state.error = null;
+            state.aboutStatus = "loading";
         },
         setAboutContentError: (state, action: PayloadAction<string>) => {
-            state.loading = false;
+            state.aboutStatus = "failed";
             state.error = action.payload;
         },
         clearAboutContent: () => ({
@@ -81,17 +60,14 @@ const aboutContentSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(fetchAboutContent.pending, (state) => {
-                state.loading = true;
-                state.error = null;
+                state.aboutStatus = "loading";
             })
             .addCase(fetchAboutContent.fulfilled, (state, action) => {
-                const responsePayload = normalizeAboutContentPayload(action.payload);
-                state.aboutUs = responsePayload.aboutUs;
-                state.loading = false;
-                state.error = null;
+                state.aboutUs = action.payload;
+                state.aboutStatus = "succeeded";
             })
             .addCase(fetchAboutContent.rejected, (state, action) => {
-                state.loading = false;
+                state.aboutStatus = "failed";
                 state.error = action.error.message ?? "Failed to load about content";
             });
     },
@@ -104,10 +80,6 @@ export const {
     clearAboutContent,
 } = aboutContentSlice.actions;
 
-export type {
-    AboutUs,
-    AboutContentState,
-
-};
+export type {AboutUs, AboutContentState} 
 
 export default aboutContentSlice.reducer;

@@ -7,9 +7,10 @@ import { fetchAboutContent } from "@/store/features/template/about-content-slice
 export const useAboutPageData = () => {
   const dispatch = useAppDispatch();
 
-  const loading = useAppSelector(
-    (state) => state.aboutContentSlice.loading
+  const status = useAppSelector(
+    (state) => state.aboutContentSlice.aboutStatus
   );
+  const loading = status === "loading";
 
   const error = useAppSelector(
     (state) => state.aboutContentSlice.error
