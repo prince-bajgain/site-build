@@ -1,22 +1,26 @@
-"use client"
+"use client";
 
-import { useAppDispatch, useAppSelector } from "@/store/hooks"
-import { fetchGalleries, fetchGalleryCategories, fetchGalleriesByCategory } from "@/store/features/template/gallery-slice"
-import { useEffect } from "react"
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchGalleries, fetchGalleryCategories } from "@/store/features/template/gallery-slice";
+import { useEffect } from "react";
 
 export const useCommonGalleryPageData = () => {
   const dispatch = useAppDispatch();
-  const status = useAppSelector((state) => state.gallery.status);
-  const commonGalleryPageData = useAppSelector((state) => state.gallery);
+  const status = useAppSelector((state) => state.gallery.galleriesStatus);
+  const categoriesStatus = useAppSelector((state) => state.gallery.categoriesStatus);
+
+  const loading = status === "loading" || categoriesStatus === "loading";
   const error = useAppSelector((state) => state.gallery.error);
+  const commonGalleryPageData = useAppSelector((state) => state.gallery);
 
   useEffect(() => {
-    if (status === "idle" || status === "failed") {
+    if (status === "idle") {
       dispatch(fetchGalleries());
-      dispatch(fetchGalleryCategories());
-      dispatch(fetchGalleriesByCategory("all"));
     }
-  }, [dispatch, status]);
+    if (categoriesStatus === "idle") {
+      dispatch(fetchGalleryCategories());
+    }
+  }, [dispatch, status, categoriesStatus]);
 
-  return { commonGalleryPageData, status, error };
+  return { commonGalleryPageData, loading, error };
 };

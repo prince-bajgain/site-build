@@ -1,211 +1,159 @@
-import { getGalleries, getGalleriesByCategory, getGalleryCategories, getGalleryCategoryBySlug } from "@/services/public/gallery.api";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import {
-  createAsyncThunk,
-  createSlice,
-  type PayloadAction,
-} from "@reduxjs/toolkit";
+  getGalleries,
+  getGalleriesByCategory,
+  getGalleryCategories,
+  getGalleryCategoryBySlug,
+} from "@/services/public/gallery.api";
+import type { Gallery, GalleryCategory } from "@/schema/public/gallery";
 
-// Gallery
- type Gallery = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  image: string;
-  category: number;
-};
+type Status = "idle" | "loading" | "succeeded" | "failed";
 
-// Paginated Gallery Results
- type GalleryResults = {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: Gallery[];
-};
-
-// Gallery Response
- type GalleryResponse = {
-  status: string;
-  message: string;
-  data: GalleryResults;
-};
-
-// Gallery By Category Data
- type GalleryByCategoryData = {
-  count: number;
-  total_pages?: number;
-  current_page?: number;
-  next_page?: string | null;
-  previous_page?: string | null;
-  data: Gallery[];
-};
-
-// Gallery Category
- type GalleryCategory = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  slug: string;
-  data: Gallery[];
-};
-
-// Gallery Category List
- type GalleryCategoryList = GalleryCategory[];
-
-// Gallery State
- type GalleryState = {
+type GalleryContentState = {
   galleries: Gallery[];
-  categories: GalleryCategoryList;
-  status: "idle" | "loading" | "succeeded" | "failed";
+  categories: GalleryCategory[];
+
+  galleriesStatus: Status;
+  categoriesStatus: Status;
+
   error: string | null;
 };
 
-// Initial State
-const initialState: GalleryState = {
+const initialState: GalleryContentState = {
   galleries: [],
   categories: [],
-  status: "idle",
+
+  galleriesStatus: "idle",
+  categoriesStatus: "idle",
+
   error: null,
 };
 
-// Thunks (GET all galleries)
 export const fetchGalleries = createAsyncThunk(
   "gallery/fetchGalleries",
   async () => {
-    return await getGalleries();
+    const res = await getGalleries();
+    console.log("galleries from thunk", res?.results);
+    return res?.results ?? [];
   }
 );
 
-// Get Gallery Category
 export const fetchGalleryCategories = createAsyncThunk(
   "gallery/fetchGalleryCategories",
   async () => {
-    const response = await getGalleryCategories();
-    return response;
+    const res = await getGalleryCategories();
+    return res ?? [];
   }
 );
 
-
-// Get Galleries by Category
 export const fetchGalleriesByCategory = createAsyncThunk(
   "gallery/fetchGalleriesByCategory",
   async (slug: string) => {
-    const response = await getGalleriesByCategory(slug);
-    return response;
+    const res = await getGalleriesByCategory(slug);
+    return res?.data?.data ?? res?.data ?? [];
   }
 );
 
-//Get Gallery Category by slug
 export const fetchGalleryCategoryBySlug = createAsyncThunk(
   "gallery/fetchGalleryCategoryBySlug",
   async (slug: string) => {
-    const response = await getGalleryCategoryBySlug(slug);
-    return response;
+    const res = await getGalleryCategoryBySlug(slug);
+    return res;
   }
 );
-
-
-const normalizeGalleryPayload = (payload: any) => {
-  if (
-    payload &&
-    typeof payload === "object" &&
-    payload.data &&
-    typeof payload.data === "object" &&
-    "Gallery" in payload.data
-  ) {
-    return payload.data;
-  }
-  return payload;
-};
-
 
 const gallerySlice = createSlice({
   name: "gallery",
   initialState,
   reducers: {
-    setGalleries: (state, action: PayloadAction<Gallery[] | any>) => {
-      const responsePayload = normalizeGalleryPayload(action.payload);
-      state.galleries = Array.isArray(responsePayload) ? responsePayload : (responsePayload.results || responsePayload.galleries || []);
-      state.status = "succeeded";
-      state.error = null;
-    },
-    setGalleryCategories: (state, action: PayloadAction<GalleryCategory[] | any>) => {
-      const responsePayload = normalizeGalleryPayload(action.payload);
-      state.categories = Array.isArray(responsePayload) ? responsePayload : (responsePayload.categories || responsePayload.results || []);
-      state.status = "succeeded";
-      state.error = null;
-    },
     clearGalleries: () => initialState,
+    setGalleries: (state, action: PayloadAction<Gallery[]>) => {
+      state.galleries = action.payload;
+    },
+    setGalleriesStatus: (state, action: PayloadAction<Status>) => {
+      state.galleriesStatus = action.payload;
+    },
+    setGalleriesError: (state, action: PayloadAction<string>) => {
+      state.galleriesStatus = "failed";
+      state.error = action.payload;
+    },
+    setCategories: (state, action: PayloadAction<GalleryCategory[]>) => {
+      state.categories = action.payload;
+    },
+    setCategoriesStatus: (state, action: PayloadAction<Status>) => {
+      state.categoriesStatus = action.payload;
+    },
+    setCategoriesError: (state, action: PayloadAction<string>) => {
+      state.categoriesStatus = "failed";
+      state.error = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
       .addCase(fetchGalleries.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.galleriesStatus = "loading";
       })
       .addCase(fetchGalleries.fulfilled, (state, action) => {
-        state.galleries = action.payload.results;
-        state.status = "succeeded";
+        state.galleries = action.payload;
+        state.galleriesStatus = "succeeded";
       })
       .addCase(fetchGalleries.rejected, (state, action) => {
-        state.status = "failed";
+        state.galleriesStatus = "failed";
         state.error = action.error.message ?? "Failed to load galleries";
-      })
+      });
+
+    builder
       .addCase(fetchGalleryCategories.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.categoriesStatus = "loading";
       })
       .addCase(fetchGalleryCategories.fulfilled, (state, action) => {
-        const responsePayload = normalizeGalleryPayload(action.payload);
-        state.categories = Array.isArray(responsePayload) ? responsePayload : (responsePayload.categories || responsePayload.results || []);
-        state.status = "succeeded";
+        state.categories = action.payload;
+        state.categoriesStatus = "succeeded";
       })
       .addCase(fetchGalleryCategories.rejected, (state, action) => {
-        state.status = "failed";
-        state.error = action.error.message ?? "Failed to load gallery categories";
-      })
+        state.categoriesStatus = "failed";
+        state.error = action.error.message ?? "Failed to load categories";
+      });
+
+    builder
       .addCase(fetchGalleriesByCategory.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.galleriesStatus = "loading";
       })
       .addCase(fetchGalleriesByCategory.fulfilled, (state, action) => {
-        state.galleries = action.payload.data.data;
-        state.status = "succeeded";
+        state.galleries = action.payload;
+        state.galleriesStatus = "succeeded";
       })
       .addCase(fetchGalleriesByCategory.rejected, (state, action) => {
-        state.status = "failed";
+        state.galleriesStatus = "failed";
         state.error = action.error.message ?? "Failed to load galleries by category";
-      })
+      });
+
+    builder
       .addCase(fetchGalleryCategoryBySlug.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.categoriesStatus = "loading";
       })
       .addCase(fetchGalleryCategoryBySlug.fulfilled, (state, action) => {
-        const responsePayload = normalizeGalleryPayload(action.payload);
-        if (responsePayload && typeof responsePayload === "object" && "id" in responsePayload) {
-          state.categories = [responsePayload];
-        } else {
-          state.categories = Array.isArray(responsePayload) ? responsePayload : [];
-        }
-        state.status = "succeeded";
+        state.categories = Array.isArray(action.payload)
+          ? action.payload
+          : [action.payload];
+        state.categoriesStatus = "succeeded";
       })
       .addCase(fetchGalleryCategoryBySlug.rejected, (state, action) => {
-        state.status = "failed";
-        state.error = action.error.message ?? "Failed to load gallery category by slug";
+        state.categoriesStatus = "failed";
+        state.error = action.error.message ?? "Failed to load category by slug";
       });
   },
 });
 
-export const { setGalleries, setGalleryCategories, clearGalleries } = gallerySlice.actions;
+export const { clearGalleries } = gallerySlice.actions;
 
-export const selectGalleries = (state: { gallery: GalleryState }) => state.gallery.galleries;
-export const selectCategories = (state: { gallery: GalleryState }) => state.gallery.categories;
-export const selectGalleryStatus = (state: { gallery: GalleryState }) => state.gallery.status;
-export const selectGalleryError = (state: { gallery: GalleryState }) => state.gallery.error;
+// Selectors for template components
+export const selectGalleries = (state: { gallery: GalleryContentState }) => state.gallery.galleries;
+export const selectCategories = (state: { gallery: GalleryContentState }) => state.gallery.categories;
+export const selectGalleryStatus = (state: { gallery: GalleryContentState }) => state.gallery.galleriesStatus;
+export const selectCategoriesStatus = (state: { gallery: GalleryContentState }) => state.gallery.categoriesStatus;
+export const selectGalleryError = (state: { gallery: GalleryContentState }) => state.gallery.error;
 
-export type { Gallery, GalleryCategory, GalleryResponse, GalleryCategoryList, GalleryState, };
+export type { Gallery, GalleryCategory, GalleryContentState };
 
 export default gallerySlice.reducer;
-
-

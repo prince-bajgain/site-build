@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "@/store/store";
-import { 
-    fetchGalleries, 
-    fetchGalleryCategories,
-    selectGalleries,
-    selectCategories,
-    selectGalleryStatus
+import { useState } from "react";
+import { useAppSelector } from "@/store/hooks";
+import {
+  selectGalleries,
+  selectCategories,
+  selectGalleryStatus,
 } from "@/store/features/template/gallery-slice";
 
 type GalleryImage = {
@@ -126,20 +123,12 @@ const categoryNameToType: { [key: string]: "rooms" | "restaurant" | "facilities"
 export default function GallerySection({
   images = defaultImages,
 }: GallerySectionProps) {
-  const dispatch = useDispatch<AppDispatch>();
   const [active, setActive] = useState<FilterValue>("all");
   const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
 
-  // Redux selectors
-  const galleries = useSelector((state: RootState) => selectGalleries(state));
-  const categories = useSelector((state: RootState) => selectCategories(state));
-  const status = useSelector((state: RootState) => selectGalleryStatus(state));
-
-  // Fetch data on mount
-  useEffect(() => {
-    dispatch(fetchGalleries());
-    dispatch(fetchGalleryCategories());
-  }, [dispatch]);
+  const galleries = useAppSelector(selectGalleries) || [];
+  const categories = useAppSelector(selectCategories) || [];
+  const status = useAppSelector(selectGalleryStatus);
 
   // Map galleries to category names based on category IDs
   const categoryMap: { [key: number]: string } = {};
@@ -147,13 +136,13 @@ export default function GallerySection({
     categoryMap[cat.id] = cat.name;
   });
 
-  // Transform gallery data to match GalleryImage format
-  const transformedImages: GalleryImage[] = galleries.length > 0 
+  // Transform gallery data to match GalleryImage format, or use defaultImages
+  const transformedImages: GalleryImage[] = galleries.length > 0
     ? galleries.map((gallery: any, index: number) => {
         const categoryName = categoryMap[gallery.category] || "Facilities";
         const categoryType = categoryNameToType[categoryName] || "facilities";
         const aspectRatios: ("tall" | "wide" | "square")[] = ["wide", "tall", "square"];
-        
+
         return {
           src: gallery.image,
           alt: gallery.name,
@@ -196,7 +185,7 @@ export default function GallerySection({
         ))}
       </div>
 
-      {status === "loading" ? (
+      {status === "loading" && galleries.length === 0 ? (
         <div className="flex items-center justify-center py-20">
           <p className="text-[#888] text-lg">Loading gallery...</p>
         </div>
@@ -263,7 +252,7 @@ export default function GallerySection({
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={lightbox.src.replace("w=600", "w=1400")}
+              src={lightbox.src.includes("unsplash.com") ? lightbox.src.replace("w=600", "w=1400") : lightbox.src}
               alt={lightbox.alt}
               width={1400}
               height={900}
