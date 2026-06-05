@@ -30,7 +30,7 @@ export type RoomBookingApiData = {
 	check_out: string;
 	guests: number;
 	total_price: string;
-	status: "pending" | "booked" | "checked_in" | "checked_out" | "canceled" | "cancelled" | "confirmed";
+	status: "pending" | "booked" | "checked_in" | "checked_out" | "canceled" | "cancelled" | "confirmed"|"completed";
 	is_extended: boolean;
 	booking_type: string;
 	before_extended_check_out: string | null;
