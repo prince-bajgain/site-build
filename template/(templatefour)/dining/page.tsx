@@ -1,5 +1,6 @@
 "use client";
 
+import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 import Image from "next/image";
 
 const menuSections = [
@@ -55,6 +56,13 @@ function MenuSection({
 }
 
 export default function RestaurantPage() {
+  const {
+    restaurantMenuData,
+    resturantMenuCategoryList,
+  } = useCommonMenuAndRestaurantPageData();
+
+  console.log(restaurantMenuData, "restaurantMenuData");
+  console.log(resturantMenuCategoryList, "resturantMenuCategoryList");
   const left = [menuSections[0], menuSections[2]];
   const right = [menuSections[1], menuSections[3]];
 
