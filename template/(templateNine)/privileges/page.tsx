@@ -1,62 +1,18 @@
 "use client";
 
+import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import Image from "next/image";
 
-const facilities = [
-  {
-    id: 1,
-    title: "SPA & WELLNESS",
-    description:
-      "Our award-winning spa offers a sanctuary of calm with a 20m heated pool, vitality pool, sauna, steam room, and experience showers. Choose from over 50 treatments using products from La Prairie and Aromatherapy Associates.",
-    image:
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=80",
-  },
-  {
-    id: 2,
-    title: "LUXURY POOL",
-    description:
-      "Enjoy our premium heated pool with relaxing lounge areas and breathtaking ambiance for a memorable experience.",
-    image:
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=80",
-  },
-  {
-    id: 3,
-    title: "FITNESS CENTER",
-    description:
-      "State-of-the-art equipment with personal trainers available around the clock to help you achieve your wellness goals during your stay.",
-    image:
-      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80",
-  },
-  {
-    id: 4,
-    title: "GRAND BALLROOM",
-    description:
-      "Stunning venue for events, weddings, and galas accommodating up to 500 guests in timeless elegance and sophistication.",
-    image:
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900&q=80",
-  },
-  {
-    id: 5,
-    title: "ROOFTOP POOL",
-    description:
-      "Infinity pool with panoramic city views, heated and open year-round for the exclusive use of hotel guests.",
-    image:
-      "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=900&q=80",
-  },
-  {
-    id: 6,
-    title: "FINE DINING",
-    description:
-      "Michelin-starred restaurant serving contemporary European cuisine crafted from the finest seasonal ingredients sourced locally.",
-    image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80",
-  },
-];
 
 function FacilityCard({
   facility,
 }: {
-  facility: (typeof facilities)[number];
+  facility: {
+    id: number;
+    name: string;
+    description: string;
+    image: string;
+  };
 }) {
   return (
     <div className="flex flex-col border border-neutral-100 overflow-hidden">
@@ -67,7 +23,7 @@ function FacilityCard({
       >
         <Image
           src={facility.image}
-          alt={facility.title}
+          alt={facility.name}
           fill
           className="object-cover object-center transition-transform duration-700 ease-in-out hover:scale-105"
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -80,7 +36,7 @@ function FacilityCard({
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-lg font-semibold tracking-widest text-neutral-11"
         >
-          {facility.title}
+          {facility.name}
         </h3>
 
         <p
@@ -95,14 +51,17 @@ function FacilityCard({
 }
 
 export default function AmenitiesPage() {
+  const { facilities = [] } = useCommonFacilitiesPageData();
+
   return (
     <div>
       {/* ─── Hero Section ─── */}
-      <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
+      <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         {/* Background Image */}
         <Image
           src="/public/hotel-image.jpg"
           alt="Amenities - Hotel Darbar"
+          unoptimized
           fill
           priority
           className="object-cover object-center"
@@ -124,11 +83,15 @@ export default function AmenitiesPage() {
 
       {/* ─── Facilities Grid ─── */}
       <main className="bg-white min-h-screen py-16">
-        <div className="max-w-7xl mx-auto ">
+        <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {facilities.map((facility) => (
-              <FacilityCard key={facility.id} facility={facility} />
-            ))}
+            {facilities.length > 0 ? (
+              facilities.map((facility) => (
+                <FacilityCard key={facility.id} facility={facility} />
+              ))
+            ) : (
+              <div className="col-span-full text-center text-neutral-500 py-10">No amenities available.</div>
+            )}
           </div>
         </div>
       </main>
