@@ -10,7 +10,6 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutUsPage() {
   const { aboutData } = useAboutPageData();
-  console.log(aboutData);
    const safeAbout = aboutData ?? null;
    
   const stats = safeAbout
