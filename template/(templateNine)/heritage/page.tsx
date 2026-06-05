@@ -1,19 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import LeaderShipTeam from "./component/Leadershiip_Team";
 import CoreValuesSection from "./component/Core_Values";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 
-const defaultStory =
-  "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.";
-
-const defaultStoryTwo =
-  "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
-
 const Heritage = () => {
-    const { aboutData } = useAboutPageData();
+  const { aboutData } = useAboutPageData();
 
   const aboutStats = [
     {
@@ -42,6 +35,7 @@ const Heritage = () => {
         <Image
           src={aboutData?.banner_img || "/public/hotel-image.jpg"}
           alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
+          unoptimized
           fill
           priority
           className="object-cover object-center"
@@ -69,6 +63,7 @@ const Heritage = () => {
               src={aboutData?.section_img || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}
               alt={aboutData?.banner_title || "Hotel Darbar — Our Story"}
               fill
+              unoptimized
               priority
               className="object-cover object-center"
               sizes="50vw"
@@ -92,12 +87,12 @@ const Heritage = () => {
 
             {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-              <Image src="/line(2).png" alt="line" width={280} height={24} />
+              <Image src="/line(2).png" alt="line" unoptimized width={280} height={24} />
             </div>
 
             <div className="space-y-6 mt-4 text-[15px] leading-[1.9]  text-neutral-600 text-center lg:text-left">
               <p style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                {aboutData?.title2 || defaultStoryTwo}
+                {aboutData?.title2}
               </p>
             </div>
 
