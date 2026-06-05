@@ -26,6 +26,7 @@ import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.
 import { AddNewRoomModal } from "@/components/client/rooms/contents/modals/add-new-room";
 import type { RoomApiItem } from "@/types/client/website-builder/room-payload.types";
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 type RoomManagerProps = {
   showAddButton?: boolean;
@@ -67,7 +68,14 @@ const getImageUrl = (value: string | File | null | undefined) => {
     return null;
   }
 
-  return value;
+  if (value.startsWith("http")) {
+    return value;
+  }
+
+  const baseUrl = BACKEND_URL.replace(/\/$/, "");
+  const imagePath = value.startsWith("/") ? value : `/${value}`;
+
+  return `${baseUrl}${imagePath}`;
 };
 
 function RoomFormDialog({
