@@ -1,4 +1,6 @@
+
 import { createContactMessage, getContactInfo } from "@/services/public/contact.api";
+import { ContactMessage, CreateContactMessage } from "@/schema/public/contact";
 import {
   createAsyncThunk,
   createSlice,
@@ -34,23 +36,6 @@ type ContactInfoResponse = {
   status: string;
   message: string;
   data: ContactInfo;
-};
-
-// Contact Message
-type ContactMessage = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  email: string;
-  message: string;
-};
-
-// Create Contact Message
-type CreateContactMessage = {
-  name: string;
-  email: string;
-  message: string;
 };
 
 type contactState = {
