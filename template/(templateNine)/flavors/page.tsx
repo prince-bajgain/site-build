@@ -2,29 +2,35 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
+import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 
 const Flavors = () => {
-    const { data: categories = [], isLoading: categoriesLoading } =
-        useMenuCategories();
-
-    const { data: menuItemsData, isLoading: itemsLoading } =
-        useMenuItems();
+    const {
+        restaurantMenuData,
+        resturantMenuCategoryList,
+    } = useCommonMenuAndRestaurantPageData();
 
     const [active, setActive] = useState("All");
 
-    const isLoading = categoriesLoading || itemsLoading;
+    const isLoading =
+        restaurantMenuData.menuStatus === "loading" ||
+        restaurantMenuData.categoryStatus === "loading";
 
-    const menuItems = menuItemsData?.results ?? [];
+    const menuItems = restaurantMenuData.menu_items ?? [];
+    const categories = resturantMenuCategoryList ?? [];
 
     const filteredItems = useMemo(() => {
-        if (active === "All") return menuItems;
+        if (active === "All") {
+            return menuItems;
+        }
 
         const selectedCategory = categories.find(
             (cat) => cat.name === active
         );
 
-        if (!selectedCategory) return [];
+        if (!selectedCategory) {
+            return [];
+        }
 
         return menuItems.filter(
             (item) => item.category === selectedCategory.id
@@ -46,6 +52,7 @@ const Flavors = () => {
                 <Image
                     src="/public/hotel-image.jpg"
                     alt="Restaurant & Menu - Hotel Darbar"
+                    unoptimized
                     fill
                     priority
                     className="object-cover object-center"
@@ -77,11 +84,10 @@ const Flavors = () => {
                     >
                         <button
                             onClick={() => setActive("All")}
-                            className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${
-                                active === "All"
-                                    ? "text-light-4 font-medium"
-                                    : "text-neutral-8 hover:text-light-4"
-                            }`}
+                            className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === "All"
+                                ? "text-light-4 font-medium"
+                                : "text-neutral-8 hover:text-light-4"
+                                }`}
                         >
                             All
                         </button>
@@ -90,11 +96,10 @@ const Flavors = () => {
                             <button
                                 key={category.id}
                                 onClick={() => setActive(category.name)}
-                                className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${
-                                    active === category.name
-                                        ? "text-light-4 font-medium"
-                                        : "text-neutral-8 hover:text-light-4"
-                                }`}
+                                className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === category.name
+                                    ? "text-light-4 font-medium"
+                                    : "text-neutral-8 hover:text-light-4"
+                                    }`}
                             >
                                 {category.name}
                             </button>
@@ -105,6 +110,7 @@ const Flavors = () => {
                         <Image
                             src="/line.png"
                             alt="line"
+                            unoptimized
                             width={1200}
                             height={18}
                         />

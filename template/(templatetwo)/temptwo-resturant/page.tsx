@@ -45,11 +45,9 @@ export default function Restaurant() {
     resturantMenuCategoryList,
   } = useCommonMenuAndRestaurantPageData();
 
-  // ✅ SAFE DATA
   const menuItems = restaurantMenuData.menu_items ?? [];
   const categoryList = resturantMenuCategoryList ?? [];
 
-  // ✅ FIXED CATEGORIES (ALL + API)
   const categories = [
     "ALL",
     ...Array.from(
@@ -61,16 +59,14 @@ export default function Restaurant() {
     ),
   ];
 
-  // ✅ FIXED FILTER (case + space safe)
   const filtered =
     active === "ALL"
       ? menuItems
       : menuItems.filter(
-          (item) =>
-            item.type?.toUpperCase().trim() === active
-        );
+        (item) =>
+          item.type?.toUpperCase().trim() === active
+      );
 
-  // split layout (UNCHANGED UI LOGIC)
   const half = Math.ceil(filtered.length / 2);
   const leftCol = filtered.slice(0, half);
   const rightCol = filtered.slice(half);
@@ -111,11 +107,10 @@ export default function Restaurant() {
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${
-                  active === cat
+                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
                     ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
                     : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
-                }`}
+                  }`}
               >
                 {cat}
               </button>
