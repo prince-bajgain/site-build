@@ -8,9 +8,6 @@ import PublicWebsiteAboutDataLoader from "@/components/common/public/PublicWebsi
 
 export default async function AboutUsPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
-  const aboutDomain =
-    currentOrganization.domain ?? currentOrganization.frontendDomain ?? undefined;
-
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
