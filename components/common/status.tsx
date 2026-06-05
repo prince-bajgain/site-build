@@ -50,6 +50,11 @@ const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
 		icon: SquareX,
 		className: "border-danger-3 bg-danger-1 text-danger-8",
 	},
+	completed: {
+		label: "Checked Out",
+		icon: Check,
+		className: "border-success-3 bg-success-1 text-success-9",
+	},
 }
 
 export function AppStatusBadge({ label, className, icon: Icon, rounded = "sm" }: AppStatusBadgeProps) {
