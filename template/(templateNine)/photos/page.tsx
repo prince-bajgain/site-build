@@ -2,118 +2,64 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useAppSelector } from "@/store/hooks";
-import {
-  selectGalleries,
-  selectCategories,
-  selectGalleryStatus,
-} from "@/store/features/template/gallery-slice";
-
-const defaultCategories = ["All", "Rooms", "Restaurant & Bar", "Facilities"];
-
-const defaultImages = [
-  {
-    id: 1,
-    src: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-    category: "Rooms",
-    alt: "Luxury Room",
-  },
-  {
-    id: 2,
-    src: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
-    category: "Rooms",
-    alt: "Deluxe Room",
-  },
-  {
-    id: 3,
-    src: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80",
-    category: "Rooms",
-    alt: "Suite",
-  },
-  {
-    id: 4,
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
-    category: "Restaurant & Bar",
-    alt: "Fine Dining",
-  },
-  {
-    id: 5,
-    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
-    category: "Restaurant & Bar",
-    alt: "Restaurant Interior",
-  },
-  {
-    id: 6,
-    src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
-    category: "Facilities",
-    alt: "Spa",
-  },
-  {
-    id: 7,
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-    category: "Facilities",
-    alt: "Pool",
-  },
-  {
-    id: 8,
-    src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
-    category: "Facilities",
-    alt: "Gym",
-  },
-  {
-    id: 9,
-    src: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80",
-    category: "Rooms",
-    alt: "Hotel Lobby",
-  },
-];
+import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 
 const Photos = () => {
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState("ALL");
 
-  const galleries = useAppSelector(selectGalleries) || [];
-  const categoriesList = useAppSelector(selectCategories) || [];
-  const status = useAppSelector(selectGalleryStatus);
+  const {
+    galleryList,
+    galleryCategoriesList,
+    galleryStatus,
+  } = useCommonGalleryPageData();
 
-  // Map galleries to category names based on category IDs
-  const categoryMap: { [key: number]: string } = {};
-  categoriesList.forEach((cat: any) => {
-    categoryMap[cat.id] = cat.name;
+  const galleries = galleryList ?? [];
+  const categoriesList = galleryCategoriesList ?? [];
+  const status = galleryStatus;
+
+  const categoryMap: Record<number, string> = {};
+
+  categoriesList.forEach((cat) => {
+    categoryMap[cat.id] = cat.name?.trim().toUpperCase();
   });
 
-  // Decide categories to display
-  const displayCategories =
-    categoriesList.length > 0
-      ? ["All", ...categoriesList.map((cat: any) => cat.name)]
-      : defaultCategories;
+  const displayCategories = [
+    "ALL",
+    ...Array.from(
+      new Set(
+        categoriesList
+          .map((cat) => cat.name?.trim().toUpperCase())
+          .filter(Boolean)
+      )
+    ),
+  ];
 
-  // Transform dynamic galleries or use defaultImages as fallback
-  const displayImages =
-    galleries.length > 0
-      ? galleries.map((gallery: any) => ({
-          id: gallery.id,
-          src: gallery.image,
-          category: categoryMap[gallery.category] || "Facilities",
-          alt: gallery.name,
-        }))
-      : defaultImages;
+  const displayImages = galleries.map((gallery) => ({
+    id: gallery.id,
+    src: gallery.image,
+    category:
+      categoryMap[gallery.category]?.trim().toUpperCase() ??
+      "UNCATEGORIZED",
+    alt: gallery.name,
+  }));
 
-  // Filter images by active category
   const filtered =
-    active === "All"
+    active === "ALL"
       ? displayImages
       : displayImages.filter(
-          (img) => img.category.toLowerCase() === active.toLowerCase()
+          (img) =>
+            img.category.trim().toUpperCase() ===
+            active.trim().toUpperCase()
         );
 
   return (
     <div>
       {/* ─── Hero Section ─── */}
-      <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
-        {/* Background Image */}
+      <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
           src="/public/hotel-image.jpg"
           alt="About Us - Hotel Darbar"
+          unoptimized
           fill
           priority
           className="object-cover object-center"
@@ -154,9 +100,15 @@ const Photos = () => {
           ))}
         </div>
 
-        {/* Decorative red SVG underline */}
+        {/* Decorative underline */}
         <div className="mt-3 w-full overflow-hidden flex items-center justify-center">
-          <Image src="/line.png" alt="line" width={1200} height={18} />
+          <Image
+            src="/line.png"
+            alt="line"
+            unoptimized
+            width={1200}
+            height={18}
+          />
         </div>
       </div>
 
@@ -164,7 +116,15 @@ const Photos = () => {
       <main className="bg-neutral-1 min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {status === "loading" && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
-            <p className="text-neutral-8 text-lg">Loading gallery...</p>
+            <p className="text-neutral-8 text-lg">
+              Loading gallery...
+            </p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="flex items-center justify-center py-20">
+            <p className="text-neutral-8 text-lg">
+              No gallery images found.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -176,8 +136,9 @@ const Photos = () => {
               >
                 <Image
                   src={img.src}
-                  alt={img.alt}
+                  alt={img.alt || "Gallery Image"}
                   fill
+                  unoptimized
                   className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
                 />
 
