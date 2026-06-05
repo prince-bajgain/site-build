@@ -8,12 +8,9 @@ import LeaderShipTeam from "./component/LeaderShip_Team";
 import CoreValues from "./component/CoreValues";
 import { useHomePageData } from "@/hooks/public/home";
 
-type AboutContentProps = {
-  domain?: string;
-};
 
-const AboutContent = ({ domain }: AboutContentProps) => {
-  const { aboutUs } = useTemplateAbout(domain);
+const AboutContent = () => {
+  const { aboutUs } = useTemplateAbout();
   const {data} = useHomePageData();
   const bgImage = data?.data?.header_and_hero?.background_image;
   console.log(bgImage, "bg image");

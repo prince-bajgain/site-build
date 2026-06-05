@@ -4,6 +4,7 @@ import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/temptwo-facilitie
 import TemplateOneFacilitiesPage from "@/template/(templateone)/tempone-facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteFacilitiesDataLoader from "@/components/common/public/PublicWebsiteFacilitiesDataLoader";
 
 export default async function FacilitiesRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,31 +12,56 @@ export default async function FacilitiesRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <FacilitiesPage />;
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <FacilitiesPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineFacilitiesPaage />;
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TemplateNineFacilitiesPaage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourFacilitiesPage />;
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TemplateFourFacilitiesPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoFaciltiesPage />;
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TemplateTwoFaciltiesPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneFacilitiesPage />;
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TemplateOneFacilitiesPage />
+      </>
+    );
   }
 
 

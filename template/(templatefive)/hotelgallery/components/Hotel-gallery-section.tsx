@@ -2,6 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useAppSelector } from "@/store/hooks";
+import {
+  selectGalleries,
+  selectCategories,
+  selectGalleryStatus,
+} from "@/store/features/template/gallery-slice";
 
 type GalleryImage = {
   src: string;
@@ -104,13 +110,49 @@ const filters = [
 
 type FilterValue = "all" | GalleryImage["category"];
 
+// Category name to type mapping
+const categoryNameToType: { [key: string]: "rooms" | "restaurant" | "facilities" } = {
+  "Rooms": "rooms",
+  "rooms": "rooms",
+  "Restaurant & Bar": "restaurant",
+  "restaurant": "restaurant",
+  "Facilities": "facilities",
+  "facilities": "facilities",
+};
+
 export default function GallerySection({
   images = defaultImages,
 }: GallerySectionProps) {
   const [active, setActive] = useState<FilterValue>("all");
   const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
 
-  const filtered = images.filter(
+  const galleries = useAppSelector(selectGalleries) || [];
+  const categories = useAppSelector(selectCategories) || [];
+  const status = useAppSelector(selectGalleryStatus);
+
+  // Map galleries to category names based on category IDs
+  const categoryMap: { [key: number]: string } = {};
+  categories.forEach((cat: any) => {
+    categoryMap[cat.id] = cat.name;
+  });
+
+  // Transform gallery data to match GalleryImage format, or use defaultImages
+  const transformedImages: GalleryImage[] = galleries.length > 0
+    ? galleries.map((gallery: any, index: number) => {
+        const categoryName = categoryMap[gallery.category] || "Facilities";
+        const categoryType = categoryNameToType[categoryName] || "facilities";
+        const aspectRatios: ("tall" | "wide" | "square")[] = ["wide", "tall", "square"];
+
+        return {
+          src: gallery.image,
+          alt: gallery.name,
+          category: categoryType,
+          aspectRatio: aspectRatios[index % 3],
+        };
+      })
+    : defaultImages;
+
+  const filtered = transformedImages.filter(
     (img) => active === "all" || img.category === active,
   );
 
@@ -143,38 +185,46 @@ export default function GallerySection({
         ))}
       </div>
 
-      <div
-        className="px-3 pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2 lg:px-8"
-        style={{ columns: "3 180px" }}
-      >
-        {filtered.map((img, i) => (
+      {status === "loading" && galleries.length === 0 ? (
+        <div className="flex items-center justify-center py-20">
+          <p className="text-[#888] text-lg">Loading gallery...</p>
+        </div>
+      ) : (
+        <>
           <div
-            key={i}
-            className="group relative cursor-zoom-in overflow-hidden break-inside-avoid"
-            onClick={() => openLightbox(img)}
+            className="px-3 pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2 lg:px-8"
+            style={{ columns: "3 180px" }}
           >
-            <div
-              className={`relative w-full ${aspectMap[img.aspectRatio ?? "square"]}`}
-            >
-              <Image
-                src={img.src}
-                fill
-                alt={img.alt}
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/20" />
-            </div>
+            {filtered.map((img, i) => (
+              <div
+                key={i}
+                className="group relative cursor-zoom-in overflow-hidden break-inside-avoid"
+                onClick={() => openLightbox(img)}
+              >
+                <div
+                  className={`relative w-full ${aspectMap[img.aspectRatio ?? "square"]}`}
+                >
+                  <Image
+                    src={img.src}
+                    fill
+                    alt={img.alt}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/20" />
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {filtered.length === 0 && (
-        <p
-          className="py-20 text-center text-xl font-light italic text-[#aaa]"
-          style={{ fontFamily: "var(--font-cormorant)" }}
-        >
-          No images in this category.
-        </p>
+          {filtered.length === 0 && (
+            <p
+              className="py-20 text-center text-xl font-light italic text-[#aaa]"
+              style={{ fontFamily: "var(--font-cormorant)" }}
+            >
+              No images in this category.
+            </p>
+          )}
+        </>
       )}
 
       {lightbox && (
@@ -202,7 +252,7 @@ export default function GallerySection({
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={lightbox.src.replace("w=600", "w=1400")}
+              src={lightbox.src.includes("unsplash.com") ? lightbox.src.replace("w=600", "w=1400") : lightbox.src}
               alt={lightbox.alt}
               width={1400}
               height={900}

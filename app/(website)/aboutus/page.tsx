@@ -4,40 +4,63 @@ import TemplateOneAboutPage from "@/template/(templateone)/tempone-about/page";
 import TemplateTwoAboutPage from "../../../template/(templatetwo)/temptwo-about/page";
 import TemplateNineAboutPage from "../../../template/(templateNine)/heritage/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteAboutDataLoader from "@/components/common/public/PublicWebsiteAboutDataLoader";
 
 export default async function AboutUsPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
-  const aboutDomain =
-    currentOrganization.domain ?? currentOrganization.frontendDomain ?? undefined;
-
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <AboutUsPage domain={aboutDomain} />;
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <AboutUsPage  />
+      </>
+    );
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-9" 
+    currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineAboutPage domain={aboutDomain} />;
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <TemplateNineAboutPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourAboutPage domain={aboutDomain} />;
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <TemplateFourAboutPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoAboutPage domain={aboutDomain} />;
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <TemplateTwoAboutPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneAboutPage domain={aboutDomain} />;
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <TemplateOneAboutPage  />
+      </>
+    );
   }
 
   return (

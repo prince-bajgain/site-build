@@ -12,13 +12,6 @@ export default function DomainPage() {
 
       {/* Card */}
       <div className="w-full bg-neutral-1 rounded-sm border border-gray-200 overflow-hidden">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <span className="text-[16px] text-neutral-11">
-            Domain
-          </span>
-        </div>
 
         {/* Table wrapper */}
         <div className="w-full overflow-x-auto">

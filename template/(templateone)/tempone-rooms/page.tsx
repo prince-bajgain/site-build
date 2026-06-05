@@ -12,24 +12,35 @@ const categories = ["ALL", "SINGLE", "SUITE"];
 const RoomsAndSuites = () => {
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    const { data: rooms, isLoading, error } = useRooms();
-
+    const { data: rooms, isLoading } = useRooms();
 
     const mappedRooms =
-        rooms?.map((room) => ({
-            id: room.id,
-            name: `Room ${room.room_number}`,
-            price: Number(room.price_per_night),
-            guests: room.max_occupancy || 0,
-            type: room.room_type || "Standard",
-            category: room.room_type?.toUpperCase() || "SINGLE",
-            image: room.images?.[0]?.image
-        })) || [];
+        (rooms?.data as any)?.map((room: any) => {
+            const image =
+                room.images?.[0]?.image ||
+                room.main_image ||
+                "/placeholder.jpg"; // fallback prevents crash
+
+            return {
+                id: room.id,
+                name: `Room ${room.room_number}`,
+                price: Number(room.price),
+                guests: room.capacity || 0,
+
+                // room_type is OBJECT → use name safely
+                type: room.room_type?.name || "Standard",
+
+                // normalize category safely
+                category: room.room_type?.name?.toUpperCase() || "SINGLE",
+
+                image,
+            };
+        }) || [];
 
     const filteredRooms =
         activeCategory === "ALL"
             ? mappedRooms
-            : mappedRooms.filter((room) => room.category === activeCategory);
+            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
 
     if (isLoading) {
         return (
@@ -45,41 +56,17 @@ const RoomsAndSuites = () => {
         );
     }
 
-    // if (error) {
-    //     return (
-    //         <div className="flex flex-col items-center justify-center py-20 space-y-4">
-    //             {/* Error Icon */}
-    //             <div className="w-12 h-12 flex items-center justify-center bg-red-100 text-red-500 rounded-full text-xl font-bold">
-    //                 !
-    //             </div>
-
-    //             {/* Error Text */}
-    //             <p className="text-red-500 text-lg font-semibold">
-    //                 {(error as Error).message || "Something went wrong"}
-    //             </p>
-
-    //             {/* Retry Button */}
-    //             <button
-    //                 onClick={() => window.location.reload()}
-    //                 className="px-5 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition"
-    //             >
-    //                 Retry
-    //             </button>
-    //         </div>
-    //     );
-    // }
-
     return (
         <div>
-            {/* Hero Banner */}
             <PageBanner
-                image="/public/about-banner.png"
+                image="/about-banner.png"
                 title="Rooms & Suites"
                 name=""
             />
 
             <section className="bg-background py-14 min-h-screen">
                 <Container>
+
                     {/* Filter Tabs */}
                     <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
                         {categories.map((cat) => (
@@ -115,7 +102,6 @@ const RoomsAndSuites = () => {
                                 We couldn’t find any rooms in this category. Try selecting a different type or check back later.
                             </p>
 
-                            {/* Action */}
                             <button
                                 onClick={() => setActiveCategory("ALL")}
                                 className="mt-2 px-5 py-2 bg-primary text-background text-sm rounded-md hover:bg-primary transition"
@@ -124,9 +110,8 @@ const RoomsAndSuites = () => {
                             </button>
                         </div>
                     ) : (
-                        // Rooms Grid
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredRooms.map((room) => (
+                            {filteredRooms.map((room: any) => (
                                 <div key={room.id} className="bg-background shadow-sm">
                                     {/* Image */}
                                     <div className="relative w-full aspect-4/3">
@@ -147,7 +132,9 @@ const RoomsAndSuites = () => {
                                     {/* Info */}
                                     <div className="flex justify-between px-4 py-3">
                                         <div>
-                                            <h5 className="text-lg font-bold">{room.name}</h5>
+                                            <h5 className="text-lg font-bold">
+                                                {room.name}
+                                            </h5>
                                             <p className="text-xs mt-1">
                                                 {room.guests} Guest · {room.type}
                                             </p>
@@ -164,6 +151,7 @@ const RoomsAndSuites = () => {
                             ))}
                         </div>
                     )}
+
                 </Container>
             </section>
         </div>

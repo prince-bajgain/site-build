@@ -12,6 +12,8 @@ export const getMenuCategories = async () => {
 //Menu Items
 export const getMenuItems = async () => {
   const res = await apiClient.get("/api/v1/public/menu-items/");
+  // console.log("getMenuItems",res.data);
+  
 
   return MenuItemsResponseSchema.parse(res.data);
 };

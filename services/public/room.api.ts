@@ -1,16 +1,27 @@
+import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomsResponseSchema } from "@/schema/public/room";
+import apiClient from "../axios-api-client";
 
-import publicApiClient from "@/services/public/public-api-client";
-import { RoomsSchema } from "../../schema/public/room";
-
-// get all rooms
+//Get All Room
 export const getRooms = async () => {
-  const res = await publicApiClient.get("/v1/public/rooms/");
+  const res = await apiClient.get("/api/v1/public/rooms/");
 
-  return RoomsSchema.parse(res.data);
+  return RoomsResponseSchema.parse(res.data);
 };
 
-// get room by id
-export const getRoomById = async (id: string) => {
-  const rooms = await getRooms();
-  return rooms.find((room) => room.id.toString() === id);
+//Get Single Room By Slug
+export const getRoomBySlug = async (slug: string) => {
+  const res = await apiClient.get(
+    `/api/v1/public/rooms/${slug}/`
+  );
+
+  return RoomDetailResponseSchema.parse(res.data);
+};
+
+//Get All Room Facility Category
+export const getRoomFacilityCategories = async () => {
+  const res = await apiClient.get(
+    "/api/v1/public/room-facilities-categories/"
+  );
+
+  return RoomFacilityCategoryResponseSchema.parse(res.data);
 };
