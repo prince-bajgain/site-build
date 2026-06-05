@@ -1,54 +1,64 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { fetchContactInfo, addContactMessage, selectContactInfo, selectStatus } from "@/store/features/template/contact-slice";
 import { toast } from "sonner";
+import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 
 export default function ContactPage() {
-    const dispatch = useAppDispatch();
-    const contactInfo = useAppSelector(selectContactInfo);
-    const status = useAppSelector(selectStatus);
 
-    const [form, setForm] = useState({
-        firstName: "",
-        lastName: "",
+    const [formData, setFormData] = useState({
+        fullName: "",
+         lastName: "",
         email: "",
         message: "",
     });
 
-    useEffect(() => {
-        dispatch(fetchContactInfo());
-    }, [dispatch]);
+    // Get contact info
+    const { data: contactInfoData, isLoading } = useGetContactInfo();
+    const contact = contactInfoData?.data;
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    // Create contact message
+    const contactMutation = useCreateContactMessage();
 
-        if (!form.firstName || !form.lastName || !form.email || !form.message) {
-            toast.error("Please fill in all fields");
-            return;
-        }
-
-        try {
-            await dispatch(addContactMessage({
-                name: `${form.firstName} ${form.lastName}`,
-                email: form.email,
-                message: form.message,
-            })).unwrap();
-
-            toast.success("Your message has been sent successfully!");
-            setForm({
-                firstName: "",
-                lastName: "",
-                email: "",
-                message: "",
-            });
-        } catch (err: any) {
-            toast.error(err || "Failed to send message. Please try again.");
-        }
+      const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
+
+    const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        await contactMutation.mutateAsync({
+            name: formData.fullName,
+            email: formData.email,
+            message: formData.message,
+        });
+        setFormData({
+            fullName: "",
+            lastName: "",
+            email: "",
+            message: "",
+        });
+    };
+//     const contactInfo = [
+//     {
+//       icon: <MapPin size={18} className="text-neutral-11" />,
+//       label: "Address",
+//       value: contact?.address1 || "450 Lexicon Avenue, Financial District, New York, NY 10004",
+//     },
+//     {
+//       icon: <Phone size={18} className="text-neutral-11" />,
+//       label: "Phone Number",
+//       value: contact?.phone_number1 || "+1 (212) 888-ARCH",
+//     },
+//     {
+//       icon: <Mail size={18} className="text-neutral-11" />,
+//       label: "Email Address",
+//       value: contact?.email1 || "[EMAIL_ADDRESS]",
+//     },
+//   ];
 
     return (
         <div>
@@ -61,6 +71,7 @@ export default function ContactPage() {
                     alt="Contact Us — Easy Stay Hotel"
                     fill
                     priority
+                    unoptimized
                     className="object-cover object-center"
                 />
 
@@ -101,7 +112,7 @@ export default function ContactPage() {
                             Send a Message
                         </h2>
 
-                        <form onSubmit={handleSubmit} className="space-y-6">
+                        <form  className="space-y-6">
 
                             {/* First + Last Name */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -113,11 +124,10 @@ export default function ContactPage() {
                                         First name
                                     </label>
                                     <input
-                                        id="firstName"
-                                        type="text"
-                                        placeholder="First name"
-                                        value={form.firstName}
-                                        onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+                                         type="text"
+                                                name="fullName"
+                                                value={formData.fullName}
+                                                onChange={handleChange}
                                         className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
                                     />
                                 </div>
@@ -130,11 +140,10 @@ export default function ContactPage() {
                                         Last name
                                     </label>
                                     <input
-                                        id="lastName"
-                                        type="text"
-                                        placeholder="Last name"
-                                        value={form.lastName}
-                                        onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                                       type="text"
+                                        name="lastName"
+                                        value={formData.lastName}
+                                        onChange={handleChange}
                                         className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
                                     />
                                 </div>
@@ -149,11 +158,10 @@ export default function ContactPage() {
                                     Email address
                                 </label>
                                 <input
-                                    id="email"
                                     type="email"
-                                    placeholder="your.email@example.com"
-                                    value={form.email}
-                                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
                                     className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
                                     required
                                 />
@@ -168,10 +176,10 @@ export default function ContactPage() {
                                     Message
                                 </label>
                                 <textarea
-                                    id="message"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
                                     rows={8}
-                                    value={form.message}
-                                    onChange={(e) => setForm({ ...form, message: e.target.value })}
                                     className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 resize-none outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
                                 />
                             </div>
@@ -179,10 +187,10 @@ export default function ContactPage() {
                             {/* Submit */}
                             <button
                                 type="submit"
-                                disabled={status === "loading"}
+                                onClick={handleSubmit}
                                 className="w-full h-12 bg-[#D4680A] hover:bg-[#b85a08] disabled:bg-[#f3a051] text-white rounded-xl text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer"
                             >
-                                {status === "loading" ? "Sending..." : "Send Message"}
+                                Send Message
                             </button>
                         </form>
                     </div>
@@ -197,7 +205,7 @@ export default function ContactPage() {
                                     <MapPin className="w-4 h-4 text-white" />
                                 </div>
                                 <span className="text-sm text-neutral-11">
-                                    {contactInfo?.address1 || "Kathmandu, Nepal"}
+                                    {contact?.address1 || "Kathmandu, Nepal"}
                                 </span>
                             </div>
 
@@ -206,7 +214,7 @@ export default function ContactPage() {
                                     <Phone className="w-4 h-4 text-white" />
                                 </div>
                                 <span className="text-sm text-neutral-11">
-                                    {contactInfo?.phone_number1 || "+977 1 234 5678"}
+                                    {contact?.phone_number1 || "+977 1 234 5678"}
                                 </span>
                             </div>
 
@@ -215,17 +223,17 @@ export default function ContactPage() {
                                     <Mail className="w-4 h-4 text-white" />
                                 </div>
                                 <span className="text-sm text-neutral-11">
-                                    {contactInfo?.email1 || "himalaya@company.com"}
+                                    {contact?.email1 || "himalaya@company.com"}
                                 </span>
                             </div>
                         </div>
 
                         {/* Map */}
                         <div className="bg-white rounded-2xl overflow-hidden min-h-[220px]">
-                            {contactInfo?.imap ? (
+                            {contact?.imap ? (
                                 <iframe
                                     title="Easy Stay Location"
-                                    src={contactInfo.imap}
+                                    src={contact.imap}
                                     width="100%"
                                     height="100%"
                                     style={{ border: 0, minHeight: "220px" }}
