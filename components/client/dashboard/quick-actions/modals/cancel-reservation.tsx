@@ -4,8 +4,8 @@ import { useId, useState, useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
 
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
-import { getRooms } from "@/services/client/website-builder/rooms/room.api"
-
+// import { getRooms } from "@/services/client/website-builder/rooms/room.api"
+import {getConfirmedBookings} from "@/services/client/dashboard/check-out.api"
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
 	CancelReservationForm,
@@ -51,12 +51,12 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 	
 	const { rows, isLoading: isLoadingBookings } = useBookingTable({
 		enabled: open,
-		statuses: ["pending", "booked"],
+		statuses: ["confirmed"],
 	})
 
 	const { isLoading: isLoadingRooms } = useQuery({
 		queryKey: ["client", "dashboard", "rooms"],
-		queryFn: getRooms,
+		queryFn: getConfirmedBookings,
 		enabled: open,
 	})
 
@@ -102,16 +102,12 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 			roomSelectId={roomSelectId}
 			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
-			{selectedRoomDetails ? (
+			{selectedRoomDetails && (
 				<CancelReservationForm 
 					key={selectedBookingId}
 					room={selectedRoomDetails} 
 					onCancel={() => handleModalOpenChange(false)} 
 				/>
-			) : (
-				<div className="rounded-none border border-dashed border-border/60 p-4 text-sm text-muted-foreground">
-					Select a booking to continue.
-				</div>
 			)}
 		</QuickActionModalShell>
 	)
