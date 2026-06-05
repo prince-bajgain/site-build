@@ -6,7 +6,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
-import { getRooms } from "@/services/client/website-builder/rooms/room.api"
+import { getConfirmedBookings } from "@/services/client/dashboard/check-out.api"
+// import {getRooms} from "@/services/client/website-builder/rooms/room.api"
 import { checkOutBooking, updateBooking } from "@/services/client/dashboard/check-out.api"
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
@@ -65,15 +66,17 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 	const queryClient = useQueryClient()
 	const { rows, isLoading: isLoadingBookings } = useBookingTable({
 		enabled: open,
-		statuses: ["checked_in"],
+		statuses: ["confirmed"],
 	})
 
-	const { isLoading: isLoadingRooms } = useQuery({
-		queryKey: ["client", "dashboard", "rooms"],
-		queryFn: getRooms,
+	const {
+		data: confirmedBookings = [],
+		isLoading: isLoadingRooms,
+	} = useQuery({
+		queryKey: ["client", "dashboard", "confirmed-bookings"],
+		queryFn: getConfirmedBookings,
 		enabled: open,
 	})
-
 	const isLoading = isLoadingBookings || isLoadingRooms
 
 	useEffect(() => {
@@ -88,26 +91,29 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 		}
 	}, [initialBookingId, open])
 
-	const roomOptions: CheckOutRoomDetails[] = useMemo(
-		() =>
-			rows.map((booking) => ({
-				value: booking.id,
-				label: `Room - ${booking.roomNo}`,
-				guestName: booking.guestName,
-				guestPhone: booking.raw.phone,
-				guestCheckInDate: booking.checkIn,
-				guestCheckOutDate: booking.checkOut,
-				nights: calculateNights(booking.checkIn, booking.checkOut),
-				roomCharges: booking.amount,
-				foodServices: formatCurrency("0"),
-				amountPaid: booking.amount,
-				totalAmount: booking.amount,
-				refundAmount: formatCurrency("0"),
-			})),
-		[rows]
+	const roomOptions = useMemo(
+	() =>
+		confirmedBookings.map((booking: { id: any; room: { room_number: any }; full_name: any; phone: any; check_in: string; check_out: string; total_price: string }) => ({
+		value: String(booking.id),
+		label: `Room - ${booking.room.room_number}`,
+		guestName: booking.full_name,
+		guestPhone: booking.phone,
+		guestCheckInDate: booking.check_in,
+		guestCheckOutDate: booking.check_out,
+		nights: calculateNights(
+			booking.check_in,
+			booking.check_out
+		),
+		roomCharges: formatCurrency(booking.total_price),
+		foodServices: formatCurrency("0"),
+		amountPaid: formatCurrency(booking.total_price),
+		totalAmount: formatCurrency(booking.total_price),
+		refundAmount: formatCurrency("0"),
+		})),
+	[confirmedBookings]
 	)
 
-	const selectedRoomDetails = roomOptions.find((room) => room.value === selectedBookingId)
+	const selectedRoomDetails = roomOptions.find((room: { value: string }) => room.value === selectedBookingId)
 
 	const handleModalOpenChange = (nextOpen: boolean) => {
 		if (!nextOpen) {
@@ -176,7 +182,7 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 			roomSelectId={roomSelectId}
 			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
-			{selectedRoomDetails ? (
+			{selectedRoomDetails && (
 				<div className="space-y-3">
 					{activeTab === "timely" ? (
 						<TimelyCheckOutForm
@@ -199,10 +205,6 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 							}}
 						/>
 					)}
-				</div>
-			) : (
-				<div className="rounded-none border border-dashed border-border/60 p-4 text-sm text-muted-foreground">
-					Select a booking to continue.
 				</div>
 			)}
 		</QuickActionModalShell>

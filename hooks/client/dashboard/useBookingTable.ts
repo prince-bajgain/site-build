@@ -11,7 +11,7 @@ import type {
 
 const toUiStatus = (status: ClientDashboardBooking["status"]): ClientDashboardBookingStatus => {
 	if (status === "pending") return "pending";
-	if (status === "confirmed") return "booked";
+	if (status === "confirmed") return "checked-in";
 	if (status === "checked_in") return "checked-in";
 	if (status === "checked_out") return "checked-out";
 	if (status === "cancelled") return "canceled";
