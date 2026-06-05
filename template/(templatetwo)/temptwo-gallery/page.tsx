@@ -69,12 +69,12 @@ export default function Gallery() {
                     sizes="100vw"
                 />
 
-                <div className="absolute inset-0 bg-black/45" />
+                <div className="absolute inset-0 bg-foreground/45" />
 
                 <div className="absolute inset-0 flex items-center px-8 lg:px-16">
                     <h1
                         style={{ fontFamily: "var(--font-playfair)" }}
-                        className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+                        className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
                     >
                         Gallery
                     </h1>
@@ -90,8 +90,8 @@ export default function Gallery() {
                             onClick={() => setActive(cat)}
                             className={`${inter.className} px-5 py-2 text-sm tracking-[0.15em] uppercase border transition
               ${active === cat
-                                    ? "bg-[#463F37] text-white border-[#463F37]"
-                                    : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
+                                    ? "bg-background text-foreground border-foreground"
+                                    : "bg-transparent text-background border-background hover:bg-background hover:text-foreground"
                                 }`}
                         >
                             {cat}

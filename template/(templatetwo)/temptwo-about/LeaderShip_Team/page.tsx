@@ -26,17 +26,17 @@ const team = [
 
 export default function LeadershipTeamSection() {
     return (
-        <section className="bg-neutral-1 py-16 lg:py-20 ">
+        <section className="bg-background py-16 lg:py-20 ">
             <div className="max-w-7xl mx-auto">
 
                 {/* Header */}
                 <div className="mb-10">
-                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-[#594F46] mb-4 `}>
+                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-foreground mb-4 `}>
                         What We Believe
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight  "
+                        className="text-4xl md:text-5xl font-light text-foreground leading-tight  "
                     >
                         Our Core Values
                     </h2>
@@ -65,11 +65,11 @@ export default function LeadershipTeamSection() {
                             <div>
                                 <h3
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-2xl font-light text-[#463F37] mb-1"
+                                    className="text-2xl font-light text-forground mb-1"
                                 >
                                     {member.name}
                                 </h3>
-                                <p className={` ${inter.className}  text-[11px] font-semibold tracking-[0.18em] uppercase text-[#6F6357]`}>
+                                <p className={` ${inter.className}  text-[11px] font-semibold tracking-[0.18em] uppercase text-foreground`}>
                                     {member.role}
                                 </p>
                             </div>

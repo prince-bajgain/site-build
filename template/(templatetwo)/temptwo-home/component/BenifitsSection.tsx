@@ -37,17 +37,17 @@ const benefits = [
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-[#F5F3F2] py-20 lg:py-24">
+    <section className="bg-background py-20 lg:py-24">
       <div className="max-w-7xl mx-auto ">
 
       {/* Header */}
                  <div className="flex flex-col items-start text-start mb-14">
-                   <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-[#594F46] mb-3 ">
+                   <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3 ">
                      Benifits
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-[#463F37] mb-4 leading-tight"
+                        className="text-4xl md:text-5xl font-light text-foreground mb-4 leading-tight"
                     >
                         What make us diffrent
                     </h2>
@@ -58,15 +58,15 @@ export default function BenefitsSection() {
           {benefits.map((benefit) => (
             <div
               key={benefit.title}
-              className="border border-[#D4CDC6] bg-[#F5F3F2] p-7"
+              className="border border-foreground/10 bg-background p-7"
             >
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-xl md:text-2xl font-medium text-[#463F37] mb-5 leading-snug"
+                className="text-xl md:text-2xl font-medium text-foreground mb-5 leading-snug"
               >
                 {benefit.title}
               </h3>
-              <p className={` ${inter.className} text-[15px] leading-[1.85] text-[#6F6357]`}>
+              <p className={` ${inter.className} text-[15px] leading-[1.85] text-foreground/80`}>
                 {benefit.description}
               </p>
             </div>

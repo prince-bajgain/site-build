@@ -52,8 +52,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-himalyan-1">
-      <div className="border-t border-[#AEA092]">
+    <footer className="bg-foreground">
+      <div className="border-t border-foreground/20">
 
         {/* MAIN FOOTER */}
         <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -71,7 +71,7 @@ const Footer = () => {
               priority
             />
 
-            <p className={`${inter.className} text-himalyan-2 text-sm leading-relaxed`}>
+            <p className={`${inter.className} text-background/50 text-sm leading-relaxed`}>
               {contactInfo?.short_info || "Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler."}
             </p>
 
@@ -83,20 +83,20 @@ const Footer = () => {
                     key={index}
                     href={social.href}
                     target="_blank"
-                    className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-himalyan-4 p-2"
+                    className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-foreground/10 hover:border-himalyan-4 p-2"
                   >
                     {social.icon}
                   </Link>
                 ))
               ) : (
-                <span className="text-xs text-gray-400">No social links</span>
+                <span className="text-xs text-background">No social links</span>
               )}
             </div>
           </div>
 
           {/* EXPLORE */}
           <div className="flex flex-col gap-5">
-            <h5 className={` ${inter.className} text-himalyan-4 text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={` ${inter.className} text-background/80 text-xs font-semibold tracking-widest uppercase`}>
               Explore
             </h5>
 
@@ -105,7 +105,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className={`${inter.className} text-himalyan-2 text-[14px] hover:text-himalyan-3 transition-colors duration-200`}
+                    className={`${inter.className} text-background/80 text-[14px] hover:text-background transition-colors duration-200`}
                   >
                     {link.label}
                   </Link>
@@ -116,22 +116,22 @@ const Footer = () => {
 
           {/* CONTACT */}
           <div className="flex flex-col gap-5">
-            <h5 className={`${inter.className} text-himalyan-4 text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={`${inter.className} text-background/80 text-xs font-semibold tracking-widest uppercase`}>
               Contact
             </h5>
 
             <ul className="flex flex-col gap-4">
               {contactDetails.length > 0 ? (
                 contactDetails.map((item: any, index) => (
-                  <li key={index} className="flex text-himalyan-4 items-start gap-3">
+                  <li key={index} className="flex text-background items-start gap-3">
                     {item.icon}
-                    <span className={` ${inter.className} text-himalyan-2 text-[14px] leading-relaxed`}>
+                    <span className={` ${inter.className} text-background/80 text-[14px] leading-relaxed`}>
                       {item.text}
                     </span>
                   </li>
                 ))
               ) : (
-                <span className="text-xs text-gray-400">No contact info</span>
+                <span className="text-xs text-background">No contact info</span>
               )}
             </ul>
           </div>
@@ -139,24 +139,24 @@ const Footer = () => {
         </Container>
       </div>
       {/* BOTTOM BAR */}
-      <div className="border-t border-[#AEA092] ">
+      <div className="border-t border-foreground/20 ">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className={`${inter.className} text-himalyan-2 text-xs tracking-wide`}>
+          <p className={`${inter.className} text-background/80 text-xs tracking-wide`}>
             © {new Date().getFullYear()} {header?.title || "CLASSICO THEME"}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="privacy-policy"
-              className={` ${inter.className} text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200`}
+              className={` ${inter.className} text-background/80 text-xs hover:text-himalyan-3 transition-colors duration-200`}
             >
               PRIVACY POLICY
             </Link>
 
             <Link
               href="terms&conditions"
-              className={` ${inter.className} text-himalyan-2 text-xs hover:text-himalyan-3 transition-colors duration-200`}
+              className={` ${inter.className} text-background/80 text-xs hover:text-himalyan-3 transition-colors duration-200`}
             >
               TERMS & CONDITIONS
             </Link>

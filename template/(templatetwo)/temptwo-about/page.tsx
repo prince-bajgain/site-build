@@ -15,7 +15,7 @@ const stats = [
 
 export default function AboutUsPage({ domain }: { domain?: string }) {
   return (
-    <main className="bg-himalyan-2 min-h-screen">
+    <main className="bg-background min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -27,12 +27,12 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             About Us
           </h1>
@@ -45,26 +45,26 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
 
           <div>
             {/* Label */}
-            <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-[#594F46] mb-3 ">
+            <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-foreground mb-3 ">
               About Us
             </p>
 
             {/* Heading */}
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-7xl font-light text-[#463F37] mb-6 leading-tight "
+              className="text-3xl md:text-7xl font-light text-foreground mb-6 leading-tight "
             >
               Our Story
             </h2>
 
             {/* Body */}
-            <div className="space-y-4 text-[16px] text-[#6F6357] leading-[1.9] mb-10 max-w-7xl ">
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
+            <div className="space-y-4 text-[16px] text-foreground leading-[1.9] mb-10 max-w-7xl ">
+              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
                 Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
                 sophistication since 1892. Our grand architecture, impeccable service, and attention
                 to every detail create an unforgettable experience.
               </p>
-              <p className={` ${inter.className} text-[15px] text-[#6F6357] leading-relaxed max-w-7xl `}>
+              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
                 From our Michelin-starred restaurant to our world-class spa, every moment at The
                 Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
                 and discerning travelers from around the globe.
@@ -86,7 +86,7 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
 
         </div>
 
-        <div className="border mt-10 border-neutral-200 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-neutral-200">
+        <div className="border mt-10 border-background grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-background">
           {stats.map((stat) => (
             <div
               key={stat.label}
@@ -94,11 +94,11 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
             >
               <p
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-4xl md:text-5xl font-light text-[#1A1A2E] mb-3 leading-none"
+                className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-none"
               >
                 {stat.value}
               </p>
-              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-[#6F6357]">
+              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-foreground">
                 {stat.label}
               </p>
             </div>

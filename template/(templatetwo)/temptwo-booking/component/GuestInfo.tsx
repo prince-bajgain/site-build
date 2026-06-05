@@ -107,7 +107,7 @@ export default function GuestInfo({
             <div className="grid grid-cols-2 gap-6 mb-6">
 
                 <div className="flex flex-col gap-1.5">
-                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase`}>
+                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground uppercase`}>
                         First Name
                     </label>
                     <input
@@ -123,7 +123,7 @@ export default function GuestInfo({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase`}>
+                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground uppercase`}>
                         Last Name
                     </label>
                     <input
@@ -143,7 +143,7 @@ export default function GuestInfo({
             <div className="grid grid-cols-2 gap-6 mb-6">
 
                 <div className="flex flex-col gap-1.5">
-                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase `}>
+                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground uppercase `}>
                         Phone Number
                     </label>
 
@@ -151,7 +151,7 @@ export default function GuestInfo({
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-                        className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
+                        className="w-full bg-transparent border-b border-foreground py-2 text-sm outline-none"
                     />
 
                     {touched.phoneNumber && !phoneNumber && (
@@ -164,13 +164,13 @@ export default function GuestInfo({
                 </div>
 
                 <div>
-                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase`}>
+                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground uppercase`}>
                         Special Requests
                     </label>
                     <textarea
                         value={specialRequests}
                         onChange={(e) => setSpecialRequests(e.target.value)}
-                        className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
+                        className="w-full bg-transparent border-b border-foreground py-2 text-sm outline-none"
                     />
                 </div>
             </div>
@@ -180,7 +180,7 @@ export default function GuestInfo({
 
                 <button
                     onClick={onBack}
-                    className={`${inter.className}  text-[#463F37] border border-[#463F37   ] px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
+                    className={`${inter.className}  text-foreground border border-foreground px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
                 >
                     Back
                 </button>
@@ -188,7 +188,7 @@ export default function GuestInfo({
                 <button
                     onClick={handleContinueClick}
                     disabled={isPending}
-                    className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
+                    className={`${inter.className} bg-foreground text-background px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
                 >
                     {isPending ? "Saving..." : "Continue"}
                 </button>
