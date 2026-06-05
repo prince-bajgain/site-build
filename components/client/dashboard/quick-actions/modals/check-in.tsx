@@ -8,7 +8,7 @@ import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
 import { useQuery } from "@tanstack/react-query"
 import { getRoomsbyParams } from "@/services/client/website-builder/rooms/room.api"
 import { getRoomFacilityItems } from "@/services/client/website-builder/rooms/room-facility-item.api"
-import { getBookingTableData } from "@/services/client/dashboard/booking-table.api"
+import { getPendingBookings } from "@/services/client/dashboard/check-in.api"
 import {
   CheckInRoomSummary,
   type CheckInRoomDetails,
@@ -44,9 +44,9 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   })
 
   const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
-    queryKey: ["client", "dashboard", "bookings"],
-    queryFn: getBookingTableData,
-    enabled: open,
+    queryKey: ["client", "dashboard", "pending-bookings"],
+    queryFn: getPendingBookings,
+    enabled: open && activeTab === "reserved",
   })
 
   const isReservedTab = activeTab === "reserved"
@@ -77,11 +77,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   }, [rooms, facilityMap])
 
   const reservedRoomOptions: CheckInRoomDetails[] = useMemo(() => {
-    const reservedBookings = bookings.filter(
-      (b) => b.status === "pending" || b.status === "booked" || b.status === "confirmed"
-    )
-
-    return reservedBookings.map((booking) => {
+    return bookings.map((booking: any) => {
       const room = typeof booking.room === "object" ? booking.room : null
       const roomNumber = room?.room_number ?? String(booking.room)
       const roomName = room?.name ?? "Room"

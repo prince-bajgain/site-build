@@ -20,3 +20,12 @@ export const checkInReservedBooking = async (payload: CheckInPayload, bookingId:
 	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING.BOOKINGS}${bookingId}/confirm-booking/`, payload);
 	return response.data;
 };
+
+export const getPendingBookings = async () => {
+  const response = await apiClient.get(API_ENDPOINTS.BOOKING.BOOKINGS, {
+    params: {
+      status: "pending",
+    },
+  });
+  return response.data.results || response.data;
+};

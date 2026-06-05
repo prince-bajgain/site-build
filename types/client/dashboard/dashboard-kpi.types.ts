@@ -1,4 +1,4 @@
-export type DashboardKpiMetric = {
+	export type DashboardKpiMetric = {
 	value: number | string;
 	trend: string;
 	trend_text: string;
@@ -30,7 +30,7 @@ export type RoomBookingApiData = {
 	check_out: string;
 	guests: number;
 	total_price: string;
-	status: "pending" | "booked" | "checked_in" | "checked_out" | "canceled" | "cancelled" | "completed";
+	status: "pending" | "booked" | "checked_in" | "checked_out" | "canceled" | "cancelled" | "confirmed";
 	is_extended: boolean;
 	booking_type: string;
 	before_extended_check_out: string | null;
