@@ -7,6 +7,7 @@
 @theme inline {
   --color-orange: var(--orange);
   --color-orange-foreground: var(--orange-foreground);
+  --color-primary: var(--primary);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-overlay: var(--overlay);
@@ -199,7 +200,7 @@
   --danger-4: #FECDCA;
   --danger-5: #FDA29B;
   --danger-6: #F97066;
-  --danger-7: #F04438;
+  --danger-7:  #F04438;
   --danger-8: #D92D20;
   --danger-9: #B42318;
   --danger-10: #912018;

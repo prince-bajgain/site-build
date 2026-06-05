@@ -16,21 +16,21 @@ const FacilitySkeleton = () => (
             >
                 {/* Image skeleton */}
                 <div className="w-full md:w-1/3 relative h-64 md:h-72 lg:h-80 overflow-hidden shrink-0 rounded-sm">
-                    <div className="w-full h-full bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                    <div className="w-full h-full bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
                 </div>
 
                 {/* Text skeleton */}
                 <div className="w-full md:w-1/2 flex flex-col gap-4">
                     {/* Title */}
-                    <div className="h-8 w-2/3 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                    <div className="h-8 w-2/3 rounded bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
                     {/* Underline accent */}
-                    <div className="h-0.5 w-14 bg-[#e8dfc8]" />
+                    <div className="h-0.5 w-14 bg-primary/5" />
                     {/* Description lines */}
                     <div className="flex flex-col gap-2 mt-1">
-                        <div className="h-4 w-full rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
-                        <div className="h-4 w-full rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
-                        <div className="h-4 w-5/6 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
-                        <div className="h-4 w-4/6 rounded bg-linear-to-r from-[#e8dfc8] via-[#f5edd8] to-[#e8dfc8] bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-full rounded bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-full rounded bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-5/6 rounded bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
+                        <div className="h-4 w-4/6 rounded bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 bg-size-[400%_100%] animate-shimmer" />
                     </div>
                 </div>
             </div>
@@ -51,7 +51,7 @@ const FacilitiesPage = () => {
             />
 
             {/* Facilities Section */}
-            <section className="bg-[#FDF8EE] py-16">
+            <section className="bg-background py-16">
                 <Container>
                     {isLoading ? (
                         <FacilitySkeleton />
@@ -77,12 +77,12 @@ const FacilitiesPage = () => {
                                     {/* Text */}
                                     <div className="w-full md:w-1/2 flex flex-col gap-4">
                                         <h3
-                                            className="relative text-3xl md:text-4xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-[#C9960C] after:mt-2"
+                                            className="relative text-3xl md:text-4xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2"
                                             style={{ fontFamily: 'var(--font-cormorant)' }}
                                         >
                                             {facility.name}
                                         </h3>
-                                        <p className="text-[16px] font-medium text-[#15395B] leading-relaxed">
+                                        <p className="text-[16px] font-medium text-foreground/80 leading-relaxed">
                                             {facility.description}
                                         </p>
                                     </div>

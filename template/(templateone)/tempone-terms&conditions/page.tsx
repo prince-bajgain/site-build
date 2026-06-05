@@ -1,6 +1,6 @@
 export default function TermsAndConditionsPage() {
   return (
-    <div className="bg-neutral-1 min-h-screen">
+    <div className="bg-background min-h-screen">
       <div className="max-w-7xl mx-auto  py-18 md:py-22">
         <h1
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -45,7 +45,7 @@ export default function TermsAndConditionsPage() {
                 "Remove any copyright or other proprietary notations from the materials",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
+                  <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-foreground/50 shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -153,27 +153,27 @@ export default function TermsAndConditionsPage() {
             <p className="mb-3">
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
-            <div className="space-y-1 text-neutral-700">
+            <div className="space-y-1 text-foreground/70">
               <p>
-                <span className="font-medium text-[#1A1A1A]">Email:</span>{" "}
+                <span className="font-medium text-foreground">Email:</span>{" "}
                 <a
                   href="mailto:hamroyouthit@gmail.com"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-primary transition-colors"
                 >
                   hamroyouthit@gmail.com
                 </a>
               </p>
               <p>
-                <span className="font-medium text-[#1A1A1A]">Phone:</span>{" "}
+                <span className="font-medium text-foreground">Phone:</span>{" "}
                 <a
                   href="tel:+9779746888890"
-                  className="hover:text-[#D4680A] transition-colors"
+                  className="hover:text-primary transition-colors"
                 >
                   +977 9746888890
                 </a>
               </p>
               <p>
-                <span className="font-medium text-[#1A1A1A]">Address:</span> Pargati Chowk,
+                <span className="font-medium text-foreground">Address:</span> Pargati Chowk,
                 Itahari, Nepal
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function TermsAndConditionsPage() {
           
 
           {/* Last updated */}
-          <p className="text-[16px] text-neutral-9 pt-4 border-t border-neutral-200">
+          <p className="text-[16px] text-neutral-9 pt-4 border-t border-foreground/5">
             Last updated: January 2025
           </p>
 

@@ -54,7 +54,7 @@ const Navbar = () => {
             {/* NAVBAR */}
             <nav
                 className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-[#D4CDC6]/95 backdrop-blur-md shadow-md" : "bg-[#D4CDC6]"}`}
+        ${scrolled ? "bg-foreground backdrop-blur-md shadow-md" : "bg-foreground"}`}
             >
                 <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto ">
 
