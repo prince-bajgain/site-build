@@ -87,6 +87,7 @@ const LeaderShipTeam = () => {
                     <Image
                       src={member.image}
                       alt={member.name}
+                      unoptimized
                       fill
                       className="object-cover"
                     />
