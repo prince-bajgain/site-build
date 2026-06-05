@@ -10,27 +10,27 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutUsPage() {
   const { aboutData } = useAboutPageData();
-   const safeAbout = aboutData ?? null;
-   
+  const safeAbout = aboutData ?? null;
+
   const stats = safeAbout
     ? [
-        {
-          label: "Team Members",
-          value: safeAbout.team_member_counts ?? 0,
-        },
-        {
-          label: "Year of Establishment",
-          value: safeAbout.year_of_establishment ?? "-",
-        },
-        {
-          label: "Awards",
-          value: safeAbout.awards_count ?? 0,
-        },
-          {
-          label: "Awards",
-          value: safeAbout.awards_count ?? 0,
-        },
-      ]
+      {
+        label: "Team Members",
+        value: safeAbout.team_member_counts ?? 0,
+      },
+      {
+        label: "Year of Establishment",
+        value: safeAbout.year_of_establishment ?? "-",
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+    ]
     : [];
 
   return (
@@ -39,8 +39,8 @@ export default function AboutUsPage() {
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
-          alt="About Us — Hotel"
+          src={aboutData?.banner_img || "/public/hotel-image.jpg"}
+          alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
           fill
           priority
           className="object-cover object-center"
@@ -91,14 +91,14 @@ export default function AboutUsPage() {
               style={{ height: "420px" }}
             >
               {safeAbout?.section_img ? (
-  <Image
-    src={safeAbout.section_img}
-    alt="Hotel Interior"
-    fill
-    className="object-cover object-center"
-    sizes="(max-width: 1024px) 100vw, 70vw"
-  />
-) : null}
+                <Image
+                  src={safeAbout.section_img}
+                  alt="Hotel Interior"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 70vw"
+                />
+              ) : null}
             </div>
           </div>
         </div>

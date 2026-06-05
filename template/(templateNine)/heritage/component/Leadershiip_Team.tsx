@@ -4,7 +4,7 @@ import Image from "next/image"
 
 
 const LeaderShipTeam = () => {
-    const { data: teams = [], isLoading } = useTeams();
+    const { data: teams = [] } = useTeams();
     return (
         <div>
             {/* Leadership Team Section */}
