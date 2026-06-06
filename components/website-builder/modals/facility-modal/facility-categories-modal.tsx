@@ -81,7 +81,7 @@ export default function FacilityCategoryAddModal({
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogContent className="max-w-md">
+            <DialogContent onOpenAutoFocus={(e) => e.preventDefault()} className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
