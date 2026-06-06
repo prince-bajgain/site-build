@@ -28,16 +28,16 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-[#C9960C] mt-0.5 shrink-0" />,
+      icon: <MapPin size={16} className="text-primary mt-0.5 shrink-0" />,
       text: contactInfo?.address1 ||
         "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
-      icon: <Phone size={16} className="text-[#C9960C] shrink-0" />,
+      icon: <Phone size={16} className="text-primary shrink-0" />,
       text: contactInfo?.phone_number1 ||"+1 (212) 888-ARCH",
     },
     {
-      icon: <Mail size={16} className="text-[#C9960C] shrink-0" />,
+      icon: <Mail size={16} className="text-primary shrink-0" />,
       text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
   ]
@@ -67,7 +67,7 @@ const Footer = () => {
             priority
           />
 
-          <p className=" text-[#FDFDFD] text-sm leading-relaxed">
+          <p className=" text-background text-sm leading-relaxed">
             {contactInfo?.short_info}
             
             {/* A sanctuary for the refined traveler. */}
@@ -81,7 +81,7 @@ const Footer = () => {
                 href={social.href}
                  target="_blank"
                  rel="noopener noreferrer"
-                className="text-[#FDFDFD] hover:text-[#C9960C] transition-colors duration-200 border border-[#FDFDFD]/10 hover:border-[#C9960C] p-2"
+                className="text-background hover:text-primary transition-colors duration-200 border border-foreground/90 hover:border-primary p-2"
               >
                 {social.icon}
               </Link>
@@ -91,7 +91,7 @@ const Footer = () => {
 
         {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
             Explore
           </h5>
 
@@ -100,7 +100,7 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-[#FDFDFD] text-sm hover:text-[#C9960C] transition-colors duration-200"
+                  className="text-background text-sm hover:text-primary transition-colors duration-200"
                 >
                   {link.label}
                 </Link> 
@@ -111,7 +111,7 @@ const Footer = () => {
 
         {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-[#C9960C] text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
             Contact
           </h5>
 
@@ -119,7 +119,7 @@ const Footer = () => {
             {contactDetails.map((item, index) => (
               <li key={index} className="flex items-start gap-3">
                 {item.icon}
-                <span className="text-[#FDFDFD] text-sm leading-relaxed">
+                <span className="text-background text-sm leading-relaxed">
                   {item.text}
                 </span>
               </li>
@@ -130,24 +130,24 @@ const Footer = () => {
       </Container>
 
       {/* BOTTOM BAR */}
-      <div className="border-t border-[#C9960C]/20 font-bold">
+      <div className="border-t border-foreground/80 font-bold">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className="text-[#FDFDFD] text-xs tracking-wide">
+          <p className="text-background text-xs tracking-wide">
             © {new Date().getFullYear()} {header?.title }. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
+              className="text-background text-xs hover:text-primary transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
 
             <Link
-              href="/terms&conditions"
-              className="text-[#FDFDFD] text-xs hover:text-[#C9960C] transition-colors duration-200"
+              href="/terms&condition"
+              className="text-background text-xs hover:text-primary transition-colors duration-200"
             >
               TERMS & CONDITIONS
             </Link>

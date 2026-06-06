@@ -2,12 +2,13 @@
 
 import { useEffect, useId, useMemo, useState } from "react"
 
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
 import { extendBookingStay } from "@/services/client/dashboard/extend-stay.api"
-
+// import { getRooms } from "@/services/client/website-builder/rooms/room.api"
+import {getConfirmedBookings} from "@/services/client/dashboard/check-out.api"
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
   ExtendStayForm,
@@ -23,7 +24,18 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
   const [selectedBookingId, setSelectedBookingId] = useState("")
   const roomSelectId = useId()
   const queryClient = useQueryClient()
-  const { rows, isLoading } = useBookingTable()
+  const { rows, isLoading: isLoadingBookings } = useBookingTable({
+    enabled: open,
+    statuses: ["confirmed"],
+  })
+
+  const { isLoading: isLoadingRooms } = useQuery({
+    queryKey: ["client", "dashboard", "rooms"],
+    queryFn: getConfirmedBookings,
+    enabled: open,
+  })
+
+  const isLoading = isLoadingBookings || isLoadingRooms
 
   useEffect(() => {
     if (!open) {
@@ -96,7 +108,7 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
       roomSelectId={roomSelectId}
       selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
     >
-      {selectedBooking ? (
+      {selectedBooking && (
         <ExtendStayForm
           booking={selectedBooking}
           isSaving={extendStayMutation.isPending}
@@ -105,10 +117,6 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
             await extendStayMutation.mutateAsync(newCheckOutDate)
           }}
         />
-      ) : (
-        <div className="rounded-none border border-dashed border-border/60 p-4 text-sm text-muted-foreground">
-          Select a booking to extend its stay.
-        </div>
       )}
     </QuickActionModalShell>
   )

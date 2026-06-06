@@ -45,8 +45,11 @@ const RoomsAndSuites = () => {
     if (isLoading) {
         return (
             <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                <div className="w-10 h-10 border-4 border-gray-300 border-t-black rounded-full animate-spin"></div>
-                <p className="text-gray-600 text-lg font-medium">
+                {/* Spinner */}
+                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+
+                {/* Text */}
+                <p className="text-foreground/80 text-lg font-medium">
                     Loading rooms...
                 </p>
             </div>
@@ -61,7 +64,7 @@ const RoomsAndSuites = () => {
                 name=""
             />
 
-            <section className="bg-[#FDF8EE] py-14 min-h-screen">
+            <section className="bg-background py-14 min-h-screen">
                 <Container>
 
                     {/* Filter Tabs */}
@@ -70,11 +73,10 @@ const RoomsAndSuites = () => {
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest ${
-                                    activeCategory === cat
-                                        ? "bg-[#8F6B09] text-white"
-                                        : "text-[#15395B] hover:bg-[#8F6B09]/10"
-                                }`}
+                                className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
+                                    ? "bg-primary text-background"
+                                    : "text-foreground/70 hover:bg-foreground/90"
+                                    }`}
                             >
                                 {cat}
                             </button>
@@ -84,31 +86,34 @@ const RoomsAndSuites = () => {
                     {/* Empty State */}
                     {filteredRooms.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-                            <div className="w-14 h-14 flex items-center justify-center bg-[#FDFDFD]/10 text-[#8F6B09] text-2xl">
+
+                            {/* Icon */}
+                            <div className="w-14 h-14 flex items-center justify-center bg-foreground/90 text-primary text-2xl">
                                 🛏️
                             </div>
 
-                            <h3 className="text-xl font-semibold text-[#15395B]">
+                            {/* Title */}
+                            <h3 className="text-xl font-semibold text-foreground/70">
                                 No rooms found
                             </h3>
 
-                            <p className="text-sm text-gray-500 max-w-sm">
-                                We couldn’t find any rooms in this category.
+                            {/* Description */}
+                            <p className="text-sm text-foreground/20 max-w-sm">
+                                We couldn’t find any rooms in this category. Try selecting a different type or check back later.
                             </p>
 
                             <button
                                 onClick={() => setActiveCategory("ALL")}
-                                className="mt-2 px-5 py-2 bg-[#8F6B09] text-white text-sm rounded-md hover:bg-[#7a5c08] transition"
+                                className="mt-2 px-5 py-2 bg-primary text-background text-sm rounded-md hover:bg-primary transition"
                             >
                                 View All Rooms
                             </button>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredRooms.map((room:any) => (
-                                <div key={room.id} className="bg-[#FFFCF5] shadow-sm">
-
-                                    {/* Image FIXED */}
+                            {filteredRooms.map((room: any) => (
+                                <div key={room.id} className="bg-background shadow-sm">
+                                    {/* Image */}
                                     <div className="relative w-full aspect-4/3">
                                         <Image
                                             src={room.image}
@@ -137,7 +142,7 @@ const RoomsAndSuites = () => {
 
                                         <Link
                                             href={`/hotelrooms/${room.id}`}
-                                            className="bg-[#C9960C] text-white text-[10px] px-4 py-2"
+                                            className="bg-primary text-background text-[10px] px-4 py-2"
                                         >
                                             Book Now
                                         </Link>

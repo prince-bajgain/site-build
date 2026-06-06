@@ -3,7 +3,7 @@
 import { CalendarClock, Eye, LogIn, LogOut, SquareX } from "lucide-react"
 
 import TableActionDropdown from "@/components/common/table-action-dropdown"
-import type { BookingRow } from "@/lib/client/dashboard.data"
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
 
 export type RoomBookingAction = "details" | "check-in" | "check-out" | "extend-stay" | "cancel-reservation"
 

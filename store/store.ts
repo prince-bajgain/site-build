@@ -19,9 +19,14 @@ const authPersistConfig = {
   storage,
 };
 
+const orgPersistConfig = {
+  key: "currentOrg",
+  storage,
+}
+
 const rootReducer = combineReducers({
   authentication: persistReducer(authPersistConfig, authentication),
-  currentOrganization,
+  currentOrganization: persistReducer(orgPersistConfig, currentOrganization),
   websiteContent,
   contact,
   gallery,

@@ -53,7 +53,7 @@ const GalleryPage = () => {
       />
 
       {/* Gallery Section */}
-      <section className="bg-[#FDF8EE] py-14">
+      <section className="bg-background py-14">
         <Container>
 
           {/* Filter Tabs */}
@@ -62,9 +62,9 @@ const GalleryPage = () => {
               <button
                 key={cat.slug}
                 onClick={() => setActiveCategory(cat.slug)}
-                className={`px-5 py-2 border border-[#8F6B09]/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
-                  ? "bg-[#C9960C] text-white"
-                  : "bg-transparent text-[#15395B] hover:bg-[#C9960C]/10"
+                className={`px-5 py-2 border border-foreground/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
+                  ? "bg-primary text-background"
+                  : "bg-transparent text-foreground/90 hover:bg-foreground/80"
                   }`}
               >
                 {cat.name}

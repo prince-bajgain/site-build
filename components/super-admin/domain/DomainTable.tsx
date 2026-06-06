@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
@@ -29,6 +29,11 @@ export function DomainTable() {
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedClients = filteredClients.slice(startIndex, endIndex);
+
+  useEffect(()=>{
+    console.log("Paginated Clients",paginatedClients);
+    
+  },[paginatedClients])
 
   return (
     <div className="bg-white border border-gray-200 rounded-sm">

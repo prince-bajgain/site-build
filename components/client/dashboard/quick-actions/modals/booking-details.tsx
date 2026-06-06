@@ -9,7 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog"
-import type { BookingRow } from "@/lib/client/dashboard.data"
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
 
 type BookingDetailsModalProps = {
 	open: boolean

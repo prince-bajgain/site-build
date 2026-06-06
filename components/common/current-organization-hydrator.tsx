@@ -10,6 +10,13 @@ export type CurrentOrganizationPayload = {
   frontendDomain: string | null;
   organizationId: number | null;
   domain: string | null;
+  theme: {
+    primary_color: string,
+    secondary_color: string,
+    accent_color: string,
+    background_color: string,
+    foreground_color: string,
+  } | null,
 };
 
 export default function CurrentOrganizationHydrator({
@@ -29,6 +36,7 @@ export default function CurrentOrganizationHydrator({
         frontendDomain: organization.frontendDomain,
         organizationId: organization.organizationId,
         domain: organization.domain,
+        theme: organization.theme,
       }),
     );
   }, [dispatch, organization]);

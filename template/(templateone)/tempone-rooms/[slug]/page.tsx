@@ -41,8 +41,7 @@ export default async function RoomDetails({ slug }: { slug: string }) {
   };
 
   return (
-    <div className="bg-[#FAF5E7]">
-
+    <div className="bg-primary/10">
       {/* Gallery Section */}
       <section className="py-14">
         <Container>
@@ -70,7 +69,7 @@ export default async function RoomDetails({ slug }: { slug: string }) {
 
                   {idx === 1 && (
                     <div className="absolute bottom-3 right-3">
-                      <span className="bg-white text-[#C9960C] text-xs font-semibold px-4 py-2 hover:bg-[#C9960C] hover:text-white transition">
+                      <span className="bg-background text-primary text-xs font-semibold px-4 py-2 hover:bg-primary hover:text-background transition">
                         SHOW ALL PHOTOS
                       </span>
                     </div>
@@ -119,15 +118,12 @@ export default async function RoomDetails({ slug }: { slug: string }) {
                 </h3>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-4">
-                  {(facilities.length > 0
-                    ? facilities
-                    : ["Mini Bar", "Air Conditioning", "Wi-Fi"]
-                  ).map((facility, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <CheckCircle size={16} className="text-[#8F6B09]" />
-                      <span className="text-sm font-medium text-pr/80">
-                        {facility}
-                      </span>
+                  {(room.facilities || ["Mini Bar", "Air Conditioning", "Safe Box", "Broadband Wi-Fi", "Daily Cleaning", "Room Service"]).map((facility, index) => (
+                    <div key={index} className="flex items-center gap-3 group">
+                      <div className="w-10 h-10 flex items-center justify-center">
+                        <CheckCircle size={16} className="text-primary" />
+                      </div>
+                      <span className="text-sm font-medium text-primary/80">{facility}</span>
                     </div>
                   ))}
                 </div>
@@ -137,26 +133,22 @@ export default async function RoomDetails({ slug }: { slug: string }) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 bg-neutral-1 border border-[#8F6B09]/10 p-8">
-
-                <p className="text-xs font-bold uppercase mb-2">
-                  Total Price
-                </p>
-
-                <span className="text-3xl font-bold text-pr italic"
-                  style={{ fontFamily: "var(--font-cormorant)" }}>
-                  Rs {room.price}/night
-                </span>
+              <div className="sticky top-24 bg-neutral-1 border border-foreground/80 p-8">
+                <div className="mb-8">
+                  <p className="text-xs font-bold tracking-[0.2em] text-primary-12 uppercase mb-2">Total Price</p>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-bold text-primary italic" style={{ fontFamily: "var(--font-cormorant)" }}>Rs {room.price}/night</span>
+                  </div>
+                </div>
 
                 <div className="space-y-4 pt-6">
                   <Link
                     href="/booking"
-                    className="block w-full text-center bg-[#C9960C] text-white py-4 text-xs font-bold uppercase"
+                    className="block w-full text-center bg-primary text-[#FDFDFD] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-primary/80 transition-all duration-300"
                   >
                     Book Now
                   </Link>
-
-                  <button className="w-full font-bold border border-[#C9960C] text-[#C9960C] py-4 text-xs uppercase">
+                  <button className="w-full font-bold border border-primary text-primary py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-background transition-all duration-300">
                     Contact Us
                   </button>
                 </div>

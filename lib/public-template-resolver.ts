@@ -71,6 +71,8 @@ const resolveCurrentOrganization = (
 
   const template = organization?.template ?? {};
 
+  const theme = payload?.theme;
+
   return {
     uniqueIdentifier:
       typeof template?.unique_identifier === "string"
@@ -84,6 +86,7 @@ const resolveCurrentOrganization = (
     organizationId:
       typeof organization?.id === "number" ? organization.id : null,
     domain: domain || null,
+    theme: theme,
   };
 };
 
@@ -137,6 +140,7 @@ export const    getPublicTemplateContext = async () => {
     frontendDomain: null,
     organizationId: null,
     domain: null,
+    theme: null,
   };
 
   let TemplateLayout: TemplateLayoutComponent = TemplateOneLayout;

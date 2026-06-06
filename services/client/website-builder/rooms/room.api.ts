@@ -3,9 +3,46 @@ import API_ENDPOINTS from "@/services/api.config";
 import { appendCompressedImage } from "@/lib/image-upload";
 import { CreateRoomPayload, UpdateRoomPayload, RoomApiItem } from "@/types/client/website-builder/room-payload.types";
 
+type RoomsApiResponse = {
+  results?: RoomApiItem[];
+  data?: RoomApiItem[];
+};
+
+const normalizeRoomsResponse = (raw: any): RoomApiItem[] => {
+  if (Array.isArray(raw)) {
+    return raw as RoomApiItem[];
+  }
+
+  if (raw && typeof raw === "object") {
+    if (Array.isArray(raw.results)) {
+      return raw.results;
+    }
+
+    if (Array.isArray(raw.data)) {
+      return raw.data;
+    }
+
+    if (raw.data && typeof raw.data === "object" && Array.isArray(raw.data.results)) {
+      return raw.data.results;
+    }
+  }
+
+  return [];
+};
+
 export const getRooms = async () => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE);
-  return response.data as RoomApiItem[];
+  return normalizeRoomsResponse(response.data);
+};
+
+export const getRoomsbyParams = async (isBooked?: boolean) => {
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, {
+    params: {
+      is_booked: isBooked,
+    },
+  });
+
+  return normalizeRoomsResponse(response.data);
 };
 
 export const getRoomById = async (id: number | string) => {
@@ -16,13 +53,16 @@ export const getRoomById = async (id: number | string) => {
 export const createRoom = async (payload: CreateRoomPayload) => {
   const formData = new FormData();
   formData.append("name", payload.name);
-  formData.append("room_type", payload.room_type);
+  formData.append("room_type", String(payload.room_type));
   formData.append("price", String(payload.price));
   formData.append("room_number", payload.room_number);
-    formData.append("capacity", payload.capacity);
-    formData.append("floor", payload.floor);
-    await appendCompressedImage(formData, "main_image", payload.main_image);  
-  formData.append("facilities", JSON.stringify(payload.facilities));
+  formData.append("capacity", String(payload.capacity));
+  formData.append("floor", String(payload.floor));
+  await appendCompressedImage(formData, "main_image", payload.main_image);
+
+  payload.facilities.forEach((facility) => {
+    formData.append("facilities[]", String(facility));
+  });
   const response = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
@@ -51,21 +91,23 @@ export const updateRoom = async (
   }
 
     if (payload.capacity!== undefined) {
-    formData.append("capacity", payload.capacity);
+      formData.append("capacity", String(payload.capacity));
   }
 
     if (payload.floor!== undefined) {
-    formData.append("floor", payload.floor);
+      formData.append("floor", String(payload.floor));
   }
 
   if (payload.room_type !== undefined) {
-    formData.append("room_type", payload.room_type);
+      formData.append("room_type", String(payload.room_type));
   }
 
   await appendCompressedImage(formData, "main_image", payload.main_image);
 
     if (payload.facilities !== undefined) {
-    formData.append("facilities", JSON.stringify(payload.facilities));
+      payload.facilities.forEach((facility) => {
+        formData.append("facilities[]", String(facility));
+      });
   }
 
   const response = await apiClient.patch(
