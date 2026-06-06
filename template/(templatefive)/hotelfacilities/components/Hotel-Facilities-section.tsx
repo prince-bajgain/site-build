@@ -41,7 +41,7 @@ export default function HotelFacilitiesSection() {
                     fill
                     unoptimized
                     alt={facility.title}
-                    className="object-cover grayscale transition-all duration-500 hover:grayscale-0"
+                    className="object-cover grayscale cursor-pointer transition-all duration-500 hover:grayscale-0"
                   />
                 </div>
 
