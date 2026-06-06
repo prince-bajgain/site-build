@@ -12,6 +12,14 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog"
 import { Textarea } from "@/components/ui/textarea"
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+import { useRoomFacilityCategories } from "@/hooks/client/website-builder/use-room-facility-categories"
 
 interface FacilityItemAddModalProps {
     open: boolean
@@ -30,6 +38,7 @@ export default function FacilityItemAddModal({
     onAdd,
     onUpdate,
 }: FacilityItemAddModalProps) {
+    const { categories, isLoading: isLoadingCategories } = useRoomFacilityCategories()
     const [formData, setFormData] = useState({
         name: value?.name || "",
         category: value?.category?.toString() || "",
@@ -106,16 +115,22 @@ export default function FacilityItemAddModal({
                         <Label htmlFor="category" className="text-sm font-medium">
                             Category
                         </Label>
-                        <Input
-                            id="category"
-                            name="category"
-                            type="number"
+                        <Select
                             value={formData.category}
-                            onChange={handleInputChange}
-                            disabled={isViewMode || isLoading}
-                            placeholder="Enter category ID"
-                            className="mt-1"
-                        />
+                            onValueChange={(val) => setFormData((prev) => ({ ...prev, category: val }))}
+                            disabled={isViewMode || isLoading || isLoadingCategories}
+                        >
+                            <SelectTrigger id="category" className="mt-1 w-full">
+                                <SelectValue placeholder="Select a category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {categories.map((cat) => (
+                                    <SelectItem key={cat.id} value={cat.id.toString()}>
+                                        {cat.name}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                         {value?.categoryName && (
                             <p className="mt-1 text-xs text-muted-foreground">
                                 Category: {value.categoryName}
