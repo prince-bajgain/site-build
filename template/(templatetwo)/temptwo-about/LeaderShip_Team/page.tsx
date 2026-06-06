@@ -10,7 +10,7 @@ export default function LeadershipTeamSection() {
     const { data: teamsData } = useTeams();
  
     return (
-        <section className="bg-neutral-1 py-16 lg:py-20 ">
+        <section className="bg-neutral-1 py-16 lg:py-20 min-h-125">
             <div className="max-w-7xl mx-auto">
 
                 {/* Header */}
