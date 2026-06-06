@@ -18,7 +18,6 @@ interface FacilityItemTableProps {
 
 export default function FacilityItemTable({
     values,
-    onToggleVisibility,
     onViewDetails,
     onEditDetails,
     onMoveToTrash,
