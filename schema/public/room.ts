@@ -16,7 +16,11 @@ export const RoomSchema = z.object({
 
   is_booked: z.boolean(),
 
-  room_type: z.number(),
+  room_type: z.object({
+    id: z.number(),
+    name: z.string(),
+    slug: z.string(),
+  }).or(z.number()),
   floor: z.number(),
 
   facilities: z.array(z.number()),
@@ -32,12 +36,13 @@ export const RoomsResponseSchema = z.object({
 
   data: z.object({
     count: z.number(),
-    total_pages: z.number(),
-    current_page: z.number(),
-    next_page: z.string().nullable(),
-    previous_page: z.string().nullable(),
-
-    data: z.array(RoomSchema),
+    total_pages: z.number().optional(),
+    current_page: z.number().optional(),
+    next_page: z.string().nullable().optional(),
+    previous_page: z.string().nullable().optional(),
+    next: z.string().nullable().optional(),
+    previous: z.string().nullable().optional(),
+    results: z.array(RoomSchema),
   }),
 });
 
@@ -121,3 +126,38 @@ export const RoomFacilityCategoryResponseSchema = z.object({
 export type RoomFacilityCategory = z.infer<
   typeof RoomFacilityCategorySchema
 >;
+
+//Room Type
+export const RoomTypeResponseSchema = z.object({
+  id: z.number(),
+  created_at: z.string().nullish(),
+  updated_at: z.string().nullish(),
+
+  name: z.string(),
+  slug: z.string(),
+
+  starting_price: z.number(),
+
+  image: z.string().nullable(),
+});
+
+export const RoomTypesListSchema = z.object({
+  id: z.number(),
+  created_at: z.string().nullish(),
+  updated_at: z.string().nullish(),
+  name: z.string(),
+  slug: z.string(),
+  starting_price: z.number(),
+  image: z.string().nullable(),
+});
+
+export const RoomTypesResponseSchema = z.object({
+  status: z.string(),
+  message: z.string(),
+  data: z.object({
+    count: z.number().optional(),
+    results: z.array(RoomTypesListSchema).optional(),
+  }),
+});
+
+export type RoomType = z.infer<typeof RoomTypesListSchema>;

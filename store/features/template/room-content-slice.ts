@@ -1,11 +1,13 @@
 import {
   getRoomFacilityCategories,
   getRooms,
+  getRoomTypes,
 } from "@/services/public/room.api";
 
 import {
   Room,
   RoomFacilityCategory,
+  RoomType,
 } from "@/schema/public/room";
 
 import {
@@ -27,6 +29,10 @@ type RoomContentState = {
   | "succeeded"
   | "failed";
   roomFacilityCategoriesError: string | null;
+
+  roomTypes: RoomType[];
+  roomTypesStatus: "idle" | "loading" | "succeeded" | "failed";
+  roomTypesError: string | null;
 };
 
 
@@ -41,15 +47,27 @@ const initialState: RoomContentState = {
   roomFacilityCategories: [],
   roomFacilityCategoriesStatus: "idle",
   roomFacilityCategoriesError: null,
+
+  roomTypes: [],
+  roomTypesStatus: "idle",
+  roomTypesError: null,
 };
 
 
 
 export const fetchRoomContent = createAsyncThunk(
   "roomContent/fetchRoomContent",
-  async () => {
-    const rooms = await getRooms();
+  async (roomTypeId?: number) => {
+    const rooms = await getRooms(roomTypeId);
     return rooms;
+  }
+);
+
+export const fetchRoomTypes = createAsyncThunk(
+  "roomContent/fetchRoomTypes",
+  async () => {
+    const res = await getRoomTypes();
+    return res;
   }
 );
 
@@ -78,6 +96,11 @@ const roomContentSlice = createSlice({
     ) => {
       state.roomFacilityCategories = action.payload;
       state.roomFacilityCategoriesStatus = "succeeded";
+    },
+
+    setRoomTypes: (state, action: PayloadAction<RoomType[]>) => {
+      state.roomTypes = action.payload;
+      state.roomTypesStatus = "succeeded";
     },
 
     setRoomContentLoading: (state) => {
@@ -125,6 +148,21 @@ const roomContentSlice = createSlice({
         state.roomFacilityCategoriesError =
           action.error.message ?? "Failed to load categories";
       });
+
+    builder
+      .addCase(fetchRoomTypes.pending, (state) => {
+        state.roomTypesStatus = "loading";
+        state.roomTypesError = null;
+      })
+      .addCase(fetchRoomTypes.fulfilled, (state, action) => {
+        state.roomTypes = action.payload;
+        state.roomTypesStatus = "succeeded";
+      })
+      .addCase(fetchRoomTypes.rejected, (state, action) => {
+        state.roomTypesStatus = "failed";
+        state.roomTypesError =
+          action.error.message ?? "Failed to load room types";
+      });
   },
 });
 
@@ -136,8 +174,9 @@ export const {
   setRoomContentLoading,
   setRoomContentError,
   clearRoomContent,
+  setRoomTypes,
 } = roomContentSlice.actions;
 
-export type { RoomContentState };
+export type { RoomContentState , RoomType };
 
 export default roomContentSlice.reducer;

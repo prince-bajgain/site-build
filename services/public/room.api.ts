@@ -1,9 +1,13 @@
-import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomsResponseSchema } from "@/schema/public/room";
+import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomsResponseSchema, RoomTypesResponseSchema } from "@/schema/public/room";
 import apiClient from "../axios-api-client";
 
-//Get All Room
-export const getRooms = async () => {
-  const res = await apiClient.get("/api/v1/public/rooms/");
+//Get All Room with optional filter
+export const getRooms = async (roomTypeId?: number) => {
+  let url = "/api/v1/public/rooms/";
+  if (roomTypeId) {
+    url += `?room_type=${roomTypeId}`;
+  }
+  const res = await apiClient.get(url);
   console.log("roomget->", res.data);
   
   // Return the results array directly from the API response
@@ -26,4 +30,20 @@ export const getRoomFacilityCategories = async () => {
   );
 
   return RoomFacilityCategoryResponseSchema.parse(res.data);
+};
+
+//Get All Room Types
+export const getRoomTypes = async () => {
+  const res = await apiClient.get("/api/v1/public/room-types/");
+  console.log("roomtypeget->", res.data);
+
+  // Handle both array and wrapped response formats
+  if (Array.isArray(res.data)) {
+    return res.data;
+  } else if (res.data.data && Array.isArray(res.data.data)) {
+    return res.data.data;
+  } else if (res.data.data && res.data.data.results) {
+    return res.data.data.results;
+  }
+  return res.data;
 };

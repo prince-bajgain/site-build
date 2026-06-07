@@ -1,16 +1,21 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { useAppDispatch } from "@/store/hooks";
+import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
 import type { Room } from "@/schema/public/room";
+import { useEffect } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 
 function RoomCard({ room }: { room: Room }) {
+  const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+
   return (
     <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
       {/* Image */}
@@ -40,7 +45,7 @@ function RoomCard({ room }: { room: Room }) {
 
         <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-          {room.capacity} Guests <span className="mx-1.5">·</span> {room.name}
+          {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
         </p>
       </div>
 
@@ -55,27 +60,19 @@ function RoomCard({ room }: { room: Room }) {
 }
 
 export default function RoomsSuites() {
-  const [active, setActive] = useState("ALL");
+  const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
+  const dispatch = useAppDispatch();
 
   const {
     roomData = [],
-    categories = [],
+    roomTypes = [],
   } = useCommonRoomPageData();
 
 
-  const filtered = useMemo(() => {
-    if (active === "ALL") return roomData;
-
-    return roomData.filter((room: any) => {
-      const roomCategory =
-        room.category_name ||
-        room.category?.name ||
-        room.room_category_name ||
-        "";
-
-      return roomCategory.toUpperCase() === active;
-    });
-  }, [active, roomData]);
+  useEffect(() => {
+    // Fetch rooms based on selected room type
+    dispatch(fetchRoomContent(activeRoomTypeId || undefined));
+  }, [activeRoomTypeId, dispatch]);
 
   return (
     <div className="bg-himalyan-2 min-h-screen">
@@ -105,34 +102,34 @@ export default function RoomsSuites() {
       <main className="bg-background min-h-screen px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto">
 
-          {/* CATEGORY BUTTONS (FROM BACKEND) */}
+          {/* ROOM TYPE FILTER BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
             <button
-              onClick={() => setActive("ALL")}
-              className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === "ALL"
+              onClick={() => setActiveRoomTypeId(null)}
+              className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeRoomTypeId === null
                 ? "bg-foreground text-background border-foreground/80"
                 : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
                 }`}
             >
               ALL
             </button>
-            {categories.map((cat) => (
+            {roomTypes.map((roomType) => (
               <button
-                key={cat.id}
-                onClick={() => setActive(cat.name)}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat.name
+                key={roomType.id}
+                onClick={() => setActiveRoomTypeId(roomType.id)}
+                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeRoomTypeId === roomType.id
                   ? "bg-foreground text-background border-foreground/80"
                   : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
                   }`}
               >
-                {cat.name}
+                {roomType.name}
               </button>
             ))}
           </div>
 
           {/* GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((room: Room) => (
+            {roomData.map((room: Room) => (
               <RoomCard key={room.id} room={room} />
             ))}
           </div>
