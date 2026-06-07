@@ -3,7 +3,7 @@ import { useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { useAppSelector } from "@/store/hooks";
 import { useReactToPrint } from "react-to-print";
-import BookingPrintLayout from "@/components/printer-layout/booking-print-layout";
+import RestroPrintLayout from "@/components/printer-layout/restro-print-layout"; 
 
 export function RestaurantTopBar() {
   const user = useAppSelector((state) => state.authentication.user);
@@ -27,7 +27,7 @@ export function RestaurantTopBar() {
       </div>
       <div style={{ display: "none" }}>
         <div ref={printRef}>
-            <BookingPrintLayout />
+            <RestroPrintLayout />
         </div>
       </div>
     </div>
