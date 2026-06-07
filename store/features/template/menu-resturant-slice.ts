@@ -1,4 +1,11 @@
-import { getMenuCategories, getMenuItems } from "@/services/public/menu.api";
+import {
+  getMenuItems,
+  getMenuItemsByCategory,
+} from "@/services/public/menu.api";
+import type {
+  MenuItem,
+  MenuItemsByCategoryResponse,
+} from "@/schema/public/menu";
 import {
   createAsyncThunk,
   createSlice,
@@ -6,40 +13,12 @@ import {
 } from "@reduxjs/toolkit";
 
 // Types
-type MenuItem = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  price: number;
-  type: string;
-  is_visible: boolean;
-  category: number;
-};
-
-type MenuCategory = {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  slug: string;
-};
-
 type RestaurantMenuState = {
-  menu_categories: MenuCategory[];
   menu_items: MenuItem[];
+  menu_items_by_category: MenuItemsByCategoryResponse | null;
 
-  menuStatus:
-  | "idle"
-  | "loading"
-  | "succeeded"
-  | "failed";
-
-  categoryStatus:
-  | "idle"
-  | "loading"
-  | "succeeded"
-  | "failed";
+  menuStatus: "idle" | "loading" | "succeeded" | "failed";
+  categoryStatus: "idle" | "loading" | "succeeded" | "failed";
 
   error: string | null;
 };
@@ -48,23 +27,21 @@ type RestaurantMenuState = {
 export const fetchRestaurantMenu = createAsyncThunk(
   "restaurantMenu/fetchRestaurantMenu",
   async () => {
-    const response = await getMenuItems();
-    // console.log("API Response:", response.results);
-    return response.results;
+    return await getMenuItems();
   }
 );
 
-export const fetchRestaurantMenuCategories = createAsyncThunk(
-  "restaurantMenu/fetchRestaurantMenuCategories",
-  async () => {
-    return await getMenuCategories();
+export const fetchRestaurantMenuByCategory = createAsyncThunk(
+  "restaurantMenu/fetchRestaurantMenuByCategory",
+  async (slug: string) => {
+    return await getMenuItemsByCategory(slug);
   }
 );
 
 // Initial State
 const initialState: RestaurantMenuState = {
-  menu_categories: [],
   menu_items: [],
+  menu_items_by_category: null,
 
   menuStatus: "idle",
   categoryStatus: "idle",
@@ -81,11 +58,11 @@ const restaurantMenuSlice = createSlice({
       state.menu_items = action.payload;
     },
 
-    setMenuCategories: (
+    setMenuItemsByCategory: (
       state,
-      action: PayloadAction<MenuCategory[]>
+      action: PayloadAction<MenuItemsByCategoryResponse | null>
     ) => {
-      state.menu_categories = action.payload;
+      state.menu_items_by_category = action.payload;
     },
 
     clearRestaurantMenu: () => initialState,
@@ -94,47 +71,36 @@ const restaurantMenuSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      // Menu Items
+      // ALL MENU
       .addCase(fetchRestaurantMenu.pending, (state) => {
         state.menuStatus = "loading";
       })
-
       .addCase(fetchRestaurantMenu.fulfilled, (state, action) => {
-        state.menu_items = action.payload;
+        // ✅ FIXED
+      state.menu_items = [action.payload];
         state.menuStatus = "succeeded";
       })
-
       .addCase(fetchRestaurantMenu.rejected, (state, action) => {
         state.menuStatus = "failed";
         state.error = action.error.message ?? "Failed";
       })
 
-      // Categories
-      .addCase(fetchRestaurantMenuCategories.pending, (state) => {
+      // CATEGORY MENU
+      .addCase(fetchRestaurantMenuByCategory.pending, (state) => {
         state.categoryStatus = "loading";
       })
-
-      .addCase(fetchRestaurantMenuCategories.fulfilled, (state, action) => {
-        state.menu_categories = action.payload;
+      .addCase(fetchRestaurantMenuByCategory.fulfilled, (state, action) => {
+        state.menu_items_by_category = action.payload;
         state.categoryStatus = "succeeded";
       })
-
-      .addCase(fetchRestaurantMenuCategories.rejected, (state, action) => {
+      .addCase(fetchRestaurantMenuByCategory.rejected, (state, action) => {
         state.categoryStatus = "failed";
         state.error = action.error.message ?? "Failed";
-      })
+      });
   },
 });
 
-export const {
-  setMenuItems,
-  setMenuCategories,
-  clearRestaurantMenu,
-} = restaurantMenuSlice.actions;
+export const { setMenuItems, setMenuItemsByCategory, clearRestaurantMenu } =
+  restaurantMenuSlice.actions;
 
-export type {
-  MenuItem,
-  MenuCategory,
-  RestaurantMenuState
-}
 export default restaurantMenuSlice.reducer;

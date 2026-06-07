@@ -4,17 +4,15 @@ import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   fetchRestaurantMenu,
-  fetchRestaurantMenuCategories,
+  fetchRestaurantMenuByCategory,
 } from "@/store/features/template/menu-resturant-slice";
 
-export const useCommonMenuAndRestaurantPageData = () => {
+export const useCommonMenuAndRestaurantPageData = (categorySlug?: string) => {
   const dispatch = useAppDispatch();
 
   const restaurantMenuData = useAppSelector(
     (state) => state.restaurantMenuSlice
   );
-
-  const { error } = restaurantMenuData;
 
   useEffect(() => {
     if (
@@ -23,24 +21,24 @@ export const useCommonMenuAndRestaurantPageData = () => {
     ) {
       dispatch(fetchRestaurantMenu());
     }
-
-    if (
-      restaurantMenuData.menu_categories.length === 0 &&
-      restaurantMenuData.categoryStatus === "idle"
-    ) {
-      dispatch(fetchRestaurantMenuCategories());
-    }
   }, [
     dispatch,
     restaurantMenuData.menu_items.length,
-    restaurantMenuData.menu_categories.length,
     restaurantMenuData.menuStatus,
-    restaurantMenuData.categoryStatus,
   ]);
+
+  const fetchMenu = (category?: string) => {
+    if (category) {
+      dispatch(fetchRestaurantMenuByCategory(category));
+    } else {
+      dispatch(fetchRestaurantMenu());
+    }
+  };
 
   return {
     restaurantMenuData,
-    resturantMenuCategoryList: restaurantMenuData?.menu_categories,
-    error,
+    menuItemsByCategory: restaurantMenuData.menu_items_by_category,
+    error: restaurantMenuData.error,
+    fetchMenu,
   };
 };

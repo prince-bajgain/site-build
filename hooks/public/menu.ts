@@ -1,14 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import { getMenuCategories, getMenuItems } from "@/services/public/menu.api";
-
-//Menu Categories
-export const useMenuCategories = () => {
-  return useQuery({
-    queryKey: ["menu-categories"],
-    queryFn: getMenuCategories,
-  });
-};
+import { getMenuItems, getMenuItemsByCategory } from "@/services/public/menu.api";
 
 //Menu Items
 export const useMenuItems = () => {
@@ -18,3 +10,11 @@ export const useMenuItems = () => {
   });
 };
 
+//Menu Items By Category
+export const useMenuItemsByCategory = (slug: string) => {
+  return useQuery({
+    queryKey: ["menu-items-by-category", slug],
+    queryFn: () => getMenuItemsByCategory(slug),
+    enabled: !!slug,
+  });
+};
