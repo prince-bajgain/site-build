@@ -7,75 +7,75 @@ const inter = Inter({ subsets: ["latin"] })
 
 
 export default function LeadershipTeamSection() {
-    const { data: teamsData } = useTeams();
+  const { data: teamsData } = useTeams();
 
-    return (
-        <section className="bg-background py-16 lg:py-20 ">
-            <div className="max-w-7xl mx-auto">
+  return (
+    <section className="bg-background py-16 lg:py-20 ">
+      <div className="max-w-7xl mx-auto">
 
-                {/* Header */}
-                <div className="mb-10">
-                    <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-foreground mb-4 `}>
-                        What We Believe
-                    </p>
-                    <h2
-                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-foreground leading-tight  "
-                    >
-                        Leadership Team
-                    </h2>
+        {/* Header */}
+        <div className="mb-10">
+          <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-foreground mb-4 `}>
+            What We Believe
+          </p>
+          <h2
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-4xl md:text-5xl font-light text-foreground leading-tight  "
+          >
+            Leadership Team
+          </h2>
+        </div>
+
+        {/* Team Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
+          {teamsData?.length ? (
+            teamsData.map((member) => (
+              <div key={member.id} className="flex flex-col group cursor-pointer">
+                {/* Photo */}
+                <div
+                  className="relative w-full overflow-hidden mb-5"
+                  style={{ height: "420px" }}
+                >
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    unoptimized
+                    className="object-cover object-top transition-transform duration-700 ease-in-out group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 </div>
 
-                {/* Team Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
-{teamsData?.length ? (
-  teamsData.map((member) => (
-    <div key={member.id} className="flex flex-col group cursor-pointer">
-      {/* Photo */}
-      <div
-        className="relative w-full overflow-hidden mb-5"
-        style={{ height: "420px" }}
-      >
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          unoptimized
-          className="object-cover object-top transition-transform duration-700 ease-in-out group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
-      </div>
+                {/* Info */}
+                <div>
+                  <h3
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-2xl font-light text-[#463F37] mb-1"
+                  >
+                    {member.name}
+                  </h3>
 
-      {/* Info */}
-      <div>
-        <h3
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-2xl font-light text-[#463F37] mb-1"
-        >
-          {member.name}
-        </h3>
-
-        <p
-          className={`${inter.className} text-[11px] font-semibold tracking-[0.18em] uppercase text-[#6F6357]`}
-        >
-          {member.position}
-        </p>
-      </div>
-    </div>
-  ))
-) : (
-  <div className="col-span-full flex items-center justify-center min-h-56 py-20">
-    <p
-      className="text-lg font-light text-[#6F6357]"
-      style={{ fontFamily: "'Cormorant Garamond', serif" }}
-    >
-      No team members available
-    </p>
-  </div>
-)}
+                  <p
+                    className={`${inter.className} text-[11px] font-semibold tracking-[0.18em] uppercase text-[#6F6357]`}
+                  >
+                    {member.position}
+                  </p>
                 </div>
-
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full flex items-center justify-center min-h-56 py-20">
+              <p
+                className="text-lg font-light text-[#6F6357]"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              >
+                No team members available
+              </p>
             </div>
-        </section>
-    );
+          )}
+        </div>
+
+      </div>
+    </section>
+  );
 }
