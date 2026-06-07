@@ -1,5 +1,8 @@
+
+
 import { z } from "zod";
 
+//Menu Item Schemas
 export const MenuItemSchema = z.object({
   id: z.number(),
   created_at: z.string(),
@@ -10,21 +13,27 @@ export const MenuItemSchema = z.object({
   is_visible: z.boolean(),
   category: z.number(),
 });
-export type MenuItem = z.infer<typeof MenuItemSchema>;
 
-export const MenuItemsPaginationSchema = z.object({
+export const MenuItemsResponseSchema = z.object({
   count: z.number(),
-  total_pages: z.number(),
-  current_page: z.number(),
-  next_page: z.string().nullable(),
-  previous_page: z.string().nullable(),
-  data: z.array(MenuItemSchema),
+  next: z.string().nullable(),
+  previous: z.string().nullable(),
+  results: z.array(MenuItemSchema),
 });
-export type MenuItemsPagination = z.infer<typeof MenuItemsPaginationSchema>;
 
-export const MenuItemsByCategoryResponseSchema = z.object({
-  status: z.string(),
-  message: z.string(),
-  data: MenuItemsPaginationSchema,
+export type MenuItem = z.infer<typeof MenuItemSchema>;
+export type MenuItemsResponse = z.infer<typeof MenuItemsResponseSchema>;
+
+
+//Menu Category Schemas
+export const MenuCategorySchema = z.object({
+  id: z.number(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  name: z.string(),
+  slug: z.string(),
 });
-export type MenuItemsByCategoryResponse = z.infer<typeof MenuItemsByCategoryResponseSchema>;
+
+export const MenuCategoryListSchema = z.array(MenuCategorySchema);
+
+export type MenuCategory = z.infer<typeof MenuCategorySchema>;

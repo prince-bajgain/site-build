@@ -1,20 +1,19 @@
+
 import apiClient from "@/services/axios-api-client";
-import {
-  MenuItemsByCategoryResponseSchema,
-  MenuItemSchema,
-} from "@/schema/public/menu";
+import { MenuCategoryListSchema, MenuItemsResponseSchema } from "@/schema/public/menu";
 
+//Menu Categories
+export const getMenuCategories = async () => {
+  const res = await apiClient.get("/api/v1/public/menu-category/");
 
-// Menu Items
-export const getMenuItems = async () => {
-  const res = await apiClient.get("/api/v1/public/menu-items/");
-  return MenuItemSchema.parse(res.data);
+  return MenuCategoryListSchema.parse(res.data);
 };
 
-// Menu Items By Category
-export const getMenuItemsByCategory = async (slug: string) => {
-  const res = await apiClient.get(
-    `/api/v1/public/menu-items/${slug}/from-category/`
-  );
-  return MenuItemsByCategoryResponseSchema.parse(res.data);
+//Menu Items
+export const getMenuItems = async () => {
+  const res = await apiClient.get("/api/v1/public/menu-items/");
+  // console.log("getMenuItems",res.data);
+  
+
+  return MenuItemsResponseSchema.parse(res.data);
 };
