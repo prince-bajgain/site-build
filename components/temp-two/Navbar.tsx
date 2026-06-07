@@ -76,8 +76,8 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`${inter.className} transition-colors  text-[14px] font-medium ${pathname === link.path
-                                        ? "text-[#463F37]"
-                                        : "text-[#6F6357] hover:text-[#6F6357]/90"
+                                        ? "text-background"
+                                        : "text-background hover:text-background/80"
                                     }`}
                             >
                                 {link.name}
@@ -88,7 +88,7 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-4 py-2 ml-2 text-sm font-light text-[15px] cursor-pointer `}>
+                            <button className={`${inter.className} bg-background text-foreground px-4 py-2 ml-2 text-sm font-light text-[15px] cursor-pointer `}>
                                 BOOK NOW
                             </button>
                         </Link>
@@ -97,7 +97,7 @@ const Navbar = () => {
                     {/* MOBILE BUTTON */}
                     <button
                         onClick={() => setMenuOpen(true)}
-                        className="md:hidden text-3xl text-[#6F6357] cursor-pointer"
+                        className="md:hidden text-3xl text-background cursor-pointer"
                     >
                         ☰
                     </button>
@@ -107,20 +107,20 @@ const Navbar = () => {
             {/* OVERLAY */}
             <div
                 id="overlay"
-                className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300
+                className={`fixed inset-0 z-40 bg-foreground/50 transition-opacity duration-300
         ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
                 onClick={handleOverlayClick}
             />
 
             {/* MOBILE DRAWER */}
             <div
-                className={`fixed top-0 right-0 h-full w-72 bg-[#D4CDC6] z-50 transform transition-transform duration-300 md:hidden
+                className={`fixed top-0 right-0 h-full w-72 bg-background z-50 transform transition-transform duration-300 md:hidden
         ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
             >
                 {/* HEADER */}
-                <div className="flex justify-between items-center p-4 border-b border-[#463F37]">
-                    <h2 className="text-lg font-semibold text-[#463F37]">Menu</h2>
-                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-[#6F6357] cursor-pointer">
+                <div className="flex justify-between items-center p-4 border-b border-foreground">
+                    <h2 className="text-lg font-semibold text-foreground">Menu</h2>
+                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-foreground/80 cursor-pointer">
                         ✕
                     </button>
                 </div>
@@ -133,8 +133,8 @@ const Navbar = () => {
                             href={link.path}
                             onClick={() => setMenuOpen(false)}
                             className={`${inter.className} text-lg font-light text-[15px] ${pathname === link.path
-                                ? "text-[#463F37]"
-                                : "text-[#6F6357] hover:text-[#6F6357]/90"
+                                ? "text-foreground"
+                                : "text-foreground/80 hover:text-foreground/80/90"
                                 }`}
                         >
                             {link.name}
@@ -142,7 +142,7 @@ const Navbar = () => {
                     ))}
 
                     <Link href="/booking" onClick={() => setMenuOpen(false)}>
-                        <button className="bg-[#463F37] text-[#FDFDFD] px-4 py-2 text-sm font-light text-[15px] cursor-pointer ">
+                        <button className="bg-foreground text-background px-4 py-2 text-sm font-light text-[15px] cursor-pointer ">
                             BOOK NOW
                         </button>
                     </Link>

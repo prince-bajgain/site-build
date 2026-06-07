@@ -9,7 +9,8 @@ type ThemeWrapperProps = {
 };
 
 export default function ThemeWrapper({ theme, children }: ThemeWrapperProps) {
-
+  console.log("Theme:",theme);
+  
   return (
     <div
       style={

@@ -15,22 +15,20 @@ function MenuItem({
   price: string;
 }) {
   return (
-    <div className="bg-neutral-1 px-5 py-4 flex items-center gap-3 hover:bg-neutral-50 transition-colors duration-200 cursor-pointer">
+    <div className="bg-background px-5 py-4 flex items-center gap-3 hover:bg-background transition-colors duration-200 cursor-pointer">
 
       {/* Name */}
       <span
-        className={`${inter.className} text-[#463F37] text-[16px] whitespace-nowrap shrink-0`}
+        className={`${inter.className} text-foreground text-[16px]  whitespace-nowrap shrink-0`}
       >
         {name}
       </span>
 
       {/* Dotted Line */}
-      <span className="flex-1 border-b border-dotted border-[#463F37]/40 mb-0.5" />
+      <span className="flex-1 border-b border-dotted border-foreground/40 mb-0.5" />
 
       {/* Price */}
-      <span
-        className={`${inter.className} text-[#463F37] text-[16px] whitespace-nowrap shrink-0`}
-      >
+      <span className={` ${inter.className} text-foreground text-[16px]   whitespace-nowrap shrink-0`}>
         {price}
       </span>
     </div>
@@ -86,12 +84,12 @@ export default function Restaurant() {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Restaurant & Menu
           </h1>
