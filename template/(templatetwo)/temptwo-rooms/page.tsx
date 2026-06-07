@@ -12,7 +12,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 function RoomCard({ room }: { room: Room }) {
   return (
-    <div className="flex flex-col bg-[#E7E3DF] p-2 overflow-hidden group">
+    <div className="flex flex-col bg-background p-2 overflow-hidden group">
+      {/* Image */}
       <div className="relative overflow-hidden h-70">
         <Image
           src={room.main_image || "/placeholder-room.jpg"}
@@ -27,24 +28,23 @@ function RoomCard({ room }: { room: Room }) {
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-2xl font-light text-[#463F37]"
+            className="text-2xl font-light text-foreground"
           >
             {room.name}
           </h3>
-
-          <span className="text-sm font-semibold text-[#6F6357] whitespace-nowrap mt-1">
-            ${room.price}/NIGHT
+          <span className="text-sm font-semibold text-foreground/80 whitespace-nowrap mt-1">
+            {room.price}
           </span>
         </div>
 
-        <p className="text-xs text-[#6F6357] mb-4">
-          {room.capacity} Guest
+        <p className="text-xs text-foreground/80 mb-4">
+          {room.capacity} <span className="mx-1.5">·</span> {room.type}
         </p>
       </div>
 
       <Link
         href={`/hotelrooms/${room.slug}`}
-        className={`${inter.className} bg-[#463F37] hover:bg-[#2a201a] text-neutral-1 text-center text-xs tracking-[0.2em] uppercase py-4`}
+        className={`${inter.className} bg-foreground/80 hover:bg-foreground text-background text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
       >
         Book Now
       </Link>
@@ -88,44 +88,31 @@ export default function RoomsSuites() {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Rooms & Suites
           </h1>
         </div>
       </section>
-
-      {/* CONTENT */}
-      <main className="bg-[#F5F0EA] min-h-screen px-6 lg:px-8 py-12">
+      {/* ─── Rooms Section ─── */}
+      <main className="bg-background min-h-screen px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto">
 
           {/* CATEGORY BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            <button
-              onClick={() => setActive("ALL")}
-              className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border ${
-                active === "ALL"
-                  ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                  : "text-[#857668] border-[#463F37]/40"
-              }`}
-            >
-              ALL
-            </button>
-
-            {categories.map((cat: any) => (
+            {categories.map((cat,id) => (
               <button
-                key={cat.id}
-                onClick={() => setActive(cat.name.toUpperCase())}
-                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition ${
-                  active === cat.name.toUpperCase()
-                    ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                    : "text-[#857668] border-[#463F37]/40"
-                }`}
+                key={id}
+                onClick={() => setActive("ALL")}
+                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat
+                  ? "bg-foreground text-background border-foreground/80"
+                  : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
+                  }`}
               >
                 {cat.name}
               </button>

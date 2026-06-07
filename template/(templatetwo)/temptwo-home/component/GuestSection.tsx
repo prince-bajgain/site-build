@@ -53,42 +53,42 @@ const GuestSection = () => {
   const review = reviews[current];
 
   return (
-    <section className="bg-[#E7E3DF] py-16 lg:py-20">
+    <section className="bg-background py-16 lg:py-20">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
-          <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-[#594F46] mb-3">
+          <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3">
             Guest Review
           </p>
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight"
+            className="text-4xl md:text-5xl font-light text-foreground leading-tight"
           >
             What our guests say
           </h2>
         </div>
 
         {/* Review Card */}
-        <div className="border border-[#AEA092] bg-[#F5F3F2] grid grid-cols-1 lg:grid-cols-[1fr_auto_500px] overflow-hidden">
+        <div className="border border-foreground/30 bg-background grid grid-cols-1 lg:grid-cols-[1fr_auto_500px] overflow-hidden">
 
           {/* Quote Section */}
-          <div className="flex flex-col justify-center p-6 bg-[#F5F3F2]">
+          <div className="flex flex-col justify-center p-6 bg-foreground/5">
             <p
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-xl md:text-2xl font-light text-[#463F37] leading-[1.8] mb-4"
+              className="text-xl md:text-2xl font-light text-foreground leading-[1.8] mb-4"
             >
               {review.quote}
             </p>
 
-            <p className={`${inter.className} text-md md:text-[15px]  text-[#463F37] `}>
+            <p className={`${inter.className} text-md md:text-[15px]  text-foreground `}>
               {review.name}
             </p>
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block w-px bg-[#AEA092]" />
+          <div className="hidden lg:block w-px bg-foreground/20" />
 
           {/* Image */}
           <div className="relative min-h-87.5 lg:min-h-104.5">
@@ -109,7 +109,7 @@ const GuestSection = () => {
           <button
             onClick={prev}
             aria-label="Previous review"
-            className="w-12 h-12 border border-[#AEA092] flex items-center justify-center text-neutral-600 hover:bg-[#3D3028] hover:text-white hover:border-[#3D3028] transition-all duration-300 cursor-pointer"
+            className="w-12 h-12 border border-foreground/20 flex items-center justify-center text-foreground/60 hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-300 cursor-pointer"
           >
             <ChevronLeft size={18} strokeWidth={1.5} />
           </button>
@@ -117,7 +117,7 @@ const GuestSection = () => {
           <button
             onClick={next}
             aria-label="Next review"
-            className="w-12 h-12 border border-[#AEA092] flex items-center justify-center text-neutral-600 hover:bg-[#3D3028] hover:text-white hover:border-[#3D3028] transition-all duration-300 cursor-pointer"
+            className="w-12 h-12 border border-foreground/20 flex items-center justify-center text-foreground/60 hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-300 cursor-pointer"
           >
             <ChevronRight size={18} strokeWidth={1.5} />
           </button>
@@ -131,8 +131,8 @@ const GuestSection = () => {
               onClick={() => setCurrent(i)}
               className={`rounded-full transition-all duration-300 cursor-pointer ${
                 i === current
-                  ? "w-5 h-2 bg-[#3D3028]"
-                  : "w-2 h-2 bg-neutral-300"
+                  ? "w-5 h-2 bg-foreground"
+                  : "w-2 h-2 bg-background"
               }`}
             />
           ))}
