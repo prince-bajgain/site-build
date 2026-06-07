@@ -1,8 +1,20 @@
 import { Download } from "lucide-react"
-
+import { useRef } from "react"
 import { Button } from "@/components/ui/button"
+import { useAppSelector } from "@/store/hooks";
+import { useReactToPrint } from "react-to-print";
+import BookingPrintLayout from "@/components/printer-layout/booking-print-layout";
 
 export function RestaurantTopBar() {
+  const user = useAppSelector((state) => state.authentication.user);
+  const printRef = useRef<HTMLDivElement | null>(null);
+  const handlePrint = useReactToPrint({
+      contentRef: printRef,
+      documentTitle: user && "user" in user && typeof (user as any).user !== "number"
+          ? `Booking-${(user as any).user.full_name}-${new Date().toLocaleDateString()}`
+          : `Booking-${user?.id ?? ""}-${new Date().toLocaleDateString()}`,
+  });
+
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <h1 className="truncate text-xl font-semibold text-foreground">Restaurant & Menu</h1>
@@ -12,6 +24,11 @@ export function RestaurantTopBar() {
           <Download className="size-4" />
           Export
         </Button>
+      </div>
+      <div style={{ display: "none" }}>
+        <div ref={printRef}>
+            <BookingPrintLayout />
+        </div>
       </div>
     </div>
   )
