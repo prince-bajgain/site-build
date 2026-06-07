@@ -10,7 +10,6 @@ import { useEffect } from "react";
 export const useCommonRoomPageData = () => {
   const dispatch = useAppDispatch();
 
-
   const roomStatus = useAppSelector(
     (state) => state.roomContentSlice.roomStatus
   );
@@ -20,13 +19,11 @@ export const useCommonRoomPageData = () => {
   );
 
   const categories = useAppSelector(
-    (state) =>
-      state.roomContentSlice.roomFacilityCategories
+    (state) => state.roomContentSlice.roomFacilityCategories
   );
 
   const categoryStatus = useAppSelector(
-    (state) =>
-      state.roomContentSlice.roomFacilityCategoriesStatus
+    (state) => state.roomContentSlice.roomFacilityCategoriesStatus
   );
 
   const error = useAppSelector(
@@ -35,25 +32,16 @@ export const useCommonRoomPageData = () => {
 
   const loading = roomStatus === "loading";
 
-
   useEffect(() => {
-    if (roomStatus === "idle") {
-      dispatch(fetchRoomContent());
-    }
-  }, [dispatch, roomStatus]);
-
-  useEffect(() => {
-    if (categoryStatus === "idle") {
-      dispatch(fetchRoomFacilityCategories());
-    }
-  }, [dispatch, categoryStatus]);
-
-
+    dispatch(fetchRoomContent());
+    dispatch(fetchRoomFacilityCategories());
+  }, [dispatch]);
 
   return {
     roomData,
     categories,
     loading,
     error,
+    categoryLoading: categoryStatus === "loading",
   };
 };

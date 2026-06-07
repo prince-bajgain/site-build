@@ -22,10 +22,10 @@ type RoomContentState = {
 
   roomFacilityCategories: RoomFacilityCategory[];
   roomFacilityCategoriesStatus:
-    | "idle"
-    | "loading"
-    | "succeeded"
-    | "failed";
+  | "idle"
+  | "loading"
+  | "succeeded"
+  | "failed";
   roomFacilityCategoriesError: string | null;
 };
 
@@ -48,9 +48,8 @@ const initialState: RoomContentState = {
 export const fetchRoomContent = createAsyncThunk(
   "roomContent/fetchRoomContent",
   async () => {
-    const res = await getRooms();
-
-    return res.data?.data ?? [];
+    const rooms = await getRooms();
+    return rooms;
   }
 );
 
@@ -94,7 +93,7 @@ const roomContentSlice = createSlice({
   },
 
   extraReducers: (builder) => {
- 
+
 
     builder
       .addCase(fetchRoomContent.pending, (state) => {

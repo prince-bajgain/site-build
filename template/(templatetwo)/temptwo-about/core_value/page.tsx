@@ -31,11 +31,10 @@ export default function CoreValuesHimalaya() {
                         coreValuesData.map((value, index) => (
                             <div
                                 key={value.id}
-                                className={`p-10 lg:p-12 flex flex-col gap-5 ${
-                                    index < coreValuesData.length - 1
+                                className={`p-10 lg:p-12 flex flex-col gap-5 ${index < coreValuesData.length - 1
                                         ? "border-b md:border-b-0 md:border-r border-background"
                                         : ""
-                                }`}
+                                    }`}
                             >
                                 <h3
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -50,9 +49,9 @@ export default function CoreValuesHimalaya() {
                             </div>
                         ))
                     ) : (
-                        <div className="col-span-1 md:col-span-3 p-12 text-center">
+                        <div className="col-span-full flex items-center justify-center min-h-64 py-20">
                             <p
-                                className="text-background text-sm opacity-70"
+                                className="text-lg font-light text-[#fafafa]"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 No core values available

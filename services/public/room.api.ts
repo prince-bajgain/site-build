@@ -4,8 +4,10 @@ import apiClient from "../axios-api-client";
 //Get All Room
 export const getRooms = async () => {
   const res = await apiClient.get("/api/v1/public/rooms/");
-
-  return RoomsResponseSchema.parse(res.data);
+  console.log("roomget->", res.data);
+  
+  // Return the results array directly from the API response
+  return res.data.data.results;
 };
 
 //Get Single Room By Slug

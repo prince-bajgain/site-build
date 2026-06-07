@@ -12,15 +12,15 @@ const inter = Inter({ subsets: ["latin"] });
 
 function RoomCard({ room }: { room: Room }) {
   return (
-    <div className="flex flex-col bg-background p-2 overflow-hidden group">
+    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
       {/* Image */}
-      <div className="relative overflow-hidden h-70">
+      <div className="relative overflow-hidden h-70 w-full">
         <Image
-          src={room.main_image || "/placeholder-room.jpg"}
+          src={room.main_image || ""}
           alt={room.name}
           fill
-          className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 33vw"
+          className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
+          sizes="(max-width: 728px) 100vw, 23vw"
         />
       </div>
 
@@ -28,17 +28,19 @@ function RoomCard({ room }: { room: Room }) {
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-2xl font-light text-foreground"
+            className="text-3xl font-light text-[#463F37]"
           >
-            {room.name}
+            Room {room.room_number}
           </h3>
-          <span className="text-sm font-semibold text-foreground/80 whitespace-nowrap mt-1">
-            {room.price}
+
+          <span className="text-sm md:text-lg font-light text-[#6F6357] whitespace-nowrap mt-1">
+            ${room.price}/night
           </span>
         </div>
 
-        <p className="text-xs text-foreground/80 mb-4">
-          {room.capacity} <span className="mx-1.5">·</span> {room.room_type}
+        <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          {room.capacity} Guests <span className="mx-1.5">·</span> {room.name}
         </p>
       </div>
 
@@ -105,10 +107,19 @@ export default function RoomsSuites() {
 
           {/* CATEGORY BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
+            <button
+              onClick={() => setActive("ALL")}
+              className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === "ALL"
+                ? "bg-foreground text-background border-foreground/80"
+                : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
+                }`}
+            >
+              ALL
+            </button>
             {categories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setActive("ALL")}
+                onClick={() => setActive(cat.name)}
                 className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat.name
                   ? "bg-foreground text-background border-foreground/80"
                   : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
