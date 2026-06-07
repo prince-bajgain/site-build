@@ -3,36 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
+import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 
-const inter = Inter({ subsets: ["latin"] })
-
-const categories = [
-  "ALL",
-  "BREAKFAST",
-  "LUNCH",
-  "DINNER",
-  "DESERTS",
-  "BEVERAGES",
-];
-
-const menuItems = [
-  { id: 1, name: "Lobster Bisque", price: "Rs 1250", category: "DINNER" },
-  { id: 2, name: "Eggs Benedict", price: "Rs 650", category: "BREAKFAST" },
-  { id: 3, name: "Grilled Salmon", price: "Rs 1,450", category: "DINNER" },
-  { id: 4, name: "Crème Brûlée", price: "Rs 480", category: "DESERTS" },
-  { id: 5, name: "Iced Matcha Latte", price: "Rs 320", category: "BEVERAGES" },
-  { id: 6, name: "French Onion Soup", price: "Rs 890", category: "LUNCH" },
-  { id: 7, name: "Avocado Toast", price: "Rs 520", category: "BREAKFAST" },
-  { id: 8, name: "Caesar Salad", price: "Rs 720", category: "LUNCH" },
-  { id: 9, name: "Chocolate Fondant", price: "Rs 560", category: "DESERTS" },
-  { id: 10, name: "Fresh Mango Juice", price: "Rs 260", category: "BEVERAGES" },
-  { id: 11, name: "Truffle Pasta", price: "Rs 1,350", category: "DINNER" },
-  { id: 12, name: "Cheese Platter", price: "Rs 980", category: "LUNCH" },
-  { id: 13, name: "Pancake Stack", price: "Rs 450", category: "BREAKFAST" },
-  { id: 14, name: "Tiramisu", price: "Rs 520", category: "DESERTS" },
-  { id: 15, name: "Cold Brew Coffee", price: "Rs 290", category: "BEVERAGES" },
-  { id: 16, name: "Beef Tenderloin", price: "Rs 2,200", category: "DINNER" },
-];
+const inter = Inter({ subsets: ["latin"] });
 
 function MenuItem({
   name,
@@ -65,13 +38,34 @@ function MenuItem({
 export default function Restaurant() {
   const [active, setActive] = useState("ALL");
 
+  const {
+    restaurantMenuData,
+    resturantMenuCategoryList,
+  } = useCommonMenuAndRestaurantPageData();
+
+  const menuItems = restaurantMenuData.menu_items ?? [];
+  const categoryList = resturantMenuCategoryList ?? [];
+
+  const categories = [
+    "ALL",
+    ...Array.from(
+      new Set(
+        categoryList.map((c) =>
+          c.name?.toUpperCase().trim()
+        )
+      )
+    ),
+  ];
+
   const filtered =
     active === "ALL"
       ? menuItems
-      : menuItems.filter((item) => item.category === active);
+      : menuItems.filter(
+        (item) =>
+          item.type?.toUpperCase().trim() === active
+      );
 
   const half = Math.ceil(filtered.length / 2);
-
   const leftCol = filtered.slice(0, half);
   const rightCol = filtered.slice(half);
 
@@ -125,22 +119,24 @@ export default function Restaurant() {
           <div className="bg-background border border-foreground/15 p-7 ">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
+              {/* LEFT */}
               <div className="flex flex-col gap-3">
                 {leftCol.map((item) => (
                   <MenuItem
                     key={item.id}
                     name={item.name}
-                    price={item.price}
+                    price={`Rs ${item.price}`}
                   />
                 ))}
               </div>
 
+              {/* RIGHT */}
               <div className="flex flex-col gap-3">
                 {rightCol.map((item) => (
                   <MenuItem
                     key={item.id}
                     name={item.name}
-                    price={item.price}
+                    price={`Rs ${item.price}`}
                   />
                 ))}
               </div>

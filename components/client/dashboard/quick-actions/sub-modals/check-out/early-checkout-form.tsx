@@ -1,4 +1,7 @@
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { CalendarDays } from "lucide-react"
+import { useState } from "react"
 
 import {
   CheckOutRoomSummary,
@@ -9,12 +12,16 @@ type EarlyCheckOutFormProps = {
   room: CheckOutRoomDetails
   isSaving?: boolean
   onCancel: () => void
-  onSubmit: () => Promise<void> | void
+  onSubmit: (data?: any) => Promise<void> | void
 }
 
 export function EarlyCheckOutForm({ room, isSaving, onCancel, onSubmit }: EarlyCheckOutFormProps) {
+  const [newCheckOutDate, setNewCheckOutDate] = useState(
+    new Date().toISOString().split("T")[0]
+  )
+
   const handleCheckOutClick = async () => {
-    await onSubmit()
+    await onSubmit({ checkOutDate: newCheckOutDate })
   }
 
   return (
@@ -22,9 +29,18 @@ export function EarlyCheckOutForm({ room, isSaving, onCancel, onSubmit }: EarlyC
       <div className="space-y-2 border border-border/60 p-3">
         <h3 className="text-lg font-semibold text-neutral-9">Early Checkout</h3>
 
-        <p className="text-sm text-muted-foreground">
-          Checkout is now handled by the booking checkout endpoint.
-        </p>
+        <div className="space-y-1 mt-2">
+          <label className="text-xs text-muted-foreground">New Check Out Date</label>
+          <div className="relative max-w-[200px]">
+            <Input 
+              type="date" 
+              value={newCheckOutDate}
+              onChange={(e) => setNewCheckOutDate(e.target.value)}
+              className="h-10 rounded-none pr-8" 
+            />
+            <CalendarDays className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
+        </div>
       </div>
 
       <CheckOutRoomSummary room={room} />
@@ -56,3 +72,4 @@ export function EarlyCheckOutForm({ room, isSaving, onCancel, onSubmit }: EarlyC
     </div>
   )
 }
+

@@ -1,7 +1,11 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId, useState, useMemo } from "react"
+import { useQuery } from "@tanstack/react-query"
 
+import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+// import { getRooms } from "@/services/client/website-builder/rooms/room.api"
+import {getConfirmedBookings} from "@/services/client/dashboard/check-out.api"
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
 	CancelReservationForm,
@@ -13,42 +17,73 @@ type CancelReservationModalProps = {
 	onOpenChange: (open: boolean) => void
 }
 
-const cancelReservationRoomOptions: CancelReservationRoomDetails[] = [
-	{
-		value: "reservation-room-202",
-		label: "Room - 202",
-		guestName: "Aakash Chaudhary",
-		guestPhone: "9826079749",
-		checkedInDate: "2082-03-10",
-		checkedOutDate: "2082-03-14",
-		nights: "3 nights",
-		roomCharges: "Rs 16,000",
-		foodServices: "Rs 1,000",
-		totalAmount: "Rs 21,000",
-	},
-	{
-		value: "reservation-room-305",
-		label: "Room - 305",
-		guestName: "Sujan Karki",
-		guestPhone: "9845471200",
-		checkedInDate: "2082-03-15",
-		checkedOutDate: "2082-03-18",
-		nights: "3 nights",
-		roomCharges: "Rs 18,000",
-		foodServices: "Rs 1,500",
-		totalAmount: "Rs 24,500",
-	},
-]
+const calculateNights = (checkIn: string, checkOut: string) => {
+	const start = new Date(checkIn)
+	const end = new Date(checkOut)
+
+	if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+		return "1 night"
+	}
+
+	const diffDays = Math.max(1, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)))
+
+	return `${diffDays} night${diffDays === 1 ? "" : "s"}`
+}
+
+const formatCurrency = (value: string) => {
+	const amount = Number(value)
+
+	if (!Number.isFinite(amount)) {
+		return value
+	}
+
+	return new Intl.NumberFormat("en-NP", {
+		style: "currency",
+		currency: "NPR",
+		minimumFractionDigits: 0,
+		maximumFractionDigits: 2,
+	}).format(amount)
+}
 
 export function CancelReservationModal({ open, onOpenChange }: CancelReservationModalProps) {
-	const [selectedRoom, setSelectedRoom] = useState("")
+	const [selectedBookingId, setSelectedBookingId] = useState("")
 	const roomSelectId = useId()
+	
+	const { rows, isLoading: isLoadingBookings } = useBookingTable({
+		enabled: open,
+		statuses: ["confirmed"],
+	})
 
-	const selectedRoomDetails = cancelReservationRoomOptions.find((room) => room.value === selectedRoom)
+	const { isLoading: isLoadingRooms } = useQuery({
+		queryKey: ["client", "dashboard", "rooms"],
+		queryFn: getConfirmedBookings,
+		enabled: open,
+	})
+
+	const isLoading = isLoadingBookings || isLoadingRooms
+
+	const roomOptions: CancelReservationRoomDetails[] = useMemo(
+		() =>
+			rows.map((booking) => ({
+				value: booking.id,
+				label: `Room - ${booking.roomNo}`,
+				guestName: booking.guestName,
+				guestPhone: booking.raw.phone,
+				checkedInDate: booking.checkIn,
+				checkedOutDate: booking.checkOut,
+				nights: calculateNights(booking.checkIn, booking.checkOut),
+				roomCharges: booking.amount,
+				foodServices: formatCurrency("0"),
+				totalAmount: booking.amount,
+			})),
+		[rows]
+	)
+
+	const selectedRoomDetails = roomOptions.find((room) => room.value === selectedBookingId)
 
 	const handleModalOpenChange = (nextOpen: boolean) => {
 		if (!nextOpen) {
-			setSelectedRoom("")
+			setSelectedBookingId("")
 		}
 
 		onOpenChange(nextOpen)
@@ -61,14 +96,18 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 			title="Cancel Reservation"
 			description="Select a room reservation to cancel."
 			selectLabel="Select Hotel Room"
-			selectedRoom={selectedRoom}
-			onSelectedRoomChange={setSelectedRoom}
-			roomOptions={cancelReservationRoomOptions}
+			selectedRoom={selectedBookingId}
+			onSelectedRoomChange={setSelectedBookingId}
+			roomOptions={roomOptions}
 			roomSelectId={roomSelectId}
-			selectPlaceholder="Choose room"
+			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
 			{selectedRoomDetails && (
-				<CancelReservationForm room={selectedRoomDetails} onCancel={() => handleModalOpenChange(false)} />
+				<CancelReservationForm 
+					key={selectedBookingId}
+					room={selectedRoomDetails} 
+					onCancel={() => handleModalOpenChange(false)} 
+				/>
 			)}
 		</QuickActionModalShell>
 	)

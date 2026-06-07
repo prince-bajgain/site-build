@@ -7,17 +7,17 @@ import Pagination from "@/components/common/pagination"
 import {
     // createRoomFacilityItem,
     createRoomType,
-    deleteRoomFacilityItem,
-    deleteRoomImage,
+    // deleteRoomFacilityItem,
+    // deleteRoomImage,
     deleteRoomType,
-    getRoomFacilityItems,
-    getRoomImages,
+    // getRoomFacilityItems,
+    // getRoomImages,
     getRoomTypeById,
     getRoomTypes,
     // updateRoomFacilityItem,
     updateRoomType,
-} from "@/services/client/website-builder/room-type.api"
-import { RoomFacilityItemApiItem, RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
+} from "@/services/client/website-builder/rooms/room-type.api"
+import { RoomImageApiItem, RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import RoomTypesTable from "../../builders/home-builder/room-types-table"
 import RoomTypeModal, { type RoomTypeFormValues, type RoomTypeModalValue } from "../../modals/home-modal/room-type-modal"
 
@@ -35,7 +35,7 @@ type RoomTypeAggregate = {
 
 let cachedRoomTypes: RoomTypeApiItem[] | null = null
 // const cachedFacilityItems: RoomFacilityItemApiItem[] | null = null
-let cachedRoomImages: RoomImageApiItem[] | null = null
+// let cachedRoomImages: RoomImageApiItem[] | null = null
 
 export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSectionProps) {
     const [currentPage, setCurrentPage] = useState(1)
@@ -44,9 +44,9 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const [selectedRoom, setSelectedRoom] = useState<RoomTypeModalValue | null>(null)
     const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>(() => cachedRoomTypes ?? [])
     // const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? [])
-    const [roomImages, setRoomImages] = useState<RoomImageApiItem[]>(() => cachedRoomImages ?? [])
+    // const [roomImages, setRoomImages] = useState<RoomImageApiItem[]>(() => cachedRoomImages ?? [])
     const [isLoading, setIsLoading] = useState(
-        () => cachedRoomTypes === null || cachedRoomImages === null, // || cachedFacilityItems === null ,
+        () => cachedRoomTypes === null // || cachedRoomImages === null, // || cachedFacilityItems === null ,
     )
     const [isSaving, setIsSaving] = useState(false)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
@@ -55,19 +55,19 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         setIsLoading(true)
 
         try {
-            const [fetchedRoomTypes, fetchedFacilityItems, fetchedRoomImages] = await Promise.all([
+            const [fetchedRoomTypes ] = await Promise.all([
                 getRoomTypes(),
-                getRoomFacilityItems(),
-                getRoomImages(),
+                // getRoomFacilityItems(),
+                // getRoomImages(),
             ])
 
             cachedRoomTypes = fetchedRoomTypes
             // cachedFacilityItems = fetchedFacilityItems
-            cachedRoomImages = fetchedRoomImages
+            // cachedRoomImages = fetchedRoomImages
 
             setRoomTypes(fetchedRoomTypes)
             // setFacilityItems(fetchedFacilityItems)
-            setRoomImages(fetchedRoomImages)
+            // setRoomImages(fetchedRoomImages)
         } catch (error) {
             console.error("Failed to load room type data:", error)
             toast.error("Failed to load room types")
@@ -77,10 +77,10 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     }, [])
 
     useEffect(() => {
-        if (cachedRoomTypes && cachedRoomImages) {
+        if (cachedRoomTypes ) {
             setRoomTypes(cachedRoomTypes)
             // setFacilityItems(cachedFacilityItems)
-            setRoomImages(cachedRoomImages)
+            // setRoomImages(cachedRoomImages)
             setIsLoading(false)
             return
         }
@@ -106,15 +106,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
     const roomTypeAggregates = useMemo<RoomTypeAggregate[]>(() => {
         return roomTypes.map((roomType) => {
             // const typeFacilities = facilityItems.filter((item) => item.category === roomType.id)
-            const typeImage = roomImages.find((image) => image.room === roomType.id)
+            // const typeImage = roomImages.find((image) => image.room === roomType.id)
 
             return {
                 roomType,
-                // facilities: typeFacilities,
-                imageUrl: roomType.image ?? typeImage?.image ?? null,
+                imageUrl: roomType.image ?? null,
             }
         })
-    }, [roomTypes,  roomImages])
+    }, [roomTypes])
 
     const totalPages = Math.max(1, Math.ceil(roomTypeAggregates.length / itemsPerPage))
 
@@ -222,13 +221,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
             // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
-            const matchingImage = roomImages.find((image) => image.room === numericId)
+            // const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
+                    imageUrl: roomType.image ?? null,
                     // facilities: matchingFacilities,
-                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
+                    // imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("view")
@@ -244,13 +244,14 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
             const numericId = Number(id)
             const roomType = await getRoomTypeById(numericId)
             // const matchingFacilities = facilityItems.filter((item) => item.category === numericId)
-            const matchingImage = roomImages.find((image) => image.room === numericId)
+            // const matchingImage = roomImages.find((image) => image.room === numericId)
 
             setSelectedRoom(
                 mapToModalValue({
                     roomType,
+                    imageUrl: roomType.image ?? null,
                     // facilities: matchingFacilities,
-                    imageUrl: roomType.image ?? matchingImage?.image ?? null,
+                    // imageUrl: roomType.image ?? matchingImage?.image ?? null,
                 }),
             )
             setModalMode("edit")
@@ -266,13 +267,13 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         setIsSaving(true)
 
         try {
-            const imagesToDelete = roomImages.filter((image) => image.room === numericId)
+            // const imagesToDelete = roomImages.filter((image) => image.room === numericId)
             // const facilitiesToDelete = facilityItems.filter((item) => item.category === numericId)
 
-            await Promise.all([
-                ...imagesToDelete.map((image) => deleteRoomImage(image.id)),
-                // ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
-            ])
+            // await Promise.all([
+            //      ...imagesToDelete.map((image) => deleteRoomImage(image.id)),
+            //      ...facilitiesToDelete.map((item) => deleteRoomFacilityItem(item.id)),
+            // ])
 
             await deleteRoomType(numericId)
             await loadRoomData()

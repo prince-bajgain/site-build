@@ -34,7 +34,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "types/client/website-builder/facility-category-types.ts"
   ],
   "exclude": [
     "node_modules"

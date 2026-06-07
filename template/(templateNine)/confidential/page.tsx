@@ -1,7 +1,10 @@
 "use client"
+import { useCommonPlanPolicyData } from '@/hooks/public/useCommonPlanPolicyData';
 import Image from 'next/image'
 
 export default function PrivacyPolicyPage() {
+   const { planPolicyData } = useCommonPlanPolicyData()
+   
   return (
     <div className="bg-neutral-2 min-h-screen ">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-18 md:py-26">

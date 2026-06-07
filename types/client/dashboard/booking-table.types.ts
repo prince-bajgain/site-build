@@ -1,6 +1,7 @@
 export type ClientDashboardBookingApiStatus =
 	| "pending"
 	| "booked"
+	| "confirmed"
 	| "checked_in"
 	| "checked_out"
 	| "canceled"
@@ -12,7 +13,8 @@ export type ClientDashboardBookingStatus =
 	| "booked"
 	| "checked-in"
 	| "checked-out"
-	| "canceled";
+	| "canceled"
+	| "completed";
 
 export type ClientDashboardRoomDetails = {
 	id: number;
@@ -32,7 +34,7 @@ export type ClientDashboardRoomDetails = {
 
 export type ClientDashboardBooking = {
 	id: number;
-	room: ClientDashboardRoomDetails;
+	room: ClientDashboardRoomDetails | number;
 	created_at: string;
 	updated_at: string;
 	full_name: string;

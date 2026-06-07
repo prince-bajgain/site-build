@@ -5,12 +5,12 @@ export type RoomApiItem = {
   name: string;
   slug: string;
   price: number;
-  main_image?: string | File | null | undefined;
+  main_image?: string | null;
   capacity: number;
   room_number: string;
-  floor:number;
-  facilities: string[];
-  room_type?: string;
+  floor: number | string;
+  facilities: Array<number | string>;
+  room_type?: number | string;
   is_visible?: boolean;
 };
 
@@ -18,20 +18,20 @@ export type CreateRoomPayload = {
   name: string;
   price: number;
   room_number: string;
-  room_type: string;
+  room_type: string | number;
   main_image: File | null | undefined;
-  capacity: string;
-  floor:string;
-  facilities: string[];
+  capacity: string | number;
+  floor: string | number;
+  facilities: Array<string | number>;
 };
 
 export type UpdateRoomPayload = {
   name?: string;
   price?: number;
   room_number?: string;
-  room_type?: string;
+  room_type?: string | number;
   main_image?: File | null | undefined;
-  capacity?: string;
-  floor?:string;
-  facilities?: string[];
+  capacity?: string | number;
+  floor?: string | number;
+  facilities?: Array<string | number>;
 };

@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { BookingRow } from "@/lib/client/dashboard.data"
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
 
 import {
   type RoomBookingAction,

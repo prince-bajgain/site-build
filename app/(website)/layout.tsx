@@ -28,6 +28,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<
   31: TemplateFourLayout,
   35: TemplateOneLayout,
   33: TemplateTwoLayout,
+  37: TemplateNineLayout,
 };
 
 export default function WebsiteLayout({

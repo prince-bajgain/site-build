@@ -1,27 +1,46 @@
+"use client";
+
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import CoreValuesHimalaya from "./core_value/page";
 import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
+import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
-const stats = [
-  { value: "20+", label: "Team Members" },
-  { value: "2026", label: "Years of Establishment" },
-  { value: "400+", label: "Happy Guests" },
-  { value: "50+", label: "Awards & Recognition" },
-];
+export default function AboutUsPage() {
+  const { aboutData } = useAboutPageData();
+  const safeAbout = aboutData ?? null;
 
+  const stats = safeAbout
+    ? [
+      {
+        label: "Team Members",
+        value: safeAbout.team_member_counts ?? 0,
+      },
+      {
+        label: "Year of Establishment",
+        value: safeAbout.year_of_establishment ?? "-",
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+    ]
+    : [];
 
-export default function AboutUsPage({ domain }: { domain?: string }) {
   return (
     <main className="bg-background min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
-          alt="About Us — Hotel"
+          src={aboutData?.banner_img || "/public/hotel-image.jpg"}
+          alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
           fill
           priority
           className="object-cover object-center"
@@ -40,7 +59,7 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
       </section>
 
       {/* ─── Main Content ─── */}
-      <section className="max-w-7xl mx-auto  py-16">
+      <section className="max-w-7xl mx-auto py-16">
         <div className="grid grid-cols-1 gap-10">
 
           <div>
@@ -54,7 +73,7 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-3xl md:text-7xl font-light text-foreground mb-6 leading-tight "
             >
-              Our Story
+              {safeAbout?.title1}
             </h2>
 
             {/* Body */}
@@ -71,25 +90,27 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
               </p>
             </div>
 
-            {/* Interior Image */}
-            <div className="relative w-full overflow-hidden  " style={{ height: "420px" }}>
-              <Image
-                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"
-                alt="Hotel Interior"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 70vw"
-              />
+            {/* Image */}
+            <div
+              className="relative w-full overflow-hidden"
+              style={{ height: "420px" }}
+            >
+              {safeAbout?.section_img ? (
+                <Image
+                  src={safeAbout.section_img}
+                  alt="Hotel Interior"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 70vw"
+                />
+              ) : null}
             </div>
           </div>
-
-
         </div>
-
         <div className="border mt-10 border-background grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-background">
-          {stats.map((stat) => (
+          {stats.map((stat,index) => (
             <div
-              key={stat.label}
+              key={index}
               className="flex flex-col items-center justify-center py-10 px-6 text-center"
             >
               <p
@@ -103,12 +124,12 @@ export default function AboutUsPage({ domain }: { domain?: string }) {
               </p>
             </div>
           ))}
+
         </div>
       </section>
+
       <CoreValuesHimalaya />
       <LeaderShipTeamHimalya />
-
-
     </main>
   );
 }

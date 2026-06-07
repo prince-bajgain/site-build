@@ -45,6 +45,7 @@ export type CreateRoomFacilityItemPayload = {
 
 export type UpdateRoomFacilityItemPayload = {
   name?: string;
+  category?: number;
 };
 
 export type CreateRoomImagePayload = {

@@ -1,5 +1,7 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
+import { cancelBooking } from "@/services/client/dashboard/cancel-reservation.api"
 
 export type CancelReservationRoomDetails = {
   value: string
@@ -20,20 +22,32 @@ type CancelReservationFormProps = {
 }
 
 export function CancelReservationForm({ room, onCancel }: CancelReservationFormProps) {
+  const queryClient = useQueryClient()
+
   const handleKeepReservationClick = () => {
     onCancel()
-    showAppToast({
-      title: "Reservation Kept",
-      subtitle: "Reservation was kept successfully",
-    })
   }
 
+  const cancelMutation = useMutation({
+    mutationFn: () => cancelBooking(room.value),
+    onSuccess: async (response) => {
+      await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
+      onCancel()
+      showAppToast({
+        title: "Reservation Canceled",
+        subtitle: response.message || `Reservation for ${room.label} canceled successfully`,
+      })
+    },
+    onError: (error: any) => {
+      showAppToast({
+        title: "Cancellation Failed",
+        subtitle: error?.response?.data?.message || error?.message || "Failed to cancel reservation",
+      })
+    },
+  })
+
   const handleCancelReservationClick = () => {
-    onCancel()
-    showAppToast({
-      title: "Reservation Canceled",
-      subtitle: `Reservation for ${room.label} canceled successfully`,
-    })
+    cancelMutation.mutate()
   }
 
   return (
@@ -80,6 +94,7 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
         <Button
           type="button"
+          disabled={cancelMutation.isPending}
           className="h-10 min-w-41 rounded-none border border-border bg-neutral-2 text-neutral-9 hover:bg-neutral-3"
           onClick={handleKeepReservationClick}
         >
@@ -87,10 +102,11 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
         </Button>
         <Button
           type="button"
+          disabled={cancelMutation.isPending}
           className="h-10 min-w-49 rounded-none bg-danger-7 text-white hover:bg-danger-8"
           onClick={handleCancelReservationClick}
         >
-          Cancel Reservation
+          {cancelMutation.isPending ? "Canceling..." : "Cancel Reservation"}
         </Button>
       </div>
     </div>

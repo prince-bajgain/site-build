@@ -5,6 +5,10 @@ import { useId, useMemo, useState } from "react"
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 
 import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
+import { useQuery } from "@tanstack/react-query"
+import { getRoomsbyParams } from "@/services/client/website-builder/rooms/room.api"
+import { getRoomFacilityItems } from "@/services/client/website-builder/rooms/room-facility-item.api"
+import { getPendingBookings } from "@/services/client/dashboard/check-in.api"
 import {
   CheckInRoomSummary,
   type CheckInRoomDetails,
@@ -22,89 +26,93 @@ const checkInTabs = [
 
 type CheckInTab = (typeof checkInTabs)[number]["id"]
 
-const walkInRoomOptions: CheckInRoomDetails[] = [
-  {
-    value: "room-202",
-    label: "Room - 202",
-    roomType: "Standard Room",
-    floor: "Floor 1",
-    nightlyRate: "Rs 4,000",
-    maxOccupancy: "3",
-    status: "Available",
-    facilities: [
-      "Tea/Coffee Maker",
-      "Hot Shower",
-      "Air Conditioning",
-      "Wardrobe",
-      "Daily Housekeeping",
-      "Free Wi-Fi",
-    ],
-    totalAmount: "Rs 21,000",
-    amountLeftToPay: "Rs 4,000",
-  },
-  {
-    value: "room-101",
-    label: "Room - 101",
-    roomType: "Deluxe Room",
-    floor: "Floor 1",
-    nightlyRate: "Rs 5,500",
-    maxOccupancy: "2",
-    status: "Available",
-    facilities: ["Wi-Fi", "Mini Bar", "TV", "Air Conditioning"],
-    totalAmount: "Rs 24,000",
-    amountLeftToPay: "Rs 5,000",
-  },
-  {
-    value: "room-303",
-    label: "Room - 303",
-    roomType: "Suite",
-    floor: "Floor 3",
-    nightlyRate: "Rs 8,000",
-    maxOccupancy: "4",
-    status: "Available",
-    facilities: ["Wi-Fi", "Bathtub", "Balcony", "Smart TV"],
-    totalAmount: "Rs 35,000",
-    amountLeftToPay: "Rs 8,000",
-  },
-]
-
-const reservedRoomOptions: CheckInRoomDetails[] = [
-  {
-    ...walkInRoomOptions[0],
-    value: "reserved-room-202",
-    guestName: "Pramesh Katuwal",
-    guestPhone: "9815364055",
-    guestCheckInDate: "2026-04-11",
-    guestCheckOutDate: "2026-04-15",
-    guestCount: "2",
-    guestSpecialNote: "Late arrival expected",
-    guestAmountPaid: "Rs 17,000",
-  },
-  {
-    ...walkInRoomOptions[1],
-    value: "reserved-room-101",
-    guestName: "Pramesh Katuwal",
-    guestPhone: "9815364055",
-    guestCheckInDate: "2026-04-12",
-    guestCheckOutDate: "2026-04-14",
-    guestCount: "2",
-    guestSpecialNote: "High floor preferred",
-    guestAmountPaid: "Rs 19,000",
-  },
-]
-
 export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
   const [activeTab, setActiveTab] = useState<CheckInTab>("walk-in")
   const [selectedRoom, setSelectedRoom] = useState<string>("")
   const roomSelectId = useId()
 
+  const { data: rooms = [], isLoading: isLoadingRooms } = useQuery({
+    queryKey: ["client", "dashboard", "rooms"],
+    queryFn: () => getRoomsbyParams(false),
+    enabled: open,
+  })
+
+  const { data: facilityItems = [], isLoading: isLoadingFacilities } = useQuery({
+    queryKey: ["client", "dashboard", "facility-items"],
+    queryFn: getRoomFacilityItems,
+    enabled: open,
+  })
+
+  const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
+    queryKey: ["client", "dashboard", "pending-bookings"],
+    queryFn: getPendingBookings,
+    enabled: open && activeTab === "reserved",
+  })
+
   const isReservedTab = activeTab === "reserved"
+  const isLoading = isLoadingRooms || isLoadingFacilities || (isReservedTab && isLoadingBookings)
 
-  const roomOptions = useMemo(
-    () => (isReservedTab ? reservedRoomOptions : walkInRoomOptions),
-    [isReservedTab]
-  )
+  const facilityMap = useMemo(() => {
+    const map = new Map<number | string, string>()
+    for (const item of facilityItems) {
+      map.set(item.id, item.name)
+      map.set(String(item.id), item.name)
+    }
+    return map
+  }, [facilityItems])
 
+  const walkInRoomOptions: CheckInRoomDetails[] = useMemo(() => {
+    return rooms.map((room) => ({
+      value: String(room.id),
+      label: `Room - ${room.room_number}`,
+      roomType: room.name ?? "Standard Room",
+      floor: `Floor ${room.floor}`,
+      nightlyRate: `Rs ${room.price}`,
+      maxOccupancy: String(room.capacity),
+      status: "Available",
+      facilities: room.facilities?.map((f: any) => facilityMap.get(f) ?? facilityMap.get(String(f)) ?? String(f)) ?? [],
+      totalAmount: `Rs ${room.price}`,
+      amountLeftToPay: `Rs ${room.price}`,
+    }))
+  }, [rooms, facilityMap])
+
+  const reservedRoomOptions: CheckInRoomDetails[] = useMemo(() => {
+    return bookings.map((booking: any) => {
+      const room = typeof booking.room === "object" ? booking.room : null
+      const roomNumber = room?.room_number ?? String(booking.room)
+      const roomName = room?.name ?? "Room"
+      const roomPrice = room?.price ?? 0
+      const roomCapacity = room?.capacity ?? 0
+      const roomFloor = room?.floor ?? 0
+      const roomFacilities = room?.facilities?.map(
+        (f: any) => facilityMap.get(f) ?? facilityMap.get(String(f)) ?? String(f)
+      ) ?? []
+
+      return {
+        value: String(room?.id ?? booking.room),
+        label: `Room - ${roomNumber}`,
+        roomType: roomName,
+        floor: `Floor ${roomFloor}`,
+        nightlyRate: `Rs ${roomPrice}`,
+        maxOccupancy: String(roomCapacity),
+        status: booking.status === "confirmed" ? "Confirmed" : "Pending",
+        facilities: roomFacilities,
+        totalAmount: `Rs ${booking.total_price}`,
+        amountLeftToPay: `Rs ${booking.total_price}`,
+        bookingId: String(booking.id),
+        guestName: booking.full_name,
+        guestEmail: booking.email,
+        guestPhone: booking.phone,
+        guestCheckInDate: booking.check_in,
+        guestCheckOutDate: booking.check_out,
+        guestCount: String(booking.guests),
+        guestSpecialNote: booking.special_request ?? undefined,
+        guestAmountPaid: `Rs ${booking.total_price}`,
+      }
+    })
+  }, [bookings, facilityMap])
+
+  const roomOptions = isReservedTab ? reservedRoomOptions : walkInRoomOptions
   const selectedRoomDetails = roomOptions.find((room) => room.value === selectedRoom)
   const hasSelectedRoom = Boolean(selectedRoomDetails)
 
@@ -138,7 +146,7 @@ export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
       onSelectedRoomChange={setSelectedRoom}
       roomOptions={roomOptions}
       roomSelectId={roomSelectId}
-      selectPlaceholder="Option"
+      selectPlaceholder={isLoading ? "Loading..." : "Option"}
     >
       {hasSelectedRoom && selectedRoomDetails && (
         <div className="space-y-3">

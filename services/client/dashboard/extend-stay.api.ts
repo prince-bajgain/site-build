@@ -12,6 +12,9 @@ export type ExtendStayResponse = {
 };
 
 export const extendBookingStay = async (bookingId: string, payload: ExtendStayPayload) => {
-	const response = await apiClient.post(`${API_ENDPOINTS.BOOKING}/${bookingId}/extend-stay/`, payload);
+	const response = await apiClient.post(
+		`${API_ENDPOINTS.BOOKING.BOOKINGS}${bookingId}/extend-stay/`,
+		payload,
+	);
 	return response.data as ExtendStayResponse;
 };

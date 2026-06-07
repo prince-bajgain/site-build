@@ -1,9 +1,11 @@
 "use client"
+import { useCommonTermsAndConditionsData } from "@/hooks/public/useCommonTerms&ConditionsData";
 import { Inter } from "next/font/google";
-
 const inter = Inter({ subsets: ["latin"] })
 
 export default function TermsAndConditionsPage() {
+  const { termsAndConditionsData } = useCommonTermsAndConditionsData()
+  
   return (
     <div className="bg-background min-h-screen">
       <div className="max-w-7xl mx-auto py-20">

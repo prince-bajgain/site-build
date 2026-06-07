@@ -1,9 +1,15 @@
+"use client"
+
 import React from 'react'
 import { Inter } from "next/font/google";
+import { useCommonPlanPolicyData } from '@/hooks/public/useCommonPlanPolicyData';
 
 const inter = Inter({ subsets: ["latin"] })
 
 const PrivacyPolicy = () => {
+
+    const { planPolicyData } = useCommonPlanPolicyData()
+    
     return (
         <div className="bg-background min-h-screen ">
             <div className="max-w-7xl mx-auto  py-18 md:py-22">

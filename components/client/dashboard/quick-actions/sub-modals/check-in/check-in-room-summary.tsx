@@ -13,8 +13,10 @@ export type CheckInRoomDetails = {
   facilities: string[]
   totalAmount: string
   amountLeftToPay: string
+  bookingId?: string
   guestName?: string
   guestPhone?: string
+  guestEmail?: string
   guestCheckInDate?: string
   guestCheckOutDate?: string
   guestCount?: string

@@ -93,7 +93,11 @@ export function QuickActionModalShell({
               {selectLabel}
             </label>
 
-            <Select value={selectedRoom} onValueChange={onSelectedRoomChange}>
+            <Select
+              value={selectedRoom || undefined}
+              onValueChange={onSelectedRoomChange}
+              disabled={roomOptions.length === 0}
+            >
               <SelectTrigger
                 id={roomSelectId}
                 className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0"

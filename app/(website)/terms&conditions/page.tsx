@@ -4,6 +4,7 @@ import TemplateNineTermsPage from "@/template/(templateNine)/our-promise/page";
 import TemplateTwoTermsPage from "@/template/(templatetwo)/temptwo-terms/page";
 import TemplateOneTermsPage from "@/template/(templateone)/tempone-terms&conditions/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import { PublicWebsiteTermsConditionsDataLoader } from "@/components/common/public/PublicWebsiteTermsConditionsLoader";
 
 export default async function TermsRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,31 +12,56 @@ export default async function TermsRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <TemplateFiveTermsPage />;
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateFiveTermsPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourTermsPage />;
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateFourTermsPage />
+      </>
+    );
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineTermsPage />;
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateNineTermsPage />
+      </>
+    );
   }
 
     if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoTermsPage />;
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateTwoTermsPage />
+      </>
+    );
   }
 
     if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneTermsPage />;
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateOneTermsPage />
+      </>
+    );
   }
 
   return (
