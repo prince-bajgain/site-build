@@ -56,6 +56,7 @@ const Facility = () => {
           src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
           alt="Facilities"
           fill
+          unoptimized
           priority
           className="object-cover object-center"
           sizes="100vw"
@@ -78,10 +79,20 @@ const Facility = () => {
         <div className="max-w-7xl mx-auto py-16">
           <div className="border border-background p-4 lg:p-5 bg-background">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-              {facilities.length > 0 &&
+              {facilities && facilities.length > 0 ? (
                 facilities.map((facility) => (
                   <FacilityCard key={facility.id} facility={facility} />
-                ))}
+                ))
+              ) : (
+                <div className="col-span-full flex items-center justify-center py-20 min-h-56">
+                  <div className="flex items-center justify-center py-20 min-h-56">
+                    <p className="text-lg text-[#6F6357] font-light sm:text-lg"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      No facilities available
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

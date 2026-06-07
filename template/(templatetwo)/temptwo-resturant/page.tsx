@@ -77,6 +77,7 @@ export default function Restaurant() {
         <Image
           src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
           alt="Restaurant & Menu"
+          unoptimized
           fill
           priority
           className="object-cover object-center"
@@ -96,7 +97,7 @@ export default function Restaurant() {
       </section>
 
       {/* ─── Menu Section ─── */}
-      <main className="bg-background min-h-screen">
+      <main className="bg-[#F5F3F2] min-h-60">
         <div className="max-w-7xl mx-auto py-12">
 
           {/* Filter Tabs */}
@@ -105,9 +106,9 @@ export default function Restaurant() {
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat
-                  ? "bg-foreground text-background border-foreground"
-                  : "bg-transparent text-foreground/80 border-foreground/40 hover:border-foreground"
+                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
+                  ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
+                  : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
                   }`}
               >
                 {cat}
@@ -116,32 +117,41 @@ export default function Restaurant() {
           </div>
 
           {/* Menu Grid */}
-          <div className="bg-background border border-foreground/15 p-7 ">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="bg-[#E7E3DF] border border-[#C1B6AB] p-7">
+            {filtered.length > 0 ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-              {/* LEFT */}
-              <div className="flex flex-col gap-3">
-                {leftCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={`Rs ${item.price}`}
-                  />
-                ))}
+                {/* LEFT */}
+                <div className="flex flex-col gap-3">
+                  {leftCol.map((item) => (
+                    <MenuItem
+                      key={item.id}
+                      name={item.name}
+                      price={`Rs ${item.price}`}
+                    />
+                  ))}
+                </div>
+
+                {/* RIGHT */}
+                <div className="flex flex-col gap-3">
+                  {rightCol.map((item) => (
+                    <MenuItem
+                      key={item.id}
+                      name={item.name}
+                      price={`Rs ${item.price}`}
+                    />
+                  ))}
+                </div>
+
               </div>
-
-              {/* RIGHT */}
-              <div className="flex flex-col gap-3">
-                {rightCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={`Rs ${item.price}`}
-                  />
-                ))}
+            ) : (
+              <div className="flex items-center justify-center py-20 min-h-56">
+                <p className="text-lg text-[#6F6357] font-light sm:text-lg"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  No menu items available
+                </p>
               </div>
-
-            </div>
+            )}
           </div>
 
         </div>

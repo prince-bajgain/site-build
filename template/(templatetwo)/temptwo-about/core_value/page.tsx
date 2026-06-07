@@ -42,6 +42,7 @@ export default function CoreValuesHimalaya() {
                             </p>
                         </div>
                     ))}
+
                 </div>
 
             </div>

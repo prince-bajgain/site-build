@@ -38,7 +38,7 @@ function RoomCard({ room }: { room: Room }) {
         </div>
 
         <p className="text-xs text-foreground/80 mb-4">
-          {room.capacity} <span className="mx-1.5">·</span> {room.type}
+          {room.capacity} <span className="mx-1.5">·</span> {room.room_type}
         </p>
       </div>
 
@@ -105,11 +105,11 @@ export default function RoomsSuites() {
 
           {/* CATEGORY BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            {categories.map((cat,id) => (
+            {categories.map((cat) => (
               <button
-                key={id}
+                key={cat.id}
                 onClick={() => setActive("ALL")}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat
+                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat.name
                   ? "bg-foreground text-background border-foreground/80"
                   : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
                   }`}
