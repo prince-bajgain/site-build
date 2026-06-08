@@ -36,10 +36,7 @@ export default function RoomsGridSection({ room }: RoomCardProps) {
     return room.room_type === activeRoomTypeId;
   });
 
-  const allRoomTypes = [
-    { id: null, name: "All" },
-    ...roomTypes,
-  ];
+  const allRoomTypes = roomTypes;
 
 
   // Handle page changes
@@ -64,8 +61,8 @@ export default function RoomsGridSection({ room }: RoomCardProps) {
         <button
           onClick={() => setActiveRoomTypeId(null)}
           className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200 ${activeRoomTypeId === null
-            ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
-            : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
+              ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
+              : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
             }`}
           style={{ fontFamily: "var(--font-manrope)" }}
         >
@@ -74,10 +71,9 @@ export default function RoomsGridSection({ room }: RoomCardProps) {
 
         {allRoomTypes.map((f) => (
           <button
-            key={f.id ?? "all"}
+            key={f.id}
             onClick={() => setActiveRoomTypeId(f.id)}
-            className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200 cursor-pointer ${activeRoomTypeId === f.id ||
-                (activeRoomTypeId === null && f.id === null)
+            className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200 cursor-pointer ${activeRoomTypeId === f.id
                 ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
                 : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
               }`}
