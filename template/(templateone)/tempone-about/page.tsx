@@ -8,12 +8,9 @@ import LeaderShipTeam from "./component/LeaderShip_Team";
 import CoreValues from "./component/CoreValues";
 import { useHomePageData } from "@/hooks/public/home";
 
-type AboutContentProps = {
-  domain?: string;
-};
 
-const AboutContent = ({ domain }: AboutContentProps) => {
-  const { aboutUs } = useTemplateAbout(domain);
+const AboutContent = () => {
+  const { aboutUs } = useTemplateAbout();
   const {data} = useHomePageData();
   const bgImage = data?.data?.header_and_hero?.background_image;
   console.log(bgImage, "bg image");
@@ -32,26 +29,26 @@ const AboutContent = ({ domain }: AboutContentProps) => {
       />
 
       {/* About Section */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-background py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-1 lg:px-2">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20">
 
             {/* ─── Text Section ─── */}
             <div className="flex-1">
               {/* Label */}
-              <p className="text-sm md:text-[13px] font-bold tracking-[0.2em] uppercase text-[#C9960C] mb-2">
+              <p className="text-sm md:text-[13px] font-bold tracking-[0.2em] uppercase text-primary mb-2">
                 About Us
               </p>
 
               {/* Heading + underline */}
               <h2
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-4xl md:text-5xl font-light text-[#0D2137] mb-3 leading-tight"
+                className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-tight"
               >
                 {aboutUs?.title1 || "Our Story"}
               </h2>
-              <span className="block w-16 h-0.5 bg-[#C9960C] mb-8" />
-              <p className="text-[#15395B] leading-[1.9] text-sm md:text-[15px] mt-5">
+              <span className="block w-16 h-0.5 bg-primary mb-8" />
+              <p className="text-foreground/80 leading-[1.9] text-sm md:text-[15px] mt-5">
                 {aboutUs?.title2 }
               </p>
             </div>
@@ -83,7 +80,7 @@ const AboutContent = ({ domain }: AboutContentProps) => {
             <div className="flex flex-col items-center text-center">
               <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
-                  className="text-4xl md:text-5xl font-bold text-[#C9960C]"
+                  className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {aboutUs?.year_of_establishment || 0}
@@ -99,13 +96,13 @@ const AboutContent = ({ domain }: AboutContentProps) => {
             <div className="flex flex-col items-center text-center">
               <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
-                  className="text-4xl md:text-5xl font-bold text-[#C9960C]"
+                  className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {aboutUs?.team_member_counts || 0}
                 </h4>
 
-                <span className="text-2xl md:text-3xl text-[#C9960C] font-bold">
+                <span className="text-2xl md:text-3xl text-primary font-bold">
                   +
                 </span>
               </div>
@@ -119,13 +116,13 @@ const AboutContent = ({ domain }: AboutContentProps) => {
             <div className="flex flex-col items-center text-center">
               <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
-                  className="text-4xl md:text-5xl font-bold text-[#C9960C]"
+                  className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {aboutUs?.happy_guests_count || 0}
                 </h4>
 
-                <span className="text-2xl md:text-3xl text-[#C9960C] font-bold">
+                <span className="text-2xl md:text-3xl text-primary font-bold">
                   +
                 </span>
               </div>
@@ -139,13 +136,13 @@ const AboutContent = ({ domain }: AboutContentProps) => {
             <div className="flex flex-col items-center text-center">
               <div className="flex justify-center items-baseline gap-1 min-h-17.5">
                 <h4
-                  className="text-4xl md:text-5xl font-bold text-[#C9960C]"
+                  className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
                 >
                   {aboutUs?.awards_count || 0}
                 </h4>
 
-                <span className="text-2xl md:text-3xl text-[#C9960C] font-bold">
+                <span className="text-2xl md:text-3xl text-primary font-bold">
                   +
                 </span>
               </div>

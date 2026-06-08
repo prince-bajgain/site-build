@@ -4,6 +4,7 @@ import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/pag
 import TemplateNineGalleryPage from "@/template/(templateNine)/photos/page";
 import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
 
 export default async function GalleryRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -11,31 +12,46 @@ export default async function GalleryRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
-    return <GalleryPage />;
+    return <>
+    <PublicWebsiteGalleryDataLoader />
+      <GalleryPage />
+    </>
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <TemplateFourGalleryPage />;
+    return <>  
+    <PublicWebsiteGalleryDataLoader />
+      <TemplateFourGalleryPage />
+    </>
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <TemplateNineGalleryPage />;
+    return <>  
+    <PublicWebsiteGalleryDataLoader />
+      <TemplateNineGalleryPage />
+    </>
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <TemplateOneGalleryPage />;
+    return <>  
+    <PublicWebsiteGalleryDataLoader />
+      <TemplateOneGalleryPage />
+    </>
   }
 
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <TemplateTwoGalleryPage />;
+    return <>  
+    <PublicWebsiteGalleryDataLoader />
+      <TemplateTwoGalleryPage />
+    </>
   }
 
   return (

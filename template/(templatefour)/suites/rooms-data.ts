@@ -3,8 +3,10 @@ export const rooms = [
         id: 1,
         slug: "standard-room",
         title: "Standard Room",
+        subtitle: "Standard Room",
+        guests: 3,
         category: "DELUXE ROOM",
-        price: "$1,700",
+        price: "Rs 5,000",
         image:
             "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
         amenities: [

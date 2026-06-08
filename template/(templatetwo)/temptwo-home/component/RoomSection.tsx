@@ -75,15 +75,15 @@ function RoomCard({
           className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
         />
 
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-foreground/20" />
       </div>
 
-      <div className="bg-[#F5F3F2] px-6 py-5">
+      <div className="bg-background px-6 py-5">
 
         {/* Room Name */}
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-[#463F37] text-3xl md:text-4xl font-light mb-3 leading-snug"
+          className="text-foreground text-3xl md:text-4xl font-light mb-3 leading-snug"
         >
           {room.name}
         </h3>
@@ -93,16 +93,16 @@ function RoomCard({
           {room.amenities.map((a, i) => (
             <span
               key={a}
-              className={`${inter.className} flex items-center gap-2 text-[#594F46] text-xs font-semibold uppercase tracking-[0.08em]`}
+              className={`${inter.className} flex items-center gap-2 text-foreground text-xs font-semibold uppercase tracking-[0.08em]`}
             >
-              {i > 0 && <span className="text-[#594F46] font-bold">•</span>}
+              {i > 0 && <span className="text-foreground font-bold">•</span>}
               {a}
             </span>
           ))}
         </div>
 
         {/* Price */}
-        <p className={`${inter.className} text-[#6F6357] text-[12px] font-semibold tracking-[0.14em] uppercase`}>
+        <p className={`${inter.className} text-foreground text-[12px] font-semibold tracking-[0.14em] uppercase`}>
           {room.price}
         </p>
       </div>
@@ -115,18 +115,18 @@ const RoomSection = () => {
   const halfRooms = rooms.filter((r) => r.layout === "half");
 
   return (
-    <section className="bg-[#F5F3F2] py-10 lg:py-12 ">
+    <section className="bg-background py-10 lg:py-12 ">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
-          <p className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-[#594F46] mb-3`}>
+          <p className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3`}>
             Accommodations
           </p>
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#463F37] leading-tight"
+            className="text-4xl md:text-5xl font-light text-foreground leading-tight"
           >
             Rooms &amp; Suites
           </h2>

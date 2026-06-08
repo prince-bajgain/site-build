@@ -16,12 +16,12 @@ const facilities: FacilitiesProps[] = [
 
 export default function FacilitiesSection() {
     return (
-        <section className="w-full bg-[#0B1F33] py-20 lg:py-24">
+        <section className="w-full bg-foreground py-20 lg:py-24">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
              {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-[#C9960C]">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-primary">
             World Class 
           </p>
           <h2
@@ -30,7 +30,7 @@ export default function FacilitiesSection() {
           >
             Facilities
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+          <span className="block w-16 h-[2px] bg-primary" />
         </div>
 
             {/* Grid */}
@@ -38,13 +38,13 @@ export default function FacilitiesSection() {
                 {facilities.map(({ icon: Icon, label }, index) => (
                     <div
                         key={`${label}-${index}`}
-                        className="border border-white/10 bg-white/5 
+                        className="border border-foreground/95 bg-foreground/95 
       flex flex-col items-center justify-center 
       py-6 px-6 text-center"
                     >
                         <Icon
                             size={30}
-                            className="text-[#C9960C] mb-3"
+                            className="text-primary mb-3"
                             strokeWidth={1.5}
                         />
 

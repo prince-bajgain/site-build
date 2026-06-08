@@ -25,20 +25,23 @@ export const API_ENDPOINTS = {
     UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
     GET_FACILITIES: `/api/v1/facilities/facilities/`,
     FACILITIES_BASE: `/api/v1/facilities/facilities/`,
+    CONTACT_GET:`/api/v1/contact/contact-info/get/`,
+    CONTACT_UPDATES: `/api/v1/contact/contact-info/update/`,
     GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
     UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
     AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,
     GUEST_TESTIMONIAL_BASE: `/api/v1/home-page/testemonail/`,
     BENEFITS_BASE: `/api/v1/home-page/benefits/`,
-    ROOM_BASE: `/api/v1/rooms/rooms/`,
     CORE_VALUES_BASE: `/api/v1/aboutus/core-values/`,
     TEAM_MEMBERS_BASE: `/api/v1/aboutus/teams/`,
     RESTAURANT_MENU_CATEGORY_BASE: `/api/v1/resturant-menu/menu-category/`,
     RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu-item/`,
+    ROOM_BASE: `/api/v1/room/rooms/`,
     ROOM_FACILITIES_CATEGORY_BASE: `/api/v1/room/room-facilities-categories/`,
     ROOM_FACILITIES_ITEM_BASE: `/api/v1/room/room-facilities-items/`,
     ROOM_TYPE_BASE: `/api/v1/room/room-type/`,
     ROOM_IMAGE_BASE: `/api/v1/room/room-image/`,
+    ROOM_FLOORS_BASE: `/api/v1/room/floors/`,
     GALLERY_CATEGORY_BASE: `/api/v1/gallery/gallery-category/`,
     GALLERY_IMAGE_BASE: `/api/v1/gallery/gallery-image/`,
     GET_PRIVACY_POLICY: `/api/v1/terms-and-conditions/privacy-policy/get/`,
@@ -50,12 +53,17 @@ export const API_ENDPOINTS = {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
   BOOKING: {
+    BASE: `/api/v1/booking/bookings/`,
     DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
     BOOKINGS: `/api/v1/booking/bookings/`,
   },
   TEMPLATES: {
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   },
+  THEME: {
+    GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
+    UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
+  }
 };
 
 export default API_ENDPOINTS;

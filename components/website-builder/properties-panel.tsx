@@ -32,12 +32,16 @@ import { useRestaurantMenuItems } from '@/hooks/client/website-builder/use-resta
 import { useGalleryCategories } from '@/hooks/client/website-builder/use-gallery-categories';
 import { useGalleryImages } from '@/hooks/client/website-builder/use-gallery-images';
 import FacilityValueSection from './common/facility-values';
+import HomeFacilitiesSection from './sub-section/home/home-facilities';
+import FacilityCategorySection from './sub-section/home/home-facility-categories';
+import FloorSection from './sub-section/home/home-room-floors';
 import GalleryValueSection from './sub-section/gallery/gallery-value';
 import GalleryAddModal from './modals/gallery-modal/gallery-modal';
 import GalleryCategoryModal from './modals/gallery-modal/category-modal';
 import PolicyValueSection from './sub-section/privacy-policy/policy-value';
 import TermsValueSection from './sub-section/terms-conditions/terms-value';
 import { usePolicyContent } from '@/hooks/client/website-builder/use-policy-content';
+import FloorAddModal from './modals/room-modal/floor-modal';
 
 interface PropertiesPanelProps {
   selectedSection: Section | null;
@@ -55,8 +59,11 @@ export default function PropertiesPanel({
   const [isLeadershipModalOpen, setIsLeadershipModalOpen] = useState(false);
   const [openTestimonialsSignal, setOpenTestimonialsSignal] = useState(0);
   const [openFacilitiesSignal, setOpenFacilitiesSignal] = useState(0);
+  const [openFacilityCategorySignal, setOpenFacilityCategorySignal] = useState(0);
+  const [openFacilityItemSignal, setOpenFacilityItemSignal] = useState(0);
+  const [openRoomFloorSignal, setOpenRoomFloorSignal] = useState(0);
+  const [isFloorModalOpen, setIsFloorModalOpen] = useState(false);
   const [openValuesSignal, setOpenValuesSignal] = useState<number>(0);
-  const [, setIsRoomyRoomModalOpen] = useState(false);
   const [isRestroMenuModalOpen, setIsRestroMenuModalOpen] = useState(false);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -146,6 +153,9 @@ export default function PropertiesPanel({
   const isRestroMenuSection = selectedSection.type === 'menu';
   const { addMenuItem, updateMenuItem } = useRestaurantMenuItems(isRestroMenuSection);
   const isFacilitiesSection = selectedSection.type === 'facilities';
+  const isHomeFacilitiesSection = isFacilitiesSection && pageType === PAGE_TYPES.home;
+  const isFacilityCategoriesSection = selectedSection.type === 'facility-categories' && pageType === PAGE_TYPES.home;
+  const isRooomFloorsSection = selectedSection.type === 'floors' && pageType === PAGE_TYPES.home;
   const isGallerySection = selectedSection.type === 'gallery';
   const { categories: galleryCategories } = useGalleryCategories(isGallerySection);
   const { addImage: addImageFromPanel } = useGalleryImages(isGallerySection);
@@ -214,7 +224,31 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Value
           </button>
-        ) : isFacilitiesSection ? (
+        ) : isHomeFacilitiesSection ? (
+            <button
+              onClick={() => setOpenFacilityItemSignal((prev) => prev + 1)}
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            >
+              <Plus className="h-4 w-4" />
+              Add Facility Item
+            </button>
+        ) : isFacilityCategoriesSection ? (
+            <button
+              onClick={() => setOpenFacilityCategorySignal((prev) => prev + 1)}
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            >
+              <Plus className="h-4 w-4" />
+              Add Facility Category
+            </button>
+        ) :  isRooomFloorsSection ? (
+            <button
+              onClick={() => setOpenRoomFloorSignal((prev) => prev + 1)}
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+            >
+              <Plus className="h-4 w-4" />
+              Add Room Floor
+            </button>
+        ) :  isFacilitiesSection ? (
           <button
             onClick={() => setOpenFacilitiesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
@@ -232,7 +266,7 @@ export default function PropertiesPanel({
           </button>
         ) : isRoomyRoomsSection ? (
           <button
-            onClick={() => setIsRoomyRoomModalOpen(true)}
+            onClick={() => setOpenRoomTypeSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
           >
             <Plus className="h-4 w-4" />
@@ -317,7 +351,7 @@ export default function PropertiesPanel({
             isContactDirty ? (
               <button
                 className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-                  disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
+                disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
                 onClick={() => void contactSaveHandlerRef.current?.()}
               >
                 {isContactSaving ? (
@@ -393,7 +427,25 @@ export default function PropertiesPanel({
         />
       )}
 
-      {selectedSection.type === 'facilities' && (
+      {selectedSection.type === 'facilities' && pageType === PAGE_TYPES.home && (
+        <HomeFacilitiesSection
+          openAddModalSignal={openFacilityItemSignal}
+        />
+      )}
+
+      {selectedSection.type === 'facility-categories' && pageType === PAGE_TYPES.home && (
+        <FacilityCategorySection
+          openAddModalSignal={openFacilityCategorySignal}
+        />
+      )}
+
+      {selectedSection.type === 'floors' && pageType === PAGE_TYPES.home && (
+        <FloorSection
+          openAddModalSignal={openRoomFloorSignal}
+        />
+      )}
+
+      {selectedSection.type === 'facilities' && pageType !== PAGE_TYPES.home && (
         <FacilityValueSection openAddModalSignal={openFacilitiesSignal} />
       )}
 
@@ -402,7 +454,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'room-types' && pageType === PAGE_TYPES.rooms && (
-        <RoomyRoomsSection />
+        <RoomyRoomsSection openAddModalSignal={openRoomTypeSignal} />
       )}
 
       {selectedSection.type === 'contact' && (
@@ -432,6 +484,12 @@ export default function PropertiesPanel({
       <BenefitAddModal
         open={isBenefitModalOpen}
         onOpenChange={setIsBenefitModalOpen}
+      />
+
+      <FloorAddModal
+        open={isFloorModalOpen}
+        onOpenChange={setIsFloorModalOpen}
+        mode={"add"}
       />
 
       {selectedSection.type === 'story' && pageType === PAGE_TYPES.about && (

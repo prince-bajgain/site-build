@@ -2,6 +2,10 @@ import apiClient from "@/services/axios-api-client";
 import API_ENDPOINTS from "@/services/api.config";
 import { z } from "zod";
 
+type ApiResponse<T> = {
+  data?: T;
+};
+
 const RoomFacilityCategorySchema = z.object({
   id: z.number(),
   created_at: z.string(),
@@ -23,11 +27,18 @@ type UpdateCategoryPayload = {
 };
 
 const parseCategoriesResponse = (raw: unknown): RoomFacilityCategory[] => {
-  return RoomFacilityCategoryListSchema.parse(Array.isArray(raw) ? raw : []);
+  if (Array.isArray(raw)) {
+    return RoomFacilityCategoryListSchema.parse(raw);
+  }
+
+  const payload = raw && typeof raw === "object" ? (raw as ApiResponse<unknown[]>) : {};
+  return RoomFacilityCategoryListSchema.parse(payload.data ?? []);
 };
 
 const parseCategoryResponse = (raw: unknown): RoomFacilityCategory => {
-  return RoomFacilityCategorySchema.parse(raw);
+  const payload = raw && typeof raw === "object" ? (raw as ApiResponse<unknown>) : {};
+  const data = payload.data ?? raw;
+  return RoomFacilityCategorySchema.parse(data);
 };
 
 export const getRoomFacilityCategories = async (): Promise<RoomFacilityCategory[]> => {
@@ -46,16 +57,16 @@ export const createRoomFacilityCategory = async (
 };
 
 export const updateRoomFacilityCategory = async (
-  slug: string,
+  id: number | string,
   payload: UpdateCategoryPayload
 ): Promise<RoomFacilityCategory> => {
   const response = await apiClient.patch(
-    `${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_CATEGORY_BASE}${slug}/`,
+    `${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_CATEGORY_BASE}${id}/`,
     payload
   );
   return parseCategoryResponse(response.data);
 };
 
-export const deleteRoomFacilityCategory = async (slug: string): Promise<void> => {
-  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_CATEGORY_BASE}${slug}/`);
+export const deleteRoomFacilityCategory = async (id: number | string): Promise<void> => {
+  await apiClient.delete(`${API_ENDPOINTS.WEBSITE_BUILDER.ROOM_FACILITIES_CATEGORY_BASE}${id}/`);
 };

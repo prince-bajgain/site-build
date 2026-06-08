@@ -1,3 +1,4 @@
+import { DEFAULT_THEME } from "@/components/client/configure-theme/types";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type CurrentOrganizationState = {
@@ -7,6 +8,13 @@ export type CurrentOrganizationState = {
   organizationId: number | null;
   domain: string | null;
   isLoaded: boolean;
+    theme: {
+    primary_color: string,
+    secondary_color: string,
+    accent_color: string,
+    background_color: string,
+    foreground_color: string,
+  } | null,
 };
 
 const initialState: CurrentOrganizationState = {
@@ -16,6 +24,7 @@ const initialState: CurrentOrganizationState = {
   organizationId: null,
   domain: null,
   isLoaded: false,
+  theme: null,
 };
 
 const currentOrganizationSlice = createSlice({
@@ -32,6 +41,7 @@ const currentOrganizationSlice = createSlice({
       state.organizationId = action.payload.organizationId;
       state.domain = action.payload.domain;
       state.isLoaded = true;
+      state.theme = action.payload.theme || DEFAULT_THEME
     },
     clearCurrentOrganization: () => ({
       ...initialState,

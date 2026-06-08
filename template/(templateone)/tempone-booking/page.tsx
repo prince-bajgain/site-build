@@ -94,7 +94,7 @@ export default function BookingPage() {
                 name=""
             />
 
-            <div className="bg-white min-h-screen py-10 px-4 font-serif">
+            <div className="bg-background min-h-screen py-10 px-4 font-serif">
 
                 {/* Step Indicator */}
                 <div className="flex items-center justify-center mb-10">
@@ -104,26 +104,26 @@ export default function BookingPage() {
                                 <div
                                     className={`w-10 h-10 border flex items-center justify-center text-sm
                                     ${i === currentStep
-                                            ? "bg-[#AB800A] text-white border-[#AB800A]"
-                                            : "border-[#AB800A] text-[#AB800A]"
+                                            ? "bg-primary text-background border-primary"
+                                            : "border-primary text-primary"
                                         }`}
                                 >
                                     {i + 1}
                                 </div>
-                                <span className="text-[10px] tracking-widest font-bold text-[#AB800A] uppercase">
+                                <span className="text-[10px] tracking-widest font-bold text-primary uppercase">
                                     {label}
                                 </span>
                             </div>
 
                             {i < steps.length - 1 && (
-                                <div className="w-20 h-px bg-[#AB800A] mb-5" />
+                                <div className="w-20 h-px bg-primary mb-5" />
                             )}
                         </div>
                     ))}
                 </div>
 
                 {/* Card */}
-                <div className="max-w-2xl mx-auto bg-[#FAF5E7] border border-[#e0d9b5] p-10">
+                <div className="max-w-2xl mx-auto bg-background border border-primary/5 p-10">
 
                     {/* STEP 1 */}
                     {currentStep === 0 && (
@@ -134,7 +134,7 @@ export default function BookingPage() {
 
                                 {/* Check-in */}
                                 <div>
-                                    <label className="text-[10px] uppercase text-[#AB800A] font-bold">
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         Check-in Date <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -146,13 +146,13 @@ export default function BookingPage() {
                                         onFocus={(e) => (e.target.type = "date")}
                                         onBlur={(e) => !checkIn && (e.target.type = "text")}
                                         onChange={(e) => setCheckIn(e.target.value)}
-                                        className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
+                                        className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
                                     />
                                 </div>
 
                                 {/* Check-out */}
                                 <div>
-                                    <label className="text-[10px] uppercase text-[#AB800A] font-bold">
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         Check-out Date <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -164,7 +164,7 @@ export default function BookingPage() {
                                         onFocus={(e) => (e.target.type = "date")}
                                         onBlur={(e) => !checkOut && (e.target.type = "text")}
                                         onChange={(e) => setCheckOut(e.target.value)}
-                                        className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm outline-none"
+                                        className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
                                     />
                                 </div>
                             </div>
@@ -173,7 +173,7 @@ export default function BookingPage() {
 
                                 {/* Room */}
                                 <div>
-                                    <label className="text-[10px] uppercase text-[#AB800A] font-bold">
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         Room <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
@@ -181,7 +181,7 @@ export default function BookingPage() {
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
                                             required
-                                            className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>
                                                 Select Room No.
@@ -192,13 +192,13 @@ export default function BookingPage() {
                                             <option value="3">Room No. 3</option>
                                         </select>
 
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
                                 </div>
 
                                 {/* Guests */}
                                 <div>
-                                    <label className="text-[10px] uppercase text-[#AB800A] font-bold">
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
@@ -206,14 +206,14 @@ export default function BookingPage() {
                                             value={guests}
                                             onChange={(e) => setGuests(e.target.value)}
                                             required
-                                            className="w-full bg-transparent border-b border-[#AB800A] py-2 text-sm appearance-none"
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>Select Guests</option>
                                             <option value="1">1 Guest</option>
                                             <option value="2">2 Guests</option>
                                             <option value="3">3 Guests</option>
                                         </select>
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
                                 </div>
                             </div>
@@ -221,7 +221,7 @@ export default function BookingPage() {
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className="bg-[#C9960C] text-white px-7 py-2 text-xs uppercase tracking-widest"
+                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest"
                                 >
                                     Continue
                                 </button>

@@ -3,25 +3,81 @@
 import Image from "next/image";
 import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 
 const ContactContent = () => {
-  const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Get contact info
+  const { data: contactInfoData } = useGetContactInfo();
+  const contact = contactInfoData?.data;
+
+  // Create contact message
+  const contactMutation = useCreateContactMessage();
+
+   const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
     e.preventDefault();
 
-    console.log(form);
+    await contactMutation.mutateAsync({
+      name: formData.fullName,
+      email: formData.email,
+      message: formData.message,
+    });
 
-    setForm({
-      firstName: "",
-      lastName: "",
+    setFormData({
+      fullName: "",
+      email: "",
       message: "",
     });
   };
+
+
+  const contactInfo = [
+    {
+      icon: (
+        <MapPin
+          size={18}
+          className=" text-light-4 mt-0.5 shrink-0"
+        />
+      ),
+      text:
+        contact?.address1 ||
+       "",
+    },
+    {
+      icon: (
+        <Phone
+          size={18}
+          className=" text-light-4 shrink-0"
+        />
+      ),
+      text: contact?.phone_number1 ,
+    },
+    {
+      icon: (
+        <Mail
+          size={18}
+          className=" text-light-4 shrink-0"
+        />
+      ),
+      text: contact?.email2 ,
+    },
+  ];
 
   return (
     <div>
@@ -33,6 +89,7 @@ const ContactContent = () => {
           src="/public/hotel-image.jpg"
           alt="About Us - Hotel Darbar"
           fill
+          unoptimized
           priority
           className="object-cover object-center"
         />
@@ -66,7 +123,7 @@ const ContactContent = () => {
 
                {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-                <Image src="/line(2).png" alt="line" width={324} height={24} />
+                <Image src="/line(2).png" alt="line" unoptimized width={324} height={24} />
             </div>
 
             <p className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto" 
@@ -90,7 +147,6 @@ const ContactContent = () => {
               </h2>
 
               <form
-                onSubmit={handleSubmit}
                 className="flex flex-col gap-8"
               >
 
@@ -105,13 +161,10 @@ const ContactContent = () => {
 
                     <input
                       type="text"
-                      value={form.firstName}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          firstName: e.target.value,
-                        })
-                      }
+                      name="fullName"
+                      value={formData.fullName}
+                      style={{ fontFamily: "'Cormorant Garamond', serif"}}
+                      onChange={handleChange}
                       className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-9 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
                     />
                   </div>
@@ -119,18 +172,15 @@ const ContactContent = () => {
                   <div>
                     <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                      Last name
+                      Email
                     </label>
 
                     <input
-                      type="text"
-                      value={form.lastName}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          lastName: e.target.value,
-                        })
-                      }
+                      type="email"
+                      name="email"
+                       style={{ fontFamily: "'Cormorant Garamond', serif"}}
+                      value={formData.email}
+                      onChange={handleChange}
                       className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
                     />
                   </div>
@@ -145,19 +195,17 @@ const ContactContent = () => {
 
                   <textarea
                     rows={6}
-                    value={form.message}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        message: e.target.value,
-                      })
-                    }
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    style={{ fontFamily: "'Cormorant Garamond', serif"}}
                     className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors resize-none"
                   />
                 </div>
 
                 {/* Submit */}
                 <button
+                onClick={handleSubmit}
                   type="submit"
                   className="w-full bg-light-4 hover:bg-red-800 text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
@@ -172,63 +220,38 @@ const ContactContent = () => {
               {/* Contact Info */}
               <div className=" flex flex-col gap-6 pb-4">
 
-                {/* Address */}
-                <div className="flex items-center gap-4">
+               {
+                contactInfo.map((item,index) => (
+                 <div key={index} className="flex items-center gap-4">
                   <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-light-4" />
+                    {item.icon}
                   </div>
 
                   <span className="text-[16px] text-neutral-11" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    Kathmandu, Nepal
+                    {item.text}
                   </span>
                 </div>
-
-                {/* Phone */}
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0"
-                >
-                    <Phone className="w-4 h-4 text-light-4" />
-                  </div>
-
-                  <a
-                    href="tel:+97712345678"
-                    className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors"  style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    +977 1 234 5678
-                  </a>
-                </div>
-
-                {/* Email */}
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4 text-light-4" />
-                  </div>
-
-                  <a
-                    href="mailto:himalaya@company.com"
-                    className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }} >
-                    himalaya@company.com
-                  </a>
-                </div>
+                ))
+               }
               </div>
 
               {/* Map */}
-              <div className="border border-neutral-200 flex-1 min-h-[280px]">
-                <iframe
-                  title="Hotel Darbar Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56516.31625952508!2d85.29111791757811!3d27.70895594440727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307baabf%3A0xb5137c1bf18db1ea!2sKathmandu%2C%20Nepal!5e0!3m2!1sen!2s!4v1716000000000!5m2!1sen!2s"
-                  width="100%"
-                  height="100%"
-                  style={{
-                    border: 0,
-                    minHeight: "280px",
-                    display: "block",
-                  }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+              <div className="border border-neutral-200 flex-1 min-h-70">
+               {contact?.imap && (
+                  <div className="w-full h-full">
+                    <iframe
+                      src={
+                        contact.imap?.match(/src="([^"]+)"/)?.[1] ||
+                        contact.imap?.replace(/"/g, "").trim()
+                      }
+                      className="w-full h-full border-0 rounded-sm"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Hotel Location"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>

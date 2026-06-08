@@ -26,7 +26,7 @@ export default function FacilitiesSection() {
 
             {/* Heading */}
             <div className="text-center mb-10">
-                <p className="text-[15px] font-medium tracking-[.2em] text-[#D4680A] uppercase mb-4 font-georgia">
+                <p className="text-[15px] font-medium tracking-[.2em] text-primary uppercase mb-4 font-georgia">
                     World Class
                 </p>
 
@@ -44,13 +44,13 @@ export default function FacilitiesSection() {
                 {facilities.map(({ icon: Icon, label }, index) => (
                     <div
                         key={`${label}-${index}`}
-                        className="border border-white/10 bg-white/5 
+                        className="border border-background/10 bg-background/5 
       flex flex-col items-center justify-center 
       py-6 px-6 text-center"
                     >
                         <Icon
                             size={30}
-                            className="text-[#C9960C] mb-3"
+                            className="text-primary mb-3"
                             strokeWidth={1.5}
                         />
 

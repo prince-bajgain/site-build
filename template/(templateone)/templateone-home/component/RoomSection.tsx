@@ -37,19 +37,19 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
       />
 
       {/* Default gradient */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
+      <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-foreground/20 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
 
       {/* Hover gradient */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/55 to-black/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/55 to-foreground/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
 
       {/* Default — price + title only */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
-        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#C9960C] mb-1">
+        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-secondary mb-1">
           From <span>{room.price}</span>
         </p>
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-3xl font-light leading-tight"
+          className="text-background text-3xl font-light leading-tight"
         >
           {room.title}
         </h3>
@@ -57,19 +57,19 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
 
       {/* Hover — price + title + amenities */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#C9960C] mb-1">
+        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-primary mb-1">
           From <span>{room.price}</span>
         </p>
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-3xl font-light leading-tight mb-4"
+          className="text-background text-3xl font-light leading-tight mb-4"
         >
           {room.title}
         </h3>
         <div className="flex flex-wrap gap-x-3 gap-y-1.5">
           {room.amenities.map((a) => (
-            <span key={a} className="flex items-center gap-1.5 text-white/85 text-xs">
-              <span className="w-1 h-1 rounded-full bg-[#C9960C] shrink-0" />
+            <span key={a} className="flex items-center gap-1.5 text-background text-xs">
+              <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
               {a}
             </span>
           ))}
@@ -86,16 +86,16 @@ export default function LuxuryRoomsSection() {
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-[#C9960C] mb-5">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-primary mb-5">
             Accommodations
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#0D2137] mb-4 leading-tight"
+            className="text-4xl md:text-5xl font-light text-foreground mb-4 leading-tight"
           >
             Luxury Rooms &amp; Suites
           </h2>
-          <span className="block w-16 h-[2px] bg-[#C9960C]" />
+          <span className="block w-16 h-0.5 bg-primary" />
         </div>
 
         {/* Cards Grid */}

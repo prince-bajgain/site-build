@@ -14,7 +14,7 @@ export function ClientDashboardPageContent() {
 
   return (
     <section className="space-y-4">
-      <DashboardTopBar userName="Pramesh Katuwal" />
+      <DashboardTopBar />
       <KpiStatCards metrics={metrics} isLoading={isLoading} />
       <QuickActionsPanel />
       <RoomBookingsPanel rows={rows} isLoading={isBookingsLoading} />

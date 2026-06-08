@@ -42,8 +42,6 @@ export function MenuPanel({
   onAddCategory,
   onAddDish,
   onViewDetails,
-  onEditDetails,
-  onDeleteDetails,
 }: MenuPanelProps) {
   const [activeTab, setActiveTab] = useState("Breakfast");
   const [currentPage, setCurrentPage] = useState(1);

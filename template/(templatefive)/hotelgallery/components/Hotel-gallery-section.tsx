@@ -2,92 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 
 type GalleryImage = {
   src: string;
   alt: string;
-  category: "rooms" | "restaurant" | "facilities";
+  category: string;
   aspectRatio?: "tall" | "wide" | "square";
 };
-
-type GallerySectionProps = {
-  images?: GalleryImage[];
-};
-
-const defaultImages: GalleryImage[] = [
-  {
-    src: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&auto=format&fit=crop&q=80",
-    alt: "Deluxe Room",
-    category: "rooms",
-    aspectRatio: "wide",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop&q=80",
-    alt: "Restaurant",
-    category: "restaurant",
-    aspectRatio: "tall",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80",
-    alt: "Spa",
-    category: "facilities",
-    aspectRatio: "square",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&auto=format&fit=crop&q=80",
-    alt: "Suite",
-    category: "rooms",
-    aspectRatio: "tall",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop&q=80",
-    alt: "Gym",
-    category: "facilities",
-    aspectRatio: "wide",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&auto=format&fit=crop&q=80",
-    alt: "Bar",
-    category: "restaurant",
-    aspectRatio: "square",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&auto=format&fit=crop&q=80",
-    alt: "Deluxe",
-    category: "rooms",
-    aspectRatio: "square",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&auto=format&fit=crop&q=80",
-    alt: "Dining",
-    category: "restaurant",
-    aspectRatio: "tall",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&auto=format&fit=crop&q=80",
-    alt: "Ballroom",
-    category: "facilities",
-    aspectRatio: "wide",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&auto=format&fit=crop&q=80",
-    alt: "Standard Room",
-    category: "rooms",
-    aspectRatio: "wide",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&auto=format&fit=crop&q=80",
-    alt: "Cocktails",
-    category: "restaurant",
-    aspectRatio: "square",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&auto=format&fit=crop&q=80",
-    alt: "Pool",
-    category: "facilities",
-    aspectRatio: "tall",
-  },
-];
 
 const aspectMap = {
   tall: "aspect-[3/4]",
@@ -95,27 +17,49 @@ const aspectMap = {
   square: "aspect-square",
 };
 
-const filters = [
-  { label: "All", value: "all" },
-  { label: "Rooms", value: "rooms" },
-  { label: "Restaurant & Bar", value: "restaurant" },
-  { label: "Facilities", value: "facilities" },
-] as const;
+export default function GallerySection() {
+  const {
+    galleryList = [],
+    galleryCategoriesList = [],
+    galleryStatus,
+  } = useCommonGalleryPageData();
 
-type FilterValue = "all" | GalleryImage["category"];
-
-export default function GallerySection({
-  images = defaultImages,
-}: GallerySectionProps) {
-  const [active, setActive] = useState<FilterValue>("all");
+  const [active, setActive] = useState("all");
   const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
 
-  const filtered = images.filter(
-    (img) => active === "all" || img.category === active,
+
+  const filters = [
+    { label: "All", value: "all" },
+    ...galleryCategoriesList.map((category: any) => ({
+      label: category.name,
+      value: category.id.toString(),
+    })),
+  ];
+
+  const transformedImages: GalleryImage[] = galleryList.map(
+    (gallery: any, index: number) => {
+      const aspectRatios: ("wide" | "tall" | "square")[] = [
+        "wide",
+        "tall",
+        "square",
+      ];
+
+      return {
+        src: gallery.image,
+        alt: gallery.name,
+        category: gallery.category?.toString(),
+        aspectRatio: aspectRatios[index % 3],
+      };
+    }
+  );
+
+  const filtered = transformedImages.filter(
+    (img) => active === "all" || img.category === active
   );
 
   const openLightbox = (img: GalleryImage) => {
     setLightbox(img);
+    document.body.style.overflow = "hidden";
   };
 
   const closeLightbox = () => {
@@ -125,58 +69,72 @@ export default function GallerySection({
 
   return (
     <section className="w-full">
+      {/* Filters */}
       <div className="flex flex-wrap justify-center gap-0.5 px-4 py-10 lg:py-14">
-        {filters.map((f) => (
+        {filters.map((filter) => (
           <button
-            key={f.value}
-            onClick={() => setActive(f.value as FilterValue)}
-            className={`border px-5 py-2 text-xs md:text-sm font-medium uppercase tracking-[0.14em] transition-all duration-200
-              ${
-                active === f.value
-                  ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
-                  : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
+            key={filter.value}
+            onClick={() => setActive(filter.value)}
+            className={`border px-5 py-2 text-xs md:text-sm font-medium cursor-pointer uppercase tracking-[0.14em] transition-all duration-200
+              ${active === filter.value
+                ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
+                : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
               }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            {f.label}
+            {filter.label}
           </button>
         ))}
       </div>
 
-      <div
-        className="px-3 pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2 lg:px-8"
-        style={{ columns: "3 180px" }}
-      >
-        {filtered.map((img, i) => (
+      {/* Loading */}
+      {galleryStatus === "loading" && galleryList.length === 0 ? (
+        <div className="flex items-center justify-center py-20">
+          <p className="text-[#888] text-lg">Loading gallery...</p>
+        </div>
+      ) : (
+        <>
+          {/* Masonry Grid */}
           <div
-            key={i}
-            className="group relative cursor-zoom-in overflow-hidden break-inside-avoid"
-            onClick={() => openLightbox(img)}
+            className="px-3 pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2 lg:px-8"
+            style={{ columns: "3 180px" }}
           >
-            <div
-              className={`relative w-full ${aspectMap[img.aspectRatio ?? "square"]}`}
-            >
-              <Image
-                src={img.src}
-                fill
-                alt={img.alt}
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/20" />
-            </div>
-          </div>
-        ))}
-      </div>
+            {filtered.map((img, i) => (
+              <div
+                key={i}
+                className="group relative cursor-zoom-in overflow-hidden break-inside-avoid"
+                onClick={() => openLightbox(img)}
+              >
+                <div
+                  className={`relative w-full ${aspectMap[img.aspectRatio ?? "square"]
+                    }`}
+                >
+                  <Image
+                    src={img.src}
+                    fill
+                    alt={img.alt}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
 
-      {filtered.length === 0 && (
-        <p
-          className="py-20 text-center text-xl font-light italic text-[#aaa]"
-          style={{ fontFamily: "var(--font-cormorant)" }}
-        >
-          No images in this category.
-        </p>
+                  <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/20" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Empty State */}
+          {filtered.length === 0 && (
+            <p
+              className="py-20 text-center text-xl font-light italic text-[#aaa]"
+              style={{ fontFamily: "var(--font-cormorant)" }}
+            >
+              No images available.
+            </p>
+          )}
+        </>
       )}
 
+      {/* Lightbox */}
       {lightbox && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 px-4 backdrop-blur-sm"
@@ -184,7 +142,7 @@ export default function GallerySection({
         >
           <button
             onClick={closeLightbox}
-            className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white/10"
+            className="absolute right-5 top-5 flex h-10 w-10 items-center cursor-pointer justify-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white/10"
             aria-label="Close"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -202,8 +160,9 @@ export default function GallerySection({
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={lightbox.src.replace("w=600", "w=1400")}
+              src={lightbox.src}
               alt={lightbox.alt}
+              unoptimized
               width={1400}
               height={900}
               className="max-h-[90vh] w-full object-contain"

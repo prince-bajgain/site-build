@@ -102,7 +102,7 @@
                         sizes="100vw"
                     />
 
-                    <div className="absolute inset-0 bg-black/45" />
+                    <div className="absolute inset-0 bg-foreground/45" />
 
                     <div className="absolute inset-0 flex items-center px-8 lg:px-16">
                         <h1
@@ -126,27 +126,27 @@
                                         className={`w-12 h-12 md:w-20 md:h-20 border flex items-center justify-center text-sm
                                         ${
                                             i === currentStep
-                                                ? "bg-[#463F37] text-white border-[#463F37]"
-                                                : "border-[#463F37] text-[#463F37]"
+                                                ? "bg-foreground text-background border-foreground"
+                                                : "border-foreground text-foreground"
                                         }`}
                                     >
                                         {i + 1}
                                     </div>
 
-                                    <span className={`${inter.className} text-[12px] tracking-widest font-medium text-[#463F37] uppercase text-center`}>
+                                    <span className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground uppercase text-center`}>
                                         {label}
                                     </span>
                                 </div>
 
                                 {i < steps.length - 1 && (
-                                    <div className="w-16 md:w-20 h-px bg-[#463F37] mb-5" />
+                                    <div className="w-16 md:w-20 h-px bg-foreground mb-5" />
                                 )}
                             </div>
                         ))}
                     </div>
 
                     {/* Booking Card */}
-                    <div className="max-w-2xl mx-auto bg-[#E7E3DF] border border-[#C1B6AB] p-6 md:p-10">
+                    <div className="max-w-2xl mx-auto bg-foreground/10 border border-foreground/10 p-6 md:p-10">
 
                         {/* STEP 1 */}
                         {currentStep === 0 && (
@@ -162,7 +162,7 @@
 
                                     {/* Check-in */}
                                     <div>
-                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground/70 uppercase text-center`}>
                                             Check-in Date <span className="text-red-500">*</span>
                                         </label>
 
@@ -178,13 +178,13 @@
                                             onChange={(e) =>
                                                 setCheckIn(e.target.value)
                                             }
-                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
+                                            className="w-full bg-transparent border-b border-foreground py-2 text-sm outline-none"
                                         />
                                     </div>
 
                                     {/* Check-out */}
                                     <div>
-                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground/70 uppercase text-center`}>
                                             Check-out Date <span className="text-red-500">*</span>
                                         </label>
 
@@ -200,7 +200,7 @@
                                             onChange={(e) =>
                                                 setCheckOut(e.target.value)
                                             }
-                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
+                                            className="w-full bg-transparent border-b border-foreground py-2 text-sm outline-none"
                                         />
                                     </div>
                                 </div>
@@ -209,7 +209,7 @@
 
                                     {/* Room */}
                                     <div>
-                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground/70 uppercase text-center`}>
                                             Room <span className="text-red-500">*</span>
                                         </label>
 
@@ -219,7 +219,7 @@
                                                 onChange={(e) =>
                                                     setRoom(e.target.value)
                                                 }
-                                                className={`${inter.className} w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none outline-none`}
+                                                className={`${inter.className} w-full bg-transparent border-b border-foreground py-2 text-sm appearance-none outline-none`}
                                             >
                                                 <option value="" disabled>
                                                     Select Room No.
@@ -230,13 +230,13 @@
                                                 <option value="3">Room No. 3</option>
                                             </select>
 
-                                            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
+                                            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />
                                         </div>
                                     </div>
 
                                     {/* Guests */}
                                     <div>
-                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                        <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground/70 uppercase text-center`}>
                                             No of Guests <span className="text-red-500">*</span>
                                         </label>
 
@@ -246,7 +246,7 @@
                                                 onChange={(e) =>
                                                     setGuests(e.target.value)
                                                 }
-                                                className={`${inter.className} w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none outline-none`}
+                                                className={`${inter.className} w-full bg-transparent border-b border-foreground py-2 text-sm appearance-none outline-none`}
                                             >
                                                 <option value="" disabled>
                                                     Select Guests
@@ -257,7 +257,7 @@
                                                 <option value="3">3 Guests</option>
                                             </select>
 
-                                            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
+                                            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />
                                         </div>
                                     </div>
                                 </div>
@@ -265,7 +265,7 @@
                                 <div className="flex justify-end">
                                     <button
                                         onClick={handleContinue}
-                                        className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
+                                        className={`${inter.className} bg-foreground text-background px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
                                     >
                                         Continue
                                     </button>

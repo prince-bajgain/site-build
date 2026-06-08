@@ -37,7 +37,7 @@ export const BookingSchema = z.object({
   guests: z.number(),
 
   total_price: z.string(),
-  status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
+  status: z.enum(["pending", "confirmed", "canceled", "completed","cancelled"]),
   created_at: z.string().optional().nullable(),
 });
 export type Booking = z.infer<typeof BookingSchema>;

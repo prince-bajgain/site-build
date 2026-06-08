@@ -2,7 +2,7 @@ import { Check, LogIn, LogOut, SquareX, type LucideIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
-import type { BookingStatus } from "@/lib/client/dashboard.data"
+import type { ClientDashboardBookingStatus as BookingStatus } from "@/types/client/dashboard/booking-table.types"
 
 type AppStatusBadgeProps = {
 	label: string
@@ -49,6 +49,11 @@ const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
 		label: "Cancel Reservation",
 		icon: SquareX,
 		className: "border-danger-3 bg-danger-1 text-danger-8",
+	},
+	completed: {
+		label: "Checked Out",
+		icon: Check,
+		className: "border-success-3 bg-success-1 text-success-9",
 	},
 }
 
