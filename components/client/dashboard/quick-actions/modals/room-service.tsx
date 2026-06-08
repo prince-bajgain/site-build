@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
 import { Search, Trash2 } from "lucide-react"
 
 import { showAppToast } from "@/components/common/toaster"
@@ -19,10 +19,15 @@ import {
 } from "../sub-modals/room-service/dish-card"
 import { RoomServiceCartSidebar } from "../sub-modals/room-service/cart-sidebar"
 import { RoomServiceTabBar, type RoomServiceCategory } from "../sub-modals/room-service/service-tabbar"
+import { QuickActionModalShell } from "../quick-action-modal-shell"
+import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
+import { getConfirmedBookings } from "@/services/client/dashboard/check-out.api"
+import { useQueryClient, useQuery } from "@tanstack/react-query"
 
 type RoomServiceModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
+  initialBookingId?: string | null
 }
 
 type CartItem = {
@@ -52,11 +57,46 @@ const initialCartItems: CartItem[] = [
   { dishId: "chicken-thali", quantity: 1 },
 ]
 
-export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) {
+export function RoomServiceModal({ open, onOpenChange,initialBookingId }: RoomServiceModalProps) {
   const [searchText, setSearchText] = useState("")
   const [activeCategory, setActiveCategory] = useState<RoomServiceCategory>("breakfast")
   const [vegOnly, setVegOnly] = useState(false)
   const [cartItems, setCartItems] = useState<CartItem[]>(initialCartItems)
+  const [selectedBookingId, setSelectedBookingId] = useState("")
+  const roomSelectId = useId()
+  const queryClient = useQueryClient()
+  const { rows, isLoading: isLoadingBookings } = useBookingTable({
+    enabled: open,
+    statuses: ["confirmed"],
+  })
+  const { isLoading: isLoadingRooms } = useQuery({
+    queryKey: ["client", "dashboard", "rooms"],
+    queryFn: getConfirmedBookings,
+    enabled: open,
+  })
+  const isLoading = isLoadingBookings || isLoadingRooms
+
+  useEffect(() => {
+    if (!open) {
+      setSelectedBookingId("")
+      return
+    }
+
+    if (initialBookingId) {
+      setSelectedBookingId(initialBookingId)
+    }
+  }, [initialBookingId, open])
+
+  const roomOptions = useMemo(
+    () =>
+      rows.map((booking) => ({
+        value: booking.id,
+        label: `Room - ${booking.roomNo} · ${booking.guestName}`,
+      })),
+    [rows]
+  )
+
+  const selectedBooking = rows.find((booking) => booking.id === selectedBookingId) ?? null
 
   const filteredDishes = useMemo(() => {
     const query = searchText.trim().toLowerCase()
@@ -153,7 +193,19 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
     cartItems.find((entry) => entry.dishId === dishId)?.quantity ?? 0
 
   return (
-    <Dialog open={open} onOpenChange={handleModalOpenChange}>
+    <QuickActionModalShell
+      open={open}
+      onOpenChange={handleModalOpenChange}
+      title="Room Select"
+      description="Select a room and place a room service order."
+      selectLabel="Select room service order"
+      selectedRoom={selectedBookingId}
+      onSelectedRoomChange={setSelectedBookingId}
+      roomOptions={roomOptions}
+      roomSelectId={roomSelectId}
+      selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
+    >
+    {/* <Dialog open={open} onOpenChange={handleModalOpenChange}> */}
       <DialogContent
         className="max-w-[calc(100%-1rem)] gap-0 overflow-hidden rounded-none p-0 sm:max-w-6xl"
         showCloseButton
@@ -242,6 +294,6 @@ export function RoomServiceModal({ open, onOpenChange }: RoomServiceModalProps) 
           </div>
         </div>
       </DialogContent>
-    </Dialog>
+    </QuickActionModalShell>
   )
 }

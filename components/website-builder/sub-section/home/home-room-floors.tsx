@@ -199,7 +199,7 @@ export default function FloorValueSection({
                 open={modalOpen}
                 onOpenChange={setModalOpen}
                 mode={modalMode}
-                value={selectedValue ? { id: String(selectedValue.id), name: selectedValue.name, slug: selectedValue.slug } : undefined}
+                value={selectedValue ? { id: String(selectedValue.id), name: selectedValue.name } : undefined}
                 onAdd={handleAddValue}
                 onUpdate={handleUpdatevalue}
             />

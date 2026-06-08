@@ -15,9 +15,9 @@ interface FloorAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode: "add" | "view" | "edit"
-    value?: { id: string; name: string; slug: string;}
-    onAdd?: (values: { name: string; slug: string;}) => Promise<void>
-    onUpdate?: (id: string, values: { name: string; slug: string;}) => Promise<void>
+    value?: { id: string; name: string;}
+    onAdd?: (values: { name: string;}) => Promise<void>
+    onUpdate?: (id: string, values: { name: string;}) => Promise<void>
 }
 
 export default function FloorAddModal({
@@ -30,7 +30,6 @@ export default function FloorAddModal({
 }: FloorAddModalProps) {
     const [formData, setFormData] = useState({
         name: value?.name || "",
-        slug: value?.slug || "",
     })
     const [isLoading, setIsLoading] = useState(false)
 
@@ -38,7 +37,6 @@ export default function FloorAddModal({
         if (open) {
             setFormData({
                 name: value?.name || "",
-                slug: value?.slug || "",
             })
         }
     }, [open, value])
@@ -60,7 +58,6 @@ export default function FloorAddModal({
         try {
             const submitData = {
                 name: formData.name,
-                slug: formData.slug,
             }
 
             if (mode === "add" && onAdd) {
@@ -69,7 +66,7 @@ export default function FloorAddModal({
                 await onUpdate(value.id, submitData)
             }
             onOpenChange(false)
-            setFormData({ name: "", slug: "" })
+            setFormData({ name: ""})
         } finally {
             setIsLoading(false)
         }
@@ -77,7 +74,7 @@ export default function FloorAddModal({
 
     const handleOpenChange = (newOpen: boolean) => {
         if (!newOpen) {
-            setFormData({ name: "", slug: "" })
+            setFormData({ name: "" })
         }
         onOpenChange(newOpen)
     }
@@ -104,21 +101,6 @@ export default function FloorAddModal({
                             onChange={(e) => !isViewMode && !isLoading && handleInputChange(e)}
                             disabled={isViewMode || isLoading}
                             placeholder="Enter floor name"
-                            className="mt-1"
-                        />
-                    </div>
-
-                    <div>
-                        <Label htmlFor="slug" className="text-sm font-medium">
-                            Slug Value
-                        </Label>
-                        <Input
-                            id="slug"
-                            name="slug"
-                            value={formData.slug}
-                            onChange={handleInputChange}
-                            disabled={isViewMode || isLoading}
-                            placeholder="Enter slug"
                             className="mt-1"
                         />
                     </div>
