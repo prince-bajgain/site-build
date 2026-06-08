@@ -7,6 +7,7 @@ export const RoomSchema = z.object({
   updated_at: z.string().nullish(),
 
   name: z.string(),
+  image: z.string(),
   slug: z.string(),
   price: z.number(),
   main_image: z.string().nullish(),

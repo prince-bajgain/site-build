@@ -11,6 +11,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
+import { useRooms, useRoomTypes } from "@/hooks/public/room";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,7 +20,7 @@ interface RoomCardProps {
   facilityItems?: RoomFacilityItem[];
 }
 
-function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
+function RoomCard({ room, facilityItems = []}: RoomCardProps) {
   const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
 
   {/* Room Facilities Data*/ }
@@ -34,7 +35,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
         <Image
-          src={room.main_image || ""}
+          src={room.image || "/placeholder.jpg"}
           alt={room.name}
           fill
           className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
@@ -90,31 +91,89 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 }
 
 export default function RoomsSuites() {
-  const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
-  const dispatch = useAppDispatch();
+  const ITEMS_PER_PAGE = 6;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [categories, setCategories] = useState<string[]>(["ALL"]);
+  const [activeCategory, setActiveCategory] = useState("ALL");
 
-  const {
-    roomData = [],
-    roomTypes = [],
-    facilityItems = [],
-    currentPage,
-    totalPages,
-  } = useCommonRoomPageData();
+  const { data: rooms, isLoading } = useRooms();
+  const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
-  // Handle page changes
-  const handlePageChange = (newPage: number) => {
-    dispatch(
-      fetchRoomContent({
-        roomTypeId: activeRoomTypeId || undefined,
-        page: newPage,
-      })
-    );
+  useEffect(() => {
+    if (roomTypesData?.length) {
+      const roomCategories = roomTypesData.map(
+        (type: any) => type.name.toUpperCase()
+      );
+
+      setCategories(["ALL", ...roomCategories]);
+    }
+  }, [roomTypesData]);
+
+  const mappedRooms =
+    (rooms as any)?.map((room: any) => {
+      const image =
+        room.images?.[0]?.image ||
+        room.main_image ||
+        "/placeholder.jpg"; // fallback prevents crash
+
+
+      return {
+        id: room.id,
+        name: room.name || `Room ${room.room_number}`,
+        price: Number(room.price),
+        guests: room.capacity || 0,
+
+        // room_type is OBJECT → use name safely
+        type: room.room_type?.name || "Standard",
+
+        // normalize category safely
+        category: room.room_type?.name?.toUpperCase() || "SINGLE",
+
+        image,
+      };
+    }) || [];
+
+  useEffect(() => {
+    setCurrentPage(1);
+    console.log("Category:",activeCategory);
+    
+  }, [activeCategory]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
   };
 
-  // Fetch initial data on mount
+  const filteredRooms =
+    activeCategory === "ALL"
+      ? mappedRooms
+      : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+
+  const totalPages = Math.ceil(
+    filteredRooms.length / ITEMS_PER_PAGE
+  );
+
+  const paginatedRooms = filteredRooms.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
   useEffect(() => {
-    dispatch(fetchRoomContent({ roomTypeId: activeRoomTypeId || undefined, page: 1 }));
-  }, [activeRoomTypeId, dispatch]);
+    console.log("Mapped Rooms:", paginatedRooms);
+  },[paginatedRooms])
+
+  if (isLoading || RoomTypesLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 space-y-4">
+        {/* Spinner */}
+        <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+
+        {/* Text */}
+        <p className="text-foreground/80 text-lg font-medium">
+          Loading rooms...
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-himalyan-2 min-h-screen">
@@ -146,33 +205,27 @@ export default function RoomsSuites() {
 
           {/* ROOM TYPE FILTER BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            <button
-              onClick={() => setActiveRoomTypeId(null)}
-              className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeRoomTypeId === null
-                ? "bg-foreground text-background border-foreground/80"
-                : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
-                }`}
-            >
-              ALL
-            </button>
-            {roomTypes.map((roomType) => (
+            {categories.map((category) => (
               <button
-                key={roomType.id}
-                onClick={() => setActiveRoomTypeId(roomType.id)}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeRoomTypeId === roomType.id
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeCategory === category
                   ? "bg-foreground text-background border-foreground/80"
                   : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
                   }`}
               >
-                {roomType.name}
+                {category}
               </button>
             ))}
           </div>
 
           {/* GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {roomData.map((room: Room) => (
-              <RoomCard key={room.id} room={room} facilityItems={facilityItems} />
+            {paginatedRooms.map((room: Room) => (
+              <RoomCard
+                key={room.id}
+                room={room}
+              />
             ))}
           </div>
 

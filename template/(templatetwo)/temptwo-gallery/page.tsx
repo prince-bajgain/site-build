@@ -1,59 +1,47 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Gallery() {
-  const [active, setActive] = useState("ALL");
+   const [activeCategory, setActiveCategory] =
+      useState<string>("ALL");
+  
+    // galleries
+    const isAll = activeCategory === "ALL";
+    const { data: allData, isLoading: isLoadingAll } = useGalleries();
+    const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
+  
+    const galleries = isAll
+      ? (allData?.results ?? [])
+      : (categoryData?.data?.data ?? []);
+  
+    const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+  
+  
+    // categories
+    const { data: galleryCategories = [] } =
+      useGetGalleryCategories();
+  
+    // dynamic categories
+    const categories = [
+      { name: "ALL", slug: "ALL" },
+      ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
+    ];
+  
+    // filtered list (already filtered by server or "ALL")
+    const filtered = galleries;
 
-  const {
-    galleryList,
-    galleryCategoriesList,
-    galleryStatus,
-    error,
-  } = useCommonGalleryPageData();
-
-  const galleries = galleryList ?? [];
-  const categoriesList = galleryCategoriesList ?? [];
-  const status = galleryStatus;
-
-  const categoryMap: Record<number, string> = {};
-  categoriesList.forEach((cat) => {
-    categoryMap[cat.id] = cat.name?.toUpperCase().trim();
-  });
-
-  const categories = [
-    "ALL",
-    ...Array.from(
-      new Set(
-        categoriesList
-          .map((cat) => cat.name?.toUpperCase().trim())
-          .filter(Boolean)
-      )
-    ),
-  ];
-
-
-  const displayImages = galleries.map((g) => ({
-    id: g.id,
-    src: g.image,
-    alt: g.name,
-    category: categoryMap[g.category] || "UNCATEGORIZED",
-  }));
-
-  const filtered =
-    active === "ALL"
-      ? displayImages
-      : displayImages.filter(
-        (img) =>
-          img.category?.toUpperCase().trim() ===
-          active.toUpperCase().trim()
-      );
-
+    useEffect(()=>{
+      console.log("filtered galleries:", filtered);
+      console.log("all galleries:", galleries);
+      console.log("gallery categories:", galleryCategories);
+    },[filtered,galleries,galleryCategories])
   return (
     <div className="bg-himalyan-2 min-h-screen">
 
@@ -86,14 +74,14 @@ export default function Gallery() {
         <div className="flex flex-wrap gap-3">
           {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              className={`${inter.className} px-5 py-2 text-sm tracking-[0.15em] uppercase border transition ${active === cat
+              key={cat.slug}
+              onClick={() => setActiveCategory(cat.slug)}
+              className={`${inter.className} px-5 py-2 text-sm tracking-[0.15em] uppercase border transition ${activeCategory === cat.slug
                 ? "bg-[#463F37] text-white border-[#463F37]"
                 : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
                 }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -114,8 +102,8 @@ export default function Gallery() {
                   className="relative overflow-hidden group w-full h-72 cursor-pointer"
                 >
                   <Image
-                    src={img.src}
-                    alt={img.alt || "gallery image"}
+                    src={img.image}
+                    alt={img.name || "gallery image"}
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, 33vw"
