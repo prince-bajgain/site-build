@@ -25,14 +25,14 @@ function FieldError({ message }: { message?: string }) {
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full bg-white border rounded-xl px-4 py-3 text-sm text-[#1A1A1A] outline-none transition-colors focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] placeholder:text-neutral-400 ${
+  return `w-full bg-background border rounded-xl px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-foreground/60 ${
     hasError ? "border-red-400" : "border-neutral-200"
   }`;
 }
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <label className="block text-xs font-medium text-neutral-500 tracking-wide mb-2">
+    <label className="block text-xs font-medium text-foreground/60 tracking-wide mb-2">
       {children}
     </label>
   );
@@ -60,7 +60,7 @@ function RoomDetails({
     <>
       <h2
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-3xl font-light text-[#1A1A1A] mb-8"
+        className="text-3xl font-light text-foreground mb-8"
       >
         Room Details
       </h2>
@@ -110,7 +110,7 @@ function RoomDetails({
               <option value="4">Executive Suite – Room 404</option>
               <option value="5">Presidential Suite – Room 505</option>
             </select>
-            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/60 pointer-events-none" />
           </div>
           <FieldError message={errors.room} />
         </div>
@@ -130,7 +130,7 @@ function RoomDetails({
               <option value="3">3 Guests</option>
               <option value="4">4 Guests</option>
             </select>
-            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/60 pointer-events-none" />
           </div>
           <FieldError message={errors.guests} />
         </div>
@@ -139,7 +139,7 @@ function RoomDetails({
       <div className="flex justify-end">
         <button
           onClick={onContinue}
-          className="bg-[#D4680A] hover:bg-[#b85a08] text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Continue
         </button>
@@ -169,7 +169,7 @@ function GuestInfo({
     <>
       <h2
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-3xl font-light text-[#1A1A1A] mb-8"
+        className="text-3xl font-light text-foreground mb-8"
       >
         Guest Info
       </h2>
@@ -225,13 +225,13 @@ function GuestInfo({
       <div className="flex justify-between">
         <button
           onClick={onBack}
-          className="border border-[#D4680A] text-[#D4680A] hover:bg-[#D4680A] hover:text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="border border-primary text-primary hover:bg-primary hover:text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Back
         </button>
         <button
           onClick={onContinue}
-          className="bg-[#D4680A] hover:bg-[#b85a08] text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Continue
         </button>
@@ -256,7 +256,7 @@ function PaymentInfo({
     <>
       <h2
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-3xl font-light text-[#1A1A1A] mb-8"
+        className="text-3xl font-light text-foreground mb-8"
       >
         Payment
       </h2>
@@ -309,13 +309,13 @@ function PaymentInfo({
       <div className="flex justify-between">
         <button
           onClick={onBack}
-          className="border border-[#D4680A] text-[#D4680A] hover:bg-[#D4680A] hover:text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="border border-primary text-primary hover:bg-primary hover:text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Back
         </button>
         <button
           onClick={onSubmit}
-          className="bg-[#D4680A] hover:bg-[#b85a08] text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Confirm Booking
         </button>
@@ -401,7 +401,7 @@ export default function BookingPage() {
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-white text-5xl md:text-6xl lg:text-7xl font-light"
+            className="text-background text-5xl md:text-6xl lg:text-7xl font-light"
           >
             Book Your Stay
           </h1>
@@ -417,27 +417,27 @@ export default function BookingPage() {
                 <div
                   className={`w-12 h-12 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all duration-300
                     ${i === currentStep
-                      ? "bg-[#D4680A] text-white border-[#D4680A]"
+                      ? "bg-primary text-background border-primary"
                       : i < currentStep
-                      ? "bg-[#D4680A]/20 text-[#D4680A] border-[#D4680A]"
-                      : "border-neutral-300 text-neutral-400 bg-white"
+                      ? "bg-primary/20 text-primary border-primary"
+                      : "border-background text-foreground/60 bg-background"
                     }`}
                 >
                   {i + 1}
                 </div>
-                <span className="text-[10px] tracking-[0.18em] uppercase font-medium text-neutral-500">
+                <span className="text-[10px] tracking-[0.18em] uppercase font-medium text-foreground/60">
                   {label}
                 </span>
               </div>
               {i < steps.length - 1 && (
-                <div className="w-24 md:w-36 h-px bg-neutral-300 mb-6 mx-1" />
+                <div className="w-24 md:w-36 h-px bg-background mb-6 mx-1" />
               )}
             </div>
           ))}
         </div>
 
         {/* Card */}
-        <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 lg:p-10 shadow-sm">
+        <div className="max-w-2xl mx-auto bg-background rounded-2xl p-8 lg:p-10 shadow-sm">
           {currentStep === 0 && (
             <RoomDetails
               checkIn={checkIn} setCheckIn={setCheckIn}

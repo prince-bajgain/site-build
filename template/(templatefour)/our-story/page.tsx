@@ -51,25 +51,25 @@ export default function AboutContent() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         {/* Heading */}
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
-          <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             {aboutData?.banner_title || "About Us"}
           </h1>
         </div>
       </section>
 
       {/* ─── About Story Section ─── */}
-      <section className="bg-[#F6EEE7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
+      <section className="bg-background py-16 md:py-20 lg:py-24 px-6 lg:px-16">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
             <div className="flex flex-col justify-start">
-              <p className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-[#D4680A] font-georgia">
+              <p className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
                 About Us
               </p>
-              <h2 className="text-[42px] md:text-[52px] font-light leading-[1.1] text-[#1A1A1A] font-gill-sans">
+              <h2 className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans">
                 {aboutData?.title1 || "Our Story"}
               </h2>
             </div>
@@ -101,11 +101,11 @@ export default function AboutContent() {
                 key={item.label}
                 className="flex flex-col items-center text-center"
               >
-                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-[#D4680A] md:text-[42px]">
+                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-primary md:text-[42px]">
                   {item.value}
                 </h3>
 
-                <p className="max-w-42.5 text-[11px] uppercase tracking-[0.15em] text-neutral-600 md:text-xs font-gill-sans">
+                <p className="max-w-42.5 text-[11px] uppercase tracking-[0.15em] text-foreground/60 md:text-xs font-gill-sans">
                   {item.label}
                 </p>
               </div>

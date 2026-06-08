@@ -111,16 +111,16 @@ export default function GalleryPage() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/35 z-10" />
+        <div className="absolute inset-0 bg-foreground/35 z-10" />
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
-          <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Gallery
           </h1>
         </div>
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main className="min-h-screen bg-[#FAF3EC] pb-20">
+      <main className="min-h-screen bg-background pb-20">
         <Container>
           <div className="pt-14">
             {/* Filter Tabs */}
@@ -132,8 +132,8 @@ export default function GalleryPage() {
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                     activeTab === tab
-                      ? "bg-[#D4680A] text-neutral-1 border-[#D4680A]"
-                      : "bg-white text-neutral-7 border-neutral-200 hover:border-[#D4680A] hover:text-[#D4680A]"
+                      ? "bg-primary text-neutral-1 border-primary"
+                      : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
                   )}
                 >
                   {tab}
@@ -147,7 +147,7 @@ export default function GalleryPage() {
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
                     key={i}
-                    className="animate-pulse rounded-lg bg-neutral-200 h-52 sm:h-76 md:h-106"
+                    className="animate-pulse rounded-lg bg-background h-52 sm:h-76 md:h-106"
                   />
                 ))}
               </div>
@@ -158,7 +158,7 @@ export default function GalleryPage() {
                     <div
                       key={img.id}
                       onClick={() => setLightbox(img.src)}
-                      className="relative overflow-hidden rounded-lg cursor-pointer group bg-neutral-200 h-52 sm:h-76 md:h-106"
+                      className="relative overflow-hidden rounded-lg cursor-pointer group bg-background h-52 sm:h-76 md:h-106"
                     >
                       <Image
                         src={img.src}
@@ -169,14 +169,14 @@ export default function GalleryPage() {
                       />
 
                       {/* Hover overlay */}
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                      <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300" />
                     </div>
                   ))}
                 </div>
 
                 {/* Empty state */}
                 {displayed.length === 0 && (
-                  <div className="text-center py-24 text-neutral-400 text-sm">
+                  <div className="text-center py-24 text-foreground/50 text-sm">
                     No images in this category yet.
                   </div>
                 )}
@@ -189,7 +189,7 @@ export default function GalleryPage() {
       {/* ─── Lightbox ─── */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-foreground/85 flex items-center justify-center p-4"
           onClick={() => setLightbox(null)}
         >
           <div
@@ -206,7 +206,7 @@ export default function GalleryPage() {
           </div>
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-5 right-6 text-white text-3xl font-light hover:opacity-70 transition-opacity"
+            className="absolute top-5 right-6 text-background text-3xl font-light hover:opacity-70 transition-opacity"
             aria-label="Close lightbox"
           >
             ✕

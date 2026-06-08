@@ -20,8 +20,8 @@ export default function ThemeSandbox({ theme }: ThemeSandboxProps) {
       <div
         className="rounded-xl border border-border shadow-xl overflow-hidden min-h-115 transition-all duration-300"
         style={{
-          backgroundColor: theme.background_color,
-          color: theme.foreground_color,
+          backgroundColor: theme.foreground_color,
+          color: theme.background_color,
 
           // CSS variables
           ["--primary" as any]: theme.primary_color,
