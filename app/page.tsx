@@ -246,7 +246,6 @@ export default async function Page() {
     <>
       <ThemeWrapper theme={currentOrganization.theme}>
         <CurrentOrganizationHydrator organization={currentOrganization} />
-
         <ResolvedTemplateLayout>
           <ResolvedTemplateComponent />
         </ResolvedTemplateLayout>
