@@ -1,93 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { useAppDispatch } from "@/store/hooks";
+import { fetchRoomContent } from "@/store/features/template/room-content-slice";
+import { Room, RoomFacilityItem } from "@/schema/public/room";
+import Pagination from "@/components/common/pagination";
 
-const categories = ["All", "Standard Room", "Deluxe Room", "Suites"];
 
-const rooms = [
-    {
-        id: 1,
-        name: "Standard Room",
-        slug: "standard-room-101",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-        amenities: [
-            "Wifi",
-            "Hair dryer",
-            "Wardrobe",
-            "Air Conditioning",
-            "Hot Shower",
-        ],
-    },
-    {
-        id: 2,
-        name: "Standard Room",
-        slug: "standard-room-102",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
-        amenities: [
-            "Wifi",
-            "Hair dryer",
-            "Wardrobe",
-            "Air Conditioning",
-            "Hot Shower",
-        ],
-    },
-    {
-        id: 3,
-        name: "Standard Room",
-        slug: "standard-room-103",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80",
-        amenities: [
-            "Wifi",
-            "Hair dryer",
-            "Wardrobe",
-            "Air Conditioning",
-            "Hot Shower",
-        ],
-    },
-    {
-        id: 4,
-        name: "Deluxe Room",
-        slug: "deluxe-room-201",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
-        amenities: ["Wifi", "Hair dryer", "Mini Bar", "City View", "Bathtub"],
-    },
-    {
-        id: 5,
-        name: "Deluxe Room",
-        slug: "deluxe-room-202",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-        amenities: ["Wifi", "Hair dryer", "Mini Bar", "City View", "Bathtub"],
-    },
-    {
-        id: 6,
-        name: "Deluxe Room",
-        slug: "deluxe-room-203",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80",
-        amenities: ["Wifi", "Hair dryer", "Mini Bar", "City View", "Bathtub"],
-    },
-];
 
-function RoomCard({ room }: { room: (typeof rooms)[number] }) {
+interface RoomCardProps {
+    room: Room;
+    facilityItems?: RoomFacilityItem[];
+}
+
+function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
+    const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+
+    {/* Room Facilities Data*/ }
+    const roomFacilities = room.facilities
+        ?.map((facilityId) => facilityItems.find((f) => f.id === facilityId))
+        .filter(Boolean)
+        .map((f) => f?.name)
+        .slice(0, 6);
+
     const router = useRouter();
     return (
         <div className="flex flex-col group border border-gray-100 shadow-xl  cursor-pointer"
@@ -96,12 +34,13 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
             {/* Image */}
             <div
                 className="relative overflow-hidden"
-                style={{ height: "468px" }}
+                style={{ height: "350px" }}
             >
                 <Image
-                    src={room.image}
+                    src={room.main_image || ""}
                     alt={room.name}
                     fill
+                    unoptimized
                     className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                 />
@@ -117,15 +56,15 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-0">
-                    {room.amenities.map((amenity, index) => (
+                    {roomFacilities?.map((amenity, index) => (
                         <span
-                            key={amenity}
+                            key={index}
                             className="flex items-center text-sm text-neutral-500"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
                             {amenity}
 
-                            {index < room.amenities.length - 1 && (
+                            {index < roomFacilities.length - 1 && (
                                 <span className="mx-2 text-neutral-300">|</span>
                             )}
                         </span>
@@ -135,7 +74,7 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
                 {/* Price */}
                 <p className="mt-6 text-light-4 text-[18px] tracking-wide font-medium"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    {room.price}
+                    FROM ${room.price}/night
                 </p>
             </div>
         </div>
@@ -143,12 +82,36 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
 }
 
 const Retreats = () => {
-    const [active, setActive] = useState("All");
+    const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
+    const dispatch = useAppDispatch();
 
-    const filtered =
-        active === "All"
-            ? rooms
-            : rooms.filter((r) => r.category === active);
+    const {
+        roomData = [],
+        roomTypes = [],
+        facilityItems = [],
+        currentPage,
+        totalPages,
+    } = useCommonRoomPageData();
+
+    const allRoomTypes = [
+        { id: null, name: "All" },
+        ...roomTypes,
+    ];
+
+    // Handle page changes
+    const handlePageChange = (newPage: number) => {
+        dispatch(
+            fetchRoomContent({
+                roomTypeId: activeRoomTypeId || undefined,
+                page: newPage,
+            })
+        );
+    };
+
+    // Fetch initial data on mount
+    useEffect(() => {
+        dispatch(fetchRoomContent({ roomTypeId: activeRoomTypeId || undefined, page: 1 }));
+    }, [activeRoomTypeId, dispatch]);
 
     return (
         <div>
@@ -159,6 +122,7 @@ const Retreats = () => {
                     src="/public/hotel-image.jpg"
                     alt="Rooms & Suites - Hotel Darbar"
                     fill
+                    unoptimized
                     priority
                     className="object-cover object-center"
                 />
@@ -176,38 +140,50 @@ const Retreats = () => {
                     </h1>
                 </div>
             </section>
-            
+
             <main className="bg-neutral-2 min-h-screen">
                 {/* ─── Filter Tabs ─── */}
                 <div className="pt-12 pb-0">
                     <div className="flex items-center justify-center gap-10 px-6 flex-wrap">
-                        {categories.map((cat) => (
+                        {allRoomTypes.map((cat) => (
                             <button
-                                key={cat}
-                                onClick={() => setActive(cat)}
-                                className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat
-                                    ? "text-light-4 font-medium"
-                                    : "text-neutral-8 hover:text-light-4"
+                                key={cat.id ?? "all"}
+                                onClick={() => setActiveRoomTypeId(cat.id)}
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${activeRoomTypeId === cat.id
+                                        ? "text-light-4 font-medium"
+                                        : "text-neutral-8 hover:text-light-4"
                                     }`}
                             >
-                                {cat}
+                                {cat.name}
                             </button>
                         ))}
                     </div>
                     {/* Decorative red SVG underline */}
                     <div className="mt-3 w-full overflow-hidden flex items-center justify-center">
-                        <Image src="/line.png" alt="line" width={1200} height={18} />
+                        <Image src="/line.png" unoptimized alt="line" width={1200} height={18} />
                     </div>
                 </div>
 
                 {/* ─── Rooms Grid ─── */}
                 <div className="max-w-7xl mx-auto  py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                        {filtered.map((room) => (
-                            <RoomCard key={room.slug} room={room} />
+                        {roomData.map((room: Room) => (
+                            <RoomCard key={room.id} room={room} facilityItems={facilityItems} />
                         ))}
                     </div>
                 </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                    <div className="flex items-center justify-center border-t border-foreground/20 pt-8">
+                        <Pagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            onPageChange={handlePageChange}
+                        />
+                    </div>
+                )}
             </main>
         </div>
     );

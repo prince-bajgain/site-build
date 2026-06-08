@@ -36,6 +36,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
         <Image
           src={room.main_image || ""}
           alt={room.name}
+          unoptimized
           fill
           className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
           sizes="(max-width: 728px) 100vw, 23vw"
@@ -124,6 +125,7 @@ export default function RoomsSuites() {
           src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
           alt="Rooms & Suites"
           fill
+          unoptimized
           priority
           className="object-cover object-center"
           sizes="100vw"
@@ -177,7 +179,7 @@ export default function RoomsSuites() {
           </div>
 
           {/* PAGINATION */}
-          {totalPages > 1 && (
+          {totalPages > 0 && (
             <div className="flex items-center justify-center border-t border-foreground/20 pt-8">
               <Pagination
                 currentPage={currentPage}
