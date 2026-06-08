@@ -45,6 +45,19 @@ export const ClientSchema = z.object({
 
 export type Client = z.infer<typeof ClientSchema>;
 
+export const ClientPaginationSchema = z.object({
+  count: z.number(),
+  total_pages: z.number(),
+  current_page: z.number(),
+  next_page: z.string().nullable(),
+  previous_page: z.string().nullable(),
+  data: z.array(ClientSchema),
+});
+
+export type ClientPagination = z.infer<
+  typeof ClientPaginationSchema
+>;
+
 // Client User Schema //
 export const ClientUserSchema = z.object({
   id: z.number(),
