@@ -20,11 +20,10 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
     const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
 
     {/* Room Facilities Data*/ }
-    const roomFacilities = room.facilities
-        ?.map((facilityId) => facilityItems.find((f) => f.id === facilityId))
-        .filter(Boolean)
-        .map((f) => f?.name)
-        .slice(0, 6);
+    const roomFacilities =
+        room.facilities
+            ?.map((f:any) => f.name)
+            .slice(0, 6);
 
     const router = useRouter();
     return (
@@ -92,6 +91,7 @@ const Retreats = () => {
         currentPage,
         totalPages,
     } = useCommonRoomPageData();
+    console.log(roomData)
 
     const allRoomTypes = [
         { id: null, name: "All" },
@@ -151,8 +151,8 @@ const Retreats = () => {
                                 onClick={() => setActiveRoomTypeId(cat.id)}
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                 className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${activeRoomTypeId === cat.id
-                                        ? "text-light-4 font-medium"
-                                        : "text-neutral-8 hover:text-light-4"
+                                    ? "text-light-4 font-medium"
+                                    : "text-neutral-8 hover:text-light-4"
                                     }`}
                             >
                                 {cat.name}
