@@ -35,6 +35,8 @@ export default function WebsiteLayout({
     (state) => state.currentOrganization,
   );
 
+  console.log("demoooooo",currentOrganization);
+  
   const LayoutComponent =
     (currentOrganization.uniqueIdentifier &&
       TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier]) ||
