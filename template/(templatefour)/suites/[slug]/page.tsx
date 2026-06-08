@@ -285,9 +285,9 @@ export default function RoomDetail() {
                   <p className="text-foreground text-xs uppercase tracking-widest mb-1">
                     Total Price
                   </p>
-                  <p className="text-foreground text-2xl md:text-3xl font-bold">
+                  <p className="text-primary text-2xl md:text-3xl font-bold">
                     {room.price}
-                    <span className="text-foreground text-sm font-normal ml-1">
+                    <span className="text-primary text-sm font-normal ml-1">
                       /night
                     </span>
                   </p>

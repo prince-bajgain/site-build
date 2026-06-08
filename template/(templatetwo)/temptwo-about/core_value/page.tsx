@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
 
 export default function CoreValuesHimalaya() {
-    const { data: coreValuesData } = useCoreValues();
+    const { data: coreValuesData = [], isLoading } = useCoreValues();
 
     return (
         <section className="bg-background text-foreground py-16 lg:py-20 ">

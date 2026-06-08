@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] })
 
 
 export default function LeadershipTeamSection() {
-  const { data: teamsData } = useTeams();
+  const { data: teamsData = [], isLoading } = useTeams();
 
   return (
     <section className="bg-background py-16 lg:py-20 ">
