@@ -221,6 +221,11 @@ export default async function Page() {
 
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
+    
+      // ✅ If org couldn't be resolved, redirect to app.sajilows.com
+      if (!currentOrganization.organizationId) {
+        redirect(process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000");
+      }
 
       if (
         currentOrganization.uniqueIdentifier &&
