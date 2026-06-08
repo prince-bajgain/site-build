@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeHeader from "./Themeheader";
 import ThemeCustomizer from "./Themecustomizer";
 import ThemeSandbox from "./Themesandbox";
@@ -10,12 +10,25 @@ import {
   DEFAULT_THEME,
   ThemeColorKey,
 } from "./types";
+import { useThemeSettings } from "@/hooks/client/configure-theme/useTheme";
+
 
 export default function ConfigureTheme() {
+  const {
+    data: themeSettings,
+    isLoading,
+    updateThemeSettings,
+    isUpdating,
+  } = useThemeSettings();
+
   const [theme, setTheme] =
     useState<Exclude<ApiThemeConfig, null>>(DEFAULT_THEME);
 
-  const [isSaving, setIsSaving] = useState(false);
+  useEffect(() => {
+    if (themeSettings) {
+      setTheme(themeSettings);
+    }
+  }, [themeSettings]);
 
   const updateColor = (key: ThemeColorKey, value: string) => {
     setTheme((prev) => ({
@@ -25,27 +38,29 @@ export default function ConfigureTheme() {
   };
 
   const handleSave = async () => {
-    setIsSaving(true);
-
     try {
-      await fetch("/api/theme", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(theme),
-      });
+      await updateThemeSettings(theme);
     } catch (error) {
       console.error("Failed to save theme configuration:", error);
-    } finally {
-      setTimeout(() => setIsSaving(false), 800);
     }
   };
 
-  const resetToDefault = () => setTheme(DEFAULT_THEME);
+  const resetToDefault = () => {
+    setTheme(DEFAULT_THEME);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="max-w-6xl mx-auto p-6">
+        Loading theme settings...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto p-6 text-foreground">
       <ThemeHeader
-        isSaving={isSaving}
+        isSaving={isUpdating}
         onSave={handleSave}
         onReset={resetToDefault}
       />
