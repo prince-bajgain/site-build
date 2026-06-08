@@ -15,9 +15,9 @@ interface FloorAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode: "add" | "view" | "edit"
-    value?: { id: string; name: string;}
-    onAdd?: (values: { name: string;}) => Promise<void>
-    onUpdate?: (id: string, values: { name: string;}) => Promise<void>
+    value?: { id: string; name: string; slug: string;}
+    onAdd?: (values: { name: string; slug: string;}) => Promise<void>
+    onUpdate?: (id: string, values: { name: string; slug: string;}) => Promise<void>
 }
 
 export default function FloorAddModal({
@@ -30,6 +30,7 @@ export default function FloorAddModal({
 }: FloorAddModalProps) {
     const [formData, setFormData] = useState({
         name: value?.name || "",
+        slug: value?.name|| "",
     })
     const [isLoading, setIsLoading] = useState(false)
 
@@ -37,6 +38,7 @@ export default function FloorAddModal({
         if (open) {
             setFormData({
                 name: value?.name || "",
+                slug: value?.name || "",
             })
         }
     }, [open, value])
@@ -58,6 +60,7 @@ export default function FloorAddModal({
         try {
             const submitData = {
                 name: formData.name,
+                slug: formData.slug,
             }
 
             if (mode === "add" && onAdd) {
@@ -66,7 +69,7 @@ export default function FloorAddModal({
                 await onUpdate(value.id, submitData)
             }
             onOpenChange(false)
-            setFormData({ name: ""})
+            setFormData({ name: "", slug: "" })
         } finally {
             setIsLoading(false)
         }
@@ -74,7 +77,7 @@ export default function FloorAddModal({
 
     const handleOpenChange = (newOpen: boolean) => {
         if (!newOpen) {
-            setFormData({ name: "" })
+            setFormData({ name: "", slug: "" })
         }
         onOpenChange(newOpen)
     }
@@ -104,6 +107,21 @@ export default function FloorAddModal({
                             className="mt-1"
                         />
                     </div>
+
+                    { mode != "add" && (    
+                    <div>
+                        <Label htmlFor="slug" className="text-sm font-medium">
+                            Slug Value
+                        </Label>
+                        <Input
+                            id="slug"
+                            name="slug"
+                            value={formData.slug}
+                            disabled
+                            placeholder="Slug value"
+                            className="mt-1"
+                        />
+                    </div>)}
 
                     <div className="flex gap-2 pt-4">
                         <Button
