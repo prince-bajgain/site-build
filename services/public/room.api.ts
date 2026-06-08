@@ -1,4 +1,4 @@
-import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomsResponseSchema, RoomTypesResponseSchema } from "@/schema/public/room";
+import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomFacilityItemsResponseSchema, RoomsResponseSchema, RoomTypesResponseSchema } from "@/schema/public/room";
 import apiClient from "../axios-api-client";
 
 //Get All Room with optional filter
@@ -47,3 +47,13 @@ export const getRoomTypes = async () => {
   }
   return res.data;
 };
+
+// Get all room facilities items
+export const getRoomFacilityItems = async () => {
+  const res = await apiClient.get(
+    "/api/v1/public/room-facilities-items/"
+  );
+
+  return RoomFacilityItemsResponseSchema.parse(res.data);
+};
+

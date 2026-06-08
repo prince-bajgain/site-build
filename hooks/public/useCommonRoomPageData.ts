@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   fetchRoomContent,
   fetchRoomFacilityCategories,
+  fetchRoomFacilityItems,
   fetchRoomTypes,
 } from "@/store/features/template/room-content-slice";
 import { useEffect } from "react";
@@ -35,6 +36,14 @@ export const useCommonRoomPageData = () => {
     (state) => state.roomContentSlice.roomFacilityCategoriesStatus
   );
 
+  const facilityItems = useAppSelector(
+    (state) => state.roomContentSlice.roomFacilityItems
+  );
+
+  const facilityItemsStatus = useAppSelector(
+    (state) => state.roomContentSlice.roomFacilityItemsStatus
+  );
+
   const error = useAppSelector(
     (state) => state.roomContentSlice.error
   );
@@ -45,15 +54,18 @@ export const useCommonRoomPageData = () => {
     dispatch(fetchRoomContent());
     dispatch(fetchRoomTypes());
     dispatch(fetchRoomFacilityCategories());
+    dispatch(fetchRoomFacilityItems());
   }, [dispatch]);
 
   return {
     roomData,
     categories,
     roomTypes,
+    facilityItems,
     loading,
     error,
     categoryLoading: categoryStatus === "loading",
     roomTypesLoading: roomTypesStatus === "loading",
+    facilityItemsLoading: facilityItemsStatus === "loading",
   };
 };

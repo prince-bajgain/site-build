@@ -161,3 +161,22 @@ export const RoomTypesResponseSchema = z.object({
 });
 
 export type RoomType = z.infer<typeof RoomTypesListSchema>;
+
+//Room Facility Schema
+
+export const RoomFacilityItemSchema = z.object({
+  id: z.number(),
+  created_at: z.string().nullish(),
+  updated_at: z.string().nullish(),
+
+  name: z.string(),
+  category: z.number(),
+});
+
+export const RoomFacilityItemsResponseSchema = z.array(
+  RoomFacilityItemSchema
+);
+
+export type RoomFacilityItem = z.infer<
+  typeof RoomFacilityItemSchema
+>;

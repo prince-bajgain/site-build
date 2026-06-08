@@ -8,13 +8,25 @@ import Link from "next/link";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useAppDispatch } from "@/store/hooks";
 import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
-import type { Room } from "@/schema/public/room";
+import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 
-function RoomCard({ room }: { room: Room }) {
+interface RoomCardProps {
+  room: Room;
+  facilityItems?: RoomFacilityItem[];
+}
+
+function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+
+  {/* Room Facilities Data*/ }
+  // const roomFacilities = room.facilities
+  //   ?.map((facilityId) => facilityItems.find((f) => f.id === facilityId))
+  //   .filter(Boolean)
+  //   .map((f) => f?.name)
+  //   .slice(0, 6);
 
   return (
     <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
@@ -47,6 +59,23 @@ function RoomCard({ room }: { room: Room }) {
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
           {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
         </p>
+
+        {/* Facilities */}
+        {/* {roomFacilities && roomFacilities.length > 0 && (
+          <div className="mb-4 pb-3 border-b border-[#C1B6AB]/30">
+            
+            <div className="flex flex-wrap gap-2">
+              {roomFacilities.map((facility, index) => (
+                <span
+                  key={index}
+                  className="text-xs px-2.5 py-1.5 bg-[#F5F3F2] text-[#6F6357] rounded"
+                >
+                  {facility}
+                </span>
+              ))}
+            </div>
+          </div>
+        )} */}
       </div>
 
       <Link
@@ -66,6 +95,7 @@ export default function RoomsSuites() {
   const {
     roomData = [],
     roomTypes = [],
+    facilityItems = [],
   } = useCommonRoomPageData();
 
 
@@ -130,7 +160,7 @@ export default function RoomsSuites() {
           {/* GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {roomData.map((room: Room) => (
-              <RoomCard key={room.id} room={room} />
+              <RoomCard key={room.id} room={room} facilityItems={facilityItems} />
             ))}
           </div>
 

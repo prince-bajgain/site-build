@@ -1,4 +1,4 @@
-import { getRoomBySlug, getRoomFacilityCategories, getRooms, getRoomTypes } from "@/services/public/room.api";
+import { getRoomBySlug, getRoomFacilityCategories, getRoomFacilityItems, getRooms, getRoomTypes } from "@/services/public/room.api";
 import { useQuery } from "@tanstack/react-query";
 
 //Get All Room
@@ -31,5 +31,13 @@ export const useRoomTypes = () => {
   return useQuery({
     queryKey: ["room-types"],
     queryFn: getRoomTypes,
+  });
+};
+
+//Get All Room Facility Items
+export const useRoomFacilityItems = () => {
+  return useQuery({
+    queryKey: ["room-facility-items"],
+    queryFn: getRoomFacilityItems,
   });
 };
