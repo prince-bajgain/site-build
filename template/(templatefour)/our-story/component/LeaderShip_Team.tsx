@@ -37,11 +37,8 @@ function TeamNoContent() {
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         className="text-[30px] font-light text-[#1A1A1A]/40 leading-snug mb-4"
       >
-        Team Profiles Coming Soon
+        No Team Found
       </h4>
-      <p className="text-[13px] tracking-wide text-neutral-400 max-w-xs leading-relaxed font-gill-sans">
-        We're putting together the faces behind our work. Check back shortly.
-      </p>
       <div className="flex items-center gap-4 mt-10">
         <span className="block w-12 h-px bg-[#C9960C]/30" />
         <span className="block w-1.5 h-1.5 rounded-full bg-[#C9960C]/40" />

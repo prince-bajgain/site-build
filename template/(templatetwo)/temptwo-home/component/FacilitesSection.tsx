@@ -16,17 +16,17 @@ const facilities: FacilitiesProps[] = [
 
 export default function FacilitiesSection() {
     return (
-        <section className="w-full bg-himalyan-1 py-20 lg:py-24">
+        <section className="w-full bg-foreground py-20 lg:py-24">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
                 {/* Header */}
                 <div className="flex flex-col items-start text-start mb-14">
-                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-[#F5F3F2] mb-3 ">
+                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-background mb-3 ">
                         World Class
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-[#F5F3F2] mb-4 leading-tight"
+                        className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
                     >
                         Facilities
                     </h2>
@@ -37,17 +37,17 @@ export default function FacilitiesSection() {
                     {facilities.map(({ icon: Icon, label }, index) => (
                         <div
                             key={`${label}-${index}`}
-                            className="border border-white/10 bg-white/5 
+                            className="border border-background/10 bg-background/5 
       flex flex-col items-center justify-center 
       py-6 px-6 text-center"
                         >
                             <Icon
                                 size={30}
-                                className="text-[#F5F3F2] mb-3"
+                                className="text-background mb-3"
                                 strokeWidth={1.5}
                             />
 
-                            <span className="text-[14px] text-[#F5F3F2]">
+                            <span className="text-[14px] text-background">
                                 {label}
                             </span>
                         </div>

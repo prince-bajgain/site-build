@@ -40,10 +40,7 @@ function CoreValuesNoContent() {
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         className="text-[32px] font-light text-[#1A1A1A]/40 leading-snug mb-4"
       >
-        Values Coming Soon
-      </p>
-      <p className="text-[13px] tracking-wide text-neutral-400 max-w-xs leading-relaxed">
-        We're thoughtfully crafting the principles that guide everything we do.
+        No Core Values Found
       </p>
 
       <div className="flex items-center gap-4 mt-10">

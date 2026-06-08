@@ -20,7 +20,7 @@ export default function TempTwoHeroSection() {
     const [checkOut, setCheckOut] = React.useState("")
 
     return (
-        <section className="relative min-h-screen w-full overflow-hidden text-white">
+        <section className="relative min-h-screen w-full overflow-hidden text-background">
             {/* Background Image */}
             <div
                 className="absolute inset-0 bg-cover bg-center"
@@ -31,7 +31,7 @@ export default function TempTwoHeroSection() {
             />
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 bg-foreground/50" />
 
             {/* Hero Content */}
             <div className="max-w-7xl mx-auto relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
@@ -40,17 +40,17 @@ export default function TempTwoHeroSection() {
                     The Himalaya Hotel
                 </h1>
 
-                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-white/90 md:text-[18px] font-light`}>
+                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-background/90 md:text-[18px] font-light`}>
                     Where world-class luxury meets the tranquil beauty of nature's finest landscapes.
                 </p>
             </div>
 
             {/* Booking Bar */}
-            <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-7xl -translate-x-1/2 bg-[#F5F3F2] p-4   lg:p-7">
+            <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-7xl -translate-x-1/2 bg-background p-4   lg:p-7">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
                     {/* Check In */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
-                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-background">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground/80">
                             Check-In
                         </label>
 
@@ -58,13 +58,13 @@ export default function TempTwoHeroSection() {
                             type="date"
                             value={checkIn}
                             onChange={(e) => setCheckIn(e.target.value)}
-                            className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
+                            className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
                         />
                     </div>
 
                     {/* Check Out */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
-                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-foreground">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground/80">
                             Check-Out
                         </label>
 
@@ -72,18 +72,18 @@ export default function TempTwoHeroSection() {
                             type="date"
                             value={checkOut}
                             onChange={(e) => setCheckOut(e.target.value)}
-                            className="text-sm text-[#3d2f24] bg-transparent outline-none cursor-pointer w-full"
+                            className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
                         />
                     </div>
 
                     {/* Room Category */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-neutral-200">
-                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#463F37]">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-background">
+                        <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground">
                             Room Category
                         </label>
 
                         <Select>
-                            <SelectTrigger className="border-0 p-0 text-lg text-[#463F37] shadow-none ">
+                            <SelectTrigger className="border-0 p-0 text-lg text-foreground shadow-none ">
                                 <SelectValue placeholder="Deluxe Room" />
                             </SelectTrigger>
 
@@ -97,7 +97,7 @@ export default function TempTwoHeroSection() {
 
                     {/* Button */}
                     <div className="flex items-center justify-center px-2">
-                        <Button className="h-14 w-full rounded-none bg-himalyan-1 text-sm font-semibold uppercase tracking-wide text-[#F5F3F2] hover:bg-himalyan-2">
+                        <Button className="h-14 w-full rounded-none bg-foreground text-sm font-semibold uppercase tracking-wide text-background hover:bg-foreground/40">
                             Check Availability
                         </Button>
                     </div>

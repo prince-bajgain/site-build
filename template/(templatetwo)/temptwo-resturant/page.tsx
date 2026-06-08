@@ -15,22 +15,20 @@ function MenuItem({
   price: string;
 }) {
   return (
-    <div className="bg-neutral-1 px-5 py-4 flex items-center gap-3 hover:bg-neutral-50 transition-colors duration-200 cursor-pointer">
+    <div className="bg-background px-5 py-4 flex items-center gap-3 hover:bg-background transition-colors duration-200 cursor-pointer">
 
       {/* Name */}
       <span
-        className={`${inter.className} text-[#463F37] text-[16px] whitespace-nowrap shrink-0`}
+        className={`${inter.className} text-foreground text-[16px]  whitespace-nowrap shrink-0`}
       >
         {name}
       </span>
 
       {/* Dotted Line */}
-      <span className="flex-1 border-b border-dotted border-[#463F37]/40 mb-0.5" />
+      <span className="flex-1 border-b border-dotted border-foreground/40 mb-0.5" />
 
       {/* Price */}
-      <span
-        className={`${inter.className} text-[#463F37] text-[16px] whitespace-nowrap shrink-0`}
-      >
+      <span className={` ${inter.className} text-foreground text-[16px]   whitespace-nowrap shrink-0`}>
         {price}
       </span>
     </div>
@@ -79,18 +77,19 @@ export default function Restaurant() {
         <Image
           src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
           alt="Restaurant & Menu"
+          unoptimized
           fill
           priority
           className="object-cover object-center"
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Restaurant & Menu
           </h1>
@@ -98,7 +97,7 @@ export default function Restaurant() {
       </section>
 
       {/* ─── Menu Section ─── */}
-      <main className="bg-[#F5F3F2] min-h-screen">
+      <main className="bg-[#F5F3F2] min-h-60">
         <div className="max-w-7xl mx-auto py-12">
 
           {/* Filter Tabs */}
@@ -108,8 +107,8 @@ export default function Restaurant() {
                 key={cat}
                 onClick={() => setActive(cat)}
                 className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
-                    ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                    : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
+                  ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
+                  : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
                   }`}
               >
                 {cat}
@@ -119,31 +118,40 @@ export default function Restaurant() {
 
           {/* Menu Grid */}
           <div className="bg-[#E7E3DF] border border-[#C1B6AB] p-7">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {filtered.length > 0 ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-              {/* LEFT */}
-              <div className="flex flex-col gap-3">
-                {leftCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={`Rs ${item.price}`}
-                  />
-                ))}
+                {/* LEFT */}
+                <div className="flex flex-col gap-3">
+                  {leftCol.map((item) => (
+                    <MenuItem
+                      key={item.id}
+                      name={item.name}
+                      price={`Rs ${item.price}`}
+                    />
+                  ))}
+                </div>
+
+                {/* RIGHT */}
+                <div className="flex flex-col gap-3">
+                  {rightCol.map((item) => (
+                    <MenuItem
+                      key={item.id}
+                      name={item.name}
+                      price={`Rs ${item.price}`}
+                    />
+                  ))}
+                </div>
+
               </div>
-
-              {/* RIGHT */}
-              <div className="flex flex-col gap-3">
-                {rightCol.map((item) => (
-                  <MenuItem
-                    key={item.id}
-                    name={item.name}
-                    price={`Rs ${item.price}`}
-                  />
-                ))}
+            ) : (
+              <div className="flex items-center justify-center py-20 min-h-56">
+                <p className="text-lg text-[#6F6357] font-light sm:text-lg"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  No menu items available
+                </p>
               </div>
-
-            </div>
+            )}
           </div>
 
         </div>
