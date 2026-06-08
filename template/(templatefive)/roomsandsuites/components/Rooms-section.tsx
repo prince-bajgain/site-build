@@ -103,7 +103,7 @@ export default function RoomsGridSection({ room }: RoomCardProps) {
 
             return (
               <Link
-                href={`/roomsandsuites/${room.id}`}
+                href={`/hotelrooms/${room.slug}`}
                 key={room.id}
                 className="group flex flex-col"
               >
