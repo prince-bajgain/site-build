@@ -139,6 +139,9 @@ const getFrontendLoginUrl = (origin: string, hostname: string) =>
       : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
   ).toString();
 
+const getAppRootUrl = () =>
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
+
 const resolveCurrentOrganization = (
   raw: RawOrganizationResponse,
 ): CurrentOrganizationPayload => {
@@ -185,12 +188,12 @@ export default async function Page() {
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
 
-  // ✅ Redirect immediately — no API call made for app.sajilows.com
+  // ✅ app.sajilows.com — redirect immediately, no API call
   if (APP_HOSTNAMES.has(hostname)) {
     redirect(frontendLoginUrl);
   }
 
-  // ✅ Only subdomain sites (makalu.sajilows.com etc.) reach below
+  // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =
     TemplateTwoLayout;
@@ -216,15 +219,16 @@ export default async function Page() {
     const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.status === 400 || response.status === 403) {
-      redirect(frontendLoginUrl);
+      // ✅ Redirect to app.sajilows.com if domain not recognized
+      redirect(getAppRootUrl());
     }
 
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
-    
+
       // ✅ If org couldn't be resolved, redirect to app.sajilows.com
       if (!currentOrganization.organizationId) {
-        redirect(process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000");
+        redirect(getAppRootUrl());
       }
 
       if (
@@ -246,8 +250,9 @@ export default async function Page() {
       }
     }
   } catch (error) {
-    // ✅ No redirect here — avoids loop, shows fallback template instead
+    // ✅ On network/unexpected error, redirect to app.sajilows.com
     console.error("Error fetching current organization:", error);
+    redirect(getAppRootUrl());
   }
 
   return (
