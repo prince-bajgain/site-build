@@ -44,17 +44,17 @@ export default function ContactPage() {
     };
 //     const contactInfo = [
 //     {
-//       icon: <MapPin size={18} className="text-neutral-11" />,
+//       icon: <MapPin size={18} className="text-foreground" />,
 //       label: "Address",
 //       value: contact?.address1 || "450 Lexicon Avenue, Financial District, New York, NY 10004",
 //     },
 //     {
-//       icon: <Phone size={18} className="text-neutral-11" />,
+//       icon: <Phone size={18} className="text-foreground" />,
 //       label: "Phone Number",
 //       value: contact?.phone_number1 || "+1 (212) 888-ARCH",
 //     },
 //     {
-//       icon: <Mail size={18} className="text-neutral-11" />,
+//       icon: <Mail size={18} className="text-foreground" />,
 //       label: "Email Address",
 //       value: contact?.email1 || "[EMAIL_ADDRESS]",
 //     },
@@ -76,38 +76,38 @@ export default function ContactPage() {
                 />
 
                 {/* Dark overlay */}
-                <div className="absolute inset-0 bg-black/35 z-10" />
+                <div className="absolute inset-0 bg-foreground/35 z-10" />
 
                 {/* Heading */}
                 <div className="absolute inset-0 z-20 flex items-center justify-center px-6 lg:px-16">
-                    <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-bold drop-shadow-lg font-gill-sans text-center">
+                    <h1 className="text-background text-3xl md:text-4xl lg:text-5xl font-bold drop-shadow-lg font-gill-sans text-center">
                         Contact Us
                     </h1>
                 </div>
             </section>
 
             {/* Main Content */}
-            <main className="min-h-screen bg-[#FBF0E7] font-dm-sans">
+            <main className="min-h-screen bg-background font-dm-sans">
                 <div className="max-w-225 mx-auto px-6 py-16">
 
                     {/* Heading */}
                     <div className="text-center mb-12">
-                        <h1 className="text-4xl sm:text-3xl lg:text-4xl text-neutral-11 mb-6 font-bold text-center "
+                        <h1 className="text-4xl sm:text-3xl lg:text-4xl text-foreground mb-6 font-bold text-center "
                             style={{ fontFamily: 'var(--font-gill-sans)' }}>
                             Get in Touch
                         </h1>
 
-                        <p className="text-[15px] text-center text-neutral-11 leading-relaxed max-w-sm mx-auto ">
+                        <p className="text-[15px] text-center text-foreground leading-relaxed max-w-sm mx-auto ">
                             Whether you have a question about our suites or wish to make a
                             special request, our concierge team is at your service.
                         </p>
                     </div>
 
                     {/* Form Card */}
-                    <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm mb-6">
+                    <div className="bg-background rounded-2xl p-8 lg:p-10 shadow-sm mb-6">
                         <h2
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            className="text-3xl font-bold text-neutral-11 mb-8"
+                            className="text-3xl font-bold text-foreground mb-8"
                         >
                             Send a Message
                         </h2>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                                 <div className="space-y-2">
                                     <label
                                         htmlFor="firstName"
-                                        className="text-sm text-neutral-11 tracking-wide"
+                                        className="text-sm text-foreground tracking-wide"
                                     >
                                         First name
                                     </label>
@@ -128,14 +128,14 @@ export default function ContactPage() {
                                                 name="fullName"
                                                 value={formData.fullName}
                                                 onChange={handleChange}
-                                        className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
+                                        className="w-full h-11 px-4 rounded-xl border border-background bg-background text-sm text-foreground placeholder:text-background outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                     />
                                 </div>
 
                                 <div className="space-y-2">
                                     <label
                                         htmlFor="lastName"
-                                        className="block text-sm text-neutral-11 tracking-wide"
+                                        className="block text-sm text-foreground tracking-wide"
                                     >
                                         Last name
                                     </label>
@@ -144,7 +144,7 @@ export default function ContactPage() {
                                         name="lastName"
                                         value={formData.lastName}
                                         onChange={handleChange}
-                                        className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
+                                        className="w-full h-11 px-4 rounded-xl border border-background bg-background text-sm text-foreground placeholder:text-background outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                     />
                                 </div>
                             </div>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                             <div className="space-y-2">
                                 <label
                                     htmlFor="email"
-                                    className="block text-sm text-neutral-11 tracking-wide"
+                                    className="block text-sm text-foreground tracking-wide"
                                 >
                                     Email address
                                 </label>
@@ -162,7 +162,7 @@ export default function ContactPage() {
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 placeholder:text-neutral-300 outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
+                                    className="w-full h-11 px-4 rounded-xl border border-background bg-background text-sm text-foreground placeholder:text-background outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                     required
                                 />
                             </div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                             <div className="space-y-2">
                                 <label
                                     htmlFor="message"
-                                    className="block text-sm text-neutral-11 tracking-wide"
+                                    className="block text-sm text-foreground tracking-wide"
                                 >
                                     Message
                                 </label>
@@ -180,7 +180,7 @@ export default function ContactPage() {
                                     value={formData.message}
                                     onChange={handleChange}
                                     rows={8}
-                                    className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-800 resize-none outline-none focus:border-[#D4680A] focus:ring-1 focus:ring-[#D4680A] transition-colors"
+                                    className="w-full px-4 py-3 rounded-xl border border-background bg-background text-sm text-foreground resize-none outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                 />
                             </div>
 
@@ -188,7 +188,7 @@ export default function ContactPage() {
                             <button
                                 type="submit"
                                 onClick={handleSubmit}
-                                className="w-full h-12 bg-[#D4680A] hover:bg-[#b85a08] disabled:bg-[#f3a051] text-white rounded-xl text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer"
+                                className="w-full h-12 bg-primary hover:bg-primary disabled:bg-foreground/70 text-background rounded-xl text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer"
                             >
                                 Send Message
                             </button>
@@ -199,37 +199,37 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
                         {/* Contact Info */}
-                        <div className="bg-white rounded-2xl p-7 flex flex-col justify-center gap-6">
+                        <div className="bg-background rounded-2xl p-7 flex flex-col justify-center gap-6">
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#D4680A] flex items-center justify-center shrink-0">
-                                    <MapPin className="w-4 h-4 text-white" />
+                                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                    <MapPin className="w-4 h-4 text-background" />
                                 </div>
-                                <span className="text-sm text-neutral-11">
+                                <span className="text-sm text-foreground">
                                     {contact?.address1 || "Kathmandu, Nepal"}
                                 </span>
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#D4680A] flex items-center justify-center shrink-0">
-                                    <Phone className="w-4 h-4 text-white" />
+                                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                    <Phone className="w-4 h-4 text-background" />
                                 </div>
-                                <span className="text-sm text-neutral-11">
+                                <span className="text-sm text-foreground">
                                     {contact?.phone_number1 || "+977 1 234 5678"}
                                 </span>
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#D4680A] flex items-center justify-center shrink-0">
-                                    <Mail className="w-4 h-4 text-white" />
+                                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                    <Mail className="w-4 h-4 text-background" />
                                 </div>
-                                <span className="text-sm text-neutral-11">
+                                <span className="text-sm text-foreground">
                                     {contact?.email1 || "himalaya@company.com"}
                                 </span>
                             </div>
                         </div>
 
                         {/* Map */}
-                        <div className="bg-white rounded-2xl overflow-hidden min-h-[220px]">
+                        <div className="bg-background rounded-2xl overflow-hidden min-h-[220px]">
                             {contact?.imap ? (
                                 <iframe
                                     title="Easy Stay Location"

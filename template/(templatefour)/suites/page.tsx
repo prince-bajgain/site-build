@@ -14,7 +14,7 @@ const tabs = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"];
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
-        <div className="bg-white rounded-2xl overflow-hidden flex flex-col group">
+        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group">
             {/* Image — clickable */}
             <Link href={`/hotelrooms/${room.slug}`} className="relative w-full aspect-4/3 overflow-hidden block">
                 <Image
@@ -29,7 +29,7 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
             {/* Content */}
             <div className="p-4 flex flex-col gap-3 flex-1">
                 <Link href={`/hotelrooms/${room.slug}`}>
-                    <h3 className="text-lg font-semibold text-neutral-11 hover:text-[#D4680A] transition-colors">
+                    <h3 className="text-lg font-semibold text-foreground hover:text-primary transition-colors">
                         {room.title}
                     </h3>
                 </Link>
@@ -38,9 +38,9 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                     {room.amenities.map((a) => (
                         <li
                             key={a}
-                            className="flex items-center gap-2 text-sm text-neutral-700"
+                            className="flex items-center gap-2 text-sm text-foreground/70"
                         >
-                            <span className="w-1.5 h-1.5 text-sm rounded-full bg-[#D4680A]/80" />
+                            <span className="w-1.5 h-1.5 text-sm rounded-full bg-primary/80" />
                             {a}
                         </li>
                     ))}
@@ -49,14 +49,14 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                 {/* Price + Button */}
                 <div className="flex items-center justify-between mt-auto pt-3">
                     <div>
-                        <span className="text-[#D4680A] font-semibold text-xl ">
+                        <span className="text-primary font-semibold text-xl ">
                             {room.price}
                         </span>
-                        <span className="text-[#D4680A] text-]xl ml-1">/ NIGHT</span>
+                        <span className="text-primary text-]xl ml-1">/ NIGHT</span>
                     </div>
 
                     <Button
-                        className="bg-[#D4680A] hover:bg-[#b85a08] text-white rounded-full px-8 py-6 text-sm"
+                        className="bg-primary hover:bg-primary text-background rounded-full px-8 py-6 text-sm"
                         asChild
                     >
                         <Link href={`/hotelrooms/${room.slug}`}>Book Now</Link>
@@ -76,7 +76,7 @@ export default function RoomsPage() {
             : rooms.filter((room) => room.category === activeTab);
 
     return (
-        <main className="min-h-screen bg-[#FBF0E7]">
+        <main className="min-h-screen bg-background">
             {/* Hero Section */}
             <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
                 <Image
@@ -88,18 +88,18 @@ export default function RoomsPage() {
                 />
 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-black/40 z-10" />
+                <div className="absolute inset-0 bg-foreground/40 z-10" />
 
                 {/* Heading */}
                 <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
-                    <h1 className="font-gill-sans text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+                    <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
                         Rooms & Suites
                     </h1>
                 </div>
             </section>
 
             {/* Content */}
-            <section className="bg-[#FBF0E7] mx-auto px-6 lg:px-18 py-18 md:py-22">
+            <section className="bg-background mx-auto px-6 lg:px-18 py-18 md:py-22">
                 <div className="max-w-7xl mx-auto ">
                     <div className="flex items-center justify-center gap-3 mb-12">
                         {tabs.map((tab) => (
@@ -109,8 +109,8 @@ export default function RoomsPage() {
                                 className={cn(
                                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                     activeTab === tab
-                                        ? "bg-[#D4680A] text-neutral-1 border-[#D4680A]"
-                                        : "bg-white text-neutral-7 border-neutral-200 hover:border-[#D4680A] hover:text-[#D4680A]"
+                                        ? "bg-primary text-neutral-1 border-primary"
+                                        : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
                                 )}
                             >
                                 {tab}
@@ -130,7 +130,7 @@ export default function RoomsPage() {
 
                 {/* Empty State */}
                 {filteredRooms.length === 0 && (
-                    <div className="text-center py-20 text-neutral-400">
+                    <div className="text-center py-20 text-foreground/20">
                         No rooms available in this category.
                     </div>
                 )}

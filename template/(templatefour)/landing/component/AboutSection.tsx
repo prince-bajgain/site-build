@@ -5,24 +5,24 @@ import Image from "next/image";
 
 export const AboutSection = () => {
   return (
-    <section className="bg-[#FBF0E7] py-16 md:py-20 lg:py-24 px-6 lg:px-16">
+    <section className="bg-background py-16 md:py-20 lg:py-24 px-6 lg:px-16">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start">
             <p
-             className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-[#D4680A] font-georgia">
+             className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
               About Us
             </p>
             <h2
               // style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-[#1A1A1A] font-gill-sans "
+              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans "
             >
               Our Story
             </h2>
           </div>
 
           {/* Right — Body Text */}
-          <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
+          <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-foreground">
             <p>
               Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has
               been a beacon of sophistication since 1892. Our grand

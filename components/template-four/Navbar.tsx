@@ -45,7 +45,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         "w-full z-50",
         transparent
           ? "absolute top-0 left-0 right-0 bg-transparent"
-          : "sticky top-0 bg-white/95 backdrop-blur-sm shadow-sm"
+          : "sticky top-0 bg-background/95 backdrop-blur-sm shadow-sm"
       )}
     >
       <div className="max-w-[1300px] mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
@@ -55,7 +55,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           href="/landing"
           className={cn(
             "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
-            transparent ? "text-white" : "text-neutral-1"
+            transparent ? "text-background" : "text-neutral-1"
           )}
         >
           Easy Stay
@@ -76,15 +76,15 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       "bg-transparent hover:bg-transparent focus:bg-transparent",
                       "font-normal text-[0.875rem] tracking-wide",
                       "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[1.5px]",
-                      "after:bg-[#e07b2a] after:transition-transform after:duration-250 after:origin-left",
+                      "after:bg-primary after:transition-transform after:duration-250 after:origin-left",
                       "transition-colors duration-200 px-3",
 
                       // Active state
                       isActive
-                        ? "text-[#e07b2a] after:scale-x-100"
+                        ? "text-primary after:scale-x-100"
                         : transparent
-                          ? "text-white hover:text-[#e07b2a] after:scale-x-0 hover:after:scale-x-100"
-                          : "text-neutral-1 hover:text-[#e07b2a] after:scale-x-0 hover:after:scale-x-100"
+                          ? "text-background hover:text-primary after:scale-x-0 hover:after:scale-x-100"
+                          : "text-neutral-1 hover:text-primary after:scale-x-0 hover:after:scale-x-100"
                     )}
                   >
                     <Link href={link.href}>{link.label}</Link>
@@ -97,7 +97,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Book Now Button — Desktop */}
         <Button
-          className="hidden lg:inline-flex rounded-full bg-[#e07b2a] px-8 py-6 text-sm"
+          className="hidden lg:inline-flex rounded-full bg-primary px-8 py-6 text-sm"
         >
           <Link href="/booking">Book Now</Link>
         </Button>
@@ -109,8 +109,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               variant="ghost"
               size="icon"
               className={cn(
-                "hover:text-[#e07b2a]",
-                transparent ? "text-white" : "text-neutral-700"
+                "hover:text-primary",
+                transparent ? "text-background" : "text-foreground/80"
               )}
               aria-label="Open menu"
             >
@@ -118,14 +118,14 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             </Button>
           </SheetTrigger>
 
-          <SheetContent side="right" className="w-72 bg-white p-0">
-            <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100">
+          <SheetContent side="right" className="w-72 bg-background p-0">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-foreground">
               <span className="font-gill-sans text-sm text-neutral-1">
                 Easy Stay
               </span>
 
               <SheetClose asChild>
-                <Button variant="ghost" size="icon" className="text-neutral-500">
+                <Button variant="ghost" size="icon" className="text-foreground/30">
                   <X className="h-5 w-5" />
                 </Button>
               </SheetClose>
@@ -142,8 +142,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       className={cn(
                         "px-3 py-3 rounded-lg text-[0.9rem] font-normal transition-colors duration-150",
                         isActive
-                          ? "text-[#e07b2a] bg-orange-50"
-                          : "text-neutral-700 hover:bg-orange-50 hover:text-[#D4680A]"
+                          ? "text-primary bg-foreground"
+                          : "text-foreground/80 hover:bg-foreground hover:text-primary"
                       )}
                     >
                       {link.label}
@@ -157,7 +157,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                   <Button
                     asChild
                     className={cn(
-                      "w-full bg-[#D4680A] hover:bg-[#D4680A]/90 text-white",
+                      "w-full bg-primary hover:bg-primary/90 text-background",
                       "rounded-full text-[0.875rem] font-medium tracking-wide p-4",
                       "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
                     )}

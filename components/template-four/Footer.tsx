@@ -67,7 +67,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#B45809] text-neutral-1 w-full">
+    <footer className="bg-primary text-neutral-1 w-full">
       <div className="max-w-[1280px] mx-auto px-8 lg:px-16 pt-16 pb-6">
 
         {/* Brand intro */}
@@ -93,7 +93,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/85 hover:text-white transition-colors duration-150"
+                    className="text-sm text-foreground hover:text-background transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -112,7 +112,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/85 hover:text-white transition-colors duration-150"
+                    className="text-sm text-foreground hover:text-background transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -129,8 +129,8 @@ export default function Footer() {
             <ul className="space-y-4">
               {contactInfo.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-start gap-2.5">
-                  <Icon className="w-4 h-4 mt-0.5 shrink-0 text-white/70" />
-                  <span className="text-sm text-white/85">{text}</span>
+                  <Icon className="w-4 h-4 mt-0.5 shrink-0 text-background/70" />
+                  <span className="text-sm text-foreground">{text}</span>
                 </li>
               ))}
             </ul>
@@ -148,9 +148,9 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-sm text-white/85 hover:text-white transition-colors duration-150 group"
+                    className="flex items-center gap-2.5 text-sm text-foreground hover:text-background transition-colors duration-150 group"
                   >
-                    <span className="w-5 h-5 flex items-center justify-center text-white/70 group-hover:text-white transition-colors">
+                    <span className="w-5 h-5 flex items-center justify-center text-background/70 group-hover:text-background transition-colors">
                       {s.icon}
                     </span>
                     {s.label}
@@ -162,7 +162,7 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <Separator className="bg-white/20 mb-6" />
+        <Separator className="bg-background mb-6" />
 
         {/* Bottom bar */}
         <p className="text-center text-sm text-neutral-1 tracking-wide">

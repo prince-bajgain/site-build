@@ -160,14 +160,14 @@ export default function RoomDetail() {
 
   if (!room) {
     return (
-      <main className="min-h-screen bg-[#FBF0E7] flex items-center justify-center">
+      <main className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h1 className="text-2xl font-semibold text-neutral-800">
+          <h1 className="text-2xl font-semibold text-foreground">
             Room not found
           </h1>
           <Link
             href="/hotelrooms"
-            className="text-[#D4680A] underline underline-offset-4 hover:text-[#b85a08] transition-colors"
+            className="text-primary underline underline-offset-4 hover:text-primary transition-colors"
           >
             ← Back to Rooms
           </Link>
@@ -184,7 +184,7 @@ export default function RoomDetail() {
     setActiveImage((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
-    <main className="min-h-screen bg-[#FBF0E7]">
+    <main className="min-h-screen bg-background">
       <section className="relative w-full h-85 md:h-95 lg:h-92.5 overflow-hidden">
         <Image
           src={images[activeImage]}
@@ -195,7 +195,7 @@ export default function RoomDetail() {
         />
       </section>
 
-      <section className="bg-[#FBF0E7] lg:px-16  mx-auto">
+      <section className="bg-background lg:px-16  mx-auto">
         <div className="w-full">
           <div className="flex items-center gap-3 py-6">
             {/* Thumbnails */}
@@ -226,14 +226,14 @@ export default function RoomDetail() {
           <div className="flex items-center justify-center gap-4 pb-8">
             <button
               onClick={goToPrev}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-foreground bg-neutral-1 hover:bg-primary hover:text-background transition-all duration-200 cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={goToNext}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-foreground bg-neutral-1 hover:bg-primary hover:text-background transition-all duration-200 cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight className="w-5 h-5" />
@@ -243,22 +243,22 @@ export default function RoomDetail() {
       </section>
 
       {/*  Room Info + Price Section  */}
-      <section className="bg-[#FBF0E7] px-4 md:px-8 lg:px-16 pb-16">
+      <section className="bg-background px-4 md:px-8 lg:px-16 pb-16">
         <div className="max-w-300 mx-auto">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             {/* Left — Room Details */}
             <div className="flex-1">
               {/* Title */}
-              <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
+              <h1 className="text-foreground text-2xl md:text-3xl font-bold mb-2">
                 {room.title}
               </h1>
-              <p className="text-neutral-11  text-sm mb-8">
+              <p className="text-foreground  text-sm mb-8">
                 {room.guests} Guest · {room.subtitle}
               </p>
 
               {/* Facilities */}
               <div>
-                <h2 className="text-neutral-11 text-lg font-semibold mb-5">
+                <h2 className="text-foreground text-lg font-semibold mb-5">
                   Facilities
                 </h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
@@ -267,8 +267,8 @@ export default function RoomDetail() {
                       key={label}
                       className="flex items-center gap-3 text-neutra/-11/80"
                     >
-                      <div className="w-8 h-8 rounded-full bg-[#D4680A]/15 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-[#101828]" />
+                      <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-foreground" />
                       </div>
                       <span className="text-sm">{label}</span>
                     </div>
@@ -282,12 +282,12 @@ export default function RoomDetail() {
               <div className="bg-neutral-1 border border-neutral-1 rounded-lg p-6 space-y-5">
                 {/* Total Price */}
                 <div>
-                  <p className="text-neutral-11 text-xs uppercase tracking-widest mb-1">
+                  <p className="text-foreground text-xs uppercase tracking-widest mb-1">
                     Total Price
                   </p>
-                  <p className="text-neutral-11 text-2xl md:text-3xl font-bold">
+                  <p className="text-foreground text-2xl md:text-3xl font-bold">
                     {room.price}
-                    <span className="text-neutral-11 text-sm font-normal ml-1">
+                    <span className="text-foreground text-sm font-normal ml-1">
                       /night
                     </span>
                   </p>
@@ -295,7 +295,7 @@ export default function RoomDetail() {
 
                 {/* Book Now */}
                 <Button
-                  className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
+                  className="w-full bg-primary hover:bg-primary text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                   asChild
                 >
                   <Link href="/contact">Book Now</Link>
@@ -304,7 +304,7 @@ export default function RoomDetail() {
                 {/* Contact Us */}
                 <Button
                   variant="outline"
-                  className="w-full border-[#D4680A]/40 text-[#D4680A] hover:bg-[#D4680A]/10 hover:text-[#D4680A] py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
+                  className="w-full border-primary/40 text-primary hover:bg-primary/10 hover:text-primary py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
                   asChild
                 >
                   <Link href="/contact">Contact Us</Link>

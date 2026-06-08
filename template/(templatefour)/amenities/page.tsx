@@ -53,14 +53,14 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
         className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
         sizes="(max-width: 768px) 23vw, 33vw"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
+      <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/10 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
 
-      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/50 to-black/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/50 to-foreground/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
 
       <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-xl font-light tracking-wide"
+          className="text-background text-xl font-light tracking-wide"
         >
           {facility.title}
         </h3>
@@ -70,11 +70,11 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
       <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-white text-xl font-light tracking-wide mb-3"
+          className="text-background text-xl font-light tracking-wide mb-3"
         >
           {facility.title}
         </h3>
-        <p className="text-white/85 text-sm leading-relaxed line-clamp-4">
+        <p className="text-background/85 text-sm leading-relaxed line-clamp-4">
           {facility.description}
         </p>
       </div>
@@ -84,7 +84,7 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
 
 export default function FacilitiesPage() {
   return (
-    <div className="bg-[#FBF0E7]">
+    <div className="bg-background">
 
       <section className="relative h-[360px] md:h-[420px] lg:h-[490px] overflow-hidden">
         <Image
@@ -94,11 +94,11 @@ export default function FacilitiesPage() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/38 z-10" />
+        <div className="absolute inset-0 bg-foreground/38 z-10" />
         <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-white text-5xl md:text-6xl lg:text-7xl font-light"
+            className="text-background text-5xl md:text-6xl lg:text-7xl font-light"
           >
             Facilities
           </h1>
