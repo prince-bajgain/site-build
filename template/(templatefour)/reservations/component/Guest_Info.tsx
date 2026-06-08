@@ -91,7 +91,7 @@ export default function GuestInfo({
 
   return (
     <>
-      <h2 className="text-xl font-bold text-[#2a2218] mb-7 font-serif">
+      <h2 className="text-xl font-bold text-foreground mb-7 font-serif">
           Guest Information
         </h2>
  
@@ -107,7 +107,7 @@ export default function GuestInfo({
               onChange={(e) => setFirstName(e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
               placeholder="John"
-              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-[#bbb] focus:border-[#D4680A] transition-colors"
+              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
             />
             {showError("firstName", firstName) && (
               <p className="text-red-500 text-xs">Required</p>
@@ -123,7 +123,7 @@ export default function GuestInfo({
               onChange={(e) => setLastName(e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
               placeholder="Doe"
-              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-[#bbb] focus:border-[#D4680A] transition-colors"
+              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
             />
             {showError("lastName", lastName) && (
               <p className="text-red-500 text-xs">Required</p>
@@ -143,7 +143,7 @@ export default function GuestInfo({
               onChange={(e) => setPhoneNumber(e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
               placeholder="9XXXXXXXXX"
-              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-[#bbb] focus:border-[#D4680A] transition-colors"
+              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
             />
             {touched.phoneNumber && !phoneNumber && (
               <p className="text-red-500 text-xs">Required</p>
@@ -162,7 +162,7 @@ export default function GuestInfo({
               onChange={(e) => setSpecialRequests(e.target.value)}
               placeholder="Write special requests...."
               rows={2}
-              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-[#bbb] resize-none  transition-colors"
+              className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 resize-none  transition-colors"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function GuestInfo({
         <div className="flex justify-end gap-5">
           <button
             onClick={onBack}
-            className="border border-[#D4680A] cursor-pointer text-[#D4680A] px-8 py-2 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-[#D4680A]/90 hover:text-white transition-colors"
+            className="border border-primary cursor-pointer text-primary px-8 py-2 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 hover:text-background transition-colors"
           >
             Back
           </button>
@@ -179,7 +179,7 @@ export default function GuestInfo({
           <button
             onClick={handleContinueClick}
             disabled={isPending}
-            className="bg-[#D4680A] cursor-pointer text-neutral-1 px-8 py-3 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-[#D4680A]/90 disabled:opacity-60 transition-colors"
+            className="bg-primary cursor-pointer text-neutral-1 px-8 py-3 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 disabled:opacity-60 transition-colors"
           >
             {isPending ? "Saving..." : "Continue"}
           </button>

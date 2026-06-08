@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function GuestNoteSection() {
     return (
-        <section className="w-full bg-[#D4680A] py-20 lg:py-24 overflow-hidden">
+        <section className="w-full bg-primary py-20 lg:py-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
 
                 <p className="text-[15px] font-medium  uppercase text-neutral-1 mb-8 font-georgia">
@@ -32,7 +32,7 @@ export default function GuestNoteSection() {
                     </div>
 
                     {/* Name */}
-                    <p className="text-[13px] tracking-[0.12em] uppercase text-[#FFF3E9]">
+                    <p className="text-[13px] tracking-[0.12em] uppercase text-background">
                         James Thorton
                     </p>
                 </div>
@@ -41,13 +41,13 @@ export default function GuestNoteSection() {
                 <div className="flex items-center gap-4 mt-14">
 
                     {/* Prev */}
-                    <button className="w-12 h-12 rounded-full bg-[#F5E7DA] hover:bg-white transition-all duration-200 flex items-center justify-center">
-                        <ChevronLeft className="w-5 h-5 text-[#2B2B2B]" />
+                    <button className="w-12 h-12 rounded-full bg-background hover:bg-background transition-all duration-200 flex items-center justify-center">
+                        <ChevronLeft className="w-5 h-5 text-foreground" />
                     </button>
 
                     {/* Next */}
-                    <button className="w-12 h-12 rounded-full bg-[#E7C09B] hover:bg-white transition-all duration-200 flex items-center justify-center">
-                        <ChevronRight className="w-5 h-5 text-[#2B2B2B]" />
+                    <button className="w-12 h-12 rounded-full bg-background/30 hover:bg-background transition-all duration-200 flex items-center justify-center">
+                        <ChevronRight className="w-5 h-5 text-foreground" />
                     </button>
                 </div>
             </div>

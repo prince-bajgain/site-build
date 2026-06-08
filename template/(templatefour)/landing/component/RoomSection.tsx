@@ -57,15 +57,15 @@ export const RoomsSection = () => {
   };
 
   return (
-    <section className="bg-[#FBF0E7] py-20 overflow-hidden">
+    <section className="bg-background py-20 overflow-hidden">
       {/* Header */}
       <div className="text-center mb-14 px-6">
-        <p className="text-[15px] font-medium  uppercase text-[#D4680A] mb-4 font-georgia">
+        <p className="text-[15px] font-medium  uppercase text-primary mb-4 font-georgia">
           Accommodations
         </p>
         <h2
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-4xl sm:text-3xl lg:text-5xl text-neutral-11 mb-3 font-bold leading-tight"
+          className="text-4xl sm:text-3xl lg:text-5xl text-foreground mb-3 font-bold leading-tight"
         >
           Rooms & Suites
         </h2>
@@ -106,7 +106,7 @@ export const RoomsSection = () => {
                 }}
               >
                 {/* Card */}
-                <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div className="bg-background rounded-2xl overflow-hidden shadow-xl">
                   {/* Image */}
                   <div
                     className="relative w-full overflow-hidden"
@@ -120,11 +120,11 @@ export const RoomsSection = () => {
                     />
                     {/* Side card price overlay */}
                     {!isFeatured && (
-                      <div className="absolute bottom-0 left-0 right-0 p-4 bg-white/95">
-                        <p className="text-[10px] font-medium uppercase tracking-widest text-neutral-400 mb-0.5">
+                      <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
                           From
                         </p>
-                        <p className="text-sm font-semibold text-[#D4680A]">{room.price}</p>
+                        <p className="text-sm font-semibold text-primary">{room.price}</p>
                       </div>
                     )}
                   </div>
@@ -135,7 +135,7 @@ export const RoomsSection = () => {
                       <div>
                         <h3
                           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                          className="text-2xl font-light text-[#1A1A1A] mb-3"
+                          className="text-2xl font-light text-foreground mb-3"
                         >
                           {room.name}
                         </h3>
@@ -143,18 +143,18 @@ export const RoomsSection = () => {
                           {room.amenities.map((a) => (
                             <span
                               key={a}
-                              className="text-[13px] text-neutral-11 font-medium flex items-center gap-1"
+                              className="text-[13px] text-foreground font-medium flex items-center gap-1"
                             >
-                              <span className="text-[#D4680A]">•</span> {a}
+                              <span className="text-primary">•</span> {a}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[14px] font-medium uppercase tracking-widest text-neutral-11 mb-1">
+                        <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
                           From
                         </p>
-                        <p className="text-lg font-medium text-[#D4680A]">{room.price}</p>
+                        <p className="text-lg font-medium text-primary">{room.price}</p>
                       </div>
                     </div>
                   )}
@@ -162,10 +162,10 @@ export const RoomsSection = () => {
                   {/* Side card name */}
                   {!isFeatured && (
                     <div className="px-4 pt-3 pb-4">
-                      <h3 className="text-sm font-medium text-[#1A1A1A] truncate">{room.name}</h3>
+                      <h3 className="text-sm font-medium text-foreground truncate">{room.name}</h3>
                       <div className="flex flex-wrap gap-x-2 mt-1">
                         {room.amenities.slice(0, 3).map((a) => (
-                          <span key={a} className="text-[11px] text-neutral-400">
+                          <span key={a} className="text-[11px] text-foreground/30">
                             • {a}
                           </span>
                         ))}
@@ -184,14 +184,14 @@ export const RoomsSection = () => {
         <button
           onClick={prev}
           disabled={activeIndex === 0}
-          className="w-12 h-12 rounded-full border border-[#D4680A] flex items-center cursor-pointer justify-center text-[#D4680A] hover:bg-[#D4680A] hover:text-white transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-12 h-12 rounded-full border border-primary flex items-center cursor-pointer justify-center text-primary hover:bg-primary hover:text-background transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <ChevronLeft size={20} strokeWidth={1.5} />
         </button>
         <button
           onClick={next}
           disabled={activeIndex === rooms.length - 1}
-          className="w-12 h-12 rounded-full border border-[#D4680A] bg-[#D4680A] flex items-center cursor-pointer justify-center text-white hover:bg-[#b85c09] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-12 h-12 rounded-full border border-primary bg-primary flex items-center cursor-pointer justify-center text-background hover:bg-primary transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <ChevronRight size={20} strokeWidth={1.5} />
         </button>
