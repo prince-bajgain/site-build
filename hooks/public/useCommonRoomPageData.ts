@@ -44,6 +44,19 @@ export const useCommonRoomPageData = () => {
     (state) => state.roomContentSlice.roomFacilityItemsStatus
   );
 
+  // Pagination selectors
+  const currentPage = useAppSelector(
+    (state) => state.roomContentSlice.currentPage
+  );
+
+  const totalPages = useAppSelector(
+    (state) => state.roomContentSlice.totalPages
+  );
+
+  const totalCount = useAppSelector(
+    (state) => state.roomContentSlice.totalCount
+  );
+
   const error = useAppSelector(
     (state) => state.roomContentSlice.error
   );
@@ -51,7 +64,7 @@ export const useCommonRoomPageData = () => {
   const loading = roomStatus === "loading";
 
   useEffect(() => {
-    dispatch(fetchRoomContent());
+    dispatch(fetchRoomContent({ page: 1 }));
     dispatch(fetchRoomTypes());
     dispatch(fetchRoomFacilityCategories());
     dispatch(fetchRoomFacilityItems());
@@ -67,5 +80,8 @@ export const useCommonRoomPageData = () => {
     categoryLoading: categoryStatus === "loading",
     roomTypesLoading: roomTypesStatus === "loading",
     facilityItemsLoading: facilityItemsStatus === "loading",
+    currentPage,
+    totalPages,
+    totalCount,
   };
 };

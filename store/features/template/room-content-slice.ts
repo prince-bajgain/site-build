@@ -24,6 +24,11 @@ type RoomContentState = {
   roomStatus: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
 
+  // Pagination
+  currentPage: number;
+  totalPages: number;
+  totalCount: number;
+
   roomFacilityCategories: RoomFacilityCategory[];
   roomFacilityCategoriesStatus:
   | "idle"
@@ -50,6 +55,11 @@ const initialState: RoomContentState = {
   roomStatus: "idle",
   error: null,
 
+  // Pagination
+  currentPage: 1,
+  totalPages: 1,
+  totalCount: 0,
+
   roomFacilityCategories: [],
   roomFacilityCategoriesStatus: "idle",
   roomFacilityCategoriesError: null,
@@ -67,9 +77,9 @@ const initialState: RoomContentState = {
 
 export const fetchRoomContent = createAsyncThunk(
   "roomContent/fetchRoomContent",
-  async (roomTypeId?: number) => {
-    const rooms = await getRooms(roomTypeId);
-    return rooms;
+  async ({ roomTypeId, page = 1 }: { roomTypeId?: number; page?: number } = {}) => {
+    const response = await getRooms(roomTypeId, page);
+    return response;
   }
 );
 
@@ -150,7 +160,18 @@ const roomContentSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchRoomContent.fulfilled, (state, action) => {
-        state.rooms = action.payload;
+        // Handle both full response and results array
+        if (Array.isArray(action.payload)) {
+          state.rooms = action.payload;
+          state.currentPage = 1;
+          state.totalPages = 1;
+          state.totalCount = action.payload.length;
+        } else if (action.payload?.results) {
+          state.rooms = action.payload.results;
+          state.currentPage = action.payload.current_page || 1;
+          state.totalPages = action.payload.total_pages || 1;
+          state.totalCount = action.payload.count || 0;
+        }
         state.roomStatus = "succeeded";
       })
       .addCase(fetchRoomContent.rejected, (state, action) => {

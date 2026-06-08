@@ -1,17 +1,17 @@
 import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomFacilityItemsResponseSchema, RoomsResponseSchema, RoomTypesResponseSchema } from "@/schema/public/room";
 import apiClient from "../axios-api-client";
 
-//Get All Room with optional filter
-export const getRooms = async (roomTypeId?: number) => {
-  let url = "/api/v1/public/rooms/";
+//Get All Room with optional filter and pagination
+export const getRooms = async (roomTypeId?: number, page: number = 1) => {
+  let url = `/api/v1/public/rooms/?page=${page}`;
   if (roomTypeId) {
-    url += `?room_type=${roomTypeId}`;
+    url += `&room_type=${roomTypeId}`;
   }
   const res = await apiClient.get(url);
   console.log("roomget->", res.data);
   
-  // Return the results array directly from the API response
-  return res.data.data.results;
+  // Return the full data object with pagination info
+  return res.data.data;
 };
 
 //Get Single Room By Slug

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 
+import Pagination from "@/components/common/pagination";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useAppDispatch } from "@/store/hooks";
 import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
@@ -96,12 +97,23 @@ export default function RoomsSuites() {
     roomData = [],
     roomTypes = [],
     facilityItems = [],
+    currentPage,
+    totalPages,
   } = useCommonRoomPageData();
 
+  // Handle page changes
+  const handlePageChange = (newPage: number) => {
+    dispatch(
+      fetchRoomContent({
+        roomTypeId: activeRoomTypeId || undefined,
+        page: newPage,
+      })
+    );
+  };
 
+  // Fetch initial data on mount
   useEffect(() => {
-    // Fetch rooms based on selected room type
-    dispatch(fetchRoomContent(activeRoomTypeId || undefined));
+    dispatch(fetchRoomContent({ roomTypeId: activeRoomTypeId || undefined, page: 1 }));
   }, [activeRoomTypeId, dispatch]);
 
   return (
@@ -158,12 +170,22 @@ export default function RoomsSuites() {
           </div>
 
           {/* GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {roomData.map((room: Room) => (
               <RoomCard key={room.id} room={room} facilityItems={facilityItems} />
             ))}
           </div>
 
+          {/* PAGINATION */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center border-t border-foreground/20 pt-8">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
         </div>
       </main>
     </div>
