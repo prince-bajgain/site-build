@@ -145,7 +145,7 @@ const RoomsAndSuites = ({ room }: RoomCardProps) => {
                                             </div>
 
                                             <Link
-                                                href={`/hotelrooms/${room.slug}`}
+                                                href={`/booking`}
                                                 className="bg-primary   text-[15px] font-light text-center text-background px-5 py-5  h-10 flex items-center justify-center cursor-pointer mt-3 hover:bg-primary/90 transition-all duration-200"
                                             >
                                                 Book Now
