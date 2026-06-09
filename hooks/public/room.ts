@@ -2,10 +2,10 @@ import { getRoomBySlug, getRoomFacilityCategories, getRoomFacilityItems, getRoom
 import { useQuery } from "@tanstack/react-query";
 
 //Get All Room
-export const useRooms = (roomTypeId?: number) => {
+export const useRooms = (page?: number) => {
   return useQuery({
     queryKey: ["rooms"],
-    queryFn: () => getRooms(roomTypeId),
+    queryFn: () => getRooms(page),
   });
 };
 

@@ -23,8 +23,9 @@ const GalleryPage = () => {
   const { data: allData, isLoading: isLoadingAll } = useGalleries();
   const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
 
+
   const galleries = isAll
-    ? (allData?.results ?? [])
+    ? (allData ?? [])
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
@@ -42,6 +43,8 @@ const GalleryPage = () => {
 
   // filtered list (already filtered by server or "ALL")
   const filtered = galleries;
+
+  if(isLoading) return <div>Loading ...</div>
 
   return (
     <div>
@@ -85,7 +88,7 @@ const GalleryPage = () => {
                 >
                   <Image
                     src={image.image}
-                    alt={image.name}
+                    alt={image.name || ""}
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

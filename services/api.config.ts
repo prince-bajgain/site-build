@@ -65,7 +65,7 @@ export const API_ENDPOINTS = {
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
   },
   ROOM: {
-    GET_ALL_ROOMS: (page: number) => `/api/v1/public/rooms/?page=${page}`,
+    GET_ALL_ROOMS: (page: number) => `/api/v1/room/rooms/?page=${page}`,
     GET_SPECIFIC_ROOM: (slug: string) => `/api/v1/public/rooms/${slug}/`,
     GET_ROOM_FACILITY_CATEGORIES: `/api/v1/public/room-facilities-categories/`,
     GET_ROOM_FACILITY_ITEMS: `/api/v1/public/room-facilities-items/`,

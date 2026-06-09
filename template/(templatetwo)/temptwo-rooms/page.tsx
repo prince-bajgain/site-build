@@ -96,9 +96,12 @@ export default function RoomsSuites() {
   const [categories, setCategories] = useState<string[]>(["ALL"]);
   const [activeCategory, setActiveCategory] = useState("ALL");
 
-  const { data: rooms, isLoading } = useRooms();
+  const { data: rooms, isLoading } = useRooms(0);
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
+  useEffect(()=> {
+    console.log("Rooms Data:", rooms);
+  },[rooms])
   useEffect(() => {
     if (roomTypesData?.length) {
       const roomCategories = roomTypesData.map(
@@ -138,6 +141,10 @@ export default function RoomsSuites() {
     console.log("Category:",activeCategory);
     
   }, [activeCategory]);
+
+  useEffect(() => {
+    console.log("Mapped Rooms:", mappedRooms);
+  },[mappedRooms])
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);

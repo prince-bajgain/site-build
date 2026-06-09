@@ -9,39 +9,49 @@ import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Gallery() {
-   const [activeCategory, setActiveCategory] =
-      useState<string>("ALL");
-  
-    // galleries
-    const isAll = activeCategory === "ALL";
-    const { data: allData, isLoading: isLoadingAll } = useGalleries();
-    const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
-  
-    const galleries = isAll
-      ? (allData?.results ?? [])
-      : (categoryData?.data?.data ?? []);
-  
-    const isLoading = isAll ? isLoadingAll : isLoadingCategory;
-  
-  
-    // categories
-    const { data: galleryCategories = [] } =
-      useGetGalleryCategories();
-  
-    // dynamic categories
-    const categories = [
-      { name: "ALL", slug: "ALL" },
-      ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
-    ];
-  
-    // filtered list (already filtered by server or "ALL")
-    const filtered = galleries;
+    const [activeCategory, setActiveCategory] =
+    useState<string>("ALL");
 
-    useEffect(()=>{
-      console.log("filtered galleries:", filtered);
-      console.log("all galleries:", galleries);
-      console.log("gallery categories:", galleryCategories);
-    },[filtered,galleries,galleryCategories])
+  // galleries
+  const isAll = activeCategory === "ALL";
+  const { data: allData, isLoading: isLoadingAll } = useGalleries();
+  const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
+
+
+  const galleries = isAll
+    ? (allData ?? [])
+    : (categoryData?.data?.data ?? []);
+
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  useEffect(()=>{
+    console.log("Active Category:", activeCategory);
+  });
+
+  useEffect(()=>{
+    console.log("Category Data:", categoryData);
+  },[categoryData])
+
+
+  // categories
+  const { data: galleryCategories = [] } =
+    useGetGalleryCategories();
+
+  // dynamic categories
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
+  ];
+
+  // filtered list (already filtered by server or "ALL")
+  const filtered = galleries;
+
+  useEffect(()=>{
+     console.log("Filtered Images:",filtered)
+  },[])
+
+  if(isLoading) return <div>Loading ...</div>
+
   return (
     <div className="bg-himalyan-2 min-h-screen">
 
