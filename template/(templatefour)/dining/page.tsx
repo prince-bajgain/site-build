@@ -3,25 +3,6 @@
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 import Image from "next/image";
 
-const menuSections = [
-  {
-    title: "Breakfast",
-    items: Array(9).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Lunch",
-    items: Array(7).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Dinner",
-    items: Array(9).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Desserts",
-    items: Array(12).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-];
-
 function MenuSection({
   title,
   items,
@@ -61,15 +42,36 @@ export default function RestaurantPage() {
     resturantMenuCategoryList,
   } = useCommonMenuAndRestaurantPageData();
 
-  console.log(restaurantMenuData, "restaurantMenuData");
-  console.log(resturantMenuCategoryList, "resturantMenuCategoryList");
-  const left = [menuSections[0], menuSections[2]];
-  const right = [menuSections[1], menuSections[3]];
+
+  const menuDataArray = restaurantMenuData?.menu_items || [];
+
+  console.log("CATEGORIES:", resturantMenuCategoryList);
+  console.log("MENU ITEMS:", menuDataArray);
+
+  // merge categories + items
+  const menuSections =
+    resturantMenuCategoryList?.map((category: any) => {
+      const items = menuDataArray
+        .filter((item: any) => item.category === category.id)
+        .map((item: any) => ({
+          name: item.name,
+          price: `Rs ${item.price}`,
+        }));
+
+      return {
+        title: category.name,
+        items,
+      };
+    }) || [];
+
+
+  const left = menuSections.filter((_: any, i: number) => i % 2 === 0);
+  const right = menuSections.filter((_: any, i: number) => i % 2 !== 0);
 
   return (
     <div>
       {/* HERO SECTION */}
-      <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
+      <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         <Image
           src="/goa_baech.jpg"
           alt="Restaurant — Easy Stay Hotel"
@@ -89,13 +91,10 @@ export default function RestaurantPage() {
 
       {/* MENU SECTION */}
       <section className="bg-[#FBF0E7] mx-auto px-6 lg:px-16 py-16 md:py-20">
-        <div className="max-w-7xl ">
-
-          {/* Grid */}
+        <div className="max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
-
             <div className="flex flex-col gap-14">
-              {left.map((section) => (
+              {left.map((section: any) => (
                 <MenuSection
                   key={section.title}
                   title={section.title}
@@ -105,7 +104,7 @@ export default function RestaurantPage() {
             </div>
 
             <div className="flex flex-col gap-14">
-              {right.map((section) => (
+              {right.map((section: any) => (
                 <MenuSection
                   key={section.title}
                   title={section.title}
@@ -113,7 +112,6 @@ export default function RestaurantPage() {
                 />
               ))}
             </div>
-
           </div>
         </div>
       </section>
