@@ -11,6 +11,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,6 +23,8 @@ interface RoomCardProps {
 function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
 
+  const router = useRouter();
+
   {/* Room Facilities Data*/ }
   // const roomFacilities = room.facilities
   //   ?.map((facilityId) => facilityItems.find((f) => f.id === facilityId))
@@ -30,7 +33,9 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   //   .slice(0, 6);
 
   return (
-    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
+    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group"
+      onClick={() => router.push(`/hotelrooms/${room.slug}`)}
+    >
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
         <Image
@@ -81,7 +86,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
       </div>
 
       <Link
-        href={`/hotelrooms/${room.slug}`}
+        href={`/booking`}
         className={`${inter.className} bg-foreground/80 hover:bg-foreground text-background text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
       >
         Book Now
@@ -146,7 +151,7 @@ export default function RoomsSuites() {
       <main className="bg-background min-h-screen px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto">
 
-          {/* ROOM TYPE FILTER BUTTONS (FROM BACKEND) */}
+          {/* ROOM TYPE FILTER BUTTONS  */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
             <button
               onClick={() => setActiveRoomTypeId(null)}
