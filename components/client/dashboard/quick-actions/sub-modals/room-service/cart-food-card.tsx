@@ -3,7 +3,7 @@
 import { Minus, Plus, Trash2 } from "lucide-react"
 
 export type RoomServiceCartFoodItem = {
-	id: string
+	id: string | number
 	name: string
 	price: number
 	isVeg: boolean
@@ -12,9 +12,9 @@ export type RoomServiceCartFoodItem = {
 
 type RoomServiceCartFoodCardProps = {
 	item: RoomServiceCartFoodItem
-	onDecrease: (dishId: string) => void
-	onIncrease: (dishId: string) => void
-	onRemove: (dishId: string) => void
+	onDecrease: (dishId: string | number) => void
+	onIncrease: (dishId: string | number) => void
+	onRemove: (dishId: string | number) => void
 }
 
 export function RoomServiceCartFoodCard({
