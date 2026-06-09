@@ -12,6 +12,13 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select"
 import { CreateStaffPayload, ApiStaff } from "@/types/client/staff/staff.types"
 
 type ModalMode = "add" | "view" | "edit"
@@ -129,14 +136,21 @@ export default function StaffAddModal({
 						<Label htmlFor="position" className="mb-2 block text-base font-medium text-foreground">
 							Role
 						</Label>
-						<Input
-							id="position"
+						<Select
 							value={role}
-							onChange={(e) => !isReadOnly && setRole(e.target.value)}
-							placeholder="e.g. owner"
+							onValueChange={(value) => !isReadOnly && setRole(value)}
 							disabled={isReadOnly}
-							className="h-11 text-base"
-						/>
+						>
+							<SelectTrigger id="position" className="h-11 text-base">
+								<SelectValue placeholder="Select a role" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="owner">Owner</SelectItem>
+								<SelectItem value="receptionist">Receptionist</SelectItem>
+								<SelectItem value="manager">Manager</SelectItem>
+								<SelectItem value="accountant">Accountant</SelectItem>
+							</SelectContent>
+						</Select>
 					</div>
 
 					<div>
