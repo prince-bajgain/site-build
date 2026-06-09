@@ -40,9 +40,6 @@ export default function StaffPanel({
         return members.slice(start, start + itemsPerPage)
     }, [members, currentPage])
 
-    const toggleVisibility = (id: number) => {
-        // Toggle user visibility/permissions placeholder (can add API later if needed)
-    }
 
     useEffect(() => {
         if (
@@ -106,12 +103,6 @@ export default function StaffPanel({
         addMutation.mutate(values)
     }
 
-    const handleUpdateMembers = (
-        id: number,
-        values: CreateStaffPayload
-    ) => {
-        // Update functionality placeholder (user request didn't include endpoint for PUT/PATCH)
-    }
 
     return (
         <>
@@ -133,7 +124,6 @@ export default function StaffPanel({
 
                 <StaffTable
                     values={paginatedMembers}
-                    onToggleVisibility={toggleVisibility}
                     onViewDetails={handleViewDetails}
                     onEditDetails={handleEditDetails}
                     onMoveToTrash={handleMoveToTrash}
@@ -154,7 +144,6 @@ export default function StaffPanel({
                 mode={modalMode}
                 staff={selectedMember ?? undefined}
                 onAdd={handleAddMembers}
-                onUpdate={handleUpdateMembers}
             />
         </>
     )

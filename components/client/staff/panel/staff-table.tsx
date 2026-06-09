@@ -22,7 +22,6 @@ type StaffTableProps = {
 };
 export default function StaffTable({
     values,
-    onToggleVisibility,
     onMoveToTrash,
 }: StaffTableProps) {
     return (
@@ -37,9 +36,6 @@ export default function StaffTable({
                     </TableHead>
                     <TableHead className="h-12 px-6 text-left text-sm font-medium text-muted-foreground">
                         Role
-                    </TableHead>
-                    <TableHead className="h-12 px-6 text-left text-sm font-medium text-muted-foreground">
-                        Permissions
                     </TableHead>
                     <TableHead className="h-12 px-6 text-left text-sm font-medium text-muted-foreground">
                         Actions
@@ -60,13 +56,6 @@ export default function StaffTable({
                             <Badge className="bg-primary-1 text-primary-6 hover:bg-primary-1 border-none px-3 py-1 rounded-md text-xs font-medium uppercase">
                                 {member.role}
                             </Badge>
-                        </TableCell>
-                        <TableCell className="px-6 py-4">
-                            <Switch
-                                checked={member.user.is_active}
-                                onCheckedChange={() => onToggleVisibility?.(member.id)}
-                                className="data-[state=checked]:bg-primary-6"
-                            />
                         </TableCell>
                         <TableCell className="px-6 py-4">
                             <button
