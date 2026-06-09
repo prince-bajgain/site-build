@@ -34,6 +34,7 @@ import {
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api"
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import { createRoom } from "@/services/client/website-builder/rooms/room.api"
+import { getRestaurantMenuItems, type RestaurantMenuItem } from "@/services/client/website-builder/restro-menu.api"
 
 type AddNewRoomModalProps = {
     open: boolean
@@ -85,6 +86,8 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     const [floors, setFloors] = useState<RoomFloorApiItem[]>([])
     const [facilityCategories, setFacilityCategories] = useState<RoomFacilityCategory[]>([])
     const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>([])
+    const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([])
+    const [selectedMenuItems, setSelectedMenuItems] = useState<string[]>([])
     const [isLoadingOptions, setIsLoadingOptions] = useState(false)
     const imageInputId = useId()
     const imageInputRef = useRef<HTMLInputElement>(null)
@@ -100,11 +103,12 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             setIsLoadingOptions(true)
 
             try {
-                const [fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
+                const [fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedMenuItems] = await Promise.all([
                     getRoomTypes(),
                     getRoomFloors(),
                     getRoomFacilityCategories(),
                     getRoomFacilityItems(),
+                    getRestaurantMenuItems(),
                 ])
 
                 if (!isMounted) {
@@ -115,6 +119,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 setFloors(fetchedFloors)
                 setFacilityCategories(fetchedFacilityCategories)
                 setFacilityItems(fetchedFacilityItems)
+                setMenuItems(fetchedMenuItems)
             } catch (error) {
                 console.error("Failed to load room modal options:", error)
                 showAppToast({
@@ -155,6 +160,12 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         )
     }
 
+    const toggleMenuItem = (menuItem: string) => {
+        setSelectedMenuItems((prev) =>
+            prev.includes(menuItem) ? prev.filter((item) => item !== menuItem) : [...prev, menuItem]
+        )
+    }
+
     const resetForm = () => {
         setRoomName("")
         setRoomNumber("")
@@ -164,6 +175,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setRoomType("")
         setFloor("")
         setSelectedFacilities([])
+        setSelectedMenuItems([])
         setSelectedImages([])
 
         if (imageInputRef.current) {
@@ -207,6 +219,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 price: Number(price),
                 main_image: selectedImages.length > 0 ? selectedImages[0] : null,
                 facilities: selectedFacilities,
+                menu_items: selectedMenuItems,
                 capacity: capacity,
                 room_number: roomNumber
             })
@@ -216,6 +229,9 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 subtitle: "New room was added successfully",
             })
             handleModalOpenChange(false)
+            if (typeof window !== "undefined") {
+                window.dispatchEvent(new Event("rooms-changed"))
+            }
             if (onSuccess) {
                 onSuccess()
             }
@@ -444,6 +460,26 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
                         {!isLoadingOptions && facilityGroups.length === 0 && uncategorizedFacilities.length === 0 && (
                             <p className="text-sm text-muted-foreground">No facilities available</p>
+                        )}
+
+                        {menuItems.length > 0 && (
+                            <section className="space-y-2 mt-4">
+                                <h3 className="text-sm font-medium text-neutral-9">Room Menu Items</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {menuItems.map((menuItem) => {
+                                        const isSelected = selectedMenuItems.includes(String(menuItem.id))
+
+                                        return (
+                                            <FacilityCard
+                                                key={menuItem.id}
+                                                label={menuItem.name}
+                                                selected={isSelected}
+                                                onClick={() => toggleMenuItem(String(menuItem.id))}
+                                            />
+                                        )
+                                    })}
+                                </div>
+                            </section>
                         )}
                     </div>
 

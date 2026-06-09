@@ -68,6 +68,12 @@ export const createRoom = async (payload: CreateRoomPayload) => {
   payload.facilities.forEach((facility) => {
     formData.append("facilities[]", String(facility));
   });
+
+  if (payload.menu_items) {
+    payload.menu_items.forEach((item) => {
+      formData.append("menu_items[]", String(item));
+    });
+  }
   const response = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
@@ -112,6 +118,12 @@ export const updateRoom = async (
     if (payload.facilities !== undefined) {
       payload.facilities.forEach((facility) => {
         formData.append("facilities[]", String(facility));
+      });
+  }
+
+  if (payload.menu_items !== undefined) {
+      payload.menu_items.forEach((item) => {
+        formData.append("menu_items[]", String(item));
       });
   }
 

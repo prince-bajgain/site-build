@@ -12,6 +12,7 @@ export type RoomApiItem = {
   facilities: Array<number | string>;
   room_type?: number | string;
   is_visible?: boolean;
+  menu_items?: Array<number | string>;
 };
 
 export type CreateRoomPayload = {
@@ -23,6 +24,7 @@ export type CreateRoomPayload = {
   capacity: string | number;
   floor: string | number;
   facilities: Array<string | number>;
+  menu_items?: Array<string | number>;
 };
 
 export type UpdateRoomPayload = {
@@ -34,4 +36,5 @@ export type UpdateRoomPayload = {
   capacity?: string | number;
   floor?: string | number;
   facilities?: Array<string | number>;
+  menu_items?: Array<string | number>;
 };

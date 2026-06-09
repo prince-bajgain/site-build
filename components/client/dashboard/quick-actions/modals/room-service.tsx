@@ -26,6 +26,7 @@ import {
 } from "../sub-modals/room-service/dish-card"
 import { RoomServiceCartSidebar } from "../sub-modals/room-service/cart-sidebar"
 import { RoomServiceTabBar, type RoomServiceCategory } from "../sub-modals/room-service/service-tabbar"
+import { QuickActionModalShell } from "../quick-action-modal-shell"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
 import { getConfirmedBookings } from "@/services/client/dashboard/check-out.api"
 import { useQueryClient, useQuery, useMutation } from "@tanstack/react-query"
@@ -245,6 +246,25 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
   const getDishQuantity = (dishId: string | number) =>
     cartItems.find((entry) => entry.dishId === dishId)?.quantity ?? 0
 
+  if (!selectedBooking) {
+    return (
+      <QuickActionModalShell
+        open={open}
+        onOpenChange={handleModalOpenChange}
+        title="Room Service"
+        description="Select a booking to place a room service order."
+        selectLabel="Select Booking"
+        selectedRoom={selectedBookingId}
+        onSelectedRoomChange={setSelectedBookingId}
+        roomOptions={roomOptions}
+        roomSelectId={roomSelectId}
+        selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
+      >
+          <p className="text-sm text-muted-foreground">Please select a booking from the list above to view the menu.</p>
+      </QuickActionModalShell>
+    )
+  }
+
   return (
     <Dialog open={open} onOpenChange={handleModalOpenChange}>
       <DialogContent
@@ -280,8 +300,7 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
           </div>
         </DialogHeader>
 
-        {selectedBooking ? (
-          <div className="grid h-[78vh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[minmax(0,1.85fr)_360px] bg-background">
+        <div className="grid h-[78vh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[minmax(0,1.85fr)_360px] bg-background">
             <div className="col-span-full grid border-b border-border md:grid-cols-[minmax(0,1.85fr)_360px]">
               <div className="border-r border-border px-3 py-2">
                 <div className="flex items-center justify-between gap-3">
@@ -358,11 +377,6 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
               />
             </div>
           </div>
-        ) : (
-          <div className="flex h-[78vh] items-center justify-center bg-muted/20">
-            <p className="text-muted-foreground">Please select a booking from the dropdown above to view and place a room service order.</p>
-          </div>
-        )}
       </DialogContent>
     </Dialog>
   )
