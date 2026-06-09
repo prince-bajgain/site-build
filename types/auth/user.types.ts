@@ -1,3 +1,14 @@
+export interface OrganizationTemplate {
+  id: number;
+  name: string;
+  unique_identifier: string;
+  slug: string;
+  version: string;
+  demo_url: string;
+  image: string | null;
+  is_active: boolean;
+}
+
 export interface Organization {
   id?: number;
   name?: string;
@@ -7,6 +18,9 @@ export interface Organization {
   amount?: number;
   planning?: string | null;
   is_active?: boolean;
+  has_complete_info?: boolean;
+  logo?: string | null;
+  template?: OrganizationTemplate | null;
 }
 
 export interface User {

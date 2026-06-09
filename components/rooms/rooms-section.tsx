@@ -654,7 +654,6 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           <div className="flex flex-col gap-4 border-b border-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-2xl font-semibold text-foreground">Rooms</h2>
-              <p className="text-sm text-muted-foreground">Manage rooms, room types, floors, and facilities from one place.</p>
             </div>
 
             {showAddButton ? (
@@ -672,7 +671,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
                   totalRooms: dashboardData.total_rooms ?? 0,
                   occupiedRooms: dashboardData.booked_rooms ?? 0,
                   availableRooms: dashboardData.available_rooms ?? 0,
-                  mostBookedRoom: dashboardData.most_booked_room?.name ?? "-",
+                  mostBookedRoom: dashboardData.most_booked_room?.name ?? "Not Yet",
                 }}
               />
             </div>

@@ -58,7 +58,21 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
       frontend_domain: client.frontend_domain,
       amount: client.amount,
       planning: client.planning,
-      is_active: Boolean(client.is_active)
+      is_active: Boolean(client.is_active),
+      has_complete_info: Boolean(client.has_complete_info),
+      logo: client.logo ?? null,
+      template: client.template
+        ? {
+            id: Number(client.template.id ?? 0),
+            name: String(client.template.name ?? ""),
+            unique_identifier: String(client.template.unique_identifier ?? ""),
+            slug: String(client.template.slug ?? ""),
+            version: String(client.template.version ?? ""),
+            demo_url: String(client.template.demo_url ?? ""),
+            image: client.template.image ?? null,
+            is_active: Boolean(client.template.is_active),
+          }
+        : null,
     };
   }
 

@@ -1,4 +1,4 @@
-import { BedDouble, DoorOpen, Eye, Zap } from "lucide-react"
+import { BedDouble, DoorOpen, Eye,Album } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
@@ -22,22 +22,22 @@ const cardConfig = [
   {
     id: "most-booked",
     label: "Most Booked Room",
-    icon: Zap,
-    iconContainerClass: "bg-secondary-4",
+    icon: Album,
+    iconContainerClass: "bg-secondary-6",
     iconClass: "text-secondary-1",
   },
   {
     id: "occupied",
     label: "Occupied Rooms",
     icon: DoorOpen,
-    iconContainerClass: "bg-secondary-4",
-    iconClass: "text-secondary-1",
+    iconContainerClass: "bg-primary-10",
+    iconClass: "text-primary-1",
   },
   {
     id: "available",
     label: "Available Room",
     icon: Eye,
-    iconContainerClass: "bg-success-6",
+    iconContainerClass: "bg-success-7",
     iconClass: "text-success-1",
   },
 ]
@@ -45,7 +45,7 @@ const cardConfig = [
 export function RoomsStatCards({ stats }: RoomsStatCardsProps) {
   const values = [
     stats.totalRooms,
-    `Room-${stats.mostBookedRoom}`,
+    stats.mostBookedRoom,
     stats.occupiedRooms,
     stats.availableRooms,
   ]
