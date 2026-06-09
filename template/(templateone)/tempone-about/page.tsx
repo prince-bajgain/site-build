@@ -12,10 +12,12 @@ import { useHomePageData } from "@/hooks/public/home";
 const AboutContent = () => {
   const { aboutUs } = useTemplateAbout();
   const {data} = useHomePageData();
+
   const bgImage = data?.data?.header_and_hero?.background_image;
   console.log(bgImage, "bg image");
   
-  // const title = data?.data?.header_and_hero?.title;
+  // const title = data?
+  // .data?.header_and_hero?.title;
   const sub_title = data?.data?.header_and_hero?.sub_title;
   
 
@@ -23,9 +25,9 @@ const AboutContent = () => {
     <div>
       {/* Hero Banner */}
       <PageBanner
-        image={bgImage || "/public/about-banner.png"}
-        title={sub_title || "About Us"}
-        name=""
+        image={aboutUs?.banner_img || "/public/about-banner.png"}
+        title={aboutUs?.banner_title || "About Us"}
+        name="AboutUsTitle"
       />
 
       {/* About Section */}

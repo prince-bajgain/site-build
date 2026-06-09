@@ -112,7 +112,7 @@ export default function GallerySection() {
                   <Image
                     src={img.src}
                     fill
-                    alt={img.alt}
+                    alt={img.alt || "Gallery image"}
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 

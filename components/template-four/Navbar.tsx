@@ -45,7 +45,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         "w-full z-50",
         transparent
           ? "absolute top-0 left-0 right-0 bg-transparent"
-          : "sticky top-0 bg-background/95 backdrop-blur-sm shadow-sm"
+          : "sticky top-0 bg-foreground/90 backdrop-blur-sm shadow-sm"
       )}
     >
       <div className="max-w-[1300px] mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
@@ -81,10 +81,10 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
                       // Active state
                       isActive
-                        ? "text-primary after:scale-x-100"
+                        ? "text-background/70 after:scale-x-100"
                         : transparent
                           ? "text-background hover:text-primary after:scale-x-0 hover:after:scale-x-100"
-                          : "text-neutral-1 hover:text-primary after:scale-x-0 hover:after:scale-x-100"
+                          : "text-background ring-background/70 hover:text-background/70 hover:ring-background/70 after:scale-x-0 hover:after:scale-x-100"
                     )}
                   >
                     <Link href={link.href}>{link.label}</Link>

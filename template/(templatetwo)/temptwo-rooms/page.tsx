@@ -1,26 +1,44 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
-import type { Room } from "@/schema/public/room";
+import Pagination from "@/components/common/pagination";
+
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+import type { Room, RoomFacilityItem } from "@/schema/public/room";
+import { useEffect } from "react";
+import { useRooms, useRoomTypes } from "@/hooks/public/room";
 
 const inter = Inter({ subsets: ["latin"] });
 
-function RoomCard({ room }: { room: Room }) {
+interface RoomCardProps {
+  room: Room;
+  facilityItems?: RoomFacilityItem[];
+}
+
+function RoomCard({ room, facilityItems = []}: RoomCardProps) {
+  const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+
+  {/* Room Facilities Data*/ }
+  // const roomFacilities = room.facilities
+  //   ?.map((facilityId) => facilityItems.find((f) => f.id === facilityId))
+  //   .filter(Boolean)
+  //   .map((f) => f?.name)
+  //   .slice(0, 6);
+
   return (
-    <div className="flex flex-col bg-background p-2 overflow-hidden group">
+    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
       {/* Image */}
-      <div className="relative overflow-hidden h-70">
+      <div className="relative overflow-hidden h-70 w-full">
         <Image
-          src={room.main_image || "/placeholder-room.jpg"}
+          src={getImageUrl(room.image) || "/placeholder.jpg"}
           alt={room.name}
           fill
-          className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 33vw"
+          className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
+          sizes="(max-width: 728px) 100vw, 23vw"
         />
       </div>
 
@@ -28,18 +46,37 @@ function RoomCard({ room }: { room: Room }) {
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-2xl font-light text-foreground"
+            className="text-3xl font-light text-[#463F37]"
           >
-            {room.name}
+            Room {room.room_number}
           </h3>
-          <span className="text-sm font-semibold text-foreground/80 whitespace-nowrap mt-1">
-            {room.price}
+
+          <span className="text-sm md:text-lg font-light text-[#6F6357] whitespace-nowrap mt-1">
+            ${room.price}/night
           </span>
         </div>
 
-        <p className="text-xs text-foreground/80 mb-4">
-          {room.capacity} <span className="mx-1.5">·</span> {room.room_type}
+        <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
         </p>
+
+        {/* Facilities */}
+        {/* {roomFacilities && roomFacilities.length > 0 && (
+          <div className="mb-4 pb-3 border-b border-[#C1B6AB]/30">
+            
+            <div className="flex flex-wrap gap-2">
+              {roomFacilities.map((facility, index) => (
+                <span
+                  key={index}
+                  className="text-xs px-2.5 py-1.5 bg-[#F5F3F2] text-[#6F6357] rounded"
+                >
+                  {facility}
+                </span>
+              ))}
+            </div>
+          </div>
+        )} */}
       </div>
 
       <Link
@@ -52,28 +89,109 @@ function RoomCard({ room }: { room: Room }) {
   );
 }
 
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
+
 export default function RoomsSuites() {
-  const [active, setActive] = useState("ALL");
+  const ITEMS_PER_PAGE = 6;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [categories, setCategories] = useState<string[]>(["ALL"]);
+  const [activeCategory, setActiveCategory] = useState("ALL");
 
-  const {
-    roomData = [],
-    categories = [],
-  } = useCommonRoomPageData();
+  const { data: rooms, isLoading } = useRooms(0);
+  const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+  useEffect(() => {
+    console.log("Backend URL:", BACKEND_URL);
+  },[BACKEND_URL])
+
+  useEffect(()=> {
+    console.log("Rooms Data:", rooms);
+  },[rooms])
+  useEffect(() => {
+    if (roomTypesData?.length) {
+      const roomCategories = roomTypesData.map(
+        (type: any) => type.name.toUpperCase()
+      );
+
+      setCategories(["ALL", ...roomCategories]);
+    }
+  }, [roomTypesData]);
+
+  const mappedRooms =
+    (rooms as any)?.map((room: any) => {
+      const image =
+        room.images?.[0]?.image ||
+        room.main_image ||
+        "/placeholder.jpg"; // fallback prevents crash
 
 
-  const filtered = useMemo(() => {
-    if (active === "ALL") return roomData;
+      return {
+        id: room.id,
+        name: room.name || `Room ${room.room_number}`,
+        price: Number(room.price),
+        guests: room.capacity || 0,
 
-    return roomData.filter((room: any) => {
-      const roomCategory =
-        room.category_name ||
-        room.category?.name ||
-        room.room_category_name ||
-        "";
+        // room_type is OBJECT → use name safely
+        type: room.room_type?.name || "Standard",
 
-      return roomCategory.toUpperCase() === active;
-    });
-  }, [active, roomData]);
+        // normalize category safely
+        category: room.room_type?.name?.toUpperCase() || "SINGLE",
+
+        image,
+      };
+    }) || [];
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const filteredRooms =
+    activeCategory === "ALL"
+      ? mappedRooms
+      : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+
+  const totalPages = Math.ceil(
+    filteredRooms.length / ITEMS_PER_PAGE
+  );
+
+  const paginatedRooms = filteredRooms.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  useEffect(() => {
+    console.log("Mapped Rooms:", paginatedRooms);
+  },[paginatedRooms])
+
+  if (isLoading || RoomTypesLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 space-y-4">
+        {/* Spinner */}
+        <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+
+        {/* Text */}
+        <p className="text-foreground/80 text-lg font-medium">
+          Loading rooms...
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-himalyan-2 min-h-screen">
@@ -103,29 +221,42 @@ export default function RoomsSuites() {
       <main className="bg-background min-h-screen px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto">
 
-          {/* CATEGORY BUTTONS (FROM BACKEND) */}
+          {/* ROOM TYPE FILTER BUTTONS (FROM BACKEND) */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            {categories.map((cat) => (
+            {categories.map((category) => (
               <button
-                key={cat.id}
-                onClick={() => setActive("ALL")}
-                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${active === cat.name
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`  ${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer  ${activeCategory === category
                   ? "bg-foreground text-background border-foreground/80"
                   : "bg-transparent text-foreground/80 border-foreground/80/40 hover:bg-foreground hover:text-background"
                   }`}
               >
-                {cat.name}
+                {category}
               </button>
             ))}
           </div>
 
           {/* GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((room: Room) => (
-              <RoomCard key={room.id} room={room} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {paginatedRooms.map((room: Room) => (
+              <RoomCard
+                key={room.id}
+                room={room}
+              />
             ))}
           </div>
 
+          {/* PAGINATION */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center border-t border-foreground/20 pt-8">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
         </div>
       </main>
     </div>

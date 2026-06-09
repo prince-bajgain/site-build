@@ -1,29 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
-import { useRooms } from "@/hooks/public/room";
+import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
-const categories = ["ALL", "SINGLE", "SUITE"];
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 const RoomsAndSuites = () => {
+    const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
     const { data: rooms, isLoading } = useRooms();
+    const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+    useEffect(() => {
+        if (roomTypesData?.length) {
+            const roomCategories = roomTypesData.map(
+                (type: any) => type.name.toUpperCase()
+            );
+
+            setCategories(["ALL", ...roomCategories]);
+        }
+    }, [roomTypesData]);
 
     const mappedRooms =
-        (rooms?.data as any)?.map((room: any) => {
+        (rooms as any)?.map((room: any) => {
             const image =
                 room.images?.[0]?.image ||
                 room.main_image ||
                 "/placeholder.jpg"; // fallback prevents crash
 
+
             return {
                 id: room.id,
-                name: `Room ${room.room_number}`,
+                name: room.name || `Room ${room.room_number}`,
                 price: Number(room.price),
                 guests: room.capacity || 0,
 
@@ -42,7 +67,7 @@ const RoomsAndSuites = () => {
             ? mappedRooms
             : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
 
-    if (isLoading) {
+    if (isLoading || RoomTypesLoading) {
         return (
             <div className="flex flex-col items-center justify-center py-20 space-y-4">
                 {/* Spinner */}
@@ -61,7 +86,7 @@ const RoomsAndSuites = () => {
             <PageBanner
                 image="/about-banner.png"
                 title="Rooms & Suites"
-                name=""
+                name="bannerImage"
             />
 
             <section className="bg-background py-14 min-h-screen">
@@ -69,13 +94,13 @@ const RoomsAndSuites = () => {
 
                     {/* Filter Tabs */}
                     <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-                        {categories.map((cat) => (
+                        {categories.map((cat: any) => (
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
                                     ? "bg-primary text-background"
-                                    : "text-foreground/70 hover:bg-foreground/90"
+                                    : "hover:text-background text-foreground hover:bg-foreground/90"
                                     }`}
                             >
                                 {cat}
@@ -116,14 +141,14 @@ const RoomsAndSuites = () => {
                                     {/* Image */}
                                     <div className="relative w-full aspect-4/3">
                                         <Image
-                                            src={room.image}
+                                            src={getImageUrl(room.image)}
                                             alt={room.name}
                                             fill
                                             className="object-cover"
                                         />
 
                                         <div className="absolute bottom-3 left-3">
-                                            <span className="text-[10px] font-bold uppercase">
+                                            <span className="text-[10px] text-primary font-bold uppercase">
                                                 From Rs {room.price}/Night
                                             </span>
                                         </div>

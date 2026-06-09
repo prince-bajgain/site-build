@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
@@ -13,6 +13,20 @@ import {
 
 import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 const GalleryPage = () => {
   const [activeCategory, setActiveCategory] =
@@ -23,8 +37,9 @@ const GalleryPage = () => {
   const { data: allData, isLoading: isLoadingAll } = useGalleries();
   const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
 
+
   const galleries = isAll
-    ? (allData?.results ?? [])
+    ? (allData ?? [])
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
@@ -42,6 +57,8 @@ const GalleryPage = () => {
 
   // filtered list (already filtered by server or "ALL")
   const filtered = galleries;
+
+  if(isLoading) return <div>Loading ...</div>
 
   return (
     <div>
@@ -84,8 +101,8 @@ const GalleryPage = () => {
                   className="relative w-full aspect-4/3 overflow-hidden group"
                 >
                   <Image
-                    src={image.image}
-                    alt={image.name}
+                    src={getImageUrl(image.image)}
+                    alt={image.name || ""}
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

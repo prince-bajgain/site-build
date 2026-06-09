@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
@@ -37,7 +37,6 @@ function MenuItem({
 
 export default function Restaurant() {
   const [active, setActive] = useState("ALL");
-
   const {
     restaurantMenuData,
     resturantMenuCategoryList,
@@ -61,9 +60,18 @@ export default function Restaurant() {
     active === "ALL"
       ? menuItems
       : menuItems.filter(
-        (item) =>
-          item.type?.toUpperCase().trim() === active
+        (item) => {
+          return categories[item.category].toLowerCase().trim() === active.toLowerCase().trim()
+        }
+          
       );
+
+    useEffect(() => {
+    console.log("Menu Items:", menuItems);
+    console.log("Categories:", categoryList);
+    console.log("Active Category:", active);
+    console.log("Filtered Items:", filtered);
+  },[menuItems, categoryList,active,filtered]);
 
   const half = Math.ceil(filtered.length / 2);
   const leftCol = filtered.slice(0, half);
@@ -105,7 +113,7 @@ export default function Restaurant() {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActive(cat)}
+                onClick={() =>{ setActive(cat)}}
                 className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
                   ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
                   : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"

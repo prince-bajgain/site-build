@@ -1,8 +1,10 @@
 "use client";
 
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Room = {
   id: number;
@@ -13,118 +15,102 @@ type Room = {
   price: number;
 };
 
-type RoomsGridSectionProps = {
-  rooms?: Room[];
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
 };
 
-const defaultRooms: Room[] = [
-  {
-    id: 1,
-    name: "Standard Room",
-    category: "standard",
-    image:
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&auto=format&fit=crop&q=80",
-    amenities: [
-      "Wifi",
-      "Hair dryer",
-      "Wardrobe",
-      "Air Conditioning",
-      "Hot Shower",
-    ],
-    price: 1700,
-  },
-  {
-    id: 2,
-    name: "Standard Room",
-    category: "standard",
-    image:
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&auto=format&fit=crop&q=80",
-    amenities: [
-      "Wifi",
-      "Hair dryer",
-      "Wardrobe",
-      "Air Conditioning",
-      "Hot Shower",
-    ],
-    price: 1700,
-  },
-  {
-    id: 3,
-    name: "Deluxe Room",
-    category: "deluxe",
-    image:
-      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&auto=format&fit=crop&q=80",
-    amenities: ["Wifi", "Mini Bar", "King Bed", "Air Conditioning", "Bathtub"],
-    price: 2400,
-  },
-  {
-    id: 4,
-    name: "Deluxe Room",
-    category: "deluxe",
-    image:
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&auto=format&fit=crop&q=80",
-    amenities: ["Wifi", "Mini Bar", "King Bed", "Air Conditioning", "Bathtub"],
-    price: 2400,
-  },
-  {
-    id: 5,
-    name: "Penthouse Suite",
-    category: "suite",
-    image:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&auto=format&fit=crop&q=80",
-    amenities: ["Wifi", "Butler", "Terrace", "Jacuzzi", "Dining Room"],
-    price: 5200,
-  },
-  {
-    id: 6,
-    name: "Royal Suite",
-    category: "suite",
-    image:
-      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&auto=format&fit=crop&q=80",
-    amenities: ["Wifi", "Butler", "Ocean View", "Jacuzzi", "Private Pool"],
-    price: 6800,
-  },
-];
-
-const filters = [
-  { label: "All", value: "all" },
-  { label: "Standard Room", value: "standard" },
-  { label: "Deluxe", value: "deluxe" },
-  { label: "Suites", value: "suite" },
-] as const;
-
-type FilterValue = "all" | Room["category"];
-
-export default function RoomsGridSection({
-  rooms = defaultRooms,
-}: RoomsGridSectionProps) {
-  const [active, setActive] = useState<FilterValue>("all");
-
-  const filtered = rooms.filter(
-    (r) => active === "all" || r.category === active,
-  );
+export default function RoomsGridSection() {
+  const [categories, setCategories] = useState<string[]>(["ALL"]);
+      const [activeCategory, setActiveCategory] = useState("ALL");
+  
+      const { data: rooms, isLoading } = useRooms();
+      const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+  
+      useEffect(() => {
+          if (roomTypesData?.length) {
+              const roomCategories = roomTypesData.map(
+                  (type: any) => type.name.toUpperCase()
+              );
+  
+              setCategories(["ALL", ...roomCategories]);
+          }
+      }, [roomTypesData]);
+  
+      const mappedRooms =
+          (rooms as any)?.map((room: any) => {
+              const image =
+                  room.images?.[0]?.image ||
+                  room.main_image ||
+                  "/placeholder.jpg"; // fallback prevents crash
+  
+  
+              return {
+                  id: room.id,
+                  name: room.name || `Room ${room.room_number}`,
+                  price: Number(room.price),
+                  guests: room.capacity || 0,
+                  amenities: room.facilities || [],
+  
+                  // room_type is OBJECT → use name safely
+                  type: room.room_type?.name || "Standard",
+  
+                  // normalize category safely
+                  category: room.room_type?.name?.toUpperCase() || "SINGLE",
+  
+                  image,
+              };
+          }) || [];
+  
+      const filteredRooms =
+          activeCategory === "ALL"
+              ? mappedRooms
+              : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+  
+      if (isLoading || RoomTypesLoading) {
+          return (
+              <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                  {/* Spinner */}
+                  <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+  
+                  {/* Text */}
+                  <p className="text-foreground/80 text-lg font-medium">
+                      Loading rooms...
+                  </p>
+              </div>
+          );
+      }
+  
 
   return (
     <section className="w-full px-5 lg:px-20">
       <div className="flex flex-wrap justify-center gap-0.5 px-4 py-10 lg:py-14">
-        {filters.map((f) => (
+        {categories.map((category,index) => (
           <button
-            key={f.value}
-            onClick={() => setActive(f.value as FilterValue)}
+            key={index}
+            onClick={() => setActiveCategory(category)}
             className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
               ${
-                active === f.value
+                activeCategory === category
                   ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
                   : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
               }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            {f.label}
+            {category}
           </button>
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {filteredRooms.length === 0 ? (
         <p className="py-20 text-center text-xl font-light text-[#aaa]">
           No rooms found in this category.
         </p>
@@ -133,15 +119,15 @@ export default function RoomsGridSection({
           className="grid grid-cols-1 gap-4 lg:gap-8 sm:grid-cols-2"
           style={{ padding: "0 1px" }}
         >
-          {filtered.map((room, i) => (
+          {filteredRooms.map((room: any, index: number) => (
             <Link
               href={`/roomsandsuites/${room.id}`}
-              key={i}
+              key={index}
               className="group flex flex-col"
             >
               <div className="relative aspect-5/3 overflow-hidden">
                 <Image
-                  src={room.image}
+                  src={getImageUrl(room.image)}
                   fill
                   alt={room.name}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -155,12 +141,12 @@ export default function RoomsGridSection({
                 </p>
 
                 <div className="flex flex-wrap gap-x-1.5 gap-y-1">
-                  {room.amenities.map((a) => (
+                  {room.amenities.map((a:any,index:number) => (
                     <span
-                      key={a}
+                      key={index}
                       className="text-xs font-semibold tracking-[0.04em] text-[#888] before:mr-0.5 before:text-[#C9960C] before:content-['•']"
                     >
-                      {a}
+                      {a.name}
                     </span>
                   ))}
                 </div>
