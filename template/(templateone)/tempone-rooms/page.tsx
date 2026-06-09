@@ -1,65 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
 import { useRooms } from "@/hooks/public/room";
+import { useAppDispatch } from "@/store/hooks";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { fetchRoomContent } from "@/store/features/template/room-content-slice";
+import { Room, RoomFacilityItem } from "@/schema/public/room";
+import Pagination from "@/components/common/pagination";
 
-const categories = ["ALL", "SINGLE", "SUITE"];
+interface RoomCardProps {
+    room: Room;
+    facilityItems?: RoomFacilityItem[];
+}
 
-const RoomsAndSuites = () => {
-    const [activeCategory, setActiveCategory] = useState("ALL");
+const RoomsAndSuites = ({ room }: RoomCardProps) => {
 
-    const { data: rooms, isLoading } = useRooms();
+    const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
+    const dispatch = useAppDispatch();
 
-    const mappedRooms =
-        (rooms?.data as any)?.map((room: any) => {
-            const image =
-                room.images?.[0]?.image ||
-                room.main_image ||
-                "/placeholder.jpg"; // fallback prevents crash
+    const {
+        roomData = [],
+        roomTypes = [],
+        currentPage,
+        totalPages,
+    } = useCommonRoomPageData();
 
-            return {
-                id: room.id,
-                name: `Room ${room.room_number}`,
-                price: Number(room.price),
-                guests: room.capacity || 0,
-
-                // room_type is OBJECT → use name safely
-                type: room.room_type?.name || "Standard",
-
-                // normalize category safely
-                category: room.room_type?.name?.toUpperCase() || "SINGLE",
-
-                image,
-            };
-        }) || [];
-
-    const filteredRooms =
-        activeCategory === "ALL"
-            ? mappedRooms
-            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
-
-    if (isLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                {/* Spinner */}
-                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-
-                {/* Text */}
-                <p className="text-foreground/80 text-lg font-medium">
-                    Loading rooms...
-                </p>
-            </div>
+    // Handle page changes
+    const handlePageChange = (newPage: number) => {
+        dispatch(
+            fetchRoomContent({
+                roomTypeId: activeRoomTypeId || undefined,
+                page: newPage,
+            })
         );
-    }
+    };
+
+    // Fetch initial data on mount
+    useEffect(() => {
+        dispatch(fetchRoomContent({ roomTypeId: activeRoomTypeId || undefined, page: 1 }));
+    }, [activeRoomTypeId, dispatch]);
+
+    // const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
 
     return (
         <div>
             <PageBanner
-                image="/about-banner.png"
+                image="/public/about-banner.png"
                 title="Rooms & Suites"
                 name=""
             />
@@ -69,22 +59,31 @@ const RoomsAndSuites = () => {
 
                     {/* Filter Tabs */}
                     <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-                        {categories.map((cat) => (
+                        <button
+                            onClick={() => setActiveRoomTypeId(null)}
+                            className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest cursor-pointer ${activeRoomTypeId === null
+                                ? "bg-primary text-background"
+                                : "text-foreground/70 hover:bg-foreground/90"
+                                }`}
+                        >
+                            ALL
+                        </button>
+                        {roomTypes.map((roomType) => (
                             <button
-                                key={cat}
-                                onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
+                                key={roomType.id}
+                                onClick={() => setActiveRoomTypeId(roomType.id)}
+                                className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest cursor-pointer ${activeRoomTypeId === roomType.id
                                     ? "bg-primary text-background"
                                     : "text-foreground/70 hover:bg-foreground/90"
                                     }`}
                             >
-                                {cat}
+                                {roomType.name}
                             </button>
                         ))}
                     </div>
 
                     {/* Empty State */}
-                    {filteredRooms.length === 0 ? (
+                    {roomData.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
 
                             {/* Icon */}
@@ -103,7 +102,7 @@ const RoomsAndSuites = () => {
                             </p>
 
                             <button
-                                onClick={() => setActiveCategory("ALL")}
+                                onClick={() => setActiveRoomTypeId(null)}
                                 className="mt-2 px-5 py-2 bg-primary text-background text-sm rounded-md hover:bg-primary transition"
                             >
                                 View All Rooms
@@ -111,44 +110,62 @@ const RoomsAndSuites = () => {
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredRooms.map((room: any) => (
-                                <div key={room.id} className="bg-background shadow-sm">
-                                    {/* Image */}
-                                    <div className="relative w-full aspect-4/3">
-                                        <Image
-                                            src={room.image}
-                                            alt={room.name}
-                                            fill
-                                            className="object-cover"
-                                        />
+                            {roomData.map((room: Room) => {
+                                const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "No room type";
 
-                                        <div className="absolute bottom-3 left-3">
-                                            <span className="text-[10px] font-bold uppercase">
-                                                From Rs {room.price}/Night
-                                            </span>
-                                        </div>
-                                    </div>
+                                return (
+                                    <div key={room.id} className="bg-background shadow-sm">
+                                        {/* Image */}
+                                        <div className="relative w-full aspect-4/3">
+                                            <Image
+                                                src={room.main_image || ""}
+                                                alt={room.name || ""}
+                                                unoptimized
+                                                fill
+                                                className="object-cover"
+                                            />
 
-                                    {/* Info */}
-                                    <div className="flex justify-between px-4 py-3">
-                                        <div>
-                                            <h5 className="text-lg font-bold">
-                                                {room.name}
-                                            </h5>
-                                            <p className="text-xs mt-1">
-                                                {room.guests} Guest · {room.type}
-                                            </p>
+                                            <div className="absolute bottom-3 left-3">
+                                                <span className="text-[13px] text-[#D3A938] font-bold uppercase">
+                                                    $ {room.price}/Night
+                                                </span>
+                                            </div>
                                         </div>
 
-                                        <Link
-                                            href={`/hotelrooms/${room.id}`}
-                                            className="bg-primary text-background text-[10px] px-4 py-2"
-                                        >
-                                            Book Now
-                                        </Link>
+                                        {/* Info */}
+                                        <div className="flex justify-between px-4 py-3">
+                                            <div>
+                                                <h5 className="text-lg font-bold">
+                                                    Room {room.room_number}
+                                                </h5>
+                                                <p className="text-sm md:text-[15px] font-light mt-2 text-[#0D243A]">
+                                                    {room.capacity} Guest ·{" "}
+                                                    {room.name}
+                                                </p>
+                                            </div>
+
+                                            <Link
+                                                href={`/hotelrooms/${room.slug}`}
+                                                className="bg-primary   text-[15px] font-light text-center text-background px-5 py-5  h-10 flex items-center justify-center cursor-pointer mt-3 hover:bg-primary/90 transition-all duration-200"
+                                            >
+                                                Book Now
+                                            </Link>
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                )
+                            }
+                            )}
+                        </div>
+                    )}
+
+                    {/* PAGINATION */}
+                    {totalPages > 0 && (
+                        <div className="flex items-center justify-center border-t border-foreground/20 pt-8">
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                onPageChange={handlePageChange}
+                            />
                         </div>
                     )}
 

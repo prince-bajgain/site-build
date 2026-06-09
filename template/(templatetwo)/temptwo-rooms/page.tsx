@@ -64,7 +64,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 
         <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-          {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
+          {room.capacity} Guests <span className="mx-1.5">·</span> {room.name}
         </p>
 
         {/* Facilities */}
