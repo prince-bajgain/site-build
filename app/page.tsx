@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import type { ComponentType, ReactNode } from "react";
 import API_ENDPOINTS from "@/services/api.config";
 import { normalizeHostname } from "@/lib/frontend-url";
 import CurrentOrganizationHydrator, {
@@ -17,7 +18,7 @@ import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 
-const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
+const TEMPLATE_IDENTIFIER_MAP: Record<string, ComponentType<any>> = {
   "template-5": TempFiveHome,
   "template-4": TempFourHome,
   "template-1": TempOneHome,
@@ -27,7 +28,7 @@ const TEMPLATE_IDENTIFIER_MAP: Record<string, React.ComponentType<any>> = {
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
-  React.ComponentType<{ children: React.ReactNode }>
+  ComponentType<{ children: ReactNode }>
 > = {
   "template-9": TemplateNineLayout,
   "template-5": TemplateFiveLayout,
@@ -36,7 +37,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   "template-2": TemplateTwoLayout,
 };
 
-const TEMPLATE_ID_MAP: Record<number, React.ComponentType<any>> = {
+const TEMPLATE_ID_MAP: Record<number, ComponentType<any>> = {
   4: TempOneHome,
   21: TempTwoHome,
   6: TempFiveHome,
@@ -46,7 +47,7 @@ const TEMPLATE_ID_MAP: Record<number, React.ComponentType<any>> = {
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
   number,
-  React.ComponentType<{ children: React.ReactNode }>
+  ComponentType<{ children: ReactNode }>
 > = {
   4: TemplateOneLayout,
   21: TemplateTwoLayout,
@@ -124,6 +125,12 @@ const getProtocol = (value: string | null) => {
 
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
 
+const APP_HOSTNAMES = new Set([
+  "app.sajilows.com",
+  "localhost",
+  "127.0.0.1",
+]);
+
 const getFrontendLoginUrl = (origin: string, hostname: string) =>
   new URL(
     "/login",
@@ -131,6 +138,9 @@ const getFrontendLoginUrl = (origin: string, hostname: string) =>
       ? origin
       : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
   ).toString();
+
+const getAppRootUrl = () =>
+  process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
 
 const resolveCurrentOrganization = (
   raw: RawOrganizationResponse,
@@ -146,7 +156,6 @@ const resolveCurrentOrganization = (
     String(organization?.domain?.domain ?? organization?.domain ?? "");
 
   const template = organization?.template ?? {};
-
   const theme = payload?.theme;
 
   return {
@@ -179,18 +188,15 @@ export default async function Page() {
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
 
-  if (
-    hostname === "app.sajilows.com" ||
-    hostname === "localhost" ||
-    hostname === "127.0.0.1"
-  ) {
+  // ✅ app.sajilows.com — redirect immediately, no API call
+  if (APP_HOSTNAMES.has(hostname)) {
     redirect(frontendLoginUrl);
   }
 
-  let ResolvedTemplateComponent: React.ComponentType<any> = TempOneHome;
-  let ResolvedTemplateLayout: React.ComponentType<{
-    children: React.ReactNode;
-  }> = TemplateTwoLayout;
+  // ✅ Only subdomain sites reach below this line
+  let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
+  let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =
+    TemplateTwoLayout;
   let currentOrganization: CurrentOrganizationPayload = {
     uniqueIdentifier: null,
     templateId: null,
@@ -213,11 +219,17 @@ export default async function Page() {
     const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.status === 400 || response.status === 403) {
-      redirect(frontendLoginUrl);
+      // ✅ Redirect to app.sajilows.com if domain not recognized
+      redirect(getAppRootUrl());
     }
 
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
+
+      // ✅ If org couldn't be resolved, redirect to app.sajilows.com
+      if (!currentOrganization.organizationId) {
+        redirect(getAppRootUrl());
+      }
 
       if (
         currentOrganization.uniqueIdentifier &&
@@ -238,19 +250,17 @@ export default async function Page() {
       }
     }
   } catch (error) {
+    // ✅ On network/unexpected error, redirect to app.sajilows.com
     console.error("Error fetching current organization:", error);
-    redirect(frontendLoginUrl);
+    redirect(getAppRootUrl());
   }
 
   return (
-    <>
-      <ThemeWrapper theme={currentOrganization.theme}>
-        <CurrentOrganizationHydrator organization={currentOrganization} />
-
-        <ResolvedTemplateLayout>
-          <ResolvedTemplateComponent />
-        </ResolvedTemplateLayout>
-      </ThemeWrapper>
-    </>
+    <ThemeWrapper theme={currentOrganization.theme}>
+      <CurrentOrganizationHydrator organization={currentOrganization} />
+      <ResolvedTemplateLayout>
+        <ResolvedTemplateComponent />
+      </ResolvedTemplateLayout>
+    </ThemeWrapper>
   );
 }

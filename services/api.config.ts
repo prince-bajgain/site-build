@@ -25,6 +25,8 @@ export const API_ENDPOINTS = {
     UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
     GET_FACILITIES: `/api/v1/facilities/facilities/`,
     FACILITIES_BASE: `/api/v1/facilities/facilities/`,
+    CONTACT_GET:`/api/v1/contact/contact-info/get/`,
+    CONTACT_UPDATES: `/api/v1/contact/contact-info/update/`,
     GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
     UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
     AWARDS_RECOGNITION_BASE: `/api/v1/home-page/awards-and-recognition/`,

@@ -42,6 +42,8 @@ export default function WebsiteLayout({
   );
   
 
+  console.log("demoooooo",currentOrganization);
+  
   const LayoutComponent =
     (currentOrganization.uniqueIdentifier &&
       TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier]) ||

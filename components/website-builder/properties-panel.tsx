@@ -351,7 +351,7 @@ export default function PropertiesPanel({
             isContactDirty ? (
               <button
                 className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-                  disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
+                disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
                 onClick={() => void contactSaveHandlerRef.current?.()}
               >
                 {isContactSaving ? (

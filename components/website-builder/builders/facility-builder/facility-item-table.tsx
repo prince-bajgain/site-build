@@ -1,5 +1,4 @@
 import { MoreVertical } from "lucide-react"
-// import { Toggle } from "@/components/ui/toggle"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -8,6 +7,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { RoomFacilityItemApiItem } from "@/types/client/website-builder/facility-items"
+import { useRoomFacilityCategories } from "@/hooks/client/website-builder/use-room-facility-categories"
 
 interface FacilityItemTableProps {
     values: RoomFacilityItemApiItem[]
@@ -19,11 +19,12 @@ interface FacilityItemTableProps {
 
 export default function FacilityItemTable({
     values,
-    onToggleVisibility,
     onViewDetails,
     onEditDetails,
     onMoveToTrash,
 }: FacilityItemTableProps) {
+    const { categories } = useRoomFacilityCategories()
+
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -42,35 +43,39 @@ export default function FacilityItemTable({
                             </td>
                         </tr>
                     ) : (
-                        values.map((value) => (
-                            <tr key={value.id} className="border-b border-border hover:bg-muted/30">
-                                <td className="px-6 py-4 text-foreground">{value.name}</td>
-                                <td className="px-6 py-4 text-foreground">{value.category}</td>
-                                <td className="px-6 py-4 text-right">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button variant="ghost" size="icon" className="h-8 w-8">
-                                                <MoreVertical className="h-4 w-4" />
-                                            </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuItem onClick={() => onViewDetails(value.id)}>
-                                                View Details
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => onEditDetails(value.id)}>
-                                                Edit
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                onClick={() => onMoveToTrash(value.id)}
-                                                className="text-destructive"
-                                            >
-                                                Move to Trash
-                                            </DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </td>
-                            </tr>
-                        ))
+                        values.map((value) => {
+                            const categoryName = categories.find((c) => c.id === value.category)?.name
+                            
+                            return (
+                                <tr key={value.id} className="border-b border-border hover:bg-muted/30">
+                                    <td className="px-6 py-4 text-foreground">{value.name}</td>
+                                    <td className="px-6 py-4 text-foreground">{categoryName || value.category}</td>
+                                    <td className="px-6 py-4 text-right">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" size="icon" className="h-8 w-8">
+                                                    <MoreVertical className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuItem onClick={() => onViewDetails(value.id)}>
+                                                    View Details
+                                                </DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => onEditDetails(value.id)}>
+                                                    Edit
+                                                </DropdownMenuItem>
+                                                <DropdownMenuItem
+                                                    onClick={() => onMoveToTrash(value.id)}
+                                                    className="text-destructive"
+                                                >
+                                                    Move to Trash
+                                                </DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </td>
+                                </tr>
+                            )
+                        })
                     )}
                 </tbody>
             </table>
