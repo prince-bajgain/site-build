@@ -5,12 +5,12 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
-import { useRooms } from "@/hooks/public/room";
 import { useAppDispatch } from "@/store/hooks";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { fetchRoomContent } from "@/store/features/template/room-content-slice";
 import { Room, RoomFacilityItem } from "@/schema/public/room";
 import Pagination from "@/components/common/pagination";
+import { useRouter } from "next/navigation";
 
 interface RoomCardProps {
     room: Room;
@@ -21,6 +21,7 @@ const RoomsAndSuites = ({ room }: RoomCardProps) => {
 
     const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
     const dispatch = useAppDispatch();
+    const router = useRouter();
 
     const {
         roomData = [],
@@ -109,20 +110,19 @@ const RoomsAndSuites = ({ room }: RoomCardProps) => {
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                            >
                             {roomData.map((room: Room) => {
-                                const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "No room type";
-
                                 return (
                                     <div key={room.id} className="bg-background shadow-sm">
                                         {/* Image */}
-                                        <div className="relative w-full aspect-4/3">
+                                        <div className="relative w-full aspect-4/3" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                                             <Image
                                                 src={room.main_image || ""}
                                                 alt={room.name || ""}
                                                 unoptimized
                                                 fill
-                                                className="object-cover"
+                                                 className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
                                             />
 
                                             <div className="absolute bottom-3 left-3">
