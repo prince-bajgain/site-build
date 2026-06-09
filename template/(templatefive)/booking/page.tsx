@@ -70,7 +70,7 @@
 
             mutate(payload, {
                 onSuccess: () => {
-                    toast.success("Booking submitted successfully!");
+                    toast.success("Booking Confirmed!!");
 
                     setCurrentStep(0);
                     setCheckIn("");

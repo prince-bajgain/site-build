@@ -8,6 +8,7 @@
     import { toast } from "sonner";
     import GuestInfo from "./component/GuestInfo";
     import PaymentInfo from "./component/PaymentInfo";
+    import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
     const inter = Inter({
         subsets: ["latin"],
@@ -16,6 +17,8 @@
     const steps = ["Room Details", "Guest Info", "Payment"];
 
     const BookingPage = () => {
+         const { roomData: rooms = [] } = useCommonRoomPageData();
+
         const [currentStep, setCurrentStep] = useState(0);
 
         const today = new Date().toISOString().split("T")[0];
@@ -70,7 +73,7 @@
 
             mutate(payload, {
                 onSuccess: () => {
-                    toast.success("Booking submitted successfully!");
+                    toast.success("Booking Confirmed!!");
 
                     setCurrentStep(0);
                     setCheckIn("");
@@ -225,9 +228,12 @@
                                                     Select Room No.
                                                 </option>
 
-                                                <option value="1">Room No. 1</option>
-                                                <option value="2">Room No. 2</option>
-                                                <option value="3">Room No. 3</option>
+                                                {rooms.map((r) => (
+                                                    <option key={r.id} value={r.id}>
+                                                        Room {r.name} - {r.room_number}
+                                                    </option>
+                                                ))}
+
                                             </select>
 
                                             <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />
@@ -252,9 +258,12 @@
                                                     Select Guests
                                                 </option>
 
-                                                <option value="1">1 Guest</option>
-                                                <option value="2">2 Guests</option>
-                                                <option value="3">3 Guests</option>
+                                                {rooms.map((r) => (
+                                                    <option key={r.id} value={r.id}>
+                                                        Guest {r.capacity}
+                                                    </option>
+                                                ))}
+
                                             </select>
 
                                             <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />

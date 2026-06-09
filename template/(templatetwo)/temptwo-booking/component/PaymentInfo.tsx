@@ -32,7 +32,6 @@ export default function Payment({ onBack, onSubmit }: PaymentProps) {
             type="text"
             value={cardName}
             onChange={(e) => setCardName(e.target.value)}
-            placeholder="John Doe"
             className="bg-transparent border-0 border-b border-primary py-1.5 text-sm text-foreground/80 font-serif outline-none placeholder:text-primary"
           />
         </div>
@@ -45,7 +44,6 @@ export default function Payment({ onBack, onSubmit }: PaymentProps) {
             type="text"
             value={cardNumber}
             onChange={(e) => setCardNumber(e.target.value)}
-            placeholder="1234 5678 9012 3456"
             className="bg-transparent border-0 border-b border-primary py-1.5 text-sm text-foreground/80 font-serif outline-none placeholder:text-primary"
           />
         </div>
@@ -63,7 +61,6 @@ export default function Payment({ onBack, onSubmit }: PaymentProps) {
             type="text"
             value={expiry}
             onChange={(e) => setExpiry(e.target.value)}
-            placeholder="MM / YY"
             className="bg-transparent border-0 border-b border-primary py-1.5 text-sm text-foreground/80 font-serif outline-none placeholder:text-primary"
           />
         </div>
@@ -76,7 +73,6 @@ export default function Payment({ onBack, onSubmit }: PaymentProps) {
             type="password"
             value={cvv}
             onChange={(e) => setCvv(e.target.value)}
-            placeholder="123"
             className="bg-transparent border-0 border-b border-primary py-1.5 text-sm text-foreground/80 font-serif outline-none placeholder:text-primary"
           />
         </div>

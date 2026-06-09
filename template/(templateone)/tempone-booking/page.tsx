@@ -7,11 +7,15 @@ import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
 import PaymentInfo from "./component/PaymentInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
 
 const steps = ["Room Details", "Guest Info", "Payment"];
 
 export default function BookingPage() {
+
+    const { roomData: rooms = [] } = useCommonRoomPageData();
+
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1 data
@@ -68,7 +72,7 @@ export default function BookingPage() {
 
         mutate(payload, {
             onSuccess: () => {
-                toast.success("Booking submitted successfully!");
+                toast.success("Booking Confirmed!!");
                 setCurrentStep(0);
                 setCheckIn("");
                 setCheckOut("");
@@ -184,12 +188,14 @@ export default function BookingPage() {
                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>
-                                                Select Room No.
+                                                Select Room
                                             </option>
 
-                                            <option value="1">Room No. 1</option>
-                                            <option value="2">Room No. 2</option>
-                                            <option value="3">Room No. 3</option>
+                                            {rooms.map((r) => (
+                                                <option key={r.id} value={r.id}>
+                                                    Room {r.name} - {r.room_number}
+                                                </option>
+                                            ))}
                                         </select>
 
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
@@ -208,10 +214,15 @@ export default function BookingPage() {
                                             required
                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>Select Guests</option>
-                                            <option value="1">1 Guest</option>
-                                            <option value="2">2 Guests</option>
-                                            <option value="3">3 Guests</option>
+                                            <option value="" disabled>
+                                                Select Guests
+                                            </option>
+
+                                            {rooms.map((r) => (
+                                                <option key={r.id} value={r.id}>
+                                                 {r.capacity}
+                                                </option>
+                                            ))}
                                         </select>
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
@@ -221,7 +232,7 @@ export default function BookingPage() {
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest"
+                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer"
                                 >
                                     Continue
                                 </button>
