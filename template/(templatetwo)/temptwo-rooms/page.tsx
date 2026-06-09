@@ -155,13 +155,7 @@ export default function RoomsSuites() {
 
   useEffect(() => {
     setCurrentPage(1);
-    console.log("Category:",activeCategory);
-    
   }, [activeCategory]);
-
-  useEffect(() => {
-    console.log("Mapped Rooms:", mappedRooms);
-  },[mappedRooms])
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
