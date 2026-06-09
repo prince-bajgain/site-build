@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import { ImagePlus, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ImagePlus, Pencil, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,8 @@ import {
   type RoomFacilityItemApiItem,
 } from "@/services/client/website-builder/rooms/room-facility-item.api";
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api";
+import { getRestaurantMenuItems, type RestaurantMenuItem } from "@/services/client/website-builder/restro-menu.api";
+import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card";
 import { AddNewRoomModal } from "@/components/client/rooms/contents/modals/add-new-room";
 import { RoomsStatCards } from "@/components/client/rooms/cards/rooms-stat-cards";
 import type { RoomApiItem } from "@/types/client/website-builder/room-payload.types";
@@ -45,6 +47,7 @@ type RoomFormValues = {
   price: string;
   capacity: string;
   facilityIds: string[];
+  menuItemIds: string[];
   mainImage: File | null;
 };
 
@@ -112,6 +115,8 @@ function RoomFormDialog({
   const [price, setPrice] = useState("");
   const [capacity, setCapacity] = useState("");
   const [facilityIds, setFacilityIds] = useState<string[]>([]);
+  const [menuItemIds, setMenuItemIds] = useState<string[]>([]);
+  const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([]);
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -126,6 +131,7 @@ function RoomFormDialog({
       setPrice("");
       setCapacity("");
       setFacilityIds([]);
+      setMenuItemIds([]);
       setMainImage(null);
       setPreviewUrl(null);
       if (fileInputRef.current) {
@@ -142,8 +148,23 @@ function RoomFormDialog({
     setPrice(String(room?.price ?? ""));
     setCapacity(String(room?.capacity ?? ""));
     setFacilityIds(room?.facilityItemIds ?? []);
+    
+    const initialMenuItems = (room as any)?.menu_items ?? [];
+    const mappedMenuItems = initialMenuItems.map((item: any) => {
+      if (typeof item === 'object' && item !== null) {
+        return String(item.id);
+      }
+      return String(item);
+    });
+    setMenuItemIds(mappedMenuItems);
+    
     setMainImage(null);
     setPreviewUrl(getImageUrl(room?.main_image));
+
+    // Fetch menu items when opening
+    getRestaurantMenuItems()
+      .then((items) => setMenuItems(items))
+      .catch(() => setMenuItems([]));
   }, [open, room]);
 
   const groupedFacilities = useMemo(() => {
@@ -158,6 +179,14 @@ function RoomFormDialog({
       previous.includes(facilityId)
         ? previous.filter((item) => item !== facilityId)
         : [...previous, facilityId],
+    );
+  };
+
+  const toggleMenuItem = (menuItemId: string) => {
+    setMenuItemIds((previous) =>
+      previous.includes(menuItemId)
+        ? previous.filter((item) => item !== menuItemId)
+        : [...previous, menuItemId],
     );
   };
 
@@ -184,6 +213,7 @@ function RoomFormDialog({
       price,
       capacity,
       facilityIds,
+      menuItemIds,
       mainImage,
     });
 
@@ -192,7 +222,7 @@ function RoomFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
+      <DialogContent onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] w-[95vw] max-w-[calc(100%-2rem)] sm:max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
         <DialogHeader className="border-b border-border px-6 py-4">
           <DialogTitle className="text-2xl font-semibold text-foreground">
             {isEditMode ? "Edit Room" : "Add New Room"}
@@ -250,36 +280,54 @@ function RoomFormDialog({
             </div>
           </div>
 
-          <div className="space-y-3">
-            <Label>Room Image</Label>
-            <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={handleFileChange} />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="flex min-h-36 w-full flex-col items-center justify-center gap-2 rounded-none border border-dashed border-border bg-muted/20 px-4 text-center transition-colors hover:bg-muted/30"
-            >
+          <div className="space-y-2">
+            <div>
+              <Label className="text-sm font-medium text-foreground block mb-2">
+                Room Image
+              </Label>
+
+              <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={handleFileChange} />
+
               {previewUrl ? (
-                <img src={previewUrl} alt="Room preview" className="h-28 w-full max-w-72 rounded-sm object-cover" />
+                <div className="relative overflow-hidden rounded-md border border-border">
+                  <img
+                    src={previewUrl}
+                    alt="Room preview"
+                    className="h-44 w-full object-cover"
+                  />
+                  {previewUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMainImage(null);
+                        setPreviewUrl(null);
+                        if (fileInputRef.current) {
+                          fileInputRef.current.value = "";
+                        }
+                      }}
+                      className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
+                      aria-label="Remove image"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
               ) : (
-                <>
-                  <ImagePlus className="size-6 text-muted-foreground" />
-                  <span className="text-sm text-foreground">Click to upload room image</span>
-                  <span className="text-xs text-muted-foreground">PNG, JPEG (Max 5 MB)</span>
-                </>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+                  <p className="text-center text-base text-foreground">
+                    Click or drag and drop to upload a file
+                  </p>
+                  <p className="mt-1 text-center text-xs text-muted-foreground">
+                    PNG, JPEG (Max 5 MB)
+                  </p>
+                </button>
               )}
-            </button>
-            {previewUrl && (
-              <button
-                type="button"
-                className="text-sm text-muted-foreground underline-offset-4 hover:underline"
-                onClick={() => {
-                  setMainImage(null);
-                  setPreviewUrl(null);
-                }}
-              >
-                Remove image
-              </button>
-            )}
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -294,16 +342,15 @@ function RoomFormDialog({
                   <h4 className="text-sm font-medium text-foreground">{category.name}</h4>
                   <div className="flex flex-wrap gap-2">
                     {items.map((facility) => {
-                      const checked = facilityIds.includes(String(facility.id));
+                      const isSelected = facilityIds.includes(String(facility.id));
 
                       return (
-                        <label
+                        <FacilityCard
                           key={facility.id}
-                          className="flex cursor-pointer items-center gap-2 rounded-sm border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted/30"
-                        >
-                          <Checkbox checked={checked} onCheckedChange={() => toggleFacility(String(facility.id))} />
-                          <span>{facility.name}</span>
-                        </label>
+                          label={facility.name}
+                          selected={isSelected}
+                          onClick={() => toggleFacility(String(facility.id))}
+                        />
                       );
                     })}
                     {items.length === 0 && <p className="text-sm text-muted-foreground">No facilities in this category</p>}
@@ -313,6 +360,30 @@ function RoomFormDialog({
               {groupedFacilities.length === 0 && <p className="text-sm text-muted-foreground">No facilities available</p>}
             </div>
           </div>
+
+          {menuItems.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <Label>Room Menu Items</Label>
+                <p className="text-xs text-muted-foreground">{menuItemIds.length} selected</p>
+              </div>
+              <Separator />
+              <div className="flex flex-wrap gap-2">
+                {menuItems.map((menuItem) => {
+                  const isSelected = menuItemIds.includes(String(menuItem.id));
+
+                  return (
+                    <FacilityCard
+                      key={menuItem.id}
+                      label={menuItem.name}
+                      selected={isSelected}
+                      onClick={() => toggleMenuItem(String(menuItem.id))}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="flex items-center justify-end gap-2 border-t border-border pt-4">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -544,6 +615,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           capacity: values.capacity,
           main_image: values.mainImage,
           facilities: values.facilityIds,
+          menu_items: values.menuItemIds,
         });
         toast.success("Room updated successfully");
       } else {
@@ -556,6 +628,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           capacity: values.capacity,
           main_image: values.mainImage,
           facilities: values.facilityIds,
+          menu_items: values.menuItemIds,
         });
         toast.success("Room created successfully");
       }
