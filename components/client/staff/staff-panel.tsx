@@ -1,13 +1,16 @@
 "use client"
 
-import { useMemo,useEffect, useState, useRef } from "react"
-
+import { useMemo, useEffect, useState, useRef } from "react"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { Plus } from "lucide-react"
 import Pagination from "@/components/common/pagination"
 import StaffAddModal from "@/components/client/staff/modal/staff-add"
 import StaffTable from "./panel/staff-table"
 import { Button } from "@/components/ui/button"
-import { INITIAL_STAFF, Staffs } from "@/lib/client/staff.data"
+import { ApiStaff, CreateStaffPayload } from "@/types/client/staff/staff.types"
+import { getStaffList, createStaff, deleteStaff } from "@/services/client/staff/staff.api"
+import { toast } from "sonner"
+
 type ModalMode = "add" | "view" | "edit"
 
 interface StaffPanelprops {
@@ -17,12 +20,17 @@ interface StaffPanelprops {
 export default function StaffPanel({
     openAddModalSignal,
 }: StaffPanelprops) {
+    const queryClient = useQueryClient()
     const [currentPage, setCurrentPage] = useState(1)
-    const [members, setMembers] = useState(INITIAL_STAFF)
     const [modalOpen, setModalOpen] = useState(false)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedMember, setSelectedMember] = useState<Staffs | null>(null)
+    const [selectedMember, setSelectedMember] = useState<ApiStaff | null>(null)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
+    
+    const { data: members = [], isLoading } = useQuery({
+        queryKey: ["client", "staff", "list"],
+        queryFn: getStaffList,
+    })
     const itemsPerPage = 6
 
     const totalPages = Math.max(1, Math.ceil(members.length / itemsPerPage))
@@ -32,14 +40,8 @@ export default function StaffPanel({
         return members.slice(start, start + itemsPerPage)
     }, [members, currentPage])
 
-    const toggleVisibility = (id: string) => {
-        setMembers((prev) =>
-            prev.map((member) =>
-                member.id === id
-                    ? { ...member, visibleOnSite: !member.permissions }
-                    : member
-            )
-        )
+    const toggleVisibility = (id: number) => {
+        // Toggle user visibility/permissions placeholder (can add API later if needed)
     }
 
     useEffect(() => {
@@ -56,7 +58,7 @@ export default function StaffPanel({
         lastHandledSignalRef.current = openAddModalSignal
     }, [openAddModalSignal])
 
-    const handleViewDetails = (id: string) => {
+    const handleViewDetails = (id: number) => {
         const member = members.find((item) => item.id === id)
         if (member) {
             setSelectedMember(member)
@@ -65,7 +67,7 @@ export default function StaffPanel({
         }
     }
 
-    const handleEditDetails = (id: string) => {
+    const handleEditDetails = (id: number) => {
         const member = members.find((item) => item.id === id)
         if (member) {
             setSelectedMember(member)
@@ -74,43 +76,41 @@ export default function StaffPanel({
         }
     }
 
-    const handleMoveToTrash = (id: string) => {
-        setMembers((prev) => prev.filter((item) => item.id !== id))
+    const deleteMutation = useMutation({
+        mutationFn: deleteStaff,
+        onSuccess: () => {
+            toast.success("Staff deleted successfully")
+            queryClient.invalidateQueries({ queryKey: ["client", "staff", "list"] })
+        },
+        onError: () => {
+            toast.error("Failed to delete staff")
+        }
+    })
+
+    const handleMoveToTrash = (id: number) => {
+        deleteMutation.mutate(id)
     }
 
-    const handleAddMembers = (values: {
-        Name: string
-        role: string
-        email: string
-    }) => {
-        const newMember: Staffs = {
-            id: String(members.length + 1),
-            Name: values.Name,
-            email: values.email,
-            role: values.role,
-            permissions: true,
-
+    const addMutation = useMutation({
+        mutationFn: createStaff,
+        onSuccess: () => {
+            toast.success("Staff created successfully")
+            queryClient.invalidateQueries({ queryKey: ["client", "staff", "list"] })
+        },
+        onError: () => {
+            toast.error("Failed to create staff")
         }
+    })
 
-        setMembers((prev) => [newMember, ...prev])
+    const handleAddMembers = (values: CreateStaffPayload) => {
+        addMutation.mutate(values)
     }
 
     const handleUpdateMembers = (
-        id: string,
-        values: { Name: string; role: string; email: string }
+        id: number,
+        values: CreateStaffPayload
     ) => {
-        setMembers((prev) =>
-            prev.map((item) =>
-                item.id === id
-                    ? {
-                        ...item,
-                        Name: values.Name,
-                        role: values.role,
-                        email: values.email,
-                    }
-                    : item
-            )
-        )
+        // Update functionality placeholder (user request didn't include endpoint for PUT/PATCH)
     }
 
     return (
