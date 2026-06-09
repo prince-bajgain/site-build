@@ -236,6 +236,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             <DialogContent
                     className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-4xl sm:p-5"
                 showCloseButton
+                onOpenAutoFocus={(e) => e.preventDefault()}
             >
                 <DialogHeader className="gap-0 border-b border-border pb-3">
                     <DialogTitle className="text-2xl font-semibold text-foreground">Add New Room</DialogTitle>

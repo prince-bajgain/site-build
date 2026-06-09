@@ -192,7 +192,7 @@ function RoomFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
+      <DialogContent onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
         <DialogHeader className="border-b border-border px-6 py-4">
           <DialogTitle className="text-2xl font-semibold text-foreground">
             {isEditMode ? "Edit Room" : "Add New Room"}
@@ -345,19 +345,20 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<RoomMode>("add");
   const [editingRoom, setEditingRoom] = useState<RoomViewModel | null>(null);
+  const [roomToDelete, setRoomToDelete] = useState<RoomViewModel | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const lastHandledSignalRef = useRef<number | undefined>(openAddSignal);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (forceRefresh = false) => {
     setIsLoading(true);
 
     try {
       const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedDashboardData] = await Promise.all([
-        cachedRooms ? Promise.resolve(cachedRooms) : getRooms(),
-        cachedRoomTypes ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
-        cachedFloors ? Promise.resolve(cachedFloors) : getRoomFloors(),
-        cachedFacilityCategories ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
-        cachedFacilityItems ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
+        cachedRooms && !forceRefresh ? Promise.resolve(cachedRooms) : getRooms(),
+        cachedRoomTypes && !forceRefresh ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
+        cachedFloors && !forceRefresh ? Promise.resolve(cachedFloors) : getRoomFloors(),
+        cachedFacilityCategories && !forceRefresh ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
+        cachedFacilityItems && !forceRefresh ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
         getRoomDashboardData().catch(() => null),
       ]);
 
@@ -496,17 +497,20 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     setModalOpen(true);
   };
 
-  const handleDeleteRoom = async (room: RoomViewModel) => {
-    if (!window.confirm(`Delete ${room.name}?`)) {
-      return;
-    }
+  const handleDeleteRoom = (room: RoomViewModel) => {
+    setRoomToDelete(room);
+  };
 
+  const confirmDeleteRoom = async () => {
+    if (!roomToDelete) return;
+    
     setIsSaving(true);
 
     try {
-      await deleteRoom(room.slug);
-      await loadData();
+      await deleteRoom(roomToDelete.slug);
+      void loadData(true);
       toast.success("Room deleted successfully");
+      setRoomToDelete(null);
     } catch (error) {
       console.error("Failed to delete room:", error);
       toast.error("Failed to delete room");
@@ -545,7 +549,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
         toast.success("Room created successfully");
       }
 
-      await loadData();
+      void loadData(true);
     } catch (error) {
       console.error("Failed to save room:", error);
       toast.error("Failed to save room");
@@ -723,6 +727,25 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       />
 
       <AddNewRoomModal open={isAddModalOpen} onOpenChange={setIsAddModalOpen} />
+
+      <Dialog open={!!roomToDelete} onOpenChange={(open) => !open && setRoomToDelete(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete Room</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete <strong>{roomToDelete?.name}</strong>? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4 flex justify-end gap-3">
+            <Button variant="outline" onClick={() => setRoomToDelete(null)} disabled={isSaving}>
+              Cancel
+            </Button>
+            <Button className="bg-red-600 text-white hover:bg-red-700" onClick={() => void confirmDeleteRoom()} disabled={isSaving}>
+              {isSaving ? "Deleting..." : "Delete"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
