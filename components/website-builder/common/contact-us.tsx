@@ -121,6 +121,7 @@ export default function ContactSection({
         };
         await apiClient.patch('/api/v1/contact/contact-info/update/', payload);
         setMessage('Saved successfully');
+        cachedContactForm = null;
         await fetchData();
         setDirty(false);
         onDirtyChange?.(false);

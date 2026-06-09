@@ -396,6 +396,17 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     lastHandledSignalRef.current = openAddSignal;
   }, [openAddSignal]);
 
+  useEffect(() => {
+    const handleRoomsChanged = () => {
+      void loadData(true);
+    };
+
+    window.addEventListener("rooms-changed", handleRoomsChanged);
+    return () => {
+      window.removeEventListener("rooms-changed", handleRoomsChanged);
+    };
+  }, [loadData]);
+
   const roomTypeMap = useMemo(() => new Map(roomTypes.map((roomType) => [roomType.id, roomType])), [roomTypes]);
   const floorMap = useMemo(() => new Map(floors.map((floor) => [floor.id, floor])), [floors]);
   const facilityMap = useMemo(() => new Map(facilityItems.map((facility) => [facility.id, facility])), [facilityItems]);
