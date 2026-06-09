@@ -42,6 +42,7 @@ export const API_ENDPOINTS = {
     ROOM_TYPE_BASE: `/api/v1/room/room-type/`,
     ROOM_IMAGE_BASE: `/api/v1/room/room-image/`,
     ROOM_FLOORS_BASE: `/api/v1/room/floors/`,
+    ROOM_DASHBOARD_DATA: `/api/v1/room/dashboard/dashboard-data/`,
     GALLERY_CATEGORY_BASE: `/api/v1/gallery/gallery-category/`,
     GALLERY_IMAGE_BASE: `/api/v1/gallery/gallery-image/`,
     GET_PRIVACY_POLICY: `/api/v1/terms-and-conditions/privacy-policy/get/`,

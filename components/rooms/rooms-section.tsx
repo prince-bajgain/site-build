@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { createRoom, deleteRoom, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
+import { createRoom, deleteRoom, getRoomDashboardData, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
 import { getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api";
 import {
   getRoomFacilityCategories,
@@ -24,6 +24,7 @@ import {
 } from "@/services/client/website-builder/rooms/room-facility-item.api";
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api";
 import { AddNewRoomModal } from "@/components/client/rooms/contents/modals/add-new-room";
+import { RoomsStatCards } from "@/components/client/rooms/cards/rooms-stat-cards";
 import type { RoomApiItem } from "@/types/client/website-builder/room-payload.types";
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
@@ -48,8 +49,11 @@ type RoomFormValues = {
 };
 
 type RoomViewModel = RoomApiItem & {
+  roomTypeId: number;
   roomTypeName: string;
+  floorId: number;
   floorName: string;
+  facilityItemIds: string[];
   facilityNames: string[];
   imageUrl: string | null;
 };
@@ -133,11 +137,11 @@ function RoomFormDialog({
 
     setName(room?.name ?? "");
     setRoomNumber(room?.room_number ?? "");
-    setRoomTypeId(displayValue(room?.room_type));
-    setFloorId(displayValue(room?.floor));
+    setRoomTypeId(displayValue(room?.roomTypeId));
+    setFloorId(displayValue(room?.floorId));
     setPrice(String(room?.price ?? ""));
     setCapacity(String(room?.capacity ?? ""));
-    setFacilityIds((room?.facilities ?? []).map(String));
+    setFacilityIds(room?.facilityItemIds ?? []);
     setMainImage(null);
     setPreviewUrl(getImageUrl(room?.main_image));
   }, [open, room]);
@@ -330,6 +334,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
   const [floors, setFloors] = useState<RoomFloorApiItem[]>(() => cachedFloors ?? []);
   const [facilityCategories, setFacilityCategories] = useState<RoomFacilityCategory[]>(() => cachedFacilityCategories ?? []);
   const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? []);
+  const [dashboardData, setDashboardData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(
     () => cachedRooms === null || cachedRoomTypes === null || cachedFloors === null || cachedFacilityCategories === null || cachedFacilityItems === null,
   );
@@ -347,12 +352,13 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     setIsLoading(true);
 
     try {
-      const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
+      const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedDashboardData] = await Promise.all([
         cachedRooms ? Promise.resolve(cachedRooms) : getRooms(),
         cachedRoomTypes ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
         cachedFloors ? Promise.resolve(cachedFloors) : getRoomFloors(),
         cachedFacilityCategories ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
         cachedFacilityItems ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
+        getRoomDashboardData().catch(() => null),
       ]);
 
       cachedRooms = fetchedRooms;
@@ -366,6 +372,9 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       setFloors(fetchedFloors);
       setFacilityCategories(fetchedFacilityCategories);
       setFacilityItems(fetchedFacilityItems);
+      if (fetchedDashboardData?.data) {
+        setDashboardData(fetchedDashboardData.data);
+      }
     } catch (error) {
       console.error("Failed to load rooms data:", error);
       toast.error("Failed to load rooms");
@@ -400,6 +409,13 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       const floor = floorMap.get(floorId) ?? null;
       const floorName = typeof room.floor === "object" && room.floor !== null ? (room.floor as any).name : floor?.name ?? `Floor ${room.floor}`;
 
+      const facilityItemIds = (room.facilities ?? []).map((facility) => {
+        if (typeof facility === "object" && facility !== null) {
+          return String((facility as any).id);
+        }
+        return String(facility);
+      });
+
       const facilityNames = (room.facilities ?? [])
         .map((facility) => {
           if (typeof facility === "object" && facility !== null) {
@@ -411,8 +427,11 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
       return {
         ...room,
+        roomTypeId,
         roomTypeName,
+        floorId,
         floorName,
+        facilityItemIds,
         facilityNames,
         imageUrl: getImageUrl(room.main_image),
       };
@@ -427,8 +446,8 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
         query === "" ||
         room.name.toLowerCase().includes(query)
 
-      const floorMatch = floorFilter === "all" || String(room.floor) === floorFilter;
-      const roomTypeMatch = roomTypeFilter === "all" || String(room.room_type) === roomTypeFilter;
+      const floorMatch = floorFilter === "all" || String(room.floorId) === floorFilter;
+      const roomTypeMatch = roomTypeFilter === "all" || String(room.roomTypeId) === roomTypeFilter;
 
       return searchMatch && floorMatch && roomTypeMatch;
     });
@@ -436,7 +455,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
   const groupedRooms = useMemo(() => {
     const grouped = filteredRooms.reduce<Record<string, RoomViewModel[]>>((accumulator, room) => {
-      const key = String(room.floor);
+      const key = String(room.floorId);
       if (!accumulator[key]) {
         accumulator[key] = [];
       }
@@ -485,7 +504,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     setIsSaving(true);
 
     try {
-      await deleteRoom(room.id);
+      await deleteRoom(room.slug);
       await loadData();
       toast.success("Room deleted successfully");
     } catch (error) {
@@ -501,7 +520,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
     try {
       if (modalMode === "edit" && editingRoom) {
-        await updateRoom(editingRoom.id, {
+        await updateRoom(editingRoom.slug, {
           name: values.name,
           room_number: values.roomNumber,
           room_type: values.roomTypeId,
@@ -558,14 +577,27 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
             ) : null}
           </div>
 
-          <div className="grid gap-3 px-5 sm:grid-cols-2 xl:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="rounded-none border border-border bg-background p-4">
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-                <p className="mt-2 text-3xl font-semibold text-foreground">{stat.value}</p>
-              </div>
-            ))}
-          </div>
+          {dashboardData ? (
+            <div className="px-5">
+              <RoomsStatCards
+                stats={{
+                  totalRooms: dashboardData.total_rooms ?? 0,
+                  occupiedRooms: dashboardData.booked_rooms ?? 0,
+                  availableRooms: dashboardData.available_rooms ?? 0,
+                  mostBookedRoom: dashboardData.most_booked_room?.name ?? "-",
+                }}
+              />
+            </div>
+          ) : (
+            <div className="grid gap-3 px-5 sm:grid-cols-2 xl:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-none border border-border bg-background p-4">
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="mt-2 text-3xl font-semibold text-foreground">{stat.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </>
       ) : null}
 
