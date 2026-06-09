@@ -13,6 +13,20 @@ import {
 
 import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 const GalleryPage = () => {
   const [activeCategory, setActiveCategory] =
@@ -87,7 +101,7 @@ const GalleryPage = () => {
                   className="relative w-full aspect-4/3 overflow-hidden group"
                 >
                   <Image
-                    src={image.image}
+                    src={getImageUrl(image.image)}
                     alt={image.name || ""}
                     fill
                     unoptimized

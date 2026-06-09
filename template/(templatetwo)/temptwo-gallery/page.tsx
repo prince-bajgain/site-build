@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,15 +24,6 @@ export default function Gallery() {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-  useEffect(()=>{
-    console.log("Active Category:", activeCategory);
-  });
-
-  useEffect(()=>{
-    console.log("Category Data:", categoryData);
-  },[categoryData])
-
-
   // categories
   const { data: galleryCategories = [] } =
     useGetGalleryCategories();
@@ -43,14 +34,22 @@ export default function Gallery() {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  // filtered list (already filtered by server or "ALL")
   const filtered = galleries;
 
-  useEffect(()=>{
-     console.log("Filtered Images:",filtered)
-  },[])
-
   if(isLoading) return <div>Loading ...</div>
+
+  const getImageUrl = (path?: string | null) => {
+    if (!path) return "/placeholder.jpg";
+  
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+      return path;
+    }
+    if (path.startsWith("/media/")) {
+      return `${BACKEND_URL}${path}`;
+    }
+  
+    return `${BACKEND_URL}/media/${path}`;
+  };
 
   return (
     <div className="bg-himalyan-2 min-h-screen">
@@ -112,7 +111,7 @@ export default function Gallery() {
                   className="relative overflow-hidden group w-full h-72 cursor-pointer"
                 >
                   <Image
-                    src={img.image}
+                    src={getImageUrl(img.image) || "/placeholder.jpg"}
                     alt={img.name || "gallery image"}
                     fill
                     unoptimized

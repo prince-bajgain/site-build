@@ -1,5 +1,5 @@
 const backendDomain =
-  process.env.NEXT_PUBLIC_SERVER_URL || "https://hiaa.templates-api.hamroyouthit.com";
+  process.env.NEXT_PUBLIC_SERVER_URL || "https://templates-api.hamroyouthit.com";
 
 export const BACKEND_URL = backendDomain;
 

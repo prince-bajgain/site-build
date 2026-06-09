@@ -6,6 +6,20 @@ import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 const RoomsAndSuites = () => {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
@@ -127,7 +141,7 @@ const RoomsAndSuites = () => {
                                     {/* Image */}
                                     <div className="relative w-full aspect-4/3">
                                         <Image
-                                            src={room.image}
+                                            src={getImageUrl(room.image)}
                                             alt={room.name}
                                             fill
                                             className="object-cover"

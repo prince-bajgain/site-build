@@ -6,9 +6,8 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 
 import Pagination from "@/components/common/pagination";
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
-import { useAppDispatch } from "@/store/hooks";
-import { fetchRoomContent, fetchRoomTypes } from "@/store/features/template/room-content-slice";
+
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
@@ -35,7 +34,7 @@ function RoomCard({ room, facilityItems = []}: RoomCardProps) {
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
         <Image
-          src={room.image || "/placeholder.jpg"}
+          src={getImageUrl(room.image) || "/placeholder.jpg"}
           alt={room.name}
           fill
           className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
@@ -90,6 +89,20 @@ function RoomCard({ room, facilityItems = []}: RoomCardProps) {
   );
 }
 
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
+
 export default function RoomsSuites() {
   const ITEMS_PER_PAGE = 6;
   const [currentPage, setCurrentPage] = useState(1);
@@ -98,6 +111,10 @@ export default function RoomsSuites() {
 
   const { data: rooms, isLoading } = useRooms(0);
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+  useEffect(() => {
+    console.log("Backend URL:", BACKEND_URL);
+  },[BACKEND_URL])
 
   useEffect(()=> {
     console.log("Rooms Data:", rooms);
