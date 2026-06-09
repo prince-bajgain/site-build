@@ -8,16 +8,12 @@ import Link from "next/link";
 import { useAppDispatch } from "@/store/hooks";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { fetchRoomContent } from "@/store/features/template/room-content-slice";
-import { Room, RoomFacilityItem } from "@/schema/public/room";
+import { Room } from "@/schema/public/room";
 import Pagination from "@/components/common/pagination";
 import { useRouter } from "next/navigation";
 
-interface RoomCardProps {
-    room: Room;
-    facilityItems?: RoomFacilityItem[];
-}
 
-const RoomsAndSuites = ({ room }: RoomCardProps) => {
+const RoomsAndSuites = () => {
 
     const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
     const dispatch = useAppDispatch();

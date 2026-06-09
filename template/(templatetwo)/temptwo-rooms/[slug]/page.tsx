@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Waves, Wind, Shield, Dumbbell, Car, Wine, ParkingCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
 
 import type { z } from "zod";
-import { Room, RoomDetailSchema, RoomFacilityItem } from "@/schema/public/room";
+import { RoomDetailSchema } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
 
 // const roomImages = [
@@ -28,16 +28,12 @@ import { getRoomBySlug } from "@/services/public/room.api";
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
-interface RoomCardProps {
-  rooms: Room;
-  facilityItems?: RoomFacilityItem[];
+interface RoomDetailProps {
+  slug: string;
 }
 
-export default function RoomDetailPage({
-  rooms, facilityItems = [],
-}: RoomCardProps) {
+export default function RoomDetailPage({slug}: RoomDetailProps) {
   const router = useRouter();
-  const params = useParams<{ slug: string }>();
 
   const [room, setRoom] = useState<RoomDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +47,7 @@ export default function RoomDetailPage({
       try {
         setLoading(true);
 
-        const res = await getRoomBySlug(params.slug);
+        const res = await getRoomBySlug(slug);
         setRoom(res.data);
       } catch (err) {
         console.error(err);
@@ -60,10 +56,10 @@ export default function RoomDetailPage({
       }
     };
 
-    if (params.slug) {
+    if (slug) {
       fetchRoom();
     }
-  }, [params.slug]);
+  }, [slug]);
 
   if (loading) {
   return (
@@ -155,7 +151,7 @@ if (!room) {
               <p className="text-[14px] text-[#6F6357] flex items-center gap-2 font-semibold">
                 <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.capacity} Guest</span>
                 <span className="text-[#6F6357]">·</span>
-                <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.room_type.name}</span>
+                <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.name}</span>
               </p>
             </div>
 

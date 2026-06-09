@@ -9,12 +9,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-interface RoomCardProps {
-  room: Room;
-  facilityItems?: RoomFacilityItem[];
-}
 
-export default function RoomsGridSection({ room }: RoomCardProps) {
+
+export default function RoomsGridSection() {
   const dispatch = useAppDispatch();
   const [activeRoomTypeId, setActiveRoomTypeId] = useState<number | null>(null);
 

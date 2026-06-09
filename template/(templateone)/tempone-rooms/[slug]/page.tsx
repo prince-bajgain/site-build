@@ -14,33 +14,30 @@ import { getRoomBySlug } from "@/services/public/room.api";
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
 interface RoomCardProps {
-  rooms: Room;
-  facilityItems?: RoomFacilityItem[];
+  slug: string;
 }
 
 
 
 
 export default function RoomDetails({
-  rooms, facilityItems = [],
+slug
 }: RoomCardProps) {
 
   const router = useRouter();
-  const params = useParams<{ slug: string }>();
 
   const [room, setRoom] = useState<RoomDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
-  // Room Facilities Data
-  const roomFacilities = room?.facilities?.map((f) => f.name) || [];
+
 
   useEffect(() => {
     const fetchRoom = async () => {
       try {
         setLoading(true);
 
-        const res = await getRoomBySlug(params.slug);
+        const res = await getRoomBySlug(slug);
         setRoom(res.data);
       } catch (err) {
         console.error(err);
@@ -49,10 +46,10 @@ export default function RoomDetails({
       }
     };
 
-    if (params.slug) {
+    if (slug) {
       fetchRoom();
     }
-  }, [params.slug]);
+  }, [slug]);
 
   if (loading) {
     return (
