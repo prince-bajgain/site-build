@@ -5,6 +5,7 @@ import { useMemo, useState, useEffect } from "react"
 import Pagination from "@/components/common/pagination"
 import MenuAddModal from "@/components/website-builder/modals/restro-modal/menu-modal"
 import CategoryModal from "@/components/website-builder/modals/restro-modal/category-modal"
+import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import { MenuPanel } from "@/components/website-builder/builders/restro-builder/restro-menu"
 import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
 // controls moved to top properties header; no local import
@@ -26,6 +27,8 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
     const [vegFilter, setVegFilter] = useState<"all" | "veg" | "non-veg">(externalVegFilter ?? "all")
     const [activeCategory, setActiveCategory] = useState<string>("All")
     const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false)
+    const [deleteItemId, setDeleteItemId] = useState<number | null>(null)
+    const [deleteItemName, setDeleteItemName] = useState("")
     const itemsPerPage = 5
 
     useEffect(() => {
@@ -86,6 +89,25 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
             setSelectedItem(item)
             setModalMode("edit")
             setModalOpen(true)
+        }
+    }
+
+    const handleDeleteDetails = (id: number) => {
+        const item = items.find((a) => a.id === id)
+        if (item) {
+            setDeleteItemId(item.id)
+            setDeleteItemName(item.name)
+        }
+    }
+
+    const confirmDelete = async () => {
+        if (deleteItemId === null) return
+        try {
+            await removeMenuItem(deleteItemId)
+            setDeleteItemId(null)
+            setDeleteItemName("")
+        } catch (error) {
+            console.error("Failed to delete menu item:", error)
         }
     }
 
@@ -154,6 +176,7 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
                                     onVegFilterChange={(v) => setVegFilter(v)}
                                     onViewDetails={(id) => handleViewDetails(parseInt(id))}
                                     onEditDetails={(id) => handleEditDetails(parseInt(id))}
+                                    onDeleteDetails={(id) => handleDeleteDetails(parseInt(id))}
                                     onToggleVisibility={handleToggleVisibility}
                                 />
                 <div className="flex items-center justify-center py-3">
@@ -184,6 +207,18 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
             <CategoryModal
                 open={isCategoryModalOpen}
                 onOpenChange={setIsCategoryModalOpen}
+            />
+
+            <ConfirmDeleteDialog
+                open={deleteItemId !== null}
+                itemName={deleteItemName || "this dish"}
+                onClose={() => {
+                    setDeleteItemId(null)
+                    setDeleteItemName("")
+                }}
+                onConfirm={() => {
+                    void confirmDelete()
+                }}
             />
         </>
     )

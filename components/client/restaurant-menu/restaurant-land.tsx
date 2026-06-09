@@ -12,8 +12,10 @@ import { RestroStatCards } from "./restro-stats";
 import { MenuPanel } from "./restro-panel";
 
 export function RestaurantLandPageContent() {
-  const { items, categories, isLoading, removeMenuItem, getCategoryName } =
+  const { items, categories, stats, isLoading, addMenuItem, updateMenuItem, removeMenuItem, toggleItemVisibility, getCategoryName } =
     useRestaurantMenuItems(true);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [vegFilter, setVegFilter] = useState<"all" | "veg" | "non-veg">("all");
   const [menuModalOpen, setMenuModalOpen] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [menuModalMode, setMenuModalMode] = useState<"add" | "view" | "edit">(
@@ -72,10 +74,48 @@ export function RestaurantLandPageContent() {
     setDeleteItemName("");
   };
 
+  const handleAddValue = async (newValues: { name: string; price: number; type: string; category: number }) => {
+    try {
+      await addMenuItem(newValues);
+    } catch (error) {
+      console.error("Failed to add menu item:", error);
+    }
+  };
+
+  const handleUpdateValue = async (id: number, values: { name: string; price: number; type: string; category: number }) => {
+    try {
+      await updateMenuItem(id, values);
+    } catch (error) {
+      console.error("Failed to update menu item:", error);
+    }
+  };
+
+  const handleToggleVisibility = async (idStr: string) => {
+    const id = parseInt(idStr, 10);
+    const item = items.find((i) => i.id === id);
+    if (item) {
+      try {
+        await toggleItemVisibility(id, !item.is_visible);
+      } catch (error) {
+        console.error("Failed to toggle visibility:", error);
+      }
+    }
+  };
+
+  const dynamicMetrics = useMemo(() => {
+    if (!stats) return menuMetrics;
+    const items = [...menuMetrics];
+    if (items.length > 0) items[0] = { ...items[0], value: stats.total_categories.toString() };
+    if (items.length > 1) items[1] = { ...items[1], value: stats.total_items.toString() };
+    if (items.length > 2) items[2] = { ...items[2], value: stats.veg_items.toString() };
+    if (items.length > 3) items[3] = { ...items[3], value: stats.non_veg_items.toString() };
+    return items;
+  }, [stats]);
+
   return (
     <section className="space-y-4">
       <RestaurantTopBar />
-      <RestroStatCards metrics={menuMetrics} />
+      <RestroStatCards metrics={dynamicMetrics} />
       {isLoading ? (
         <div className="rounded-none border border-border bg-background px-6 py-8 text-sm text-neutral-6">
           Loading menu items...
@@ -84,6 +124,10 @@ export function RestaurantLandPageContent() {
         <MenuPanel
           rows={rows}
           categories={categories.map((category) => category.name)}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          vegFilter={vegFilter}
+          onVegFilterChange={setVegFilter}
           onAddCategory={() => setCategoryModalOpen(true)}
           onAddDish={() => {
             setSelectedItem(null);
@@ -93,6 +137,7 @@ export function RestaurantLandPageContent() {
           onViewDetails={openViewModal}
           onEditDetails={openEditModal}
           onDeleteDetails={openDeleteDialog}
+          onToggleVisibility={handleToggleVisibility}
         />
       )}
 
@@ -112,6 +157,8 @@ export function RestaurantLandPageContent() {
               }
             : undefined
         }
+        onAdd={handleAddValue}
+        onUpdate={handleUpdateValue}
       />
 
       <CategoryModal

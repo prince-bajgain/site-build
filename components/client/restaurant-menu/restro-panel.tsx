@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Plus, MoreVertical } from "lucide-react";
+import { Search, Plus, MoreVertical, Pencil, Trash2, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Table,
   TableBody,
@@ -27,24 +33,43 @@ type MenuPanelProps = {
   onViewDetails: (id: string) => void;
   onEditDetails: (id: string) => void;
   onDeleteDetails: (id: string) => void;
+  onToggleVisibility?: (id: string) => void;
+  activeCategory?: string;
+  onCategoryChange?: (category: string) => void;
+  vegFilter?: "all" | "veg" | "non-veg";
+  onVegFilterChange?: (value: "all" | "veg" | "non-veg") => void;
 };
-
-const TABS = [
-  { label: "Breakfast", count: 10 },
-  { label: "Lunch" },
-  { label: "Dinner" },
-  { label: "Deserts" },
-  { label: "Beverages" },
-];
 
 export function MenuPanel({
   rows,
+  categories = [],
+  activeCategory = "All",
+  onCategoryChange,
+  vegFilter = "all",
+  onVegFilterChange,
   onAddCategory,
   onAddDish,
   onViewDetails,
+  onEditDetails,
+  onDeleteDetails,
+  onToggleVisibility,
 }: MenuPanelProps) {
-  const [activeTab, setActiveTab] = useState("Breakfast");
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const tabs = ["All", ...categories];
+
+  const counts = tabs.reduce<Record<string, number>>((acc, tab) => {
+    acc[tab] = rows.filter((r) => (tab === "All" ? true : (r.category || "") === tab)).length;
+    return acc;
+  }, {});
+
+  const filteredRows = rows.filter(row => {
+    const matchesSearch = row.dishName.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory = activeCategory === "All" || row.category === activeCategory;
+    const matchesVeg = vegFilter === "all" || (vegFilter === "veg" && row.types === "veg") || (vegFilter === "non-veg" && row.types === "non-veg");
+    return matchesSearch && matchesCategory && matchesVeg;
+  });
 
   return (
     <Card className="flex flex-col gap-0 rounded-sm border-none bg-white shadow-sm ring-1 ring-neutral-4 overflow-hidden">
@@ -59,6 +84,8 @@ export function MenuPanel({
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-5" />
               <Input
                 placeholder="Search Dish"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="h-10 rounded-none border-neutral-4 bg-neutral-1 pl-9 text-sm"
               />
             </div>
@@ -82,29 +109,33 @@ export function MenuPanel({
 
         <div className="mt-6 flex flex-wrap items-center gap-10">
           <div className="flex items-center gap-1 p-1 bg-neutral-2 rounded-none">
-            {TABS.map((tab) => (
+            {tabs.map((tab) => (
               <button
-                key={tab.label}
-                onClick={() => setActiveTab(tab.label)}
+                key={tab}
+                onClick={() => onCategoryChange?.(tab)}
                 className={cn(
                   "flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-none transition-all",
-                  activeTab === tab.label
+                  activeCategory === tab
                     ? "bg-white text-neutral-10"
                     : "text-neutral-6 hover:text-neutral-8",
                 )}
               >
-                {tab.label}
-                {tab.count && (
+                {tab}
+                {counts[tab] > 0 && (
                   <span className="flex size-5 items-center justify-center rounded-none bg-primary-6 text-[10px] text-white">
-                    {tab.count}
+                    {counts[tab]}
                   </span>
                 )}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-5 px-3 py-2.5 rounded-sm bg-neutral-1 border border-neutral-4">
-            <span className="text-sm font-medium text-neutral-8">Veg</span>
-            <Switch className="data-[state=checked]:bg-primary-6" />
+            <span className={cn("text-sm font-medium", vegFilter === "veg" ? "text-primary-7" : "text-neutral-8")}>Veg</span>
+            <Switch 
+              checked={vegFilter === "veg"}
+              onCheckedChange={(checked) => onVegFilterChange?.(checked ? "veg" : "non-veg")}
+              className="data-[state=checked]:bg-primary-6" 
+            />
           </div>
         </div>
       </CardHeader>
@@ -132,7 +163,7 @@ export function MenuPanel({
           </TableHeader>
 
           <TableBody>
-            {rows.map((row) => (
+            {filteredRows.map((row) => (
               <TableRow
                 key={row.id}
                 className="border-b border-neutral-4 hover:bg-neutral-2/50 transition-colors"
@@ -151,18 +182,36 @@ export function MenuPanel({
                 <TableCell className="px-6 py-4">
                   <Switch
                     checked={row.available}
+                    onCheckedChange={() => onToggleVisibility?.(row.id)}
                     className="data-[state=checked]:bg-primary-6"
                   />
                 </TableCell>
                 <TableCell className="px-6 py-4 text-right">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-neutral-6"
-                    onClick={() => onViewDetails(row.id)}
-                  >
-                    <MoreVertical className="size-4" />
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-neutral-6"
+                      >
+                        <MoreVertical className="size-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => onViewDetails(row.id)}>
+                        <Eye className="mr-2 size-4" />
+                        View
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onEditDetails(row.id)}>
+                        <Pencil className="mr-2 size-4" />
+                        Edit
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onDeleteDetails(row.id)} className="text-destructive">
+                        <Trash2 className="mr-2 size-4" />
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </TableCell>
               </TableRow>
             ))}
