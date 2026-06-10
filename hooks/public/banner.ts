@@ -6,5 +6,6 @@ export const useBanners = () => {
     return useQuery({
         queryKey: ["banners"],
         queryFn: getBanners,
+        staleTime: Infinity,
     })
 }
