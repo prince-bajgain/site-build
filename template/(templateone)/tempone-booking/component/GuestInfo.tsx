@@ -64,7 +64,7 @@ export default function GuestInfo({
       return;
     }
 
-    // 🔥 CREATE PARTIAL BOOKING IN API
+    //  CREATE PARTIAL BOOKING IN API
     const payload = {
       room: Number(room),
       full_name: `${firstName} ${lastName}`,
@@ -178,7 +178,7 @@ export default function GuestInfo({
         <button
           onClick={handleContinueClick}
           disabled={isPending}
-          className="bg-primary text-background px-7 py-2 text-xs"
+          className="bg-primary text-background px-7 py-2 text-xs cursor-pointer"
         >
           {isPending ? "Saving..." : "Continue"}
         </button>

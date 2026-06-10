@@ -5,12 +5,11 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
-import PaymentInfo from "./component/PaymentInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
 
-const steps = ["Room Details", "Guest Info", "Payment"];
+const steps = ["Room Details", "Guest Info"];
 
 export default function BookingPage() {
 
@@ -24,7 +23,7 @@ export default function BookingPage() {
     const [room, setRoom] = useState("");
     const [guests, setGuests] = useState("");
 
-    // Guest Information (not used in API yet)
+    // Guest Information
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
@@ -261,14 +260,14 @@ export default function BookingPage() {
                     )}
 
                     {/* STEP 3 */}
-                    {currentStep === 2 && (
+                    {/* {currentStep === 2 && (
                         <PaymentInfo
                             data={{}}
                             onBack={handleBack}
                             onSubmit={handleSubmit}
 
                         />
-                    )}
+                    )} */}
                 </div>
             </div>
         </div>
