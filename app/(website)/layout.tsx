@@ -7,7 +7,6 @@ import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
-import { useEffect, useState } from "react";
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
@@ -40,7 +39,7 @@ export default function WebsiteLayout({
   const currentOrganization = useAppSelector(
     (state) => state.currentOrganization,
   );
-  
+
 
   console.log("demoooooo",currentOrganization);
   
