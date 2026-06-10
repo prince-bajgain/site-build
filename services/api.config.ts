@@ -71,7 +71,7 @@ export const API_ENDPOINTS = {
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
   },
   ANALYTICS: {
-    DASHBOARD_STATS: `api/v1/customer/dashboard/dashboard-data/`,
+    DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
   },
 };
 

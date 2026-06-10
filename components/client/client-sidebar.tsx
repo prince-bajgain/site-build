@@ -36,28 +36,32 @@ import {
 } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 
-const topNavigation = [
+const mainNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  {
-    title: "Website Builder",
-    icon: Wrench,
-    sub: [
-      { title: "Home", href: "/website-builder/home" },
-      { title: "About Us", href: "/website-builder/about-us" },
-      { title: "Rooms", href: "/website-builder/rooms" },
-      { title: "Restaurant & Menu", href: "/website-builder/restaurant-menu" },
-      { title: "Facilities", href: "/website-builder/facilities" },
-      { title: "Gallery", href: "/website-builder/gallery" },
-      { title: "Privacy Policy", href: "/website-builder/privacy-policy" },
-      { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
-    ],
-  },
   { title: "Bookings", href: "/bookings", icon: ReceiptText },
   { title: "Rooms", href: "/rooms", icon: Building2 },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
   { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
   { title: "Analytics", href: "/analytics", icon: BarChart3 },
   { title: "Plans", href: "/plans", icon: BriefcaseBusiness },
+]
+
+const websiteBuilderNav = {
+  title: "Website Builder",
+  icon: Wrench,
+  sub: [
+    { title: "Home", href: "/website-builder/home" },
+    { title: "About Us", href: "/website-builder/about-us" },
+    { title: "Rooms", href: "/website-builder/rooms" },
+    { title: "Restaurant & Menu", href: "/website-builder/restaurant-menu" },
+    { title: "Facilities", href: "/website-builder/facilities" },
+    { title: "Gallery", href: "/website-builder/gallery" },
+    { title: "Privacy Policy", href: "/website-builder/privacy-policy" },
+    { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
+  ],
+}
+
+const bottomMainNavigation = [
   { title: "SEO", href: "/seo", icon: ShieldCheck },
   { title: "Domain", href: "/domain", icon: Globe },
   { title: "Configure Theme", href: "/configure-theme", icon: Settings2},
@@ -68,6 +72,21 @@ const bottomNavigation = [{ title: "Settings", href: "/settings", icon: Settings
 function matchesPath(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
   return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+function NavItem({ item, pathname }: { item: { title: string; href: string; icon: any }; pathname: string }) {
+  const active = matchesPath(pathname, item.href)
+  const Icon = item.icon
+  return (
+    <SidebarMenuItem key={item.href}>
+      <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
+        <Link href={item.href}>
+          <Icon className="size-4" />
+          <span>{item.title}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  )
 }
 
 export default function ClientSidebar() {
@@ -81,6 +100,9 @@ export default function ClientSidebar() {
       [title]: !prev[title],
     }))
   }
+
+  const isWbExpanded = expandedItems[websiteBuilderNav.title]
+  const WbIcon = websiteBuilderNav.icon
 
   return (
     <Sidebar collapsible="icon" variant="sidebar" className="border-r border-border">
@@ -121,60 +143,53 @@ export default function ClientSidebar() {
 
       <SidebarContent className="px-2 pt-3">
         <SidebarMenu>
-          {topNavigation.map((item) => {
-            const active = matchesPath(pathname, item.href || "")
-            const Icon = item.icon
-            const hasSub = "sub" in item && item.sub
-            const isExpanded = expandedItems[item.title]
+          {mainNavigation.map((item) => (
+            <NavItem key={item.href} item={item} pathname={pathname} />
+          ))}
+        </SidebarMenu>
 
-            if (hasSub) {
-              return (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    onClick={() => toggleExpand(item.title)}
-                    className="cursor-pointer"
-                    tooltip={item.title}
-                  >
-                    <Icon className="size-4" />
-                    <span>{item.title}</span>
-                    <ChevronDown
-                      className={`ml-auto size-4 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </SidebarMenuButton>
-                  {isExpanded && (
-                    <SidebarMenuSub>
-                      {item.sub.map((subItem) => {
-                        const subActive = matchesPath(pathname, subItem.href)
-                        return (
-                          <SidebarMenuSubItem key={subItem.href}>
-                            <SidebarMenuSubButton
-                              asChild
-                              isActive={subActive}
-                            >
-                              <Link href={subItem.href}>{subItem.title}</Link>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        )
-                      })}
-                    </SidebarMenuSub>
-                  )}
-                </SidebarMenuItem>
-              )
-            }
+        {/* Website Builder section with top border separator */}
+        <div className="mt-2 border-t border-border pt-2">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => toggleExpand(websiteBuilderNav.title)}
+                className="cursor-pointer"
+                tooltip={websiteBuilderNav.title}
+              >
+                <WbIcon className="size-4" />
+                <span>{websiteBuilderNav.title}</span>
+                <ChevronDown
+                  className={`ml-auto size-4 transition-transform ${
+                    isWbExpanded ? "rotate-180" : ""
+                  }`}
+                />
+              </SidebarMenuButton>
+              {isWbExpanded && (
+                <SidebarMenuSub>
+                  {websiteBuilderNav.sub.map((subItem) => {
+                    const subActive = matchesPath(pathname, subItem.href)
+                    return (
+                      <SidebarMenuSubItem key={subItem.href}>
+                        <SidebarMenuSubButton
+                          asChild
+                          isActive={subActive}
+                        >
+                          <Link href={subItem.href}>{subItem.title}</Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    )
+                  })}
+                </SidebarMenuSub>
+              )}
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </div>
 
-            return (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-                  <Link href={item.href!}>
-                    <Icon className="size-4" />
-                    <span>{item.title}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            )
-          })}
+        <SidebarMenu>
+          {bottomMainNavigation.map((item) => (
+            <NavItem key={item.href} item={item} pathname={pathname} />
+          ))}
         </SidebarMenu>
       </SidebarContent>
 
