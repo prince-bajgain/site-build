@@ -155,8 +155,7 @@ export const    getPublicTemplateContext = async () => {
         Origin: frontendOrigin,
       },
     });
-
-    const payload = (await response.json()) as RawOrganizationResponse;
+        const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
