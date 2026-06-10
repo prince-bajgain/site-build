@@ -40,7 +40,6 @@ export default function WebsiteLayout({
     (state) => state.currentOrganization,
   );
 
-
   console.log("demoooooo",currentOrganization);
   
   const LayoutComponent =
@@ -49,6 +48,7 @@ export default function WebsiteLayout({
     (currentOrganization.templateId &&
       TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId]) ||
     TemplateOneLayout;
+
 
   return (
     <ThemeWrapper theme={currentOrganization.theme}>
