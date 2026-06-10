@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useRouter } from "next/navigation";
 
 const getImageUrl = (path?: string | null) => {
   if (!path) return "/placeholder.jpg";
@@ -24,6 +25,7 @@ const getImageUrl = (path?: string | null) => {
 const RoomsAndSuites = () => {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
+    const router = useRouter();
 
     const { data: rooms, isLoading } = useRooms();
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
@@ -139,7 +141,7 @@ const RoomsAndSuites = () => {
                             {filteredRooms.map((room: any) => (
                                 <div key={room.id} className="bg-background shadow-sm">
                                     {/* Image */}
-                                    <div className="relative w-full aspect-4/3">
+                                    <div className="relative w-full aspect-4/3" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                                         <Image
                                             src={getImageUrl(room.image)}
                                             alt={room.name}
