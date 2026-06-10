@@ -63,6 +63,9 @@ export const API_ENDPOINTS = {
   TEMPLATES: {
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   },
+  PUBLIC: {
+    VISITS: `/api/v1/public/visits/`,
+  },
   THEME: {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
