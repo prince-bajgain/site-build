@@ -57,7 +57,7 @@ export const API_ENDPOINTS = {
   },
   BOOKING: {
     BASE: `/api/v1/booking/bookings/`,
-    DASHBOARD_KPI: `/api/v1/customer/dashboard/`,
+    DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
     BOOKINGS: `/api/v1/booking/bookings/`,
   },
   TEMPLATES: {
