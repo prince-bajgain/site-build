@@ -57,7 +57,7 @@ export const API_ENDPOINTS = {
   },
   BOOKING: {
     BASE: `/api/v1/booking/bookings/`,
-    DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
+    DASHBOARD_KPI: `/api/v1/customer/dashboard/`,
     BOOKINGS: `/api/v1/booking/bookings/`,
   },
   TEMPLATES: {
@@ -69,7 +69,10 @@ export const API_ENDPOINTS = {
   THEME: {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
-  }
+  },
+  ANALYTICS: {
+    DASHBOARD_STATS: `api/v1/customer/dashboard/dashboard-data/`,
+  },
 };
 
 export default API_ENDPOINTS;
