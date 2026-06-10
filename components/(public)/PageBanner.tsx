@@ -1,10 +1,24 @@
+import { BACKEND_URL } from "@/apiConfig/backendURL"
 import Image, { StaticImageData } from "next/image"
 
 type PageBannerProps = {
   name: string
-  image: string | StaticImageData
+  image: string
   title: string
 }
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 export default function PageBanner({ name, image, title }: PageBannerProps) {
   return (
@@ -14,7 +28,7 @@ export default function PageBanner({ name, image, title }: PageBannerProps) {
 
       {/* Background image */}
       <Image
-        src={image}
+        src={getImageUrl(image)}
         alt={name}
         fill
         priority

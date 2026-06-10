@@ -4,8 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const ContactContent = () => {
+  const {data: banner} = useBanners();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -86,7 +89,7 @@ const ContactContent = () => {
 
         {/* Background Image */}
         <Image
-          src="/public/hotel-image.jpg"
+          src={getImageUrl(banner?.contact_page) || "/public/hotel-image.jpg"}
           alt="About Us - Hotel Darbar"
           unoptimized
           fill

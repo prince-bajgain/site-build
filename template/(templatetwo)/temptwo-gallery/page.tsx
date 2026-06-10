@@ -5,11 +5,13 @@ import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useBanners } from "@/hooks/public/banner";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Gallery() {
-    const [activeCategory, setActiveCategory] =
+  const { data: banner } = useBanners();
+  const [activeCategory, setActiveCategory] =
     useState<string>("ALL");
 
   // galleries
@@ -36,18 +38,18 @@ export default function Gallery() {
 
   const filtered = galleries;
 
-  if(isLoading) return <div>Loading ...</div>
+  if (isLoading) return <div>Loading ...</div>
 
   const getImageUrl = (path?: string | null) => {
     if (!path) return "/placeholder.jpg";
-  
+
     if (path.startsWith("http://") || path.startsWith("https://")) {
       return path;
     }
     if (path.startsWith("/media/")) {
       return `${BACKEND_URL}${path}`;
     }
-  
+
     return `${BACKEND_URL}/media/${path}`;
   };
 
@@ -57,7 +59,7 @@ export default function Gallery() {
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.gallery_page) || "/placeholder.jpg"}
           alt="Rooms & Suites"
           fill
           unoptimized

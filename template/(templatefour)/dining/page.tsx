@@ -1,6 +1,8 @@
 "use client";
 
+import { useBanners } from "@/hooks/public/banner";
 import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 
@@ -57,6 +59,7 @@ function MenuSection({
 }
 
 export default function RestaurantPage() {
+  const {data: banner} = useBanners();
   const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
   const { data: menuItemsData, isLoading: itemsLoading } = useMenuItems();
 
@@ -87,7 +90,7 @@ export default function RestaurantPage() {
       {/* HERO SECTION */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(banner?.resturant_and_menu_page) || "/goa_beach.jpg"}
           alt="Restaurant — Easy Stay Hotel"
           fill
           priority

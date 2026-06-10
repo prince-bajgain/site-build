@@ -6,10 +6,26 @@ import CoreValuesHimalaya from "./core_value/page";
 import {useEffect} from "react"
 import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { useBanners } from "@/hooks/public/banner";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
+
 export default function AboutUsPage() {
+  const { data: banner } = useBanners();
   const { aboutUs } = useTemplateAbout();
   const safeAbout = aboutUs ?? null;
 
@@ -46,7 +62,7 @@ export default function AboutUsPage() {
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src={aboutUs?.banner_img || "/public/hotel-image.jpg"}
+          src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
           alt={aboutUs?.banner_title || "About Us - Hotel Darbar"}
           fill
           priority

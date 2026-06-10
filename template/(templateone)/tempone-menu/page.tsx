@@ -5,9 +5,11 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
 import { MenuSkeleton } from "@/components/(public)/loader/menu";
+import { useBanners } from "@/hooks/public/banner";
 
 
 const MenuPage = () => {
+    const { data: banner } = useBanners();
     const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
     const { data: menuItemsData, isLoading: itemsLoading } = useMenuItems();
 
@@ -33,7 +35,7 @@ const MenuPage = () => {
         <div>
             {/* Hero Banner */}
             <PageBanner
-                image="/public/about-banner.png"
+                image={banner?.resturant_and_menu_page || "/public/about-banner.png"}
                 title="Restaurant & Menu"
                 name=""
             />

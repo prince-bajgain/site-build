@@ -12,6 +12,8 @@ import {
 } from "@/store/features/template/gallery-slice";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const defaultTabs = ["ALL", "ROOMS", "RESTAURANT & BAR", "FACILITIES"] as const;
 type Tab = string;
@@ -68,6 +70,7 @@ const allImages = [
 ];
 
 export default function GalleryPage() {
+  const {data: banner} = useBanners();
   const [lightbox, setLightbox] = useState<string | null>(null);
    const [activeCategory, setActiveCategory] =
       useState<string>("ALL");
@@ -98,24 +101,13 @@ export default function GalleryPage() {
   
     if(isLoading) return <div>Loading ...</div>
   
-    const getImageUrl = (path?: string | null) => {
-      if (!path) return "/placeholder.jpg";
-    
-      if (path.startsWith("http://") || path.startsWith("https://")) {
-        return path;
-      }
-      if (path.startsWith("/media/")) {
-        return `${BACKEND_URL}${path}`;
-      }
-    
-      return `${BACKEND_URL}/media/${path}`;
-    };
+
   return (
     <div>
       {/* ─── Hero Section ─── */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(banner?.gallery_page) || "/goa_baech.jpg"}
           alt="Gallery — Easy Stay Hotel"
           fill
           priority

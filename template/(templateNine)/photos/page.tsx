@@ -3,8 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const Photos = () => {
+  const {data: banner} = useBanners();
   const [active, setActive] = useState("ALL");
 
   const {
@@ -57,7 +60,7 @@ const Photos = () => {
       {/* ─── Hero Section ─── */}
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
-          src="/public/hotel-image.jpg"
+          src={getImageUrl(banner?.gallery_page) || "/public/hotel-image.jpg"}
           alt="About Us - Hotel Darbar"
           unoptimized
           fill

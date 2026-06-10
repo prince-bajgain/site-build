@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -46,6 +48,7 @@ function FacilityCard({
 }
 
 const Facility = () => {
+  const { data: banner } = useBanners();
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (
@@ -53,7 +56,7 @@ const Facility = () => {
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.facilities_page) || "/placeholder.jpg"}
           alt="Facilities"
           fill
           unoptimized
