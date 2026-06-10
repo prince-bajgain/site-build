@@ -1,26 +1,73 @@
 "use client";
 
+import { RoomDetailSchema } from "@/schema/public/room";
+import { getRoomBySlug } from "@/services/public/room.api";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import z from "zod"
 
-type RoomImageCarouselProps = {
-  images: string[];
-  roomName: string;
-};
+type RoomDetail = z.infer<typeof RoomDetailSchema>;
+
+interface RoomDetailProps {
+  slug: string;
+  rooms: RoomDetail;
+}
 
 export default function RoomImageCarousel({
-  images,
-  roomName,
-}: RoomImageCarouselProps) {
+  rooms,
+  slug,
+}: RoomDetailProps) {
+  const [room, setRoom] = useState<RoomDetail | null>(null);
+  const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
-  const prev = () => setCurrent((i) => (i - 1 + images.length) % images.length);
-  const next = () => setCurrent((i) => (i + 1) % images.length);
+  // Room Facilities Data
+    const roomFacilities = room?.facilities?.map((f) => f.name) || [];
+  
+    useEffect(() => {
+      const fetchRoom = async () => {
+        try {
+          setLoading(true);
+  
+          const res = await getRoomBySlug(slug);
+          setRoom(res.data);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      if (slug) {
+        fetchRoom();
+      }
+    }, [slug]);
+  
+    if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+  
+  if (!room) {
+    return (
+      <div className="min-h-screen pt-20">
+        <p className="text-2xl text-neutral-500">
+          Room not found.
+        </p>
+      </div>
+    );
+  }
+
+  const prev = () => setCurrent((i) => (i - 1 + rooms.room_image.length) % rooms.room_image.length);
+  const next = () => setCurrent((i) => (i + 1) % rooms.room_image.length);
 
   return (
     <div className="relative h-105 w-full overflow-hidden bg-black sm:h-125 lg:h-145">
       {/* Images */}
-      {images.map((src, i) => (
+      {room.room_image.map((src, i) => (
         <div
           key={i}
           className={`absolute inset-0 transition-opacity duration-700 ${
@@ -28,9 +75,10 @@ export default function RoomImageCarousel({
           }`}
         >
           <Image
-            src={src}
+            src={room.main_image || ""}
             fill
-            alt={`${roomName} image ${i + 1}`}
+            unoptimized
+            alt={`${rooms.name} image ${i + 1}`}
             className="object-cover"
             priority={i === 0}
           />
@@ -76,7 +124,7 @@ export default function RoomImageCarousel({
 
       {/* Dot indicators — top right */}
       <div className="absolute right-5 top-5 flex gap-1.5">
-        {images.map((_, i) => (
+        {rooms.room_image.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
