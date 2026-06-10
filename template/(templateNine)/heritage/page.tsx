@@ -4,8 +4,11 @@ import Image from "next/image";
 import LeaderShipTeam from "./component/Leadershiip_Team";
 import CoreValuesSection from "./component/Core_Values";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const Heritage = () => {
+  const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
 
   const aboutStats = [
@@ -33,7 +36,7 @@ const Heritage = () => {
       <section className="relative h-107.5 lg:h-135 overflow-hidden">
         {/* Background Image */}
         <Image
-          src={aboutData?.banner_img || "/public/hotel-image.jpg"}
+          src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
           alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
           unoptimized
           fill

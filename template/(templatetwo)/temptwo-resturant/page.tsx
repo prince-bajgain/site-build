@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -36,6 +38,7 @@ function MenuItem({
 }
 
 export default function Restaurant() {
+  const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");
   const {
     restaurantMenuData,
@@ -83,7 +86,7 @@ export default function Restaurant() {
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.resturant_and_menu_page) || "/placeholder.jpg"}
           alt="Restaurant & Menu"
           unoptimized
           fill

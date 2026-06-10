@@ -73,7 +73,10 @@ export const API_ENDPOINTS = {
     GET_ROOM_FACILITY_CATEGORIES: `/api/v1/public/room-facilities-categories/`,
     GET_ROOM_FACILITY_ITEMS: `/api/v1/public/room-facilities-items/`,
     GET_ROOM_TYPES: `/api/v1/public/room-types/`,
-  }
+  },
+  BANNER: {
+    GET_ALL_BANNERS: `/api/v1/public/banner/get/`,
+  },
 };
 
 export default API_ENDPOINTS;

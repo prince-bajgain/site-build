@@ -1,7 +1,9 @@
 "use client";
 
+import { useBanners } from "@/hooks/public/banner";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useEffect } from "react";
 
@@ -86,6 +88,7 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
 }
 
 export default function FacilitiesPage() {
+  const {data: banner} = useBanners();
   const { data: facilities = [] } = useFacilitiesPage();
 
   useEffect(() => {
@@ -96,7 +99,7 @@ export default function FacilitiesPage() {
 
       <section className="relative h-[360px] md:h-[420px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(banner?.facilities_page) || "/goa_baech.jpg"}
           alt="Facilities — Easy Stay Hotel"
           fill
           priority

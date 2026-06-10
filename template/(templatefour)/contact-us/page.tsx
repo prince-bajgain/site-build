@@ -5,9 +5,11 @@ import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function ContactPage() {
-
+    const {data: banner} = useBanners();
     const [formData, setFormData] = useState({
         fullName: "",
          lastName: "",
@@ -67,7 +69,7 @@ export default function ContactPage() {
 
                 {/* Background Image */}
                 <Image
-                    src="/goa_baech.jpg"
+                    src={getImageUrl(banner?.contact_page) || "/goa_baech.jpg"}
                     alt="Contact Us — Easy Stay Hotel"
                     fill
                     priority

@@ -1,6 +1,8 @@
 "use client";
 
+import { useBanners } from "@/hooks/public/banner";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
 
@@ -51,6 +53,7 @@ function FacilityCard({
 }
 
 export default function AmenitiesPage() {
+  const {data: banner} = useBanners();
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (
@@ -59,7 +62,7 @@ export default function AmenitiesPage() {
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         {/* Background Image */}
         <Image
-          src="/public/hotel-image.jpg"
+          src={getImageUrl(banner?.facilities_page) || "/public/hotel-image.jpg"}
           alt="Amenities - Hotel Darbar"
           unoptimized
           fill

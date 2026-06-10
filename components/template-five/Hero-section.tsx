@@ -1,11 +1,15 @@
+"use client"
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
 export default function HeroSection({ title }: { title?: string }) {
+  const {data: banner} = useBanners();
   return (
     <section className="relative w-full h-screen min-h-150">
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"
+          src={getImageUrl(title === "Facilities" ? banner?.facilities_page : title === "Gallery" ? banner?.gallery_page : title === "Restaurant & Menu" ? banner?.resturant_and_menu_page : title === "About Us" ? banner?.our_story_page : "/placeholder.jpg") || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"}
           fill
           alt="Maison Sereno luxury interior"
           className="w-full h-full object-cover grayscale"
