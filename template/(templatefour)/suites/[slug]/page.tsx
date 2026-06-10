@@ -34,8 +34,6 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
-    // Room Facilities Data
-    const roomFacilities = room?.facilities?.map((f) => f.name) || [];
   
     useEffect(() => {
       const fetchRoom = async () => {
@@ -75,7 +73,6 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
   }
 
 
-
   if (!room) {
     return (
       <main className="min-h-screen bg-[#FBF0E7] flex items-center justify-center">
@@ -105,7 +102,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
     <main className="min-h-screen bg-[#FBF0E7]">
       <section className="relative w-full h-85 md:h-95 lg:h-92.5 overflow-hidden">
         <Image
-          src={images[current]}
+          src={images[current] || "/placeholder.jpg"}
           alt={room.name}
           unoptimized
           fill
@@ -168,7 +165,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
             <div className="flex-1">
               {/* Title */}
               <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
-                {room.room_number}
+                Room {room.room_number}
               </h1>
               <p className="text-neutral-11  text-sm mb-8">
                 {room.capacity} Guest · {room.name}

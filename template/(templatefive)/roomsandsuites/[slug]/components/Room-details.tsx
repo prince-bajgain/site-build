@@ -1,16 +1,9 @@
 "use client";
 
 import { RoomDetailSchema } from "@/schema/public/room";
-import {
-  Waves,
-  ParkingCircle,
-  ShieldCheck,
-  Dumbbell,
-  Wind,
-  Wine,
-  LucideIcon,
-} from "lucide-react";
+import { getRoomBySlug } from "@/services/public/room.api";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 
 
@@ -20,7 +13,7 @@ type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
 interface RoomDetailProps {
   slug: string;
-  rooms: RoomDetail;
+  rooms?: RoomDetail;
 }
 
 
@@ -30,10 +23,29 @@ export default function RoomDetails({
 }: RoomDetailProps) {
   const router = useRouter();
   const pathname = usePathname();
+    const [room, setRoom] = useState<RoomDetail | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [current, setCurrent] = useState(0);
+
+    useEffect(() => {
+      const fetchRoom = async () => {
+        try {
+          setLoading(true);
+          const res = await getRoomBySlug(slug);
+          setRoom(res.data);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      if (slug) fetchRoom();
+    }, [slug]);
 
   return (
-    <section className="w-full bg-white px-6 py-10 sm:px-10 lg:px-16 lg:py-14">
-      <div className="mx-auto flex max-w-5xl flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
+    <section className="w-full bg-white  py-10   lg:py-14">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
         <div className="flex flex-1 flex-col gap-8">
           <div className="flex flex-col gap-1">
             <h1
@@ -43,15 +55,15 @@ export default function RoomDetails({
                 letterSpacing: "-0.01em",
               }}
             >
-              Room {rooms.room_number}
+              Room {room?.room_number}
             </h1>
             <p
               className="text-sm font-light text-[#888]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              {rooms.capacity} Guest
+              {room?.capacity} Guest
               <span className="mx-2 text-[#ccc]">·</span>
-              {rooms.room_type.name}
+              {room?.room_type.name}
             </p>
           </div>
 
@@ -64,7 +76,7 @@ export default function RoomDetails({
             </h2>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-              {rooms.facilities.map((facility) => {
+              {room?.facilities.map((facility) => {
                 return (
                   <div key={facility.name} className="flex items-center gap-3">
                     <span
@@ -93,7 +105,7 @@ export default function RoomDetails({
               letterSpacing: "-0.01em",
             }}
           >
-            $ {rooms.price.toLocaleString()}/night
+            $ {room?.price.toLocaleString()}/night
           </p>
 
           <div className="flex flex-col gap-3">

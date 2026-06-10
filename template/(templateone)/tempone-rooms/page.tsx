@@ -56,6 +56,7 @@ const RoomsAndSuites = () => {
 
                 // room_type is OBJECT → use name safely
                 type: room.room_type?.name || "Standard",
+                slug: room.slug || `room-${room.id}`,
 
                 // normalize category safely
                 category: room.room_type?.name?.toUpperCase() || "SINGLE",

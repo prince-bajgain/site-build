@@ -7,9 +7,10 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function RoomsPage() {
   const { currentOrganization } = await getPublicTemplateContext();
-  console.log("currentOrganization in rooms page", currentOrganization);
 
 
+console.log("currentOrganization",currentOrganization)    
+console.log("unique Identifier",currentOrganization.uniqueIdentifier)
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"

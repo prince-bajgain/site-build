@@ -112,6 +112,7 @@ export default function RoomsPage() {
                 name: room.name || `Room ${room.room_number}`,
                 price: Number(room.price),
                 guests: room.capacity || 0,
+                slug: room.slug || `room-${room.id}`,
                 facilities: room.facilities || [],
 
                 // room_type is OBJECT → use name safely

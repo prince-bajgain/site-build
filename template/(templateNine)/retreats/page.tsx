@@ -8,30 +8,30 @@ import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 
 export type Amenity = {
-  name: string;
+    name: string;
 };
 
 export type Room = {
-  id: number;
-  name: string;
-  slug: string;
-  price: string;
-  category: string;
-  image: string;
-  amenities: Amenity[];
+    id: number;
+    name: string;
+    slug: string;
+    price: string;
+    category: string;
+    image: string;
+    amenities: Amenity[];
 };
 
 const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
+    if (!path) return "/placeholder.jpg";
 
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
+    if (path.startsWith("/media/")) {
+        return `${BACKEND_URL}${path}`;
+    }
 
-  return `${BACKEND_URL}/media/${path}`;
+    return `${BACKEND_URL}/media/${path}`;
 };
 
 function RoomCard({ room }: { room: Room }) {
@@ -60,7 +60,7 @@ function RoomCard({ room }: { room: Room }) {
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-neutral-11 text-3xl font-light mb-3"
                 >
-                    {room.name}
+                    {room.id}
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-0">
@@ -91,64 +91,65 @@ function RoomCard({ room }: { room: Room }) {
 
 const Retreats = () => {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
-        const [activeCategory, setActiveCategory] = useState("ALL");
-    
-        const { data: rooms, isLoading } = useRooms();
-        const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
-    
-        useEffect(() => {
-            if (roomTypesData?.length) {
-                const roomCategories = roomTypesData.map(
-                    (type: any) => type.name.toUpperCase()
-                );
-    
-                setCategories(["ALL", ...roomCategories]);
-            }
-        }, [roomTypesData]);
-    
-        const mappedRooms =
-            (rooms as any)?.map((room: any) => {
-                const image =
-                    room.images?.[0]?.image ||
-                    room.main_image ||
-                    "/placeholder.jpg"; // fallback prevents crash
-    
-    
-                return {
-                    id: room.id,
-                    name: room.name || `Room ${room.room_number}`,
-                    price: Number(room.price),
-                    guests: room.capacity || 0,
-                    amenities: room.facilities || [],
-    
-                    // room_type is OBJECT → use name safely
-                    type: room.room_type?.name || "Standard",
-    
-                    // normalize category safely
-                    category: room.room_type?.name?.toUpperCase() || "SINGLE",
-    
-                    image,
-                };
-            }) || [];
-    
-        const filteredRooms =
-            activeCategory === "ALL"
-                ? mappedRooms
-                : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
-    
-        if (isLoading || RoomTypesLoading) {
-            return (
-                <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                    {/* Spinner */}
-                    <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-    
-                    {/* Text */}
-                    <p className="text-foreground/80 text-lg font-medium">
-                        Loading rooms...
-                    </p>
-                </div>
+    const [activeCategory, setActiveCategory] = useState("ALL");
+
+    const { data: rooms, isLoading } = useRooms();
+    const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+    useEffect(() => {
+        if (roomTypesData?.length) {
+            const roomCategories = roomTypesData.map(
+                (type: any) => type.name.toUpperCase()
             );
+
+            setCategories(["ALL", ...roomCategories]);
         }
+    }, [roomTypesData]);
+
+    const mappedRooms =
+        (rooms as any)?.map((room: any) => {
+            const image =
+                room.images?.[0]?.image ||
+                room.main_image ||
+                "/placeholder.jpg"; // fallback prevents crash
+
+
+            return {
+                id: room.id,
+                name: room.name || `Room ${room.room_number}`,
+                price: Number(room.price),
+                guests: room.capacity || 0,
+                slug: room.slug || `room-${room.id}`,
+                amenities: room.facilities || [],
+
+                // room_type is OBJECT → use name safely
+                type: room.room_type?.name || "Standard",
+
+                // normalize category safely
+                category: room.room_type?.name?.toUpperCase() || "SINGLE",
+
+                image,
+            };
+        }) || [];
+
+    const filteredRooms =
+        activeCategory === "ALL"
+            ? mappedRooms
+            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+
+    if (isLoading || RoomTypesLoading) {
+        return (
+            <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                {/* Spinner */}
+                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+
+                {/* Text */}
+                <p className="text-foreground/80 text-lg font-medium">
+                    Loading rooms...
+                </p>
+            </div>
+        );
+    }
     return (
         <div>
             {/* ─── Hero Section ─── */}
@@ -175,12 +176,12 @@ const Retreats = () => {
                     </h1>
                 </div>
             </section>
-            
+
             <main className="bg-neutral-2 min-h-screen">
                 {/* ─── Filter Tabs ─── */}
                 <div className="pt-12 pb-0">
                     <div className="flex items-center justify-center gap-10 px-6 flex-wrap">
-                        {categories.map((cat,index) => (
+                        {categories.map((cat, index) => (
                             <button
                                 key={index}
                                 onClick={() => setActiveCategory(cat)}
@@ -202,7 +203,7 @@ const Retreats = () => {
                 {/* ─── Rooms Grid ─── */}
                 <div className="max-w-7xl mx-auto  py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                        {filteredRooms.map((room: any,index: number) => (
+                        {filteredRooms.map((room: any, index: number) => (
                             <RoomCard key={index} room={room} />
                         ))}
                     </div>
