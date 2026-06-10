@@ -80,11 +80,13 @@ export const dishBookingRows: AnalyticsDishRow[] = [
 ]
 
 export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMetric[] {
+  const safe = (val: number | null | undefined) => val ?? 0
+
   return [
     {
       id: "revenue",
       label: "Total Revenue",
-      value: `Rs ${data.total_revenue.toLocaleString()}`,
+      value: `Rs ${safe(data.total_revenue).toLocaleString()}`,
       icon: DollarSign,
       iconImageSrc: "/icons/dashboard/dollar.png",
       iconClassName: "text-success-9",
@@ -93,7 +95,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "bookings",
       label: "Total Bookings",
-      value: String(data.total_bookings),
+      value: String(safe(data.total_bookings)),
       icon: List,
       iconClassName: "text-warning-8",
       iconContainerClassName: "bg-warning-2",
@@ -101,7 +103,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "total-rooms",
       label: "Total Rooms",
-      value: String(data.total_rooms),
+      value: String(safe(data.total_rooms)),
       icon: BedDouble,
       iconClassName: "text-primary-6",
       iconContainerClassName: "bg-primary-1",
@@ -109,7 +111,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "booked-rooms",
       label: "Booked Rooms",
-      value: String(data.booked_rooms),
+      value: String(safe(data.booked_rooms)),
       icon: CalendarCheck,
       iconClassName: "text-danger-7",
       iconContainerClassName: "bg-danger-1",
@@ -117,7 +119,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "available-rooms",
       label: "Available Rooms",
-      value: String(data.available_rooms),
+      value: String(safe(data.available_rooms)),
       icon: Warehouse,
       iconClassName: "text-success-9",
       iconContainerClassName: "bg-success-1",
@@ -125,7 +127,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "total-visits",
       label: "Total Visits",
-      value: String(data.total_visits),
+      value: String(safe(data.total_visits)),
       icon: Eye,
       iconClassName: "text-primary-6",
       iconContainerClassName: "bg-primary-1",
@@ -133,7 +135,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "menu-items",
       label: "Menu Items",
-      value: String(data.menu_items),
+      value: String(safe(data.menu_items)),
       icon: UtensilsCrossed,
       iconClassName: "text-warning-8",
       iconContainerClassName: "bg-warning-2",
@@ -141,7 +143,7 @@ export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMe
     {
       id: "facilities-items",
       label: "Facilities",
-      value: String(data.facilities_items),
+      value: String(safe(data.facilities_items)),
       icon: Warehouse,
       iconClassName: "text-neutral-9",
       iconContainerClassName: "bg-neutral-2",
