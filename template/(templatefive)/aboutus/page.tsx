@@ -5,11 +5,14 @@ import HeroSection from "@/components/template-five/Hero-section";
 import BenefitsSection from "@/components/template-five/Benefits-section";
 import TeamCarouselSection from "@/components/template-five/Teams-carousel";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 
 
 
 export default function AboutUS() {
+  const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
     const safeAbout = aboutData ?? null;
 
@@ -53,7 +56,7 @@ export default function AboutUS() {
 
         <div className="relative w-full h-85 sm:h-105 lg:h-130 mb-10 overflow-hidden">
           <Image
-            src={aboutData?.section_img || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"}
+            src={getImageUrl(banner?.our_story_page) || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"}
             fill
             alt={aboutData?.banner_title || "Maison Sereno interior"}
             className="object-cover grayscale"

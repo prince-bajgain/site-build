@@ -14,6 +14,7 @@ import {
 import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useBanners } from "@/hooks/public/banner";
 
 const getImageUrl = (path?: string | null) => {
   if (!path) return "/placeholder.jpg";
@@ -29,6 +30,7 @@ const getImageUrl = (path?: string | null) => {
 };
 
 const GalleryPage = () => {
+  const { data: banner } = useBanners();
   const [activeCategory, setActiveCategory] =
     useState<string>("ALL");
 
@@ -64,7 +66,7 @@ const GalleryPage = () => {
     <div>
       {/* Hero Banner */}
       <PageBanner
-        image="/public/about-banner.png"
+        image={banner?.gallery_page || "/public/about-banner.png"}
         title="Gallery"
         name=""
       />

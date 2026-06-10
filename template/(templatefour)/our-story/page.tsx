@@ -7,10 +7,13 @@ import LeaderShipTeamHimalya from "./component/LeaderShip_Team";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 import { useEffect } from "react";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutContent() {
+   const {data: banner} = useBanners();
    const { aboutUs } = useTemplateAbout();
    const safeAbout = aboutUs ?? null;
  
@@ -46,7 +49,7 @@ export default function AboutContent() {
       {/* Hero Banner */}
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         <Image
-          src={safeAbout?.banner_img || "/goa_baech.jpg"}
+          src={getImageUrl(banner?.our_story_page) || "/goa_baech.jpg"}
           alt={safeAbout?.banner_title || "About Us — Easy Stay Hotel"}
           unoptimized
           fill

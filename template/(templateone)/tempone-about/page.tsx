@@ -7,9 +7,10 @@ import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import LeaderShipTeam from "./component/LeaderShip_Team";
 import CoreValues from "./component/CoreValues";
 import { useHomePageData } from "@/hooks/public/home";
-
+import { useBanners } from "@/hooks/public/banner";
 
 const AboutContent = () => {
+  const { data: banner } = useBanners();
   const { aboutUs } = useTemplateAbout();
   const {data} = useHomePageData();
 
@@ -19,13 +20,12 @@ const AboutContent = () => {
   // const title = data?
   // .data?.header_and_hero?.title;
   const sub_title = data?.data?.header_and_hero?.sub_title;
-  
 
   return (
     <div>
       {/* Hero Banner */}
       <PageBanner
-        image={aboutUs?.banner_img || "/public/about-banner.png"}
+        image={banner?.our_story_page || "/public/about-banner.png"}
         title={aboutUs?.banner_title || "About Us"}
         name="AboutUsTitle"
       />

@@ -4,6 +4,7 @@ import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
+import { useBanners } from "@/hooks/public/banner";
 
 //Skeleton Loader 
 const FacilitySkeleton = () => (
@@ -39,13 +40,14 @@ const FacilitySkeleton = () => (
 );
 
 const FacilitiesPage = () => {
+    const { data: banner } = useBanners();
     const { data, isLoading } = useFacilitiesPage();
 
     return (
         <div>
             {/* Hero Banner */}
             <PageBanner
-                image="/public/about-banner.png"
+                image={banner?.facilities_page || "/placeholder.jpg"}
                 title="Facilities"
                 name=""
             />
