@@ -12,7 +12,7 @@ export const getRooms = async (roomTypeId?: number, page: number = 1) => {
   console.log("roomget->", res.data);
   
   // Return the full data object with pagination info
-  return res.data.data;
+  return res.data.data.results;
 };
 
 //Get Single Room By Slug

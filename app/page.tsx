@@ -206,7 +206,6 @@ export default async function Page() {
     theme: null,
   };
 
-
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
@@ -219,10 +218,10 @@ export default async function Page() {
 
     const payload = (await response.json()) as RawOrganizationResponse;
 
-    // if (response.status === 400 || response.status === 403) {
-    //   // ✅ Redirect to app.sajilows.com if domain not recognized
-    //   redirect(getAppRootUrl());
-    // }
+    if (response.status === 400 || response.status === 403) {
+      // ✅ Redirect to app.sajilows.com if domain not recognized
+      redirect(getAppRootUrl());
+    }
 
     if (response.ok) {
       currentOrganization = resolveCurrentOrganization(payload);
