@@ -12,13 +12,14 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-
-type StaffFormValues = {
-	Name: string
-	role: string
-	email: string
-	Photo?: string
-}
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select"
+import { CreateStaffPayload, ApiStaff } from "@/types/client/staff/staff.types"
 
 type ModalMode = "add" | "view" | "edit"
 
@@ -26,9 +27,9 @@ interface StaffAddModalProps {
 	open: boolean
 	onOpenChange: (open: boolean) => void
 	mode?: ModalMode
-	staff?: StaffFormValues & { id: string }
-	onAdd?: (values: StaffFormValues) => void
-	onUpdate?: (id: string, values: StaffFormValues) => void
+	staff?: ApiStaff
+	onAdd?: (values: CreateStaffPayload) => void
+	onUpdate?: (id: number, values: CreateStaffPayload) => void
 }
 
 export default function StaffAddModal({
@@ -39,39 +40,43 @@ export default function StaffAddModal({
 	onAdd,
 	onUpdate,
 }: StaffAddModalProps) {
-	const [Name, setName] = useState("")
+	const [fullName, setFullName] = useState("")
 	const [role, setRole] = useState("")
 	const [email, setEmail] = useState("")
+	const [password, setPassword] = useState("")
 
 	useEffect(() => {
 		if (!open) {
-			setName("")
+			setFullName("")
 			setRole("")
 			setEmail("")
+			setPassword("")
 			return
 		}
 
 		if (mode === "view" || mode === "edit") {
-			setName(staff?.Name || "")
+			setFullName(staff?.user.full_name || "")
 			setRole(staff?.role || "")
-			setEmail(staff?.email || "")
+			setEmail(staff?.user.email || "")
+			setPassword("")
 		}
 	}, [open, mode, staff])
 
 
 	const handleSubmit = () => {
-		const nextName = Name.trim()
+		const nextName = fullName.trim()
 		const nextRole = role.trim()
 		const nextEmail = email.trim()
 
-		if (!nextName || !nextRole || !nextEmail) {
+		if (!nextName || !nextRole || !nextEmail || (mode === "add" && !password)) {
 			return
 		}
 
-		const values: StaffFormValues = {
-			Name: nextName,
+		const values: CreateStaffPayload = {
+			full_name: nextName,
 			role: nextRole,
 			email: nextEmail,
+			...(password && { password }),
 		}
 
 		if (mode === "add") {
@@ -119,8 +124,8 @@ export default function StaffAddModal({
 						</Label>
 						<Input
 							id="name"
-							value={Name}
-							onChange={(e) => !isReadOnly && setName(e.target.value)}
+							value={fullName}
+							onChange={(e) => !isReadOnly && setFullName(e.target.value)}
 							placeholder="e.g. James Thornton"
 							disabled={isReadOnly}
 							className="h-11 text-base"
@@ -129,16 +134,23 @@ export default function StaffAddModal({
 
 					<div>
 						<Label htmlFor="position" className="mb-2 block text-base font-medium text-foreground">
-							Position
+							Role
 						</Label>
-						<Input
-							id="position"
+						<Select
 							value={role}
-							onChange={(e) => !isReadOnly && setRole(e.target.value)}
-							placeholder="e.g. Chief Executive Officer"
+							onValueChange={(value) => !isReadOnly && setRole(value)}
 							disabled={isReadOnly}
-							className="h-11 text-base"
-						/>
+						>
+							<SelectTrigger id="position" className="h-11 text-base">
+								<SelectValue placeholder="Select a role" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="owner">Owner</SelectItem>
+								<SelectItem value="receptionist">Receptionist</SelectItem>
+								<SelectItem value="manager">Manager</SelectItem>
+								<SelectItem value="accountant">Accountant</SelectItem>
+							</SelectContent>
+						</Select>
 					</div>
 
 					<div>
@@ -147,6 +159,7 @@ export default function StaffAddModal({
 						</Label>
 						<Input
 							id="email"
+							type="email"
 							value={email}
 							onChange={(e) => !isReadOnly && setEmail(e.target.value)}
 							placeholder="e.g. john.doe@example.com"
@@ -154,6 +167,23 @@ export default function StaffAddModal({
 							className="h-11 text-base"
 						/>
 					</div>
+					
+					{mode === "add" && (
+						<div>
+							<Label htmlFor="password" className="mb-2 block text-base font-medium text-foreground">
+								Password
+							</Label>
+							<Input
+								id="password"
+								type="password"
+								value={password}
+								onChange={(e) => !isReadOnly && setPassword(e.target.value)}
+								placeholder="Enter password"
+								disabled={isReadOnly}
+								className="h-11 text-base"
+							/>
+						</div>
+					)}
 				</div>
 
 				<div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
@@ -171,7 +201,7 @@ export default function StaffAddModal({
 							type="button"
 							className="h-10 min-w-32 bg-secondary-4 text-base text-white hover:bg-secondary-5"
 							onClick={handleSubmit}
-							disabled={!Name.trim() || !role.trim() || !email.trim()}
+							disabled={!fullName.trim() || !role.trim() || !email.trim() || (mode === "add" && !password)}
 						>
 							{submitLabel}
 						</Button>

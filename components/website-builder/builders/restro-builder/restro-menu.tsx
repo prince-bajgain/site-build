@@ -13,9 +13,10 @@ type MenuPanelProps = {
   onViewDetails?: (id: string) => void
   onEditDetails?: (id: string) => void
   onToggleVisibility?: (id: string) => void
+  onDeleteDetails?: (id: string) => void
 }
 
-export function MenuPanel({ rows, categories = [], activeCategory = "All", onCategoryChange, vegFilter = "all", onVegFilterChange, onViewDetails, onEditDetails, onToggleVisibility }: MenuPanelProps) {
+export function MenuPanel({ rows, categories = [], activeCategory = "All", onCategoryChange, vegFilter = "all", onVegFilterChange, onViewDetails, onEditDetails, onToggleVisibility, onDeleteDetails }: MenuPanelProps) {
   const tabs = ["All", ...categories]
 
   const counts = tabs.reduce<Record<string, number>>((acc, tab) => {
@@ -60,6 +61,7 @@ export function MenuPanel({ rows, categories = [], activeCategory = "All", onCat
           onViewDetails={onViewDetails}
           onEditDetails={onEditDetails}
           onToggleVisibility={onToggleVisibility}
+          onMoveToTrash={onDeleteDetails}
         />
       </div>
     </div>

@@ -30,7 +30,7 @@ export default function FloorAddModal({
 }: FloorAddModalProps) {
     const [formData, setFormData] = useState({
         name: value?.name || "",
-        slug: value?.slug || "",
+        slug: value?.name|| "",
     })
     const [isLoading, setIsLoading] = useState(false)
 
@@ -38,7 +38,7 @@ export default function FloorAddModal({
         if (open) {
             setFormData({
                 name: value?.name || "",
-                slug: value?.slug || "",
+                slug: value?.name || "",
             })
         }
     }, [open, value])
@@ -108,6 +108,7 @@ export default function FloorAddModal({
                         />
                     </div>
 
+                    { mode != "add" && (    
                     <div>
                         <Label htmlFor="slug" className="text-sm font-medium">
                             Slug Value
@@ -116,12 +117,11 @@ export default function FloorAddModal({
                             id="slug"
                             name="slug"
                             value={formData.slug}
-                            onChange={handleInputChange}
-                            disabled={isViewMode || isLoading}
-                            placeholder="Enter slug"
+                            disabled
+                            placeholder="Slug value"
                             className="mt-1"
                         />
-                    </div>
+                    </div>)}
 
                     <div className="flex gap-2 pt-4">
                         <Button

@@ -100,7 +100,7 @@ export default function FacilityCategoryAddModal({
                             className="mt-1"
                         />
                     </div>
-
+                    { mode != "add" && (
                     <div>
                         <Label htmlFor="slug" className="text-sm font-medium">
                             Slug
@@ -109,12 +109,12 @@ export default function FacilityCategoryAddModal({
                             id="slug"
                             name="slug"
                             value={formData.slug}
-                            onChange={handleInputChange}
-                            disabled={isViewMode || isLoading}
-                            placeholder="Enter slug (e.g., gym-facility)"
+                            disabled
+                            placeholder="Slug value"
                             className="mt-1"
                         />
                     </div>
+                    )}
 
                     <div className="flex gap-2 pt-4">
                         <Button
@@ -128,7 +128,7 @@ export default function FacilityCategoryAddModal({
                         {!isViewMode && (
                             <Button
                                 type="submit"
-                                disabled={isLoading || !formData.name.trim() || !formData.slug.trim()}
+                                disabled={isLoading || !formData.name.trim()}
                                 className="flex-1"
                             >
                                 {isLoading ? "Saving..." : mode === "add" ? "Add" : "Update"}

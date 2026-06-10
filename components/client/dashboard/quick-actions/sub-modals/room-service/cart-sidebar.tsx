@@ -10,9 +10,9 @@ type RoomServiceCartSidebarProps = {
 	items: RoomServiceCartFoodItem[]
 	totalAmount: number
 	showHeader?: boolean
-	onDecreaseQuantity: (dishId: string) => void
-	onIncreaseQuantity: (dishId: string) => void
-	onRemoveItem: (dishId: string) => void
+	onDecreaseQuantity: (dishId: string | number) => void
+	onIncreaseQuantity: (dishId: string | number) => void
+	onRemoveItem: (dishId: string | number) => void
 	onClearCart: () => void
 	onCancel: () => void
 	onConfirmOrder: () => void

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   ChevronLeft,
@@ -15,159 +15,77 @@ import {
   CarFront,
   Wine,
 } from "lucide-react";
+import { RoomDetailSchema } from "@/schema/public/room";
+import type { z } from "zod"
+import { getRoomBySlug } from "@/services/public/room.api";
 
-const rooms = [
-  {
-    id: 1,
-    slug: "standard-room",
-    title: "Standard Room",
-    subtitle: "Standard Room",
-    guests: 3,
-    category: "DELUXE ROOM",
-    price: "Rs 5,000",
-    images: [
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 2,
-    slug: "room-202",
-    title: "Room 202",
-    subtitle: "Standard Room",
-    guests: 3,
-    category: "DELUXE ROOM",
-    price: "Rs 5,000",
-    images: [
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 3,
-    slug: "premium-suite",
-    title: "Premium Suite",
-    subtitle: "Premium Suite",
-    guests: 2,
-    category: "PREMIUM SUITE",
-    price: "Rs 8,500",
-    images: [
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 4,
-    slug: "luxury-room",
-    title: "Luxury Room",
-    subtitle: "Deluxe Room",
-    guests: 2,
-    category: "DELUXE ROOM",
-    price: "Rs 6,200",
-    images: [
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 5,
-    slug: "executive-suite",
-    title: "Executive Suite",
-    subtitle: "Premium Suite",
-    guests: 2,
-    category: "PREMIUM SUITE",
-    price: "Rs 12,000",
-    images: [
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 6,
-    slug: "presidential-villa",
-    title: "Presidential Villa",
-    subtitle: "Presidential Villa",
-    guests: 4,
-    category: "PRESIDENTIAL VILLA",
-    price: "Rs 18,000",
-    images: [
-      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-];
 
-export default function RoomDetail() {
-  const params = useParams();
-  const slug = String(params.slug);
-  const room = rooms.find((r) => r.slug === slug);
+type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
-  const [activeImage, setActiveImage] = useState(0);
+interface RoomDetailProps {
+  slug: string;
+}
+
+
+export default function RoomDetailPage({slug}: RoomDetailProps) {
+  const router = useRouter();
+
+  const [room, setRoom] = useState<RoomDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [current, setCurrent] = useState(0);
+
+    // Room Facilities Data
+    const roomFacilities = room?.facilities?.map((f) => f.name) || [];
+  
+    useEffect(() => {
+      const fetchRoom = async () => {
+        try {
+          setLoading(true);
+  
+          const res = await getRoomBySlug(slug);
+          setRoom(res.data);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      if (slug) {
+        fetchRoom();
+      }
+    }, [slug]);
+  
+    if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+  
+  if (!room) {
+    return (
+      <div className="min-h-screen pt-20">
+        <p className="text-2xl text-neutral-500">
+          Room not found.
+        </p>
+      </div>
+    );
+  }
+
+
 
   if (!room) {
     return (
-      <main className="min-h-screen bg-background flex items-center justify-center">
+      <main className="min-h-screen bg-[#FBF0E7] flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h1 className="text-2xl font-semibold text-foreground">
+          <h1 className="text-2xl font-semibold text-neutral-800">
             Room not found
           </h1>
           <Link
             href="/hotelrooms"
-            className="text-primary underline underline-offset-4 hover:text-primary transition-colors"
+            className="text-[#D4680A] underline underline-offset-4 hover:text-[#b85a08] transition-colors"
           >
             ← Back to Rooms
           </Link>
@@ -176,26 +94,27 @@ export default function RoomDetail() {
     );
   }
 
-  const images = room.images;
+  const images = room.room_image;
 
   const goToPrev = () =>
-    setActiveImage((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   const goToNext = () =>
-    setActiveImage((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-[#FBF0E7]">
       <section className="relative w-full h-85 md:h-95 lg:h-92.5 overflow-hidden">
         <Image
-          src={images[activeImage]}
-          alt={room.title}
+          src={images[current]}
+          alt={room.name}
+          unoptimized
           fill
           priority
           className="object-cover object-center transition-all duration-500"
         />
       </section>
 
-      <section className="bg-background lg:px-16  mx-auto">
+      <section className="bg-[#FBF0E7] lg:px-16  mx-auto">
         <div className="w-full">
           <div className="flex items-center gap-3 py-6">
             {/* Thumbnails */}
@@ -203,16 +122,15 @@ export default function RoomDetail() {
               {images.map((img, i) => (
                 <button
                   key={i}
-                  onClick={() => setActiveImage(i)}
-                  className={`relative shrink-0 w-35 md:w-45 lg:w-87.5 aspect-4/3 rounded-md overflow-hidden cursor-pointer transition-all duration-300 ${
-                    activeImage === i
+                  onClick={() => setCurrent(i)}
+                  className={`relative shrink-0 w-35 md:w-45 lg:w-87.5 aspect-4/3 rounded-md overflow-hidden cursor-pointer transition-all duration-300 ${current === i
                       ? "opacity-100"
                       : "opacity-60 hover:opacity-90"
                   }`}
                 >
                   <Image
                     src={img}
-                    alt={`${room.title} view ${i + 1}`}
+                    alt={`${room.name} view ${i + 1}`}
                     fill
                     className="object-cover"
                     sizes="200px"
@@ -226,14 +144,14 @@ export default function RoomDetail() {
           <div className="flex items-center justify-center gap-4 pb-8">
             <button
               onClick={goToPrev}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-foreground bg-neutral-1 hover:bg-primary hover:text-background transition-all duration-200 cursor-pointer"
+              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={goToNext}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-foreground bg-neutral-1 hover:bg-primary hover:text-background transition-all duration-200 cursor-pointer"
+              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight className="w-5 h-5" />
@@ -243,34 +161,32 @@ export default function RoomDetail() {
       </section>
 
       {/*  Room Info + Price Section  */}
-      <section className="bg-background px-4 md:px-8 lg:px-16 pb-16">
+      <section className="bg-[#FBF0E7] px-4 md:px-8 lg:px-16 pb-16">
         <div className="max-w-300 mx-auto">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             {/* Left — Room Details */}
             <div className="flex-1">
               {/* Title */}
-              <h1 className="text-foreground text-2xl md:text-3xl font-bold mb-2">
-                {room.title}
+              <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
+                {room.room_number}
               </h1>
-              <p className="text-foreground  text-sm mb-8">
-                {room.guests} Guest · {room.subtitle}
+              <p className="text-neutral-11  text-sm mb-8">
+                {room.capacity} Guest · {room.name}
               </p>
 
               {/* Facilities */}
               <div>
-                <h2 className="text-foreground text-lg font-semibold mb-5">
+                <h2 className="text-neutral-11 text-lg font-semibold mb-5">
                   Facilities
                 </h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
-                  {room.facilities.map(({ icon: Icon, label }) => (
+                  {room.facilities.map((f, i) => (
                     <div
-                      key={label}
+                      key={i}
                       className="flex items-center gap-3 text-neutra/-11/80"
                     >
-                      <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-foreground" />
-                      </div>
-                      <span className="text-sm">{label}</span>
+                     
+                      <span className="text-sm">{f.name}</span>
                     </div>
                   ))}
                 </div>
@@ -282,12 +198,12 @@ export default function RoomDetail() {
               <div className="bg-neutral-1 border border-neutral-1 rounded-lg p-6 space-y-5">
                 {/* Total Price */}
                 <div>
-                  <p className="text-foreground text-xs uppercase tracking-widest mb-1">
+                  <p className="text-neutral-11 text-xs uppercase tracking-widest mb-1">
                     Total Price
                   </p>
-                  <p className="text-primary text-2xl md:text-3xl font-bold">
+                  <p className="text-neutral-11 text-2xl md:text-3xl font-bold">
                     {room.price}
-                    <span className="text-primary text-sm font-normal ml-1">
+                    <span className="text-neutral-11 text-sm font-normal ml-1">
                       /night
                     </span>
                   </p>
@@ -295,7 +211,7 @@ export default function RoomDetail() {
 
                 {/* Book Now */}
                 <Button
-                  className="w-full bg-primary hover:bg-primary text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
+                  className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
                   asChild
                 >
                   <Link href="/contact">Book Now</Link>
@@ -304,7 +220,7 @@ export default function RoomDetail() {
                 {/* Contact Us */}
                 <Button
                   variant="outline"
-                  className="w-full border-primary/40 text-primary hover:bg-primary/10 hover:text-primary py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
+                  className="w-full border-[#D4680A]/40 text-[#D4680A] hover:bg-[#D4680A]/10 hover:text-[#D4680A] py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
                   asChild
                 >
                   <Link href="/contact">Contact Us</Link>

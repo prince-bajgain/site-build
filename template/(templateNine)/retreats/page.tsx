@@ -6,76 +6,20 @@ import { useRouter } from "next/navigation";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 
-const categories = ["All", "Standard Room", "Deluxe Room", "Suites"];
 
-const rooms = [
-    {
-        id: 1,
-        name: "Standard Room",
-        slug: "standard-room-101",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-        amenities: [
-           {name:"Wifi"},
-        ],
-    },
-    {
-        id: 2,
-        name: "Standard Room",
-        slug: "standard-room-102",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
-        amenities: [
-           {name:"Wifi"},
-        ],
-    },
-    {
-        id: 3,
-        name: "Standard Room",
-        slug: "standard-room-103",
-        price: "FROM $1500/NIGHT",
-        category: "Standard Room",
-        image:
-            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80",
-        amenities: [
-           {name:"Wifi"},
-        ],
-    },
-    {
-        id: 4,
-        name: "Deluxe Room",
-        slug: "deluxe-room-201",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
-        amenities: [{ name: "Wifi" }, { name: "Hair dryer" }, { name: "Mini Bar" }, { name: "City View" }, { name: "Bathtub" }],
-    },
-    {
-        id: 5,
-        name: "Deluxe Room",
-        slug: "deluxe-room-202",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-        amenities: [{ name: "Wifi" }, { name: "Hair dryer" }, { name: "Mini Bar" }, { name: "City View" }, { name: "Bathtub" }],
-    },
-    {
-        id: 6,
-        name: "Deluxe Room",
-        slug: "deluxe-room-203",
-        price: "FROM $1500/NIGHT",
-        category: "Deluxe Room",
-        image:
-            "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80",
-        amenities: [{ name: "Wifi" }, { name: "Hair dryer" }, { name: "Mini Bar" }, { name: "City View" }, { name: "Bathtub" }],
-    },
-];
+export type Amenity = {
+  name: string;
+};
+
+export type Room = {
+  id: number;
+  name: string;
+  slug: string;
+  price: string;
+  category: string;
+  image: string;
+  amenities: Amenity[];
+};
 
 const getImageUrl = (path?: string | null) => {
   if (!path) return "/placeholder.jpg";
@@ -90,7 +34,7 @@ const getImageUrl = (path?: string | null) => {
   return `${BACKEND_URL}/media/${path}`;
 };
 
-function RoomCard({ room }: { room: (typeof rooms)[number] }) {
+function RoomCard({ room }: { room: Room }) {
     const router = useRouter();
     return (
         <div className="flex flex-col group border border-gray-100 shadow-xl  cursor-pointer"

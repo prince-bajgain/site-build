@@ -2,7 +2,7 @@
 
 import { Switch } from "@/components/ui/switch"
 
-export type RoomServiceCategory = "breakfast" | "lunch" | "dinner" | "desserts" | "beverages"
+export type RoomServiceCategory = string | number;
 
 type RoomServiceTab = {
   id: RoomServiceCategory

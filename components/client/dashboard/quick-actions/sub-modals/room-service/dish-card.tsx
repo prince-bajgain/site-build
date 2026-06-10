@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import type { RoomServiceCategory } from "./service-tabbar"
 
 export type RoomServiceDish = {
-  id: string
+  id: string | number
   name: string
   price: number
   category: RoomServiceCategory
@@ -17,9 +17,9 @@ export type RoomServiceDish = {
 type RoomServiceDishCardProps = {
   dish: RoomServiceDish
   quantity: number
-  onAdd: (dishId: string) => void
-  onDecrease: (dishId: string) => void
-  onIncrease: (dishId: string) => void
+  onAdd: (dishId: string | number) => void
+  onDecrease: (dishId: string | number) => void
+  onIncrease: (dishId: string | number) => void
 }
 
 export function RoomServiceDishCard({

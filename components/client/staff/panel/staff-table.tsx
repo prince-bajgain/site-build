@@ -11,18 +11,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { Staffs } from "@/lib/client/staff.data";
+import type { ApiStaff } from "@/types/client/staff/staff.types";
 
 type StaffTableProps = {
-  values: Staffs[];
-  onToggleVisibility: (id: string) => void;
-  onViewDetails?: (id: string) => void;
-  onEditDetails?: (id: string) => void;
-  onMoveToTrash?: (id: string) => void;
+  values: ApiStaff[];
+  onToggleVisibility?: (id: number) => void;
+  onViewDetails?: (id: number) => void;
+  onEditDetails?: (id: number) => void;
+  onMoveToTrash?: (id: number) => void;
 };
 export default function StaffTable({
     values,
-    onToggleVisibility,
     onMoveToTrash,
 }: StaffTableProps) {
     return (
@@ -39,9 +38,6 @@ export default function StaffTable({
                         Role
                     </TableHead>
                     <TableHead className="h-12 px-6 text-left text-sm font-medium text-muted-foreground">
-                        Permissions
-                    </TableHead>
-                    <TableHead className="h-12 px-6 text-left text-sm font-medium text-muted-foreground">
                         Actions
                     </TableHead>
                 </TableRow>
@@ -51,22 +47,15 @@ export default function StaffTable({
                 {values.map((member) => (
                     <TableRow key={member.id} className="hover:bg-neutral-2/50 border-b border-neutral-4 last:border-0">
                         <TableCell className="px-6 py-4 text-sm font-medium text-neutral-9">
-                            {member.Name}
+                            {member.user.full_name}
                         </TableCell>
                         <TableCell className="px-6 py-4 text-sm text-neutral-7">
-                            {member.email}
+                            {member.user.email}
                         </TableCell>
                         <TableCell className="px-6 py-4">
-                            <Badge className="bg-primary-1 text-primary-6 hover:bg-primary-1 border-none px-3 py-1 rounded-md text-xs font-medium">
-                                Badge
+                            <Badge className="bg-primary-1 text-primary-6 hover:bg-primary-1 border-none px-3 py-1 rounded-md text-xs font-medium uppercase">
+                                {member.role}
                             </Badge>
-                        </TableCell>
-                        <TableCell className="px-6 py-4">
-                            <Switch
-                                checked={member.permissions}
-                                onCheckedChange={() => onToggleVisibility(member.id)}
-                                className="data-[state=checked]:bg-primary-6"
-                            />
                         </TableCell>
                         <TableCell className="px-6 py-4">
                             <button

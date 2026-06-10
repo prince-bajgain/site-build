@@ -39,6 +39,7 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
   const refreshToken = payload?.refresh_token ?? payload?.refresh;
   const rawUser = payload?.user_data ?? payload?.user;
   const backendDomain = payload?.domain?.domain ?? payload?.domain ?? null;
+  const client = payload?.client ?? null;
 
   if (!accessToken || !rawUser) {
     throw new Error(
@@ -46,10 +47,39 @@ export const normalizeAuthResponse = (raw: any): NormalizedAuthResponse => {
     );
   }
 
+  const parsedUser = toUser(rawUser);
+  
+  if (client) {
+    parsedUser.organization = {
+      id: Number(client.id ?? 0),
+      name: client.name,
+      schema_name: client.schema_name,
+      expire_date: client.expire_date,
+      frontend_domain: client.frontend_domain,
+      amount: client.amount,
+      planning: client.planning,
+      is_active: Boolean(client.is_active),
+      has_complete_info: Boolean(client.has_complete_info),
+      logo: client.logo ?? null,
+      template: client.template
+        ? {
+            id: Number(client.template.id ?? 0),
+            name: String(client.template.name ?? ""),
+            unique_identifier: String(client.template.unique_identifier ?? ""),
+            slug: String(client.template.slug ?? ""),
+            version: String(client.template.version ?? ""),
+            demo_url: String(client.template.demo_url ?? ""),
+            image: client.template.image ?? null,
+            is_active: Boolean(client.template.is_active),
+          }
+        : null,
+    };
+  }
+
   return {
     access_token: String(accessToken),
     refresh_token: String(refreshToken ?? ""),
-    user_data: toUser(rawUser),
+    user_data: parsedUser,
     backend_domain: backendDomain ? String(backendDomain) : null,
     message: String(raw?.message ?? "Success"),
     status: String(raw?.status ?? "success"),

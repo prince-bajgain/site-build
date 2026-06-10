@@ -87,3 +87,17 @@ export const deleteRestaurantMenuItem = async (id: number): Promise<void> => {
   );
 };
 
+export type RestaurantDashboardStats = {
+  total_categories: number;
+  total_items: number;
+  veg_items: number;
+  non_veg_items: number;
+};
+
+export const getRestaurantDashboardStats = async (): Promise<RestaurantDashboardStats> => {
+  const response = await apiClient.get(
+    API_ENDPOINTS.WEBSITE_BUILDER.RESTAURANT_DASHBOARD_DATA
+  );
+  return response.data.data;
+};
+

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import { ImagePlus, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ImagePlus, Pencil, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { createRoom, deleteRoom, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
+import { createRoom, deleteRoom, getRoomDashboardData, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
 import { getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api";
 import {
   getRoomFacilityCategories,
@@ -23,7 +23,10 @@ import {
   type RoomFacilityItemApiItem,
 } from "@/services/client/website-builder/rooms/room-facility-item.api";
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api";
+import { getRestaurantMenuItems, type RestaurantMenuItem } from "@/services/client/website-builder/restro-menu.api";
+import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card";
 import { AddNewRoomModal } from "@/components/client/rooms/contents/modals/add-new-room";
+import { RoomsStatCards } from "@/components/client/rooms/cards/rooms-stat-cards";
 import type { RoomApiItem } from "@/types/client/website-builder/room-payload.types";
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
@@ -44,12 +47,16 @@ type RoomFormValues = {
   price: string;
   capacity: string;
   facilityIds: string[];
+  menuItemIds: string[];
   mainImage: File | null;
 };
 
 type RoomViewModel = RoomApiItem & {
+  roomTypeId: number;
   roomTypeName: string;
+  floorId: number;
   floorName: string;
+  facilityItemIds: string[];
   facilityNames: string[];
   imageUrl: string | null;
 };
@@ -108,6 +115,8 @@ function RoomFormDialog({
   const [price, setPrice] = useState("");
   const [capacity, setCapacity] = useState("");
   const [facilityIds, setFacilityIds] = useState<string[]>([]);
+  const [menuItemIds, setMenuItemIds] = useState<string[]>([]);
+  const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([]);
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -122,6 +131,7 @@ function RoomFormDialog({
       setPrice("");
       setCapacity("");
       setFacilityIds([]);
+      setMenuItemIds([]);
       setMainImage(null);
       setPreviewUrl(null);
       if (fileInputRef.current) {
@@ -133,13 +143,28 @@ function RoomFormDialog({
 
     setName(room?.name ?? "");
     setRoomNumber(room?.room_number ?? "");
-    setRoomTypeId(displayValue(room?.room_type));
-    setFloorId(displayValue(room?.floor));
+    setRoomTypeId(displayValue(room?.roomTypeId));
+    setFloorId(displayValue(room?.floorId));
     setPrice(String(room?.price ?? ""));
     setCapacity(String(room?.capacity ?? ""));
-    setFacilityIds((room?.facilities ?? []).map(String));
+    setFacilityIds(room?.facilityItemIds ?? []);
+    
+    const initialMenuItems = (room as any)?.menu_items ?? [];
+    const mappedMenuItems = initialMenuItems.map((item: any) => {
+      if (typeof item === 'object' && item !== null) {
+        return String(item.id);
+      }
+      return String(item);
+    });
+    setMenuItemIds(mappedMenuItems);
+    
     setMainImage(null);
     setPreviewUrl(getImageUrl(room?.main_image));
+
+    // Fetch menu items when opening
+    getRestaurantMenuItems()
+      .then((items) => setMenuItems(items))
+      .catch(() => setMenuItems([]));
   }, [open, room]);
 
   const groupedFacilities = useMemo(() => {
@@ -154,6 +179,14 @@ function RoomFormDialog({
       previous.includes(facilityId)
         ? previous.filter((item) => item !== facilityId)
         : [...previous, facilityId],
+    );
+  };
+
+  const toggleMenuItem = (menuItemId: string) => {
+    setMenuItemIds((previous) =>
+      previous.includes(menuItemId)
+        ? previous.filter((item) => item !== menuItemId)
+        : [...previous, menuItemId],
     );
   };
 
@@ -180,6 +213,7 @@ function RoomFormDialog({
       price,
       capacity,
       facilityIds,
+      menuItemIds,
       mainImage,
     });
 
@@ -188,7 +222,7 @@ function RoomFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
+      <DialogContent onOpenAutoFocus={(e) => e.preventDefault()} className="max-h-[90vh] w-[95vw] max-w-[calc(100%-2rem)] sm:max-w-5xl gap-0 overflow-y-auto rounded-none p-0 [&>button:last-child]:hidden">
         <DialogHeader className="border-b border-border px-6 py-4">
           <DialogTitle className="text-2xl font-semibold text-foreground">
             {isEditMode ? "Edit Room" : "Add New Room"}
@@ -246,36 +280,54 @@ function RoomFormDialog({
             </div>
           </div>
 
-          <div className="space-y-3">
-            <Label>Room Image</Label>
-            <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={handleFileChange} />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="flex min-h-36 w-full flex-col items-center justify-center gap-2 rounded-none border border-dashed border-border bg-muted/20 px-4 text-center transition-colors hover:bg-muted/30"
-            >
+          <div className="space-y-2">
+            <div>
+              <Label className="text-sm font-medium text-foreground block mb-2">
+                Room Image
+              </Label>
+
+              <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/jpg" className="hidden" onChange={handleFileChange} />
+
               {previewUrl ? (
-                <img src={previewUrl} alt="Room preview" className="h-28 w-full max-w-72 rounded-sm object-cover" />
+                <div className="relative overflow-hidden rounded-md border border-border">
+                  <img
+                    src={previewUrl}
+                    alt="Room preview"
+                    className="h-44 w-full object-cover"
+                  />
+                  {previewUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMainImage(null);
+                        setPreviewUrl(null);
+                        if (fileInputRef.current) {
+                          fileInputRef.current.value = "";
+                        }
+                      }}
+                      className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
+                      aria-label="Remove image"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
               ) : (
-                <>
-                  <ImagePlus className="size-6 text-muted-foreground" />
-                  <span className="text-sm text-foreground">Click to upload room image</span>
-                  <span className="text-xs text-muted-foreground">PNG, JPEG (Max 5 MB)</span>
-                </>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+                  <p className="text-center text-base text-foreground">
+                    Click or drag and drop to upload a file
+                  </p>
+                  <p className="mt-1 text-center text-xs text-muted-foreground">
+                    PNG, JPEG (Max 5 MB)
+                  </p>
+                </button>
               )}
-            </button>
-            {previewUrl && (
-              <button
-                type="button"
-                className="text-sm text-muted-foreground underline-offset-4 hover:underline"
-                onClick={() => {
-                  setMainImage(null);
-                  setPreviewUrl(null);
-                }}
-              >
-                Remove image
-              </button>
-            )}
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -290,16 +342,15 @@ function RoomFormDialog({
                   <h4 className="text-sm font-medium text-foreground">{category.name}</h4>
                   <div className="flex flex-wrap gap-2">
                     {items.map((facility) => {
-                      const checked = facilityIds.includes(String(facility.id));
+                      const isSelected = facilityIds.includes(String(facility.id));
 
                       return (
-                        <label
+                        <FacilityCard
                           key={facility.id}
-                          className="flex cursor-pointer items-center gap-2 rounded-sm border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted/30"
-                        >
-                          <Checkbox checked={checked} onCheckedChange={() => toggleFacility(String(facility.id))} />
-                          <span>{facility.name}</span>
-                        </label>
+                          label={facility.name}
+                          selected={isSelected}
+                          onClick={() => toggleFacility(String(facility.id))}
+                        />
                       );
                     })}
                     {items.length === 0 && <p className="text-sm text-muted-foreground">No facilities in this category</p>}
@@ -309,6 +360,30 @@ function RoomFormDialog({
               {groupedFacilities.length === 0 && <p className="text-sm text-muted-foreground">No facilities available</p>}
             </div>
           </div>
+
+          {menuItems.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <Label>Room Menu Items</Label>
+                <p className="text-xs text-muted-foreground">{menuItemIds.length} selected</p>
+              </div>
+              <Separator />
+              <div className="flex flex-wrap gap-2">
+                {menuItems.map((menuItem) => {
+                  const isSelected = menuItemIds.includes(String(menuItem.id));
+
+                  return (
+                    <FacilityCard
+                      key={menuItem.id}
+                      label={menuItem.name}
+                      selected={isSelected}
+                      onClick={() => toggleMenuItem(String(menuItem.id))}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="flex items-center justify-end gap-2 border-t border-border pt-4">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -330,6 +405,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
   const [floors, setFloors] = useState<RoomFloorApiItem[]>(() => cachedFloors ?? []);
   const [facilityCategories, setFacilityCategories] = useState<RoomFacilityCategory[]>(() => cachedFacilityCategories ?? []);
   const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? []);
+  const [dashboardData, setDashboardData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(
     () => cachedRooms === null || cachedRoomTypes === null || cachedFloors === null || cachedFacilityCategories === null || cachedFacilityItems === null,
   );
@@ -340,19 +416,21 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<RoomMode>("add");
   const [editingRoom, setEditingRoom] = useState<RoomViewModel | null>(null);
+  const [roomToDelete, setRoomToDelete] = useState<RoomViewModel | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const lastHandledSignalRef = useRef<number | undefined>(openAddSignal);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (forceRefresh = false) => {
     setIsLoading(true);
 
     try {
-      const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems] = await Promise.all([
-        cachedRooms ? Promise.resolve(cachedRooms) : getRooms(),
-        cachedRoomTypes ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
-        cachedFloors ? Promise.resolve(cachedFloors) : getRoomFloors(),
-        cachedFacilityCategories ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
-        cachedFacilityItems ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
+      const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedDashboardData] = await Promise.all([
+        cachedRooms && !forceRefresh ? Promise.resolve(cachedRooms) : getRooms(),
+        cachedRoomTypes && !forceRefresh ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
+        cachedFloors && !forceRefresh ? Promise.resolve(cachedFloors) : getRoomFloors(),
+        cachedFacilityCategories && !forceRefresh ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
+        cachedFacilityItems && !forceRefresh ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
+        getRoomDashboardData().catch(() => null),
       ]);
 
       cachedRooms = fetchedRooms;
@@ -366,6 +444,9 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       setFloors(fetchedFloors);
       setFacilityCategories(fetchedFacilityCategories);
       setFacilityItems(fetchedFacilityItems);
+      if (fetchedDashboardData?.data) {
+        setDashboardData(fetchedDashboardData.data);
+      }
     } catch (error) {
       console.error("Failed to load rooms data:", error);
       toast.error("Failed to load rooms");
@@ -386,6 +467,17 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     lastHandledSignalRef.current = openAddSignal;
   }, [openAddSignal]);
 
+  useEffect(() => {
+    const handleRoomsChanged = () => {
+      void loadData(true);
+    };
+
+    window.addEventListener("rooms-changed", handleRoomsChanged);
+    return () => {
+      window.removeEventListener("rooms-changed", handleRoomsChanged);
+    };
+  }, [loadData]);
+
   const roomTypeMap = useMemo(() => new Map(roomTypes.map((roomType) => [roomType.id, roomType])), [roomTypes]);
   const floorMap = useMemo(() => new Map(floors.map((floor) => [floor.id, floor])), [floors]);
   const facilityMap = useMemo(() => new Map(facilityItems.map((facility) => [facility.id, facility])), [facilityItems]);
@@ -400,6 +492,13 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       const floor = floorMap.get(floorId) ?? null;
       const floorName = typeof room.floor === "object" && room.floor !== null ? (room.floor as any).name : floor?.name ?? `Floor ${room.floor}`;
 
+      const facilityItemIds = (room.facilities ?? []).map((facility) => {
+        if (typeof facility === "object" && facility !== null) {
+          return String((facility as any).id);
+        }
+        return String(facility);
+      });
+
       const facilityNames = (room.facilities ?? [])
         .map((facility) => {
           if (typeof facility === "object" && facility !== null) {
@@ -411,8 +510,11 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
       return {
         ...room,
+        roomTypeId,
         roomTypeName,
+        floorId,
         floorName,
+        facilityItemIds,
         facilityNames,
         imageUrl: getImageUrl(room.main_image),
       };
@@ -427,8 +529,8 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
         query === "" ||
         room.name.toLowerCase().includes(query)
 
-      const floorMatch = floorFilter === "all" || String(room.floor) === floorFilter;
-      const roomTypeMatch = roomTypeFilter === "all" || String(room.room_type) === roomTypeFilter;
+      const floorMatch = floorFilter === "all" || String(room.floorId) === floorFilter;
+      const roomTypeMatch = roomTypeFilter === "all" || String(room.roomTypeId) === roomTypeFilter;
 
       return searchMatch && floorMatch && roomTypeMatch;
     });
@@ -436,7 +538,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
   const groupedRooms = useMemo(() => {
     const grouped = filteredRooms.reduce<Record<string, RoomViewModel[]>>((accumulator, room) => {
-      const key = String(room.floor);
+      const key = String(room.floorId);
       if (!accumulator[key]) {
         accumulator[key] = [];
       }
@@ -477,17 +579,20 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
     setModalOpen(true);
   };
 
-  const handleDeleteRoom = async (room: RoomViewModel) => {
-    if (!window.confirm(`Delete ${room.name}?`)) {
-      return;
-    }
+  const handleDeleteRoom = (room: RoomViewModel) => {
+    setRoomToDelete(room);
+  };
 
+  const confirmDeleteRoom = async () => {
+    if (!roomToDelete) return;
+    
     setIsSaving(true);
 
     try {
-      await deleteRoom(room.id);
-      await loadData();
+      await deleteRoom(roomToDelete.slug);
+      void loadData(true);
       toast.success("Room deleted successfully");
+      setRoomToDelete(null);
     } catch (error) {
       console.error("Failed to delete room:", error);
       toast.error("Failed to delete room");
@@ -501,7 +606,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
     try {
       if (modalMode === "edit" && editingRoom) {
-        await updateRoom(editingRoom.id, {
+        await updateRoom(editingRoom.slug, {
           name: values.name,
           room_number: values.roomNumber,
           room_type: values.roomTypeId,
@@ -510,6 +615,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           capacity: values.capacity,
           main_image: values.mainImage,
           facilities: values.facilityIds,
+          menu_items: values.menuItemIds,
         });
         toast.success("Room updated successfully");
       } else {
@@ -522,11 +628,12 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           capacity: values.capacity,
           main_image: values.mainImage,
           facilities: values.facilityIds,
+          menu_items: values.menuItemIds,
         });
         toast.success("Room created successfully");
       }
 
-      await loadData();
+      void loadData(true);
     } catch (error) {
       console.error("Failed to save room:", error);
       toast.error("Failed to save room");
@@ -547,7 +654,6 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           <div className="flex flex-col gap-4 border-b border-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-2xl font-semibold text-foreground">Rooms</h2>
-              <p className="text-sm text-muted-foreground">Manage rooms, room types, floors, and facilities from one place.</p>
             </div>
 
             {showAddButton ? (
@@ -558,14 +664,27 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
             ) : null}
           </div>
 
-          <div className="grid gap-3 px-5 sm:grid-cols-2 xl:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="rounded-none border border-border bg-background p-4">
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-                <p className="mt-2 text-3xl font-semibold text-foreground">{stat.value}</p>
-              </div>
-            ))}
-          </div>
+          {dashboardData ? (
+            <div className="px-5">
+              <RoomsStatCards
+                stats={{
+                  totalRooms: dashboardData.total_rooms ?? 0,
+                  occupiedRooms: dashboardData.booked_rooms ?? 0,
+                  availableRooms: dashboardData.available_rooms ?? 0,
+                  mostBookedRoom: dashboardData.most_booked_room?.name ?? "Not Yet",
+                }}
+              />
+            </div>
+          ) : (
+            <div className="grid gap-3 px-5 sm:grid-cols-2 xl:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-none border border-border bg-background p-4">
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="mt-2 text-3xl font-semibold text-foreground">{stat.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </>
       ) : null}
 
@@ -691,6 +810,25 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
       />
 
       <AddNewRoomModal open={isAddModalOpen} onOpenChange={setIsAddModalOpen} />
+
+      <Dialog open={!!roomToDelete} onOpenChange={(open) => !open && setRoomToDelete(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete Room</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete <strong>{roomToDelete?.name}</strong>? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4 flex justify-end gap-3">
+            <Button variant="outline" onClick={() => setRoomToDelete(null)} disabled={isSaving}>
+              Cancel
+            </Button>
+            <Button className="bg-red-600 text-white hover:bg-red-700" onClick={() => void confirmDeleteRoom()} disabled={isSaving}>
+              {isSaving ? "Deleting..." : "Delete"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

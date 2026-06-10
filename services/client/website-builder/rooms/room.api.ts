@@ -35,6 +35,11 @@ export const getRooms = async () => {
   return normalizeRoomsResponse(response.data);
 };
 
+export const getRoomDashboardData = async () => {
+  const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_DASHBOARD_DATA);
+  return response.data;
+};
+
 export const getRoomsbyParams = async (isBooked?: boolean) => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, {
     params: {
@@ -63,6 +68,12 @@ export const createRoom = async (payload: CreateRoomPayload) => {
   payload.facilities.forEach((facility) => {
     formData.append("facilities[]", String(facility));
   });
+
+  if (payload.menu_items) {
+    payload.menu_items.forEach((item) => {
+      formData.append("menu_items[]", String(item));
+    });
+  }
   const response = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
@@ -107,6 +118,12 @@ export const updateRoom = async (
     if (payload.facilities !== undefined) {
       payload.facilities.forEach((facility) => {
         formData.append("facilities[]", String(facility));
+      });
+  }
+
+  if (payload.menu_items !== undefined) {
+      payload.menu_items.forEach((item) => {
+        formData.append("menu_items[]", String(item));
       });
   }
 

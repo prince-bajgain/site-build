@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import Pagination from "@/components/common/pagination";
 
@@ -19,8 +20,9 @@ interface RoomCardProps {
   facilityItems?: RoomFacilityItem[];
 }
 
-function RoomCard({ room, facilityItems = []}: RoomCardProps) {
+function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+  const router = useRouter();
 
   {/* Room Facilities Data*/ }
   // const roomFacilities = room.facilities
@@ -30,7 +32,8 @@ function RoomCard({ room, facilityItems = []}: RoomCardProps) {
   //   .slice(0, 6);
 
   return (
-    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group">
+    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group"
+      onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
         <Image
@@ -114,11 +117,11 @@ export default function RoomsSuites() {
 
   useEffect(() => {
     console.log("Backend URL:", BACKEND_URL);
-  },[BACKEND_URL])
+  }, [BACKEND_URL])
 
-  useEffect(()=> {
+  useEffect(() => {
     console.log("Rooms Data:", rooms);
-  },[rooms])
+  }, [rooms])
   useEffect(() => {
     if (roomTypesData?.length) {
       const roomCategories = roomTypesData.map(
@@ -177,7 +180,7 @@ export default function RoomsSuites() {
 
   useEffect(() => {
     console.log("Mapped Rooms:", paginatedRooms);
-  },[paginatedRooms])
+  }, [paginatedRooms])
 
   if (isLoading || RoomTypesLoading) {
     return (

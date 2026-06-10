@@ -7,7 +7,9 @@ import {
   createRestaurantMenuItem,
   updateRestaurantMenuItem,
   deleteRestaurantMenuItem,
+  getRestaurantDashboardStats,
   type RestaurantMenuItem,
+  type RestaurantDashboardStats,
 } from "@/services/client/website-builder/restro-menu.api";
 import { getRestaurantCategories } from "@/services/client/website-builder/restro-category.api";
 import type { RestaurantCategory } from "@/services/client/website-builder/restro-category.api";
@@ -25,6 +27,7 @@ const notifyMenuChanged = () => {
 export const useRestaurantMenuItems = (enabled: boolean = true) => {
   const [items, setItems] = useState<RestaurantMenuItem[]>([]);
   const [categories, setCategories] = useState<RestaurantCategory[]>([]);
+  const [stats, setStats] = useState<RestaurantDashboardStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -58,6 +61,14 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
       }
       cachedMenuItems = fetchedItems;
       setItems(fetchedItems);
+
+      // Load stats
+      try {
+        const dashboardStats = await getRestaurantDashboardStats();
+        setStats(dashboardStats);
+      } catch (err) {
+        console.error("Failed to load restaurant dashboard stats:", err);
+      }
     } catch (error) {
       cachedMenuItemsPromise = null;
       console.error("Failed to load restaurant menu items:", error);
@@ -182,6 +193,7 @@ export const useRestaurantMenuItems = (enabled: boolean = true) => {
   return {
     items,
     categories,
+    stats,
     isLoading,
     isSaving,
     addMenuItem,
