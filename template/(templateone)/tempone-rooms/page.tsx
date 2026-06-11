@@ -99,10 +99,12 @@ const RoomsAndSuites = () => {
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
+                                className={`px-5 py-2 cursor-pointer border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
                                     ? "bg-primary text-background"
                                     : "hover:text-background text-foreground hover:bg-foreground/90"
-                                    }`}
+                                    }`
+                                }
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 {cat}
                             </button>
@@ -163,7 +165,7 @@ const RoomsAndSuites = () => {
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                                 Room {room.room_number}
                                             </h5>
-                                            <p className="text-[16px] font-medium mt-1"
+                                            <p className="text-[17px] font-medium mt-1"
                                              style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                                 {room.capacity} Guest · {room.name}
                                             </p>
