@@ -8,23 +8,20 @@ import { useRouter, useParams } from "next/navigation";
 import type { z } from "zod";
 import { RoomDetailSchema } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
-// const roomImages = [
-//   "https://images.unsplash.com/photo-1596178060810-72f53ce9a65c?w=1200&q=80",
-//   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
-//   "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1200&q=80",
-//   "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&q=80",
-// ];
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
 
-// const facilities = [
-//   { icon: <Waves className="w-4 h-4" />, label: "Infinity Pool" },
-//   { icon: <Wind className="w-4 h-4" />, label: "Central Cooling" },
-//   { icon: <Shield className="w-4 h-4" />, label: "24/7 Security" },
-//   { icon: <Dumbbell className="w-4 h-4" />, label: "Private Gym" },
-//   { icon: <Car className="w-4 h-4" />, label: "Underground Parking" },
-//   { icon: <ParkingCircle className="w-4 h-4" />, label: "Underground Parking" },
-//   { icon: <Wine className="w-4 h-4" />, label: "Wine Cellar" },
-// ];
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -79,8 +76,12 @@ if (!room) {
   );
 }
 
-  const prev = () => setCurrent((i) => (i === 0 ? room.room_image.length - 1 : i - 1));
-  const next = () => setCurrent((i) => (i === room.room_image.length - 1 ? 0 : i + 1));
+  const images = room.room_image && room.room_image.length > 0 
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img)) 
+    : [getImageUrl(room.main_image)];
+
+  const prev = () => setCurrent((i) => (i === 0 ? images.length - 1 : i - 1));
+  const next = () => setCurrent((i) => (i === images.length - 1 ? 0 : i + 1));
 
   return (
     <main className="bg-[#F5F3F2] min-h-screen px-6 lg:px-8 py-10">
@@ -88,7 +89,7 @@ if (!room) {
 
         {/* ─── Image Slider ─── */}
         <div className="relative w-full overflow-hidden mb-6" style={{ height: "500px" }}>
-          {room.room_image.map((src, idx) => (
+          {images.map((src, idx) => (
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-700 ${idx === current ? "opacity-100 z-10" : "opacity-0 z-0"}`}
@@ -123,15 +124,15 @@ if (!room) {
           </div>
 
           {/* Dot indicators */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 mt-14">
-            {room.room_image.map((_, i) => (
+          {/* <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 mt-14">
+            {images.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`rounded-full transition-all duration-300 cursor-pointer ${i === current ? "w-5 h-1.5 bg-[#3D3028]" : "w-1.5 h-1.5 bg-white/60"}`}
               />
             ))}
-          </div>
+          </div> */}
         </div>
 
         {/* ─── Content Row ─── */}

@@ -145,6 +145,7 @@ export default function RoomsSuites() {
         name: room.name || `Room ${room.room_number}`,
         price: Number(room.price),
         guests: room.capacity || 0,
+        slug: room.slug,
 
         // room_type is OBJECT → use name safely
         type: room.room_type?.name || "Standard",

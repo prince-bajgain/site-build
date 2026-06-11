@@ -18,7 +18,20 @@ import {
 import { RoomDetailSchema } from "@/schema/public/room";
 import type { z } from "zod"
 import { getRoomBySlug } from "@/services/public/room.api";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -91,16 +104,18 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
     );
   }
 
-  const images = room.room_image;
-
-  const goToPrev = () =>
+  const images = room.room_image && room.room_image.length > 0
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
+    : [getImageUrl(room.main_image)];
+  
+    const goToPrev = () =>
     setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   const goToNext = () =>
     setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
-    <main className="min-h-screen bg-[#FBF0E7]">
-      <section className="relative w-full h-85 md:h-95 lg:h-92.5 overflow-hidden">
+    <main className="min-h-screen bg-[#FBF0E7] py-8 px-8">
+      <section className="relative w-full h-[85%] md:h-95 lg:h-120  ">
         <Image
           src={images[current] || "/placeholder.jpg"}
           alt={room.name}
@@ -111,31 +126,8 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
         />
       </section>
 
-      <section className="bg-[#FBF0E7] lg:px-16  mx-auto">
+      <section className="bg-[#FBF0E7] lg:px-16 mt-4 mx-auto">
         <div className="w-full">
-          <div className="flex items-center gap-3 py-6">
-            {/* Thumbnails */}
-            <div className="flex gap-3 overflow-x-auto justify-between flex-1">
-              {images.map((img, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  className={`relative shrink-0 w-35 md:w-45 lg:w-87.5 aspect-4/3 rounded-md overflow-hidden cursor-pointer transition-all duration-300 ${current === i
-                      ? "opacity-100"
-                      : "opacity-60 hover:opacity-90"
-                  }`}
-                >
-                  <Image
-                    src={img}
-                    alt={`${room.name} view ${i + 1}`}
-                    fill
-                    className="object-cover"
-                    sizes="200px"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
 
           {/* Navigation Arrows */}
           <div className="flex items-center justify-center gap-4 pb-8">

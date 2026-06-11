@@ -8,6 +8,20 @@ import { useRouter, useParams } from "next/navigation";
 import type { z } from "zod";
 import type { Room, RoomDetailSchema, RoomFacilityItem } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -67,6 +81,8 @@ export default function RoomDetailPage({
         );
     }
 
+    const mainImage = room.main_image ? getImageUrl(room.main_image) : (room.room_image?.[0]?.image ? getImageUrl(room.room_image[0].image) : "/placeholder.jpg");
+
     return (
         <div className="min-h-screen bg-neutral-1 mx-auto max-w-7xl py-10 lg:pt-24">
             <div className="flex flex-col lg:flex-row">
@@ -76,7 +92,7 @@ export default function RoomDetailPage({
                     <div className="absolute inset-0 bg-black/30"></div>
 
                     <Image
-                        src={room.main_image || ""}
+                        src={mainImage}
                         alt={room.name}
                         fill
                         priority
