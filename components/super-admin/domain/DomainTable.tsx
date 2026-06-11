@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -16,24 +16,16 @@ import { Database } from "lucide-react";
 import Pagination from "@/components/common/pagination";
 
 export function DomainTable() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const { data: clients = [] } = useGetClient();
+  const [page, setPage] = useState(1);
+  const { data: clientResponse } = useGetClient(page);
+
+  const allClients = clientResponse?.data || [];
+  const totalPages = clientResponse?.totalPages || 0;
 
   // Filter clients with valid frontend domain
-  const filteredClients = clients.filter(
-    (client) => client.frontend_domain && client.frontend_domain.trim() !== "",
+  const filteredClients = allClients.filter(
+    (client:any) => client.frontend_domain && client.frontend_domain.trim() !== "",
   );
-
-  const itemsPerPage = 10;
-  const totalPages = Math.ceil(filteredClients.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const paginatedClients = filteredClients.slice(startIndex, endIndex);
-
-  useEffect(()=>{
-    console.log("Paginated Clients",paginatedClients);
-    
-  },[paginatedClients])
 
   return (
     <div className="bg-white border border-gray-200 rounded-sm">
@@ -41,19 +33,16 @@ export function DomainTable() {
         {/* HEADER */}
         <TableHeader>
           <TableRow className="bg-neutral-2 hover:bg-neutral-2 border-b border-gray-100 px-2">
-            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
               Client ID
             </TableHead>
-
-            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
               Client Name
             </TableHead>
-
-            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
               Frontend Domain
             </TableHead>
-
-            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8 ">
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
               Last Updated
             </TableHead>
           </TableRow>
@@ -61,13 +50,13 @@ export function DomainTable() {
 
         {/* BODY */}
         <TableBody>
-          {paginatedClients.length > 0 ? (
-            paginatedClients.map((domain, index) => (
+          {filteredClients.length > 0 ? (
+            filteredClients.map((domain:any, index:any) => (
               <TableRow
                 key={domain.id}
                 className={cn(
                   "hover:bg-neutral-2 transition-colors",
-                  index < paginatedClients.length - 1
+                  index < filteredClients.length - 1
                     ? "border-b border-gray-100"
                     : "",
                 )}
@@ -75,15 +64,12 @@ export function DomainTable() {
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.id}
                 </TableCell>
-
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.full_name}
                 </TableCell>
-
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.frontend_domain}
                 </TableCell>
-
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.purchaseDate}
                 </TableCell>
@@ -96,7 +82,6 @@ export function DomainTable() {
                   <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center mb-4">
                     <Database className="w-6 h-6 text-gray-400" />
                   </div>
-
                   <h3 className="text-sm font-semibold text-neutral-11">
                     No Domain Available
                   </h3>
@@ -110,9 +95,9 @@ export function DomainTable() {
       {/* Pagination */}
       <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
         <Pagination
-          currentPage={currentPage}
+          currentPage={page}
           totalPages={totalPages}
-          onPageChange={setCurrentPage}
+          onPageChange={setPage}
         />
       </div>
     </div>
