@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCreateBooking } from "@/hooks/public/booking";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
 
 type GuestInfoProps = {
@@ -46,8 +48,10 @@ export default function GuestInfo({
   onBack,
   onContinue,
 }: GuestInfoProps) {
+  const router = useRouter();
 
   const { mutate, isPending } = useCreateBooking();
+  const { roomData: rooms = [] } = useCommonRoomPageData();
 
   const [touched, setTouched] = useState({
     firstName: false,
@@ -83,9 +87,29 @@ export default function GuestInfo({
     };
 
     mutate(payload, {
-      onSuccess: () => {
-        toast.success("Guest info saved successfully!");
-        onContinue();
+      onSuccess: (data) => {
+        toast.success("Booking confirmed!");
+
+        const roomData = rooms.find((r: any) => String(r.id) === String(room));
+        const roomName = roomData ? `${roomData.name}` : room;
+
+        const checkInDate = new Date(checkIn);
+        const checkOutDate = new Date(checkOut);
+        const nights = Math.ceil(
+          (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
+        );
+
+        const params = new URLSearchParams({
+        guestName: `${firstName} ${lastName}`,
+        phone: phoneNumber,
+        room: roomName,
+        checkIn: checkIn,
+        checkOut: checkOut,
+        nights: `${nights} night${nights > 1 ? "s" : ""}`,
+        roomPrice: data.data.total_price ?? "",
+        specialRequests: specialRequests,
+    });
+        router.push(`/booking/BookingConformation?${params.toString()}`);
       },
       onError: () => {
         toast.error("Failed to save guest info");
