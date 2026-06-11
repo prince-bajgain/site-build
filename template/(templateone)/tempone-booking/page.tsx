@@ -5,13 +5,16 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
-import PaymentInfo from "./component/PaymentInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
 
-const steps = ["Room Details", "Guest Info", "Payment"];
+const steps = ["Room Details", "Guest Info"];
 
 export default function BookingPage() {
+
+    const { roomData: rooms = [] } = useCommonRoomPageData();
+
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1 data
@@ -20,9 +23,10 @@ export default function BookingPage() {
     const [room, setRoom] = useState("");
     const [guests, setGuests] = useState("");
 
-    // Guest Information (not used in API yet)
+    // Guest Information
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
 
@@ -42,6 +46,7 @@ export default function BookingPage() {
         if (currentStep === 1) {
             if (!firstName) return toast.error("First name is required");
             if (!lastName) return toast.error("Last name is required");
+            if (!email) return toast.error("Email is required");
             if (!phoneNumber) return toast.error("Phone number is required");
         }
 
@@ -59,7 +64,7 @@ export default function BookingPage() {
         const payload = {
             room: Number(room),
             full_name: `${firstName} ${lastName}`,
-            email: "guest@example.com",
+            email: email,
             phone: phoneNumber,
             check_in: checkIn,
             check_out: checkOut,
@@ -68,7 +73,7 @@ export default function BookingPage() {
 
         mutate(payload, {
             onSuccess: () => {
-                toast.success("Booking submitted successfully!");
+                toast.success("Booking Confirmed!!");
                 setCurrentStep(0);
                 setCheckIn("");
                 setCheckOut("");
@@ -76,6 +81,7 @@ export default function BookingPage() {
                 setGuests("");
                 setFirstName("");
                 setLastName("");
+                setEmail("");
                 setPhoneNumber("");
                 setSpecialRequests("");
             },
@@ -184,12 +190,14 @@ export default function BookingPage() {
                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>
-                                                Select Room No.
+                                                Select Room
                                             </option>
 
-                                            <option value="1">Room No. 1</option>
-                                            <option value="2">Room No. 2</option>
-                                            <option value="3">Room No. 3</option>
+                                            {rooms.map((r) => (
+                                                <option key={r.id} value={r.id}>
+                                                    Room {r.name} - {r.room_number}
+                                                </option>
+                                            ))}
                                         </select>
 
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
@@ -208,10 +216,15 @@ export default function BookingPage() {
                                             required
                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>Select Guests</option>
-                                            <option value="1">1 Guest</option>
-                                            <option value="2">2 Guests</option>
-                                            <option value="3">3 Guests</option>
+                                            <option value="" disabled>
+                                                Select Guests
+                                            </option>
+
+                                            {rooms.map((r) => (
+                                                <option key={r.id} value={r.id}>
+                                                 {r.capacity}
+                                                </option>
+                                            ))}
                                         </select>
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
@@ -221,7 +234,7 @@ export default function BookingPage() {
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest"
+                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer"
                                 >
                                     Continue
                                 </button>
@@ -234,10 +247,12 @@ export default function BookingPage() {
                         <GuestInfo
                             firstName={firstName}
                             lastName={lastName}
+                            email={email}
                             phoneNumber={phoneNumber}
                             specialRequests={specialRequests}
                             setFirstName={setFirstName}
                             setLastName={setLastName}
+                            setEmail={setEmail}
                             setPhoneNumber={setPhoneNumber}
                             setSpecialRequests={setSpecialRequests}
                             onBack={handleBack}
@@ -250,14 +265,14 @@ export default function BookingPage() {
                     )}
 
                     {/* STEP 3 */}
-                    {currentStep === 2 && (
+                    {/* {currentStep === 2 && (
                         <PaymentInfo
                             data={{}}
                             onBack={handleBack}
                             onSubmit={handleSubmit}
 
                         />
-                    )}
+                    )} */}
                 </div>
             </div>
         </div>
