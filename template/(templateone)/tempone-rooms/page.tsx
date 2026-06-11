@@ -10,17 +10,18 @@ import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter } from "next/navigation";
 
 const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
+    if (!path) return "/placeholder.jpg";
 
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
+    if (path.startsWith("/media/")) {
+        return `${BACKEND_URL}${path}`;
+    }
 
-  return `${BACKEND_URL}/media/${path}`;
+    return `${BACKEND_URL}/media/${path}`;
 };
+
 
 const RoomsAndSuites = () => {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
@@ -147,7 +148,8 @@ const RoomsAndSuites = () => {
                                             src={getImageUrl(room.image)}
                                             alt={room.name}
                                             fill
-                                            className="object-cover"
+                                            className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-90"
+                                            sizes="(max-width: 728px) 100vw, 23vw"
                                         />
 
                                         <div className="absolute bottom-3 left-3">
