@@ -120,7 +120,7 @@ export default function AboutUsPage() {
             >
               {safeAbout?.section_img ? (
                 <Image
-                  src={safeAbout.section_img}
+                  src={process.env.NEXT_PUBLIC_SERVER_URL+safeAbout.section_img}
                   alt="Hotel Interior"
                   fill
                   className="object-cover object-center"
