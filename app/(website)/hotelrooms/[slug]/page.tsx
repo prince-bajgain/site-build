@@ -28,8 +28,6 @@ export default async function RoomDetailPage({ params }: { params: Promise<{ slu
     return <TempOneRoomDetail slug={slug} />;
   }
 
-  // TODO: Add other templates here as needed
-
   return (
     <div className="py-16 md:py-24 px-6 text-center">
       <h1 className="text-3xl md:text-4xl font-semibold">Room Detail</h1>

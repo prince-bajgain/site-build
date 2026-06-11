@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   ChevronLeft,
@@ -15,148 +15,66 @@ import {
   CarFront,
   Wine,
 } from "lucide-react";
+import { RoomDetailSchema } from "@/schema/public/room";
+import type { z } from "zod"
+import { getRoomBySlug } from "@/services/public/room.api";
 
-const rooms = [
-  {
-    id: 1,
-    slug: "standard-room",
-    title: "Standard Room",
-    subtitle: "Standard Room",
-    guests: 3,
-    category: "DELUXE ROOM",
-    price: "Rs 5,000",
-    images: [
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 2,
-    slug: "room-202",
-    title: "Room 202",
-    subtitle: "Standard Room",
-    guests: 3,
-    category: "DELUXE ROOM",
-    price: "Rs 5,000",
-    images: [
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 3,
-    slug: "premium-suite",
-    title: "Premium Suite",
-    subtitle: "Premium Suite",
-    guests: 2,
-    category: "PREMIUM SUITE",
-    price: "Rs 8,500",
-    images: [
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 4,
-    slug: "luxury-room",
-    title: "Luxury Room",
-    subtitle: "Deluxe Room",
-    guests: 2,
-    category: "DELUXE ROOM",
-    price: "Rs 6,200",
-    images: [
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 5,
-    slug: "executive-suite",
-    title: "Executive Suite",
-    subtitle: "Premium Suite",
-    guests: 2,
-    category: "PREMIUM SUITE",
-    price: "Rs 12,000",
-    images: [
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-  {
-    id: 6,
-    slug: "presidential-villa",
-    title: "Presidential Villa",
-    subtitle: "Presidential Villa",
-    guests: 4,
-    category: "PRESIDENTIAL VILLA",
-    price: "Rs 18,000",
-    images: [
-      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80",
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    ],
-    facilities: [
-      { icon: Waves, label: "Infinity Pool" },
-      { icon: Wind, label: "Central Cooling" },
-      { icon: Dumbbell, label: "Private Gym" },
-      { icon: ShieldCheck, label: "24/7 Security" },
-      { icon: CarFront, label: "Underground Parking" },
-      { icon: Wine, label: "Wine Cellar" },
-    ],
-  },
-];
 
-export default function RoomDetail() {
-  const params = useParams();
-  const slug = String(params.slug);
-  const room = rooms.find((r) => r.slug === slug);
+type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
-  const [activeImage, setActiveImage] = useState(0);
+interface RoomDetailProps {
+  slug: string;
+}
+
+
+export default function RoomDetailPage({slug}: RoomDetailProps) {
+  const router = useRouter();
+
+  const [room, setRoom] = useState<RoomDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [current, setCurrent] = useState(0);
+
+    // Room Facilities Data
+    const roomFacilities = room?.facilities?.map((f) => f.name) || [];
+  
+    useEffect(() => {
+      const fetchRoom = async () => {
+        try {
+          setLoading(true);
+  
+          const res = await getRoomBySlug(slug);
+          setRoom(res.data);
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      if (slug) {
+        fetchRoom();
+      }
+    }, [slug]);
+  
+    if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+  
+  if (!room) {
+    return (
+      <div className="min-h-screen pt-20">
+        <p className="text-2xl text-neutral-500">
+          Room not found.
+        </p>
+      </div>
+    );
+  }
+
+
 
   if (!room) {
     return (
@@ -176,19 +94,20 @@ export default function RoomDetail() {
     );
   }
 
-  const images = room.images;
+  const images = room.room_image;
 
   const goToPrev = () =>
-    setActiveImage((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   const goToNext = () =>
-    setActiveImage((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
     <main className="min-h-screen bg-[#FBF0E7]">
       <section className="relative w-full h-85 md:h-95 lg:h-92.5 overflow-hidden">
         <Image
-          src={images[activeImage]}
-          alt={room.title}
+          src={images[current]}
+          alt={room.name}
+          unoptimized
           fill
           priority
           className="object-cover object-center transition-all duration-500"
@@ -203,16 +122,15 @@ export default function RoomDetail() {
               {images.map((img, i) => (
                 <button
                   key={i}
-                  onClick={() => setActiveImage(i)}
-                  className={`relative shrink-0 w-35 md:w-45 lg:w-87.5 aspect-4/3 rounded-md overflow-hidden cursor-pointer transition-all duration-300 ${
-                    activeImage === i
+                  onClick={() => setCurrent(i)}
+                  className={`relative shrink-0 w-35 md:w-45 lg:w-87.5 aspect-4/3 rounded-md overflow-hidden cursor-pointer transition-all duration-300 ${current === i
                       ? "opacity-100"
                       : "opacity-60 hover:opacity-90"
                   }`}
                 >
                   <Image
                     src={img}
-                    alt={`${room.title} view ${i + 1}`}
+                    alt={`${room.name} view ${i + 1}`}
                     fill
                     className="object-cover"
                     sizes="200px"
@@ -250,10 +168,10 @@ export default function RoomDetail() {
             <div className="flex-1">
               {/* Title */}
               <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
-                {room.title}
+                {room.room_number}
               </h1>
               <p className="text-neutral-11  text-sm mb-8">
-                {room.guests} Guest · {room.subtitle}
+                {room.capacity} Guest · {room.name}
               </p>
 
               {/* Facilities */}
@@ -262,15 +180,13 @@ export default function RoomDetail() {
                   Facilities
                 </h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
-                  {room.facilities.map(({ icon: Icon, label }) => (
+                  {room.facilities.map((f, i) => (
                     <div
-                      key={label}
+                      key={i}
                       className="flex items-center gap-3 text-neutra/-11/80"
                     >
-                      <div className="w-8 h-8 rounded-full bg-[#D4680A]/15 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-[#101828]" />
-                      </div>
-                      <span className="text-sm">{label}</span>
+                     
+                      <span className="text-sm">{f.name}</span>
                     </div>
                   ))}
                 </div>

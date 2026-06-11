@@ -33,8 +33,9 @@ interface Props {
 
   searchQuery: string
   selectedCategory: string
-  currentPage: number
-  setCurrentPage: (page: number) => void
+  page: number
+  setPage: (page: number) => void
+  totalPages: number
 }
 
 export default function SuperAdminClientsTable({
@@ -43,8 +44,9 @@ export default function SuperAdminClientsTable({
   onDelete,
   searchQuery,
   selectedCategory,
-  currentPage,
-  setCurrentPage,
+  page,
+  setPage,
+  totalPages
 }: Props) {
   const [viewClient, setViewClient] = useState<ClientListItem | null>(null)
   const [editClient, setEditClient] = useState<ClientListItem | null>(null)
@@ -52,7 +54,6 @@ export default function SuperAdminClientsTable({
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
 
-  const itemsPerPage = 10
 
   const filteredClients = clients.filter((client) => {
     const matchesSearch =
@@ -64,13 +65,6 @@ export default function SuperAdminClientsTable({
 
     return matchesSearch && matchesCategory
   })
-
-  const totalPages = Math.ceil(filteredClients.length / itemsPerPage)
-
-  const paginatedClients = filteredClients.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  )
 
   return (
     <>
@@ -90,8 +84,8 @@ export default function SuperAdminClientsTable({
           </TableHeader>
 
           <TableBody>
-            {paginatedClients.length > 0 ? (
-              paginatedClients.map((client) => (
+            {filteredClients.length > 0 ? (
+              filteredClients.map((client) => (
                 <TableRow key={client.id} className="hover:bg-gray-50">
 
                   <TableCell className="text-center">
@@ -182,9 +176,9 @@ export default function SuperAdminClientsTable({
         {/* Pagination */}
         <div className="mt-4 p-4 border-t border-gray-200 flex items-center justify-center">
           <Pagination
-            currentPage={currentPage}
+            currentPage={page}
             totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            onPageChange={setPage}
           />
         </div>
       </div>

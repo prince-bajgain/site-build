@@ -115,7 +115,7 @@ export default function RoomsGridSection() {
                 </div>
 
                 <div className="flex flex-col gap-3 p-4">
-                  <p className="text-xl font-light text-[#000000]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  <p className="text-lg font-light text-[#000000]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {room.name}
                   </p>
 

@@ -1,19 +1,23 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCreateBooking } from "@/hooks/public/booking";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 
 
 type GuestInfoProps = {
   firstName: string;
   lastName: string;
   phoneNumber: string;
+  email: string;
   specialRequests: string;
 
   setFirstName: (val: string) => void;
   setLastName: (val: string) => void;
   setPhoneNumber: (val: string) => void;
+  setEmail: (val: string) => void;
   setSpecialRequests: (val: string) => void;
 
 
@@ -29,10 +33,12 @@ type GuestInfoProps = {
 export default function GuestInfo({
   firstName,
   lastName,
+  email,
   phoneNumber,
   specialRequests,
   setFirstName,
   setLastName,
+  setEmail,
   setPhoneNumber,
   setSpecialRequests,
   room,
@@ -42,24 +48,29 @@ export default function GuestInfo({
   onBack,
   onContinue,
 }: GuestInfoProps) {
+  const router = useRouter();
 
   const { mutate, isPending } = useCreateBooking();
+  const { roomData: rooms = [] } = useCommonRoomPageData();
 
   const [touched, setTouched] = useState({
     firstName: false,
     lastName: false,
     phoneNumber: false,
+    email: false,
   });
 
   const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const handleContinueClick = () => {
     // validation
-    if (!firstName || !lastName || !phoneNumber || !isPhoneValid) {
+    if (!firstName || !lastName || !phoneNumber || !isPhoneValid || !email || !isEmailValid) {
       setTouched({
         firstName: true,
         lastName: true,
         phoneNumber: true,
+        email: true,
       });
       return;
     }
@@ -68,7 +79,7 @@ export default function GuestInfo({
     const payload = {
       room: Number(room),
       full_name: `${firstName} ${lastName}`,
-      email: "guest@example.com",
+      email: email,
       phone: phoneNumber,
       check_in: checkIn,
       check_out: checkOut,
@@ -76,9 +87,29 @@ export default function GuestInfo({
     };
 
     mutate(payload, {
-      onSuccess: () => {
-        toast.success("Guest info saved successfully!");
-        onContinue();
+      onSuccess: (data) => {
+        toast.success("Booking confirmed!");
+
+        const roomData = rooms.find((r: any) => String(r.id) === String(room));
+        const roomName = roomData ? `${roomData.name}` : room;
+
+        const checkInDate = new Date(checkIn);
+        const checkOutDate = new Date(checkOut);
+        const nights = Math.ceil(
+          (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
+        );
+
+        const params = new URLSearchParams({
+        guestName: `${firstName} ${lastName}`,
+        phone: phoneNumber,
+        room: roomName,
+        checkIn: checkIn,
+        checkOut: checkOut,
+        nights: `${nights} night${nights > 1 ? "s" : ""}`,
+        roomPrice: data.data.total_price ?? "",
+        specialRequests: specialRequests,
+    });
+        router.push(`/booking/BookingConformation?${params.toString()}`);
       },
       onError: () => {
         toast.error("Failed to save guest info");
@@ -129,8 +160,26 @@ export default function GuestInfo({
         </div>
       </div>
 
-      {/* PHONE */}
+      {/* EMAIL & PHONE */}
       <div className="grid grid-cols-2 gap-6 mb-6">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-[10px] uppercase font-bold text-primary">
+            Email
+          </label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+            className="border-b border-primary py-2 text-sm outline-none"
+          />
+          {showError("email", email) && (
+            <p className="text-red-500 text-xs">Required</p>
+          )}
+          {!isEmailValid && email && (
+            <p className="text-red-500 text-xs">Invalid email</p>
+          )}
+        </div>
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-primary">
@@ -153,6 +202,11 @@ export default function GuestInfo({
           )}
         </div>
 
+
+      </div>
+
+      {/* SPECIAL REQUESTS */}
+      <div className="grid grid-cols-2 gap-6 mb-6">
         <div>
           <label className="text-[10px] uppercase font-bold text-primary">
             Special Requests

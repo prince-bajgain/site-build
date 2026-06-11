@@ -26,6 +26,7 @@ export default function BookingPage() {
     // Guest Information
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
 
@@ -45,6 +46,7 @@ export default function BookingPage() {
         if (currentStep === 1) {
             if (!firstName) return toast.error("First name is required");
             if (!lastName) return toast.error("Last name is required");
+            if (!email) return toast.error("Email is required");
             if (!phoneNumber) return toast.error("Phone number is required");
         }
 
@@ -62,7 +64,7 @@ export default function BookingPage() {
         const payload = {
             room: Number(room),
             full_name: `${firstName} ${lastName}`,
-            email: "guest@example.com",
+            email: email,
             phone: phoneNumber,
             check_in: checkIn,
             check_out: checkOut,
@@ -79,6 +81,7 @@ export default function BookingPage() {
                 setGuests("");
                 setFirstName("");
                 setLastName("");
+                setEmail("");
                 setPhoneNumber("");
                 setSpecialRequests("");
             },
@@ -244,10 +247,12 @@ export default function BookingPage() {
                         <GuestInfo
                             firstName={firstName}
                             lastName={lastName}
+                            email={email}
                             phoneNumber={phoneNumber}
                             specialRequests={specialRequests}
                             setFirstName={setFirstName}
                             setLastName={setLastName}
+                            setEmail={setEmail}
                             setPhoneNumber={setPhoneNumber}
                             setSpecialRequests={setSpecialRequests}
                             onBack={handleBack}

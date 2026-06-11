@@ -32,32 +32,35 @@ export type ClientListItem = {
 };
 
 //GET CLIENT
-export const useGetClient = () => {
+export const useGetClient = (page: number) => {
   return useQuery({
-    queryKey: ["client"],
-    queryFn: getClient,
-    select: (res): ClientListItem[] => {
+    queryKey: ["client", page],
+    queryFn: () => getClient(page),
+    select: (res) => {
       const api = res?.data;
-      if (!api?.data) return [];
-
-      return api.data.map((item: any) => ({
-        id: item.id,
-        full_name: item.user?.full_name ?? item.full_name ?? item.name,
-        phone_number: item.user?.phone_number ?? "",
-        email: item.user?.email ?? "",
-        location: item.location ?? "",
-        frontend_domain: item.frontend_domain ?? "",
-        name: item.name,
-        planning: `${item.planning || item.template?.name}` || "N/A",
-        plan: String(item.template?.id || ""),
-        template: item.template,
-        purchaseDate: item.created_at ? item.created_at.split("T")[0] : "",
-        expiryDate: item.expire_date ? item.expire_date.split("T")[0] : "",
-        expire_date: item.expire_date ?? "",
-        amount: item.amount ?? "0",
-        is_active: item.user?.is_active ?? false,
-        status: item.is_active ? "active" : "inactive",
-      }));
+      return {
+        data: (api?.data ?? []).map((item: any) => ({
+          id: item.id,
+          full_name: item.user?.full_name ?? item.full_name ?? item.name,
+          phone_number: item.user?.phone_number ?? "",
+          email: item.user?.email ?? "",
+          location: item.location ?? "",
+          frontend_domain: item.frontend_domain ?? "",
+          name: item.name,
+          planning: `${item.planning || item.template?.name}` || "N/A",
+          plan: String(item.template?.id || ""),
+          template: item.template,
+          purchaseDate: item.created_at ? item.created_at.split("T")[0] : "",
+          expiryDate: item.expire_date ? item.expire_date.split("T")[0] : "",
+          expire_date: item.expire_date ?? "",
+          amount: item.amount ?? "0",
+          is_active: item.user?.is_active ?? false,
+          status: item.is_active ? "active" : "inactive",
+        })),
+        totalPages: api?.total_pages ?? 0,
+        currentPage: api?.current_page ?? 1,
+        count: api?.count ?? 0,
+      };
     },
   });
 };

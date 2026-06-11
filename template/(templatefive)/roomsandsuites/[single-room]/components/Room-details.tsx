@@ -1,5 +1,6 @@
 "use client";
 
+import { RoomDetailSchema } from "@/schema/public/room";
 import {
   Waves,
   ParkingCircle,
@@ -10,51 +11,23 @@ import {
   LucideIcon,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { z } from "zod";
 
-const iconMap = {
-  Waves,
-  ParkingCircle,
-  ShieldCheck,
-  Dumbbell,
-  Wind,
-  Wine,
-} as const;
 
-type IconKey = keyof typeof iconMap;
 
-type Facility = {
-  icon: IconKey;
-  label: string;
-};
 
-type RoomDetailsProps = {
-  roomNumber: string;
-  guests: number;
-  roomType: string;
-  price: number;
-  currency?: string;
-  facilities?: Facility[];
-  onContact?: () => void;
-};
+type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
-const defaultFacilities: Facility[] = [
-  { icon: "Waves", label: "Infinity Pool" },
-  { icon: "Dumbbell", label: "Private Gym" },
-  { icon: "ParkingCircle", label: "Underground Parking" },
-  { icon: "Wind", label: "Central Cooling" },
-  { icon: "ShieldCheck", label: "24/7 Security" },
-  { icon: "Wine", label: "Wine Cellar" },
-];
+interface RoomDetailProps {
+  slug: string;
+  rooms: RoomDetail;
+}
+
 
 export default function RoomDetails({
-  roomNumber,
-  guests,
-  roomType,
-  price,
-  currency = "Rs",
-  facilities = defaultFacilities,
-  onContact,
-}: RoomDetailsProps) {
+  slug,
+  rooms
+}: RoomDetailProps) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -70,15 +43,15 @@ export default function RoomDetails({
                 letterSpacing: "-0.01em",
               }}
             >
-              Room {roomNumber}
+              Room {rooms.room_number}
             </h1>
             <p
               className="text-sm font-light text-[#888]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              {guests} Guest
+              {rooms.capacity} Guest
               <span className="mx-2 text-[#ccc]">·</span>
-              {roomType}
+              {rooms.room_type.name}
             </p>
           </div>
 
@@ -91,16 +64,14 @@ export default function RoomDetails({
             </h2>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-              {facilities.map(({ icon, label }) => {
-                const Icon: LucideIcon = iconMap[icon];
+              {rooms.facilities.map((facility) => {
                 return (
-                  <div key={label} className="flex items-center gap-3">
-                    <Icon size={20} strokeWidth={1.5} className="shrink-0" />
+                  <div key={facility.name} className="flex items-center gap-3">
                     <span
                       className="text-sm font-light"
                       style={{ fontFamily: "var(--font-manrope)" }}
                     >
-                      {label}
+                      {facility.name}
                     </span>
                   </div>
                 );
@@ -122,7 +93,7 @@ export default function RoomDetails({
               letterSpacing: "-0.01em",
             }}
           >
-            {currency} {price.toLocaleString()}/night
+            $ {rooms.price.toLocaleString()}/night
           </p>
 
           <div className="flex flex-col gap-3">
@@ -134,7 +105,6 @@ export default function RoomDetails({
               Book Now
             </button>
             <button
-              onClick={onContact}
               className="w-full border border-[#e8e5e0] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#555] transition-colors duration-200 hover:border-[#1a1a1a] hover:text-[#1a1a1a]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
