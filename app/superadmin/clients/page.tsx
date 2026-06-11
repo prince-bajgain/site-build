@@ -22,13 +22,19 @@ import { useGetTemplates } from "@/hooks/super-admin/template"
 
 export default function ClientsPage() {
   const router = useRouter()
-  const { data: templates } = useGetTemplates()
-  const { data: clients = [] } = useGetClient()
-  const deleteClientMutation = useDeleteClient()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
-  const [currentPage, setCurrentPage] = useState(1)
+  const [page, setPage] = useState(1)
+
+  const { data: templates } = useGetTemplates()
+  const { data: clientResponse } = useGetClient(page)
+
+  const clients = clientResponse?.data || []
+  const totalPages = clientResponse?.totalPages || 0
+  const currentPage = clientResponse?.currentPage || 1
+
+  const deleteClientMutation = useDeleteClient()
 
   const handleEditSave = () => {
     showAppToast({
@@ -55,7 +61,7 @@ export default function ClientsPage() {
   }
 
   const handleExport = () => {
-    const filtered = clients.filter((client) => {
+    const filtered = clients.filter((client: any) => {
       const matchesSearch =
         client.id.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
         client.full_name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -84,7 +90,7 @@ export default function ClientsPage() {
       "Status",
     ]
 
-    const rows = filtered.map((c) => [
+    const rows = filtered.map((c: any) => [
       c.id,
       c.full_name,
       c.planning,
@@ -137,7 +143,7 @@ export default function ClientsPage() {
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value)
-                  setCurrentPage(1)
+                  setPage(1)
                 }}
               />
             </div>
@@ -162,7 +168,7 @@ export default function ClientsPage() {
             value={selectedCategory}
             onValueChange={(val) => {
               setSelectedCategory(val)
-              setCurrentPage(1)
+              setPage(1)
             }}
           >
             <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
@@ -201,8 +207,9 @@ export default function ClientsPage() {
         onDelete={handleDelete}
         searchQuery={searchQuery}
         selectedCategory={selectedCategory}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+        page={currentPage}
+        setPage={setPage}
+        totalPages={totalPages}
       />
     </div>
   )
