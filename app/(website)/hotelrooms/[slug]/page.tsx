@@ -1,6 +1,8 @@
 import TempNineRoomDetail from "@/template/(templateNine)/retreats/[slug]/page";
 import TempOneRoomDetail from "@/template/(templateone)/tempone-rooms/[slug]/page";
 import TemplateTwoRoomDetail from "@/template/(templatetwo)/temptwo-rooms/[slug]/page";
+import TempFourRoomDetail from "@/template/(templatefour)/suites/[slug]/page";
+import TempFiveRoomDetail from "@/template/(templatefive)/roomsandsuites/[slug]/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function RoomDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +30,20 @@ export default async function RoomDetailPage({ params }: { params: Promise<{ slu
     return <TempOneRoomDetail slug={slug} />;
   }
 
-  // TODO: Add other templates here as needed
+  if (
+    currentOrganization.uniqueIdentifier === "template-4" ||
+    currentOrganization.templateId === 5
+  ) {
+    return <TempFourRoomDetail slug={slug} />;
+  }
+  if (
+    currentOrganization.uniqueIdentifier === "template-5" ||
+    currentOrganization.templateId === 6
+  ) {
+    return <TempFiveRoomDetail slug={slug} />;
+  }
+
+
 
   return (
     <div className="py-16 md:py-24 px-6 text-center">

@@ -58,14 +58,18 @@ const AboutContent = () => {
             {/* ─── Image Section ─── */}
             <div className="shrink-0 w-full md:w-auto">
               <div className="relative w-full md:w-140 h-75 md:h-95 lg:h-100 overflow-hidden">
-                <Image
-                  src={aboutUs?.section_img || "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"}
-                  alt={aboutUs?.banner_title || "The Royal Hotel — Interior"}
-                  fill
-                  unoptimized
-                  className="object-cover object-center"
-                  priority
-                />
+              <Image
+                src={
+                  aboutUs?.section_img
+                    ? `${process.env.NEXT_PUBLIC_SERVER_URL}${aboutUs.section_img}`
+                    : "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"
+                }
+                alt={aboutUs?.banner_title || "The Royal Hotel — Interior"}
+                fill
+                unoptimized
+                className="object-cover object-center"
+                priority
+              />
               </div>
             </div>
 

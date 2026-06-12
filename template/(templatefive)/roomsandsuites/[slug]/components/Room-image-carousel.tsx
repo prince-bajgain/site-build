@@ -1,24 +1,78 @@
 "use client";
 
+import { RoomDetailSchema } from "@/schema/public/room";
+import { getRoomBySlug } from "@/services/public/room.api";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import z from "zod";
+import { getImageUrl } from "../../components/Rooms-section";
 
-type RoomImageCarouselProps = {
-  images: string[];
-  roomName: string;
-};
+type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
-export default function RoomImageCarousel({
-  images,
-  roomName,
-}: RoomImageCarouselProps) {
+interface RoomDetailProps {
+  slug: string;
+  rooms?: RoomDetail;
+}
+
+export default function RoomImageCarousel({ slug }: RoomDetailProps) {
+  const [room, setRoom] = useState<RoomDetail | null>(null);
+  const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
-  const prev = () => setCurrent((i) => (i - 1 + images.length) % images.length);
-  const next = () => setCurrent((i) => (i + 1) % images.length);
+  useEffect(() => {
+    const fetchRoom = async () => {
+      try {
+        setLoading(true);
+        const res = await getRoomBySlug(slug);
+        setRoom(res.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (slug) fetchRoom();
+  }, [slug]);
+
+  const images = room?.room_image && room.room_image.length > 0
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
+    : [getImageUrl(room?.main_image)];
+
+  // Reset slider when room changes
+  useEffect(() => {
+    setCurrent(0);
+  }, [room]);
+
+  const prev = () => {
+    if (images.length === 0) return;
+    setCurrent((i) => (i - 1 + images.length) % images.length);
+  };
+
+  const next = () => {
+    if (images.length === 0) return;
+    setCurrent((i) => (i + 1) % images.length);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (!room) {
+    return (
+      <div className="min-h-screen pt-20">
+        <p className="text-2xl text-neutral-500">Room not found.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="relative h-105 w-full overflow-hidden bg-black sm:h-125 lg:h-145">
+   <div className="pt-27">
+  <div className="relative h-100 w-full overflow-hidden bg-black sm:h-125 lg:h-145">
       {/* Images */}
       {images.map((src, i) => (
         <div
@@ -28,9 +82,10 @@ export default function RoomImageCarousel({
           }`}
         >
           <Image
-            src={src}
+            src={src || "/placeholder.jpg"}
             fill
-            alt={`${roomName} image ${i + 1}`}
+            unoptimized
+            alt={`${room?.name} image ${i + 1}`}
             className="object-cover"
             priority={i === 0}
           />
@@ -74,7 +129,7 @@ export default function RoomImageCarousel({
         </svg>
       </button>
 
-      {/* Dot indicators — top right */}
+      {/* Dot indicators */}
       <div className="absolute right-5 top-5 flex gap-1.5">
         {images.map((_, i) => (
           <button
@@ -86,6 +141,7 @@ export default function RoomImageCarousel({
             aria-label={`Go to image ${i + 1}`}
           />
         ))}
+      </div>
       </div>
     </div>
   );

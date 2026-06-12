@@ -10,6 +10,20 @@ import z from "zod";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getRoomBySlug } from "@/services/public/room.api";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -18,10 +32,8 @@ interface RoomCardProps {
 }
 
 
-
-
 export default function RoomDetails({
-slug
+  slug
 }: RoomCardProps) {
 
   const router = useRouter();
@@ -29,8 +41,6 @@ slug
   const [room, setRoom] = useState<RoomDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
-
-
 
   useEffect(() => {
     const fetchRoom = async () => {
@@ -71,14 +81,20 @@ slug
 
 
 
+  const images = room.room_image && room.room_image.length > 0
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
+    : [getImageUrl(room.main_image)];
 
-  const mainImage = room.main_image || "/placeholder.jpg";
-
+  const mainImage = getImageUrl(room.main_image) || room.room_image?.[0].image;
 
   const galleryImages =
-    room.room_image?.length > 0
-      ? room.room_image.map((img: any) => img.image || img)
-      : [mainImage, mainImage, mainImage];
+    images.length >= 3
+      ? images
+      : [
+        images[0] || mainImage,
+        images[1] || images[0] || mainImage,
+        images[2] || images[0] || mainImage,
+      ];
 
 
   const category =
@@ -128,13 +144,13 @@ slug
                     className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-105"
                   />
 
-                  {idx === 1 && (
+                  {/* {idx === 1 && (
                     <div className="absolute bottom-3 right-3">
                       <span className="bg-background text-primary text-xs font-semibold px-3 py-2 hover:bg-primary hover:text-background transition">
                         SHOW ALL PHOTOS
                       </span>
                     </div>
-                  )}
+                  )} */}
                 </div>
               ))}
             </div>

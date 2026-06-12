@@ -1,25 +1,18 @@
-import { BookingResponseSchema } from "@/schema/public/booking";
-import publicApiClient from "@/services/public/public-api-client";
 
-export interface CreateBookingPayload {
-	room: number;
-	full_name: string;
-	email: string;
-	phone: string;
-	check_in: string;
-	check_out: string;
-	guests: number;
-}
 
-export const createBooking = async (payload: CreateBookingPayload) => {
-	const res = await publicApiClient.post("/v1/public/bookings/", payload);
+import apiClient from "@/services/axios-api-client";
+import {
+  CreateBookingSchema,
+  BookingResponseSchema,
+} from "@/schema/public/booking";
 
-	const parsed = BookingResponseSchema.safeParse(res.data);
+export const createBooking = async (payload: any) => {
+  const validated = CreateBookingSchema.parse(payload);
 
-	if (!parsed.success) {
-		console.error(parsed.error);
-		throw new Error("Invalid booking response");
-	}
+  const res = await apiClient.post(
+    "/api/v1/public/booking/",
+    validated
+  );
 
-	return parsed.data;
+  return BookingResponseSchema.parse(res.data);
 };

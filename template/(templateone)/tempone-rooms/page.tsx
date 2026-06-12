@@ -8,19 +8,21 @@ import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter } from "next/navigation";
+import { Room } from "@/schema/public/room";
 
 const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
+    if (!path) return "/placeholder.jpg";
 
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
+    if (path.startsWith("/media/")) {
+        return `${BACKEND_URL}${path}`;
+    }
 
-  return `${BACKEND_URL}/media/${path}`;
+    return `${BACKEND_URL}/media/${path}`;
 };
+
 
 const RoomsAndSuites = () => {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
@@ -40,29 +42,26 @@ const RoomsAndSuites = () => {
         }
     }, [roomTypesData]);
 
-    const mappedRooms =
-        (rooms as any)?.map((room: any) => {
-            const image =
-                room.images?.[0]?.image ||
-                room.main_image ||
-                "/placeholder.jpg"; // fallback prevents crash
+    const roomList = (rooms as any)?.results ?? rooms ?? [];
 
+    const mappedRooms = roomList.map((room: any) => {
+        const image =
+            room.room_image?.[0]?.image ||   
+            room.main_image ||
+            "/placeholder.jpg";
 
-            return {
-                id: room.id,
-                name: room.name || `Room ${room.room_number}`,
-                price: Number(room.price),
-                guests: room.capacity || 0,
-
-                // room_type is OBJECT → use name safely
-                type: room.room_type?.name || "Standard",
-
-                // normalize category safely
-                category: room.room_type?.name?.toUpperCase() || "SINGLE",
-
-                image,
-            };
-        }) || [];
+        return {
+            id: room.id,
+            name: room.name || `Room ${room.room_number}`,
+            price: Number(room.price),
+            capacity: room.capacity || 0,      
+            room_number: room.room_number,     
+            type: room.room_type?.name || "Standard",
+            slug: room.slug,
+            category: room.room_type?.name?.toUpperCase() || "SINGLE",
+            image,
+        };
+    }) || [];
 
     const filteredRooms =
         activeCategory === "ALL"
@@ -100,10 +99,12 @@ const RoomsAndSuites = () => {
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2 border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
+                                className={`px-5 py-2 cursor-pointer border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
                                     ? "bg-primary text-background"
                                     : "hover:text-background text-foreground hover:bg-foreground/90"
-                                    }`}
+                                    }`
+                                }
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 {cat}
                             </button>
@@ -138,7 +139,7 @@ const RoomsAndSuites = () => {
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredRooms.map((room: any) => (
+                            {filteredRooms.map((room: Room) => (
                                 <div key={room.id} className="bg-background shadow-sm">
                                     {/* Image */}
                                     <div className="relative w-full aspect-4/3" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
@@ -146,12 +147,13 @@ const RoomsAndSuites = () => {
                                             src={getImageUrl(room.image)}
                                             alt={room.name}
                                             fill
-                                            className="object-cover"
+                                            className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-90"
+                                            sizes="(max-width: 728px) 100vw, 23vw"
                                         />
 
                                         <div className="absolute bottom-3 left-3">
-                                            <span className="text-[10px] text-primary font-bold uppercase">
-                                                From Rs {room.price}/Night
+                                            <span className="text-[15px] text-primary font-semibold ">
+                                                $ {room.price}/Night
                                             </span>
                                         </div>
                                     </div>
@@ -159,17 +161,20 @@ const RoomsAndSuites = () => {
                                     {/* Info */}
                                     <div className="flex justify-between px-4 py-3">
                                         <div>
-                                            <h5 className="text-lg font-bold">
-                                                {room.name}
+                                            <h5 className="text-[20px] font-bold"
+                                            style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                                Room {room.room_number}
                                             </h5>
-                                            <p className="text-xs mt-1">
-                                                {room.guests} Guest · {room.type}
+                                            <p className="text-[17px] font-medium mt-1"
+                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                                {room.capacity} Guest · {room.name}
                                             </p>
                                         </div>
 
                                         <Link
                                             href={`/hotelrooms/${room.id}`}
-                                            className="bg-primary text-background text-[10px] px-4 py-2"
+                                            className="bg-primary self-center  font-medium text-background text-[16px] px-4 py-2"
+                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             Book Now
                                         </Link>
