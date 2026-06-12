@@ -13,7 +13,7 @@ import {
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 
-const getImageUrl = (path?: string | null) => {
+export const getImageUrl = (path?: string | null) => {
   if (!path) return "/placeholder.jpg";
 
   if (path.startsWith("http://") || path.startsWith("https://")) {
