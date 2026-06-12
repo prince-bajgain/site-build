@@ -77,6 +77,10 @@ export const API_ENDPOINTS = {
   BANNER: {
     GET_ALL_BANNERS: `/api/v1/public/banner/get/`,
   },
+  TERMS_CONDITIONS: {
+    GET_TERMS_AND_CONDITIONS: `/api/v1/public/terms-and-conditions/get`,
+    GET_PRIVACY_POLICY: `/api/v1/public/privacy-policy/get`
+  }
 };
 
 export default API_ENDPOINTS;

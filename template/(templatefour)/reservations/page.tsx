@@ -3,6 +3,8 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const steps = ["Room Details", "Guest Info", "Payment"];
 
@@ -326,6 +328,7 @@ function PaymentInfo({
 
 // ─── Main Page ──────────────────────────────────────────────────────────────
 export default function BookingPage() {
+  const {data: bannerData} = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
 
   const [checkIn, setCheckIn] = useState("");
@@ -391,7 +394,7 @@ export default function BookingPage() {
       {/* Hero Section */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(bannerData?.facilities_page) || "/goa_baech.jpg"}
           alt="Book Your Stay — Easy Stay Hotel"
           fill
           priority

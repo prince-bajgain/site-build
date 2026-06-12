@@ -27,7 +27,7 @@ export default function GuestReviewsSection() {
     : [];
 
   return (
-    <section className="bg-[#0D2137] py-20 md:py-28">
+    <section className="bg-foreground py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
         {/* Header */}
@@ -49,7 +49,7 @@ export default function GuestReviewsSection() {
           {reviews.map((t: any) => (
             <div
               key={t.id}
-              className="border border-foreground/90 bg-foreground/85 p-8 flex flex-col justify-between gap-10 hover:bg-foreground/90 transition-colors duration-300 cursor-pointer"
+              className="border border-foreground/90 bg-background/20 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
             >
               {/* Quote */}
               <p className="text-background text-[15px] leading-[1.85] font-light">
