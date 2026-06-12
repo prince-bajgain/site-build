@@ -71,7 +71,8 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
   }
 
   return (
-    <div className="relative h-100 w-max-7xl overflow-hidden bg-black sm:h-125 lg:h-145">
+   <div className="pt-27">
+  <div className="relative h-100 w-full overflow-hidden bg-black sm:h-125 lg:h-145">
       {/* Images */}
       {images.map((src, i) => (
         <div
@@ -140,6 +141,7 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
             aria-label={`Go to image ${i + 1}`}
           />
         ))}
+      </div>
       </div>
     </div>
   );
