@@ -15,7 +15,7 @@ const Heritage = () => {
   console.log("Image about us data",aboutData)
   
   console.log(getImageUrl(banner?.our_story_page));
-  console.log(getImageUrl(aboutData?.section_img));
+  console.log("About us image Url",getImageUrl(aboutData?.section_img));
   
 
   const aboutStats = [
