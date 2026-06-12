@@ -29,17 +29,17 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-himalyan-4 mt-0.5 shrink-0" />,
+      icon: <MapPin size={16} className="text-background/80 mt-0.5 shrink-0" />,
       text:
         contactInfo?.address1 ||
         "450 New York, Financial District, New York, NY 10004",
     },
     {
-      icon: <Phone size={16} className="text-himalyan-4 shrink-0" />,
+      icon: <Phone size={16} className="text-background/80 shrink-0" />,
       text: contactInfo?.phone_number1 || "+1 (212) 888-ARCH",
     },
     {
-      icon: <Mail size={16} className="text-himalyan-4 shrink-0" />,
+      icon: <Mail size={16} className="text-background/80 shrink-0" />,
       text: contactInfo?.email1 || "concierge@arch-ledger.com",
     },
   ];
@@ -83,7 +83,7 @@ const Footer = () => {
                     key={index}
                     href={social.href}
                     target="_blank"
-                    className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-foreground/10 hover:border-himalyan-4 p-2"
+                    className="text-background hover:text-background/50 transition-colors duration-200 border border-background/50 hover:border-background/40 p-2"
                   >
                     {social.icon}
                   </Link>

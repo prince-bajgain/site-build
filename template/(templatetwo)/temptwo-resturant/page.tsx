@@ -81,7 +81,7 @@ export default function Restaurant() {
   const rightCol = filtered.slice(half);
 
   return (
-    <div className="bg-himalyan-2 min-h-screen">
+    <div className="bg-background min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -108,7 +108,7 @@ export default function Restaurant() {
       </section>
 
       {/* ─── Menu Section ─── */}
-      <main className="bg-[#F5F3F2] min-h-60">
+      <main className="bg-background min-h-60">
         <div className="max-w-7xl mx-auto py-12">
 
           {/* Filter Tabs */}
@@ -118,8 +118,8 @@ export default function Restaurant() {
                 key={cat}
                 onClick={() =>{ setActive(cat)}}
                 className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
-                  ? "bg-[#463F37] text-neutral-1 border-[#463F37]"
-                  : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
+                  ? "bg-foreground/80 text-neutral-1 border-foreground/80"
+                  : "bg-transparent text-foreground/30 border-foreground/20 hover:border-foreground/80"
                   }`}
               >
                 {cat}
@@ -128,7 +128,7 @@ export default function Restaurant() {
           </div>
 
           {/* Menu Grid */}
-          <div className="bg-[#E7E3DF] border border-[#C1B6AB] p-7">
+          <div className="bg-foreground/80 border border-background p-7">
             {filtered.length > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
@@ -157,7 +157,7 @@ export default function Restaurant() {
               </div>
             ) : (
               <div className="flex items-center justify-center py-20 min-h-56">
-                <p className="text-lg text-[#6F6357] font-light sm:text-lg"
+                <p className="text-lg text-foreground/20 font-light sm:text-lg"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   No menu items available
                 </p>

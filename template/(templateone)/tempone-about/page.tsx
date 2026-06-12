@@ -78,7 +78,7 @@ const AboutContent = () => {
       </section>
 
       {/* Statistics Section */}
-      <section className="bg-primary-12 py-16 md:py-24">
+      <section className="bg-foreground py-16 md:py-24">
         <Container>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
 
