@@ -12,8 +12,10 @@ const Heritage = () => {
   const { aboutData } = useAboutPageData();
   
   console.log("Image from backend:",banner?.our_story_page);
+  console.log("Image about us data",aboutData)
   
   console.log(getImageUrl(banner?.our_story_page));
+  console.log(getImageUrl(aboutData?.section_img));
   
 
   const aboutStats = [
@@ -68,7 +70,7 @@ const Heritage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen max-w-7xl mx-auto">
           <div className="relative lg:sticky lg:top-0 lg:h-screen overflow-hidden">
             <Image
-              src={aboutData?.section_img || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}
+              src={getImageUrl(aboutData?.section_img) || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}
               alt={aboutData?.banner_title || "Hotel Darbar — Our Story"}
               fill
               unoptimized
