@@ -12,6 +12,8 @@ import { BACKEND_URL } from "@/apiConfig/backendURL";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -32,7 +34,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   //   .slice(0, 6);
 
   return (
-    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group"
+    <div className="flex flex-col bg-foreground/30 p-3 overflow-hidden group"
       onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
@@ -49,17 +51,17 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-3xl font-light text-[#463F37]"
+            className="text-3xl font-light text-foreground"
           >
             Room {room.room_number}
           </h3>
 
-          <span className="text-sm md:text-lg font-light text-[#6F6357] whitespace-nowrap mt-1">
+          <span className="text-sm md:text-lg font-light text-foreground whitespace-nowrap mt-1">
             ${room.price}/night
           </span>
         </div>
 
-        <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
+        <p className="text-sm md:text-[18px] font-light text-foreground mb-4"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
           {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
         </p>
@@ -92,22 +94,9 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   );
 }
 
-
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
-
 export default function RoomsSuites() {
   const ITEMS_PER_PAGE = 6;
+   const { data: banner } = useBanners();
   const [currentPage, setCurrentPage] = useState(1);
   const [categories, setCategories] = useState<string[]>(["ALL"]);
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -145,6 +134,7 @@ export default function RoomsSuites() {
         name: room.name || `Room ${room.room_number}`,
         price: Number(room.price),
         guests: room.capacity || 0,
+        slug: room.slug,
 
         // room_type is OBJECT → use name safely
         type: room.room_type?.name || "Standard",
@@ -201,7 +191,7 @@ export default function RoomsSuites() {
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.rooms_page) || "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"}
           alt="Rooms & Suites"
           fill
           priority

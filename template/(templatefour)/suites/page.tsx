@@ -8,20 +8,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { rooms } from "./rooms-data";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
-
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
+import { getImageUrl } from "@/utils/getImageUrl";
+import { useBanners } from "@/hooks/public/banner";
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
@@ -79,6 +67,7 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
 }
 
 export default function RoomsPage() {
+     const { data: banner } = useBanners();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
@@ -150,7 +139,7 @@ export default function RoomsPage() {
             {/* Hero Section */}
             <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
                 <Image
-                    src="/goa_baech.jpg"
+                    src={getImageUrl(banner?.rooms_page) || "/goa_baech.jpg"}
                     alt="Rooms & Suites"
                     fill
                     priority

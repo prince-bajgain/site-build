@@ -14,7 +14,7 @@ export const BASE_URL =
   (process.env.NODE_ENV === "production"
     ? "https://hiaa.templates.hamroyouthit.com"
     : "http://localhost:3000");
-    
+  
 
 // Function to get the current frontend origin
 export function getBaseUrl(): string {

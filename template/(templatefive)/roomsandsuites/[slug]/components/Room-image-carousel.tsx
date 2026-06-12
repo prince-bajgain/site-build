@@ -2,10 +2,10 @@
 
 import { RoomDetailSchema } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import z from "zod";
-import { getImageUrl } from "../../components/Rooms-section";
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -35,7 +35,9 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
     if (slug) fetchRoom();
   }, [slug]);
 
-  const images = room?.room_image ?? [];
+  const images = room?.room_image && room.room_image.length > 0
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
+    : [getImageUrl(room?.main_image)];
 
   // Reset slider when room changes
   useEffect(() => {
@@ -69,7 +71,8 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
   }
 
   return (
-    <div className="relative h-105 w-max-7xl overflow-hidden bg-black sm:h-125 lg:h-145">
+   <div className="pt-27">
+  <div className="relative h-100 w-full overflow-hidden bg-black sm:h-125 lg:h-145">
       {/* Images */}
       {images.map((src, i) => (
         <div
@@ -79,10 +82,10 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
           }`}
         >
           <Image
-            src={ getImageUrl(src) || getImageUrl(room.main_image) || "" }
+            src={src || "/placeholder.jpg"}
             fill
             unoptimized
-            alt={`${room.name} image ${i + 1}`}
+            alt={`${room?.name} image ${i + 1}`}
             className="object-cover"
             priority={i === 0}
           />
@@ -138,6 +141,7 @@ export default function RoomImageCarousel({ slug }: RoomDetailProps) {
             aria-label={`Go to image ${i + 1}`}
           />
         ))}
+      </div>
       </div>
     </div>
   );

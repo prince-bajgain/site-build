@@ -54,7 +54,7 @@ export default function Gallery() {
   };
 
   return (
-    <div className="bg-himalyan-2 min-h-screen">
+    <div className="bg-background mb-20 min-h-screen">
 
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -68,7 +68,7 @@ export default function Gallery() {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16">
           <h1
@@ -87,9 +87,9 @@ export default function Gallery() {
             <button
               key={cat.slug}
               onClick={() => setActiveCategory(cat.slug)}
-              className={`${inter.className} px-5 py-2 text-sm tracking-[0.15em] uppercase border transition ${activeCategory === cat.slug
-                ? "bg-[#463F37] text-white border-[#463F37]"
-                : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
+              className={`${inter.className} px-5 py-2 cursor-pointer text-sm tracking-[0.15em] uppercase border transition ${activeCategory === cat.slug
+                ? "bg-foreground text-white border-foreground"
+                : "bg-transparent text-foreground/30 border-foreground/40 hover:border-foreground"
                 }`}
             >
               {cat.name}

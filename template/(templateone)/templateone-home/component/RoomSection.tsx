@@ -1,37 +1,25 @@
+"use client";
+
 import Image from "next/image";
+import { useAppSelector } from "@/store/hooks";
+import type { RoomType } from "@/store/features/website-content-slice";
+import { getImageUrl } from "./HeroSection";
 
-const rooms = [
-  {
-    id: 1,
-    title: "Standard Room",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80",
-    amenities: ["Wifi", "Hair dryer", "Wardrobe", "Air Conditioning", "Hot Shower"],
-  },
-  {
-    id: 2,
-    title: "Deluxe Room",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=80",
-    amenities: ["Wifi", "Hair dryer", "Wardrobe", "Mini Bar", "City View"],
-  },
-  {
-    id: 3,
-    title: "Royal Suites",
-    price: "$1,200/NIGHT",
-    image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80",
-    amenities: ["Wifi", "Butler Service", "Jacuzzi", "Private Lounge", "Sea View"],
-  },
-];
+function RoomCard({ room }: { room: RoomType }) {
+  const imageUrl =
+    room.image ?? "/placeholder-room.webp";
 
-function RoomCard({ room }: { room: (typeof rooms)[number] }) {
   return (
-    <div className="relative group cursor-pointer h-full gap-6">
+    <div
+      className="relative group cursor-pointer h-full gap-6"
+    // onClick={() => router.push(`/rooms/${room.slug}`)}
+    >
       {/* Image */}
       <Image
-        src={room.image}
-        alt={room.title}
+        src={getImageUrl(imageUrl)}
+        alt={room.name}
         fill
+        unoptimized
         className="object-cover object-center"
         sizes="(max-width: 768px) 100vw, 33vw"
       />
@@ -45,44 +33,38 @@ function RoomCard({ room }: { room: (typeof rooms)[number] }) {
       {/* Default — price + title only */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
         <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-secondary mb-1">
-          From <span>{room.price}</span>
+          From <span>${room.starting_price}/NIGHT</span>
         </p>
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-background text-3xl font-light leading-tight"
         >
-          {room.title}
+          {room.name}
         </h3>
       </div>
 
-      {/* Hover — price + title + amenities */}
+      {/* Hover — price + title (no amenities in RoomType) */}
       <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
         <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-primary mb-1">
-          From <span>{room.price}</span>
+          From <span>${room.starting_price}/NIGHT</span>
         </p>
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-background text-3xl font-light leading-tight mb-4"
         >
-          {room.title}
+          {room.name}
         </h3>
-        <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-          {room.amenities.map((a) => (
-            <span key={a} className="flex items-center gap-1.5 text-background text-xs">
-              <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
-              {a}
-            </span>
-          ))}
-        </div>
       </div>
     </div>
   );
 }
 
 export default function LuxuryRoomsSection() {
+  const { room_types, status } = useAppSelector((state) => state.websiteContent);
+
   return (
- <section className="w-full bg-neutral-1 py-20 lg:py-24">
-            <div className="max-w-7xl mx-auto px-1 lg:px-2">
+    <section className="w-full bg-neutral-1 py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
@@ -98,15 +80,35 @@ export default function LuxuryRoomsSection() {
           <span className="block w-16 h-0.5 bg-primary" />
         </div>
 
+        {/* Loading */}
+        {status === "loading" && (
+          <div className="flex justify-center items-center h-[460px]">
+            <p className="text-foreground/50 tracking-widest uppercase text-sm animate-pulse">
+              Loading rooms…
+            </p>
+          </div>
+        )}
+
         {/* Cards Grid */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          style={{ height: "460px" }}
-        >
-          {rooms.map((room) => (
-            <RoomCard key={room.id} room={room} />
-          ))}
-        </div>
+        {status === "succeeded" && room_types.length > 0 && (
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            style={{ height: "460px" }}
+          >
+            {room_types.map((room) => (
+              <RoomCard key={room.id} room={room} />
+            ))}
+          </div>
+        )}
+
+        {/* Empty state */}
+        {status === "succeeded" && room_types.length === 0 && (
+          <div className="flex justify-center items-center h-[460px]">
+            <p className="text-foreground/40 tracking-widest uppercase text-sm">
+              No rooms available
+            </p>
+          </div>
+        )}
 
       </div>
     </section>

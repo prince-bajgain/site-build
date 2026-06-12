@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
-
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export type Amenity = {
     name: string;
@@ -19,19 +19,6 @@ export type Room = {
     category: string;
     image: string;
     amenities: Amenity[];
-};
-
-const getImageUrl = (path?: string | null) => {
-    if (!path) return "/placeholder.jpg";
-
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-        return path;
-    }
-    if (path.startsWith("/media/")) {
-        return `${BACKEND_URL}${path}`;
-    }
-
-    return `${BACKEND_URL}/media/${path}`;
 };
 
 function RoomCard({ room }: { room: Room }) {
@@ -90,6 +77,7 @@ function RoomCard({ room }: { room: Room }) {
 }
 
 const Retreats = () => {
+     const { data: banner } = useBanners();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
@@ -156,7 +144,7 @@ const Retreats = () => {
             <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
                 {/* Background Image */}
                 <Image
-                    src="/public/hotel-image.jpg"
+                    src={getImageUrl(banner?.rooms_page) || "/public/hotel-image.jpg"}
                     alt="Rooms & Suites - Hotel Darbar"
                     fill
                     priority

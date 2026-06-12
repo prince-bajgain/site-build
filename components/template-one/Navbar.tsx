@@ -5,6 +5,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Container from "../ui/container"
+import { useAppSelector } from "@/store/hooks"
+import { getImageUrl } from "@/utils/getImageUrl"
 
 type NavLink = {
   name: string
@@ -25,6 +27,10 @@ const Navbar = () => {
     { name: "Gallery", path: "/gallery" },
     { name: "Contact", path: "/contact" },
   ]
+
+  const { header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -51,14 +57,18 @@ const Navbar = () => {
 
           {/* LOGO */}
           <Link href="/" className="flex items-center">
-            <Image
-              src="/public/HotelLogo.png"
-              alt="Hotel Logo"
-              width={120}
-              height={80}
-              className="w-24 md:w-28 object-contain"
-              priority
-            />
+            {header_and_hero?.logo && (
+              <Image
+                src={getImageUrl(header_and_hero.logo)}
+                alt={header_and_hero.title ?? "Hotel Logo"}
+                width={120}
+                height={80}
+                unoptimized
+                className="w-24 max-w-30 object-contain"
+                priority
+              />
+            )}
+
           </Link>
 
           {/* DESKTOP MENU */}
@@ -67,11 +77,10 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors ${
-                  pathname === link.path
+                className={`transition-colors ${pathname === link.path
                     ? "text-background"
                     : "text-background hover:text-primary"
-                }`}
+                  }`}
               >
                 {link.name}
               </Link>
@@ -125,11 +134,10 @@ const Navbar = () => {
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg ${
-                pathname === link.path
+              className={`text-lg ${pathname === link.path
                   ? "text-primary border-b border-primary w-fit"
                   : "text-foreground/30 hover:text-primary"
-              }`}
+                }`}
             >
               {link.name}
             </Link>
