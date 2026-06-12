@@ -3,20 +3,14 @@ import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import { MapPin, Phone, Mail } from "lucide-react"
 import Image from "next/image"
 import Container from "../ui/container"
-import { useGetContactInfo } from "@/hooks/public/contact"
-import { useHeroHeader } from "@/hooks/public/hero_header"
-
+import { useAppSelector } from "@/store/hooks"
+import { getImageUrl } from "@/utils/getImageUrl"
 
 const Footer = () => {
+  const { contact_info, header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
 
-  const { data: contactInfoData } = useGetContactInfo();
-  console.log(contactInfoData);
-  
-
-  const { data: headerData } = useHeroHeader();
-  const header = headerData;
-  const contactInfo = contactInfoData?.data;
-  
   const navLinks = [
     { label: "About Us", href: "/about" },
     { label: "Rooms & Suites", href: "/rooms" },
@@ -29,25 +23,24 @@ const Footer = () => {
   const contactDetails = [
     {
       icon: <MapPin size={16} className="text-primary mt-0.5 shrink-0" />,
-      text: contactInfo?.address1 ||
-        "450 Lexicon Avenue, Financial District, New York, NY 10004",
+      text: contact_info?.address1 ?? "450 Lexicon Avenue, Financial District, New York, NY 10004",
     },
     {
       icon: <Phone size={16} className="text-primary shrink-0" />,
-      text: contactInfo?.phone_number1 ||"+1 (212) 888-ARCH",
+      text: contact_info?.phone_number1 ?? "+1 (212) 888-ARCH",
     },
     {
       icon: <Mail size={16} className="text-primary shrink-0" />,
-      text: contactInfo?.email1 || "concierge@arch-ledger.com",
+      text: contact_info?.email1 ?? "concierge@arch-ledger.com",
     },
   ]
 
   const socialLinks = [
-    { icon: <FaFacebookF size={17} />, href: contactInfo?.facebook_link || "#" },
-    { icon: <FaInstagram size={17} />, href: contactInfo?.insta_link || "#" },
-    { icon: <FaTiktok size={17} />, href: contactInfo?.tiktok_link || "#" },
-    { icon: <FaWhatsapp size={17} />, href: contactInfo?.whatsapp_link || "#" },
-  ];
+    { icon: <FaFacebookF size={17} />, href: contact_info?.facebook_link ?? "#" },
+    { icon: <FaInstagram size={17} />, href: contact_info?.insta_link ?? "#" },
+    { icon: <FaTiktok size={17} />, href: contact_info?.tiktok_link ?? "#" },
+    { icon: <FaWhatsapp size={17} />, href: contact_info?.whatsapp_link ?? "#" },
+  ]
 
   return (
     <footer className="bg-primary-12">
@@ -57,21 +50,23 @@ const Footer = () => {
 
         {/* BRAND */}
         <div className="flex flex-col gap-5">
+          {header_and_hero?.logo && (
+            <Image
+              src={getImageUrl(header_and_hero.logo)}
+              alt={header_and_hero.title ?? "Hotel Logo"}
+              width={100}
+              height={100}
+              unoptimized
+              className="w-24 max-w-30 object-contain"
+              priority
+            />
+          )}
 
-          <Image
-            src={header?.logo || "/public/HotelLogo.png"}
-            alt="Hotel Logo"
-            width={100}
-            height={100}
-            className="w-24 max-w-30 object-contain"
-            priority
-          />
-
-          <p className=" text-background text-sm leading-relaxed">
-            {contactInfo?.short_info}
-            
-            {/* A sanctuary for the refined traveler. */}
-          </p>
+          {header_and_hero?.sub_title && (
+            <p className="text-background text-sm leading-relaxed">
+              {header_and_hero.sub_title}
+            </p>
+          )}
 
           {/* SOCIAL */}
           <div className="flex items-center gap-4 mt-1">
@@ -79,8 +74,8 @@ const Footer = () => {
               <Link
                 key={index}
                 href={social.href}
-                 target="_blank"
-                 rel="noopener noreferrer"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-background hover:text-primary transition-colors duration-200 border border-foreground/90 hover:border-primary p-2"
               >
                 {social.icon}
@@ -94,7 +89,6 @@ const Footer = () => {
           <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
             Explore
           </h5>
-
           <ul className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <li key={link.label}>
@@ -103,7 +97,7 @@ const Footer = () => {
                   className="text-background text-sm hover:text-primary transition-colors duration-200"
                 >
                   {link.label}
-                </Link> 
+                </Link>
               </li>
             ))}
           </ul>
@@ -114,7 +108,6 @@ const Footer = () => {
           <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
             Contact
           </h5>
-
           <ul className="flex flex-col gap-4">
             {contactDetails.map((item, index) => (
               <li key={index} className="flex items-start gap-3">
@@ -132,11 +125,9 @@ const Footer = () => {
       {/* BOTTOM BAR */}
       <div className="border-t border-foreground/80 font-bold">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
-
           <p className="text-background text-xs tracking-wide">
-            © {new Date().getFullYear()} {header?.title }. ALL RIGHT RESERVED
+            © {new Date().getFullYear()} {header_and_hero?.title}. ALL RIGHTS RESERVED
           </p>
-
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
@@ -144,7 +135,6 @@ const Footer = () => {
             >
               PRIVACY POLICY
             </Link>
-
             <Link
               href="/terms-conditions"
               className="text-background text-xs hover:text-primary transition-colors duration-200"
@@ -152,7 +142,6 @@ const Footer = () => {
               TERMS & CONDITIONS
             </Link>
           </div>
-
         </Container>
       </div>
 
