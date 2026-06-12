@@ -2,10 +2,10 @@
 
 import { RoomDetailSchema } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import z from "zod";
-import { getImageUrl } from "../../components/Rooms-section";
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 

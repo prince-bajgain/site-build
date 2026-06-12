@@ -1,7 +1,7 @@
 "use client";
 
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -13,19 +13,6 @@ type Room = {
   image: string;
   amenities: string[];
   price: number;
-};
-
-export const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
 };
 
 export default function RoomsGridSection() {
@@ -120,8 +107,7 @@ export default function RoomsGridSection() {
           style={{ padding: "0 1px" }}
         >
           {filteredRooms.map((room: any, index: number) => (
-            <Link
-              href={`/hotelrooms/${room.slug}`}
+            <div
               key={index}
               className="group flex flex-col"
             >
@@ -158,13 +144,12 @@ export default function RoomsGridSection() {
                       /Night
                     </span>
                   </p>
-
-                  <button className="bg-[#1a1a1a] px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-[#C9960C]">
-                    Book Now
-                  </button>
+                  <Link href={`/hotelrooms/${room.slug}`} className="bg-[#1a1a1a] px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-[#C9960C]">
+                     Book Now
+                  </Link>
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
