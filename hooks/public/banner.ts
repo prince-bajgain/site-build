@@ -7,5 +7,5 @@ export const useBanners = () => {
         queryKey: ["banners"],
         queryFn: getBanners,
         staleTime: Infinity,
-    })
+    });
 }

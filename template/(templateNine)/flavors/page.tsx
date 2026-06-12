@@ -3,8 +3,11 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const Flavors = () => {
+    const {data: banner} = useBanners();
     const {
         restaurantMenuData,
         resturantMenuCategoryList,
@@ -50,7 +53,7 @@ const Flavors = () => {
             {/* Hero Section */}
             <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
                 <Image
-                    src="/public/hotel-image.jpg"
+                    src={getImageUrl(banner?.resturant_and_menu_page) || "/public/hotel-image.jpg"}
                     alt="Restaurant & Menu - Hotel Darbar"
                     unoptimized
                     fill
