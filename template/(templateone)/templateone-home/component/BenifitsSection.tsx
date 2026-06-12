@@ -1,37 +1,18 @@
-const benefits = [
-  {
-    title: "Best Rate Guarantee",
-    description:
-      "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-  },
-  {
-    title: "24/7 Concierge Service",
-    description:
-      "Our dedicated concierge team is available around the clock to arrange theatre tickets, restaurant reservations, and bespoke experiences.",
-  },
-  {
-    title: "Prime Location",
-    description:
-      "Situated in the heart of Mayfair, steps away from Hyde Park, Bond Street, and London's finest cultural landmarks.",
-  },
-  {
-    title: "Personalised Experience",
-    description:
-      "From pillow preferences to dietary requirements, we remember every detail to tailor your stay perfectly.",
-  },
-  {
-    title: "Complimentary Upgrades",
-    description:
-      "Loyalty members enjoy complimentary room upgrades, late checkout, and exclusive access to our private lounge.",
-  },
-  {
-    title: "Wellness & Wellbeing",
-    description:
-      "Enjoy complimentary access to our spa facilities, morning yoga sessions, and a curated wellness minibar in every room.",
-  },
-];
+"use client";
+
+import { useAppSelector } from "@/store/hooks";
+
 
 export default function BenefitsSection() {
+  const { benefits: reduxBenefits } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
+  const benefits =
+    reduxBenefits.length > 0
+      ? (reduxBenefits as Array<{ title: string; description: string }>)
+      : [];
+
   return (
     <section className="bg-background py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-1 lg:px-2">
@@ -52,16 +33,16 @@ export default function BenefitsSection() {
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit) => (
+          {benefits?.slice(0,6).map((benefit:any) => (
             <div
-              key={benefit.title}
+              key={benefit.id}
               className="border border-foreground bg-background p-8"
             >
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-xl md:text-2xl font-bold text-primary mb-5 leading-snug"
               >
-                {benefit.title}
+                {benefit.name}
               </h3>
               <p className="text-[14px] leading-[1.85] text-primary">
                 {benefit.description}

@@ -1,6 +1,13 @@
+"use client"
+
+import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
+import { getImageUrl } from "./HeroSection";
 
 const AboutSection = () => {
+
+  const { about_us } = useAppSelector((state) => state.websiteContent);
+
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-1 lg:px-2">
@@ -10,7 +17,7 @@ const AboutSection = () => {
           <div className="flex-1">
             {/* Label */}
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-2">
-              About Us
+              {about_us?.banner_title}
             </p>
 
             {/* Heading + underline */}
@@ -18,30 +25,27 @@ const AboutSection = () => {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-4xl md:text-5xl font-light text-foregrounnd mb-3 leading-tight"
             >
-              Our Story
+              {about_us?.title1}
             </h2>
             <span className="block w-16 h-0.5 bg-primary mb-8" />
 
             {/* Body */}
             <p className="text-foreground leading-[1.9] text-sm md:text-[15px]">
-              Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
-              sophistication since 1892. Our grand architecture, impeccable service, and attention
-              to every detail create an unforgettable experience.
+              {about_us?.title2}
             </p>
-            <p className="text-foreground leading-[1.9] text-sm md:text-[15px] mt-5">
-              From our Michelin-starred restaurant to our world-class spa, every moment at The
-              Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
-              and discerning travelers from around the globe.
-            </p>
+            {/* <p className="text-foreground leading-[1.9] text-sm md:text-[15px] mt-5">
+              {about_us?.subtitle1}
+            </p> */}
           </div>
 
           {/* ─── Image Section ─── */}
           <div className="shrink-0 w-full md:w-auto">
-            <div className="relative w-full md:w-[560px] h-[300px] md:h-[380px] lg:h-[400px] overflow-hidden">
+            <div className="relative w-full md:w-140 h-75 md:h-95 lg:h-100 overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"
+                src={getImageUrl(about_us?.section_img ?? "")}
                 alt="The Royal Hotel — Interior"
                 fill
+                unoptimized
                 className="object-cover object-center"
                 priority
               />

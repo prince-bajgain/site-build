@@ -42,6 +42,15 @@ type RoomType = {
   image: string | null;
 };
 
+ type GuestTestimonials = {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  discription: string;
+  image: string | null;
+}
+
 type ContactInfo = {
   id: number;
   created_at: string;
@@ -64,7 +73,7 @@ type WebsiteContentState = {
   header_and_hero: HeaderAndHero | null;
   awards_and_recognition: Array<Record<string, unknown>>;
   benefits: Array<Record<string, unknown>>;
-  testemonials: Array<Record<string, unknown>>;
+  testemonials: Array<GuestTestimonials>;
   facilities_home_page: Array<Record<string, unknown>>;
   about_us: AboutUs | null;
   room_types: RoomType[];
@@ -178,6 +187,7 @@ export type {
   AboutUs,
   RoomType,
   ContactInfo,
+  GuestTestimonials,
   WebsiteContentState,
   CommonHomePageData,
 };

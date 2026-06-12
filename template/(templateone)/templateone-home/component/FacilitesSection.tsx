@@ -1,3 +1,6 @@
+"use client"
+
+import { useAppSelector } from "@/store/hooks";
 import { Wifi, Waves, Heart, Dumbbell, UtensilsCrossed } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -15,6 +18,9 @@ const facilities: FacilitiesProps[] = [
 ];
 
 export default function FacilitiesSection() {
+
+    const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+
     return (
         <section className="w-full bg-foreground py-20 lg:py-24">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">

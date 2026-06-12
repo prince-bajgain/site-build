@@ -1,30 +1,39 @@
-import { Award } from "lucide-react";
+"use client"
 
-interface AwardsProps {
-    title: string;
-    description: string;
-}
+import { useAppSelector } from "@/store/hooks";
+import Image from "next/image";
+import { getImageUrl } from "./HeroSection";
 
-const awards: AwardsProps[] = [
-    {
-        title: "Best Luxury Hotel",
-        description: "World Travel Awards",
-    },
-    {
-        title: "Two Michelin Stars",
-        description: "Michelin Guide",
-    },
-    {
-        title: "Five Star Rating",
-        description: "Forbes Travel Guide",
-    },
-    {
-        title: "Hotel of the Year",
-        description: "Condè Nast Traveler",
-    },
-];
+// interface AwardsProps {
+//     title: string;
+//     description: string;
+// }
+
+// const awards: AwardsProps[] = [
+//     {
+//         title: "Best Luxury Hotel",
+//         description: "World Travel Awards",
+//     },
+//     {
+//         title: "Two Michelin Stars",
+//         description: "Michelin Guide",
+//     },
+//     {
+//         title: "Five Star Rating",
+//         description: "Forbes Travel Guide",
+//     },
+//     {
+//         title: "Hotel of the Year",
+//         description: "Condè Nast Traveler",
+//     },
+// ];
 
 export default function AwardsSection() {
+
+    const awards_and_recognition = useAppSelector(
+        (state) => state.websiteContent.awards_and_recognition,
+    );
+
     return (
         <section className="w-full bg-background py-20 lg:py-24  text-center">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
@@ -43,17 +52,31 @@ export default function AwardsSection() {
                     <span className="block w-16 h-0.5 bg-primary" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 ">
-                    {awards.map((award) => (
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    {awards_and_recognition.map((award: any) => (
                         <div
-                            key={award.title}
-                            className="flex flex-col items-center justify-center border bg-background border-background/50 rounded-sm  mt-3 p-8 lg:p-12 gap-none"
+                            key={award.id}
+                            className="flex flex-col items-center text-center border border-background/50 bg-background rounded-sm p-8 lg:p-12 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                         >
-                            <Award className="w-12 h-12 text-primary mb-6" strokeWidth={1} />
-                            <h3 className="text-md md:text-lg font-bold text-primary mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
+                            {/* Award Icon */}
+                            <div className="relative flex items-center justify-center w-20 h-20 mb-5 rounded-full bg-primary/10 border border-primary/20 shadow-sm">
+                                <Image
+                                    src={getImageUrl(award.image)}
+                                    alt={award.title}
+                                    width={308}
+                                    height={28}
+                                    className="object-cover transition-transform duration-300 hover:scale-110"
+                                />
+                            </div>
+
+                            <h3
+                                className="text-lg md:text-xl font-bold text-primary mb-3"
+                                style={{ fontFamily: "var(--font-cormorant)" }}
+                            >
                                 {award.title}
                             </h3>
-                            <p className="text-md md:text-[15px]  text-primary ">
+
+                            <p className="text-sm md:text-[15px] text-primary/80 leading-relaxed">
                                 {award.description}
                             </p>
                         </div>
