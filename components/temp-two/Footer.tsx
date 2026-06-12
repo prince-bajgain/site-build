@@ -155,7 +155,7 @@ const Footer = () => {
             </Link>
 
             <Link
-              href="terms&conditions"
+              href="terms-conditions"
               className={` ${inter.className} text-background/80 text-xs hover:text-himalyan-3 transition-colors duration-200`}
             >
               TERMS & CONDITIONS

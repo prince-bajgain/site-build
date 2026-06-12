@@ -7,11 +7,14 @@ import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 
 const steps = ["Room Details", "Guest Info"];
 
 export default function BookingPage() {
+    const {data: bannerData} = useBanners();
 
     const { roomData: rooms = [] } = useCommonRoomPageData();
 
@@ -95,7 +98,7 @@ export default function BookingPage() {
         <div>
             {/* Banner */}
             <PageBanner
-                image="/public/about-banner.png"
+                image={getImageUrl(bannerData?.facilities_page) || "/public/about-banner.png"}
                 title="Book Your Stay"
                 name=""
             />
