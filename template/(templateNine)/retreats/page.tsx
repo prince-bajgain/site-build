@@ -4,10 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-
 
 export type Amenity = {
     name: string;

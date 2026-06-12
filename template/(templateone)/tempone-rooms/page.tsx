@@ -174,7 +174,7 @@ const RoomsAndSuites = () => {
                                         </div>
 
                                         <Link
-                                            href={`/hotelrooms/${room.id}`}
+                                            href={`/hotelrooms/${room.slug}`}
                                             className="bg-primary self-center  font-medium text-background text-[16px] px-4 py-2"
                                              style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
