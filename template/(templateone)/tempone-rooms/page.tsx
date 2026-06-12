@@ -9,6 +9,7 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter } from "next/navigation";
 import { Room } from "@/schema/public/room";
+import { useBanners } from "@/hooks/public/banner";
 
 const getImageUrl = (path?: string | null) => {
     if (!path) return "/placeholder.jpg";
@@ -25,6 +26,7 @@ const getImageUrl = (path?: string | null) => {
 
 
 const RoomsAndSuites = () => {
+     const { data: banner } = useBanners();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
     const router = useRouter();
@@ -85,7 +87,7 @@ const RoomsAndSuites = () => {
     return (
         <div>
             <PageBanner
-                image="/about-banner.png"
+                image={getImageUrl(banner?.rooms_page) || "/about-banner.png"}
                 title="Rooms & Suites"
                 name="bannerImage"
             />

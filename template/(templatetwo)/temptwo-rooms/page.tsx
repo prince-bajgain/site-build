@@ -12,6 +12,8 @@ import { BACKEND_URL } from "@/apiConfig/backendURL";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -92,22 +94,9 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   );
 }
 
-
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
-
 export default function RoomsSuites() {
   const ITEMS_PER_PAGE = 6;
+   const { data: banner } = useBanners();
   const [currentPage, setCurrentPage] = useState(1);
   const [categories, setCategories] = useState<string[]>(["ALL"]);
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -202,7 +191,7 @@ export default function RoomsSuites() {
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.rooms_page) || "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"}
           alt="Rooms & Suites"
           fill
           priority
