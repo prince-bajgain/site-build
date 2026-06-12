@@ -34,7 +34,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
   //   .slice(0, 6);
 
   return (
-    <div className="flex flex-col bg-[#E7E3DF] p-3 overflow-hidden group"
+    <div className="flex flex-col bg-foreground/30 p-3 overflow-hidden group"
       onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
       {/* Image */}
       <div className="relative overflow-hidden h-70 w-full">
@@ -51,17 +51,17 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
         <div className="flex items-start justify-between gap-4 mb-1">
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-3xl font-light text-[#463F37]"
+            className="text-3xl font-light text-foreground"
           >
             Room {room.room_number}
           </h3>
 
-          <span className="text-sm md:text-lg font-light text-[#6F6357] whitespace-nowrap mt-1">
+          <span className="text-sm md:text-lg font-light text-foreground whitespace-nowrap mt-1">
             ${room.price}/night
           </span>
         </div>
 
-        <p className="text-sm md:text-[18px] font-light text-[#6F6357] mb-4"
+        <p className="text-sm md:text-[18px] font-light text-foreground mb-4"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
           {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
         </p>

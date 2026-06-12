@@ -43,7 +43,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-primary-12">
+    <footer className="bg-foreground/90">
 
       {/* MAIN FOOTER */}
       <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">

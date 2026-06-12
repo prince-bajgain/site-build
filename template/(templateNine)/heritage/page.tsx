@@ -11,6 +11,9 @@ const Heritage = () => {
   const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
 
+  console.log(getImageUrl(banner?.our_story_page));
+  
+
   const aboutStats = [
     {
       value: `${aboutData?.team_member_counts || 0}`,
