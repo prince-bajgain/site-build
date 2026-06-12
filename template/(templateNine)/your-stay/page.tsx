@@ -8,6 +8,8 @@ import { useCreateBooking } from "@/hooks/public/booking";
 import GuestInfo from "./components/GuestInfo";
 import PaymentInfo from "./components/PaymentInfo";
 import { showAppToast } from "@/components/common/toaster";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const steps = ["Room Details", "Guest Info", "Payment"];
 
@@ -30,6 +32,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 const YourStay = () => {
+  const {data: bannerData} = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
 
   // Step 1
@@ -122,7 +125,7 @@ const YourStay = () => {
       {/* Hero Section */}
       <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
         <Image
-          src="/public/hotel-image.jpg"
+          src={getImageUrl(bannerData?.facilities_page) || "/public/hotel-image.jpg"}
           alt="Book Your Stay - Hotel Darbar"
           fill
           priority

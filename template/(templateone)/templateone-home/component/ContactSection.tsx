@@ -118,7 +118,7 @@ export default function ContactSection() {
           </div>
 
           {/* ───────── Right Column ───────── */}
-          <div className="flex flex-col bg-primary-12 p-7">
+          <div className="flex flex-col bg-background/20 p-7">
             <h3
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-3xl md:text-4xl font-light text-background mb-10"
@@ -144,7 +144,7 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="bg-transparent border-0 border-b border-foreground/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-foreground/30 focus-visible:ring-0 focus-visible:border-primary"
+                    className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
 
@@ -161,7 +161,7 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="bg-transparent border-0 border-b border-foreground/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-foreground/30 focus-visible:ring-0 focus-visible:border-primary"
+                    className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function ContactSection() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="bg-transparent border-0 border-b border-foreground/20 rounded-none px-0 pb-3 min-h-[140px] text-sm text-background placeholder:text-foreground/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
+                  className="bg-transparent border-0 border-b border-background/20 rounded-none px-0 pb-3 min-h-[140px] text-sm text-background placeholder:text-background/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
                 />
               </div>
 
