@@ -10,8 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
-
+import { CalendarIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 
 export const getImageUrl = (path?: string | null) => {
   if (!path) return "/placeholder.jpg";
@@ -26,9 +30,11 @@ export const getImageUrl = (path?: string | null) => {
   return `${BACKEND_URL}/media/${path}`;
 };
 
+
+
 export default function RoyalHotelHero() {
-  const [checkIn, setCheckIn] = React.useState("");
-  const [checkOut, setCheckOut] = React.useState("");
+  const [checkIn, setCheckIn] = React.useState<Date | undefined>();
+  const [checkOut, setCheckOut] = React.useState<Date | undefined>();
 
   const { header_and_hero, room_types } = useAppSelector(
     (state) => state.websiteContent,
@@ -61,32 +67,69 @@ export default function RoyalHotelHero() {
       </div>
 
       {/* Booking Bar */}
-      <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-5xl -translate-x-1/2 rounded-md bg-background p-4 shadow-2xl lg:p-6">
+      <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-6xl -translate-x-1/2 rounded-md bg-background p-4 shadow-2xl lg:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {/* Check In */}
           <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
-            <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
-              Check-In
-            </label>
-            <input
-              type="date"
-              value={checkIn}
-              onChange={(e) => setCheckIn(e.target.value)}
-              className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
-            />
+            <div className="space-y-2">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
+                Check-in
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-12 justify-start text-amber-500  text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkIn && "text-slate-400 font-medium"
+                    )}
+                  >
+                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkIn}
+                    onSelect={setCheckIn}
+                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
           </div>
 
           {/* Check Out */}
           <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
-            <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
-              Check-Out
-            </label>
-            <input
-              type="date"
-              value={checkOut}
-              onChange={(e) => setCheckOut(e.target.value)}
-              className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
-            />
+            <div className="space-y-2">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
+                Check-out
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkOut && "text-slate-400 font-medium"
+                    )}
+                  >
+                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkOut}
+                    onSelect={setCheckOut}
+                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
           </div>
 
           {/* Room Category — populated from Redux room_types */}
@@ -95,7 +138,7 @@ export default function RoyalHotelHero() {
               Room Category
             </label>
             <Select>
-              <SelectTrigger className="border-0 p-0 text-lg text-foreground shadow-none focus:ring-0">
+              <SelectTrigger className="h-12 border-slate-100 rounded-2xl font-bold px-5 bg-white text-amber-500  hover:bg-slate-50 hover:border-slate-200 transition-all">
                 <SelectValue placeholder="Select a room" />
               </SelectTrigger>
               <SelectContent>
@@ -119,7 +162,7 @@ export default function RoyalHotelHero() {
 
           {/* Button */}
           <div className="flex items-center justify-center px-2">
-            <Button className="h-14 w-full rounded-none bg-primary text-sm font-semibold uppercase tracking-wide text-background hover:bg-primary">
+            <Button className="h-14 w-full cursor-pointer rounded-none bg-primary text-sm font-semibold uppercase tracking-wide text-background hover:bg-primary">
               Check Availability
             </Button>
           </div>
