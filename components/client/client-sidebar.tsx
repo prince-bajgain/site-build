@@ -36,7 +36,7 @@ import {
 } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 
-const mainNavigation = [
+const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "Bookings", href: "/bookings", icon: ReceiptText },
   { title: "Rooms", href: "/rooms", icon: Building2 },
@@ -70,21 +70,6 @@ function matchesPath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-function NavItem({ item, pathname }: { item: { title: string; href: string; icon: any }; pathname: string }) {
-  const active = matchesPath(pathname, item.href)
-  const Icon = item.icon
-  return (
-    <SidebarMenuItem key={item.href}>
-      <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-        <Link href={item.href}>
-          <Icon className="size-4" />
-          <span>{item.title}</span>
-        </Link>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
-  )
-}
-
 export default function ClientSidebar() {
   const pathname = usePathname()
   const { toggleSidebar } = useSidebar()
@@ -96,9 +81,6 @@ export default function ClientSidebar() {
       [title]: !prev[title],
     }))
   }
-
-  const isWbExpanded = expandedItems[websiteBuilderNav.title]
-  const WbIcon = websiteBuilderNav.icon
 
   return (
     <Sidebar collapsible="icon" variant="sidebar" className="border-r border-border">
@@ -139,53 +121,60 @@ export default function ClientSidebar() {
 
       <SidebarContent className="px-2 pt-3">
         <SidebarMenu>
-          {mainNavigation.map((item) => (
-            <NavItem key={item.href} item={item} pathname={pathname} />
-          ))}
-        </SidebarMenu>
+          {topNavigation.map((item) => {
+            const active = matchesPath(pathname, item.href || "")
+            const Icon = item.icon
+            const hasSub = "sub" in item && item.sub
+            const isExpanded = expandedItems[item.title]
 
-        {/* Website Builder section with top border separator */}
-        <div className="mt-2 border-t border-border pt-2">
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={() => toggleExpand(websiteBuilderNav.title)}
-                className="cursor-pointer"
-                tooltip={websiteBuilderNav.title}
-              >
-                <WbIcon className="size-4" />
-                <span>{websiteBuilderNav.title}</span>
-                <ChevronDown
-                  className={`ml-auto size-4 transition-transform ${
-                    isWbExpanded ? "rotate-180" : ""
-                  }`}
-                />
-              </SidebarMenuButton>
-              {isWbExpanded && (
-                <SidebarMenuSub>
-                  {websiteBuilderNav.sub.map((subItem) => {
-                    const subActive = matchesPath(pathname, subItem.href)
-                    return (
-                      <SidebarMenuSubItem key={subItem.href}>
-                        <SidebarMenuSubButton
-                          asChild
-                          isActive={subActive}
-                        >
-                          <Link href={subItem.href}>{subItem.title}</Link>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    )
-                  })}
-                </SidebarMenuSub>
-              )}
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </div>
+            if (hasSub) {
+              return (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    onClick={() => toggleExpand(item.title)}
+                    className="cursor-pointer"
+                    tooltip={item.title}
+                  >
+                    <Icon className="size-4" />
+                    <span>{item.title}</span>
+                    <ChevronDown
+                      className={`ml-auto size-4 transition-transform ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </SidebarMenuButton>
+                  {isExpanded && (
+                    <SidebarMenuSub>
+                      {item.sub.map((subItem) => {
+                        const subActive = matchesPath(pathname, subItem.href)
+                        return (
+                          <SidebarMenuSubItem key={subItem.href}>
+                            <SidebarMenuSubButton
+                              asChild
+                              isActive={subActive}
+                            >
+                              <Link href={subItem.href}>{subItem.title}</Link>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        )
+                      })}
+                    </SidebarMenuSub>
+                  )}
+                </SidebarMenuItem>
+              )
+            }
 
-        <SidebarMenu>
-          {bottomMainNavigation.map((item) => (
-            <NavItem key={item.href} item={item} pathname={pathname} />
-          ))}
+            return (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
+                  <Link href={item.href!}>
+                    <Icon className="size-4" />
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          })}
         </SidebarMenu>
       </SidebarContent>
 
