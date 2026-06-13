@@ -27,7 +27,6 @@ export default function BookingLanding() {
     return (
         <div className="font-serif">
 
-
             {/* ── Booking Bar ── */}
             <div className="relative z-10 max-w-7xl mx-auto -mt-9 px-4">
                 <div className="bg-[#FDFDFD] border border-[#e8e0d0] grid grid-cols-1 md:grid-cols-[1fr_1fr_1.2fr_auto]">
@@ -45,7 +44,7 @@ export default function BookingLanding() {
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar mode="single" selected={checkIn} onSelect={setCheckIn} initialFocus />
+                            <Calendar mode="single" selected={checkIn} onSelect={setCheckIn} />
                         </PopoverContent>
                     </Popover>
 
@@ -62,7 +61,7 @@ export default function BookingLanding() {
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar mode="single" selected={checkOut} onSelect={setCheckOut} initialFocus />
+                            <Calendar mode="single" selected={checkOut} onSelect={setCheckOut} />
                         </PopoverContent>
                     </Popover>
 
