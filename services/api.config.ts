@@ -73,6 +73,9 @@ export const API_ENDPOINTS = {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
   },
+    ANALYTICS: {
+    DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
+  },
   ROOM: {
     GET_ALL_ROOMS: (page: number) => `/api/v1/public/rooms/?page=${page}`,
     GET_SPECIFIC_ROOM: (slug: string) => `/api/v1/public/rooms/${slug}/`,
