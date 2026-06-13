@@ -83,7 +83,7 @@ const GalleryPage = () => {
                 onClick={() => setActiveCategory(cat.slug)}
                 className={`px-5 py-2 border border-foreground/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
                   ? "bg-primary text-background"
-                  : "bg-transparent text-foreground/90 hover:bg-foreground/80"
+                  : "bg-transparent text-foreground/90 hover:text-background hover:bg-foreground/80"
                   }`}
               >
                 {cat.name}

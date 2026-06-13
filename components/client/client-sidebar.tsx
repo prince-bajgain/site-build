@@ -38,6 +38,10 @@ import { Button } from "@/components/ui/button"
 
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { title: "Bookings", href: "/bookings", icon: ReceiptText },
+  { title: "Rooms", href: "/rooms", icon: Building2 },
+  { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
+  { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
   {
     title: "Website Builder",
     icon: Wrench,
@@ -52,10 +56,6 @@ const topNavigation = [
       { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
     ],
   },
-  { title: "Bookings", href: "/bookings", icon: ReceiptText },
-  { title: "Rooms", href: "/rooms", icon: Building2 },
-  { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
-  { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
   { title: "Analytics", href: "/analytics", icon: BarChart3 },
   { title: "Plans", href: "/plans", icon: BriefcaseBusiness },
   { title: "SEO", href: "/seo", icon: ShieldCheck },

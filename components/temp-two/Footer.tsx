@@ -27,7 +27,7 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-himalyan-4 mt-0.5 shrink-0" />,
+      icon: <MapPin size={16} className="text-background/80 mt-0.5 shrink-0" />,
       text:
         contact_info?.address1,
     },
