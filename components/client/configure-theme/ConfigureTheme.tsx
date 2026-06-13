@@ -10,8 +10,9 @@ import {
   DEFAULT_THEME,
   ThemeColorKey,
 } from "./types";
-import { useThemeSettings } from "@/hooks/client/configure-theme/useTheme";
 
+import { useThemeSettings } from "@/hooks/client/configure-theme/useTheme";
+import { showAppToast } from "@/components/common/toaster";
 
 export default function ConfigureTheme() {
   const {
@@ -30,18 +31,81 @@ export default function ConfigureTheme() {
     }
   }, [themeSettings]);
 
-  const updateColor = (key: ThemeColorKey, value: string) => {
+  const updateColor = (
+    key: ThemeColorKey,
+    value: string
+  ) => {
     setTheme((prev) => ({
       ...prev,
       [key]: value,
     }));
   };
 
+  const getLuminance = (hex: string) => {
+    const color = hex.replace("#", "");
+
+    const r = parseInt(color.substring(0, 2), 16);
+    const g = parseInt(color.substring(2, 4), 16);
+    const b = parseInt(color.substring(4, 6), 16);
+
+    return 0.299 * r + 0.587 * g + 0.114 * b;
+  };
+
+  const isDark = (hex: string) =>
+    getLuminance(hex) < 100;
+
+  const isLight = (hex: string) =>
+    getLuminance(hex) > 180;
+
+  const isMedium = (hex: string) => {
+    const lum = getLuminance(hex);
+    return lum >= 80 && lum <= 180;
+  };
+
+  const validateTheme = () => {
+    if (!isDark(theme.foreground_color)) {
+      showAppToast({
+        title: "Invalid Theme",
+        subtitle:
+          "Foreground color must be dark for proper readability.",
+        type: "error"
+      });
+      return false;
+    }
+
+    if (!isLight(theme.background_color)) {
+      showAppToast({
+        title: "Invalid Theme",
+        subtitle:
+          "Background color must be light for proper contrast.",
+        type: "error"
+      });
+      return false;
+    }
+
+    if (!isMedium(theme.primary_color)) {
+      showAppToast({
+        title: "Invalid Theme",
+        subtitle:
+          "Primary color should be medium intensity (not too dark and not too bright).",
+        type: "error"
+      });
+      return false;
+    }
+
+    return true;
+  };
+
   const handleSave = async () => {
+    if (!validateTheme()) return;
+
     try {
       await updateThemeSettings(theme);
     } catch (error) {
-      console.error("Failed to save theme configuration:", error);
+      console.error(
+        "Failed to save theme configuration:",
+        error
+      );
     }
   };
 
