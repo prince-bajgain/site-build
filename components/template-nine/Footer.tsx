@@ -149,7 +149,7 @@ export default function FooterDarbar() {
             Privacy Policy
           </Link>
           <Link
-            href="/terms&conditions"
+            href="/terms-conditions"
             className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
           style={{ fontFamily: "'Cormorant Garamond'" }}>
             Terms & Conditions

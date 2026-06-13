@@ -38,7 +38,7 @@ export default function Pagination({
       <Button
         variant="outline"
         size="icon"
-        className="size-8 rounded-sm cursor-poism cursor-pointer border-neutral-4"
+        className="size-8 rounded-sm cursor-pointer border-neutral-4"
         onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
         disabled={currentPage === 1}
       >
@@ -51,7 +51,7 @@ export default function Pagination({
           return (
             <span
               key={`ellipsis-${index}`}
-              className="flex size-8 items-center justify-center rounded- cur bordersm cursor-pointerder-neutral-4 bg-background text-sm text-neutral-7"
+              className="flex size-8 items-center justify-center rounded-sm border border-neutral-4 bg-background text-sm text-neutral-7"
             >
               ...
             </span>
@@ -62,13 +62,14 @@ export default function Pagination({
 
         return (
           <Button
-            key={item}
+            key={`${item}-${index}`}
             variant={isActive ? "default" : "outline"}
             size="icon"
-            className={`size-8 rounded-sm text-sm font-medium ${isActive
-              ? "border-primary-6 bg-primary-6 text-neutral-1 hover:bg-primary-6"
-              : "border-neutral-4 text-neutral-8"
-              }`}
+            className={`size-8 rounded-sm text-sm font-medium ${
+              isActive
+                ? "border-primary-6 bg-primary-6 text-neutral-1 hover:bg-primary-6"
+                : "border-neutral-4 text-neutral-8"
+            }`}
             onClick={() => onPageChange(item)}
           >
             {item}
@@ -81,9 +82,7 @@ export default function Pagination({
         variant="outline"
         size="icon"
         className="size-8 rounded-sm cursor-pointer border-neutral-4"
-        onClick={() =>
-          onPageChange(Math.min(currentPage + 1, totalPages))
-        }
+        onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
         disabled={currentPage === totalPages}
       >
         <ChevronRight className="size-4" />

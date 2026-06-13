@@ -5,45 +5,52 @@ import { Inter } from "next/font/google";
 import CoreValuesHimalaya from "./component/Core_value";
 import LeaderShipTeamHimalya from "./component/LeaderShip_Team";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
+import { useEffect } from "react";
+import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
-
-const defaultStory =
-  "Nestled in the heart of London's Mayfair, The Royal Hotel has been a beacon of sophistication since 1892. Our grand architecture, impeccable service, and attention to every detail create an unforgettable experience.";
-
-const defaultStoryTwo =
-  "From our Michelin-starred restaurant to our world-class spa, every moment at The Royal is designed to exceed your expectations. We've hosted royalty, dignitaries, and discerning travelers from around the globe.";
-
 export default function AboutContent() {
-  const { aboutData } = useAboutPageData();
-
-   const aboutStats = [
-    {
-      value: `${aboutData?.team_member_counts || 0}`,
-      label: "Team Members",
-    },
-    {
-      value: `${aboutData?.year_of_establishment || 0}`,
-      label: "Years of Establishment",
-    },
-    {
-      value: `${aboutData?.happy_guests_count || 0}`,
-      label: "Happy Guests",
-    },
-    {
-      value: `${aboutData?.awards_count || 0}`,
-      label: "Awards & Recognition",
-    },
-  ];
+   const {data: banner} = useBanners();
+   const { aboutUs } = useTemplateAbout();
+   const safeAbout = aboutUs ?? null;
+ 
+   const stats = safeAbout
+     ? [
+       {
+         label: "Team Members",
+         value: safeAbout.team_member_counts ?? 0,
+       },
+       {
+         label: "Year of Establishment",
+         value: safeAbout.year_of_establishment ?? "-",
+       },
+       {
+         label: "Awards",
+         value: safeAbout.awards_count ?? 0,
+       },
+       {
+         label: "Awards",
+         value: safeAbout.awards_count ?? 0,
+       },
+     ]
+     : [];
+ 
+     useEffect(() => {
+       if(safeAbout){
+         console.log("About Content:",safeAbout);
+       }
+     },[safeAbout])
 
   return (
     <div>
       {/* Hero Banner */}
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         <Image
-          src={aboutData?.banner_img || "/goa_baech.jpg"}
-          alt={aboutData?.banner_title || "About Us — Easy Stay Hotel"}
+          src={getImageUrl(banner?.our_story_page) || "/goa_baech.jpg"}
+          alt={safeAbout?.banner_title || "About Us — Easy Stay Hotel"}
           unoptimized
           fill
           priority
@@ -56,7 +63,7 @@ export default function AboutContent() {
         {/* Heading */}
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
-            {aboutData?.banner_title || "About Us"}
+            {safeAbout?.banner_title || "About Us"}
           </h1>
         </div>
       </section>
@@ -70,14 +77,14 @@ export default function AboutContent() {
                 About Us
               </p>
               <h2 className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans">
-                {aboutData?.title1 || "Our Story"}
+                {safeAbout?.title1 || "Our Story"}
               </h2>
             </div>
 
             {/* Right — Body Text */}
             <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
               <p className={inter.className}>
-                {aboutData?.title2}
+                {safeAbout?.title2}
               </p>
             </div>
           </div>
@@ -85,8 +92,8 @@ export default function AboutContent() {
           {/* Full-width Image */}
           <div className="relative w-full h-65 md:h-90 lg:h-115 overflow-hidden rounded-xl">
             <Image
-              src={aboutData?.section_img || "/goa_baech.jpg"}
-              alt={aboutData?.title2 || "Easy Stay Hotel — interior"}
+              src={safeAbout?.section_img || "/goa_baech.jpg"}
+              alt={safeAbout?.title2 || "Easy Stay Hotel — interior"}
               fill
               unoptimized
               priority
@@ -96,9 +103,9 @@ export default function AboutContent() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-4 lg:pt-16">
-            {aboutStats.map((item) => (
+            {stats.map((item,index) => (
               <div
-                key={item.label}
+                key={`${item.label}-${index}`}
                 className="flex flex-col items-center text-center"
               >
                 <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-primary md:text-[42px]">

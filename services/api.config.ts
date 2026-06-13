@@ -55,6 +55,9 @@ export const API_ENDPOINTS = {
   STAFF: {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
+  DASHBOARD:{
+    DASHBOARD_BASE: `/api/v1/customer/dashboard/dashboard-data/`
+  },
   BOOKING: {
     BASE: `/api/v1/booking/bookings/`,
     DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
@@ -70,9 +73,20 @@ export const API_ENDPOINTS = {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
   },
-  ANALYTICS: {
-    DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
+  ROOM: {
+    GET_ALL_ROOMS: (page: number) => `/api/v1/public/rooms/?page=${page}`,
+    GET_SPECIFIC_ROOM: (slug: string) => `/api/v1/public/rooms/${slug}/`,
+    GET_ROOM_FACILITY_CATEGORIES: `/api/v1/public/room-facilities-categories/`,
+    GET_ROOM_FACILITY_ITEMS: `/api/v1/public/room-facilities-items/`,
+    GET_ROOM_TYPES: `/api/v1/public/room-types/`,
   },
+  BANNER: {
+    GET_ALL_BANNERS: `/api/v1/public/banner/get/`,
+  },
+  TERMS_CONDITIONS: {
+    GET_TERMS_AND_CONDITIONS: `/api/v1/public/terms-and-conditions/get`,
+    GET_PRIVACY_POLICY: `/api/v1/public/privacy-policy/get`
+  }
 };
 
 export default API_ENDPOINTS;

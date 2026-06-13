@@ -4,9 +4,11 @@ import { GalleryByCategoryResponseSchema, GalleryCategoryListSchema, GalleryCate
 // GET all galleries
 export const getGalleries = async () => {
   const res = await apiClient.get("/api/v1/public/gallery-image/");
-  console.log("res- gallery", res.data.results[0].image);
+  console.log("Our Gallery:", res.data?.results);
+  const parsedData = resultschema.parse(res.data?.results);
+  console.log("Parsed Gallery Data:", parsedData);
 
-  return resultschema.parse(res.data);
+  return parsedData;
   // return res.data
 };
 

@@ -3,14 +3,31 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import CoreValuesHimalaya from "./core_value/page";
+import {useEffect} from "react"
 import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
-import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
+import { useTemplateAbout } from "@/hooks/public/use-template-about";
+import { useBanners } from "@/hooks/public/banner";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const getImageUrl = (path?: string | null) => {
+  if (!path) return "/placeholder.jpg";
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (path.startsWith("/media/")) {
+    return `${BACKEND_URL}${path}`;
+  }
+
+  return `${BACKEND_URL}/media/${path}`;
+};
+
 export default function AboutUsPage() {
-  const { aboutData } = useAboutPageData();
-  const safeAbout = aboutData ?? null;
+  const { data: banner } = useBanners();
+  const { aboutUs } = useTemplateAbout();
+  const safeAbout = aboutUs ?? null;
 
   const stats = safeAbout
     ? [
@@ -33,14 +50,20 @@ export default function AboutUsPage() {
     ]
     : [];
 
+    useEffect(() => {
+      if(safeAbout){
+        console.log("About Content:",safeAbout);
+      }
+    },[safeAbout])
+
   return (
     <main className="bg-background min-h-screen">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src={aboutData?.banner_img || "/public/hotel-image.jpg"}
-          alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
+          src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
+          alt={aboutUs?.banner_title || "About Us - Hotel Darbar"}
           fill
           priority
           className="object-cover object-center"
@@ -53,7 +76,7 @@ export default function AboutUsPage() {
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
           >
-            About Us
+            {aboutUs?.banner_title || "About Us"}
           </h1>
         </div>
       </section>
@@ -97,7 +120,7 @@ export default function AboutUsPage() {
             >
               {safeAbout?.section_img ? (
                 <Image
-                  src={safeAbout.section_img}
+                  src={process.env.NEXT_PUBLIC_SERVER_URL+safeAbout.section_img}
                   alt="Hotel Interior"
                   fill
                   className="object-cover object-center"

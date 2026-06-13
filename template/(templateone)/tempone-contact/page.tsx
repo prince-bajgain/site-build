@@ -7,9 +7,11 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 import { ContactSkeleton } from "@/components/(public)/loader/contact";
+import { useBanners } from "@/hooks/public/banner";
 
 
 const ContactPage = () => {
+    const { data: banner } = useBanners();
     const [formData, setFormData] = useState({
         fullName: "",
         email: "",
@@ -61,7 +63,7 @@ const ContactPage = () => {
         <div>
             {/* Hero Banner */}
             <PageBanner
-                image="/public/about-banner.png"
+                image={banner?.contact_page || "/public/about-banner.png"}
                 title="Contact Us"
                 name=""
             />

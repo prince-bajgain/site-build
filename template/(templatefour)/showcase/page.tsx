@@ -10,6 +10,10 @@ import {
   selectCategories,
   selectGalleryStatus,
 } from "@/store/features/template/gallery-slice";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const defaultTabs = ["ALL", "ROOMS", "RESTAURANT & BAR", "FACILITIES"] as const;
 type Tab = string;
@@ -66,46 +70,44 @@ const allImages = [
 ];
 
 export default function GalleryPage() {
-  const [activeTab, setActiveTab] = useState<Tab>("ALL");
+  const {data: banner} = useBanners();
   const [lightbox, setLightbox] = useState<string | null>(null);
-
-  const galleries = useAppSelector(selectGalleries) || [];
-  const categories = useAppSelector(selectCategories) || [];
-  const status = useAppSelector(selectGalleryStatus);
-
-  const categoryMap: { [key: number]: string } = {};
-  categories.forEach((cat) => {
-    categoryMap[cat.id] = cat.name.toUpperCase();
-  });
-
-  const tabs =
-    categories.length > 0
-      ? ["ALL", ...categories.map((cat) => cat.name.toUpperCase())]
-      : defaultTabs;
-
-  const displayImages =
-    galleries.length > 0
-      ? galleries.map((g) => ({
-          id: g.id,
-          src: g.image,
-          alt: g.name,
-          category: categoryMap[g.category] || "FACILITIES",
-        }))
-      : allImages;
-
-  const displayed =
-    activeTab === "ALL"
-      ? displayImages
-      : displayImages.filter(
-          (img) => img.category.toLowerCase() === activeTab.toLowerCase()
-        );
+   const [activeCategory, setActiveCategory] =
+      useState<string>("ALL");
+  
+    // galleries
+    const isAll = activeCategory === "ALL";
+    const { data: allData, isLoading: isLoadingAll } = useGalleries();
+    const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
+  
+  
+    const galleries = isAll
+      ? (allData ?? [])
+      : (categoryData?.data?.data ?? []);
+  
+    const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+  
+    // categories
+    const { data: galleryCategories = [] } =
+      useGetGalleryCategories();
+  
+    // dynamic categories
+    const categories = [
+      { name: "ALL", slug: "ALL" },
+      ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
+    ];
+  
+    const filtered = galleries;
+  
+    if(isLoading) return <div>Loading ...</div>
+  
 
   return (
     <div>
       {/* ─── Hero Section ─── */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(banner?.gallery_page) || "/goa_baech.jpg"}
           alt="Gallery — Easy Stay Hotel"
           fill
           priority
@@ -125,18 +127,18 @@ export default function GalleryPage() {
           <div className="pt-14">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
-              {tabs.map((tab) => (
+              {categories.map((tab) => (
                 <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
+                  key={tab.slug}
+                  onClick={() => setActiveCategory(tab.slug)}
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
-                    activeTab === tab
+                    activeCategory === tab.slug
                       ? "bg-primary text-neutral-1 border-primary"
                       : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
                   )}
                 >
-                  {tab}
+                  {tab.name}
                 </button>
               ))}
             </div>
@@ -154,15 +156,15 @@ export default function GalleryPage() {
             ) : (
               <>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {displayed.map((img) => (
+                  {filtered.map((img) => (
                     <div
                       key={img.id}
-                      onClick={() => setLightbox(img.src)}
+                      onClick={() => setLightbox(img.image)}
                       className="relative overflow-hidden rounded-lg cursor-pointer group bg-background h-52 sm:h-76 md:h-106"
                     >
                       <Image
-                        src={img.src}
-                        alt={img.alt}
+                        src={img.image ? getImageUrl(img.image) : "/placeholder.jpg"}
+                        alt={img.name || "Gallery image"}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 768px) 50vw, 33vw"
@@ -175,7 +177,7 @@ export default function GalleryPage() {
                 </div>
 
                 {/* Empty state */}
-                {displayed.length === 0 && (
+                {filtered.length === 0 && (
                   <div className="text-center py-24 text-foreground/50 text-sm">
                     No images in this category yet.
                   </div>

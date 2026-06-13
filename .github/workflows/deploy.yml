@@ -25,7 +25,8 @@ jobs:
     - name: Build application
       env:
         NEXT_PUBLIC_FRONTEND_URL: https://app.sajilows.com/
-        NEXT_PUBLIC_SERVER_URL: https://templates-api.hamroyouthit.com/
+        NEXT_PUBLIC_SERVER_URL: https://templates-api.hamroyouthit.com
+        NEXT_PUBLIC_IMAGE_BASE_URL: https://templates-api.hamroyouthit.com
       run: npm run build
 
     - name: Prune devDependencies

@@ -1,66 +1,65 @@
 "use client";
 
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { useBanners } from "@/hooks/public/banner";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Gallery() {
-  const [active, setActive] = useState("ALL");
+  const { data: banner } = useBanners();
+  const [activeCategory, setActiveCategory] =
+    useState<string>("ALL");
 
-  const {
-    galleryList,
-    galleryCategoriesList,
-    galleryStatus,
-    error,
-  } = useCommonGalleryPageData();
+  // galleries
+  const isAll = activeCategory === "ALL";
+  const { data: allData, isLoading: isLoadingAll } = useGalleries();
+  const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
 
-  const galleries = galleryList ?? [];
-  const categoriesList = galleryCategoriesList ?? [];
-  const status = galleryStatus;
 
-  const categoryMap: Record<number, string> = {};
-  categoriesList.forEach((cat) => {
-    categoryMap[cat.id] = cat.name?.toUpperCase().trim();
-  });
+  const galleries = isAll
+    ? (allData ?? [])
+    : (categoryData?.data?.data ?? []);
 
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  // categories
+  const { data: galleryCategories = [] } =
+    useGetGalleryCategories();
+
+  // dynamic categories
   const categories = [
-    "ALL",
-    ...Array.from(
-      new Set(
-        categoriesList
-          .map((cat) => cat.name?.toUpperCase().trim())
-          .filter(Boolean)
-      )
-    ),
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
+  const filtered = galleries;
 
-  const displayImages = galleries.map((g) => ({
-    id: g.id,
-    src: g.image,
-    alt: g.name,
-    category: categoryMap[g.category] || "UNCATEGORIZED",
-  }));
+  if (isLoading) return <div>Loading ...</div>
 
-  const filtered =
-    active === "ALL"
-      ? displayImages
-      : displayImages.filter(
-        (img) =>
-          img.category?.toUpperCase().trim() ===
-          active.toUpperCase().trim()
-      );
+  const getImageUrl = (path?: string | null) => {
+    if (!path) return "/placeholder.jpg";
+
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+      return path;
+    }
+    if (path.startsWith("/media/")) {
+      return `${BACKEND_URL}${path}`;
+    }
+
+    return `${BACKEND_URL}/media/${path}`;
+  };
 
   return (
-    <div className="bg-himalyan-2 min-h-screen">
+    <div className="bg-background mb-20 min-h-screen">
 
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
+          src={getImageUrl(banner?.gallery_page) || "/placeholder.jpg"}
           alt="Rooms & Suites"
           fill
           unoptimized
@@ -69,7 +68,7 @@ export default function Gallery() {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-foreground/45" />
 
         <div className="absolute inset-0 flex items-center px-8 lg:px-16">
           <h1
@@ -86,14 +85,14 @@ export default function Gallery() {
         <div className="flex flex-wrap gap-3">
           {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              className={`${inter.className} px-5 py-2 text-sm tracking-[0.15em] uppercase border transition ${active === cat
-                ? "bg-[#463F37] text-white border-[#463F37]"
-                : "bg-transparent text-[#857668] border-[#463F37]/40 hover:border-[#463F37]"
+              key={cat.slug}
+              onClick={() => setActiveCategory(cat.slug)}
+              className={`${inter.className} px-5 py-2 cursor-pointer text-sm tracking-[0.15em] uppercase border transition ${activeCategory === cat.slug
+                ? "bg-foreground text-white border-foreground"
+                : "bg-transparent text-foreground/30 border-foreground/40 hover:border-foreground"
                 }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -114,8 +113,8 @@ export default function Gallery() {
                   className="relative overflow-hidden group w-full h-72 cursor-pointer"
                 >
                   <Image
-                    src={img.src}
-                    alt={img.alt || "gallery image"}
+                    src={getImageUrl(img.image) || "/placeholder.jpg"}
+                    alt={img.name || "gallery image"}
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, 33vw"

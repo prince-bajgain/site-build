@@ -4,9 +4,19 @@ import Image from "next/image";
 import LeaderShipTeam from "./component/Leadershiip_Team";
 import CoreValuesSection from "./component/Core_Values";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const Heritage = () => {
+  const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
+  
+  console.log("Image from backend:",banner?.our_story_page);
+  console.log("Image about us data",aboutData)
+  
+  console.log(getImageUrl(banner?.our_story_page));
+  console.log("About us image Url",getImageUrl(aboutData?.section_img));
+  
 
   const aboutStats = [
     {
@@ -33,7 +43,7 @@ const Heritage = () => {
       <section className="relative h-107.5 lg:h-135 overflow-hidden">
         {/* Background Image */}
         <Image
-          src={aboutData?.banner_img || "/public/hotel-image.jpg"}
+          src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
           alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
           unoptimized
           fill
@@ -60,7 +70,7 @@ const Heritage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen max-w-7xl mx-auto">
           <div className="relative lg:sticky lg:top-0 lg:h-screen overflow-hidden">
             <Image
-              src={aboutData?.section_img || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}
+              src={getImageUrl(aboutData?.section_img) || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}
               alt={aboutData?.banner_title || "Hotel Darbar — Our Story"}
               fill
               unoptimized

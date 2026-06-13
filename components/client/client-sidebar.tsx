@@ -42,26 +42,22 @@ const mainNavigation = [
   { title: "Rooms", href: "/rooms", icon: Building2 },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
   { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
+  {
+    title: "Website Builder",
+    icon: Wrench,
+    sub: [
+      { title: "Home", href: "/website-builder/home" },
+      { title: "About Us", href: "/website-builder/about-us" },
+      { title: "Rooms", href: "/website-builder/rooms" },
+      { title: "Restaurant & Menu", href: "/website-builder/restaurant-menu" },
+      { title: "Facilities", href: "/website-builder/facilities" },
+      { title: "Gallery", href: "/website-builder/gallery" },
+      { title: "Privacy Policy", href: "/website-builder/privacy-policy" },
+      { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
+    ],
+  },
   { title: "Analytics", href: "/analytics", icon: BarChart3 },
   { title: "Plans", href: "/plans", icon: BriefcaseBusiness },
-]
-
-const websiteBuilderNav = {
-  title: "Website Builder",
-  icon: Wrench,
-  sub: [
-    { title: "Home", href: "/website-builder/home" },
-    { title: "About Us", href: "/website-builder/about-us" },
-    { title: "Rooms", href: "/website-builder/rooms" },
-    { title: "Restaurant & Menu", href: "/website-builder/restaurant-menu" },
-    { title: "Facilities", href: "/website-builder/facilities" },
-    { title: "Gallery", href: "/website-builder/gallery" },
-    { title: "Privacy Policy", href: "/website-builder/privacy-policy" },
-    { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
-  ],
-}
-
-const bottomMainNavigation = [
   { title: "SEO", href: "/seo", icon: ShieldCheck },
   { title: "Domain", href: "/domain", icon: Globe },
   { title: "Configure Theme", href: "/configure-theme", icon: Settings2},

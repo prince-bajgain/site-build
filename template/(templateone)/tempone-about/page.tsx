@@ -7,25 +7,23 @@ import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import LeaderShipTeam from "./component/LeaderShip_Team";
 import CoreValues from "./component/CoreValues";
 import { useHomePageData } from "@/hooks/public/home";
-
+import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const AboutContent = () => {
+  const { data: banner } = useBanners();
   const { aboutUs } = useTemplateAbout();
-  const {data} = useHomePageData();
-  const bgImage = data?.data?.header_and_hero?.background_image;
-  console.log(bgImage, "bg image");
-  
-  // const title = data?.data?.header_and_hero?.title;
+  const { data } = useHomePageData();
+
   const sub_title = data?.data?.header_and_hero?.sub_title;
-  
 
   return (
     <div>
       {/* Hero Banner */}
       <PageBanner
-        image={bgImage || "/public/about-banner.png"}
-        title={sub_title || "About Us"}
-        name=""
+        image={banner?.our_story_page || "/public/about-banner.png"}
+        title={aboutUs?.banner_title || "About Us"}
+        name="AboutUsTitle"
       />
 
       {/* About Section */}
@@ -49,7 +47,7 @@ const AboutContent = () => {
               </h2>
               <span className="block w-16 h-0.5 bg-primary mb-8" />
               <p className="text-foreground/80 leading-[1.9] text-sm md:text-[15px] mt-5">
-                {aboutUs?.title2 }
+                {aboutUs?.title2}
               </p>
             </div>
 
@@ -57,7 +55,9 @@ const AboutContent = () => {
             <div className="shrink-0 w-full md:w-auto">
               <div className="relative w-full md:w-140 h-75 md:h-95 lg:h-100 overflow-hidden">
                 <Image
-                  src={aboutUs?.section_img || "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80"}
+                  src={
+                    getImageUrl(aboutUs?.section_img)
+                  }
                   alt={aboutUs?.banner_title || "The Royal Hotel — Interior"}
                   fill
                   unoptimized
@@ -72,7 +72,7 @@ const AboutContent = () => {
       </section>
 
       {/* Statistics Section */}
-      <section className="bg-primary-12 py-16 md:py-24">
+      <section className="bg-foreground py-16 md:py-24">
         <Container>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
 

@@ -6,7 +6,6 @@ export const useGalleries = () => {
   return useQuery({
     queryKey: ["galleries"],
     queryFn: getGalleries,
-    staleTime: 1000 * 60 * 5,
   });
 };
 

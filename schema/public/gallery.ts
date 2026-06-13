@@ -5,17 +5,12 @@ export const GallerySchema = z.object({
   id: z.number(),
   created_at: z.string(),
   updated_at: z.string(),
-  name: z.string(),
+  name: z.string().nullable(),
   image: z.string(), 
   category: z.number(),
 });
 
-export const resultschema = z.object({
-  count: z.number(),
-  next: z.string().nullable(),
-  previous: z.string().nullable(),
-  results: z.array(GallerySchema),
-});
+export const resultschema = z.array(GallerySchema);
 
 export type Gallery = z.infer<typeof GallerySchema>;
 

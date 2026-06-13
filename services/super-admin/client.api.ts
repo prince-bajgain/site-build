@@ -6,8 +6,8 @@ import {
 } from "@/schema/super-admin/client.schema";
 
 //GET CLIENT
-export const getClient = async () => {
-  const res = await apiClient.get("/api/v1/customer/client/");
+export const getClient = async (page = 1) => {
+  const res = await apiClient.get(`/api/v1/customer/client/?page=${page}`);
 
   return res.data;
 };

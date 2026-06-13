@@ -67,19 +67,18 @@ export default function ThemeCustomizer({
                   <div
                     className="w-6 h-6 rounded shadow-sm transition-transform group-hover:scale-105"
                     style={{
-                      backgroundColor: isValidHex
-                        ? value
-                        : "#000000",
+                      backgroundColor: isValidHex ? value : "#000000",
                     }}
                   />
 
                   <input
                     type="color"
-                    value={
-                      isValidHex ? value : "#000000"
-                    }
+                    value={isValidHex ? value : "#000000"}
                     onChange={(e) =>
-                      onColorChange(key, e.target.value)
+                      onColorChange(
+                        key,
+                        e.target.value.toUpperCase()
+                      )
                     }
                     className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
                   />

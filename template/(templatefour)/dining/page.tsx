@@ -1,7 +1,10 @@
 "use client";
 
-import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
+import { useBanners } from "@/hooks/public/banner";
+import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
+import { useMemo, useState } from "react";
 
 const menuSections = [
   {
@@ -27,7 +30,7 @@ function MenuSection({
   items,
 }: {
   title: string;
-  items: { name: string; price: string }[];
+  items: { id:number,created_at:string,updated_at:string,category:number,is_visible:boolean,name: string,price: number}[];
 }) {
   return (
     <div className="flex flex-col">
@@ -56,22 +59,38 @@ function MenuSection({
 }
 
 export default function RestaurantPage() {
-  const {
-    restaurantMenuData,
-    resturantMenuCategoryList,
-  } = useCommonMenuAndRestaurantPageData();
+  const {data: banner} = useBanners();
+  const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
+  const { data: menuItemsData, isLoading: itemsLoading } = useMenuItems();
 
-  console.log(restaurantMenuData, "restaurantMenuData");
-  console.log(resturantMenuCategoryList, "resturantMenuCategoryList");
-  const left = [menuSections[0], menuSections[2]];
-  const right = [menuSections[1], menuSections[3]];
+  const isLoading = categoriesLoading || itemsLoading;
 
+  const menuItems = menuItemsData?.results ?? [];
+  const firstCategory = categories?.[0]?.name ?? null;
+  
+  const [openCategory, setOpenCategory] = useState<string | null>(firstCategory);
+
+  const toggle = (label: string) => {
+    setOpenCategory((prev) => (prev === label ? null : label));
+  };
+
+  const groupedMenu = useMemo(() => {
+    return categories.map((category) => ({
+      label: category.name,
+      items: menuItems.filter((item) => item.category === category.id),
+    }));
+  }, [categories, menuItems]);
+
+  const half = Math.ceil(groupedMenu.length / 2);
+
+  const left = groupedMenu.slice(0, half);
+  const right = groupedMenu.slice(half);
   return (
     <div>
       {/* HERO SECTION */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src="/goa_baech.jpg"
+          src={getImageUrl(banner?.resturant_and_menu_page) || "/goa_beach.jpg"}
           alt="Restaurant — Easy Stay Hotel"
           fill
           priority
@@ -95,20 +114,20 @@ export default function RestaurantPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
 
             <div className="flex flex-col gap-14">
-              {left.map((section) => (
+              {left.map((section,index) => (
                 <MenuSection
-                  key={section.title}
-                  title={section.title}
+                  key={index}
+                  title={section.label}
                   items={section.items}
                 />
               ))}
             </div>
 
             <div className="flex flex-col gap-14">
-              {right.map((section) => (
+              {right.map((section,index) => (
                 <MenuSection
-                  key={section.title}
-                  title={section.title}
+                  key={index}
+                  title={section.label}
                   items={section.items}
                 />
               ))}

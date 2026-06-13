@@ -1,10 +1,13 @@
+import { BACKEND_URL } from "@/apiConfig/backendURL"
+import { getImageUrl } from "@/utils/getImageUrl"
 import Image, { StaticImageData } from "next/image"
 
 type PageBannerProps = {
   name: string
-  image: string | StaticImageData
+  image: string
   title: string
 }
+
 
 export default function PageBanner({ name, image, title }: PageBannerProps) {
   return (
@@ -14,7 +17,7 @@ export default function PageBanner({ name, image, title }: PageBannerProps) {
 
       {/* Background image */}
       <Image
-        src={image}
+        src={getImageUrl(image)}
         alt={name}
         fill
         priority
@@ -27,7 +30,7 @@ export default function PageBanner({ name, image, title }: PageBannerProps) {
           <h1 className="text-neutral-1 text-4xl md:text-7xl font-heading" style={{ fontFamily: 'var(--font-cormorant)' }}>
             {title}
           </h1>
-          <hr className="w-20 md:w-26 h-0.5 mb-7  bg-[#C9960C] border-0" />
+          <hr className="w-20 md:w-26 h-0.5 mb-7  bg-primary border-0" />
         </div>
 
       </div>

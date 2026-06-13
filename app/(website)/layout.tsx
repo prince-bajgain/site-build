@@ -40,7 +40,6 @@ export default function WebsiteLayout({
   const currentOrganization = useAppSelector(
     (state) => state.currentOrganization,
   );
-  
 
   console.log("demoooooo",currentOrganization);
   
@@ -50,6 +49,7 @@ export default function WebsiteLayout({
     (currentOrganization.templateId &&
       TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId]) ||
     TemplateOneLayout;
+
 
   return (
     <ThemeWrapper theme={currentOrganization.theme}>

@@ -1,16 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { rooms } from "./rooms-data";
-
-const tabs = ["ALL", "DELUXE ROOM", "PREMIUM SUITE", "PRESIDENTIAL VILLA"];
-
-
+import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { getImageUrl } from "@/utils/getImageUrl";
+import { useBanners } from "@/hooks/public/banner";
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
@@ -18,8 +17,8 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
             {/* Image — clickable */}
             <Link href={`/hotelrooms/${room.slug}`} className="relative w-full aspect-4/3 overflow-hidden block">
                 <Image
-                    src={room.image}
-                    alt={room.title}
+                    src={getImageUrl(room.image)}
+                    alt={room.title || "RoomImage"}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -35,13 +34,13 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
                 </Link>
 
                 <ul className="flex flex-wrap gap-x-3 gap-y-2">
-                    {room.amenities.map((a) => (
+                    {room.facilities.map((a,index) => (
                         <li
-                            key={a}
+                            key={index}
                             className="flex items-center gap-2 text-sm text-foreground/70"
                         >
                             <span className="w-1.5 h-1.5 text-sm rounded-full bg-primary/80" />
-                            {a}
+                            {a.name}
                         </li>
                     ))}
                 </ul>
@@ -68,19 +67,79 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
 }
 
 export default function RoomsPage() {
-    const [activeTab, setActiveTab] = useState("ALL");
+     const { data: banner } = useBanners();
+    const [categories, setCategories] = useState<string[]>(["ALL"]);
+    const [activeCategory, setActiveCategory] = useState("ALL");
+
+    const { data: rooms, isLoading } = useRooms();
+    const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+    useEffect(()=>{
+        console.log("Rooms Data:", rooms);
+    },[rooms]);
+
+    useEffect(() => {
+        if (roomTypesData?.length) {
+            const roomCategories = roomTypesData.map(
+                (type: any) => type.name.toUpperCase()
+            );
+
+            setCategories(["ALL", ...roomCategories]);
+        }
+    }, [roomTypesData]);
+
+    const mappedRooms =
+        (rooms as any)?.map((room: any) => {
+            const image =
+                room.images?.[0]?.image ||
+                room.main_image ||
+                "/placeholder.jpg"; // fallback prevents crash
+
+
+            return {
+                id: room.id,
+                name: room.name || `Room ${room.room_number}`,
+                price: Number(room.price),
+                guests: room.capacity || 0,
+                slug: room.slug || `room-${room.id}`,
+                facilities: room.facilities || [],
+
+                // room_type is OBJECT → use name safely
+                type: room.room_type?.name || "Standard",
+
+                // normalize category safely
+                category: room.room_type?.name?.toUpperCase() || "SINGLE",
+
+                image,
+            };
+        }) || [];
 
     const filteredRooms =
-        activeTab === "ALL"
-            ? rooms
-            : rooms.filter((room) => room.category === activeTab);
+        activeCategory === "ALL"
+            ? mappedRooms
+            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+
+    if (isLoading || RoomTypesLoading) {
+        return (
+            <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                {/* Spinner */}
+                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+
+                {/* Text */}
+                <p className="text-foreground/80 text-lg font-medium">
+                    Loading rooms...
+                </p>
+            </div>
+        );
+    }
+
 
     return (
         <main className="min-h-screen bg-background">
             {/* Hero Section */}
             <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
                 <Image
-                    src="/goa_baech.jpg"
+                    src={getImageUrl(banner?.rooms_page) || "/goa_baech.jpg"}
                     alt="Rooms & Suites"
                     fill
                     priority
@@ -101,14 +160,14 @@ export default function RoomsPage() {
             {/* Content */}
             <section className="bg-background mx-auto px-6 lg:px-18 py-18 md:py-22">
                 <div className="max-w-7xl mx-auto ">
-                    <div className="flex items-center justify-center gap-3 mb-12">
-                        {tabs.map((tab) => (
+                    <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
+                        {categories.map((tab) => (
                             <button
                                 key={tab}
-                                onClick={() => setActiveTab(tab)}
+                                onClick={() => setActiveCategory(tab)}
                                 className={cn(
                                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
-                                    activeTab === tab
+                                    activeCategory === tab
                                         ? "bg-primary text-neutral-1 border-primary"
                                         : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
                                 )}
@@ -123,7 +182,7 @@ export default function RoomsPage() {
 
                 {/* Room Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredRooms.map((room) => (
+                    {filteredRooms.map((room: any) => (
                         <RoomCard key={room.id} room={room} />
                     ))}
                 </div>
