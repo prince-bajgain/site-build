@@ -4,15 +4,17 @@ import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
 import type { RoomType } from "@/store/features/website-content-slice";
 import { getImageUrl } from "./HeroSection";
+import { useRouter } from "next/navigation";
 
 function RoomCard({ room }: { room: RoomType }) {
+  const router = useRouter();
   const imageUrl =
     room.image ?? "/placeholder-room.webp";
 
   return (
     <div
       className="relative group cursor-pointer h-full gap-6"
-    // onClick={() => router.push(`/rooms/${room.slug}`)}
+      onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}
     >
       {/* Image */}
       <Image
@@ -23,6 +25,7 @@ function RoomCard({ room }: { room: RoomType }) {
         className="object-cover object-center"
         sizes="(max-width: 768px) 100vw, 33vw"
       />
+
 
       {/* Default gradient */}
       <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-foreground/20 to-transparent transition-opacity duration-400 group-hover:opacity-0" />

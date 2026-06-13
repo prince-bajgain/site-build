@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
 
@@ -25,11 +25,19 @@ const getImageUrl = (path?: string | null) => {
 };
 
 
-const RoomsAndSuites = () => {
-     const { data: banner } = useBanners();
+const RoomsContent = () => {
+    const { data: banner } = useBanners();
+    const searchParams = useSearchParams();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
-    const [activeCategory, setActiveCategory] = useState("ALL");
+    const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "ALL");
     const router = useRouter();
+
+    useEffect(() => {
+        const categoryQuery = searchParams.get("category");
+        if (categoryQuery) {
+            setActiveCategory(categoryQuery);
+        }
+    }, [searchParams]);
 
     const { data: rooms, isLoading } = useRooms();
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
@@ -48,7 +56,7 @@ const RoomsAndSuites = () => {
 
     const mappedRooms = roomList.map((room: any) => {
         const image =
-            room.room_image?.[0]?.image ||   
+            room.room_image?.[0]?.image ||
             room.main_image ||
             "/placeholder.jpg";
 
@@ -56,8 +64,8 @@ const RoomsAndSuites = () => {
             id: room.id,
             name: room.name || `Room ${room.room_number}`,
             price: Number(room.price),
-            capacity: room.capacity || 0,      
-            room_number: room.room_number,     
+            capacity: room.capacity || 0,
+            room_number: room.room_number,
             type: room.room_type?.name || "Standard",
             slug: room.slug,
             category: room.room_type?.name?.toUpperCase() || "SINGLE",
@@ -164,11 +172,11 @@ const RoomsAndSuites = () => {
                                     <div className="flex justify-between px-4 py-3">
                                         <div>
                                             <h5 className="text-[20px] font-bold"
-                                            style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                                 Room {room.room_number}
                                             </h5>
                                             <p className="text-[17px] font-medium mt-1"
-                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                                 {room.capacity} Guest · {room.name}
                                             </p>
                                         </div>
@@ -176,7 +184,7 @@ const RoomsAndSuites = () => {
                                         <Link
                                             href={`/hotelrooms/${room.slug}`}
                                             className="bg-primary self-center  font-medium text-background text-[16px] px-4 py-2"
-                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             Book Now
                                         </Link>
@@ -189,6 +197,23 @@ const RoomsAndSuites = () => {
                 </Container>
             </section>
         </div>
+    );
+};
+
+const RoomsAndSuites = () => {
+    return (
+        <Suspense
+            fallback={
+                <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                    <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+                    <p className="text-foreground/80 text-lg font-medium">
+                        Loading rooms...
+                    </p>
+                </div>
+            }
+        >
+            <RoomsContent />
+        </Suspense>
     );
 };
 
