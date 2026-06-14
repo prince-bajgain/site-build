@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useAppSelector } from "@/store/hooks";
+import { useCreateContactMessage } from "@/hooks/public/contact";
 
 
 export default function ContactSection() {
@@ -24,9 +25,28 @@ export default function ContactSection() {
 
   const mapSrc = contact_info?.imap;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Create contact message
+  const contactMutation = useCreateContactMessage();
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
     e.preventDefault();
 
+    await contactMutation.mutateAsync({
+      name: form.fullName,
+      email: form.email,
+      message: form.message,
+    });
 
     setForm({
       fullName: "",
@@ -127,7 +147,7 @@ export default function ContactSection() {
               Send a Message
             </h3>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            <form className="flex flex-col gap-8">
 
               {/* Full Name + Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -140,11 +160,10 @@ export default function ContactSection() {
 
                   <Input
                     type="text"
+                    name="fullName"
                     placeholder="John Doe"
                     value={form.fullName}
-                    onChange={(e) =>
-                      setForm({ ...form, fullName: e.target.value })
-                    }
+                    onChange={handleChange}
                     className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
@@ -157,11 +176,10 @@ export default function ContactSection() {
 
                   <Input
                     type="email"
+                    name="email"
                     placeholder="john@example.com"
                     value={form.email}
-                    onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
-                    }
+                    onChange={handleChange}
                     className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                   />
                 </div>
@@ -174,18 +192,18 @@ export default function ContactSection() {
                 </label>
 
                 <Textarea
+                  name="message"
                   rows={6}
                   placeholder="How can we help you?"
-                  value={form.message}
-                  onChange={(e) =>
-                    setForm({ ...form, message: e.target.value })
-                  }
-                  className="bg-transparent border-0 border-b border-background/20 rounded-none px-0 pb-3 min-h-[140px] text-sm text-background placeholder:text-background/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
+                    value={form.message}
+                    onChange={handleChange}
+                  className="bg-transparent border-0 border-b border-background/20 rounded-none px-0 pb-3 min-h-35 text-sm text-background placeholder:text-background/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
                 />
               </div>
 
               {/* Submit Button */}
               <Button
+                onClick={handleSubmit}
                 type="submit"
                 className="w-full rounded-none bg-primary hover:bg-primary text-background text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
               >
