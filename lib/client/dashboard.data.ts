@@ -15,7 +15,7 @@ export type DashboardMetric = {
   id: string
   label: string
   value: string
-  change: string
+  change?: string
   icon: LucideIcon
   iconImageSrc?: string
   iconClassName: string

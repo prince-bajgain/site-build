@@ -25,7 +25,7 @@ export const API_ENDPOINTS = {
     UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
     GET_FACILITIES: `/api/v1/facilities/facilities/`,
     FACILITIES_BASE: `/api/v1/facilities/facilities/`,
-    CONTACT_GET:`/api/v1/contact/contact-info/get/`,
+    CONTACT_GET: `/api/v1/contact/contact-info/get/`,
     CONTACT_UPDATES: `/api/v1/contact/contact-info/update/`,
     GET_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/get/`,
     UPDATE_COMMON_BANNER_IMAGES: `/api/v1/common/banner-imgs/update/`,
@@ -55,7 +55,7 @@ export const API_ENDPOINTS = {
   STAFF: {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
-  DASHBOARD:{
+  DASHBOARD: {
     DASHBOARD_BASE: `/api/v1/customer/dashboard/dashboard-data/`
   },
   BOOKING: {
@@ -73,7 +73,7 @@ export const API_ENDPOINTS = {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
   },
-    ANALYTICS: {
+  ANALYTICS: {
     DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
   },
   ROOM: {
@@ -89,6 +89,9 @@ export const API_ENDPOINTS = {
   TERMS_CONDITIONS: {
     GET_TERMS_AND_CONDITIONS: `/api/v1/public/terms-and-conditions/get`,
     GET_PRIVACY_POLICY: `/api/v1/public/privacy-policy/get`
+  },
+  CONTACT_MESSAGES: {
+    GET_CONTACT_MESSAGES: `/api/v1/contact/contact-message/`
   }
 };
 

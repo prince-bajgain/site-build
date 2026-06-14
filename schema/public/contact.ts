@@ -31,8 +31,6 @@ export const ContactInfoResponseSchema = z.object({
 
 export type ContactInfo = z.infer<typeof ContactInfoSchema>;
 
-// Contact messages
-
 export const ContactMessageSchema = z.object({
   id: z.number(),
   created_at: z.string(),
@@ -47,7 +45,9 @@ export const CreateContactMessageSchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
   message: z.string().min(1, "Message is required"),
-  phone_number: z.string(),
+   phone_number: z
+    .string()
+    .regex(/^\+?[1-9]\d{6,14}$/, "Invalid phone number"),
 });
 
 export type CreateContactMessage = z.infer<typeof CreateContactMessageSchema>;

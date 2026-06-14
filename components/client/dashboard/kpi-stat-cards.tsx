@@ -8,7 +8,7 @@ import type { DashboardMetric } from "@/lib/client/dashboard.data"
 import { cn } from "@/lib/utils"
 
 type KpiStatCardsProps = {
-  metrics: DashboardMetric[]
+  metrics?: DashboardMetric[]
   isLoading?: boolean
 }
 
@@ -39,7 +39,7 @@ export function KpiStatCards({ metrics, isLoading }: KpiStatCardsProps) {
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {metrics.map((metric) => {
+      {metrics?.map((metric) => {
         const Icon = metric.icon
 
         return (
@@ -66,11 +66,6 @@ export function KpiStatCards({ metrics, isLoading }: KpiStatCardsProps) {
 
               <div>
                 <p className="text-3xl font-semibold text-foreground">{metric.value}</p>
-                <p className="mt-0.5 flex items-center gap-1 text-xs">
-                  <span className="font-semibold text-success-9">{metric.change}</span>
-                  <ArrowUp className="size-3 text-success-9" />
-                  <span className="text-neutral-7">From Yesterday</span>
-                </p>
               </div>
             </CardContent>
           </Card>
