@@ -1,22 +1,25 @@
 "use client"
-
 import { useDashboardRoomBookings } from "@/hooks/client/dashboard/useDashboardRoomBookings"
-import { useDashboardKpi } from "@/hooks/client/dashboard/useDashboardKpi"
-
 import { DashboardTopBar } from "./dashboard-top-bar"
 import { KpiStatCards } from "./kpi-stat-cards"
-import { QuickActionsPanel } from "./quick-actions-panel"
 import { RoomBookingsPanel } from "./room-bookings-panel"
+import { ContactMessagesBoard } from "./ContactMessagesBoard"
+import { useContactMessages } from "@/hooks/client/dashboard/useContactMessages"
+import { useDashboardStats } from "@/hooks/client/dashboard/useDashboardStats"
 
 export function ClientDashboardPageContent() {
-  const { metrics, isLoading } = useDashboardKpi()
-  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings()
+  const { data: cards, isLoading: isLoadingStats } = useDashboardStats();
+  const { data: contactMessages, isLoading: isLoadingMessages } = useContactMessages();
+
+  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings();
+
 
   return (
     <section className="space-y-4">
       <DashboardTopBar />
-      <KpiStatCards metrics={metrics} isLoading={isLoading} />
-      <QuickActionsPanel />
+      <KpiStatCards metrics={cards} isLoading={isLoadingStats} />
+      {/* <QuickActionsPanel /> */}
+      <ContactMessagesBoard messages={contactMessages} isLoading={isLoadingMessages} />
       <RoomBookingsPanel rows={rows} isLoading={isBookingsLoading} />
     </section>
   )

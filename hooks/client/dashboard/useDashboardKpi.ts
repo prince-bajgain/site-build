@@ -106,6 +106,7 @@ const mapApiDataToMetrics = (data: DashboardKpiData): DashboardMetric[] => {
 	];
 };
 
+
 export const useDashboardKpi = () => {
 	const query = useQuery({
 		queryKey: ["client", "dashboard", "kpi"],
