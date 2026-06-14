@@ -2,8 +2,43 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-
+import { useAppSelector } from "@/store/hooks";
+import { useState } from "react";
+import { getImageUrl } from "@/utils/getImageUrl";
 export default function GuestNoteSection() {
+    
+    const { testemonials } = useAppSelector((state) => state.websiteContent);
+    const [current, setCurrent] = useState(0);
+
+    const reviews =
+        testemonials?.length > 0
+            ? testemonials.map((t: any) => ({
+                id: t.id,
+                quote:
+                    t.description ??
+                    t.review ??
+                    t.comment ??
+                    t.text ??
+                    "",
+                name: t.name ?? t.guest_name ?? t.author ?? "",
+                avatar:
+                    t.avatar ??
+                    t.image ??
+                    t.profile_image ??
+                    "",
+            }))
+            : [];
+
+    const prev = () =>
+        setCurrent((i) => (i === 0 ? reviews.length - 1 : i - 1));
+
+    const next = () =>
+        setCurrent((i) => (i === reviews.length - 1 ? 0 : i + 1));
+
+    const review = reviews[current];
+
+    if (!review) return null;
+
     return (
         <section className="w-full bg-primary py-20 lg:py-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
@@ -13,9 +48,7 @@ export default function GuestNoteSection() {
                 </p>
 
                 <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold">
-                    “The Royal exceeds every expectation. The attention to detail
-                    is extraordinary — from the fresh orchids in the lobby to
-                    the perfectly turned-down beds each evening.”
+                    {review.quote}
                 </h2>
 
                 {/* User */}
@@ -24,16 +57,18 @@ export default function GuestNoteSection() {
                     {/* Avatar */}
                     <div className="relative w-9 h-9 rounded-full overflow-hidden">
                         <Image
-                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200"
-                            alt="Guest"
+                            src={getImageUrl(review.avatar)}
+                            unoptimized
                             fill
+                            sizes="(max-width: 1024px) 100vw, 500px"
+                            alt="Guest"
                             className="object-cover"
                         />
                     </div>
 
                     {/* Name */}
                     <p className="text-[13px] tracking-[0.12em] uppercase text-background">
-                        James Thorton
+                        {review.name}
                     </p>
                 </div>
 
@@ -41,12 +76,12 @@ export default function GuestNoteSection() {
                 <div className="flex items-center gap-4 mt-14">
 
                     {/* Prev */}
-                    <button className="w-12 h-12 rounded-full bg-background hover:bg-background transition-all duration-200 flex items-center justify-center">
+                    <button onClick={prev} className="w-12 h-12 rounded-full bg-background hover:bg-background transition-all duration-200 flex items-center justify-center cursor-pointer">
                         <ChevronLeft className="w-5 h-5 text-foreground" />
                     </button>
 
                     {/* Next */}
-                    <button className="w-12 h-12 rounded-full bg-background/30 hover:bg-background transition-all duration-200 flex items-center justify-center">
+                    <button onClick={next} className="w-12 h-12 rounded-full bg-background/30 hover:bg-background transition-all duration-200 flex items-center justify-center cursor-pointer">
                         <ChevronRight className="w-5 h-5 text-foreground" />
                     </button>
                 </div>
