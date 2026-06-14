@@ -6,30 +6,6 @@ import Image from "next/image";
 
 const inter = Inter({ subsets: ["latin"] })
 
-interface AwardsProps {
-    title: string;
-    description: string;
-}
-
-const awards: AwardsProps[] = [
-    {
-        title: "Best Luxury Hotel",
-        description: "World Travel Awards",
-    },
-    {
-        title: "Two Michelin Stars",
-        description: "Michelin Guide",
-    },
-    {
-        title: "Five Star Rating",
-        description: "Forbes Travel Guide",
-    },
-    {
-        title: "Hotel of the Year",
-        description: "Condè Nast Traveler",
-    },
-];
-
 export default function AwardsSection() {
     const awards_and_recognition = useAppSelector(
         (state) => state.websiteContent.awards_and_recognition,
