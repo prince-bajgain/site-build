@@ -31,8 +31,8 @@ publicApiClient.interceptors.request.use(async (config) => {
     config.headers = new AxiosHeaders(config.headers);
   }
 
-  config.headers.set("X-Frontend-Origin", frontendOrigin);
-  config.headers.set("X-Frontend-Host", frontendHost);
+  // config.headers.set("X-Frontend-Origin", frontendOrigin);
+  // config.headers.set("X-Frontend-Host", frontendHost);
 
   return config;
 });

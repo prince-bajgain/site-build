@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
   const {data: bannerData} = useBanners();
   return (
     <div className="bg-background min-h-screen ">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-18 md:py-22">
+      <div className="mx-auto">
 
        <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/>
 

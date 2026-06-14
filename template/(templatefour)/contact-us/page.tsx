@@ -15,6 +15,7 @@ export default function ContactPage() {
          lastName: "",
         email: "",
         message: "",
+        phone_number: "",
     });
 
     // Get contact info
@@ -36,12 +37,14 @@ export default function ContactPage() {
             name: formData.fullName,
             email: formData.email,
             message: formData.message,
+            phone_number: formData.phone_number,
         });
         setFormData({
             fullName: "",
             lastName: "",
             email: "",
             message: "",
+            phone_number: "",
         });
     };
 //     const contactInfo = [
@@ -163,6 +166,24 @@ export default function ContactPage() {
                                     type="email"
                                     name="email"
                                     value={formData.email}
+                                    onChange={handleChange}
+                                    className="w-full h-11 px-4 rounded-xl border border-background bg-background text-sm text-foreground placeholder:text-background outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                                    required
+                                />
+                            </div>
+
+                            {/* Phone Number */}
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="email"
+                                    className="block text-sm text-foreground tracking-wide"
+                                >
+                                    Phone Number
+                                </label>
+                                <input
+                                    type="text"
+                                    name="phone_number"
+                                    value={formData.phone_number}
                                     onChange={handleChange}
                                     className="w-full h-11 px-4 rounded-xl border border-background bg-background text-sm text-foreground placeholder:text-background outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                     required
