@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 import { Inter } from "next/font/google";
+import { useAppSelector } from "@/store/hooks";
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -17,8 +18,13 @@ const ContactSection = () => {
   });
 
   // Get contact info
-  const { data: contactInfoData } = useGetContactInfo();
-  const contact = contactInfoData?.data;
+  const { contact_info } = useAppSelector(
+    (state) => state.websiteContent
+  );
+
+  const address1 = contact_info?.address1;
+
+  const mapSrc = contact_info?.imap;
 
   // Create contact message
   const contactMutation = useCreateContactMessage();
@@ -59,8 +65,7 @@ const ContactSection = () => {
         />
       ),
       text:
-        contact?.address1 ||
-        "450 Lexicon Avenue, Financial District, New York, NY 10004",
+        contact_info?.address1
     },
     {
       icon: (
@@ -69,7 +74,7 @@ const ContactSection = () => {
           className="text-foreground shrink-0"
         />
       ),
-      text: contact?.phone_number1 || "+1 (212) 888-ARCH",
+      text: contact_info?.phone_number1,
     },
     {
       icon: (
@@ -78,7 +83,7 @@ const ContactSection = () => {
           className="text-foreground shrink-0"
         />
       ),
-      text: contact?.email1 || "arveshchaudhary@gmail.com",
+      text: contact_info?.email1,
     },
   ];
 
@@ -103,9 +108,7 @@ const ContactSection = () => {
                 </h2>
 
                 <p className={` ${inter.className} text-background/80 text-sm leading-relaxed mb-10 max-w-sm`}>
-                  Whether you have a question about our suites or wish to
-                  make a special request, our concierge team is at your
-                  service.
+                  {contact_info?.short_info}
                 </p>
               </div>
 
@@ -129,12 +132,12 @@ const ContactSection = () => {
 
               {/* Map */}
               <div className="w-full h-52 overflow-hidden rounded-sm">
-                {contact?.imap && (
+                {contact_info?.imap && (
                   <div className="w-full h-full">
                     <iframe
                       src={
-                        contact.imap?.match(/src="([^"]+)"/)?.[1] ||
-                        contact.imap?.replace(/"/g, "").trim()
+                        contact_info.imap?.match(/src="([^"]+)"/)?.[1] ||
+                        contact_info.imap?.replace(/"/g, "").trim()
                       }
                       className="w-full h-full border-0 rounded-sm"
                       allowFullScreen
@@ -178,7 +181,7 @@ const ContactSection = () => {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1">
-                     <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                       Email Address
                     </label>
 
@@ -195,7 +198,7 @@ const ContactSection = () => {
 
                 {/* Message */}
                 <div className="flex flex-col gap-1">
-                   <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                     Your Message
                   </label>
 
