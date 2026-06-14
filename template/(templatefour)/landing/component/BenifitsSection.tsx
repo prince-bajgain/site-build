@@ -1,39 +1,20 @@
-import React from "react";
+"use client"
 
-const benefits = [
-    {
-        title: "Best Rate Guarantee",
-        description:
-            "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-    },
-    {
-        title: "24/7 Concierge Service",
-        description:
-            "Our dedicated concierge team is available around the clock to arrange theatre tickets, restaurant reservations, and bespoke experiences.",
-    },
-    {
-        title: "Complimentary Upgrades",
-        description:
-            "Loyalty members enjoy complimentary room upgrades, late checkout, and exclusive access to our private lounge.",
-    },
-    {
-        title: "Personalised Experience",
-        description:
-            "From pillow preferences to dietary requirements, we remember every detail to tailor your stay perfectly.",
-    },
-    {
-        title: "Wellness & Wellbeing",
-        description:
-            "Enjoy complimentary access to our spa facilities, morning yoga sessions, and a curated wellness minibar in every room.",
-    },
-    {
-        title: "Prime Location",
-        description:
-            "Situated in the heart of Mayfair, steps away from Hyde Park, Bond Street, and London's finest cultural landmarks.",
-    },
-];
+import { useAppSelector } from "@/store/hooks";
+
+
 
 export default function BenefitsSection() {
+    const { benefits: reduxBenefits } = useAppSelector(
+        (state) => state.websiteContent,
+    );
+
+    const benefits =
+        reduxBenefits.length > 0
+            ? (reduxBenefits as Array<{ title: string; description: string }>)
+            : [];
+
+
     return (
         <section className="w-full bg-background py-20 lg:py-24">
             <div className="max-w-7xl mx-auto ">
@@ -48,19 +29,19 @@ export default function BenefitsSection() {
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12">
-                    {benefits.map((benefit) => (
-                        <div key={benefit.title} className="flex items-start gap-5">
+                    {benefits?.slice(0, 6).map((benefit:any) => (
+                        <div key={benefit.id} className="flex items-start gap-5">
 
-                            <div className="w-[2px] shrink-0 self-stretch bg-primary rounded-full" />
+                            <div className="w-0.5 shrink-0 self-stretch bg-primary rounded-full" />
 
                             <div>
                                 <h3
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                     className="text-[22px] font-light text-foreground mb-3 leading-snug"
                                 >
-                                    {benefit.title}
+                                    {benefit.name}
                                 </h3>
-                                <p className="text-[14px] leading-[1.85] text-foreground/60 max-w-[480px]">
+                                <p className="text-[14px] leading-[1.85] text-foreground/60 max-w-120">
                                     {benefit.description}
                                 </p>
                             </div>
