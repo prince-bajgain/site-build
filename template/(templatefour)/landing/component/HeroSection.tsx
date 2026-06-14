@@ -1,55 +1,64 @@
-"use client";
+"use client"
 
-import { ChevronDown } from "lucide-react";
+import { useAppSelector } from "@/store/hooks";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import Image from "next/image";
 import { useState } from "react";
-import { useHeroHeader } from "@/hooks/public/hero-header";
-import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function HeroSection() {
-  const { data } = useHeroHeader();
-  const commonHomePageData = useAppSelector(
-    (state) => state.websiteContent,
-  ) as any;
-  const hero = commonHomePageData?.hero ?? data?.data;
-  const title = hero?.title || hero?.name || "Welcome to Easy Stay";
-  const subTitle =
-    hero?.subtitle ||
-    hero?.sub_title ||
-    hero?.description ||
-    "Clean, comfortable rooms in prime locations — without the premium price tag. Book direct and save up to 30%.";
-  const bannerImage = hero?.background_image || hero?.backgroundImage;
 
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [category, setCategory] = useState("Deluxe Room");
+  const { header_and_hero, room_types } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
+  const heroTitle = header_and_hero?.title ?? "";
+  const heroSubtitle = header_and_hero?.sub_title ?? "";
+  const heroImage = header_and_hero?.background_image ?? "";
+  const heroImageFinalUrl = getImageUrl(heroImage);
+
+  const [checkIn, setCheckIn] = useState<Date | undefined>();
+  const [checkOut, setCheckOut] = useState<Date | undefined>();
+  const [selectedRoom, setSelectedRoom] = useState("");
 
   return (
     <main className="w-full bg-background">
       {/* ─── Hero Section ─── */}
-      <section className="relative w-full min-h-[760px] flex items-center overflow-hidden">
+      <section className="relative w-full min-h-190 flex items-center overflow-hidden">
         {/* Background Image */}
         <Image
-          src={bannerImage || "/goa_baech.jpg"}
-          alt="Easy Stay Hero"
+          src={getImageUrl(heroImageFinalUrl)}
+          alt={heroTitle}
           fill
           priority
           className="object-cover object-center"
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/30 to-foreground/50 z-10" />
+        <div className="absolute inset-0 bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/50 z-10" />
 
         {/* Hero Text */}
-        <div className="relative z-20 px-16 mt-[-60px]">
+        <div className="relative z-20 px-16 -mt-15">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background text-6xl lg:text-8xl font-light leading-[1.05] max-w-2xl mb-5 tracking-tight"
           >
-            {title}
+            {heroTitle}
           </h1>
           <p className="text-background/85 text-base lg:text-lg font-light max-w-md leading-relaxed">
-            {subTitle}
+            {heroSubtitle}
           </p>
         </div>
 
@@ -61,12 +70,30 @@ export default function HeroSection() {
               <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
                 Check-In
               </label>
-              <input
-                type="date"
-                value={checkIn}
-                onChange={(e) => setCheckIn(e.target.value)}
-                className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
-              />
+
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-12 justify-start text-amber-500  text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkIn && "text-slate-400 font-medium"
+                    )}
+                  >
+                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkIn}
+                    onSelect={setCheckIn}
+                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
 
             {/* Check-Out */}
@@ -74,12 +101,28 @@ export default function HeroSection() {
               <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
                 Check-Out
               </label>
-              <input
-                type="date"
-                value={checkOut}
-                onChange={(e) => setCheckOut(e.target.value)}
-                className="text-sm text-foreground bg-transparent outline-none cursor-pointer w-full"
-              />
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkOut && "text-slate-400 font-medium"
+                    )}
+                  >
+                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkOut}
+                    onSelect={setCheckOut}
+                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
 
             {/* Room Category */}
@@ -87,26 +130,35 @@ export default function HeroSection() {
               <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
                 Room Category
               </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="text-sm text-foreground bg-transparent outline-none cursor-pointer appearance-none w-full pr-6"
+              <Select
+                value={selectedRoom}
+                onValueChange={(value) => setSelectedRoom(value)}
               >
-                <option value="Deluxe Room">Deluxe Room</option>
-                <option value="Superior Room">Superior Room</option>
-                <option value="Junior Suite">Junior Suite</option>
-                <option value="Executive Suite">Executive Suite</option>
-                <option value="Presidential Suite">Presidential Suite</option>
-              </select>
-              <ChevronDown
-                className="absolute right-8 bottom-[22px] w-4 h-4 text-foreground pointer-events-none"
-                strokeWidth={1.5}
-              />
+                <SelectTrigger className="h-12 w-50 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0">
+                  <SelectValue placeholder="Select room category" />
+                </SelectTrigger>
+
+                <SelectContent className="rounded-xl">
+                  {room_types.length > 0 ? (
+                    room_types.map((room: any) => (
+                      <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
+                        {room.name}
+                      </SelectItem>
+                    ))
+                  ) : (
+                    <>
+                      <SelectItem value="deluxe">Deluxe Room</SelectItem>
+                      <SelectItem value="executive">Executive Suite</SelectItem>
+                      <SelectItem value="luxury">Luxury Suite</SelectItem>
+                    </>
+                  )}
+                </SelectContent>
+              </Select>
             </div>
 
             {/* CTA */}
             <div className="flex items-center px-3 py-3">
-              <button className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-8 cursor-pointer hover:bg-primary transition-colors duration-200 backgroundspace-nowrap h-full min-h-[52px]">
+              <button className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer hover:bg-primary transition-colors duration-200 backgroundspace-nowrap py-5">
                 Check Availability
               </button>
             </div>

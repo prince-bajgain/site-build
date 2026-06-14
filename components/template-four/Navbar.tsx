@@ -19,6 +19,9 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { useAppSelector } from "@/store/hooks";
+import Image from "next/image";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 type NavbarProps = {
   transparent?: boolean;
@@ -36,6 +39,11 @@ const navLinks = [
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+
+  const { header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
   // Current pathname
   const pathname = usePathname();
 
@@ -48,7 +56,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           : "sticky top-0 bg-foreground/90 backdrop-blur-sm shadow-sm"
       )}
     >
-      <div className="max-w-[1300px] mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-7 flex items-center justify-between h-17">
 
         {/* Logo */}
         <Link
@@ -58,7 +66,18 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             transparent ? "text-background" : "text-neutral-1"
           )}
         >
-          Easy Stay
+          {header_and_hero?.logo && (
+            <Image
+              src={getImageUrl(header_and_hero.logo)}
+              alt={header_and_hero.title ?? "Hotel Logo"}
+              width={120}
+              height={80}
+              unoptimized
+              className="w-24 max-w-30 object-contain"
+              priority
+            />
+          )}
+
         </Link>
 
         {/* Desktop Nav */}
@@ -121,7 +140,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           <SheetContent side="right" className="w-72 bg-background p-0">
             <div className="flex items-center justify-between px-6 py-5 border-b border-foreground">
               <span className="font-gill-sans text-sm text-neutral-1">
-                Easy Stay
+                {header_and_hero?.title}
               </span>
 
               <SheetClose asChild>

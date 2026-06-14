@@ -1,46 +1,41 @@
 "use client";
 
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
 export const AboutSection = () => {
+  const { about_us } = useAppSelector((state) => state.websiteContent);
+
   return (
     <section className="bg-background py-16 md:py-20 lg:py-24 px-6 lg:px-16">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start">
             <p
-             className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
-              About Us
+              className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
+              {about_us?.banner_title}
             </p>
             <h2
               // style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans "
             >
-              Our Story
+              {about_us?.title1}
             </h2>
           </div>
 
           {/* Right — Body Text */}
           <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-foreground">
             <p>
-              Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has
-              been a beacon of sophistication since 1892. Our grand
-              architecture, impeccable service, and attention to every detail
-              create an unforgettable experience.
-            </p>
-            <p>
-              From our Michelin-starred restaurant to our world-class spa,
-              every moment at The Royal is designed to exceed your
-              expectations. We&apos;ve hosted royalty, dignitaries, and discerning
-              travelers from around the globe.
+              {about_us?.title2}
             </p>
           </div>
         </div>
 
         {/* Full-width Image */}
-        <div className="relative w-full h-[260px] md:h-[360px] lg:h-[460px] overflow-hidden rounded-xl">
+        <div className="relative w-full h-65 md:h-90 lg:h-115 overflow-hidden rounded-xl">
           <Image
-            src="/goa_baech.jpg"
+            src={getImageUrl(about_us?.section_img ?? "")}
             alt="Easy Stay Hotel — interior"
             fill
             priority

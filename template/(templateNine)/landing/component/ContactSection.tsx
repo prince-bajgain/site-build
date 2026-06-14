@@ -7,10 +7,11 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 
 const ContactSection = () => {
-const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     message: "",
+    phone: "",
   });
 
   // Get contact info
@@ -38,12 +39,14 @@ const [formData, setFormData] = useState({
       name: formData.fullName,
       email: formData.email,
       message: formData.message,
+      phone_number: formData.phone,
     });
 
     setFormData({
       fullName: "",
       email: "",
       message: "",
+      phone: "",
     });
   };
 
@@ -132,6 +135,24 @@ const [formData, setFormData] = useState({
                     />
                   </div>
                 </div>
+                {/* Phone Number */}
+
+                <div>
+                  <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    Phone Number
+                  </label>
+
+                  <input
+                    type="text"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                  />
+                </div>
+
+
 
                 {/* Message */}
                 <div>

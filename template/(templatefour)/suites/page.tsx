@@ -10,6 +10,7 @@ import { rooms } from "./rooms-data";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useBanners } from "@/hooks/public/banner";
+import { useRouter, useSearchParams } from "next/navigation";
 
 function RoomCard({ room }: { room: (typeof rooms)[0] }) {
     return (
@@ -68,15 +69,30 @@ function RoomCard({ room }: { room: (typeof rooms)[0] }) {
 
 export default function RoomsPage() {
      const { data: banner } = useBanners();
+     const searchParams = useSearchParams();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
+       const router = useRouter();
 
     const { data: rooms, isLoading } = useRooms();
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
-    useEffect(()=>{
-        console.log("Rooms Data:", rooms);
-    },[rooms]);
+        useEffect(() => {
+        const categoryQuery = searchParams.get("category");
+        if (categoryQuery) {
+            setActiveCategory(categoryQuery);
+        }
+    }, [searchParams]);
+
+        useEffect(() => {
+        if (roomTypesData?.length) {
+            const roomCategories = roomTypesData.map(
+                (type: any) => type.name.toUpperCase()
+            );
+
+            setCategories(["ALL", ...roomCategories]);
+        }
+    }, [roomTypesData]);
 
     useEffect(() => {
         if (roomTypesData?.length) {
@@ -137,7 +153,7 @@ export default function RoomsPage() {
     return (
         <main className="min-h-screen bg-background">
             {/* Hero Section */}
-            <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
+            <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
                     src={getImageUrl(banner?.rooms_page) || "/goa_baech.jpg"}
                     alt="Rooms & Suites"

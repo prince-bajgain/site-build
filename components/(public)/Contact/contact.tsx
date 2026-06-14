@@ -72,6 +72,7 @@ export default function ContactPage({
         fullName: "",
         email: "",
         message: "",
+        phone: "",
     });
     // Create contact message
     const contactMutation = useCreateContactMessage();
@@ -92,11 +93,13 @@ export default function ContactPage({
             name: formData.fullName,
             email: formData.email,
             message: formData.message,
+            phone_number: formData.phone,
         });
         setFormData({
             fullName: "",
             email: "",
             message: "",
+            phone: "",
         });
     };
 
@@ -209,6 +212,20 @@ export default function ContactPage({
                                             style={{ borderColor: colors.inputBorderColor, color: colors.textColor, backgroundColor: colors.inputBackground }}
                                         />
                                     </div>
+                                </div>
+
+                                <div className="flex-1 flex flex-col gap-1">
+                                    <label className="font-bold text-[10px] tracking-widest uppercase" style={{ color: colors.mutedTextColor }}>
+                                        Phone Number
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        className="bg-transparent border-b text-sm py-2 outline-none"
+                                        style={{ borderColor: colors.inputBorderColor, color: colors.textColor, backgroundColor: colors.inputBackground }}
+                                    />
                                 </div>
 
                                 <div className="flex flex-col gap-1">
