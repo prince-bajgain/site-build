@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { useAppSelector } from "@/store/hooks";
 
 const navLinks = [
   { label: "About Us", href: "/aboutus" },
@@ -10,15 +11,19 @@ const navLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-
-const socialLinks = [
-  { label: "Facebook", href: "https://facebook.com" },
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "TikTok", href: "https://tiktok.com" },
-  { label: "Whatsapp", href: "https://whatsapp.com" },
-];
-
 export default function FooterDarbar() {
+
+  const { contact_info, header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
+  const socialLinks = [
+    { label: "Facebook", href: contact_info?.facebook_link ?? "#" },
+    { label: "Instagram", href: contact_info?.insta_link ?? "#" },
+    { label: "TikTok", href: contact_info?.tiktok_link ?? "#" },
+    { label: "Whatsapp", href: contact_info?.whatsapp_link ?? "#" },
+  ]
+
   return (
     <footer className="bg-light-4">
 
@@ -28,7 +33,7 @@ export default function FooterDarbar() {
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-neutral-1 text-3xl md:text-4xl font-light tracking-wide"
         >
-          Hotel Darbar
+          {header_and_hero?.title}
         </h2>
       </div>
 
@@ -44,7 +49,7 @@ export default function FooterDarbar() {
             <p className="text-neutral-1/80 text-lg leading-relaxed ml-6]"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              Defining excellence in luxury hospitality since 1995. A sanctuary for the refined traveler.
+              {header_and_hero?.sub_title}
             </p>
           </div>
 
@@ -82,7 +87,7 @@ export default function FooterDarbar() {
                 <MapPin className="w-4 h-4 text-neutral-1/70 shrink-0 mt-0.5" />
                 <span className="text-neutral-1/75 text-[17px] leading-relaxed"
                   style={{ fontFamily: "'Cormorant Garamond'" }}>
-                  Kathmandu, Nepal
+                  {contact_info?.address1}
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -90,17 +95,17 @@ export default function FooterDarbar() {
                 <a
                   href="tel:+97712345678"
                   className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors"
-                style={{ fontFamily: "'Cormorant Garamond'" }}>
-                  +977 1 234 5678
+                  style={{ fontFamily: "'Cormorant Garamond'" }}>
+                  {contact_info?.phone_number1}
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-neutral-1/70 shrink-0" />
                 <a
-                  href="mailto:himalaya@company.com"
+                  href={`mailto:${contact_info?.email1}`}
                   className="text-neutral-1/75 text-[17px] hover:text-neutral-1 transition-colors"
-                style={{ fontFamily: "'Cormorant Garamond'" }}>
-                  himalaya@company.com
+                  style={{ fontFamily: "'Cormorant Garamond'" }}>
+                  {contact_info?.email1}
                 </a>
               </div>
             </div>
@@ -137,21 +142,21 @@ export default function FooterDarbar() {
 
       {/* ─── Bottom Bar ─── */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex  [17px]:flex-row items-center justify-center gap-4 [17px]:gap-8 text-center">
-        <p className="text-neutral-1/60 text-[14px]" 
-        style={{ fontFamily: "'Cormorant Garamond'" }}>
+        <p className="text-neutral-1/60 text-[14px]"
+          style={{ fontFamily: "'Cormorant Garamond'" }}>
           © {new Date().getFullYear()}.All rights reserved.
         </p>
         <div className="flex items-center gap-6">
           <Link
             href="/privacy-policy"
             className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
-          style={{ fontFamily: "'Cormorant Garamond'" }}>
+            style={{ fontFamily: "'Cormorant Garamond'" }}>
             Privacy Policy
           </Link>
           <Link
             href="/terms-conditions"
             className="text-neutral-1/60 text-[14px] hover:text-neutral-1 transition-colors"
-          style={{ fontFamily: "'Cormorant Garamond'" }}>
+            style={{ fontFamily: "'Cormorant Garamond'" }}>
             Terms & Conditions
           </Link>
         </div>
