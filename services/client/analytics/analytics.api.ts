@@ -14,5 +14,6 @@ export type DashboardStatsResponse = {
 
 export const getDashboardStats = async (): Promise<DashboardStatsResponse> => {
   const response = await apiClient.get(API_ENDPOINTS.ANALYTICS.DASHBOARD_STATS);
-  return response.data?.data ?? response.data;
+  
+  return response.data.data;
 };
