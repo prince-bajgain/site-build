@@ -15,6 +15,7 @@ const ContactSection = () => {
     fullName: "",
     email: "",
     message: "",
+    phone: "",
   });
 
   // Get contact info
@@ -47,12 +48,14 @@ const ContactSection = () => {
       name: formData.fullName,
       email: formData.email,
       message: formData.message,
+      phone_number: formData.phone,
     });
 
     setFormData({
       fullName: "",
       email: "",
       message: "",
+      phone: "",
     });
   };
 
@@ -194,6 +197,21 @@ const ContactSection = () => {
                     />
                   </div>
 
+                </div>
+
+                {/* phone number */}
+                <div className="flex flex-col gap-1">
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                    Phone Number
+                  </label>
+
+                  <input
+                    type="text"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="bg-transparent border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300 w-70"
+                  />
                 </div>
 
                 {/* Message */}

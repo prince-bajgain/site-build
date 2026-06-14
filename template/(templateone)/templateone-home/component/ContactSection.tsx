@@ -15,6 +15,7 @@ export default function ContactSection() {
     fullName: "",
     email: "",
     message: "",
+    phone: "",
   });
 
   const { contact_info } = useAppSelector(
@@ -46,12 +47,14 @@ export default function ContactSection() {
       name: form.fullName,
       email: form.email,
       message: form.message,
+      phone_number: form.phone,
     });
 
     setForm({
       fullName: "",
       email: "",
       message: "",
+      phone: "",
     });
   };
 
@@ -185,6 +188,22 @@ export default function ContactSection() {
                 </div>
               </div>
 
+              {/* Phone */}
+              <div>
+                <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
+                  Phone Number
+                </label>
+
+                <Input
+                  type="text"
+                  name="phone"
+                  placeholder="+1 234 567 8901"
+                  value={form.phone}
+                  onChange={handleChange}
+                  className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
+                />
+              </div>
+
               {/* Message */}
               <div>
                 <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
@@ -195,8 +214,8 @@ export default function ContactSection() {
                   name="message"
                   rows={6}
                   placeholder="How can we help you?"
-                    value={form.message}
-                    onChange={handleChange}
+                  value={form.message}
+                  onChange={handleChange}
                   className="bg-transparent border-0 border-b border-background/20 rounded-none px-0 pb-3 min-h-35 text-sm text-background placeholder:text-background/20 resize-none focus-visible:ring-0 focus-visible:border-primary"
                 />
               </div>
