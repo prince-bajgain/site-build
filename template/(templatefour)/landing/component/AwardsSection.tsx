@@ -26,11 +26,12 @@ export default function AwardsSection() {
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 ">
-                    {awards_and_recognition?.map((award: any) => (
-                        <div
-                            key={award.id}
-                            className="flex flex-col items-center justify-center border bg-background border-primary rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
-                        >
+                    {awards_and_recognition?.length ? (
+                        awards_and_recognition?.map((award: any) => (
+                            <div
+                                key={award.id}
+                                className="flex flex-col items-center justify-center border bg-background border-primary rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
+                            >
                             <Image
                                 src={getImageUrl(award.image)}
                                 alt={award.title}
@@ -46,7 +47,16 @@ export default function AwardsSection() {
                                 {award.description}
                             </p>
                         </div>
-                    ))}
+                        ))) :
+                        <div className="col-span-full flex items-center justify-center min-h-64 py-20">
+                            <p
+                                className="text-lg font-light text-black"
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                            >
+                                No awards available
+                            </p>
+                        </div>
+                    }
                 </div>
             </div>
 

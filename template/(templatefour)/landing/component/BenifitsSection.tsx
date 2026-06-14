@@ -28,27 +28,35 @@ export default function BenefitsSection() {
                     What makes us different
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12">
-                    {benefits?.slice(0, 6).map((benefit:any) => (
-                        <div key={benefit.id} className="flex items-start gap-5">
 
-                            <div className="w-0.5 shrink-0 self-stretch bg-primary rounded-full" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12">
+                        {benefits.length > 0 ? (
+                            benefits.slice(0, 6).map((benefit: any) => (
+                                <div key={benefit.id} className="flex items-start gap-5">
+                                    <div className="w-0.5 shrink-0 self-stretch bg-primary rounded-full" />
 
-                            <div>
-                                <h3
-                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[22px] font-light text-foreground mb-3 leading-snug"
-                                >
-                                    {benefit.name}
-                                </h3>
-                                <p className="text-[14px] leading-[1.85] text-foreground/60 max-w-120">
-                                    {benefit.description}
+                                    <div>
+                                        <h3
+                                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                            className="text-[22px] font-light text-foreground mb-3 leading-snug"
+                                        >
+                                            {benefit.name}
+                                        </h3>
+
+                                        <p className="text-[14px] leading-[1.85] text-foreground/60 max-w-120">
+                                            {benefit.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <div className="col-span-full text-center">
+                                <p className="text-[14px] leading-[1.85] text-foreground/60">
+                                    No benefits available yet.
                                 </p>
                             </div>
-
-                        </div>
-                    ))}
-                </div>
+                        )}
+                    </div>
 
             </div>
         </section>

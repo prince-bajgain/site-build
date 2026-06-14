@@ -6,7 +6,7 @@ import { useAppSelector } from "@/store/hooks";
 import { useState } from "react";
 import { getImageUrl } from "@/utils/getImageUrl";
 export default function GuestNoteSection() {
-    
+
     const { testemonials } = useAppSelector((state) => state.websiteContent);
     const [current, setCurrent] = useState(0);
 
@@ -37,7 +37,21 @@ export default function GuestNoteSection() {
 
     const review = reviews[current];
 
-    if (!review) return null;
+    if (reviews.length === 0) {
+        return (
+            <section className="w-full bg-primary py-20 lg:py-24 overflow-hidden">
+                <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+                    <p className="text-[15px] font-medium uppercase text-neutral-1 mb-8 font-georgia">
+                        A Guest&apos;s Note
+                    </p>
+
+                    <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold">
+                        No guest reviews available yet.
+                    </h2>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="w-full bg-primary py-20 lg:py-24 overflow-hidden">
