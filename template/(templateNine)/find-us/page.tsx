@@ -13,6 +13,7 @@ const ContactContent = () => {
     fullName: "",
     email: "",
     message: "",
+    phone_number: "",
   });
 
   // Get contact info
@@ -40,12 +41,14 @@ const ContactContent = () => {
       name: formData.fullName,
       email: formData.email,
       message: formData.message,
+      phone_number: formData.phone_number,
     });
 
     setFormData({
       fullName: "",
       email: "",
       message: "",
+      phone_number: ""
     });
   };
 
@@ -183,6 +186,21 @@ const ContactContent = () => {
                       name="email"
                        style={{ fontFamily: "'Cormorant Garamond', serif"}}
                       value={formData.email}
+                      onChange={handleChange}
+                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      Phone
+                    </label>
+
+                    <input
+                      type="text"
+                      name="phone_number"
+                       style={{ fontFamily: "'Cormorant Garamond', serif"}}
+                      value={formData.phone_number}
                       onChange={handleChange}
                       className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
                     />

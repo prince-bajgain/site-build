@@ -97,7 +97,7 @@ import { getImageUrl } from "@/utils/getImageUrl";
                 {/* Hero Banner */}
                 <section className="relative w-full h-80 md:h-125 overflow-hidden">
                     <Image
-                        src={getImageUrl(bannerData?.facilities_page) || "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"}
+                        src={getImageUrl(bannerData?.booking_page) || "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"}
                         alt="Booking Banner"
                         fill
                         priority

@@ -31,14 +31,29 @@ const getImageUrl = (path?: string | null) => {
 
 const GalleryPage = () => {
   const { data: banner } = useBanners();
-  const [activeCategory, setActiveCategory] =
-    useState<string>("ALL");
+  const [activeCategory, setActiveCategory] = useState<string>("ALL");
+  
+  // Track the image currently opened in the pop-out modal
+  const [selectedImage, setSelectedImage] = useState<Gallery | null>(null);
+
+  // Block body scroll when modal is active
+  useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    // Cleanup function to reset body scroll if component unmounts unexpectedly
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [selectedImage]);
 
   // galleries
   const isAll = activeCategory === "ALL";
   const { data: allData, isLoading: isLoadingAll } = useGalleries();
   const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
-
 
   const galleries = isAll
     ? (allData ?? [])
@@ -46,10 +61,8 @@ const GalleryPage = () => {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-
   // categories
-  const { data: galleryCategories = [] } =
-    useGetGalleryCategories();
+  const { data: galleryCategories = [] } = useGetGalleryCategories();
 
   // dynamic categories
   const categories = [
@@ -60,7 +73,7 @@ const GalleryPage = () => {
   // filtered list (already filtered by server or "ALL")
   const filtered = galleries;
 
-  if(isLoading) return <div>Loading ...</div>
+  if (isLoading) return <div>Loading ...</div>
 
   return (
     <div>
@@ -100,7 +113,8 @@ const GalleryPage = () => {
               {filtered.map((image: Gallery) => (
                 <div
                   key={image.id}
-                  className="relative w-full aspect-4/3 overflow-hidden group"
+                  onClick={() => setSelectedImage(image)} // Open modal on click
+                  className="relative w-full aspect-4/3 overflow-hidden group cursor-pointer"
                 >
                   <Image
                     src={getImageUrl(image.image)}
@@ -115,6 +129,45 @@ const GalleryPage = () => {
           )}
         </Container>
       </section>
+
+      {/* Lightbox Pop-out Modal */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity duration-300"
+          onClick={() => setSelectedImage(null)} // Close when clicking the background
+        >
+          {/* Close Button */}
+          <button 
+            className="absolute top-6 right-6 text-white text-3xl font-light hover:text-gray-300 transition-colors z-50 cursor-pointer focus:outline-none"
+            onClick={() => setSelectedImage(null)}
+          >
+            &times;
+          </button>
+
+          {/* Image Container */}
+          <div 
+            className="relative max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside the image area
+          >
+            <div className="relative w-full h-full max-h-[80vh] aspect-4/3 md:aspect-auto">
+              <Image
+                src={getImageUrl(selectedImage.image)}
+                alt={selectedImage.name || "Expanded view"}
+                fill
+                unoptimized
+                className="object-contain"
+              />
+            </div>
+            
+            {/* Optional Caption */}
+            {selectedImage.name && (
+              <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-white/90 text-sm tracking-wide bg-black/40 px-4 py-1 rounded-full pointer-events-none">
+                {selectedImage.name}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

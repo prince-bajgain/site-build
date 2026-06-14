@@ -32,10 +32,10 @@ export default function FacilitiesSection() {
 
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                    {facilities_home_page.map((faclities: any) => (
+                    {facilities_home_page.map((faclities: any, index: number) => (
                         <div
-                            key={`${name}`}
-                            className="border border-foreground/95 bg-foreground/95 
+                            key={index}
+                            className="border border-background/10 bg-background/10
       flex flex-col items-center justify-center 
       py-6 px-6 text-center"
                         >

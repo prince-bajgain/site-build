@@ -47,6 +47,7 @@ export const CreateContactMessageSchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
   message: z.string().min(1, "Message is required"),
+  phone_number: z.string(),
 });
 
 export type CreateContactMessage = z.infer<typeof CreateContactMessageSchema>;

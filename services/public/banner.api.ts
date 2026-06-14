@@ -5,5 +5,6 @@ import apiClient from "../axios-api-client";
 export const getBanners = async () => {
     const res = await apiClient.get(API_ENDPOINTS.BANNER.GET_ALL_BANNERS);
     const parsedData = BannerSchema.parse(res.data.data);
+    
     return parsedData;
 }
