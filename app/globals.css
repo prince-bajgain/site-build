@@ -367,8 +367,6 @@
 }
 
 .app-toast {
-  background: #039855 !important;
-  color: #ffffff !important;
   width: min(360px, calc(100vw - 1rem));
   max-width: min(560px, calc(120vw - 1rem));
   border-radius: 10px;
@@ -435,7 +433,7 @@
   justify-content: center;
   border-radius: 9999px;
   background: #ffffff;
-  color: #039855;
+  color: rgb(237, 37, 37);
   flex-shrink: 0;
 }
 

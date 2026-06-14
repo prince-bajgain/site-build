@@ -6,6 +6,7 @@ import { normalizeHostname } from "@/lib/frontend-url";
 import CurrentOrganizationHydrator, {
   type CurrentOrganizationPayload,
 } from "@/components/common/current-organization-hydrator";
+import VisitTracker from "@/components/common/visit-tracker";
 import TempNineHome from "@/template/(templateNine)/landing/page";
 import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
@@ -258,6 +259,7 @@ export default async function Page() {
   return (
     <ThemeWrapper theme={currentOrganization.theme}>
       <CurrentOrganizationHydrator organization={currentOrganization} />
+      <VisitTracker />
       <ResolvedTemplateLayout>
         <ResolvedTemplateComponent />
       </ResolvedTemplateLayout>

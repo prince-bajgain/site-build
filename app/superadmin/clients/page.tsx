@@ -40,6 +40,7 @@ export default function ClientsPage() {
     showAppToast({
       title: "Client Updated",
       subtitle: "Client was updated successfully",
+      type: "success"
     })
   }
 
@@ -49,12 +50,14 @@ export default function ClientsPage() {
         showAppToast({
           title: "Client Deleted",
           subtitle: "Client was deleted successfully",
+          type: "success"
         })
       },
       onError: () => {
         showAppToast({
           title: "Error",
           subtitle: "Failed to delete client",
+          type: "error"
         })
       },
     })
@@ -76,6 +79,7 @@ export default function ClientsPage() {
       showAppToast({
         title: "No Clients",
         subtitle: "No clients to export",
+        type: "error"
       })
       return
     }
@@ -115,6 +119,7 @@ export default function ClientsPage() {
     showAppToast({
       title: "Clients Exported",
       subtitle: "Clients were exported successfully",
+      type: "success"
     })
   }
 

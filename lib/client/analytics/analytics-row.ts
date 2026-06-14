@@ -1,4 +1,5 @@
-import { BedDouble, CalendarClock, Clock, DollarSign, Eye, List, LucideIcon, Users, X } from "lucide-react"
+import { BedDouble, CalendarCheck, DollarSign, Eye, List, LucideIcon, UtensilsCrossed, Warehouse } from "lucide-react"
+import { DashboardStatsResponse } from "@/services/client/analytics/analytics.api"
 
 export const roomBookingRows: AnalyticsBookedRow[] = [
   {
@@ -78,74 +79,77 @@ export const dishBookingRows: AnalyticsDishRow[] = [
   },
 ]
 
+export function buildDashboardMetrics(data: DashboardStatsResponse): AnalyticsMetric[] {
+  const safe = (val: number | null | undefined) => val ?? 0
 
-export const dashboardMetrics: AnalyticsMetric[] = [
-  {
-    id: "revenue",
-    label: "Revenue",
-    value: "Rs 12,000",
-    icon: DollarSign,
-    iconImageSrc: "/icons/dashboard/dollar.png",
-    iconClassName: "text-success-9",
-    iconContainerClassName: "bg-transparent",
-  },
-  {
-    id: "bookings",
-    label: "Total Bookings",
-    value: "1200",
-    icon: List,
-    iconClassName: "text-warning-8",
-    iconContainerClassName: "bg-warning-2",
-  },
-  {
-    id: "rooms",
-    label: "Total Rooms",
-    value: "200",
-    icon: BedDouble,
-    iconClassName: "text-primary-6",
-    iconContainerClassName: "bg-primary-1",
-  },
+  return [
     {
-    id: "cancel-reservation",
-    label: "Cancel Reservation",
-    value: "1000",
-    icon: X,
-    iconClassName: "text-neutral-3",
-    iconContainerClassName: "bg-danger-7",
-  },
-   {
-    id: "extend-stay",
-    label: "Extend Stay",
-    value: "500",
-    icon: CalendarClock,
-    iconClassName: "text-warning-8",
-    iconContainerClassName: "bg-transparent",
-  },
-  {
-    id: "page-views",
-    label: "Total Page Views",
-    value: "1000",
-    icon: Eye,
-    iconClassName: "text-primary-6",
-    iconContainerClassName: "bg-primary-1",
-  },
+      id: "revenue",
+      label: "Total Revenue",
+      value: `Rs ${safe(data.total_revenue).toLocaleString()}`,
+      icon: DollarSign,
+      iconImageSrc: "/icons/dashboard/dollar.png",
+      iconClassName: "text-success-9",
+      iconContainerClassName: "bg-transparent",
+    },
     {
-    id: "unique-visitors",
-    label: "Unique Visitors",
-    value: "1000",
-    icon: Users,
-    iconClassName: "text-primary-6",
-    iconContainerClassName: "bg-primary-1",
-  },
-  {
-    id: "avg-duration",
-    label: "Average Duration",
-    value: "3m 10s",
-    icon: Clock,
-    iconClassName: "text-neutral-3",
-    iconContainerClassName: "bg-warning-7",
-  },
-]
+      id: "bookings",
+      label: "Total Bookings",
+      value: String(safe(data.total_bookings)),
+      icon: List,
+      iconClassName: "text-warning-8",
+      iconContainerClassName: "bg-warning-2",
+    },
+    {
+      id: "total-rooms",
+      label: "Total Rooms",
+      value: String(safe(data.total_rooms)),
+      icon: BedDouble,
+      iconClassName: "text-primary-6",
+      iconContainerClassName: "bg-primary-1",
+    },
+    {
+      id: "booked-rooms",
+      label: "Booked Rooms",
+      value: String(safe(data.booked_rooms)),
+      icon: CalendarCheck,
+      iconClassName: "text-danger-7",
+      iconContainerClassName: "bg-danger-1",
+    },
+    {
+      id: "available-rooms",
+      label: "Available Rooms",
+      value: String(safe(data.available_rooms)),
+      icon: Warehouse,
+      iconClassName: "text-success-9",
+      iconContainerClassName: "bg-success-1",
+    },
+    {
+      id: "total-visits",
+      label: "Total Visits",
+      value: String(safe(data.total_visits)),
+      icon: Eye,
+      iconClassName: "text-primary-6",
+      iconContainerClassName: "bg-primary-1",
+    },
+    {
+      id: "menu-items",
+      label: "Menu Items",
+      value: String(safe(data.menu_items)),
+      icon: UtensilsCrossed,
+      iconClassName: "text-warning-8",
+      iconContainerClassName: "bg-warning-2",
+    },
+    {
+      id: "facilities-items",
+      label: "Facilities",
+      value: String(safe(data.facilities_items)),
+      icon: Warehouse,
+      iconClassName: "text-neutral-9",
+      iconContainerClassName: "bg-neutral-2",
+    },
+  ]
+}
 
 export type AnalyticsBookedRow = {
   id: string
