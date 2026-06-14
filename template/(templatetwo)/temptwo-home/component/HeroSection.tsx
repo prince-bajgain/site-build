@@ -137,7 +137,7 @@ export default function TempTwoHeroSection() {
 
                             <SelectContent className="rounded-xl">
                                 {room_types.length > 0 ? (
-                                    room_types.map((room) => (
+                                    room_types.map((room:any) => (
                                         <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
                                             {room.name}
                                         </SelectItem>
