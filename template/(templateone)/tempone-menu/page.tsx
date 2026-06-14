@@ -6,6 +6,7 @@ import Container from "@/components/ui/container";
 import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
 import { MenuSkeleton } from "@/components/(public)/loader/menu";
 import { useBanners } from "@/hooks/public/banner";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 
 const MenuPage = () => {
@@ -74,7 +75,7 @@ const MenuPage = () => {
                                                     {category.label}
                                                 </span>
                                                 <span className="text-xl leading-none">
-                                                    {isOpen ? "∧" : "∨"}
+                                                    {isOpen ? <ChevronUp /> : <ChevronDown />}
                                                 </span>
                                             </button>
 
