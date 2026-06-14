@@ -29,6 +29,11 @@ export default function AboutUsPage() {
   const { aboutUs } = useTemplateAbout();
   const safeAbout = aboutUs ?? null;
 
+  useEffect(()=>{
+    console.log("About Us Data:",aboutUs);
+    
+  },[aboutUs])
+
   const stats = safeAbout
     ? [
       {

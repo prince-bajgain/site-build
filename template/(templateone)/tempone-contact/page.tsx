@@ -16,6 +16,7 @@ const ContactPage = () => {
         fullName: "",
         email: "",
         message: "",
+        phone_number: "",
     });
     // Get contact info
     const { data: contactInfoData, isLoading } = useGetContactInfo();
@@ -36,11 +37,13 @@ const ContactPage = () => {
             name: formData.fullName,
             email: formData.email,
             message: formData.message,
+            phone_number: formData.phone_number
         });
         setFormData({
             fullName: "",
             email: "",
             message: "",
+            phone_number: "",
         });
     };
 
@@ -157,6 +160,18 @@ const ContactPage = () => {
                                                 type="email"
                                                 name="email"
                                                 value={formData.email}
+                                                onChange={handleChange}
+                                                className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                            />
+                                        </div>
+                                        <div className="flex-1 flex flex-col gap-1">
+                                            <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
+                                                Phone Number
+                                            </label>
+                                            <input
+                                                type="text"
+                                                name="phone_number"
+                                                value={formData.phone_number}
                                                 onChange={handleChange}
                                                 className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
                                             />

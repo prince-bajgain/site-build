@@ -16,10 +16,11 @@ export default function VisitTracker() {
           // IP fetch failed, send without it
         }
 
-        await publicApiClient.post("/v1/public/visits/", {
+        const res = await publicApiClient.post("/v1/public/visits/", {
           ip_address,
           page_url: window.location.href,
         });
+
       } catch {
       }
     };

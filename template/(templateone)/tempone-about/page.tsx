@@ -1,5 +1,4 @@
 "use client";
-
 import Image from "next/image";
 import Container from "@/components/ui/container";
 import PageBanner from "@/components/(public)/PageBanner";
@@ -9,6 +8,7 @@ import CoreValues from "./component/CoreValues";
 import { useHomePageData } from "@/hooks/public/home";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { useEffect } from "react";
 
 const AboutContent = () => {
   const { data: banner } = useBanners();
@@ -16,6 +16,7 @@ const AboutContent = () => {
   const { data } = useHomePageData();
 
   const sub_title = data?.data?.header_and_hero?.sub_title;
+
 
   return (
     <div>

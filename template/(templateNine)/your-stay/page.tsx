@@ -125,7 +125,7 @@ const YourStay = () => {
       {/* Hero Section */}
       <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
         <Image
-          src={getImageUrl(bannerData?.facilities_page) || "/public/hotel-image.jpg"}
+          src={getImageUrl(bannerData?.booking_page) || "/public/hotel-image.jpg"}
           alt="Book Your Stay - Hotel Darbar"
           fill
           priority
