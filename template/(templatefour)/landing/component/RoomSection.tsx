@@ -14,7 +14,7 @@ const DEFAULT_AMENITIES = ["Wifi", "Air Conditioning", "Wardrobe"];
 
 export const RoomsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-   const router = useRouter();
+  const router = useRouter();
 
   const { room_types, status } = useAppSelector((state) => state.websiteContent);
 
@@ -63,76 +63,77 @@ export const RoomsSection = () => {
         <>
           <div className="relative flex items-center justify-center" style={{ minHeight: 480 }}>
             <div className="flex items-center justify-center w-full" style={{ perspective: "1200px" }}>
-              {rooms?.slice(0,6).map((room, index) => {
-                const cardStyle = getCardStyle(index);
-                if (cardStyle === "hidden") return null;
+              {rooms?.length ? (
+                rooms?.slice(0, 6).map((room, index) => {
+                  const cardStyle = getCardStyle(index);
+                  if (cardStyle === "hidden") return null;
 
-                const isFeatured = cardStyle === "featured";
-                const diff = index - activeIndex;
+                  const isFeatured = cardStyle === "featured";
+                  const diff = index - activeIndex;
 
-                const imageSrc =
-                  room.image && room.image.startsWith("http")
-                    ? room.image          // absolute URL from API
-                    : room.image          // local path fallback
-                    ?? "/goa_baech.jpg";  // null fallback
+                  const imageSrc =
+                    room.image && room.image.startsWith("http")
+                      ? room.image          // absolute URL from API
+                      : room.image          // local path fallback
+                      ?? "/goa_baech.jpg";  // null fallback
 
-                return (
-                  <div
-                    key={room.id}
-                    onClick={() => !isFeatured && setActiveIndex(index)}
-                    className={`
+                  return (
+                    <div
+                      key={room.id}
+                      onClick={() => !isFeatured && setActiveIndex(index)}
+                      className={`
                       absolute transition-all duration-500 ease-in-out
                       ${isFeatured
-                        ? "z-20 cursor-default"
-                        : "z-10 cursor-pointer opacity-80 hover:opacity-90"
-                      }
+                          ? "z-20 cursor-default"
+                          : "z-10 cursor-pointer opacity-80 hover:opacity-90"
+                        }
                     `}
-                    style={{
-                      width: isFeatured ? "min(960px, 80vw)" : "min(220px, 18vw)",
-                      transform: isFeatured
-                        ? "translateX(0) scale(1)"
-                        : `translateX(${diff < 0 ? "calc(-50vw + 30px)" : "calc(50vw - 30px)"}) scale(0.88)`,
-                      left: "50%",
-                      marginLeft: isFeatured
-                        ? "calc(min(-860px, -80vw) / 2)"
-                        : "calc(min(-220px, -18vw) / 2)",
-                    }}
-                  >
-                    <div className="bg-background rounded-2xl overflow-hidden shadow-xl cursor-pointer" onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
-                      {/* Image */}
-                      <div
-                        className="relative w-full overflow-hidden"
-                        style={{ height: isFeatured ? 360 : 260 }}
-                      >
-                        <Image
-                          src={getImageUrl(imageSrc)}
-                          alt={room.name}
-                          fill
-                          className="object-cover object-center"
-                        />
-                        {!isFeatured && (
-                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
-                            <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
-                              From
-                            </p>
-                            <p className="text-sm font-semibold text-primary">
-                              {formatPrice(room.starting_price)}
-                            </p>
-                          </div>
-                        )}
-                      </div>
+                      style={{
+                        width: isFeatured ? "min(960px, 80vw)" : "min(220px, 18vw)",
+                        transform: isFeatured
+                          ? "translateX(0) scale(1)"
+                          : `translateX(${diff < 0 ? "calc(-50vw + 30px)" : "calc(50vw - 30px)"}) scale(0.88)`,
+                        left: "50%",
+                        marginLeft: isFeatured
+                          ? "calc(min(-860px, -80vw) / 2)"
+                          : "calc(min(-220px, -18vw) / 2)",
+                      }}
+                    >
+                      <div className="bg-background rounded-2xl overflow-hidden shadow-xl cursor-pointer" onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
+                        {/* Image */}
+                        <div
+                          className="relative w-full overflow-hidden"
+                          style={{ height: isFeatured ? 360 : 260 }}
+                        >
+                          <Image
+                            src={getImageUrl(imageSrc)}
+                            alt={room.name}
+                            fill
+                            className="object-cover object-center"
+                          />
+                          {!isFeatured && (
+                            <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
+                              <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
+                                From
+                              </p>
+                              <p className="text-sm font-semibold text-primary">
+                                {formatPrice(room.starting_price)}
+                              </p>
+                            </div>
+                          )}
+                        </div>
 
-                      {/* Featured card info */}
-                      {isFeatured && (
-                        <div className="flex items-start justify-between px-8 py-6">
-                          <div>
-                            <h3
-                              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                              className="text-2xl font-light text-foreground mb-3"
-                            >
-                              {room.name}
-                            </h3>
-                            {/* <div className="flex flex-wrap gap-x-4 gap-y-1">
+                        {/* Featured card info */}
+                        {isFeatured && (
+                          <div className="flex items-start justify-between px-8 py-6">
+                            <div>
+                              <h3
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                className="text-2xl font-light text-foreground mb-3"
+                              >
+                                {room.name}
+                              </h3>
+                              {/* <div className="flex flex-wrap gap-x-4 gap-y-1">
                               {DEFAULT_AMENITIES.map((a) => (
                                 <span
                                   key={a}
@@ -142,37 +143,47 @@ export const RoomsSection = () => {
                                 </span>
                               ))}
                             </div> */}
+                            </div>
+                            <div className="text-right shrink-0">
+                              <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
+                                From
+                              </p>
+                              <p className="text-lg font-medium text-primary">
+                                {formatPrice(room.starting_price)}
+                              </p>
+                            </div>
                           </div>
-                          <div className="text-right shrink-0">
-                            <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
-                              From
-                            </p>
-                            <p className="text-lg font-medium text-primary">
-                              {formatPrice(room.starting_price)}
-                            </p>
-                          </div>
-                        </div>
-                      )}
+                        )}
 
-                      {/* Side card name */}
-                      {!isFeatured && (
-                        <div className="px-4 pt-3 pb-4">
-                          <h3 className="text-sm font-medium text-foreground truncate">
-                            {room.name}
-                          </h3>
-                          {/* <div className="flex flex-wrap gap-x-2 mt-1">
+                        {/* Side card name */}
+                        {!isFeatured && (
+                          <div className="px-4 pt-3 pb-4">
+                            <h3 className="text-sm font-medium text-foreground truncate">
+                              {room.name}
+                            </h3>
+                            {/* <div className="flex flex-wrap gap-x-2 mt-1">
                             {DEFAULT_AMENITIES.slice(0, 3).map((a) => (
                               <span key={a} className="text-[11px] text-foreground/30">
                                 • {a}
                               </span>
                             ))}
                           </div> */}
-                        </div>
-                      )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              ) : (
+                <div className="col-span-full flex items-center justify-center min-h-64 py-20">
+                  <p
+                    className="text-lg font-light text-black"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    No Rooms available
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
