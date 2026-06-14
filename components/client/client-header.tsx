@@ -127,10 +127,10 @@ export default function ClientHeader() {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem onSelect={() => router.push("/settings")}> 
+            {/* <DropdownMenuItem onSelect={() => router.push("/settings")}> 
               <User className="size-4" />
               Profile
-            </DropdownMenuItem>
+            </DropdownMenuItem> */}
             <DropdownMenuItem onSelect={() => router.push("/settings")}> 
               <Settings className="size-4" />
               Settings

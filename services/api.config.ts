@@ -55,6 +55,9 @@ export const API_ENDPOINTS = {
   STAFF: {
     STAFF_BASE: `/api/v1/staff/staff/`,
   },
+  DASHBOARD:{
+    DASHBOARD_BASE: `/api/v1/customer/dashboard/dashboard-data/`
+  },
   BOOKING: {
     BASE: `/api/v1/booking/bookings/`,
     DASHBOARD_KPI: `/api/v1/booking/dashboard/`,
@@ -63,9 +66,15 @@ export const API_ENDPOINTS = {
   TEMPLATES: {
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   },
+  PUBLIC: {
+    VISITS: `/api/v1/public/visits/`,
+  },
   THEME: {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
+  },
+    ANALYTICS: {
+    DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
   },
   ROOM: {
     GET_ALL_ROOMS: (page: number) => `/api/v1/public/rooms/?page=${page}`,

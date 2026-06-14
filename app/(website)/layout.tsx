@@ -7,6 +7,7 @@ import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
+import VisitTracker from "@/components/common/visit-tracker";
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
@@ -52,6 +53,7 @@ export default function WebsiteLayout({
 
   return (
     <ThemeWrapper theme={currentOrganization.theme}>
+      <VisitTracker />
       <LayoutComponent>{children}</LayoutComponent>
     </ThemeWrapper>
   );

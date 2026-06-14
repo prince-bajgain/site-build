@@ -8,6 +8,8 @@ import { useHeroHeader } from "@/hooks/public/hero_header"
 
 import { Inter } from "next/font/google";
 import { link } from "fs"
+import { useAppSelector } from "@/store/hooks"
+import { getImageUrl } from "@/utils/getImageUrl"
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,9 +19,9 @@ type NavLink = {
 }
 
 const Navbar = () => {
-    const { data: headerData } = useHeroHeader();
-
-    const header = headerData;
+   const { header_and_hero } = useAppSelector(
+      (state) => state.websiteContent,
+    );
 
     const [menuOpen, setMenuOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
@@ -60,10 +62,11 @@ const Navbar = () => {
 
                     <Link href="/landing" className="flex items-center">
                         <Image
-                            src={header?.logo || "/public/Logo.png"}
+                            src={getImageUrl(header_and_hero?.logo)}
                             alt="Hotel Logo"
                             width={100}
                             height={100}
+                            unoptimized
                             className="w-24 h-38 md:w-28 object-contain"
                             priority
                         />

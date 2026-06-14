@@ -3,83 +3,45 @@
 import React from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
-const inter = Inter({ subsets: ["latin"] })
+import { useAppSelector } from "@/store/hooks";
+import type { RoomType } from "@/store/features/website-content-slice";
+import { getImageUrl } from "@/utils/getImageUrl";
+import { useRouter } from "next/navigation";
 
-const rooms = [
-  {
-    id: 1,
-    name: "Presidential Villa",
-    amenities: [
-      "Wifi",
-      "Hair dryer",
-      "Wardrobe",
-      "Air Conditioning",
-      "Hot Shower",
-    ],
-    price: "FROM: $1,200/NIGHT",
-    image:
-      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1400&q=80",
-    layout: "wide",
-  },
-  {
-    id: 2,
-    name: "Premium Suite",
-    amenities: [
-      "Wifi",
-      "Hair dryer",
-      "Wardrobe",
-      "Air Conditioning",
-      "Hot Shower",
-    ],
-    price: "FROM: $1,700/NIGHT",
-    image:
-      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=80",
-    layout: "half",
-  },
-  {
-    id: 3,
-    name: "Deluxe Room",
-    amenities: [
-      "Wifi",
-      "Hair dryer",
-      "Wardrobe",
-      "Air Conditioning",
-      "Hot Shower",
-    ],
-    price: "FROM: $3,000/NIGHT",
-    image:
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80",
-    layout: "half",
-  },
+const inter = Inter({ subsets: ["latin"] });
+
+const DEFAULT_AMENITIES = [
+  "Wifi",
+  "Hair dryer",
+  "Wardrobe",
+  "Air Conditioning",
+  "Hot Shower",
 ];
 
-function RoomCard({
-  room,
-  wide = false,
-}: {
-  room: (typeof rooms)[number];
-  wide?: boolean;
-}) {
-  return (
-    <div className="group cursor-pointer">
+function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
+  const router = useRouter();
+  const imageUrl = room.image ?? '';
+  const priceLabel = `FROM: $${room.starting_price.toLocaleString()}/NIGHT`;
 
+  return (
+    <div className="group cursor-pointer"
+     onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
       <div
         className="relative overflow-hidden"
         style={{ height: wide ? "490px" : "410px" }}
       >
         <Image
-          src={room.image}
+          src={getImageUrl(imageUrl)}
           alt={room.name}
           fill
+          unoptimized
           sizes={wide ? "100vw" : "50vw"}
           className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
         />
-
         <div className="absolute inset-0 bg-foreground/20" />
       </div>
 
       <div className="bg-background px-6 py-5">
-
         {/* Room Name */}
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -90,7 +52,7 @@ function RoomCard({
 
         {/* Amenities */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
-          {room.amenities.map((a, i) => (
+          {DEFAULT_AMENITIES.map((a, i) => (
             <span
               key={a}
               className={`${inter.className} flex items-center gap-2 text-foreground text-xs font-semibold uppercase tracking-[0.08em]`}
@@ -102,28 +64,58 @@ function RoomCard({
         </div>
 
         {/* Price */}
-        <p className={`${inter.className} text-foreground text-[12px] font-semibold tracking-[0.14em] uppercase`}>
-          {room.price}
+        <p
+          className={`${inter.className} text-foreground text-[12px] font-semibold tracking-[0.14em] uppercase`}
+        >
+          {priceLabel}
         </p>
       </div>
     </div>
   );
 }
 
+// Skeleton card shown while loading
+function RoomCardSkeleton({ wide = false }: { wide?: boolean }) {
+  return (
+    <div className="animate-pulse">
+      <div
+        className="bg-foreground/10"
+        style={{ height: wide ? "490px" : "410px" }}
+      />
+      <div className="bg-background px-6 py-5 space-y-3">
+        <div className="h-8 w-2/3 bg-foreground/10 rounded" />
+        <div className="flex gap-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="h-3 w-14 bg-foreground/10 rounded" />
+          ))}
+        </div>
+        <div className="h-3 w-32 bg-foreground/10 rounded" />
+      </div>
+    </div>
+  );
+}
+
 const RoomSection = () => {
-  const wideRoom = rooms.find((r) => r.layout === "wide");
-  const halfRooms = rooms.filter((r) => r.layout === "half");
+  const { room_types, status } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
+  const isLoading = status === "idle" || status === "loading";
+
+  // First room gets the wide layout, the rest go in the 2-col grid
+  const wideRoom = room_types[0] ?? null;
+  const halfRooms = room_types.slice(1);
 
   return (
-    <section className="bg-background py-10 lg:py-12 ">
+    <section className="bg-background py-10 lg:py-12">
       <div className="max-w-7xl mx-auto">
-
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
-          <p className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3`}>
+          <p
+            className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3`}
+          >
             Accommodations
           </p>
-
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-4xl md:text-5xl font-light text-foreground leading-tight"
@@ -132,18 +124,47 @@ const RoomSection = () => {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-4">
-
-          {/* Wide Card */}
-          {wideRoom && <RoomCard room={wideRoom} wide />}
-
-          {/* Two Half Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {halfRooms.map((room) => (
-              <RoomCard key={room.id} room={room} />
-            ))}
+        {/* Loading state */}
+        {isLoading && (
+          <div className="flex flex-col gap-4">
+            <RoomCardSkeleton wide />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <RoomCardSkeleton />
+              <RoomCardSkeleton />
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Error state */}
+        {status === "failed" && (
+          <p className="text-center text-foreground/60 py-16">
+            Failed to load rooms. Please try again later.
+          </p>
+        )}
+
+        {/* Empty state */}
+        {status === "succeeded" && room_types.length === 0 && (
+          <p className="text-center text-foreground/60 py-16">
+            No rooms available at this time.
+          </p>
+        )}
+
+        {/* Rooms grid */}
+        {!isLoading && room_types.length > 0 && (
+          <div className="flex flex-col gap-4">
+            {/* First room — wide */}
+            {wideRoom && <RoomCard room={wideRoom} wide />}
+
+            {/* Remaining rooms — 2-col grid */}
+            {halfRooms.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {halfRooms?.slice(0,3).map((room) => (
+                  <RoomCard key={room.id} room={room} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
