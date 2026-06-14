@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import Pagination from "@/components/common/pagination";
 
@@ -96,12 +96,13 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 
 export default function RoomsSuites() {
   const ITEMS_PER_PAGE = 6;
-   const { data: banner } = useBanners();
+  const { data: banner } = useBanners();
+  const searchParams = useSearchParams();
   const [currentPage, setCurrentPage] = useState(1);
   const [categories, setCategories] = useState<string[]>(["ALL"]);
   const [activeCategory, setActiveCategory] = useState("ALL");
 
-  const { data: rooms, isLoading } = useRooms(0);
+  const { data: rooms, isLoading, } = useRooms(0);
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
   useEffect(() => {
@@ -120,6 +121,13 @@ export default function RoomsSuites() {
       setCategories(["ALL", ...roomCategories]);
     }
   }, [roomTypesData]);
+
+  useEffect(() => {
+    const categoryQuery = searchParams.get("category");
+    if (categoryQuery) {
+      setActiveCategory(categoryQuery);
+    }
+  }, [searchParams]);
 
   const mappedRooms =
     (rooms as any)?.map((room: any) => {
