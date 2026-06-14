@@ -394,7 +394,7 @@ export default function BookingPage() {
       {/* Hero Section */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
-          src={getImageUrl(bannerData?.facilities_page) || "/goa_baech.jpg"}
+          src={getImageUrl(bannerData?.booking_page) || "/goa_baech.jpg"}
           alt="Book Your Stay — Easy Stay Hotel"
           fill
           priority

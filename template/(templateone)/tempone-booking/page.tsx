@@ -98,7 +98,7 @@ export default function BookingPage() {
         <div>
             {/* Banner */}
             <PageBanner
-                image={getImageUrl(bannerData?.facilities_page) || "/public/about-banner.png"}
+                image={getImageUrl(bannerData?.booking_page) || "/public/about-banner.png"}
                 title="Book Your Stay"
                 name=""
             />
