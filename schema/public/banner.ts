@@ -10,5 +10,8 @@ export const BannerSchema = z.object({
     facilities_page: z.string().nullish(),
     gallery_page: z.string().nullish(),
     contact_page: z.string().nullish(),
+    privacy_and_policy_page: z.string().nullish(),
     resturant_and_menu_page: z.string().nullish(),
+    terms_and_conditions_page: z.string().nullish(),
+    booking_page: z.string().nullish(),
 });

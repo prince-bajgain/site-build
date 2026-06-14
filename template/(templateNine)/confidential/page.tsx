@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
     <div className="bg-neutral-2 min-h-screen ">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-18 md:py-26">
 
-        <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.facilities_page) || "/placeholder.jpg"} title="Privacy Policy"/>
+        <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/>
         
 
         <div className="space-y-10 text-[15px] leading-[1.85] text-neutal-9  " dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
