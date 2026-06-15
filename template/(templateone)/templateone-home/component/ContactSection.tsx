@@ -200,7 +200,7 @@ export default function ContactSection() {
                   placeholder="+1 234 567 8901"
                   value={form.phone}
                   onChange={handleChange}
-                  className="bg-transparent border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
+                  className="bg-transparent w-70 border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                 />
               </div>
 

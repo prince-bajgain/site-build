@@ -1,19 +1,16 @@
 "use client";
 
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
 import { LiaAwardSolid } from "react-icons/lia";
+import Image from "next/image";
 
-const awards = [
-  { icon: LiaAwardSolid, label: "Forbes Five Star" },
-  { icon: LiaAwardSolid, label: "Michelin Excellence" },
-  { icon: LiaAwardSolid, label: "AAA Five Diamond" },
-  { icon: LiaAwardSolid, label: "World Luxury Hotel" },
-  { icon: LiaAwardSolid, label: "Condé Nast Traveler" },
-  { icon: LiaAwardSolid, label: "Travel + Leisure" },
-  { icon: LiaAwardSolid, label: "TripAdvisor Elite" },
-  { icon: LiaAwardSolid, label: "Leading Hotels" },
-];
 
 export default function AwardsSection() {
+      const awards_and_recognition = useAppSelector(
+          (state) => state.websiteContent.awards_and_recognition,
+      );
+
   return (
     <section className="w-full bg-[#f9f9f7] py-16 sm:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -32,13 +29,14 @@ export default function AwardsSection() {
 
         {/* Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8">
-          {awards.map(({ icon: Icon, label }, i) => {
+          {awards_and_recognition && awards_and_recognition.length > 0 ?
+            awards_and_recognition?.slice(0, 8).map((award: any, i) => {
             const isLastCol = (i + 1) % 4 === 0;
             const isLastColMobile = (i + 1) % 2 === 0;
 
             return (
               <div
-                key={label}
+                key={award.id}
                 className={`
                   flex flex-col items-center justify-center gap-5 py-12 px-6
                   border-gray-200
@@ -47,13 +45,25 @@ export default function AwardsSection() {
                   ${isLastColMobile ? "border-r-0" : ""}
                 `}
               >
-                <Icon className="w-12 h-12" strokeWidth={1.25} />
+                <Image
+                    src={getImageUrl(award.image)}
+                    alt={award.title}
+                    width={308}
+                    height={28}
+                    className="object-cover transition-transform duration-300 hover:scale-110"
+                  />
                 <span className="text-base text-gray-700 font-light tracking-wide text-center">
-                  {label}
+                  {award.title}
                 </span>
               </div>
             );
-          })}
+          })
+        : (
+            <div className="col-span-full text-lg text-gray-700 text-center  font-light tracking-wide py-10">
+              No Awards and Recognition Available
+            </div>
+          )
+        }
         </div>
       </div>
     </section>

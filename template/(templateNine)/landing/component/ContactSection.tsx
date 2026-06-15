@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
+import { useAppSelector } from "@/store/hooks";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -14,9 +15,13 @@ const ContactSection = () => {
     phone: "",
   });
 
-  // Get contact info
-  const { data: contactInfoData } = useGetContactInfo();
-  const contact = contactInfoData?.data;
+  const { contact_info } = useAppSelector(
+    (state) => state.websiteContent
+  );
+
+  const address1 = contact_info?.address1;
+
+  const mapSrc = contact_info?.imap;
 
   // Create contact message
   const contactMutation = useCreateContactMessage();
@@ -80,8 +85,7 @@ const ContactSection = () => {
               className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              Whether you have a question about our suites or wish to make a
-              special request, our concierge team is at your service.
+              {contact_info?.short_info}
             </p>
           </div>
 
@@ -194,7 +198,7 @@ const ContactSection = () => {
                   </div>
 
                   <span className="text-[16px] text-neutral-11" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    {contact?.address1}
+                    {address1}
                   </span>
                 </div>
 
@@ -207,9 +211,9 @@ const ContactSection = () => {
 
                   <a
                     href="tel:+97712345678"
-                    className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors" style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-[16px] w-70 text-neutral-11 hover:text-light-4 transition-colors" style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   >
-                    {contact?.phone_number1}
+                    {contact_info?.phone_number1}
                   </a>
                 </div>
 
@@ -223,18 +227,18 @@ const ContactSection = () => {
                     href="mailto:himalaya@company.com"
                     className="text-[16px] text-neutral-11 hover:text-light-4 transition-colors"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }} >
-                    {contact?.email1}
+                    {contact_info?.email1}
                   </a>
                 </div>
               </div>
 
               {/* Map */}
               <div className="border border-neutral-200 flex-1 min-h-70">
-                {contact?.imap && (
+                {contact_info?.imap && (
                   <iframe
                     src={
-                      contact.imap?.match(/src="([^"]+)"/)?.[1] ||
-                      contact.imap?.replace(/"/g, "").trim()
+                      contact_info.imap?.match(/src="([^"]+)"/)?.[1] ||
+                      contact_info.imap?.replace(/"/g, "").trim()
                     }
                     className="w-full h-full border-0 rounded-sm"
                     allowFullScreen

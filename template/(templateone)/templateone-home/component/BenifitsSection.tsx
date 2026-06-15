@@ -9,7 +9,7 @@ export default function BenefitsSection() {
   );
 
   const benefits =
-    reduxBenefits.length > 0
+    reduxBenefits?.length > 0
       ? (reduxBenefits as Array<{ title: string; description: string }>)
       : [];
 
@@ -33,22 +33,28 @@ export default function BenefitsSection() {
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits?.slice(0,6).map((benefit:any) => (
-            <div
-              key={benefit.id}
-              className="border border-foreground bg-background p-8"
-            >
-              <h3
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-xl md:text-2xl font-bold text-primary mb-5 leading-snug"
+          {benefits?.length > 0 ? (
+            benefits.slice(0,6).map((benefit:any) => (
+              <div
+                key={benefit.id}
+                className="border border-foreground bg-background p-8"
               >
-                {benefit.name}
-              </h3>
-              <p className="text-[14px] leading-[1.85] text-primary">
-                {benefit.description}
-              </p>
+                <h3
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="text-xl md:text-2xl font-bold text-primary mb-5 leading-snug"
+                >
+                  {benefit.name}
+                </h3>
+                <p className="text-[14px] leading-[1.85] text-primary">
+                  {benefit.description}
+                </p>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full text-lg text-center text-primary font-light tracking-wide py-10">
+              No Benefits Available
             </div>
-          ))}
+          )}
         </div>
 
       </div>

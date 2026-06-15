@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useAppSelector } from "@/store/hooks";
 
 const navLinks = [
   { href: "/aboutus", label: "About Us" },
@@ -16,6 +17,9 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
   const pathname = usePathname();
 
   const currentPage = navLinks.find((link) => link.href === pathname);
@@ -30,18 +34,17 @@ export default function Navbar() {
               className="text-4xl italic font-light tracking-wide text-white"
               style={{ fontFamily: "Georgia, serif" }}
             >
-              Maison Sereno
+              {header_and_hero?.title}
             </Link>
             <nav className="flex gap-8 justify-center text-sm tracking-wide">
               {navLinks.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
-                  className={`transition-colors ${
-                    pathname === href
+                  className={`transition-colors ${pathname === href
                       ? "text-white border-b border-white pb-0.5"
                       : "text-gray-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   {label}
                 </Link>
@@ -54,7 +57,7 @@ export default function Navbar() {
               className="text-2xl italic font-light tracking-wide text-white"
               style={{ fontFamily: "Georgia, serif" }}
             >
-              Maison Sereno
+              {header_and_hero?.title}
             </h1>
             <button
               onClick={() => setOpen(!open)}
@@ -87,11 +90,10 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className={`py-3.5 text-sm tracking-wide border-b border-gray-800 transition-colors ${
-                    pathname === href
+                  className={`py-3.5 text-sm tracking-wide border-b border-gray-800 transition-colors ${pathname === href
                       ? "text-white"
                       : "text-gray-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   {label}
                 </Link>

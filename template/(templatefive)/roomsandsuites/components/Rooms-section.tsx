@@ -4,6 +4,7 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type Room = {
@@ -16,8 +17,17 @@ type Room = {
 };
 
 export default function RoomsGridSection() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [categories, setCategories] = useState<string[]>(["ALL"]);
-  const [activeCategory, setActiveCategory] = useState("ALL");
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "ALL");
+
+  useEffect(() => {
+    const categoryQuery = searchParams.get("category");
+    if (categoryQuery) {
+      setActiveCategory(categoryQuery);
+    }
+  }, [searchParams]);
 
   const { data: rooms, isLoading } = useRooms();
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
@@ -145,7 +155,7 @@ export default function RoomsGridSection() {
                     </span>
                   </p>
                   <Link href={`/hotelrooms/${room.slug}`} className="bg-[#1a1a1a] px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-[#C9960C]">
-                     Book Now
+                    Book Now
                   </Link>
                 </div>
               </div>

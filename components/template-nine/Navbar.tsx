@@ -4,10 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
+import Image from "next/image";
 
 type NavbarProps = {
   transparent?: boolean;
 };
+
 
 const navLinks = [
   { label: "About Us", href: "/aboutus" },
@@ -22,6 +26,10 @@ export default function Navbar({ }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
+  const { header_and_hero } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
   return (
     <header className="absolute top-0 left-0 right-0 z-50">
       <nav className="flex items-center justify-between px-6 lg:px-10 h-18">
@@ -32,7 +40,17 @@ export default function Navbar({ }: NavbarProps) {
           className="text-neutral-1 text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          Hotel Darbar
+          {header_and_hero?.logo && (
+            <Image
+              src={getImageUrl(header_and_hero.logo)}
+              alt={header_and_hero.title ?? "Hotel Logo"}
+              width={110}
+              height={80}
+              className="h-16 w-auto object-contain"
+              unoptimized
+              priority
+            />
+          )}
         </Link>
 
         {/* Desktop Nav Links */}
@@ -41,10 +59,9 @@ export default function Navbar({ }: NavbarProps) {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${
-                  pathname === link.href ? "text-red-500" : "text-white/90"
-                }`}
-                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${pathname === link.href ? "text-red-500" : "text-white/90"
+                  }`}
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 {link.label}
               </Link>
@@ -56,7 +73,7 @@ export default function Navbar({ }: NavbarProps) {
         <Link
           href="/booking"
           className="hidden lg:flex items-center justify-center bg-light-4 text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
-           style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Book Now
         </Link>
@@ -79,10 +96,9 @@ export default function Navbar({ }: NavbarProps) {
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className={`text-sm font-light tracking-wide transition-colors hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${
-                pathname === link.href ? "text-red-500" : "text-white/85"
-              }`}
-               style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className={`text-sm font-light tracking-wide transition-colors hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${pathname === link.href ? "text-red-500" : "text-white/85"
+                }`}
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               {link.label}
             </Link>
@@ -91,7 +107,7 @@ export default function Navbar({ }: NavbarProps) {
             href="/booking"
             onClick={() => setMobileOpen(false)}
             className="mt-2 bg-light-4 text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
-             style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Book Now
           </Link>
