@@ -32,31 +32,37 @@ export default function FacilitiesSection() {
 
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                    {facilities_home_page.map((faclities: any, index: number) => (
-                        <div
-                            key={index}
-                            className="border border-background/10 bg-background/10
-      flex flex-col items-center justify-center 
-      py-6 px-6 text-center"
-                        >
-                            {/* <Icon
-                            size={30}
-                            className="text-primary mb-3"
-                            strokeWidth={1.5}
-                        /> */}
+                    {facilities_home_page && facilities_home_page.length > 0 ? (
+                        facilities_home_page.map((faclities: any, index: number) => (
+                            <div
+                                key={index}
+                                className="border border-background/10 bg-background/10
+          flex flex-col items-center justify-center 
+          py-6 px-6 text-center"
+                            >
+                                {/* <Icon
+                                size={30}
+                                className="text-primary mb-3"
+                                strokeWidth={1.5}
+                            /> */}
 
-                            <Image
-                                src={getImageUrl(faclities.image)}
-                                alt={faclities.name}
-                                width={50}
-                                height={50}
-                                className="text-primary mb-2"
-                            />
-                            <span className="text-[16px] text-neutral-1 mb-4 font-light">
-                                {faclities.name}
-                            </span>
+                                <Image
+                                    src={getImageUrl(faclities.image)}
+                                    alt={faclities.name}
+                                    width={50}
+                                    height={50}
+                                    className="text-primary mb-2"
+                                />
+                                <span className="text-[16px] text-neutral-1 mb-4 font-light">
+                                    {faclities.name}
+                                </span>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full text-lg text-center text-neutral-1 font-light tracking-wide py-10">
+                            No Facilities Available
                         </div>
-                    ))}
+                    )}
                 </div>
             </div>
         </section>

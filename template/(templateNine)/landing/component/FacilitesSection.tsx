@@ -1,67 +1,14 @@
+"use client"
 
+import { useAppSelector } from '@/store/hooks';
+import { getImageUrl } from '@/utils/getImageUrl';
 import Image from 'next/image';
-const facilities = [
-  {
-    id: 1,
-    label: "Free WiFi",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
-        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-        <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-        <circle cx="12" cy="20" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    id: 2,
-    label: "Swimming Pool",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
-        <path d="M2 12c.6.5 1.2 1 2.5 1C7 13 7 11 9.5 11s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2.5" />
-        <path d="M2 17c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2.5" />
-        <path d="M7 8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
-        <path d="M7 8v3" />
-      </svg>
-    ),
-  },
-  {
-    id: 3,
-    label: "GYM/Fitness Center",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
-        <path d="M6.5 6.5h1M16.5 6.5h1M6.5 17.5h1M16.5 17.5h1" />
-        <rect x="7.5" y="5" width="9" height="14" rx="1" />
-        <path d="M4 9v6M20 9v6" />
-        <path d="M2 11v2M22 11v2" />
-      </svg>
-    ),
-  },
-  {
-    id: 4,
-    label: "Restaurant",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
-        <path d="M12 2a7 7 0 0 1 7 7c0 4-3 6-3 6H8s-3-2-3-6a7 7 0 0 1 7-7z" />
-        <path d="M8.5 14S7 16 7 18h10c0-2-1.5-4-1.5-4" />
-        <path d="M9 22h6" />
-        <path d="M12 14v8" />
-      </svg>
-    ),
-  },
-  {
-    id: 5,
-    label: "Spa & Wellness",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
-        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-        <path d="M12 8v4l3 3" />
-      </svg>
-    ),
-  },
-];
+
 
 export default function FacilitiesIconSection() {
+
+  const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+
   return (
     <section className="bg-neutral-2 py-20 lg:py-24">
       <div className="max-w-7xl mx-auto">
@@ -82,30 +29,46 @@ export default function FacilitiesIconSection() {
 
           {/* Decorative red SVG underline */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-            <Image src="/line(2).png" alt="line" width={280} height={24} />
+            <Image src="/line(2).png" unoptimized alt="line" width={280} height={24} />
           </div>
         </div>
 
         {/* Facilities Cards */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-10">
-          {facilities.map((facility) => (
-            <div
-              key={facility.id}
-              className="flex flex-col items-center justify-center gap-5 py-12 px-6 text-center shadow-xl 
+          {facilities_home_page && facilities_home_page.length > 0 ? (
+            <>
+              {facilities_home_page.slice(0, 5).map((facility: any, index: number) => (
+                <div
+                  key={index}
+                  className="flex flex-col items-center justify-center gap-5 py-12 px-6 text-center shadow-xl 
       transition-all duration-300 bg-white cursor-pointer group"
-            >
-              <div className="text-neutral-11 group-hover:scale-110 transition-transform duration-300">
-                {facility.icon}
-              </div>
+                >
+                  <div className="text-neutral-11 group-hover:scale-110 transition-transform duration-300">
+                    <Image
+                      src={getImageUrl(facility.image)}
+                      alt={facility.name}
+                      width={50}
+                      height={50}
+                      className="text-primary mb-2"
+                    />
+                  </div>
 
-              <p
-                className="text-[16px] text-neutral-11 font-light tracking-wide"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              >
-                {facility.label}
-              </p>
+                  <p
+                    className="text-[16px] text-neutral-11 font-light tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    {facility.name}
+                  </p>
+                </div>
+              ))}
+            </>
+          ) : (
+            <div
+              className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide'
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              No Facilities Available
             </div>
-          ))}
+          )}
         </div>
 
       </div>
