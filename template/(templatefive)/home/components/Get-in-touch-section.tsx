@@ -173,8 +173,8 @@ export default function ContactSection() {
 
             {/* Contact details */}
             <div className="flex flex-col p-8 sm:p-10 gap-5">
-              {contactInfo.map(({ icon: Icon, value }) => (
-                <div key={value} className="flex items-center gap-4">
+              {contactInfo.map(({ icon: Icon, value }, index) => (
+                <div key={index} className="flex items-center gap-4">
                   <div className="w-9 h-9 bg-black flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-white" strokeWidth={1.5} />
                   </div>
