@@ -5,13 +5,14 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 import { useCreateBooking } from "@/hooks/public/booking";
-import GuestInfo from "./components/GuestInfo";
-import PaymentInfo from "./components/PaymentInfo";
+
+// import PaymentInfo from "./components/PaymentInfo";
 import { showAppToast } from "@/components/common/toaster";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import GuestInfo from "./components/GuestInfo";
 
-const steps = ["Room Details", "Guest Info", "Payment"];
+const steps = ["Room Details", "Guest Info"];
 
 type Step1Errors = {
   checkIn?: string;
@@ -32,7 +33,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 const YourStay = () => {
-  const {data: bannerData} = useBanners();
+  const { data: bannerData } = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
 
   // Step 1
@@ -151,11 +152,10 @@ const YourStay = () => {
             <div key={i} className="flex items-center">
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className={`w-10 h-10 border flex items-center justify-center text-sm ${
-                    i === currentStep
+                  className={`w-10 h-10 border flex items-center justify-center text-sm ${i === currentStep
                       ? "bg-light-4 text-neutral-1 border-light-4"
                       : "border-neutral-9 text-neutral-9 bg-neutral-1"
-                  }`}
+                    }`}
                 >
                   {i + 1}
                 </div>
@@ -283,9 +283,9 @@ const YourStay = () => {
               lastName={lastName}
               phoneNumber={phoneNumber}
               specialRequests={specialRequests}
-              setFirstName={(val) => { setFirstName(val); clearStep2Error("firstName"); }}
-              setLastName={(val) => { setLastName(val); clearStep2Error("lastName"); }}
-              setPhoneNumber={(val) => { setPhoneNumber(val); clearStep2Error("phoneNumber"); }}
+              setFirstName={(val: string) => { setFirstName(val); clearStep2Error("firstName"); }}
+              setLastName={(val: string) => { setLastName(val); clearStep2Error("lastName"); }}
+              setPhoneNumber={(val: string) => { setPhoneNumber(val); clearStep2Error("phoneNumber"); }}
               setSpecialRequests={setSpecialRequests}
               onBack={handleBack}
               onContinue={handleContinue}
@@ -297,13 +297,13 @@ const YourStay = () => {
           )}
 
           {/* STEP 3 */}
-          {currentStep === 2 && (
+          {/* {currentStep === 2 && (
             <PaymentInfo
               data={{}}
               onBack={handleBack}
               onSubmit={handleSubmit}
             />
-          )}
+          )} */}
         </div>
       </div>
     </div>
