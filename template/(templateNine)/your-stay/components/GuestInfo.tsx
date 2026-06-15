@@ -1,6 +1,8 @@
 "use client";
 
 import { useCreateBooking } from "@/hooks/public/booking";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -8,10 +10,12 @@ import { toast } from "sonner";
 type GuestInfoProps = {
   firstName: string;
   lastName: string;
+  email: string;
   phoneNumber: string;
   specialRequests: string;
 
   setFirstName: (val: string) => void;
+  setEmail: (val: string) => void;
   setLastName: (val: string) => void;
   setPhoneNumber: (val: string) => void;
   setSpecialRequests: (val: string) => void;
@@ -30,8 +34,10 @@ export default function GuestInfo({
   firstName,
   lastName,
   phoneNumber,
+  email,
   specialRequests,
   setFirstName,
+  setEmail,
   setLastName,
   setPhoneNumber,
   setSpecialRequests,
@@ -40,35 +46,39 @@ export default function GuestInfo({
   checkOut,
   guests,
   onBack,
-  onContinue,
 }: GuestInfoProps) {
+  const router = useRouter();
 
   const { mutate, isPending } = useCreateBooking();
+  const { roomData: rooms = [] } = useCommonRoomPageData();
 
   const [touched, setTouched] = useState({
     firstName: false,
     lastName: false,
     phoneNumber: false,
+    email: false,
   });
 
   const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const handleContinueClick = () => {
     // validation
-    if (!firstName || !lastName || !phoneNumber || !isPhoneValid) {
+    if (!firstName || !lastName || !phoneNumber || !isPhoneValid || !email || !isEmailValid) {
       setTouched({
         firstName: true,
         lastName: true,
         phoneNumber: true,
+        email: true,
       });
       return;
     }
 
-    // 🔥 CREATE PARTIAL BOOKING IN API
+    //  CREATE PARTIAL BOOKING IN API
     const payload = {
       room: Number(room),
       full_name: `${firstName} ${lastName}`,
-      email: "guest@example.com",
+      email: email,
       phone: phoneNumber,
       check_in: checkIn,
       check_out: checkOut,
@@ -76,9 +86,29 @@ export default function GuestInfo({
     };
 
     mutate(payload, {
-      onSuccess: () => {
-        toast.success("Guest info saved successfully!");
-        onContinue();
+      onSuccess: (data) => {
+        toast.success("Booking confirmed!");
+
+        const roomData = rooms.find((r: any) => String(r.id) === String(room));
+        const roomName = roomData ? `${roomData.name}` : room;
+
+        const checkInDate = new Date(checkIn);
+        const checkOutDate = new Date(checkOut);
+        const nights = Math.ceil(
+          (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
+        );
+
+        const params = new URLSearchParams({
+          guestName: `${firstName} ${lastName}`,
+          phone: phoneNumber,
+          room: roomName,
+          checkIn: checkIn,
+          checkOut: checkOut,
+          nights: `${nights} night${nights > 1 ? "s" : ""}`,
+          roomPrice: data.data.total_price ?? "",
+          specialRequests: specialRequests,
+        });
+        router.push(`/booking/BookingConformation?${params.toString()}`);
       },
       onError: () => {
         toast.error("Failed to save guest info");
@@ -155,12 +185,28 @@ export default function GuestInfo({
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-neutral-9">
+            Email
+          </label>
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+            className="border-b border-neutral-9 py-2 text-sm outline-none"
+          />
+          {showError("email", email) && (
+            <p className="text-red-500 text-xs">Required</p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label className="text-[10px] uppercase font-bold text-neutral-9">
             Special Requests
           </label>
           <textarea
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
-            className="border-b border-neutral-9 text-sm outline-none"
+            rows={1}
+            className="w-full border-b border-neutral-9 py-2 text-sm outline-none resize-none block"
           />
         </div>
       </div>
@@ -183,6 +229,7 @@ export default function GuestInfo({
           {isPending ? "Saving..." : "Continue"}
         </button>
       </div>
+
     </>
   );
 }
