@@ -100,15 +100,15 @@ export default function GuestInfo({
         );
 
         const params = new URLSearchParams({
-        guestName: `${firstName} ${lastName}`,
-        phone: phoneNumber,
-        room: roomName,
-        checkIn: checkIn,
-        checkOut: checkOut,
-        nights: `${nights} night${nights > 1 ? "s" : ""}`,
-        roomPrice: data.data.total_price ?? "",
-        specialRequests: specialRequests,
-    });
+          guestName: `${firstName} ${lastName}`,
+          phone: phoneNumber,
+          room: roomName,
+          checkIn: checkIn,
+          checkOut: checkOut,
+          nights: `${nights} night${nights > 1 ? "s" : ""}`,
+          roomPrice: data.data.total_price ?? "",
+          specialRequests: specialRequests,
+        });
         router.push(`/booking/BookingConformation?${params.toString()}`);
       },
       onError: () => {
@@ -206,15 +206,17 @@ export default function GuestInfo({
       </div>
 
       {/* SPECIAL REQUESTS */}
-      <div className="grid grid-cols-2 gap-6 mb-6">
-        <div>
+      {/* SPECIAL REQUESTS */}
+      <div className="mb-6">
+        <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase font-bold text-primary">
             Special Requests
           </label>
           <textarea
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
-            className="border-b border-primary text-sm outline-none"
+            rows={1}
+            className="w-full border-b border-primary py-2 text-sm outline-none resize-none block"
           />
         </div>
       </div>

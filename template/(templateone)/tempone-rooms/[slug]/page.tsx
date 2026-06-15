@@ -222,7 +222,7 @@ export default function RoomDetails({
 
                 <div className="space-y-4 pt-6">
                   <Link
-                    href="/booking"
+                    href={`/hotelrooms/${slug}/booking`}
                     className="block w-full text-center bg-primary text-[#FDFDFD] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300 cursor-pointer"
                   >
                     Book Now
