@@ -1,12 +1,36 @@
 "use client";
 
+import * as React from "react";
+import { useAppSelector } from "@/store/hooks";
+import { Button } from "@/components/ui/button";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { getImageUrl } from "@/utils/getImageUrl";
 import { useState } from "react";
-import { Button } from "@/components/ui/button"
-import { ChevronDown } from "lucide-react";
 
 export default function HotelDarbarHero() {
-    const [checkIn, setCheckIn] = useState("");
-    const [checkOut, setCheckOut] = useState("");
+    const { header_and_hero, room_types } = useAppSelector(
+        (state) => state.websiteContent,
+    );
+
+    const heroTitle = header_and_hero?.title ?? "";
+    const heroSubtitle = header_and_hero?.sub_title ?? "";
+    const heroImage = header_and_hero?.background_image ?? "";
+    const heroImageFinalUrl = getImageUrl(heroImage);
+
+    const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
+    const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+
     const [category, setCategory] = useState("Deluxe Room");
 
     return (
@@ -14,10 +38,7 @@ export default function HotelDarbarHero() {
             {/* Background Image */}
             <div
                 className="absolute inset-0 bg-cover bg-center"
-                style={{
-                    backgroundImage:
-                        "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop')",
-                }}
+                style={{ backgroundImage: `url('${heroImageFinalUrl}')` }}
             />
 
             {/* Dark Overlay */}
@@ -29,15 +50,12 @@ export default function HotelDarbarHero() {
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-5xl md:text-6xl lg:text-7xl font-light text-neutral-1 leading-tight mb-3 max-w-4xl"
                 >
-                    Welcome to Hotel Darbar
+                    {heroTitle}
                 </h1>
 
                 <p className="text-neutral-4 text-[12px] md:text-[14px] lg:text-[17px] font-light leading-relaxed max-w-3xl"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    Clean, comfortable rooms in prime locations — without the premium
-                    price tag.
-                    <br />
-                    Book direct and save up to 30%.
+                    {heroSubtitle}
                 </p>
             </div>
 
@@ -52,13 +70,29 @@ export default function HotelDarbarHero() {
                             Check-In
                         </label>
 
-                        <input
-                            type="date"
-                            value={checkIn}
-                            onChange={(e) => setCheckIn(e.target.value)}
-                            className="text-sm text-[#1A1A2E] bg-transparent outline-none cursor-pointer w-full"
-                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        />
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button
+                                    variant="outline"
+                                    className={cn(
+                                        "w-full h-12 justify-start text-amber-500  text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                        !checkIn && "text-slate-400 font-medium"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                <Calendar
+                                    mode="single"
+                                    selected={checkIn}
+                                    onSelect={setCheckIn}
+                                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
+                                />
+                            </PopoverContent>
+                        </Popover>
                     </div>
 
                     {/* Check-Out */}
@@ -67,13 +101,28 @@ export default function HotelDarbarHero() {
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             Check-Out
                         </label>
-                        <input
-                            type="date"
-                            value={checkOut}
-                            onChange={(e) => setCheckOut(e.target.value)}
-                            className="text-sm text-[#1A1A2E] bg-transparent outline-none cursor-pointer w-full"
-                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        />
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button
+                                    variant="outline"
+                                    className={cn(
+                                        "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                        !checkOut && "text-slate-400 font-medium"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                <Calendar
+                                    mode="single"
+                                    selected={checkOut}
+                                    onSelect={setCheckOut}
+                                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                                />
+                            </PopoverContent>
+                        </Popover>
                     </div>
 
                     {/* Room Category */}
@@ -83,21 +132,27 @@ export default function HotelDarbarHero() {
                             Room Category
                         </label>
                         <div className="flex items-center">
-                            <select
-                                value={category}
-                                onChange={(e) => setCategory(e.target.value)}
-                                className="text-sm text-[#1A1A2E] bg-transparent outline-none cursor-pointer appearance-none w-full pr-6"
-                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            >
-                                <option value="Deluxe Room">Deluxe Room</option>
-                                <option value="Premium Suite">Premium Suite</option>
-                                <option value="Presidential Villa">Presidential Villa</option>
-                                <option value="Executive Suite">Executive Suite</option>
-                            </select>
-                            <ChevronDown
-                                className="absolute right-6 w-4 h-4 text-neutral-400 pointer-events-none"
-                                strokeWidth={1.5}
-                            />
+                            <Select>
+                                <SelectTrigger className="h-12 w-50 border-slate-100 rounded-2xl font-bold px-5 bg-white text-amber-500  hover:bg-slate-50 hover:border-slate-200 transition-all">
+                                    <SelectValue placeholder="Select a room category" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {room_types.length > 0 ? (
+                                        room_types.map((room) => (
+                                            <SelectItem key={room.id} value={room.slug}>
+                                                {room.name}
+                                            </SelectItem>
+                                        ))
+                                    ) : (
+                                        // Fallback options while loading or if empty
+                                        <>
+                                            <SelectItem value="deluxe">Deluxe Room</SelectItem>
+                                            <SelectItem value="executive">Executive Suite</SelectItem>
+                                            <SelectItem value="luxury">Luxury Suite</SelectItem>
+                                        </>
+                                    )}
+                                </SelectContent>
+                            </Select>
                         </div>
                     </div>
 
