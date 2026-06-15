@@ -1,0 +1,23 @@
+import TempOneRoomBookingPage from "@/template/(templateone)/tempone-rooms/[slug]/booking/page";
+import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+
+export default async function RoomBookingPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { currentOrganization } = await getPublicTemplateContext();
+  const { slug } = await params;
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-1" ||
+    currentOrganization.templateId === 35
+  ) {
+    return <TempOneRoomBookingPage slug={slug} />;
+  }
+
+  return (
+    <div className="py-16 md:py-24 px-6 text-center">
+      <h1 className="text-3xl md:text-4xl font-semibold">Room Booking</h1>
+      <p className="mt-4 text-sm md:text-base text-neutral-600">
+        This booking view is not configured for the active template yet.
+      </p>
+    </div>
+  );
+}
