@@ -49,8 +49,9 @@ export default function FacilitiesSection() {
                                 <Image
                                     src={getImageUrl(faclities.image)}
                                     alt={faclities.name}
-                                    width={50}
-                                    height={50}
+                                    width={80}
+                                    height={80}
+                                    unoptimized
                                     className="text-primary mb-2"
                                 />
                                 <span className="text-[16px] text-neutral-1 mb-4 font-light">
