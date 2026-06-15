@@ -38,7 +38,7 @@ export default function FacilitiesSection() {
         {/* Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8">
           {facilities_home_page && facilities_home_page.length > 0 ? (
-            facilities_home_page?.slice(0, 6).map((faclities: any, index: number) => {
+            facilities_home_page?.slice(0, 8).map((faclities: any, index: number) => {
               const isLastCol = (index + 1) % 4 === 0;
               const isLastColMobile = (index + 1) % 2 === 0;
 
