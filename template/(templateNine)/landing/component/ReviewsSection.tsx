@@ -1,68 +1,20 @@
 
 "use client";
 
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
-const reviews = [
-  {
-    id: 1,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
-  },
-  {
-    id: 2,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
-  },
-  {
-    id: 3,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80",
-  },
-  {
-    id: 4,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
-  },
-  {
-    id: 5,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
-  },
-  {
-    id: 6,
-    name: "James Thorton",
-    quote:
-      '"The Royal exceeds every expectation. The attention to detail is extraordinary — from the fresh orchids in the lobby to the perfectly turned-down beds each evening."',
-    avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80",
-  },
-];
-
-function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
+function ReviewCard({ review }: { review: any }) {
   return (
     <div className="flex flex-col items-center text-center  py-10 bg-neutral-1 shadow-xl">
       {/* Avatar */}
       <div className="relative w-16 h-16 rounded-full overflow-hidden mb-5 shrink-0">
         <Image
-          src={review.avatar}
+          src={getImageUrl(review.avatar)}
           alt={review.name}
           fill
+          unoptimized
           className="object-cover object-center grayscale"
           sizes="64px"
         />
@@ -97,6 +49,27 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
 }
 
 const GuestSection = () => {
+  const { testemonials } = useAppSelector((state) => state.websiteContent);
+
+  const testimonials =
+    testemonials?.length > 0
+      ? testemonials.map((t: any) => ({
+        id: t.id,
+        quote:
+          t.description ??
+          t.review ??
+          t.comment ??
+          t.text ??
+          "",
+        name: t.name ?? t.guest_name ?? t.author ?? "",
+        avatar:
+          t.avatar ??
+          t.image ??
+          t.profile_image ??
+          "",
+      }))
+      : [];
+
   return (
     <section className="bg-neutral-2 py-16 lg:py-20">
       <div className="max-w-7xl mx-auto">
@@ -122,6 +95,7 @@ const GuestSection = () => {
             <Image
               src="/line(2).png"
               alt="line"
+              unoptimized
               width={280}
               height={24}
             />
@@ -130,9 +104,17 @@ const GuestSection = () => {
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((review) => (
-            <ReviewCard key={review.id} review={review} />
-          ))}
+          {testimonials.length > 0 ? (
+            testimonials?.slice(0, 6).map((review: any) => (
+              <ReviewCard key={review.id} review={review} />
+            ))
+          ) : (
+            <div
+              className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide'
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              No Testimonials Available
+            </div>
+          )}
         </div>
 
       </div>

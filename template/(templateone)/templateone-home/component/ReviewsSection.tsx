@@ -8,7 +8,7 @@ export default function GuestReviewsSection() {
   const { testemonials } = useAppSelector((state) => state.websiteContent);
 
  const reviews =
-  testemonials.length > 0
+  testemonials?.length > 0
     ? testemonials.map((t: any) => ({
         id: t.id,
         quote:
