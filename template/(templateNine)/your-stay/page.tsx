@@ -11,6 +11,8 @@ import { showAppToast } from "@/components/common/toaster";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import GuestInfo from "./components/GuestInfo";
+import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -25,6 +27,7 @@ type Step2Errors = {
   firstName?: string;
   lastName?: string;
   phoneNumber?: string;
+  email?: string;
 };
 
 function FieldError({ message }: { message?: string }) {
@@ -35,6 +38,7 @@ function FieldError({ message }: { message?: string }) {
 const YourStay = () => {
   const { data: bannerData } = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
+  const { roomData: rooms = [] } = useCommonRoomPageData();
 
   // Step 1
   const [checkIn, setCheckIn] = useState("");
@@ -46,6 +50,7 @@ const YourStay = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [email, setEmail] = useState("");
   const [specialRequests, setSpecialRequests] = useState("");
 
   // Errors
@@ -78,6 +83,7 @@ const YourStay = () => {
     if (!firstName.trim()) errors.firstName = "First name is required.";
     if (!lastName.trim()) errors.lastName = "Last name is required.";
     if (!phoneNumber.trim()) errors.phoneNumber = "Phone number is required.";
+    if (!email.trim()) errors.email = "Email is required.";
     setStep2Errors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -97,7 +103,7 @@ const YourStay = () => {
       {
         room: Number(room),
         full_name: `${firstName} ${lastName}`,
-        email: "guest@example.com",
+        email: email,
         phone: phoneNumber,
         check_in: checkIn,
         check_out: checkOut,
@@ -105,10 +111,10 @@ const YourStay = () => {
       },
       {
         onSuccess: () => {
-          showAppToast({ title: "Booking Confirmed", subtitle: "Your booking was submitted successfully!" });
+          showAppToast({ title: "Booking Confirmed", subtitle: "Your booking is created successfully!" });
           setCurrentStep(0);
           setCheckIn(""); setCheckOut(""); setRoom(""); setGuests("");
-          setFirstName(""); setLastName(""); setPhoneNumber(""); setSpecialRequests("");
+          setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
           setStep1Errors({}); setStep2Errors({});
         },
         onError: () => {
@@ -124,7 +130,7 @@ const YourStay = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[430px] md:h-[430px] lg:h-[540px] overflow-hidden">
+      <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
           src={getImageUrl(bannerData?.booking_page) || "/public/hotel-image.jpg"}
           alt="Book Your Stay - Hotel Darbar"
@@ -153,8 +159,8 @@ const YourStay = () => {
               <div className="flex flex-col items-center gap-1.5">
                 <div
                   className={`w-10 h-10 border flex items-center justify-center text-sm ${i === currentStep
-                      ? "bg-light-4 text-neutral-1 border-light-4"
-                      : "border-neutral-9 text-neutral-9 bg-neutral-1"
+                    ? "bg-light-4 text-neutral-1 border-light-4"
+                    : "border-neutral-9 text-neutral-9 bg-neutral-1"
                     }`}
                 >
                   {i + 1}
@@ -230,15 +236,22 @@ const YourStay = () => {
                   <div className="relative">
                     <select
                       value={room}
-                      onChange={(e) => { setRoom(e.target.value); clearStep1Error("room"); }}
-                      className={`${inputBorder(!!step1Errors.room)} appearance-none`}
+                      onChange={(e) => setRoom(e.target.value)}
+                      required
+                      className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                     >
-                      <option value="" disabled>Select Room No.</option>
-                      <option value="1">Room No. 1</option>
-                      <option value="2">Room No. 2</option>
-                      <option value="3">Room No. 3</option>
+                      <option value="" disabled>
+                        Select Room
+                      </option>
+
+                      {rooms.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          Room {r.name} - {r.room_number}
+                        </option>
+                      ))}
                     </select>
-                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
+
+                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                   </div>
                   <FieldError message={step1Errors.room} />
                 </div>
@@ -251,15 +264,21 @@ const YourStay = () => {
                   <div className="relative">
                     <select
                       value={guests}
-                      onChange={(e) => { setGuests(e.target.value); clearStep1Error("guests"); }}
-                      className={`${inputBorder(!!step1Errors.guests)} appearance-none`}
+                      onChange={(e) => setGuests(e.target.value)}
+                      required
+                      className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                     >
-                      <option value="" disabled>Select Guests</option>
-                      <option value="1">1 Guest</option>
-                      <option value="2">2 Guests</option>
-                      <option value="3">3 Guests</option>
+                      <option value="" disabled>
+                        Select Guests
+                      </option>
+
+                      {rooms.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.capacity}
+                        </option>
+                      ))}
                     </select>
-                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AB800A]" />
+                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                   </div>
                   <FieldError message={step1Errors.guests} />
                 </div>
@@ -268,7 +287,7 @@ const YourStay = () => {
               <div className="flex justify-end">
                 <button
                   onClick={handleContinue}
-                  className="bg-light-4 text-neutral-1 px-7 py-2 text-[16px] font-serif"
+                  className="bg-light-4 text-neutral-1 px-7 cursor-pointer py-2 text-[16px] font-serif"
                 >
                   Continue
                 </button>
@@ -282,10 +301,12 @@ const YourStay = () => {
               firstName={firstName}
               lastName={lastName}
               phoneNumber={phoneNumber}
+              email={email}
               specialRequests={specialRequests}
               setFirstName={(val: string) => { setFirstName(val); clearStep2Error("firstName"); }}
               setLastName={(val: string) => { setLastName(val); clearStep2Error("lastName"); }}
               setPhoneNumber={(val: string) => { setPhoneNumber(val); clearStep2Error("phoneNumber"); }}
+              setEmail={(val: string) => { setEmail(val); clearStep2Error("email"); }}
               setSpecialRequests={setSpecialRequests}
               onBack={handleBack}
               onContinue={handleContinue}

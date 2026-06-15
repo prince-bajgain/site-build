@@ -1,5 +1,6 @@
 
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import TempNineBookingConfirmedPage from "@/template/(templateNine)/your-stay/components/BookingConformation";
 import TempOneBookingConfirmedPage from "@/template/(templateone)/tempone-booking/component/BookingConformation";
 import { Suspense } from "react";
 
@@ -10,6 +11,14 @@ export default async function BookingConfirmedRoutePage() {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <TempOneBookingConfirmedPage />
+      </Suspense>
+    );
+  }
+
+    if (currentOrganization.uniqueIdentifier === "template-9") {
+    return (
+      <Suspense fallback={<div>Loading...</div>}>
+        <TempNineBookingConfirmedPage />
       </Suspense>
     );
   }
