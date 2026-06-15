@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
@@ -77,9 +77,11 @@ function RoomCard({ room }: { room: Room }) {
 }
 
 const Retreats = () => {
-     const { data: banner } = useBanners();
+    const { data: banner } = useBanners();
+    const searchParams = useSearchParams();
     const [categories, setCategories] = useState<string[]>(["ALL"]);
-    const [activeCategory, setActiveCategory] = useState("ALL");
+    const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "ALL");
+    const router = useRouter();
 
     const { data: rooms, isLoading } = useRooms();
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
@@ -93,6 +95,13 @@ const Retreats = () => {
             setCategories(["ALL", ...roomCategories]);
         }
     }, [roomTypesData]);
+
+    useEffect(() => {
+        const categoryQuery = searchParams.get("category");
+        if (categoryQuery) {
+            setActiveCategory(categoryQuery);
+        }
+    }, [searchParams]);
 
     const mappedRooms =
         (rooms as any)?.map((room: any) => {

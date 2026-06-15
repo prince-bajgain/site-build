@@ -1,30 +1,14 @@
-
 "use client";
 
 import Image from "next/image";
-
-const rooms = [
-  {
-    id: 1,
-    title: "Standard Room",
-    image: "/room.jpg",
-    price: "$1500",
-  },
-  {
-    id: 2,
-    title: "Standard Room",
-    image: "/room.jpg",
-    price: "$1500",
-  },
-  {
-    id: 3,
-    title: "Standard Room",
-    image: "/room.jpg",
-    price: "$1500",
-  },
-];
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
+import { useRouter } from "next/navigation";
 
 const RoomSection = () => {
+  const router = useRouter();
+  const { room_types, status } = useAppSelector((state) => state.websiteContent);
+
   return (
     <section className="bg-neutral-2 py-16 lg:py-20">
       <div className="max-w-7xl mx-auto">
@@ -47,53 +31,73 @@ const RoomSection = () => {
 
           {/* Decorative line */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-            <Image src="/line(2).png" alt="line" width={280} height={24} />
+            <Image src="/line(2).png" unoptimized alt="line" width={280} height={24} />
           </div>
         </div>
 
+        {/* Loading skeleton */}
+        {status === "loading" && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="overflow-hidden bg-neutral-1 animate-pulse">
+                <div className="h-80 w-full bg-neutral-3" />
+                <div className="p-6 space-y-3">
+                  <div className="h-8 bg-neutral-3 rounded w-2/3" />
+                  <div className="h-4 bg-neutral-3 rounded w-full" />
+                  <div className="h-4 bg-neutral-3 rounded w-1/2" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+        {status !== "loading" && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+            {room_types.map((room) => (
+              <div
+                key={room.id}
+                className="shadow-sm hover:shadow-lg transition overflow-hidden bg-neutral-1"
+              >
+                {/* Image */}
+                <div className="relative h-80 w-full cursor-pointer"
+                  onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
+                  <Image
+                    src={getImageUrl(room?.image ?? "/room.jpg")}
+                    alt={room.name}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
+                </div>
 
-          {rooms.map((room) => (
-            <div
-              key={room.id}
-              className="shadow-sm hover:shadow-lg transition  overflow-hidden bg-neutral-1"
-            >
-              {/* Image */}
-              <div className="relative h-80 w-full">
-                <Image
-                  src={room.image}
-                  alt={room.title}
-                  fill
-                  className="object-cover"
-                />
+                {/* Content */}
+                <div className="p-6">
+                  <h3
+                    className="text-2xl md:text-3xl font-light mb-3"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    {room.name}
+                  </h3>
+
+                  {/* <p
+                    className="text-sm text-neutral-9 mb-4"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    {room?.amenities?.map((amenity) => amenity.name).join(" &nbsp; | &nbsp; ")}
+                  </p> */}
+
+                  <p
+                    className="text-light-4 font-light tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    FROM ${room?.starting_price}/NIGHT
+                  </p>
+                </div>
               </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h3
-                  className="text-2xl md:text-3xl font-light mb-3"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  {room.title}
-                </h3>
-
-                <p className="text-sm text-neutral-9 mb-4"
-                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                  Wifi &nbsp; | &nbsp; Hair dryer &nbsp; | &nbsp; Wardrobe &nbsp; | &nbsp; Air Conditioning
-                  <br />
-                  Hot Shower
-                </p>
-
-                <p className="text-light-4 font-light tracking-wide"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                  FROM {room.price}/NIGHT
-                </p>
-              </div>
-            </div>
-          ))}
-
-        </div>
+            ))}
+          </div>
+        )}
 
       </div>
     </section>
