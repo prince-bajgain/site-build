@@ -1,5 +1,6 @@
 import TempOneRoomBookingPage from "@/template/(templateone)/tempone-rooms/[slug]/booking/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import TempTwoRoomBookingPage from "@/template/(templatetwo)/temptwo-rooms/[slug]/booking/page";
 
 export default async function RoomBookingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -10,6 +11,13 @@ export default async function RoomBookingPage({ params }: { params: Promise<{ sl
     currentOrganization.templateId === 35
   ) {
     return <TempOneRoomBookingPage slug={slug} />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-2" ||
+    currentOrganization.templateId === 21
+  ) {
+    return <TempTwoRoomBookingPage slug={slug} />;
   }
 
   return (
