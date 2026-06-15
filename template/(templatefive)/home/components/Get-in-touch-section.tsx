@@ -2,17 +2,60 @@
 
 import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
-
-const contactInfo = [
-  { icon: MapPin, value: "Kathmandu, Nepal" },
-  { icon: Phone, value: "+977 1 234 5678" },
-  { icon: Mail, value: "himalaya@company.com" },
-];
+import { useCreateContactMessage } from "@/hooks/public/contact";
+import { useAppSelector } from "@/store/hooks";
 
 export default function ContactSection() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [message, setMessage] = useState("");
+  const [form, setForm] = useState({
+    fullName: "",
+    email: "",
+    message: "",
+    phone: "",
+  });
+
+  const { contact_info } = useAppSelector(
+    (state) => state.websiteContent
+  );
+
+  const contactInfo = [
+    { icon: MapPin, value: contact_info?.address1 },
+    { icon: Phone, value: contact_info?.phone_number1 },
+    { icon: Mail, value: contact_info?.email1 },
+  ];
+
+  const mapSrc = contact_info?.imap;
+
+  // Create contact message
+  const contactMutation = useCreateContactMessage();
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    e.preventDefault();
+
+    await contactMutation.mutateAsync({
+      name: form.fullName,
+      email: form.email,
+      message: form.message,
+      phone_number: form.phone,
+    });
+
+    setForm({
+      fullName: "",
+      email: "",
+      message: "",
+      phone: "",
+    });
+  };
 
   return (
     <section className="w-full bg-white py-10 sm:py-14 lg:py-18" id="contactus">
@@ -25,8 +68,7 @@ export default function ContactSection() {
             Get in Touch
           </h2>
           <p className="text-sm sm:text-base text-gray-500 max-w-md leading-relaxed">
-            Whether you have a question about our suites or wish to make a
-            special request, our concierge team is at your service.
+            {contact_info?.short_info}
           </p>
         </div>
 
@@ -40,29 +82,48 @@ export default function ContactSection() {
             </h3>
 
             <div className="flex flex-col flex-1 gap-0">
-              {/* First + Last name */}
+              {/* Full name + Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs text-gray-600 font-medium">
-                    First name
+                    Full name
                   </label>
                   <input
                     type="text"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
+                    name="fullName"
+                    value={form.fullName}
+                    onChange={handleChange}
                     placeholder="John"
                     className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs text-gray-600 font-medium">
-                    Last name
+                    Phone Number
                   </label>
                   <input
-                    type="text"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    placeholder="Doe"
+                    type="tel"
+                    name="phone"
+                    placeholder="9876543210"
+                    value={form.phone}
+                    onChange={handleChange}
+                    className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
+                  />
+                </div>
+              </div>
+
+              {/* Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs text-gray-600 font-medium">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="john@example.com"
+                    value={form.email}
+                    onChange={handleChange}
                     className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
                   />
                 </div>
@@ -74,8 +135,9 @@ export default function ContactSection() {
                   Message
                 </label>
                 <textarea
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
                   rows={6}
                   className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none resize-none focus:border-gray-900 transition-colors duration-200 flex-1"
                 />
@@ -83,7 +145,10 @@ export default function ContactSection() {
             </div>
 
             {/* Submit */}
-            <button className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-gray-900 transition-colors duration-200">
+            <button
+              onClick={handleSubmit}
+              className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-gray-900 transition-colors duration-200 cursor-pointer"
+            >
               Send Message
             </button>
           </div>
@@ -93,7 +158,10 @@ export default function ContactSection() {
             {/* Map */}
             <div className="w-full h-56 sm:h-64 lg:h-72 overflow-hidden">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56516.27776859258!2d85.29111895!3d27.708954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307baabf%3A0xb5137c1bf18db1ea!2sKathmandu%2C%20Nepal!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp"
+                src={
+                  mapSrc?.match(/src="([^"]+)"/)?.[1] ||
+                  mapSrc?.replace(/"/g, "").trim()
+                }
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: "grayscale(20%)" }}
