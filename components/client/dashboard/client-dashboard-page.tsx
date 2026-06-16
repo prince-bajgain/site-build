@@ -16,7 +16,7 @@ export function ClientDashboardPageContent() {
 
   return (
     <section className="space-y-4">
-      <DashboardTopBar />
+      <DashboardTopBar metrics={cards} isLoading={isLoadingStats}/>
       <KpiStatCards metrics={cards} isLoading={isLoadingStats} />
       {/* <QuickActionsPanel /> */}
       <ContactMessagesBoard messages={contactMessages} isLoading={isLoadingMessages} />
