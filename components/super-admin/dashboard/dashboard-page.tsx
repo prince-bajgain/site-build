@@ -4,7 +4,6 @@ import { Download } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
-// import WelcomeBackModal from "./welcome-back-modal";
 import DateRangePage from "../super-admin-date-range";
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards";
 import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal";
@@ -12,64 +11,69 @@ import {
   AreaChartSection,
   BarChartSection,
 } from "@/components/super-admin/dashboard/super-admin-chart-section";
+import { useClientGraph } from "@/hooks/super-admin/dashboard/client_graph";
+import { useRevenueGraph } from "@/hooks/super-admin/dashboard/reveune_graph";
+import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats";
+import { exportToXlsx } from "@/utils/export-xlsx";
 
 export default function DashboardPage() {
   const [showCreatePassword, setShowCreatePassword] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(false);
-
   const [mounted, setMounted] = useState(false);
   const [greeting, setGreeting] = useState("Hello");
   const [adminName, setAdminName] = useState("Admin");
 
   const user = useAppSelector((state) => state.authentication.user);
+  const { data: clientGraph } = useClientGraph("week");
+  const { data: revenueData } = useRevenueGraph("week");
+  const { data: dashboardStats } = useDashboardStats();
 
   useEffect(() => {
     setMounted(true);
-
-    // Greeting
     const hour = new Date().getHours();
-
-    const greetingText =
-      hour < 12
-        ? "Good Morning"
-        : hour < 18
-        ? "Good Afternoon"
-        : "Good Evening";
-
-    setGreeting(greetingText);
-
-    // Admin Name
+    setGreeting(hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening");
     setAdminName(user?.full_name || user?.username || "Admin");
 
-    // URL params
     const params = new URLSearchParams(window.location.search);
-
-    if (params.get("createPassword") === "true") {
-      setShowCreatePassword(true);
-    }
-
-    // Welcome modal
-    if (!sessionStorage.getItem("welcomed")) {
-      setShowWelcome(true);
-      sessionStorage.setItem("welcomed", "true");
-    }
+    if (params.get("createPassword") === "true") setShowCreatePassword(true);
   }, [user]);
 
-  // Prevent hydration mismatch
+  const handleDashboardExport = () => {
+    const apiData = dashboardStats?.data;
+
+    exportToXlsx("dashboard-export", [
+      {
+        sheetName: "Summary",
+        rows: apiData
+          ? [
+            { Metric: "Revenue (Today)", Value: apiData.total_revenue.today, "Change (%)": apiData.total_revenue.change_pct },
+            { Metric: "Total Users", Value: apiData.total_users.today, "Change (%)": apiData.total_users.change_pct },
+            { Metric: "Active Users", Value: apiData.active_users.today, "Change (%)": apiData.active_users.change_pct },
+            { Metric: "Expired Users", Value: apiData.expired_users.today, "Change (%)": apiData.expired_users.change_pct },
+          ]
+          : [],
+      },
+      {
+        sheetName: "New Clients",
+        rows: (clientGraph ?? []).map((item) => ({
+          Date: item.date,
+          "Client Count": item.count,
+        })),
+      },
+      {
+        sheetName: "Revenue Trend",
+        rows: (revenueData ?? []).map((item) => ({
+          Date: item.date,
+          "Total Revenue (Rs)": item.total_revenue,
+        })),
+      },
+    ]);
+  };
+
   if (!mounted) return null;
 
   return (
     <div className="flex-1 overflow-y-auto space-y-6 bg-gray-50/50">
-      <CreatePasswordModal
-        open={showCreatePassword}
-        setOpen={setShowCreatePassword}
-      />
-
-      {/* <WelcomeBackModal
-        open={showWelcome}
-        setOpen={setShowWelcome}
-        userName={adminName}
-      /> */}
+      <CreatePasswordModal open={showCreatePassword} setOpen={setShowCreatePassword} />
 
       <div className="flex items-center justify-between">
         <div>
@@ -77,11 +81,12 @@ export default function DashboardPage() {
             {greeting}, {adminName}
           </h1>
         </div>
-
         <div className="flex items-center px-2 gap-2 rounded-md">
           <DateRangePage />
-
-          <Button className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer">
+          <Button
+            onClick={handleDashboardExport}
+            className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer"
+          >
             <Download className="size-4" />
             Export
           </Button>

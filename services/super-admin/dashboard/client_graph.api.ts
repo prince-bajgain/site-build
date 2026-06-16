@@ -2,9 +2,9 @@ import { ClientGraphResponseSchema } from "@/schema/super-admin/dashboard/client
 import apiClient from "@/services/axios-api-client";
 
 export const getClientGraph = async (type: "week" | "month" | "year") => {
-  const res = await apiClient.get(
-    `/api/v1/template/dashboard/client-graph/?type=${type}`
-  );
+  const res = await apiClient.get(`/api/v1/template/dashboard/client-graph/`, {
+    params: { type },
+  });
 
   return ClientGraphResponseSchema.parse(res.data);
 };
