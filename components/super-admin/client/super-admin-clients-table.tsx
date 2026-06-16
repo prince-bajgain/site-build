@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { Database, MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -8,7 +9,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
 import {
   Table,
   TableBody,
@@ -17,11 +17,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
-import { useState } from "react"
 import { ViewClientDialog } from "./super-admin-client-view"
 import { EditClientDialog } from "./super-admin-client-edit"
 import { ClientListItem } from "@/hooks/super-admin/client"
@@ -30,9 +28,6 @@ interface Props {
   clients: ClientListItem[]
   onEdit: (updated: ClientListItem) => void
   onDelete: (id: number) => void
-
-  searchQuery: string
-  selectedCategory: string
   page: number
   setPage: (page: number) => void
   totalPages: number
@@ -42,29 +37,14 @@ export default function SuperAdminClientsTable({
   clients,
   onEdit,
   onDelete,
-  searchQuery,
-  selectedCategory,
   page,
   setPage,
-  totalPages
+  totalPages,
 }: Props) {
   const [viewClient, setViewClient] = useState<ClientListItem | null>(null)
   const [editClient, setEditClient] = useState<ClientListItem | null>(null)
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-
-
-
-  const filteredClients = clients.filter((client) => {
-    const matchesSearch =
-      client?.id?.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
-      client?.name?.toLowerCase().includes(searchQuery.toLowerCase())
-
-    const matchesCategory =
-      selectedCategory === "All" || client?.plan === selectedCategory
-
-    return matchesSearch && matchesCategory
-  })
 
   return (
     <>
@@ -84,37 +64,42 @@ export default function SuperAdminClientsTable({
           </TableHeader>
 
           <TableBody>
-            {filteredClients.length > 0 ? (
-              filteredClients.map((client) => (
+            {clients.length > 0 ? (
+              clients.map((client) => (
                 <TableRow key={client.id} className="hover:bg-gray-50">
 
-                  <TableCell className="text-center">
+                  <TableCell className="text-center text-sm text-gray-600">
                     {client.id}
                   </TableCell>
 
-                  <TableCell className="text-left font-medium">
-                    {client.full_name}
+                  <TableCell className="text-left">
+                    <div className="flex flex-col">
+                      <span className="font-medium text-sm text-gray-900">
+                        {client.full_name || "—"}
+                      </span>
+                    </div>
                   </TableCell>
 
-                  <TableCell className="text-center">
+                  <TableCell className="text-center text-sm text-gray-600">
                     {client.template?.name || "—"}
                   </TableCell>
 
-                  <TableCell className="text-center">
+                  <TableCell className="text-center text-sm text-gray-600">
                     {client.purchaseDate || "—"}
                   </TableCell>
 
-                  <TableCell className="text-center">
+                  <TableCell className="text-center text-sm text-gray-600">
                     {client.expiryDate || "—"}
                   </TableCell>
 
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right text-sm font-medium text-gray-900">
                     Rs {Number(client.amount ?? 0).toLocaleString()}
                   </TableCell>
 
                   <TableCell className="text-center">
                     <StatusBadge status={client.is_active ? "active" : "inactive"} />
                   </TableCell>
+
                   <TableCell className="text-center">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -139,7 +124,7 @@ export default function SuperAdminClientsTable({
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
-                          className="cursor-pointer text-red-600"
+                          className="cursor-pointer text-red-600 focus:text-red-600"
                           onClick={() => {
                             setDeleteClient(client)
                             setDeleteDialogOpen(true)
@@ -155,17 +140,17 @@ export default function SuperAdminClientsTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={8} className="h-50">
-                  <div className="flex flex-col items-center justify-center text-center">
-
-                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <TableCell colSpan={8} className="h-64">
+                  <div className="flex flex-col items-center justify-center text-center gap-2">
+                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100">
                       <Database className="w-6 h-6 text-gray-400" />
                     </div>
-
                     <h3 className="text-sm font-semibold text-gray-900">
                       No Clients Available
                     </h3>
-
+                    <p className="text-xs text-gray-400">
+                      No clients match your current filters.
+                    </p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -174,13 +159,15 @@ export default function SuperAdminClientsTable({
         </Table>
 
         {/* Pagination */}
-        <div className="mt-4 p-4 border-t border-gray-200 flex items-center justify-center">
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            onPageChange={setPage}
-          />
-        </div>
+        {totalPages > 1 && (
+          <div className="p-4 border-t border-gray-200 flex items-center justify-center">
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
       </div>
 
       {/* Dialogs */}
@@ -210,6 +197,8 @@ export default function SuperAdminClientsTable({
         onConfirm={() => {
           if (deleteClient) {
             onDelete(deleteClient.id)
+            setDeleteDialogOpen(false)
+            setDeleteClient(null)
           }
         }}
       />

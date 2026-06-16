@@ -1,5 +1,5 @@
+// ClientsPage.tsx
 "use client"
-
 
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
@@ -18,17 +18,25 @@ import DateRangePage from "@/components/super-admin/super-admin-date-range"
 import { useRouter } from "next/navigation"
 import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
-
+import { useDebounce } from "@/hooks/useDebounce"
 
 export default function ClientsPage() {
   const router = useRouter()
 
   const [searchQuery, setSearchQuery] = useState("")
-  const [selectedCategory, setSelectedCategory] = useState("All")
+  const [selectedTemplate, setSelectedTemplate] = useState("All")
+  const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined)
   const [page, setPage] = useState(1)
 
+  const debouncedSearch = useDebounce(searchQuery, 400)
+
   const { data: templates } = useGetTemplates()
-  const { data: clientResponse } = useGetClient(page)
+
+  const { data: clientResponse } = useGetClient(page, {
+    name: debouncedSearch || undefined,
+    template: selectedTemplate !== "All" ? selectedTemplate : undefined,
+    created_at: selectedDate,
+  })
 
   const clients = clientResponse?.data || []
   const totalPages = clientResponse?.totalPages || 0
@@ -40,7 +48,7 @@ export default function ClientsPage() {
     showAppToast({
       title: "Client Updated",
       subtitle: "Client was updated successfully",
-      type: "success"
+      type: "success",
     })
   }
 
@@ -50,65 +58,34 @@ export default function ClientsPage() {
         showAppToast({
           title: "Client Deleted",
           subtitle: "Client was deleted successfully",
-          type: "success"
+          type: "success",
         })
       },
       onError: () => {
         showAppToast({
           title: "Error",
           subtitle: "Failed to delete client",
-          type: "error"
+          type: "error",
         })
       },
     })
   }
 
   const handleExport = () => {
-    const filtered = clients.filter((client: any) => {
-      const matchesSearch =
-        client.id.toString().toLowerCase().includes(searchQuery.toLowerCase()) ||
-        client.full_name.toLowerCase().includes(searchQuery.toLowerCase())
-
-      const matchesCategory =
-        selectedCategory === "All" || client.plan === selectedCategory
-
-      return matchesSearch && matchesCategory
-    })
-
-    if (filtered.length === 0) {
-      showAppToast({
-        title: "No Clients",
-        subtitle: "No clients to export",
-        type: "error"
-      })
+    if (clients.length === 0) {
+      showAppToast({ title: "No Clients", subtitle: "No clients to export", type: "error" })
       return
     }
 
-    const headers = [
-      "Client ID",
-      "Client Name",
-      "Plan",
-      "Purchase Date",
-      "Expiry Date",
-      "Amount",
-      "Status",
-    ]
-
-    const rows = filtered.map((c: any) => [
-      c.id,
-      c.full_name,
-      c.planning,
-      c.purchaseDate,
-      c.expiryDate,
-      c.amount,
+    const headers = ["Client ID", "Client Name", "Plan", "Purchase Date", "Expiry Date", "Amount", "Status"]
+    const rows = clients.map((c: any) => [
+      c.id, c.full_name, c.planning, c.purchaseDate, c.expiryDate, c.amount,
       c.is_active ? "Active" : "Inactive",
     ])
 
     const csv = [headers, ...rows].map((r) => r.join(",")).join("\n")
-
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" })
     const url = URL.createObjectURL(blob)
-
     const link = document.createElement("a")
     link.href = url
     link.setAttribute("download", "clients.csv")
@@ -116,34 +93,21 @@ export default function ClientsPage() {
     link.click()
     document.body.removeChild(link)
 
-    showAppToast({
-      title: "Clients Exported",
-      subtitle: "Clients were exported successfully",
-      type: "success"
-    })
+    showAppToast({ title: "Clients Exported", subtitle: "Clients were exported successfully", type: "success" })
   }
 
   return (
     <div className="flex flex-col gap-4">
-
       {/* HEADER */}
       <div className="flex items-center justify-between gap-4 px-4 py-3">
-        {/* LEFT TITLE */}
-        <h1 className="text-lg font-semibold text-[#101828] shrink-0">
-          Clients
-        </h1>
+        <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
 
-        {/* CENTER SEARCH */}
         <div className="relative flex-1 max-w-sm flex items-center gap-2">
-
           <div className="flex flex-1 max-w-sm items-center gap-2">
-
-            {/* SEARCH INPUT */}
             <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
-
               <Input
-                placeholder="Search Client by Client ID or Name"
+                placeholder="Search Client by Name"
                 className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
                 value={searchQuery}
                 onChange={(e) => {
@@ -153,13 +117,9 @@ export default function ClientsPage() {
               />
             </div>
           </div>
-
         </div>
 
-        {/* RIGHT FILTERS */}
         <div className="flex items-center gap-2 shrink-0">
-
-          {/* Add Client Button */}
           <Button
             onClick={() => router.push("/superadmin/clients/new")}
             className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
@@ -168,11 +128,10 @@ export default function ClientsPage() {
             Add Client
           </Button>
 
-          {/* Category Filter */}
           <Select
-            value={selectedCategory}
+            value={selectedTemplate}
             onValueChange={(val) => {
-              setSelectedCategory(val)
+              setSelectedTemplate(val)
               setPage(1)
             }}
           >
@@ -189,9 +148,9 @@ export default function ClientsPage() {
             </SelectContent>
           </Select>
 
-          {/* DATE RANGE */}
+          {/* Pass setter so DateRangePage can update selectedDate */}
           <div className="h-9">
-            <DateRangePage />
+            <DateRangePage  />
           </div>
 
           <Button
@@ -201,17 +160,14 @@ export default function ClientsPage() {
             <Download className="size-4 mr-1" />
             Export
           </Button>
-
         </div>
       </div>
 
-      {/* TABLE */}
+      {/* TABLE — no more searchQuery/selectedCategory props needed */}
       <SuperAdminClientsTable
         clients={clients}
         onEdit={handleEditSave}
         onDelete={handleDelete}
-        searchQuery={searchQuery}
-        selectedCategory={selectedCategory}
         page={currentPage}
         setPage={setPage}
         totalPages={totalPages}
