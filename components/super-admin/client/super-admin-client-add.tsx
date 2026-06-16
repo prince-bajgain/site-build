@@ -16,6 +16,7 @@ import {
 import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useCreateClient } from "@/hooks/super-admin/client"
+import { Eye, EyeOff } from "lucide-react";
 
 type FieldErrors = {
   clientName?: string
@@ -60,6 +61,8 @@ export default function SuperAdminClientAdd() {
   const [address, setAddress] = useState("")
   const [amount, setAmount] = useState("")
   const [plan, setPlan] = useState("")
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setErrors((prev) => ({ ...prev, [field]: undefined }))

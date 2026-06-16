@@ -21,6 +21,7 @@ import {
 import { useUpdateClient } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
+import { Eye, EyeOff } from "lucide-react";
 
 interface EditClientDialogProps {
   open: boolean
@@ -32,6 +33,7 @@ interface EditClientDialogProps {
 type FieldErrors = {
   name?: string
   fullName?: string
+  password?: string
   phone?: string
   email?: string
   address?: string
@@ -55,11 +57,13 @@ export function EditClientDialog({
   const [fullName, setFullName] = useState("")
   const [status, setStatus] = useState("")
   const [phone, setPhone] = useState("")
+  const [password, setPassword] = useState("")
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState("")
   const [amount, setAmount] = useState("")
   const [planning, setPlanning] = useState("")
+  const [showPassword, setShowPassword] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
 
@@ -68,13 +72,14 @@ export function EditClientDialog({
 
   useEffect(() => {
     if (client) {
+      // console.log("CLIENT DATA:", JSON.stringify(client, null, 2))
       setName(client.name ?? "")
       setFullName(client.full_name ?? "")
       setStatus(client.is_active ? "active" : "inactive")
-      setPhone(client.phone_number ?? "")
+      // setPhone(client.user?.phone ?? "")
       setEmail(client.email ?? "")
-      setAddress(client.address ?? "")
-      setExpiryDate(client.expiryDate ?? client.expire_date ?? "")
+      // setAddress(client.location  ?? "")
+      setExpiryDate(client.expire_date ?? "")
       setAmount(String(client.amount ?? 0))
       setPlanning(client.planning ?? "")
       setSelectedTemplate(String(client.template?.id ?? ""))
@@ -93,6 +98,7 @@ export function EditClientDialog({
 
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
     if (!phone.trim()) newErrors.phone = "Phone number is required."
+    if (!password.trim()) newErrors.password = "Password is required."
     if (!email.trim()) newErrors.email = "Email is required."
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       newErrors.email = "Enter a valid email address."
@@ -120,6 +126,7 @@ export function EditClientDialog({
           full_name: fullName,
           is_active: status === "active",
           phone_number: phone,
+          password,
           email,
           address,
           expire_date: expiryDate,
@@ -262,6 +269,36 @@ export function EditClientDialog({
               <FieldError message={errors.email} />
             </div>
 
+            {/* Password */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">
+                Password <span className="text-red-500">*</span>
+              </Label>
+              <div className="relative">
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => { setPassword(e.target.value); clearFieldError("password"); }}
+                  placeholder="Enter password"
+                  className={`${inputClass("password")} pr-10`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+              <FieldError message={errors.password} />
+            </div>
+
             {/* Address */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">
@@ -312,44 +349,43 @@ export function EditClientDialog({
               <FieldError message={errors.amount} />
             </div>
 
-         {/* Template */}
-<div className="space-y-1.5">
-  <Label className="text-sm font-medium text-gray-700">
-    Template <span className="text-red-500">*</span>
-  </Label>
+            {/* Template */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">
+                Template <span className="text-red-500">*</span>
+              </Label>
 
-  <Select
-    value={selectedTemplate}
-    defaultValue={selectedTemplate}
-    onValueChange={(val) => {
-      setSelectedTemplate(val);
-      clearFieldError("selectedTemplate");
-    }}
-  >
-    <SelectTrigger
-      className={`h-11 bg-gray-50/30 border-gray-200 ${
-        errors.selectedTemplate
-          ? "border-red-400 focus-visible:ring-red-300"
-          : ""
-      }`}
-    >
-      <div className="flex items-center gap-2">
-        <Layout className="size-4 text-gray-400" />
-        <SelectValue placeholder="Select a template" />
-      </div>
-    </SelectTrigger>
+              <Select
+                value={selectedTemplate}
+                defaultValue={selectedTemplate}
+                onValueChange={(val) => {
+                  setSelectedTemplate(val);
+                  clearFieldError("selectedTemplate");
+                }}
+              >
+                <SelectTrigger
+                  className={`h-11 bg-gray-50/30 border-gray-200 ${errors.selectedTemplate
+                    ? "border-red-400 focus-visible:ring-red-300"
+                    : ""
+                    }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Layout className="size-4 text-gray-400" />
+                    <SelectValue placeholder="Select a template" />
+                  </div>
+                </SelectTrigger>
 
-    <SelectContent>
-      {templates?.results?.map((template: any) => (
-        <SelectItem key={template.id} value={String(template.id)}>
-          {template.name}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </Select>
+                <SelectContent>
+                  {templates?.results?.map((template: any) => (
+                    <SelectItem key={template.id} value={String(template.id)}>
+                      {template.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
-  <FieldError message={errors.selectedTemplate} />
-</div>
+              <FieldError message={errors.selectedTemplate} />
+            </div>
 
           </div>
         </div>
