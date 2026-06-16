@@ -8,6 +8,7 @@ import TemplateFourLayout from "@/template/(templatefour)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
 import VisitTracker from "@/components/common/visit-tracker";
+import TemplateEightLayout from "@/template/(templateeight)/layout";
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   string,
@@ -18,6 +19,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   "template-1": TemplateOneLayout,
   "template-2": TemplateTwoLayout,
   "template-9": TemplateNineLayout,
+  "template-8": TemplateEightLayout,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
@@ -29,6 +31,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<
   35: TemplateOneLayout,
   33: TemplateTwoLayout,
   37: TemplateNineLayout,
+  23: TemplateEightLayout,
 };
 
 export default function WebsiteLayout({
