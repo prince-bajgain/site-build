@@ -1,0 +1,174 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle } from "lucide-react";
+
+
+export default function TempFourBookingConfirmedPage() {
+
+    const sp = useSearchParams();
+
+    const booking = {
+        guestName: sp.get("guestName") ?? "Guest",
+        phone: sp.get("phone") ?? "",
+        room: sp.get("room") ?? "",
+        checkIn: sp.get("checkIn") ?? "",
+        checkOut: sp.get("checkOut") ?? "",
+        nights: sp.get("nights") ?? "",
+        roomPrice: sp.get("roomPrice") ?? "",
+        specialRequests: sp.get("specialRequests") ?? "None",
+    };
+
+    return (
+        <main className="bg-[#FDFDFD] min-h-screen py-12 px-6">
+            <div className="max-w-7xl mx-auto flex flex-col items-center">
+
+                {/* ─── Success Icon ─── */}
+                <div className="w-20 h-20 rounded-full bg-[#F5E9C8] flex items-center justify-center mb-7">
+                    <CheckCircle className="w-9 h-9 text-[#D4680A]" strokeWidth={1.5} />
+                </div>
+
+                {/* ─── Heading ─── */}
+                <h1
+
+                    className="text-4xl md:text-5xl font-light text-[#0D243A] mb-3 text-center"
+                >
+                    Booking Confirmed
+                </h1>
+                <p className="text-[16px] font-light text-[#0D243A] mb-10 text-center"
+                >
+                    Thank you {booking.guestName.split(" ")[0]} ! Your reservation is confirmed
+                </p>
+
+                {/* ─── Booking Details Card ─── */}
+                <div className="w-max-7xl rounded-2xl border border-[#D4680A]/30 overflow-hidden">
+
+                    {/* Card Header */}
+                    <div className="bg-[#D4680A] px-12 py-4">
+                        <h2
+
+                            className="text-[#FDFDFD] text-[20px] font-light tracking-wide text-center"
+                        >
+                            Booking Details
+                        </h2>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="bg-[#FBF5E8] px-7 py-8 ">
+
+                        {/* Guest Name + Phone */}
+                        <div className="mb-7">
+                            <h3
+
+                                className="text-2xl font-light text-[#0D243A] mb-1"
+                            >
+                                {booking.guestName}
+                            </h3>
+                            <p
+                                className="text-[14px] font-light text-[#D4680A]">{booking.phone}
+                            </p>
+                        </div>
+
+                        {/* Details Grid Row 1 */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-7">
+                            <div>
+                                <p className="text-[14px] font-bold  uppercase text-[#0D243A] mb-0"
+                                >
+                                    Room
+                                </p>
+                                <p
+
+                                    className="text-[16px] font-light text-[#D4680A]"
+                                >
+                                    {booking.room}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-[13px] font-bold  uppercase text-[#0D243A] mb-0"
+                                >
+                                    Check-In Date
+                                </p>
+                                <p
+
+                                    className="text-[14px] font-light text-[#D4680A]"
+                                >
+                                    {booking.checkIn}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-[13px] font-bold uppercase text-[#0D243A] mb-0"
+                                >
+                                    Check-Out Date
+                                </p>
+                                <p
+
+                                    className="text-[14px] font-light text-[#D4680A]"
+                                >
+                                    {booking.checkOut}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Details Grid Row 2 */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-10">
+                            <div>
+                                <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
+                                >
+                                    Nights
+                                </p>
+                                <p
+
+                                    className="text-[14px] font-light text-[#D4680A]"
+                                >
+                                    {booking.nights}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
+                                >
+                                    Room Price
+                                </p>
+                                <p
+
+                                    className="text-[14px] font-light text-[#D4680A]"
+                                >
+                                    Rs. {booking.roomPrice}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
+                                >
+                                    Special Requests
+                                </p>
+                                <p
+
+                                    className="text-[14px] font-light text-[#D4680A]"
+                                >
+                                    {booking.specialRequests}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* ─── Action Buttons ─── */}
+                        <div className="flex items-center justify-end gap-4 flex-wrap">
+                            <button className="border border-[#D4680A] text-[#D4680A] hover:bg-[#D4680A] hover:text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200 cursor-pointer"
+                            >
+                                Download Receipt
+                            </button>
+                            <Link
+                                href="/"
+                                className="bg-[#D4680A] hover:bg-[#9a7c24] text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200"
+
+                            >
+                                Back to Home
+                            </Link>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    );
+}
