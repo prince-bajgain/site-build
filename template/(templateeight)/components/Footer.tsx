@@ -179,12 +179,10 @@ export default function Footer() {
 
         <div className="border-t border-white/50 w-full" />
         <div
-          className="text-[4rem] sm:text-[7rem] md:text-[10rem] lg:text-[13rem] xl:text-[22rem] font-semibold tracking-tighter text-center select-none text-white mt-8 leading-none"
+          className="text-[4rem] sm:text-[7rem] md:text-[10rem] lg:text-[13rem] xl:text-[15rem] font-semibold tracking-tighter text-center select-none text-white mt-8 leading-none"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          {/* {hotelName} */}
-
-          The Plaza
+          {hotelName}
         </div>
 
       </div>

@@ -22,7 +22,6 @@ export default function HeroSection() {
   return (
     <>
       <div className="relative w-full min-h-[90vh] lg:min-h-screen overflow-hidden">
-        {/* Background */}
         <div className="absolute inset-0 z-0">
           {backgroundImage ? (
             <Image
@@ -37,18 +36,16 @@ export default function HeroSection() {
             <div className="w-full h-full bg-[#111625]" />
           )}
 
-          {/* Overlay */}
           <div className="absolute inset-0 bg-black/45 md:bg-black/55" />
         </div>
 
-        {/* Content */}
         <div className="container relative z-10 min-h-[90vh] lg:min-h-screen flex items-center md:items-end">
           <div className="w-full pb-6 md:pb-10 select-none">
             <h1
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.05] uppercase"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
-              {heroTitle}
+              Welcome to {heroTitle}
             </h1>
 
             <div className="mt-6 space-y-3 max-w-2xl">
