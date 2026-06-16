@@ -136,18 +136,12 @@ export default function TempTwoHeroSection() {
                             </SelectTrigger>
 
                             <SelectContent className="rounded-xl">
-                                {room_types.length > 0 ? (
-                                    room_types.map((room:any) => (
+                                {room_types.length > 0 && (
+                                    room_types.map((room: any) => (
                                         <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
                                             {room.name}
                                         </SelectItem>
                                     ))
-                                ) : (
-                                    <>
-                                        <SelectItem value="deluxe">Deluxe Room</SelectItem>
-                                        <SelectItem value="executive">Executive Suite</SelectItem>
-                                        <SelectItem value="luxury">Luxury Suite</SelectItem>
-                                    </>
                                 )}
                             </SelectContent>
                         </Select>
