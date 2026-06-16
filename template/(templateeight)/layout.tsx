@@ -1,7 +1,7 @@
 "use client";
 
-import Footer from "@/components/template-eight/Footer";
-import Navbar from "@/components/template-eight/Navbar";
+import Footer from "@/template/(templateeight)/components/Footer";
+import Navbar from "@/template/(templateeight)/components/Navbar";
 import React from "react";
 
 export default function TemplateEightLayout({
