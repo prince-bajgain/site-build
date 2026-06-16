@@ -41,7 +41,7 @@ export default function GuestReviewsSection() {
           >
             What our Guests Say
           </h2>
-          <span className="block w-16 h-[2px] bg-primary" />
+          <span className="block w-16 h-0.5 bg-primary" />
         </div>
 
         {/* Reviews Grid */}
@@ -58,7 +58,7 @@ export default function GuestReviewsSection() {
 
               {/* Author */}
               <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 shrink-0 overflow-hidden">
+                <div className="relative w-15 h-20 shrink-0 overflow-hidden">
                   <Image
                     src={getImageUrl(t.avatar)}
                     alt={t.name}
@@ -67,7 +67,7 @@ export default function GuestReviewsSection() {
                     sizes="40px"
                   />
                 </div>
-                <span className="text-background text-[11px] font-semibold tracking-wide">
+                <span className="text-background text-[13px] font-semibold tracking-wide">
                   {t.name}
                 </span>
               </div>
