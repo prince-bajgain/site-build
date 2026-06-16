@@ -32,12 +32,19 @@ export type ClientListItem = {
 };
 
 //GET CLIENT
-export const useGetClient = (page: number) => {
+export const useGetClient = (
+  page: number,
+  filters?: {
+    name?: string
+    template?: string
+    created_at?: string
+  }
+) => {
   return useQuery({
-    queryKey: ["client", page],
-    queryFn: () => getClient(page),
+    queryKey: ["client", page, filters],
+    queryFn: () => getClient(page, filters),
     select: (res) => {
-      const api = res?.data;
+      const api = res?.data
       return {
         data: (api?.data ?? []).map((item: any) => ({
           id: item.id,
@@ -60,10 +67,10 @@ export const useGetClient = (page: number) => {
         totalPages: api?.total_pages ?? 0,
         currentPage: api?.current_page ?? 1,
         count: api?.count ?? 0,
-      };
+      }
     },
-  });
-};
+  })
+}
 
 // CREATE CLIENT //
 export const useCreateClient = () => {
