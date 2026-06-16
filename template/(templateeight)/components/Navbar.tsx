@@ -66,7 +66,8 @@ export default function Navbar() {
                 className="text-2xl font-medium tracking-widest text-white hover:opacity-90 transition-opacity uppercase"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                {hotelName}
+                {/* {hotelName} */}
+                The Plaza
               </Link>
             </div>
 
@@ -85,7 +86,8 @@ export default function Navbar() {
               className="text-xl font-medium tracking-widest text-white hover:opacity-90 transition-opacity uppercase"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
-              {hotelName}
+              {/* {hotelName} */}
+              The Plaza
             </Link>
 
             <button
@@ -116,7 +118,8 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
             className="text-lg font-medium tracking-widest uppercase"
           >
-            {hotelName}
+            {/* {hotelName} */}
+            The Plaza
           </Link>
           <button
             onClick={() => setIsOpen(false)}
