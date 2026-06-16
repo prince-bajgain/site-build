@@ -6,21 +6,29 @@ import { RoomBookingsPanel } from "./room-bookings-panel"
 import { ContactMessagesBoard } from "./ContactMessagesBoard"
 import { useContactMessages } from "@/hooks/client/dashboard/useContactMessages"
 import { useDashboardStats } from "@/hooks/client/dashboard/useDashboardStats"
+import { useState } from "react"
+import { useBookedRooms } from "@/hooks/client/useBookedRooms"
 
 export function ClientDashboardPageContent() {
+  const [filters, setFilters] = useState<Record<string, string>>({})
   const { data: cards, isLoading: isLoadingStats } = useDashboardStats();
   const { data: contactMessages, isLoading: isLoadingMessages } = useContactMessages();
 
-  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings();
-
+  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
+  const {data:rooms} = useBookedRooms(true);
 
   return (
     <section className="space-y-4">
-      <DashboardTopBar />
+      <DashboardTopBar metrics={cards} isLoading={isLoadingStats} />
       <KpiStatCards metrics={cards} isLoading={isLoadingStats} />
       {/* <QuickActionsPanel /> */}
       <ContactMessagesBoard messages={contactMessages} isLoading={isLoadingMessages} />
-      <RoomBookingsPanel rows={rows} isLoading={isBookingsLoading} />
+      <RoomBookingsPanel
+        rows={rows}
+        rooms={rooms}
+        isLoading={isBookingsLoading}
+        onFilterChange={setFilters}
+      />
     </section>
   )
 }

@@ -1,7 +1,17 @@
+import { DashboardMetric } from "@/lib/client/dashboard.data";
 import { useAppSelector } from "@/store/hooks";
+import { Card, CardContent } from "../ui/card";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 
-export default function DashboardPrintLayout() {
+type DashboardPrintLayoutProps = {
+    metrics?: DashboardMetric[],
+    isLoading?: boolean,
+}
+
+
+export default function DashboardPrintLayout({ metrics, isLoading }: DashboardPrintLayoutProps) {
     const user = useAppSelector((state) => state.authentication.user);
     return (
         <div className="p-6 bg-white text-xs text-gray-900">
@@ -33,6 +43,63 @@ export default function DashboardPrintLayout() {
                     </div>
                 </div>
             </section>
+
+            {isLoading ? <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {[1, 2, 3, 4].map((i) => (
+                    <Card
+                        key={i}
+                        className="gap-3 rounded-none border border-border/35 py-4 shadow-none ring-0"
+                    >
+                        <CardContent className="space-y-2.5">
+                            <div className="flex items-center gap-2">
+                                <span className="flex size-7 items-center justify-center rounded-none bg-neutral-3 animate-pulse" />
+                                <div className="h-4 w-24 bg-neutral-3 rounded animate-pulse" />
+                            </div>
+                            <div>
+                                <div className="h-8 w-32 bg-neutral-3 rounded animate-pulse mb-2" />
+                                <div className="h-3 w-24 bg-neutral-3 rounded animate-pulse" />
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </section> : <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {metrics?.map((metric) => {
+                    const Icon = metric.icon
+
+                    return (
+                        <Card
+                            key={metric.id}
+                            className="gap-3 rounded-none border border-border/35 py-4 shadow-none ring-0"
+                        >
+                            <CardContent className="space-y-2.5">
+                                <div className="flex items-center gap-2">
+                                    <span
+                                        className={cn(
+                                            "flex size-7 items-center justify-center rounded-none",
+                                            metric.iconImageSrc ? "bg-transparent" : metric.iconContainerClassName
+                                        )}
+                                    >
+                                        {metric.iconImageSrc ? (
+                                            <Image src={metric.iconImageSrc} alt={metric.label} width={16} height={16} className="size-4" />
+                                        ) : (
+                                            <Icon className={cn("size-4", metric.iconClassName)} />
+                                        )}
+                                    </span>
+                                    <p className="text-sm font-medium text-neutral-9">{metric.label}</p>
+                                </div>
+
+                                <div>
+                                    <p className="text-3xl font-semibold text-foreground">{metric.value}</p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    )
+                })}
+            </section>}
+
+
+
+
 
 
             <footer className="mt-6 border-t border-gray-200 pt-3 text-center text-[9px] text-gray-500">

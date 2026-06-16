@@ -18,8 +18,17 @@ const normalizePaginatedListPayload = (raw: unknown) => {
 	return raw;
 };
 
-export const getBookingTableData = async () => {
-	const response = await apiClient.get(`${API_ENDPOINTS.BOOKING.BOOKINGS}`);
-	const payload = normalizePaginatedListPayload(response.data);
-	return ClientDashboardBookingListSchema.parse(payload).results;
-};
+export const getBookingTableData = async (
+  params?: Record<string, string>
+) => {
+  const response = await apiClient.get(
+    API_ENDPOINTS.BOOKING.BOOKINGS,
+    {
+      params,
+    }
+  )
+
+  const payload = normalizePaginatedListPayload(response.data)
+
+  return ClientDashboardBookingListSchema.parse(payload).results
+}
