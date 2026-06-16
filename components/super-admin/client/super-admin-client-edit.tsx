@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Calendar, Layout } from "lucide-react"
+import { X, Layout, CalendarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -22,6 +22,10 @@ import { useUpdateClient } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { Eye, EyeOff } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 
 interface EditClientDialogProps {
   open: boolean
@@ -60,7 +64,7 @@ export function EditClientDialog({
   const [password, setPassword] = useState("")
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
-  const [expiryDate, setExpiryDate] = useState("")
+  const [expiryDate, setExpiryDate] = useState<Date | undefined>(undefined);
   const [amount, setAmount] = useState("")
   const [planning, setPlanning] = useState("")
   const [showPassword, setShowPassword] = useState(false);
@@ -79,7 +83,7 @@ export function EditClientDialog({
       // setPhone(client.user?.phone ?? "")
       setEmail(client.email ?? "")
       // setAddress(client.location  ?? "")
-      setExpiryDate(client.expire_date ?? "")
+       setExpiryDate(client.expire_date ? new Date(client.expire_date) : undefined)
       setAmount(String(client.amount ?? 0))
       setPlanning(client.planning ?? "")
       setSelectedTemplate(String(client.template?.id ?? ""))
@@ -129,7 +133,7 @@ export function EditClientDialog({
           password,
           email,
           address,
-          expire_date: expiryDate,
+          expire_date: expiryDate ? format(expiryDate, "yyyy-MM-dd") : "",
           amount: Number(amount),
           template: Number(selectedTemplate),
           planning,
@@ -319,14 +323,36 @@ export function EditClientDialog({
                 Expiry Date <span className="text-red-500">*</span>
               </Label>
               <div className="relative">
-                <Input
-                  type="date"
-                  value={expiryDate}
-                  onChange={(e) => { setExpiryDate(e.target.value); clearFieldError("expiryDate") }}
-                  className={`${inputClass("expiryDate")} pr-9`}
+            {/* <Label>Expiry Date <span className="text-red-500">*</span></Label> */}
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "w-full h-11 justify-start text-left font-normal bg-gray-50/30 border-gray-200 hover:bg-white transition-all px-3",
+                    !expiryDate && "text-gray-400",
+                    errors.expiryDate && "border-red-400"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4 text-gray-400" />
+                  {expiryDate ? format(expiryDate, "MMM d, yyyy") : <span>Select expiry date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={expiryDate}
+                  onSelect={(date) => {
+                    setExpiryDate(date)
+                    clearFieldError("expiryDate")
+                  }}
+                  disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
                 />
-                <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
-              </div>
+              </PopoverContent>
+            </Popover>
+            <FieldError message={errors.expiryDate} />
+          </div>
               <FieldError message={errors.expiryDate} />
             </div>
 
