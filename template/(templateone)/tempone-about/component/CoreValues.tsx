@@ -41,9 +41,10 @@ const CoreValues = () => {
                                         {value.name}
                                     </h4>
 
-                                    <p className="text-primary text-sm leading-relaxed">
-                                        {value.description}
-                                    </p>
+                                    <p
+                                        className="text-primary text-sm leading-relaxed"
+                                        dangerouslySetInnerHTML={{ __html: value.description }}
+                                    />
                                 </div>
                             ))}
                         </div>
