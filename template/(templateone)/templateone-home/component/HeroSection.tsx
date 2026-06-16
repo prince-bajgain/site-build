@@ -142,19 +142,12 @@ export default function RoyalHotelHero() {
                 <SelectValue placeholder="Select a room" />
               </SelectTrigger>
               <SelectContent>
-                {room_types.length > 0 ? (
+                {room_types.length > 0 && (
                   room_types.map((room) => (
                     <SelectItem key={room.id} value={room.slug}>
                       {room.name}
                     </SelectItem>
                   ))
-                ) : (
-                  // Fallback options while loading or if empty
-                  <>
-                    <SelectItem value="deluxe">Deluxe Room</SelectItem>
-                    <SelectItem value="executive">Executive Suite</SelectItem>
-                    <SelectItem value="luxury">Luxury Suite</SelectItem>
-                  </>
                 )}
               </SelectContent>
             </Select>

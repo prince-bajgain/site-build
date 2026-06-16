@@ -134,24 +134,18 @@ export default function HeroSection() {
                 value={selectedRoom}
                 onValueChange={(value) => setSelectedRoom(value)}
               >
-                <SelectTrigger className="h-12 w-50 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0">
+                <SelectTrigger className="h-12 w-60 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0">
                   <SelectValue placeholder="Select room category" />
                 </SelectTrigger>
 
                 <SelectContent className="rounded-xl">
-                  {room_types.length > 0 ? (
+                  {room_types.length > 0 &&
                     room_types.map((room: any) => (
                       <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
                         {room.name}
                       </SelectItem>
                     ))
-                  ) : (
-                    <>
-                      <SelectItem value="deluxe">Deluxe Room</SelectItem>
-                      <SelectItem value="executive">Executive Suite</SelectItem>
-                      <SelectItem value="luxury">Luxury Suite</SelectItem>
-                    </>
-                  )}
+                  }
                 </SelectContent>
               </Select>
             </div>
