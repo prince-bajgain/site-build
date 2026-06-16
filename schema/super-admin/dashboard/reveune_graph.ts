@@ -12,3 +12,4 @@ export const RevenueGraphResponseSchema = z.object({
 });
 
 export type RevenueGraphItem = z.infer<typeof RevenueGraphItemSchema>;
+export type RevenueGraphResponse = z.infer<typeof RevenueGraphResponseSchema>;
