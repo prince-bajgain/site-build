@@ -40,41 +40,41 @@ interface RoomDetailProps {
 }
 
 
-export default function RoomDetailPage({slug}: RoomDetailProps) {
+export default function RoomDetailPage({ slug }: RoomDetailProps) {
   const router = useRouter();
 
   const [room, setRoom] = useState<RoomDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
-  
-    useEffect(() => {
-      const fetchRoom = async () => {
-        try {
-          setLoading(true);
-  
-          const res = await getRoomBySlug(slug);
-          setRoom(res.data);
-        } catch (err) {
-          console.error(err);
-        } finally {
-          setLoading(false);
-        }
-      };
-  
-      if (slug) {
-        fetchRoom();
+
+  useEffect(() => {
+    const fetchRoom = async () => {
+      try {
+        setLoading(true);
+
+        const res = await getRoomBySlug(slug);
+        setRoom(res.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
       }
-    }, [slug]);
-  
-    if (loading) {
+    };
+
+    if (slug) {
+      fetchRoom();
+    }
+  }, [slug]);
+
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
   }
-  
+
   if (!room) {
     return (
       <div className="min-h-screen pt-20">
@@ -107,8 +107,8 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
   const images = room.room_image && room.room_image.length > 0
     ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
     : [getImageUrl(room.main_image)];
-  
-    const goToPrev = () =>
+
+  const goToPrev = () =>
     setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   const goToNext = () =>
     setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
@@ -159,7 +159,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
               <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
                 Room {room.room_number}
               </h1>
-              <p className="text-neutral-11  text-sm mb-8">
+              <p className="text-neutral-11  text-[16px] mb-8">
                 {room.capacity} Guest · {room.name}
               </p>
 
@@ -174,7 +174,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
                       key={i}
                       className="flex items-center gap-3 text-neutra/-11/80"
                     >
-                     
+
                       <span className="text-sm">{f.name}</span>
                     </div>
                   ))}
@@ -191,7 +191,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
                     Total Price
                   </p>
                   <p className="text-neutral-11 text-2xl md:text-3xl font-bold">
-                    {room.price}
+                    Rs {room.price}
                     <span className="text-neutral-11 text-sm font-normal ml-1">
                       /night
                     </span>
@@ -203,7 +203,7 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
                   className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
                   asChild
                 >
-                  <Link href="/contact">Book Now</Link>
+                  <Link href={`/hotelrooms/${room.slug}/booking`}>Book Now</Link>
                 </Button>
 
                 {/* Contact Us */}
