@@ -32,7 +32,7 @@ const getImageUrl = (path?: string | null) => {
 const GalleryPage = () => {
   const { data: banner } = useBanners();
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
-  
+
   // Track the image currently opened in the pop-out modal
   const [selectedImage, setSelectedImage] = useState<Gallery | null>(null);
 
@@ -44,7 +44,6 @@ const GalleryPage = () => {
       document.body.style.overflow = "unset";
     }
 
-    // Cleanup function to reset body scroll if component unmounts unexpectedly
     return () => {
       document.body.style.overflow = "unset";
     };
@@ -53,27 +52,25 @@ const GalleryPage = () => {
   // galleries
   const isAll = activeCategory === "ALL";
   const { data: allData, isLoading: isLoadingAll } = useGalleries();
-  const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
+  const { data: categoryData, isLoading: isLoadingCategory } =
+    useGalleriesByCategory(activeCategory);
 
   const galleries = isAll
     ? (allData ?? [])
     : (categoryData?.data?.data ?? []);
 
+  // Only show loading state for the grid — NOT as a full-page early return
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
   // categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
 
-  // dynamic categories
   const categories = [
     { name: "ALL", slug: "ALL" },
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  // filtered list (already filtered by server or "ALL")
   const filtered = galleries;
-
-  if (isLoading) return <div>Loading ...</div>
 
   return (
     <div>
@@ -94,26 +91,30 @@ const GalleryPage = () => {
               <button
                 key={cat.slug}
                 onClick={() => setActiveCategory(cat.slug)}
-                className={`px-5 py-2 border border-foreground/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
-                  ? "bg-primary text-background"
-                  : "bg-transparent text-foreground/90 hover:text-background hover:bg-foreground/80"
-                  }`}
+                className={`px-5 py-2 border border-foreground/10 text-xs font-semibold tracking-widest transition-colors duration-200 cursor-pointer ${
+                  activeCategory === cat.slug
+                    ? "bg-primary text-background"
+                    : "bg-transparent text-foreground/90 hover:text-background hover:bg-foreground/80"
+                }`}
               >
                 {cat.name}
               </button>
             ))}
           </div>
 
-          {/* Loading Skeleton */}
+          {/* Grid — skeleton shown here only, never as a full-page takeover */}
           {isLoading ? (
             <GallerySkeleton />
+          ) : filtered.length === 0 ? (
+            <p className="text-center text-foreground/50 py-10">
+              No images found.
+            </p>
           ) : (
-            /* Image Grid */
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filtered.map((image: Gallery) => (
                 <div
                   key={image.id}
-                  onClick={() => setSelectedImage(image)} // Open modal on click
+                  onClick={() => setSelectedImage(image)}
                   className="relative w-full aspect-4/3 overflow-hidden group cursor-pointer"
                 >
                   <Image
@@ -130,14 +131,14 @@ const GalleryPage = () => {
         </Container>
       </section>
 
-      {/* Lightbox Pop-out Modal */}
+      {/* Lightbox Modal */}
       {selectedImage && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity duration-300"
-          onClick={() => setSelectedImage(null)} // Close when clicking the background
+          onClick={() => setSelectedImage(null)}
         >
           {/* Close Button */}
-          <button 
+          <button
             className="absolute top-6 right-6 text-white text-3xl font-light hover:text-gray-300 transition-colors z-50 cursor-pointer focus:outline-none"
             onClick={() => setSelectedImage(null)}
           >
@@ -145,9 +146,9 @@ const GalleryPage = () => {
           </button>
 
           {/* Image Container */}
-          <div 
+          <div
             className="relative max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside the image area
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="relative w-full h-full max-h-[80vh] aspect-4/3 md:aspect-auto">
               <Image
@@ -158,8 +159,8 @@ const GalleryPage = () => {
                 className="object-contain"
               />
             </div>
-            
-            {/* Optional Caption */}
+
+            {/* Caption */}
             {selectedImage.name && (
               <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-white/90 text-sm tracking-wide bg-black/40 px-4 py-1 rounded-full pointer-events-none">
                 {selectedImage.name}
