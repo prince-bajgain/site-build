@@ -6,10 +6,15 @@ import { QuickActionsPanel } from "../dashboard/quick-actions-panel"
 import { RoomBookingsPanel } from "../dashboard/room-bookings-panel"
 import { useDashboardKpi } from "@/hooks/client/dashboard/useDashboardKpi"
 import { BookingStatCards } from "./booking-stat-cards"
+import { useState } from "react"
+import { useBookedRooms } from "@/hooks/client/useBookedRooms"
 
 export function ClientBookingPageContent() {
+  const [filters, setFilters] = useState<Record<string, string>>({});
   const { metrics, isLoading } = useDashboardKpi();
-  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings();
+
+  const {data:rooms} = useBookedRooms(true);
+  const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
 
   return (
     <section className="space-y-4">
@@ -17,7 +22,12 @@ export function ClientBookingPageContent() {
       <BookingStatCards metrics={metrics} />
 
       <QuickActionsPanel />
-      <RoomBookingsPanel rows={rows} isLoading={isBookingsLoading} />
+      <RoomBookingsPanel
+        rows={rows}
+        rooms={rooms}
+        isLoading={isBookingsLoading}
+        onFilterChange={setFilters}
+      />
     </section>
   )
 }

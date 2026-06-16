@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import { Search } from "lucide-react"
 
@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
+import type { BookingRow, ClientDashboardBooking } from "@/types/client/dashboard/booking-table.types"
 
 import {
   type RoomBookingAction,
@@ -31,10 +31,20 @@ import { RoomBookingsFilterPanel } from "./table/filter-panel"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
-  isLoading?: boolean
+  isLoading?: boolean,
+  rooms: any,
+  onFilterChange?: (filters: Record<string, string>) => void
 }
 
-export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
+const getRoomId = (booking: ClientDashboardBooking) => {
+  if (typeof booking.room === "object" && booking.room !== null) {
+    return booking.room.id
+  }
+
+  return booking.room
+}
+
+export function RoomBookingsPanel({ rows, isLoading,rooms, onFilterChange }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -43,6 +53,33 @@ export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+
+
+
+  const roomOptions = useMemo(
+  () =>
+    [...new Map(
+      rows.map(row => [
+        getRoomId(row.raw),
+        {
+          id: getRoomId(row.raw),
+          roomNo: row.roomNo,
+        },
+      ])
+    ).values()],
+  [rows]
+)
+
+  const statusOptions = useMemo(
+    () => [...new Set(rows.map(row => row.status))],
+    [rows]
+  );
+
+
+  useEffect(() => {
+    console.log("Rows Options:", roomOptions)
+  }, [roomOptions])
+
 
   if (isLoading) {
     return (
@@ -143,7 +180,34 @@ export function RoomBookingsPanel({ rows, isLoading }: RoomBookingsPanelProps) {
               />
             </div>
 
-            <RoomBookingsFilterPanel className="rounded-none" />
+            <RoomBookingsFilterPanel
+              className="rounded-none"
+              roomOptions={roomOptions}
+              statusOptions={statusOptions}
+              onApply={(filters) => {
+                const params: Record<string, string> = {}
+
+                 console.log("Filters received in panel", filters)
+
+
+                if (filters.rooms.length) {
+                  params.room = filters.rooms[0]
+                }
+
+                if (filters.statuses.length) {
+                  params.status = filters.statuses.join(",")
+                }
+
+                if (filters.checkInDate) {
+                  params.check_in = filters.checkInDate
+                }
+
+                if (filters.checkOutDate) {
+                  params.check_out = filters.checkOutDate
+                }
+                onFilterChange?.(params)
+              }}
+            />
           </div>
         </div>
       </CardHeader>
