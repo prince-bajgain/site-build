@@ -1,15 +1,15 @@
 import React from 'react'
-import HeroSection from '../components/Herosection'
-import AboutUs from '../components/AboutUs'
-import ContactSection from '../components/Contact'
-import Facilities from '../components/Facilities'
+import HeroSection from '../components/HeroSection'
+import AboutSection from '../components/AboutSection'
+import ContactSection from '../components/ContactSection'
+import FacilitiesSection from '../components/FacilitiesSection'
 
 const TempEightHome = () => {
   return (
     <>
       <HeroSection />
-      <AboutUs />
-      <Facilities />
+      <AboutSection />
+      <FacilitiesSection />
       <ContactSection />
     </>
   )

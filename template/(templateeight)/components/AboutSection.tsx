@@ -3,7 +3,7 @@
 import React from "react";
 import { useAppSelector } from "@/store/hooks";
 
-export default function AboutUsSection() {
+export default function AboutSection() {
   const { about_us } = useAppSelector((state) => state.websiteContent);
 
   const bannerTitle = about_us?.banner_title;
