@@ -38,6 +38,8 @@ export const useGetClient = (
     name?: string
     template?: string
     created_at?: string
+    start_date?: string
+    end_date?: string
   }
 ) => {
   return useQuery({
