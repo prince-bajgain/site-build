@@ -34,7 +34,7 @@ export const RoomBookingApiDataSchema = z.object({
 	check_out: z.string(),
 	guests: z.number(),
 	total_price: z.string(),
-	status: z.enum(["pending", "booked", "checked_in", "checked_out", "canceled", "cancelled", "completed"]),
+	status: z.enum(["pending", "booked", "checked_in", "checked_out", "confirmed", "canceled", "cancelled", "completed"]),
 	is_extended: z.boolean(),
 	booking_type: z.string(),
 	before_extended_check_out: z.string().nullable(),

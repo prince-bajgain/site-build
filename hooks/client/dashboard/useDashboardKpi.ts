@@ -120,8 +120,11 @@ export const useDashboardKpi = () => {
 
 	const metrics = useMemo(() => {
 		if (!query.data) return [];
+		console.log("Mapped Data",query.data);
+		
 		return mapApiDataToMetrics(query.data);
 	}, [query.data]);
+	
 
 	return {
 		...query,

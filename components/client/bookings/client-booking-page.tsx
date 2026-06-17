@@ -20,7 +20,6 @@ export function ClientBookingPageContent() {
     <section className="space-y-4">
       <BookingTopBar />
       <BookingStatCards metrics={metrics} />
-
       <QuickActionsPanel />
       <RoomBookingsPanel
         rows={rows}
