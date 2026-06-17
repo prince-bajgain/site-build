@@ -23,7 +23,7 @@ export const API_ENDPOINTS = {
     UPDATE_HEADER: `/api/v1/home-page/header-and-hero/update/`,
     GET_ABOUT_US: `/api/v1/aboutus/aboutus/get/`,
     UPDATE_ABOUT_US: `/api/v1/aboutus/aboutus/update/`,
-    HOME_FACILITIES_BASE: `/api/v1/home-page/facilites/`,
+    HOME_FACILITIES_BASE: `/api/v1/home-page/facilities/`,
     GET_FACILITIES: `/api/v1/facilities/facilities/`,
     FACILITIES_BASE: `/api/v1/facilities/facilities/`,
     CONTACT_GET: `/api/v1/contact/contact-info/get/`,
