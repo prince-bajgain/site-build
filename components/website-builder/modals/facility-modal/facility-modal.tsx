@@ -27,7 +27,7 @@ interface FacilityAddModalProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     mode?: ModalMode
-    value?: Omit<FacilityFormValues, "image"> & { id: string; imageUrl?: string }
+    value?: Omit<FacilityFormValues, "image"> & { id: string; imageUrl?: string } | null
     onAdd?: (values: FacilityFormValues) => void
     onUpdate?: (id: string, values: FacilityFormValues) => void
 }

@@ -6,10 +6,21 @@ import {
 } from "@/schema/super-admin/client.schema";
 
 //GET CLIENT
-export const getClient = async (page = 1) => {
-  const res = await apiClient.get(`/api/v1/customer/client/?page=${page}`);
+export const getClient = async (
+  page = 1,
+  filters?: {
+    name?: string
+    template?: string
+    created_at?: string
+  }
+) => {
+  const params = new URLSearchParams({ page: String(page) })
+  if (filters?.name) params.append("name", filters.name)
+  if (filters?.template && filters.template !== "All") params.append("template", filters.template)
+  if (filters?.created_at) params.append("created_at", filters.created_at)
 
-  return res.data;
+  const res = await apiClient.get(`/api/v1/customer/client/?${params.toString()}`)
+  return res.data
 };
 
 //CREATE CLIENT

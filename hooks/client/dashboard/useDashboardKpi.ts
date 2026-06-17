@@ -1,9 +1,11 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
+	Bed,
 	BedDouble,
 	CalendarClock,
 	DollarSign,
+	DoorOpen,
 	Eye,
 } from "lucide-react";
 

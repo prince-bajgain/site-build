@@ -59,31 +59,43 @@ const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 };
 
 type UseBookingTableOptions = {
-	enabled?: boolean;
-	statuses?: ClientDashboardBooking["status"][];
+  enabled?: boolean;
+  statuses?: ClientDashboardBooking["status"][];
+  filters?: Record<string, string>;
 };
 
+
 export const useBookingTable = (options?: UseBookingTableOptions) => {
-	const query = useQuery({
-		queryKey: ["client", "dashboard", "bookings"],
-		queryFn: getBookingTableData,
-		enabled: options?.enabled ?? true,
-	});
+ const query = useQuery({
+  queryKey: [
+    "client",
+    "dashboard",
+    "bookings",
+    options?.filters,
+  ],
+  queryFn: async () => {
 
-	const rows = useMemo(() => {
-		if (!query.data) return [];
+    return getBookingTableData(options?.filters)
+  },
+  enabled: options?.enabled ?? true,
+})
 
-		const mapped = query.data.map(mapBookingToRow);
+  const rows = useMemo(() => {
+    if (!query.data) return [];
 
-		if (!options?.statuses?.length) {
-			return mapped;
-		}
+    const mapped = query.data.map(mapBookingToRow);
 
-		return mapped.filter((row) => options.statuses!.includes(row.raw.status));
-	}, [query.data, options?.statuses]);
+    if (!options?.statuses?.length) {
+      return mapped;
+    }
 
-	return {
-		...query,
-		rows,
-	};
+    return mapped.filter((row) =>
+      options.statuses!.includes(row.raw.status)
+    );
+  }, [query.data, options?.statuses]);
+
+  return {
+    ...query,
+    rows,
+  };
 };

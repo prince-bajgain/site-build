@@ -35,15 +35,16 @@ const CoreValues = () => {
                                     className="border border-primary bg-background rounded-sm px-8 py-10 text-center"
                                 >
                                     <h4
-                                        className="text-xl font-bold text-primary mb-4"
+                                        className="text-[22px] font-bold text-primary mb-4"
                                         style={{ fontFamily: "var(--font-cormorant)" }}
                                     >
                                         {value.name}
                                     </h4>
 
-                                    <p className="text-primary text-sm leading-relaxed">
-                                        {value.description}
-                                    </p>
+                                    <p
+                                        className="text-primary text-sm leading-relaxed"
+                                        dangerouslySetInnerHTML={{ __html: value.description }}
+                                    />
                                 </div>
                             ))}
                         </div>

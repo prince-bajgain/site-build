@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Calendar, Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon } from "lucide-react"
+import { Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon, CalendarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -16,6 +16,10 @@ import {
 import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useCreateClient } from "@/hooks/super-admin/client"
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 
 type FieldErrors = {
   clientName?: string
@@ -48,8 +52,9 @@ export default function SuperAdminClientAdd() {
   // Client State
   const [clientName, setClientName] = useState("")
   const [frontendDomain, setFrontendDomain] = useState("")
-  const [expiryDate, setExpiryDate] = useState("")
+  const [expiryDate, setExpiryDate] = useState<Date | undefined>();
   const [selectedTemplate, setSelectedTemplate] = useState("")
+
 
   // Admin User State
   const [fullName, setFullName] = useState("")
@@ -60,6 +65,8 @@ export default function SuperAdminClientAdd() {
   const [address, setAddress] = useState("")
   const [amount, setAmount] = useState("")
   const [plan, setPlan] = useState("")
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
@@ -122,7 +129,7 @@ export default function SuperAdminClientAdd() {
     const payload = {
       name: clientName.trim(),
       frontend_domain: frontendDomain.trim(),
-      expire_date: expiryDate,
+      expire_date: expiryDate ? format(expiryDate, "yyyy-MM-dd") : "",
       template: Number(selectedTemplate),
       is_active: true,
       has_complete_info: false,
@@ -136,7 +143,7 @@ export default function SuperAdminClientAdd() {
       password,
       location: location.trim(),
       address: address.trim(),
-      purchaseDate: expiryDate,
+      purchaseDate: expiryDate ? format(expiryDate, "yyyy-MM-dd") : "",
       user: 1,
     }
 
@@ -171,6 +178,10 @@ export default function SuperAdminClientAdd() {
           if (data.password) serverErrors.password = "Password is invalid."
           if (data.location) serverErrors.location = "Location is invalid."
           if (data.address) serverErrors.address = "Address is invalid."
+          if (data.expire_date) serverErrors.expiryDate = "expire date is invalid."
+          if (data.amount) serverErrors.amount = "Amount is invalid."
+          if (data.plan) serverErrors.plan = "Plan is invalid."
+          if (data.template) serverErrors.selectedTemplate = "Template is invalid."
 
 
           if (Object.keys(serverErrors).length > 0) {
@@ -236,17 +247,36 @@ export default function SuperAdminClientAdd() {
           {/* Expiry Date */}
           <div className="space-y-1.5">
             <Label>Expiry Date <span className="text-red-500">*</span></Label>
-            <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-              <Input
-                type="date"
-                value={expiryDate}
-                onChange={(e) => { setExpiryDate(e.target.value); clearFieldError("expiryDate") }}
-                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.expiryDate ? "border-red-400 focus-visible:ring-red-300" : ""}`}
-              />
-            </div>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "w-full h-11  justify-start text-left font-normal bg-gray-50/30 border-gray-200 hover:bg-white transition-all px-3",
+                    !expiryDate && "text-gray-400",
+                    errors.expiryDate && "border-red-400"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4 text-gray-400" />
+                  {expiryDate ? format(expiryDate, "MMM d, yyyy") : <span>Select expiry date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={expiryDate}
+                  onSelect={(date) => {
+                    setExpiryDate(date)
+                    clearFieldError("expiryDate")
+                  }}
+                  disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
+                />
+              </PopoverContent>
+            </Popover>
             <FieldError message={errors.expiryDate} />
           </div>
+
 
           {/* Template */}
           <div className="space-y-1.5">
@@ -292,7 +322,7 @@ export default function SuperAdminClientAdd() {
           <div className="space-y-1.5">
             <Label>Plan <span className="text-red-500">*</span></Label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+              <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="text"
                 value={plan}

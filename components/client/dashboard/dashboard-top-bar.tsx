@@ -5,8 +5,14 @@ import { useAppSelector } from "@/store/hooks";
 import { DateFilterDropdown } from "../../common/date-filter-dropdown"
 import DashboardPrintLayout from "@/components/printer-layout/dashboard-print-layout";
 import { useReactToPrint } from "react-to-print";
+import { DashboardMetric } from "@/lib/client/dashboard.data";
 
-export function DashboardTopBar() {
+type DashboardTopBarProps = {
+  metrics?: DashboardMetric[],
+  isLoading?: boolean,
+}
+
+export function DashboardTopBar({metrics,isLoading}: DashboardTopBarProps) {
   const user = useAppSelector((state) => state.authentication.user);
   const [greeting, setGreeting] = useState("Hello");
   const [userName, setUserName] = useState("Client");
@@ -49,7 +55,7 @@ export function DashboardTopBar() {
       {/* Printable layout */}
       <div style={{ display: "none" }}>
           <div ref={printRef}>
-              <DashboardPrintLayout />
+              <DashboardPrintLayout metrics={metrics} isLoading={isLoading}/>
           </div>
       </div>
     </div>
