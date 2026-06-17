@@ -13,6 +13,7 @@ export const PAGE_TYPES = {
   restaurantMenu: 'restaurant-menu',
   privacyPolicy: 'privacy-policy',
   termsConditions: 'terms-conditions',
+  booking: 'bookings',
 } as const;
 
 export type PageType = (typeof PAGE_TYPES)[keyof typeof PAGE_TYPES];
@@ -73,5 +74,9 @@ export const PRIVACY_POLICY_SECTIONS: Section[] = [
 export const TERMS_CONDITIONS_SECTIONS: Section[] = [
   { id: '1', name: 'Header', type: 'header' },
   { id: '2', name: 'Terms & Conditions', type: 'terms-conditions' },
-  { id: '5', name: 'Contact Us', type: 'contact' },
+  { id: '3', name: 'Contact Us', type: 'contact' },
 ];
+
+export const BOOKING_SECTIONS: Section[] = [
+   { id: '1', name: 'Header', type: 'header' },
+]
