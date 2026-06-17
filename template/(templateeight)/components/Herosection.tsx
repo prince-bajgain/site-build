@@ -5,8 +5,6 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
-import ContactSection from "../components/Contact";
-
 export default function HeroSection() {
   const { header_and_hero } = useAppSelector(
     (state) => state.websiteContent
@@ -62,8 +60,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      <ContactSection />
     </>
   );
 }
