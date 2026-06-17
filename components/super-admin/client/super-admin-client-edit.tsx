@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Layout, CalendarIcon } from "lucide-react"
+import { X, Layout, CalendarIcon, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -21,11 +21,10 @@ import {
 import { useUpdateClient } from "@/hooks/super-admin/client"
 import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
-import { Eye, EyeOff } from "lucide-react";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { format } from "date-fns";
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+import { format } from "date-fns"
 
 interface EditClientDialogProps {
   open: boolean
@@ -56,6 +55,7 @@ export function EditClientDialog({
   open,
   client,
   onClose,
+  onSave,
 }: EditClientDialogProps) {
   const [name, setName] = useState("")
   const [fullName, setFullName] = useState("")
@@ -64,10 +64,10 @@ export function EditClientDialog({
   const [password, setPassword] = useState("")
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
-  const [expiryDate, setExpiryDate] = useState<Date | undefined>(undefined);
+  const [expiryDate, setExpiryDate] = useState<Date | undefined>(undefined)
   const [amount, setAmount] = useState("")
   const [planning, setPlanning] = useState("")
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false)
   const [selectedTemplate, setSelectedTemplate] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
 
@@ -76,17 +76,19 @@ export function EditClientDialog({
 
   useEffect(() => {
     if (client) {
-      // console.log("CLIENT DATA:", JSON.stringify(client, null, 2))
+      console.log("CLIENT:", JSON.stringify(client, null, 2))
       setName(client.name ?? "")
       setFullName(client.full_name ?? "")
       setStatus(client.is_active ? "active" : "inactive")
-      // setPhone(client.user?.phone ?? "")
-      setEmail(client.email ?? "")
-      // setAddress(client.location  ?? "")
-       setExpiryDate(client.expire_date ? new Date(client.expire_date) : undefined)
+      setExpiryDate(client.expire_date ? new Date(client.expire_date) : undefined)
       setAmount(String(client.amount ?? 0))
       setPlanning(client.planning ?? "")
       setSelectedTemplate(String(client.template?.id ?? ""))
+
+      setPhone(client.phone_number ?? "")
+      setEmail(client.email ?? "")
+      setAddress(client.location ?? "")
+      setPassword("")
       setErrors({})
     }
   }, [client])
@@ -99,10 +101,10 @@ export function EditClientDialog({
     const newErrors: FieldErrors = {}
 
     if (!name.trim()) newErrors.name = "Client name is required."
-
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
     if (!phone.trim()) newErrors.phone = "Phone number is required."
-    if (!password.trim()) newErrors.password = "Password is required."
+    if (password && password.length < 8)
+      newErrors.password = "Password must be at least 8 characters."
     if (!email.trim()) newErrors.email = "Email is required."
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       newErrors.email = "Enter a valid email address."
@@ -130,21 +132,41 @@ export function EditClientDialog({
           full_name: fullName,
           is_active: status === "active",
           phone_number: phone,
-          password,
           email,
           address,
           expire_date: expiryDate ? format(expiryDate, "yyyy-MM-dd") : "",
           amount: Number(amount),
           template: Number(selectedTemplate),
           planning,
+          ...(password ? { password } : {}),
         },
       },
       {
-        onSuccess: () => {
+        onSuccess: (response) => {
           showAppToast({
             title: "Client Updated",
             subtitle: "Client details updated successfully",
           })
+
+          const org = response.data.organization
+          const user = response.data.user
+
+          onSave({
+            ...client,
+            name: org.name,
+            is_active: org.is_active,
+            status: org.is_active ? "active" : "inactive",
+            expire_date: org.expire_date,
+            expiryDate: org.expire_date,
+            amount: org.amount,
+            planning: org.planning,
+            template: org.template,
+            full_name: user.full_name,
+            phone_number: user.phone,
+            email: user.email,
+            location: user.address,
+          })
+
           onClose()
         },
         onError: (error: any) => {
@@ -178,7 +200,8 @@ export function EditClientDialog({
   }
 
   const inputClass = (field: keyof FieldErrors) =>
-    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""}`
+    `h-10 text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors[field] ? " border-red-400 focus-visible:ring-red-300" : ""
+    }`
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -192,9 +215,7 @@ export function EditClientDialog({
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 
-             focus:outline-none focus:ring-0 focus-visible:ring-0 
-             border-0 shadow-none"
+            className="size-8 text-gray-400 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-0 focus-visible:ring-0 border-0 shadow-none"
             onClick={onClose}
           >
             <X className="size-5" />
@@ -276,13 +297,14 @@ export function EditClientDialog({
             {/* Password */}
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">
-                Password <span className="text-red-500">*</span>
+                Password{" "}
+                <span className="text-gray-400 font-normal">(optional)</span>
               </Label>
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={password}
-                  onChange={(e) => { setPassword(e.target.value); clearFieldError("password"); }}
+                  onChange={(e) => { setPassword(e.target.value); clearFieldError("password") }}
                   placeholder="Enter password"
                   className={`${inputClass("password")} pr-10`}
                 />
@@ -293,11 +315,7 @@ export function EditClientDialog({
                   tabIndex={-1}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
               <FieldError message={errors.password} />
@@ -322,37 +340,38 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Expiry Date <span className="text-red-500">*</span>
               </Label>
-              <div className="relative">
-            {/* <Label>Expiry Date <span className="text-red-500">*</span></Label> */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    "w-full h-11 justify-start text-left font-normal bg-gray-50/30 border-gray-200 hover:bg-white transition-all px-3",
-                    !expiryDate && "text-gray-400",
-                    errors.expiryDate && "border-red-400"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4 text-gray-400" />
-                  {expiryDate ? format(expiryDate, "MMM d, yyyy") : <span>Select expiry date</span>}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={expiryDate}
-                  onSelect={(date) => {
-                    setExpiryDate(date)
-                    clearFieldError("expiryDate")
-                  }}
-                  disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-
-                />
-              </PopoverContent>
-            </Popover>
-            <FieldError message={errors.expiryDate} />
-          </div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-10 justify-start text-left font-normal border-gray-200 hover:bg-white px-3",
+                      !expiryDate && "text-gray-400",
+                      errors.expiryDate && "border-red-400"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4 text-gray-400" />
+                    {expiryDate
+                      ? format(expiryDate, "MMM d, yyyy")
+                      : <span>Select expiry date</span>
+                    }
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={expiryDate}
+                    onSelect={(date) => {
+                      setExpiryDate(date)
+                      clearFieldError("expiryDate")
+                    }}
+                    disabled={(date) =>
+                      date < new Date(new Date().setHours(0, 0, 0, 0))
+                    }
+                  />
+                </PopoverContent>
+              </Popover>
+              {/* ✅ Only once */}
               <FieldError message={errors.expiryDate} />
             </div>
 
@@ -380,17 +399,15 @@ export function EditClientDialog({
               <Label className="text-sm font-medium text-gray-700">
                 Template <span className="text-red-500">*</span>
               </Label>
-
               <Select
                 value={selectedTemplate}
-                defaultValue={selectedTemplate}
                 onValueChange={(val) => {
-                  setSelectedTemplate(val);
-                  clearFieldError("selectedTemplate");
+                  setSelectedTemplate(val)
+                  clearFieldError("selectedTemplate")
                 }}
               >
                 <SelectTrigger
-                  className={`h-11 bg-gray-50/30 border-gray-200 ${errors.selectedTemplate
+                  className={`h-10 border-gray-200 ${errors.selectedTemplate
                     ? "border-red-400 focus-visible:ring-red-300"
                     : ""
                     }`}
@@ -400,7 +417,6 @@ export function EditClientDialog({
                     <SelectValue placeholder="Select a template" />
                   </div>
                 </SelectTrigger>
-
                 <SelectContent>
                   {templates?.results?.map((template: any) => (
                     <SelectItem key={template.id} value={String(template.id)}>
@@ -409,8 +425,22 @@ export function EditClientDialog({
                   ))}
                 </SelectContent>
               </Select>
-
               <FieldError message={errors.selectedTemplate} />
+            </div>
+
+            {/* Planning */}
+            {/* ✅ Was missing from form entirely */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">
+                Plan <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                value={planning}
+                onChange={(e) => { setPlanning(e.target.value); clearFieldError("planning") }}
+                placeholder="e.g. basic, premium"
+                className={inputClass("planning")}
+              />
+              <FieldError message={errors.planning} />
             </div>
 
           </div>

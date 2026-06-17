@@ -46,6 +46,12 @@ export default function SuperAdminClientsTable({
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
+  // ✅ Handles post-save: updates parent list + keeps local editClient fresh
+  const handleClientSave = (updated: any) => {
+    onEdit(updated)
+    setEditClient(updated)
+  }
+
   return (
     <>
       <div className="bg-white border border-gray-200 rounded-sm">
@@ -75,7 +81,7 @@ export default function SuperAdminClientsTable({
                   <TableCell className="text-left">
                     <div className="flex flex-col">
                       <span className="font-medium text-sm text-gray-900">
-                        {client.full_name || "—"}
+                        {client?.full_name || client.name || "—"}
                       </span>
                     </div>
                   </TableCell>
@@ -89,7 +95,7 @@ export default function SuperAdminClientsTable({
                   </TableCell>
 
                   <TableCell className="text-center text-sm text-gray-900">
-                    {client.expiryDate || "—"}
+                    {client.expire_date || client.expiryDate || "—"}
                   </TableCell>
 
                   <TableCell className="text-right text-sm font-medium text-gray-900">
@@ -158,7 +164,6 @@ export default function SuperAdminClientsTable({
           </TableBody>
         </Table>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="p-4 border-t border-gray-200 flex items-center justify-center">
             <Pagination
@@ -177,14 +182,12 @@ export default function SuperAdminClientsTable({
         onClose={() => setViewClient(null)}
       />
 
-      <EditClientDialog
+  <EditClientDialog
+        key={editClient?.id}         
         open={!!editClient}
         client={editClient}
         onClose={() => setEditClient(null)}
-        onSave={(updated) => {
-          onEdit(updated)
-          setEditClient(null)
-        }}
+        onSave={handleClientSave}
       />
 
       <ConfirmDeleteDialog

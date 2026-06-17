@@ -49,9 +49,9 @@ export const useGetClient = (
         data: (api?.data ?? []).map((item: any) => ({
           id: item.id,
           full_name: item.user?.full_name ?? item.full_name ?? item.name,
-          phone_number: item.user?.phone_number ?? "",
+          phone_number: item.user?.phone ?? "",
           email: item.user?.email ?? "",
-          location: item.location ?? "",
+          location: item.user?.address ?? "",
           frontend_domain: item.frontend_domain ?? "",
           name: item.name,
           planning: `${item.planning || item.template?.name}` || "N/A",
