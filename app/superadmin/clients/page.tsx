@@ -26,7 +26,9 @@ export default function ClientsPage() {
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedTemplate, setSelectedTemplate] = useState("All")
-  const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined)
+  const [selectedDate, setSelectedDate] = useState<string | undefined>()
+  const [startDate, setStartDate] = useState<string | undefined>()
+  const [endDate, setEndDate] = useState<string | undefined>()
   const [dateRange, setDateRange] = useState<DateRangeValue>("today")
   const [page, setPage] = useState(1)
 
@@ -38,6 +40,8 @@ export default function ClientsPage() {
     name: debouncedSearch || undefined,
     template: selectedTemplate !== "All" ? selectedTemplate : undefined,
     created_at: selectedDate,
+    start_date: startDate,
+    end_date: endDate,
   })
 
   const clients = clientResponse?.data || []
@@ -102,25 +106,45 @@ export default function ClientsPage() {
     setDateRange(value)
     setPage(1)
 
-    // Map the range label to an actual date string for the API filter
     const now = new Date()
+
     const pad = (n: number) => String(n).padStart(2, "0")
-    const fmt = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+    const fmt = (d: Date) =>
+      `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+    const today = fmt(now)
 
     if (value === "today") {
-      setSelectedDate(fmt(now))
-    } else if (value === "week") {
+      setSelectedDate(today)
+      setStartDate(undefined)
+      setEndDate(undefined)
+    }
+
+    else if (value === "week") {
       const weekAgo = new Date(now)
       weekAgo.setDate(now.getDate() - 7)
-      setSelectedDate(fmt(weekAgo))
-    } else if (value === "month") {
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(weekAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "month") {
       const monthAgo = new Date(now)
       monthAgo.setMonth(now.getMonth() - 1)
-      setSelectedDate(fmt(monthAgo))
-    } else if (value === "year") {
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(monthAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "year") {
       const yearAgo = new Date(now)
       yearAgo.setFullYear(now.getFullYear() - 1)
-      setSelectedDate(fmt(yearAgo))
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(yearAgo))
+      setEndDate(today)
     }
   }
 
