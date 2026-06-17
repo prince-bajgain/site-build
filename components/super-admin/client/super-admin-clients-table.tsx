@@ -68,7 +68,7 @@ export default function SuperAdminClientsTable({
               clients.map((client) => (
                 <TableRow key={client.id} className="hover:bg-gray-50">
 
-                  <TableCell className="text-center text-sm text-gray-600">
+                  <TableCell className="text-center text-sm text-gray-900">
                     {client.id}
                   </TableCell>
 
@@ -80,15 +80,15 @@ export default function SuperAdminClientsTable({
                     </div>
                   </TableCell>
 
-                  <TableCell className="text-center text-sm text-gray-600">
+                  <TableCell className="text-center text-sm text-gray-900">
                     {client.template?.name || "—"}
                   </TableCell>
 
-                  <TableCell className="text-center text-sm text-gray-600">
+                  <TableCell className="text-center text-sm text-gray-900">
                     {client.purchaseDate || "—"}
                   </TableCell>
 
-                  <TableCell className="text-center text-sm text-gray-600">
+                  <TableCell className="text-center text-sm text-gray-900">
                     {client.expiryDate || "—"}
                   </TableCell>
 

@@ -150,7 +150,7 @@ export default function ClientsPage() {
 
           {/* Pass setter so DateRangePage can update selectedDate */}
           <div className="h-9">
-            <DateRangePage  />
+            {/* <DateRangePage  /> */}
           </div>
 
           <Button
