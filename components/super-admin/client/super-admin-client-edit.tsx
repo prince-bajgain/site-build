@@ -138,15 +138,11 @@ export function EditClientDialog({
           amount: Number(amount),
           template: Number(selectedTemplate),
           planning,
-          ...(password ? { password } : {}),
+          password,
         },
       },
       {
         onSuccess: (response) => {
-          showAppToast({
-            title: "Client Updated",
-            subtitle: "Client details updated successfully",
-          })
 
           const org = response.data.organization
           const user = response.data.user
@@ -164,6 +160,7 @@ export function EditClientDialog({
             full_name: user.full_name,
             phone_number: user.phone,
             email: user.email,
+            password: user.password,
             location: user.address,
           })
 
@@ -298,14 +295,14 @@ export function EditClientDialog({
             <div className="space-y-1.5">
               <Label className="text-sm font-medium text-gray-700">
                 Password{" "}
-                <span className="text-gray-400 font-normal">(optional)</span>
+                <span className="text-gray-400 font-normal"></span>
               </Label>
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => { setPassword(e.target.value); clearFieldError("password") }}
-                  placeholder="Enter password"
+                  placeholder="changed password"
                   className={`${inputClass("password")} pr-10`}
                 />
                 <button
@@ -313,7 +310,6 @@ export function EditClientDialog({
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 focus:outline-none"
                   tabIndex={-1}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -371,7 +367,7 @@ export function EditClientDialog({
                   />
                 </PopoverContent>
               </Popover>
-              {/* ✅ Only once */}
+
               <FieldError message={errors.expiryDate} />
             </div>
 
@@ -426,21 +422,6 @@ export function EditClientDialog({
                 </SelectContent>
               </Select>
               <FieldError message={errors.selectedTemplate} />
-            </div>
-
-            {/* Planning */}
-            {/* ✅ Was missing from form entirely */}
-            <div className="space-y-1.5">
-              <Label className="text-sm font-medium text-gray-700">
-                Plan <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                value={planning}
-                onChange={(e) => { setPlanning(e.target.value); clearFieldError("planning") }}
-                placeholder="e.g. basic, premium"
-                className={inputClass("planning")}
-              />
-              <FieldError message={errors.planning} />
             </div>
 
           </div>

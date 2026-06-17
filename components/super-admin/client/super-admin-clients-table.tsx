@@ -46,7 +46,6 @@ export default function SuperAdminClientsTable({
   const [deleteClient, setDeleteClient] = useState<ClientListItem | null>(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
-  // ✅ Handles post-save: updates parent list + keeps local editClient fresh
   const handleClientSave = (updated: any) => {
     onEdit(updated)
     setEditClient(updated)
