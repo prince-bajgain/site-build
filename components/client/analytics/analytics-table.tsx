@@ -16,7 +16,9 @@ type AnalyticsSecondProps = {
 export function BookingFirstSection({ rows }: AnalyticsPanelProps) {
     return (
         <div className="bg-white rounded-sm border border-gray-100 p-5">
-            <ChartHeader title="Most Booked Rooms" />
+            <ChartHeader title="Most Booked Rooms" dateRange={"month"} onDateRangeChange={function (value: "month" | "week" | "today" | "year"): void {
+                throw new Error("Function not implemented.")
+            } } />
                 <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
                     <Table>
                     <TableHeader>
@@ -51,7 +53,9 @@ export function BookingFirstSection({ rows }: AnalyticsPanelProps) {
 export function DishSecondSection({ rows }: AnalyticsSecondProps) {
     return (
         <div className="bg-white rounded-sm border border-gray-100 p-5">
-            <ChartHeader title="Most Booked Dishes" />
+            <ChartHeader title="Most Booked Dishes" dateRange={"month"} onDateRangeChange={function (value: "month" | "week" | "today" | "year"): void {
+                throw new Error("Function not implemented.")
+            } } />
             <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
                 <Table>
                 <TableHeader>

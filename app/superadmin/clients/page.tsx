@@ -1,4 +1,3 @@
-// ClientsPage.tsx
 "use client"
 
 import { useState } from "react"
@@ -20,12 +19,15 @@ import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
 
+type DateRangeValue = "today" | "week" | "month" | "year"
+
 export default function ClientsPage() {
   const router = useRouter()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedTemplate, setSelectedTemplate] = useState("All")
   const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined)
+  const [dateRange, setDateRange] = useState<DateRangeValue>("today")
   const [page, setPage] = useState(1)
 
   const debouncedSearch = useDebounce(searchQuery, 400)
@@ -96,6 +98,32 @@ export default function ClientsPage() {
     showAppToast({ title: "Clients Exported", subtitle: "Clients were exported successfully", type: "success" })
   }
 
+  const handleDateRangeChange = (value: DateRangeValue) => {
+    setDateRange(value)
+    setPage(1)
+
+    // Map the range label to an actual date string for the API filter
+    const now = new Date()
+    const pad = (n: number) => String(n).padStart(2, "0")
+    const fmt = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+    if (value === "today") {
+      setSelectedDate(fmt(now))
+    } else if (value === "week") {
+      const weekAgo = new Date(now)
+      weekAgo.setDate(now.getDate() - 7)
+      setSelectedDate(fmt(weekAgo))
+    } else if (value === "month") {
+      const monthAgo = new Date(now)
+      monthAgo.setMonth(now.getMonth() - 1)
+      setSelectedDate(fmt(monthAgo))
+    } else if (value === "year") {
+      const yearAgo = new Date(now)
+      yearAgo.setFullYear(now.getFullYear() - 1)
+      setSelectedDate(fmt(yearAgo))
+    }
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {/* HEADER */}
@@ -148,10 +176,7 @@ export default function ClientsPage() {
             </SelectContent>
           </Select>
 
-          {/* Pass setter so DateRangePage can update selectedDate */}
-          <div className="h-9">
-            {/* <DateRangePage  /> */}
-          </div>
+          <DateRangePage value={dateRange} onChange={handleDateRangeChange} />
 
           <Button
             onClick={handleExport}
@@ -163,7 +188,6 @@ export default function ClientsPage() {
         </div>
       </div>
 
-      {/* TABLE — no more searchQuery/selectedCategory props needed */}
       <SuperAdminClientsTable
         clients={clients}
         onEdit={handleEditSave}
