@@ -14,6 +14,7 @@ export type ClientDashboardBookingStatus =
 	| "checked-in"
 	| "checked-out"
 	| "canceled"
+	| "cancelled"
 	| "completed";
 
 export type ClientDashboardRoomDetails = {

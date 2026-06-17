@@ -45,6 +45,11 @@ const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
 		icon: LogIn,
 		className: "border-success-3 bg-success-1 text-success-9",
 	},
+	cancelled: {
+		label: "Cancel Reservation",
+		icon: SquareX,
+		className: "border-danger-3 bg-danger-1 text-danger-8",
+	},
 	canceled: {
 		label: "Cancel Reservation",
 		icon: SquareX,
