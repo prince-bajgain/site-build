@@ -1,211 +1,192 @@
-"use client"
+"use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { toast } from "sonner"
+import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 
-import Pagination from "@/components/common/pagination"
-import FacilityItemAddModal from "@/components/website-builder/modals/facility-modal/facility-items-modal"
-import FacilityItemTable from "@/components/website-builder/builders/facility-builder/facility-item-table"
-import type { RoomFacilityItemApiItem } from "@/types/client/website-builder/facility-items"
+import Pagination from "@/components/common/pagination";
+import FacilityItemAddModal from "@/components/website-builder/modals/facility-modal/facility-items-modal";
+import FacilityItemTable from "@/components/website-builder/builders/facility-builder/facility-item-table";
+
 import {
-    createRoomFacilityItem,
-    deleteRoomFacilityItem,
-    getRoomFacilityItems,
-    updateRoomFacilityItem,
-} from "@/services/client/website-builder/rooms/room-facility-item.api"
+  useCreateHomeFacility,
+  useDeleteHomeFacility,
+  useGetHomeFacilities,
+  useUpdateHomeFacility,
+} from "@/hooks/client/website-builder/use-home-facility";
 
-type ModalMode = "add" | "view" | "edit"
+type ModalMode = "add" | "view" | "edit";
 
 interface FacilityItemSectionProps {
-    openAddModalSignal?: number
+  openAddModalSignal?: number;
 }
 
-let cachedFacilityItems: RoomFacilityItemApiItem[] | null = null
-
 export default function FacilityItemSection({
-    openAddModalSignal,
+  openAddModalSignal,
 }: FacilityItemSectionProps) {
-    const [currentPage, setCurrentPage] = useState(1)
-    const [values, setValues] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? [])
-    const [modalOpen, setModalOpen] = useState(false)
-    const [modalMode, setModalMode] = useState<ModalMode>("add")
-    const [selectedValue, setSelectedValue] = useState<RoomFacilityItemApiItem | null>(null)
-    const [isLoading, setIsLoading] = useState(() => cachedFacilityItems === null)
-    const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
-    const itemsPerPage = 5
+  const {
+    data: homeFacilities = [],
+    isLoading,
+  } = useGetHomeFacilities();
 
-    const updateFacilityItems = useCallback((updater: (previous: RoomFacilityItemApiItem[]) => RoomFacilityItemApiItem[]) => {
-        setValues((previous) => {
-            const nextItems = updater(previous)
-            cachedFacilityItems = nextItems
-            return nextItems
-        })
-    }, [])
+  const { mutateAsync: createFacility } = useCreateHomeFacility();
 
-    useEffect(() => {
-        if (cachedFacilityItems) {
-            setValues([...cachedFacilityItems])
-            setIsLoading(false)
-            return
-        }
+  const { mutateAsync: updateFacility } = useUpdateHomeFacility();
 
-        let isMounted = true
+  const { mutateAsync: deleteFacility } = useDeleteHomeFacility();
 
-        const loadFacilityItems = async () => {
-            setIsLoading(true)
-            try {
-                const items = await getRoomFacilityItems()
-                if (!isMounted) return
+  const [currentPage, setCurrentPage] = useState(1);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<ModalMode>("add");
+  const [selectedValue, setSelectedValue] = useState<any>(null);
 
-                cachedFacilityItems = items
-                setValues(items)
-            } catch (error) {
-                console.error("Failed to fetch facility items:", error)
-                toast.error("Failed to load facility items")
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false)
-                }
-            }
-        }
+  const lastHandledSignalRef = useRef<number | undefined>(
+    openAddModalSignal,
+  );
 
-        void loadFacilityItems()
+  const itemsPerPage = 5;
 
-        return () => {
-            isMounted = false
-        }
-    }, [])
-
-    useEffect(() => {
-        if (
-            typeof openAddModalSignal === "number" &&
-            openAddModalSignal > 0 &&
-            openAddModalSignal !== lastHandledSignalRef.current
-        ) {
-            setModalMode("add")
-            setSelectedValue(null)
-            setModalOpen(true)
-        }
-
-        lastHandledSignalRef.current = openAddModalSignal
-    }, [openAddModalSignal])
-
-    const totalPages = Math.max(1, Math.ceil(values.length / itemsPerPage))
-
-    const paginatedValues = useMemo(() => {
-        const start = (currentPage - 1) * itemsPerPage
-        return values.slice(start, start + itemsPerPage)
-    }, [values, currentPage])
-
-    const toggleVisibility = async (id: number) => {
-        // Visibility toggle not supported by current API
-        toast.info("Visibility toggle is not available for this item type")
+  useEffect(() => {
+    if (
+      typeof openAddModalSignal === "number" &&
+      openAddModalSignal > 0 &&
+      openAddModalSignal !== lastHandledSignalRef.current
+    ) {
+      setModalMode("add");
+      setSelectedValue(null);
+      setModalOpen(true);
     }
 
-    const handleViewDetails = (id: number) => {
-        const value = values.find((v) => v.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("view")
-            setModalOpen(true)
-        }
+    lastHandledSignalRef.current = openAddModalSignal;
+  }, [openAddModalSignal]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(homeFacilities.length / itemsPerPage),
+  );
+
+  const paginatedValues = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+
+    return homeFacilities.slice(
+      start,
+      start + itemsPerPage,
+    );
+  }, [homeFacilities, currentPage]);
+
+  const toggleVisibility = async () => {
+    toast.info("Visibility toggle not implemented");
+  };
+
+  const handleViewDetails = (id: number) => {
+    const value = homeFacilities.find(
+      (facility) => facility.id === id,
+    );
+
+    if (value) {
+      setSelectedValue(value);
+      setModalMode("view");
+      setModalOpen(true);
     }
+  };
 
-    const handleEditDetails = (id: number) => {
-        const value = values.find((v) => v.id === id)
-        if (value) {
-            setSelectedValue(value)
-            setModalMode("edit")
-            setModalOpen(true)
-        }
+  const handleEditDetails = (id: number) => {
+    const value = homeFacilities.find(
+      (facility) => facility.id === id,
+    );
+
+    if (value) {
+      setSelectedValue(value);
+      setModalMode("edit");
+      setModalOpen(true);
     }
+  };
 
-    const handleMoveToTrash = async (id: number) => {
-        const previousValues = values
-        updateFacilityItems((currentValues) => currentValues.filter((value) => value.id !== id))
+  const handleMoveToTrash = async (id: number) => {
+    try {
+      await deleteFacility(id);
 
-        try {
-            await deleteRoomFacilityItem(id)
-            toast.success("Facility item moved to trash")
-        } catch (error) {
-            console.error("Failed to delete facility item:", error)
-            cachedFacilityItems = previousValues
-            setValues(previousValues)
-            toast.error("Failed to delete facility item")
-        }
+      toast.success("Facility deleted successfully");
+    } catch (error) {
+      console.error(error);
+
+      toast.error("Failed to delete facility");
     }
+  };
 
-    const handleAddValue = async (newvalues: { name: string; category: number }) => {
-        try {
-            const created = await createRoomFacilityItem({
-                name: newvalues.name,
-                category: newvalues.category,
-            })
-            updateFacilityItems((previous) => [created, ...previous])
-            toast.success("Facility item created successfully")
-        } catch (error) {
-            console.error("Failed to create facility item:", error)
-            toast.error("Failed to create facility item")
-        }
+  const handleAddValue = async (values: {
+    name: string;
+    image: File;
+    is_visible: boolean;
+  }) => {
+    try {
+      await createFacility(values);
+
+      toast.success("Facility created successfully");
+      setModalOpen(false);
+    } catch (error) {
+      console.error(error);
+
+      toast.error("Failed to create facility");
     }
+  };
 
-    const handleUpdatevalue = async (id: string, values: { name: string; category: number }) => {
-        const numericId = Number(id)
+  const handleUpdateValue = async (
+    id: string,
+    values: {
+      name: string;
+    },
+  ) => {
+    try {
+      await updateFacility({
+        id,
+        payload: values,
+      });
 
-        try {
-            const updated = await updateRoomFacilityItem(numericId, {
-                name: values.name,
-                category: values.category,
-            })
+      toast.success("Facility updated successfully");
+      setModalOpen(false);
+    } catch (error) {
+      console.error(error);
 
-            updateFacilityItems((previous) =>
-                previous.map((value) =>
-                    value.id === numericId ? updated : value,
-                ),
-            )
-            toast.success("Facility item updated successfully")
-        } catch (error) {
-            console.error("Failed to update facility item:", error)
-            toast.error("Failed to update facility item")
-        }
+      toast.error("Failed to update facility");
     }
+  };
 
-    if (isLoading) {
-        return (
-            <div className="mx-4 my-4 rounded-sm border border-border bg-background p-6 text-center text-sm text-muted-foreground">
-                Loading facility items...
-            </div>
-        )
-    }
-
+  if (isLoading) {
     return (
-        <>
-            <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
-                <FacilityItemTable
-                    values={paginatedValues}
-                    onToggleVisibility={toggleVisibility}
-                    onViewDetails={handleViewDetails}
-                    onEditDetails={handleEditDetails}
-                    onMoveToTrash={handleMoveToTrash}
-                />
+      <div className="mx-4 my-4 rounded-sm border border-border bg-background p-6 text-center text-sm text-muted-foreground">
+        Loading facilities...
+      </div>
+    );
+  }
 
-                <div className="flex items-center justify-center border-t border-border py-3">
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onPageChange={setCurrentPage}
-                    />
-                </div>
-            </div>
+  return (
+    <>
+      <div className="mx-4 my-4 overflow-hidden rounded-sm border border-border bg-background">
+        <FacilityItemTable
+          values={paginatedValues}
+          onToggleVisibility={toggleVisibility}
+          onViewDetails={handleViewDetails}
+          onEditDetails={handleEditDetails}
+          onMoveToTrash={handleMoveToTrash}
+        />
 
-            <FacilityItemAddModal
-                open={modalOpen}
-                onOpenChange={setModalOpen}
-                mode={modalMode}
-                value={selectedValue ?? undefined}
-                onAdd={handleAddValue}
-                onUpdate={handleUpdatevalue}
-            />
-        </>
-    )
+        <div className="flex items-center justify-center border-t border-border py-3">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        </div>
+      </div>
+
+      <FacilityItemAddModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        mode={modalMode}
+        value={selectedValue ?? undefined}
+        onAdd={handleAddValue}
+        onUpdate={handleUpdateValue}
+      />
+    </>
+  );
 }

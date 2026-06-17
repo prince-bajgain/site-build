@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 
 import { Search } from "lucide-react"
 
@@ -74,11 +74,6 @@ export function RoomBookingsPanel({ rows, isLoading,rooms, onFilterChange }: Roo
     () => [...new Set(rows.map(row => row.status))],
     [rows]
   );
-
-
-  useEffect(() => {
-    console.log("Rows Options:", roomOptions)
-  }, [roomOptions])
 
 
   if (isLoading) {

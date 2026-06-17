@@ -14,8 +14,8 @@ const toUiStatus = (status: ClientDashboardBooking["status"]): ClientDashboardBo
 	if (status === "confirmed") return "checked-in";
 	if (status === "checked_in") return "checked-in";
 	if (status === "checked_out") return "checked-out";
-	if (status === "cancelled") return "canceled";
-	if (status === "canceled") return "canceled";
+	if (status === "cancelled") return "cancelled";
+	if (status === "canceled") return "cancelled";
 	if (status === "completed") return "checked-out";
 	return "booked";
 };
@@ -74,7 +74,6 @@ export const useBookingTable = (options?: UseBookingTableOptions) => {
     options?.filters,
   ],
   queryFn: async () => {
-
     return getBookingTableData(options?.filters)
   },
   enabled: options?.enabled ?? true,

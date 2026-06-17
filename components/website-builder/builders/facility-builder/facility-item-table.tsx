@@ -6,11 +6,10 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import type { RoomFacilityItemApiItem } from "@/types/client/website-builder/facility-items"
-import { useRoomFacilityCategories } from "@/hooks/client/website-builder/use-room-facility-categories"
+import { HomeFacilities } from "@/schema/client/website-builder/home-facilities-schema"
 
 interface FacilityItemTableProps {
-    values: RoomFacilityItemApiItem[]
+    values: HomeFacilities
     onToggleVisibility: (id: number) => Promise<void>
     onViewDetails: (id: number) => void
     onEditDetails: (id: number) => void
@@ -23,7 +22,6 @@ export default function FacilityItemTable({
     onEditDetails,
     onMoveToTrash,
 }: FacilityItemTableProps) {
-    const { categories } = useRoomFacilityCategories()
 
     return (
         <div className="overflow-x-auto">
@@ -31,7 +29,6 @@ export default function FacilityItemTable({
                 <thead className="border-b border-border bg-muted/50">
                     <tr>
                         <th className="px-6 py-3 text-left font-semibold text-foreground">Facility Item Name</th>
-                        <th className="px-6 py-3 text-left font-semibold text-foreground">Category</th>
                         <th className="px-6 py-3 text-right font-semibold text-foreground">Actions</th>
                     </tr>
                 </thead>
@@ -44,12 +41,10 @@ export default function FacilityItemTable({
                         </tr>
                     ) : (
                         values.map((value) => {
-                            const categoryName = categories.find((c) => c.id === value.category)?.name
                             
                             return (
                                 <tr key={value.id} className="border-b border-border hover:bg-muted/30">
                                     <td className="px-6 py-4 text-foreground">{value.name}</td>
-                                    <td className="px-6 py-4 text-foreground">{categoryName || value.category}</td>
                                     <td className="px-6 py-4 text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>

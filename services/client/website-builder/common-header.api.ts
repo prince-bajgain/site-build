@@ -10,7 +10,9 @@ export type CommonBannerImageField =
   | "facilities_page"
   | "contact_page"
   | "gallery_page"
-  | "resturant_and_menu_page";
+  | "resturant_and_menu_page"
+  | "booking_page"
+  ;
 
 export type CommonBannerImages = {
   id: number;
@@ -22,6 +24,7 @@ export type CommonBannerImages = {
   contact_page: string | null;
   gallery_page: string | null;
   resturant_and_menu_page: string | null;
+  booking_page: string | null;
 };
 
 type CommonBannerImagesResponse = {
