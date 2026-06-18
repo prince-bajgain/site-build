@@ -200,7 +200,7 @@ export default function SuperAdminClientAdd() {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-10">
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6" noValidate>
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4" noValidate>
 
         {/* Organization Information */}
         <div className="bg-white p-6 rounded-sm border border-gray-100 space-y-5">

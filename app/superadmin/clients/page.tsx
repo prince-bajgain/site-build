@@ -144,7 +144,7 @@ export default function ClientsPage() {
 
       <div className="flex flex-col gap-4">
         {/* HEADER */}
-        <div className="flex items-center justify-between gap-4 px-4 py-2">
+        <div className="flex items-center justify-between gap-4 px-1 py-2">
           <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
 
           <div className="relative flex-1 max-w-sm flex items-center gap-2">
