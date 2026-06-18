@@ -33,7 +33,7 @@ export default function FacilitiesSection() {
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                     {facilities_home_page && facilities_home_page.length > 0 ? (
-                        facilities_home_page.map((faclities: any, index: number) => (
+                        facilities_home_page?.slice(0,4).map((faclities: any, index: number) => (
                             <div
                                 key={index}
                                 className="border border-background/10 bg-background/10
