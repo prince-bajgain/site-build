@@ -29,7 +29,7 @@ const CoreValues = () => {
                         <ValuesSkeleton />
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {coreValues.map((value, index) => (
+                            {coreValues?.slice(0,3)?.map((value, index) => (
                                 <div
                                     key={index}
                                     className="border border-primary bg-background rounded-sm px-8 py-10 text-center"
