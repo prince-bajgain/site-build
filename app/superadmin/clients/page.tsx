@@ -139,77 +139,81 @@ export default function ClientsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* HEADER */}
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
-        <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
+    <div className="space-y-5">
 
-        <div className="relative flex-1 max-w-sm flex items-center gap-2">
-          <div className="flex flex-1 max-w-sm items-center gap-2">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
-              <Input
-                placeholder="Search Client by Name"
-                className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value)
-                  setPage(1)
-                }}
-              />
+
+      <div className="flex flex-col gap-4">
+        {/* HEADER */}
+        <div className="flex items-center justify-between gap-4 px-4 py-2">
+          <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
+
+          <div className="relative flex-1 max-w-sm flex items-center gap-2">
+            <div className="flex flex-1 max-w-sm items-center gap-2">
+              <div className="relative w-full">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
+                <Input
+                  placeholder="Search Client by Name"
+                  className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setPage(1)
+                  }}
+                />
+              </div>
             </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              onClick={() => router.push("/superadmin/clients/new")}
+              className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            >
+              <Plus className="size-4 mr-1" />
+              Add Client
+            </Button>
+
+            <Select
+              value={selectedTemplate}
+              onValueChange={(val) => {
+                setSelectedTemplate(val)
+                setPage(1)
+              }}
+            >
+              <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All Templates</SelectItem>
+                {templates?.results?.map((template: any) => (
+                  <SelectItem key={template.id} value={String(template.id)}>
+                    {template.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <DateRangePage value={dateRange} onChange={handleDateRangeChange} />
+
+            <Button
+              onClick={handleExport}
+              className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            >
+              <Download className="size-4 mr-1" />
+              Export
+            </Button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            onClick={() => router.push("/superadmin/clients/new")}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Plus className="size-4 mr-1" />
-            Add Client
-          </Button>
-
-          <Select
-            value={selectedTemplate}
-            onValueChange={(val) => {
-              setSelectedTemplate(val)
-              setPage(1)
-            }}
-          >
-            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
-              <SelectValue placeholder="Category" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Templates</SelectItem>
-              {templates?.results?.map((template: any) => (
-                <SelectItem key={template.id} value={String(template.id)}>
-                  {template.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <DateRangePage value={dateRange} onChange={handleDateRangeChange} />
-
-          <Button
-            onClick={handleExport}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Download className="size-4 mr-1" />
-            Export
-          </Button>
-        </div>
+        <SuperAdminClientsTable
+          clients={clients}
+          onEdit={handleEditSave}
+          onDelete={handleDelete}
+          page={currentPage}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
-
-      <SuperAdminClientsTable
-        clients={clients}
-        onEdit={handleEditSave}
-        onDelete={handleDelete}
-        page={currentPage}
-        setPage={setPage}
-        totalPages={totalPages}
-      />
     </div>
   )
 }
