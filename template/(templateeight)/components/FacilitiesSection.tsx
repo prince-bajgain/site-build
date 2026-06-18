@@ -46,16 +46,16 @@ export default function FacilitiesSection() {
                     {facilities_home_page.map((faclities: any) => (
                         <div
                             key={`${faclities.name}`}
-                            className="border border-background/10 bg-background/5 flex flex-col items-center justify-center py-6 px-6 text-center">
+                            className="border border-zinc-200 bg-background flex flex-col items-center justify-center py-14 px-6 text-center">
                             <Image
                                 src={getImageUrl(faclities.image)}
                                 alt={faclities.name}
                                 width={60}
                                 height={60}
-                                className="text-primary mb-2"
+                                className="text-primary mb-6"
                             />
 
-                            <span className="text-[14px] text-background">
+                            <span className="text-base text-#F5F5F5 font-semibold">
                                 {faclities.name}
                             </span>
                         </div>

@@ -152,11 +152,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-16">
-          {/* Top border */}
           <div className="border-t border-white/50 w-full" />
-
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-base font-light text-white py-6">
-            <p>&copy; {new Date().getFullYear()}  The Plaza. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} {hotelName}. All rights reserved.</p>
 
             <div className="flex items-center gap-8">
               <Link
@@ -170,14 +168,13 @@ export default function Footer() {
                 href="/terms-conditions"
                 className="hover:text-white transition-colors"
               >
-                Terms & Conditions
+                Terms &amp; Conditions
               </Link>
             </div>
           </div>
           <div className="border-t border-white/50 w-full" />
         </div>
 
-        <div className="border-t border-white/50 w-full" />
         <div
           className="text-[4rem] sm:text-[7rem] md:text-[10rem] lg:text-[13rem] xl:text-[15rem] font-semibold tracking-tighter text-center select-none text-white mt-8 leading-none"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}

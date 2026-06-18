@@ -200,7 +200,7 @@
   --danger-4: #FECDCA;
   --danger-5: #FDA29B;
   --danger-6: #F97066;
-  --danger-7:  #F04438;
+  --danger-7: #F04438;
   --danger-8: #D92D20;
   --danger-9: #B42318;
   --danger-10: #912018;
@@ -471,5 +471,12 @@
     margin-inline: auto;
     padding-inline: 1.5rem;
     max-width: 95rem;
+  }
+  a,
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"] {
+    cursor: pointer;
   }
 }
