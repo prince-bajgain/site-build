@@ -1,3 +1,4 @@
+import HeroSection from '../components/Herosection'
 import AboutSection from '../components/AboutSection'
 import FacilitiesSection from '../components/FacilitiesSection'
 import AccomodationSection from '../components/AccomodationSection'
