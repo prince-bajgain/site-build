@@ -4,7 +4,7 @@ import { DomainTable } from "@/components/super-admin/domain/DomainTable"
 
 export default function DomainPage() {
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 space-y-5">
+    <div className="w-full max-w-7xl mx-auto py-3 space-y-4">
       {/* Page title */}
       <h1 className="text-[22px] font-bold text-neutral-11">
         Domain

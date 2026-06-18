@@ -1,4 +1,3 @@
-// ClientsPage.tsx
 "use client"
 
 import { useState } from "react"
@@ -20,12 +19,17 @@ import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
 
+type DateRangeValue = "week" | "month" | "year"
+
 export default function ClientsPage() {
   const router = useRouter()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedTemplate, setSelectedTemplate] = useState("All")
-  const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined)
+  const [selectedDate, setSelectedDate] = useState<string | undefined>()
+  const [startDate, setStartDate] = useState<string | undefined>()
+  const [endDate, setEndDate] = useState<string | undefined>()
+  const [dateRange, setDateRange] = useState<DateRangeValue>("week")
   const [page, setPage] = useState(1)
 
   const debouncedSearch = useDebounce(searchQuery, 400)
@@ -36,6 +40,8 @@ export default function ClientsPage() {
     name: debouncedSearch || undefined,
     template: selectedTemplate !== "All" ? selectedTemplate : undefined,
     created_at: selectedDate,
+    start_date: startDate,
+    end_date: endDate,
   })
 
   const clients = clientResponse?.data || []
@@ -96,82 +102,118 @@ export default function ClientsPage() {
     showAppToast({ title: "Clients Exported", subtitle: "Clients were exported successfully", type: "success" })
   }
 
-  return (
-    <div className="flex flex-col gap-4">
-      {/* HEADER */}
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
-        <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
+  const handleDateRangeChange = (value: DateRangeValue) => {
+    setDateRange(value)
+    setPage(1)
 
-        <div className="relative flex-1 max-w-sm flex items-center gap-2">
-          <div className="flex flex-1 max-w-sm items-center gap-2">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
-              <Input
-                placeholder="Search Client by Name"
-                className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value)
-                  setPage(1)
-                }}
-              />
+    const now = new Date()
+    const pad = (n: number) => String(n).padStart(2, "0")
+    const fmt = (d: Date) =>
+      `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+    const today = fmt(now)
+
+    if (value === "week") {
+      const weekAgo = new Date(now)
+      weekAgo.setDate(now.getDate() - 7)
+      setSelectedDate(undefined)
+      setStartDate(fmt(weekAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "month") {
+      const monthAgo = new Date(now)
+      monthAgo.setMonth(now.getMonth() - 1)
+      setSelectedDate(undefined)
+      setStartDate(fmt(monthAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "year") {
+      const yearAgo = new Date(now)
+      yearAgo.setFullYear(now.getFullYear() - 1)
+      setSelectedDate(undefined)
+      setStartDate(fmt(yearAgo))
+      setEndDate(today)
+    }
+  }
+
+  return (
+    <div className="space-y-5">
+
+
+      <div className="flex flex-col gap-4">
+        {/* HEADER */}
+        <div className="flex items-center justify-between gap-4 px-4 py-2">
+          <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
+
+          <div className="relative flex-1 max-w-sm flex items-center gap-2">
+            <div className="flex flex-1 max-w-sm items-center gap-2">
+              <div className="relative w-full">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
+                <Input
+                  placeholder="Search Client by Name"
+                  className="pl-10 h-9 text-sm rounded-sm shadow-none w-full"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setPage(1)
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            onClick={() => router.push("/superadmin/clients/new")}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Plus className="size-4 mr-1" />
-            Add Client
-          </Button>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              onClick={() => router.push("/superadmin/clients/new")}
+              className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            >
+              <Plus className="size-4 mr-1" />
+              Add Client
+            </Button>
 
-          <Select
-            value={selectedTemplate}
-            onValueChange={(val) => {
-              setSelectedTemplate(val)
-              setPage(1)
-            }}
-          >
-            <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
-              <SelectValue placeholder="Category" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Templates</SelectItem>
-              {templates?.results?.map((template: any) => (
-                <SelectItem key={template.id} value={String(template.id)}>
-                  {template.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            <Select
+              value={selectedTemplate}
+              onValueChange={(val) => {
+                setSelectedTemplate(val)
+                setPage(1)
+              }}
+            >
+              <SelectTrigger className="h-9 w-45 text-sm rounded-sm shadow-none cursor-pointer">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All Templates</SelectItem>
+                {templates?.results?.map((template: any) => (
+                  <SelectItem key={template.id} value={String(template.id)}>
+                    {template.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-          {/* Pass setter so DateRangePage can update selectedDate */}
-          <div className="h-9">
-            <DateRangePage  />
+            <DateRangePage value={dateRange} onChange={handleDateRangeChange} />
+
+            <Button
+              onClick={handleExport}
+              className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
+            >
+              <Download className="size-4 mr-1" />
+              Export
+            </Button>
           </div>
-
-          <Button
-            onClick={handleExport}
-            className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7"
-          >
-            <Download className="size-4 mr-1" />
-            Export
-          </Button>
         </div>
-      </div>
 
-      {/* TABLE — no more searchQuery/selectedCategory props needed */}
-      <SuperAdminClientsTable
-        clients={clients}
-        onEdit={handleEditSave}
-        onDelete={handleDelete}
-        page={currentPage}
-        setPage={setPage}
-        totalPages={totalPages}
-      />
+        <SuperAdminClientsTable
+          clients={clients}
+          onEdit={handleEditSave}
+          onDelete={handleDelete}
+          page={currentPage}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
+      </div>
     </div>
   )
 }

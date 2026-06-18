@@ -30,7 +30,9 @@ const ForgotForm = () => {
         setLoading(true);
         try {
             const response = await issuePasswordResetLink(data);
-            toast.success(response.message || "Password reset instructions have been sent to your email");
+            toast.success(
+                response.message || "We've sent a password reset link to your email address."
+            );
             router.push(`/waiting?email=${encodeURIComponent(data.email)}`);
         } catch (submitError: unknown) {
             const apiError =

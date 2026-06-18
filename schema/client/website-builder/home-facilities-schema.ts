@@ -1,6 +1,6 @@
 import z from "zod";
 
-const homeFacilitySchema = z.object({
+export const homeFacilitySchema = z.object({
     id: z.number(),
     created_at: z.string(),
     updated_at: z.string(),

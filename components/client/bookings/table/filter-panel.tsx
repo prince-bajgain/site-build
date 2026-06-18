@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState, type Dispatch, type SetStateAction } from "react"
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react"
 
 import { CalendarDays, SlidersHorizontal } from "lucide-react"
 
@@ -43,6 +43,10 @@ export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statu
   const [checkOutDate, setCheckOutDate] = useState("")
   const [selectedRooms, setSelectedRooms] = useState<string[]>([])
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>([])
+
+  useEffect(()=>{
+    console.log("Status Options:",statusOptions)
+  },[statusOptions])
 
   const hasSelectedFilters = useMemo(
     () =>
