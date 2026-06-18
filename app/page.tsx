@@ -11,6 +11,7 @@ import TempNineHome from "@/template/(templateNine)/landing/page";
 import TempFiveHome from "@/template/(templatefive)/home/page";
 import TempFourHome from "@/template/(templatefour)/landing/page";
 import TempOneHome from "@/template/(templateone)/templateone-home/page";
+import TempEightHome from "@/template/(templateeight)/home/page";
 import TempTwoHome from "@/template/(templatetwo)/temptwo-home/page";
 import TemplateFiveLayout from "@/template/(templatefive)/layout";
 import TemplateFourLayout from "@/template/(templatefour)/layout";
@@ -18,6 +19,8 @@ import TemplateOneLayout from "@/template/(templateone)/layout";
 import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
+import TemplateEightLayout from "@/template/(templateeight)/layout";
+
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, ComponentType<any>> = {
   "template-5": TempFiveHome,
@@ -25,6 +28,7 @@ const TEMPLATE_IDENTIFIER_MAP: Record<string, ComponentType<any>> = {
   "template-1": TempOneHome,
   "template-2": TempTwoHome,
   "template-9": TempNineHome,
+  "template-8": TempEightHome,
 };
 
 const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
@@ -36,6 +40,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
   "template-4": TemplateFourLayout,
   "template-1": TemplateOneLayout,
   "template-2": TemplateTwoLayout,
+  "template-8": TemplateEightLayout,
 };
 
 const TEMPLATE_ID_MAP: Record<number, ComponentType<any>> = {
@@ -44,6 +49,7 @@ const TEMPLATE_ID_MAP: Record<number, ComponentType<any>> = {
   6: TempFiveHome,
   5: TempFourHome,
   22: TempNineHome,
+  23: TempEightHome,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<
@@ -55,6 +61,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<
   6: TemplateFiveLayout,
   5: TemplateFourLayout,
   22: TemplateNineLayout,
+  23: TemplateEightLayout,
 };
 
 type RawOrganizationResponse = {

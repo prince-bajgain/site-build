@@ -1,7 +1,7 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Calendar } from "lucide-react";
 
-type DateRangeValue = "today" | "week" | "month" | "year";
+type DateRangeValue = "week" | "month" | "year";
 
 type DateRangePageProps = {
     value: DateRangeValue;
@@ -16,7 +16,7 @@ export default function DateRangePage({ value, onChange }: DateRangePageProps) {
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="today" className="cursor-pointer">Today</SelectItem>
+                {/* <SelectItem value="today" className="cursor-pointer">Today</SelectItem> */}
                 <SelectItem value="week" className="cursor-pointer">This Week</SelectItem>
                 <SelectItem value="month" className="cursor-pointer">This Month</SelectItem>
                 <SelectItem value="year" className="cursor-pointer">This Year</SelectItem>

@@ -13,11 +13,9 @@ import { useRevenueGraph } from "@/hooks/super-admin/dashboard/reveune_graph"
 import { exportToXlsx } from "@/utils/export-xlsx"
 
 type GraphType = "week" | "month" | "year"
-type DateRangeValue = "today" | "week" | "month" | "year"
+type DateRangeValue = "week" | "month" | "year"
 
-// "today" has no dedicated API type — fall back to "week"
-const toGraphType = (value: DateRangeValue): GraphType =>
-    value === "today" ? "week" : value
+const toGraphType = (value: DateRangeValue): GraphType => value
 
 type ClientGraphItem = { date: string; count: number }
 type RevenueGraphItem = { date: string; total_revenue: number }

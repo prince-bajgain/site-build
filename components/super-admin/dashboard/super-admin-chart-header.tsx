@@ -2,7 +2,7 @@ import { Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import DateRangePage from "../super-admin-date-range"
 
-type DateRangeValue = "today" | "week" | "month" | "year"
+type DateRangeValue = "week" | "month" | "year"
 
 type ChartHeaderProps = {
     title: string
