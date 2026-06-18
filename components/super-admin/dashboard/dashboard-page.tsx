@@ -44,19 +44,37 @@ export default function DashboardPage() {
   }, [user]);
 
   const handleDashboardExport = () => {
-    const apiData = dashboardStats?.data;
+    const apiData = dashboardStats;
+
     exportToXlsx("dashboard-export", [
       {
         sheetName: "Summary",
         rows: apiData
           ? [
-            { Metric: "Revenue (Today)", Value: apiData.total_revenue.today, "Change (%)": apiData.total_revenue.change_pct },
-            { Metric: "Total Users", Value: apiData.total_users.today, "Change (%)": apiData.total_users.change_pct },
-            { Metric: "Active Users", Value: apiData.active_users.today, "Change (%)": apiData.active_users.change_pct },
-            { Metric: "Expired Users", Value: apiData.expired_users.today, "Change (%)": apiData.expired_users.change_pct },
+            {
+              Metric: "Revenue (Today)",
+              Value: apiData.total_revenue.total,
+              "Change (%)": apiData.total_revenue.change_pct,
+            },
+            {
+              Metric: "Total Users",
+              Value: apiData.total_users.total,
+              "Change (%)": apiData.total_users.change_pct,
+            },
+            {
+              Metric: "Active Users",
+              Value: apiData.active_users.total,
+              "Change (%)": apiData.active_users.change_pct,
+            },
+            {
+              Metric: "Expired Users",
+              Value: apiData.expired_users.total,
+              "Change (%)": apiData.expired_users.change_pct,
+            },
           ]
           : [],
       },
+
       {
         sheetName: "New Clients",
         rows: (clientGraph ?? []).map((item) => ({
@@ -64,6 +82,7 @@ export default function DashboardPage() {
           "Client Count": item.count,
         })),
       },
+
       {
         sheetName: "Revenue Trend",
         rows: (revenueData ?? []).map((item) => ({
