@@ -24,9 +24,9 @@ type StatCardsProps = {
 };
 
 export function StatCards({ stats }: StatCardsProps) {
-  const { data: dashboardStats } = useDashboardStats();
+  const { data } = useDashboardStats();
 
-  const apiData = dashboardStats?.data;
+  const apiData = data
 
   const finalStats: Stat[] =
     stats ??
@@ -34,7 +34,7 @@ export function StatCards({ stats }: StatCardsProps) {
       ? [
           {
             label: "Revenue",
-            value: `Rs ${apiData.total_revenue.today.toLocaleString()}`,
+            value: `Rs ${apiData.total_revenue.total.toLocaleString()}`,
             change: `${apiData.total_revenue.change_pct}%`,
             icon: DollarSign,
             iconBg: "bg-purple-100",
@@ -42,7 +42,7 @@ export function StatCards({ stats }: StatCardsProps) {
           },
           {
             label: "Total Users",
-            value: apiData.total_users.today,
+            value: apiData.total_users.total,
             change: `${apiData.total_users.change_pct}%`,
             icon: Users,
             iconBg: "bg-blue-100",
@@ -50,7 +50,7 @@ export function StatCards({ stats }: StatCardsProps) {
           },
           {
             label: "Active Users",
-            value: apiData.active_users.today,
+            value: apiData.active_users.total,
             change: `${apiData.active_users.change_pct}%`,
             icon: UserCheck,
             iconBg: "bg-green-100",
@@ -58,7 +58,7 @@ export function StatCards({ stats }: StatCardsProps) {
           },
           {
             label: "Expired Users",
-            value: apiData.expired_users.today,
+            value: apiData.expired_users.total,
             change: `${apiData.expired_users.change_pct}%`,
             icon: UserX,
             iconBg: "bg-red-100",
@@ -83,17 +83,19 @@ export function StatCards({ stats }: StatCardsProps) {
                   stat.iconBg ?? "bg-gray-100"
                 }`}
               >
-                <Icon
-                  className={`h-4 w-4 ${stat.iconColor ?? "text-gray-500"}`}
-                />
+                <Icon className={`h-4 w-4 ${stat.iconColor ?? "text-gray-500"}`} />
               </div>
 
               <span className="text-sm text-gray-500 font-medium">
                 {stat.label}
               </span>
             </div>
+
             <div>
-              <p className="text-2xl font-bold text-[#101828]">{stat.value}</p>
+              <p className="text-2xl font-bold text-[#101828]">
+                {stat.value}
+              </p>
+
               <p className="text-xs text-green-600 font-medium mt-1 flex items-center gap-1">
                 <span>{stat.change}</span>
                 <span className="text-gray-400">↑ From Yesterday</span>

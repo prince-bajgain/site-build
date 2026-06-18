@@ -30,7 +30,8 @@ import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
 import { RoomBookingsFilterPanel } from "./table/filter-panel"
 
 type RoomBookingsPanelProps = {
-  rows: BookingRow[]
+  rows: BookingRow[],
+  allRows: BookingRow[],
   isLoading?: boolean,
   rooms: any,
   onFilterChange?: (filters: Record<string, string>) => void
@@ -44,7 +45,7 @@ const getRoomId = (booking: ClientDashboardBooking) => {
   return booking.room
 }
 
-export function RoomBookingsPanel({ rows, isLoading,rooms, onFilterChange }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rows, allRows,isLoading,rooms, onFilterChange }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -59,7 +60,7 @@ export function RoomBookingsPanel({ rows, isLoading,rooms, onFilterChange }: Roo
   const roomOptions = useMemo(
   () =>
     [...new Map(
-      rows.map(row => [
+      allRows.map(row => [
         getRoomId(row.raw),
         {
           id: getRoomId(row.raw),
@@ -71,7 +72,7 @@ export function RoomBookingsPanel({ rows, isLoading,rooms, onFilterChange }: Roo
 )
 
   const statusOptions = useMemo(
-    () => [...new Set(rows.map(row => row.status))],
+    () => [...new Set(allRows.map(row => row.status))],
     [rows]
   );
 

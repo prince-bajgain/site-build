@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";

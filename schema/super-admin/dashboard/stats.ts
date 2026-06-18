@@ -1,20 +1,26 @@
 import { z } from "zod";
 
-const StatItemSchema = z.object({
+export const StatItemSchema = z.object({
+  total: z.number(),
   today: z.number(),
   yesterday: z.number(),
   change_pct: z.number(),
 });
 
-export const DashboardStatsSchema = z.object({
+export type StatItem = z.infer<typeof StatItemSchema>;
+
+export const DashboardStatsDataSchema = z.object({
+  total_users: StatItemSchema,
+  active_users: StatItemSchema,
+  expired_users: StatItemSchema,
+  total_revenue: StatItemSchema,
+});
+export type DashboardStatsData = z.infer<typeof DashboardStatsDataSchema>;
+
+export const DashboardStatsResponseSchema = z.object({
   status: z.string(),
   message: z.string(),
-  data: z.object({
-    total_users: StatItemSchema,
-    active_users: StatItemSchema,
-    expired_users: StatItemSchema,
-    total_revenue: StatItemSchema,
-  }),
+  data: DashboardStatsDataSchema,
 });
 
-export type DashboardStats = z.infer<typeof DashboardStatsSchema>;
+export type DashboardStatsResponse = z.infer<typeof DashboardStatsResponseSchema>;
