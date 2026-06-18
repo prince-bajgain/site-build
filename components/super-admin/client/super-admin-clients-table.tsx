@@ -191,7 +191,7 @@ export default function SuperAdminClientsTable({
 
       <ConfirmDeleteDialog
         open={deleteDialogOpen}
-        itemName={deleteClient?.name || "this client"}
+        itemName={deleteClient?.full_name || "this client"}
         onClose={() => {
           setDeleteDialogOpen(false)
           setDeleteClient(null)
