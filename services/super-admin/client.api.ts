@@ -12,12 +12,16 @@ export const getClient = async (
     name?: string
     template?: string
     created_at?: string
+    start_date?: string
+    end_date?: string
   }
 ) => {
   const params = new URLSearchParams({ page: String(page) })
   if (filters?.name) params.append("name", filters.name)
   if (filters?.template && filters.template !== "All") params.append("template", filters.template)
   if (filters?.created_at) params.append("created_at", filters.created_at)
+  if (filters?.start_date) params.append("start_date", filters.start_date)
+  if (filters?.end_date) params.append("end_date", filters.end_date)
 
   const res = await apiClient.get(`/api/v1/customer/client/?${params.toString()}`)
   return res.data
@@ -54,7 +58,7 @@ export const updateCustomer = async (
 
   appendIfExists("amount", payload.amount);
   appendIfExists("full_name", payload.full_name);
-  appendIfExists("schema_name", payload.name);
+  appendIfExists("name", payload.name);
 
   appendIfExists("email", payload.email);
 
@@ -65,6 +69,7 @@ export const updateCustomer = async (
   appendIfExists("location", payload.location);
 
   appendIfExists("expire_date", payload.expire_date);
+  appendIfExists("planning", payload.planning);
 
   if (payload.is_active !== undefined) {
     formData.append("is_active", String(payload.is_active));

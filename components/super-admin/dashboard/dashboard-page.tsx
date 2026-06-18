@@ -4,7 +4,6 @@ import { Download } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
-import DateRangePage from "../super-admin-date-range";
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards";
 import { CreatePasswordModal } from "@/components/super-admin/staff/create-password-modal";
 import {
@@ -15,16 +14,24 @@ import { useClientGraph } from "@/hooks/super-admin/dashboard/client_graph";
 import { useRevenueGraph } from "@/hooks/super-admin/dashboard/reveune_graph";
 import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats";
 import { exportToXlsx } from "@/utils/export-xlsx";
+import DateRangePage from "../super-admin-date-range";
+
+type DateRangeValue = "today" | "week" | "month" | "year";
+type GraphType = "week" | "month" | "year";
+
+const toGraphType = (value: DateRangeValue): GraphType =>
+  value === "today" ? "week" : value;
 
 export default function DashboardPage() {
   const [showCreatePassword, setShowCreatePassword] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [greeting, setGreeting] = useState("Hello");
   const [adminName, setAdminName] = useState("Admin");
+  const [dateRange, setDateRange] = useState<DateRangeValue>("week");
 
   const user = useAppSelector((state) => state.authentication.user);
-  const { data: clientGraph } = useClientGraph("week");
-  const { data: revenueData } = useRevenueGraph("week");
+  const { data: clientGraph } = useClientGraph(toGraphType(dateRange));
+  const { data: revenueData } = useRevenueGraph(toGraphType(dateRange));
   const { data: dashboardStats } = useDashboardStats();
 
   useEffect(() => {
@@ -39,7 +46,6 @@ export default function DashboardPage() {
 
   const handleDashboardExport = () => {
     const apiData = dashboardStats?.data;
-
     exportToXlsx("dashboard-export", [
       {
         sheetName: "Summary",
@@ -76,13 +82,11 @@ export default function DashboardPage() {
       <CreatePasswordModal open={showCreatePassword} setOpen={setShowCreatePassword} />
 
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-[22px] font-bold text-neutral-11">
-            {greeting}, {adminName}
-          </h1>
-        </div>
+        <h1 className="text-[22px] font-bold text-neutral-11">
+          {greeting}, {adminName}
+        </h1>
         <div className="flex items-center px-2 gap-2 rounded-md">
-          <DateRangePage />
+          <DateRangePage value={dateRange} onChange={setDateRange} />
           <Button
             onClick={handleDashboardExport}
             className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer"

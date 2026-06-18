@@ -1,4 +1,3 @@
-// ClientsPage.tsx
 "use client"
 
 import { useState } from "react"
@@ -20,12 +19,17 @@ import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
 
+type DateRangeValue = "today" | "week" | "month" | "year"
+
 export default function ClientsPage() {
   const router = useRouter()
 
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedTemplate, setSelectedTemplate] = useState("All")
-  const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined)
+  const [selectedDate, setSelectedDate] = useState<string | undefined>()
+  const [startDate, setStartDate] = useState<string | undefined>()
+  const [endDate, setEndDate] = useState<string | undefined>()
+  const [dateRange, setDateRange] = useState<DateRangeValue>("today")
   const [page, setPage] = useState(1)
 
   const debouncedSearch = useDebounce(searchQuery, 400)
@@ -36,6 +40,8 @@ export default function ClientsPage() {
     name: debouncedSearch || undefined,
     template: selectedTemplate !== "All" ? selectedTemplate : undefined,
     created_at: selectedDate,
+    start_date: startDate,
+    end_date: endDate,
   })
 
   const clients = clientResponse?.data || []
@@ -96,6 +102,52 @@ export default function ClientsPage() {
     showAppToast({ title: "Clients Exported", subtitle: "Clients were exported successfully", type: "success" })
   }
 
+  const handleDateRangeChange = (value: DateRangeValue) => {
+    setDateRange(value)
+    setPage(1)
+
+    const now = new Date()
+
+    const pad = (n: number) => String(n).padStart(2, "0")
+    const fmt = (d: Date) =>
+      `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+    const today = fmt(now)
+
+    if (value === "today") {
+      setSelectedDate(today)
+      setStartDate(undefined)
+      setEndDate(undefined)
+    }
+
+    else if (value === "week") {
+      const weekAgo = new Date(now)
+      weekAgo.setDate(now.getDate() - 7)
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(weekAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "month") {
+      const monthAgo = new Date(now)
+      monthAgo.setMonth(now.getMonth() - 1)
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(monthAgo))
+      setEndDate(today)
+    }
+
+    else if (value === "year") {
+      const yearAgo = new Date(now)
+      yearAgo.setFullYear(now.getFullYear() - 1)
+
+      setSelectedDate(undefined)
+      setStartDate(fmt(yearAgo))
+      setEndDate(today)
+    }
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {/* HEADER */}
@@ -148,10 +200,7 @@ export default function ClientsPage() {
             </SelectContent>
           </Select>
 
-          {/* Pass setter so DateRangePage can update selectedDate */}
-          <div className="h-9">
-            <DateRangePage  />
-          </div>
+          <DateRangePage value={dateRange} onChange={handleDateRangeChange} />
 
           <Button
             onClick={handleExport}
@@ -163,7 +212,6 @@ export default function ClientsPage() {
         </div>
       </div>
 
-      {/* TABLE — no more searchQuery/selectedCategory props needed */}
       <SuperAdminClientsTable
         clients={clients}
         onEdit={handleEditSave}
