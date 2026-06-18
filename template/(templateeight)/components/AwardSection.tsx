@@ -42,7 +42,7 @@ export default function AwardsSection() {
                                     className="mb-6"
                                 />
 
-                                <p className="text-lg font-semibold text-[#0d0d0d] mb-1">
+                                <p className="text-xl font-semibold text-black mb-4">
                                     {award.title}
                                 </p>
 
