@@ -14,6 +14,7 @@ export function ClientBookingPageContent() {
   const { metrics, isLoading } = useDashboardKpi();
 
   const {data:rooms} = useBookedRooms(true);
+  const { rows: allBookings} = useDashboardRoomBookings();
   const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
 
   return (
@@ -23,6 +24,7 @@ export function ClientBookingPageContent() {
       <QuickActionsPanel />
       <RoomBookingsPanel
         rows={rows}
+        allRows = {allBookings}
         rooms={rooms}
         isLoading={isBookingsLoading}
         onFilterChange={setFilters}
