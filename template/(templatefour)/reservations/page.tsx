@@ -7,12 +7,13 @@ import { getImageUrl } from "@/utils/getImageUrl";
 import GuestInfo from "./component/Guest_Info";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
-import { showAppToast } from "@/components/common/toaster";
+// import { showAppToast } from "@/components/common/toaster";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { toast } from "sonner";
 
 
 const steps = ["Room Details", "Guest Info"];
@@ -257,14 +258,14 @@ export default function BookingPage() {
       },
       {
         onSuccess: () => {
-          showAppToast({ title: "Booking Confirmed", subtitle: "Your booking is created successfully!" });
+          toast.success("Booking Confirmed!")
           setCurrentStep(0);
           setCheckIn(""); setCheckOut(""); setRoom(""); setGuests("");
           setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
           setStep1Errors({}); setStep2Errors({});
         },
         onError: () => {
-          showAppToast({ title: "Error", subtitle: "Booking failed. Please try again." });
+          toast.error("Booking failed. Please try again.");
         },
       }
     );

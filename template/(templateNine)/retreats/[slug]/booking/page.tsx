@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useCreateBooking } from "@/hooks/public/booking";
 
 // import PaymentInfo from "./components/PaymentInfo";
-import { showAppToast } from "@/components/common/toaster";
+// import { showAppToast } from "@/components/common/toaster";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
@@ -141,14 +141,14 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
             },
             {
                 onSuccess: () => {
-                    showAppToast({ title: "Booking Confirmed", subtitle: "Your booking is created successfully!" });
+                    toast.success("Booking Confirmed!");
                     setCurrentStep(0);
                     setCheckIn(""); setCheckOut("");
                     setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
                     setStep1Errors({}); setStep2Errors({});
                 },
                 onError: () => {
-                    showAppToast({ title: "Error", subtitle: "Booking failed. Please try again." });
+                    toast.error("Booking failed. Please try again.");
                 },
             }
         );
