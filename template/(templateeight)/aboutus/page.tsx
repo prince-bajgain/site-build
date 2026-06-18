@@ -3,14 +3,16 @@
 import React from "react";
 import PageHeroSection from "../components/PageHeroSection";
 import AboutSection from "../components/AboutSection";
-import OurValue from "./component/OurValue";
+import OurValueSection from "./component/OurValueSection";
+import LeaderSection from "./component/LeaderSection";
 
 const AboutUsPage = () => {
   return (
     <>
       <PageHeroSection title="About Us" bannerKey="our_story_page" />
       <AboutSection />
-      <OurValue />
+      <OurValueSection />
+      <LeaderSection />
     </>
   );
 };

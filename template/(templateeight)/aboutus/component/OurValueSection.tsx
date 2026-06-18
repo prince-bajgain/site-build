@@ -1,7 +1,7 @@
 "use client";
 import { useCoreValues } from "@/hooks/public/about";
 
-export default function OurValue() {
+export default function OurValueSection() {
     const { data: coreValuesData = [], isLoading } = useCoreValues();
 
 
