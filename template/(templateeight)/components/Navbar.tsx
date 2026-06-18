@@ -40,13 +40,12 @@ export default function Navbar() {
     setIsOpen(false);
   }, [pathname]);
 
-  const isHome = pathname === "/" || pathname === "/landing";
   const hotelName = header_and_hero?.title;
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 ${scrolled || !isHome ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 ${scrolled ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent"
           }`}
       >
         <div className="container flex items-center justify-between">
