@@ -1,5 +1,6 @@
 "use client"
 
+import { Facility } from "@/schema/public/facilities";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Wifi, Waves, Heart, Dumbbell, UtensilsCrossed } from "lucide-react";
@@ -56,6 +57,9 @@ export default function FacilitiesSection() {
                                 />
                                 <span className="text-[16px] text-neutral-1 mb-4 font-light">
                                     {faclities.name}
+                                </span>
+                                <span className="text-[16px] text-neutral-1 mb-4 font-light">
+                                    {faclities.discription}
                                 </span>
                             </div>
                         ))
