@@ -32,7 +32,7 @@ export default function AwardsSection() {
                         awards_and_recognition.slice(0, 8).map((award: any, i) => (
                             <div
                                 key={award.id || award.title || i}
-                                className="border border-zinc-200 bg-background flex flex-col py-10 px-6 transition-colors"
+                                className="bg-background flex flex-col py-10 px-6 transition-colors"
                             >
                                 <Image
                                     src={getImageUrl(award.image)}
