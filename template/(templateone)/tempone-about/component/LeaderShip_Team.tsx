@@ -30,7 +30,7 @@ const LeaderShipTeam = () => {
                     {isLoading ? <TeamSkeleton /> : (
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {teams.map((member, index) => (
+                        {teams?.slice(0,3)?.map((member, index) => (
                             <div
                                 key={index}
                                 className="border border-primary bg-background rounded-sm overflow-hidden"

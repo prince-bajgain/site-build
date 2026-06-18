@@ -53,7 +53,7 @@ export default function AwardsSection() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    {awards_and_recognition.map((award: any) => (
+                    {awards_and_recognition?.slice(0,4)?.map((award: any) => (
                         <div
                             key={award.id}
                             className="flex flex-col items-center text-center border border-background/50 bg-background rounded-sm p-8 lg:p-12 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
