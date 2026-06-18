@@ -44,10 +44,6 @@ export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statu
   const [selectedRooms, setSelectedRooms] = useState<string[]>([])
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>([])
 
-  useEffect(()=>{
-    console.log("Status Options:",statusOptions)
-  },[statusOptions])
-
   const hasSelectedFilters = useMemo(
     () =>
       selectedRooms.length > 0 ||

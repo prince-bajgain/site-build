@@ -14,6 +14,7 @@ export function ClientDashboardPageContent() {
   const { data: cards, isLoading: isLoadingStats } = useDashboardStats();
   const { data: contactMessages, isLoading: isLoadingMessages } = useContactMessages();
 
+  const {rows: allRows} = useDashboardRoomBookings();
   const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
   const {data:rooms} = useBookedRooms(true);
 
@@ -26,6 +27,7 @@ export function ClientDashboardPageContent() {
       <RoomBookingsPanel
         rows={rows}
         rooms={rooms}
+        allRows={allRows}
         isLoading={isBookingsLoading}
         onFilterChange={setFilters}
       />
