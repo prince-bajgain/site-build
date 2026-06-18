@@ -19,7 +19,7 @@ import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
 
-type DateRangeValue = "today" | "week" | "month" | "year"
+type DateRangeValue = "week" | "month" | "year"
 
 export default function ClientsPage() {
   const router = useRouter()
@@ -29,7 +29,7 @@ export default function ClientsPage() {
   const [selectedDate, setSelectedDate] = useState<string | undefined>()
   const [startDate, setStartDate] = useState<string | undefined>()
   const [endDate, setEndDate] = useState<string | undefined>()
-  const [dateRange, setDateRange] = useState<DateRangeValue>("today")
+  const [dateRange, setDateRange] = useState<DateRangeValue>("week")
   const [page, setPage] = useState(1)
 
   const debouncedSearch = useDebounce(searchQuery, 400)
@@ -107,23 +107,15 @@ export default function ClientsPage() {
     setPage(1)
 
     const now = new Date()
-
     const pad = (n: number) => String(n).padStart(2, "0")
     const fmt = (d: Date) =>
       `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
     const today = fmt(now)
 
-    if (value === "today") {
-      setSelectedDate(today)
-      setStartDate(undefined)
-      setEndDate(undefined)
-    }
-
-    else if (value === "week") {
+    if (value === "week") {
       const weekAgo = new Date(now)
       weekAgo.setDate(now.getDate() - 7)
-
       setSelectedDate(undefined)
       setStartDate(fmt(weekAgo))
       setEndDate(today)
@@ -132,7 +124,6 @@ export default function ClientsPage() {
     else if (value === "month") {
       const monthAgo = new Date(now)
       monthAgo.setMonth(now.getMonth() - 1)
-
       setSelectedDate(undefined)
       setStartDate(fmt(monthAgo))
       setEndDate(today)
@@ -141,7 +132,6 @@ export default function ClientsPage() {
     else if (value === "year") {
       const yearAgo = new Date(now)
       yearAgo.setFullYear(now.getFullYear() - 1)
-
       setSelectedDate(undefined)
       setStartDate(fmt(yearAgo))
       setEndDate(today)
