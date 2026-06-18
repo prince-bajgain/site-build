@@ -1,8 +1,6 @@
 "use client";
 
 import { useAppSelector } from "@/store/hooks";
-import { getImageUrl } from "@/utils/getImageUrl";
-import Image from "next/image";
 
 export default function BenefitSection() {
     const benefits = useAppSelector(
@@ -36,7 +34,7 @@ export default function BenefitSection() {
                             >
                                 <h1 className="text-7xl font-bold text-[#D5D7DA]">{i + 1}</h1>
                                 <div className="flex flex-col">
-                                    <p className="text-xl font-semibold text-black mb-4">
+                                    <p className="text-xl font-semibold text-black mb-3">
                                         {benefit.name}
                                     </p>
                                     <div
