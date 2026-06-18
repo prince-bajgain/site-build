@@ -24,7 +24,7 @@ export function DomainTable() {
 
   // Filter clients with valid frontend domain
   const filteredClients = allClients.filter(
-    (client:any) => client.frontend_domain && client.frontend_domain.trim() !== "",
+    (client: any) => client.frontend_domain && client.frontend_domain.trim() !== "",
   );
 
   return (
@@ -51,7 +51,7 @@ export function DomainTable() {
         {/* BODY */}
         <TableBody>
           {filteredClients.length > 0 ? (
-            filteredClients.map((domain:any, index:any) => (
+            filteredClients.map((domain: any, index: any) => (
               <TableRow
                 key={domain.id}
                 className={cn(
@@ -68,7 +68,19 @@ export function DomainTable() {
                   {domain.full_name}
                 </TableCell>
                 <TableCell className="p-3 text-[14px] text-neutral-11">
-                  {domain.frontend_domain}
+                  <a
+                    href={
+                      domain.frontend_domain.startsWith("http")
+                        ? domain.frontend_domain
+                        : `https://${domain.frontend_domain}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary-6 hover:underline"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {domain.frontend_domain}
+                  </a>
                 </TableCell>
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.purchaseDate}

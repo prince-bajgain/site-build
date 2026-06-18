@@ -50,12 +50,12 @@ const plans = [
 
 export default function PricingPage() {
     return (
-        <main className="bg-neutral-2">
+        <main className="bg-neutral-2 py-3">
             <div className="max-w-7xl w-full mx-auto">
 
                 {/* Header */}
                 <div className="mb-6">
-                    <h1 className="text-2xl font-semibold text-neutral-11 mb-1">
+                    <h1 className="text-2xl font-bold text-neutral-11 mb-1">
                         Choose your plan
                     </h1>
                     <p className="text-[15px] text-neutral-9">

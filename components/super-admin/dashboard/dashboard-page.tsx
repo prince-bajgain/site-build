@@ -14,7 +14,6 @@ import { useClientGraph } from "@/hooks/super-admin/dashboard/client_graph";
 import { useRevenueGraph } from "@/hooks/super-admin/dashboard/reveune_graph";
 import { useDashboardStats } from "@/hooks/super-admin/dashboard/stats";
 import { exportToXlsx } from "@/utils/export-xlsx";
-import DateRangePage from "../super-admin-date-range";
 
 type DateRangeValue = "today" | "week" | "month" | "year";
 type GraphType = "week" | "month" | "year";
@@ -86,7 +85,6 @@ export default function DashboardPage() {
           {greeting}, {adminName}
         </h1>
         <div className="flex items-center px-2 gap-2 rounded-md">
-          <DateRangePage value={dateRange} onChange={setDateRange} />
           <Button
             onClick={handleDashboardExport}
             className="h-9 px-3 text-sm bg-primary-6 hover:bg-primary-7 transition-colors duration-200 text-white rounded-sm border-0 shadow-none flex items-center gap-2 cursor-pointer"

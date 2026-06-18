@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   ChevronDown,
   ChevronsLeft,
+  ChevronsRight,
   LayoutTemplate,
   LayoutDashboard,
   BriefcaseBusiness,
@@ -70,6 +71,8 @@ export default function SuperAdminSidebar() {
       {/* ── Header / Logo ── */}
       <SidebarHeader className="h-16 justify-center border-b border-border px-4 py-0 group-data-[collapsible=icon]:px-2">
         <div className="flex items-center justify-between gap-2 px-2 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+
+          {/* Logo — hidden when icon-collapsed on desktop */}
           <Link
             href="/superadmin/dashboard"
             className="flex min-w-0 items-center gap-2 group-data-[collapsible=icon]:hidden"
@@ -86,7 +89,7 @@ export default function SuperAdminSidebar() {
             </p>
           </Link>
 
-          {/* Collapse button — expanded state */}
+          {/* Collapse button — desktop expanded */}
           <Button
             type="button"
             variant="outline"
@@ -98,22 +101,16 @@ export default function SuperAdminSidebar() {
             <ChevronsLeft className="size-4" />
           </Button>
 
-          {/* Logo icon — collapsed state */}
+          {/* Expand button — desktop icon-collapsed */}
           <Button
             type="button"
-            variant="ghost"
-            size="icon"
+            variant="outline"
+            size="icon-sm"
             onClick={toggleSidebar}
-            className="hidden group-data-[collapsible=icon]:inline-flex group-data-[collapsible=icon]:size-10"
+            className="hidden group-data-[collapsible=icon]:md:inline-flex"
             aria-label="Expand sidebar"
           >
-            <Image
-              src="/icons/icon.png"
-              alt="Expand sidebar"
-              width={26}
-              height={26}
-              className="rounded-sm"
-            />
+            <ChevronsRight className="size-4" />
           </Button>
         </div>
       </SidebarHeader>
