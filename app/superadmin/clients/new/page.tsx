@@ -3,7 +3,7 @@ import SuperAdminClientAdd from '@/components/super-admin/client/super-admin-cli
 
 export default function NewClientPage() {
     return (
-        <div className="p-6">
+        <div className="py-3 space-y-3">
             <SuperAdminClientAdd />
         </div>
     )

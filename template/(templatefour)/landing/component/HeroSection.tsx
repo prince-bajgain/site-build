@@ -50,7 +50,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/50 z-10" />
 
         {/* Hero Text */}
-        <div className="relative z-20 px-16 -mt-15">
+        <div className="relative z-20 px-15 lg:px-16 -mt-15">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background text-6xl lg:text-8xl font-light leading-[1.05] max-w-2xl mb-5 tracking-tight"

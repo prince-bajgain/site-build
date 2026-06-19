@@ -1,23 +1,8 @@
 "use client"
 
 import { useAppSelector } from "@/store/hooks";
-import { Wifi, Waves, Heart, Dumbbell, UtensilsCrossed } from "lucide-react";
-import { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { getImageUrl } from "@/utils/getImageUrl";
-
-interface FacilitiesProps {
-    icon: LucideIcon;
-    label: string;
-}
-
-const facilities: FacilitiesProps[] = [
-    { icon: Wifi, label: "Free WiFi" },
-    { icon: Waves, label: "Swimming Pool" },
-    { icon: Heart, label: "SPA" },
-    { icon: Dumbbell, label: "GYM / Fitness Center" },
-    { icon: UtensilsCrossed, label: "Restaurant" },
-];
 
 export default function FacilitiesSection() {
 
@@ -42,11 +27,11 @@ export default function FacilitiesSection() {
                         </h2>
                     </div>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
                     {facilities_home_page.map((faclities: any) => (
                         <div
                             key={`${faclities.name}`}
-                            className="border border-zinc-200 bg-background flex flex-col items-center justify-center py-14 px-6 text-center">
+                            className="bg-background flex flex-col items-center justify-center py-14 px-6 text-center">
                             <Image
                                 src={getImageUrl(faclities.image)}
                                 alt={faclities.name}

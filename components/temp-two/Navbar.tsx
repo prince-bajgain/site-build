@@ -67,7 +67,7 @@ const Navbar = () => {
                             width={100}
                             height={100}
                             unoptimized
-                            className="w-24 h-38 md:w-28 object-contain"
+                            className="w-20 h-12 md:w-30 md:h-13 object-contain"
                             priority
                         />
                     </Link>

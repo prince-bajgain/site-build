@@ -1,5 +1,6 @@
 "use client"
 
+import { Facility } from "@/schema/public/facilities";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Wifi, Waves, Heart, Dumbbell, UtensilsCrossed } from "lucide-react";
@@ -33,7 +34,7 @@ export default function FacilitiesSection() {
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                     {facilities_home_page && facilities_home_page.length > 0 ? (
-                        facilities_home_page.map((faclities: any, index: number) => (
+                        facilities_home_page?.slice(0,4).map((faclities: any, index: number) => (
                             <div
                                 key={index}
                                 className="border border-background/10 bg-background/10
@@ -56,6 +57,9 @@ export default function FacilitiesSection() {
                                 />
                                 <span className="text-[16px] text-neutral-1 mb-4 font-light">
                                     {faclities.name}
+                                </span>
+                                <span className="text-[16px] text-neutral-1 mb-4 font-light">
+                                    {faclities.discription}
                                 </span>
                             </div>
                         ))

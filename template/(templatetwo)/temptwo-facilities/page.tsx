@@ -67,7 +67,7 @@ const Facility = () => {
 
         <div className="absolute inset-0 bg-foreground/45" />
 
-        <div className="absolute inset-0 flex items-center px-8 lg:px-16 pt-40">
+        <div className="absolute inset-0 flex items-center px-5 lg:px-10 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"

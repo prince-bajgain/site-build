@@ -35,7 +35,7 @@ export function ConfirmDeleteDialog({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 text-[#101828] hover:text-[#101828]"
+            className="h-7 w-7 cursor-pointer text-[#101828] hover:text-[#101828]"
             onClick={onClose}
           >
             <X className="h-4 w-4" />
@@ -44,7 +44,7 @@ export function ConfirmDeleteDialog({
 
         {/* Body */}
         <div className="px-6 pb-6 pt-1">
-          <p className="text-sm text-[#414651]">
+          <p className="text-sm text-[#414651] cursor-pointer">
             Are you sure to delete{" "}
             <span className="font-medium text-[#414651]">
               {itemName || "____"}
@@ -57,14 +57,14 @@ export function ConfirmDeleteDialog({
         <div className="flex justify-end gap-3 px-6 pb-5">
           <Button
             variant="outline"
-            className="h-9 px-5 text-sm rounded-sm font-medium border-gray-300 text-gray-700 hover:bg-gray-50"
+            className="h-9 cursor-pointer px-5 text-sm rounded-sm font-medium border-gray-300 text-gray-700 hover:bg-gray-50"
             onClick={onClose}
           >
             No, Cancel
           </Button>
 
           <Button
-            className="h-9 px-5 text-sm rounded-sm font-medium bg-red-600 hover:bg-red-700 text-white"
+            className="h-9 px-5 text-sm cursor-pointer rounded-sm font-medium bg-red-600 hover:bg-red-700 text-white"
             onClick={() => {
               onConfirm()
               onClose()

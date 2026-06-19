@@ -3,7 +3,8 @@ import {
   getContactInfo,
   createContactMessage,
 } from "@/services/public/contact.api";
-import { showAppToast } from "@/components/common/toaster";
+import { toast } from "sonner";
+
 
 // Get contact info
 export const useGetContactInfo = () => {
@@ -19,10 +20,10 @@ export const useCreateContactMessage = () => {
     mutationFn: createContactMessage,
 
     onSuccess: () => {
-      showAppToast({
-        title: "Message Sent",
-        subtitle: "Your message has been sent successfully",
-      });
+      toast.success("Message sent successfully");
+    },
+    onError: () => {
+      toast.error("Failed to send message");
     },
   });
 };

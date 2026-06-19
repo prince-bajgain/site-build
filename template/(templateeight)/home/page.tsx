@@ -1,8 +1,10 @@
+import HeroSection from '../components/Herosection'
 import AboutSection from '../components/AboutSection'
-import ContactSection from '../components/ContactSection'
 import FacilitiesSection from '../components/FacilitiesSection'
 import AccomodationSection from '../components/AccomodationSection'
-import HeroSection from '../components/Herosection'
+import AwardSection from '../components/AwardSection'
+import TestimonialSection from '../components/TestimonialSection'
+import BenefitSection from '../components/BenefitSection'
 
 const TempEightHome = () => {
   return (
@@ -11,7 +13,9 @@ const TempEightHome = () => {
       <AboutSection />
       <FacilitiesSection />
       <AccomodationSection />
-      <ContactSection />
+      <AwardSection />
+      <TestimonialSection />
+      <BenefitSection/>
     </>
   )
 }

@@ -98,12 +98,12 @@ export default function ContactSection() {
                 </div>
 
 
-                {contact_info?.phone_number2 && (
+                {contact_info?.phone_number1 && (
                   <a
-                    href={`tel:${contact_info.phone_number2}`}
+                    href={`tel:${contact_info.phone_number1}`}
                     className="text-background text-sm hover:text-primary transition-colors"
                   >
-                    {contact_info.phone_number2}
+                    {contact_info.phone_number1}
                   </a>
                 )}
               </div>
@@ -114,12 +114,12 @@ export default function ContactSection() {
                   <Mail className="w-5 h-5 text-background" />
                 </div>
 
-                {contact_info?.email2 && (
+                {contact_info?.email1 && (
                   <a
-                    href={`mailto:${contact_info.email2}`}
+                    href={`mailto:${contact_info.email1}`}
                     className="text-background text-sm hover:text-primary transition-colors"
                   >
-                    {contact_info.email2}
+                    {contact_info.email1}
                   </a>
                 )}
               </div>
