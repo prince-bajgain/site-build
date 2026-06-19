@@ -3,6 +3,7 @@ import TemplateFourTermsPage from "@/template/(templatefour)/terms/page";
 import TemplateNineTermsPage from "@/template/(templateNine)/our-promise/page";
 import TemplateTwoTermsPage from "@/template/(templatetwo)/temptwo-terms/page";
 import TemplateOneTermsPage from "@/template/(templateone)/tempone-terms&conditions/page";
+import TemplateEightTermsPage from "@/template/(templateeight)/terms-conditions/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsiteTermsConditionsDataLoader } from "@/components/common/public/PublicWebsiteTermsConditionsLoader";
 
@@ -42,7 +43,7 @@ export default async function TermsRoutePage() {
     );
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
     return (
@@ -53,13 +54,24 @@ export default async function TermsRoutePage() {
     );
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
     return (
       <>
         <PublicWebsiteTermsConditionsDataLoader />
         <TemplateOneTermsPage />
+      </>
+    );
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-8"
+  ) {
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateEightTermsPage />
       </>
     );
   }
