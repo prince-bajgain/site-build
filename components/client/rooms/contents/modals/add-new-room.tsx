@@ -1,4 +1,4 @@
- "use client"
+"use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent } from "react"
@@ -22,7 +22,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import FacilityCard from "@/components/website-builder/builders/home-builder/facility-card"
-import {getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api"
+import { getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api"
 import {
     getRoomFacilityCategories,
     type RoomFacilityCategory,
@@ -33,7 +33,7 @@ import {
 } from "@/services/client/website-builder/rooms/room-facility-item.api"
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api"
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
-import { createRoom } from "@/services/client/website-builder/rooms/room.api"
+import { createRoom, uploadOtherImage } from "@/services/client/website-builder/rooms/room.api"
 import { getRestaurantMenuItems, type RestaurantMenuItem } from "@/services/client/website-builder/restro-menu.api"
 
 type AddNewRoomModalProps = {
@@ -42,34 +42,12 @@ type AddNewRoomModalProps = {
     onSuccess?: () => void
 }
 
-const roomFacilityGroups = [
-    {
-        title: "Room Facilities",
-        items: [
-            "Free Wi-Fi",
-            "Smart TV",
-            "Air Conditioning",
-            "Mini Bar",
-            "Hot Shower",
-            "Hair Dryer",
-            "Daily Housekeeping",
-            "Bathtub",
-            "Work desk",
-        ],
-    },
-    {
-        title: "Food & Dining",
-        items: ["Restaurant", "Bar / Lounge", "Cafe", "In-room Dining", "Banquet Hall"],
-    },
-    {
-        title: "Leisure & Wellness",
-        items: ["Swimming Pool", "SPA", "Gym / Fitness Center", "Sauna / Steam Room", "Massage Services"],
-    },
-    {
-        title: "Business & Events",
-        items: ["Meeting Rooms", "Conference Hall", "Business Center"],
-    },
-] as const
+// Interface to keep track of file alongside its safe preview URL
+interface PreviewFile {
+    id: string;
+    file: File;
+    url: string;
+}
 
 export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomModalProps) {
     const [roomName, setRoomName] = useState("")
@@ -88,10 +66,17 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([])
     const [selectedMenuItems, setSelectedMenuItems] = useState<string[]>([])
     const [isLoadingOptions, setIsLoadingOptions] = useState(false)
+    
     const [imageFile, setImageFile] = useState<File | null>(null)
     const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
-    const imageInputRef = useRef<HTMLInputElement>(null)
+    
+    // Manage multiple other images cleanly with generated object URLs
+    const [otherImages, setOtherImages] = useState<PreviewFile[]>([])
 
+    const imageInputRef = useRef<HTMLInputElement>(null)
+    const otherImageInputRef = useRef<HTMLInputElement>(null)
+
+    // Handle Main Image preview lifecycle
     useEffect(() => {
         let objectUrl: string | null = null
 
@@ -107,16 +92,20 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         }
     }, [imageFile])
 
+    // Cleanup Other Images object URLs when modal unmounts or elements change
     useEffect(() => {
-        if (!open) {
-            return
+        return () => {
+            otherImages.forEach(img => URL.revokeObjectURL(img.url))
         }
+    }, [])
+
+    useEffect(() => {
+        if (!open) return
 
         let isMounted = true
 
         const loadOptions = async () => {
             setIsLoadingOptions(true)
-
             try {
                 const [fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedMenuItems] = await Promise.all([
                     getRoomTypes(),
@@ -126,9 +115,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                     getRestaurantMenuItems(),
                 ])
 
-                if (!isMounted) {
-                    return
-                }
+                if (!isMounted) return
 
                 setRoomTypes(fetchedRoomTypes)
                 setFloors(fetchedFloors)
@@ -191,12 +178,16 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setFloor("")
         setSelectedFacilities([])
         setSelectedMenuItems([])
+        
+        // Safely revoke all multiple image URLs on clear
+        otherImages.forEach(img => URL.revokeObjectURL(img.url))
+        setOtherImages([])
+        
         setImageFile(null)
         setImagePreviewUrl(null)
 
-        if (imageInputRef.current) {
-            imageInputRef.current.value = ""
-        }
+        if (imageInputRef.current) imageInputRef.current.value = ""
+        if (otherImageInputRef.current) otherImageInputRef.current.value = ""
     }
 
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -204,16 +195,32 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         if (!file) return
 
         setImageFile(file)
-        if (e.target) {
-            e.target.value = ""
-        }
+        e.target.value = ""
+    }
+
+    const handleOtherImagesChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files
+        if (!files) return
+
+        const newPreviewFiles = Array.from(files).map((file) => ({
+            id: crypto.randomUUID(),
+            file,
+            url: URL.createObjectURL(file), // Stored securely to prevent memory leaks/re-renders
+        }))
+
+        setOtherImages((prev) => [...prev, ...newPreviewFiles])
+        e.target.value = ""
+    }
+
+    const removeOtherImage = (idToRemove: string, urlToRemove: string) => {
+        URL.revokeObjectURL(urlToRemove) // Avoid leaks
+        setOtherImages((prev) => prev.filter((img) => img.id !== idToRemove))
     }
 
     const handleModalOpenChange = (nextOpen: boolean) => {
         if (!nextOpen) {
             resetForm()
         }
-
         onOpenChange(nextOpen)
     }
 
@@ -222,14 +229,13 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             showAppToast({
                 title: "Validation Error",
                 subtitle: "Please fill in all required fields",
-                
             })
             return
         }
 
         setIsSubmitting(true)
         try {
-            await createRoom({
+            const newRoom = await createRoom({
                 name: roomName,
                 room_type: roomType,
                 floor: floor,
@@ -240,7 +246,16 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 capacity: capacity,
                 room_number: roomNumber
             })
-            
+
+            await Promise.all(
+                otherImages.map((img) =>
+                    uploadOtherImage({
+                        room: newRoom.id,
+                        image: img.file,
+                    })
+                )
+            )
+
             showAppToast({
                 title: "Room Added",
                 subtitle: "New room was added successfully",
@@ -257,7 +272,6 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             showAppToast({
                 title: "Error",
                 subtitle: "Failed to create room",
-                
             })
         } finally {
             setIsSubmitting(false)
@@ -267,7 +281,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     return (
         <Dialog open={open} onOpenChange={handleModalOpenChange}>
             <DialogContent
-                    className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-4xl sm:p-5"
+                className="max-h-[90vh] max-w-[calc(100%-2rem)] gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 sm:max-w-4xl sm:p-5"
                 showCloseButton
                 onOpenAutoFocus={(e) => e.preventDefault()}
             >
@@ -277,15 +291,16 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 </DialogHeader>
 
                 <div className="space-y-4">
+                    {/* Room Info Section */}
                     <section className="space-y-3">
                         <h3 className="text-sm font-medium text-neutral-9">Room Information</h3>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div className="space-y-1 sm:col-span-2">
                                 <label className="text-xs text-muted-foreground">Room Name</label>
-                                <Input 
-                                    className="h-10 rounded-none" 
-                                    placeholder="Enter Room Name" 
+                                <Input
+                                    className="h-10 rounded-none"
+                                    placeholder="Enter Room Name"
                                     value={roomName}
                                     onChange={(e) => setRoomName(e.target.value)}
                                 />
@@ -293,9 +308,9 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Number</label>
-                                <Input 
-                                    className="h-10 rounded-none" 
-                                    placeholder="Enter Room Number" 
+                                <Input
+                                    className="h-10 rounded-none"
+                                    placeholder="Enter Room Number"
                                     value={roomNumber}
                                     onChange={(e) => setRoomNumber(e.target.value)}
                                 />
@@ -309,9 +324,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                     </SelectTrigger>
                                     <SelectContent>
                                         {isLoadingOptions ? (
-                                            <SelectItem value="loading" disabled>
-                                                Loading floors...
-                                            </SelectItem>
+                                            <SelectItem value="loading" disabled>Loading floors...</SelectItem>
                                         ) : (
                                             floors.map((item) => (
                                                 <SelectItem key={item.id} value={String(item.id)}>
@@ -331,9 +344,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                     </SelectTrigger>
                                     <SelectContent>
                                         {isLoadingOptions ? (
-                                            <SelectItem value="loading" disabled>
-                                                Loading room types...
-                                            </SelectItem>
+                                            <SelectItem value="loading" disabled>Loading room types...</SelectItem>
                                         ) : (
                                             roomTypes.map((item) => (
                                                 <SelectItem key={item.id} value={String(item.id)}>
@@ -361,10 +372,10 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Max Occupancy</label>
-                                <Input 
-                                    className="h-10 rounded-none" 
+                                <Input
+                                    className="h-10 rounded-none"
                                     type="number"
-                                    placeholder="Enter maximum occupancy" 
+                                    placeholder="Enter maximum occupancy"
                                     value={capacity}
                                     onChange={(e) => setCapacity(e.target.value)}
                                 />
@@ -372,10 +383,10 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Price (Per Night)</label>
-                                <Input 
-                                    className="h-10 rounded-none" 
+                                <Input
+                                    className="h-10 rounded-none"
                                     type="number"
-                                    placeholder="Enter room price per night" 
+                                    placeholder="Enter room price per night"
                                     value={price}
                                     onChange={(e) => setPrice(e.target.value)}
                                 />
@@ -383,28 +394,25 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                         </div>
                     </section>
 
+                    {/* Main Image Section */}
                     <section className="space-y-2">
                         <div>
-                        <label className="text-sm font-medium text-foreground block mb-2">
-                            Room Image
-                        </label>
+                            <label className="text-sm font-medium text-foreground block mb-2">Room Main Image</label>
+                            <input
+                                ref={imageInputRef}
+                                type="file"
+                                accept="image/png,image/jpeg,image/jpg"
+                                className="hidden"
+                                onChange={handleFileChange}
+                            />
 
-                        <input
-                            ref={imageInputRef}
-                            type="file"
-                            accept="image/png,image/jpeg,image/jpg"
-                            className="hidden"
-                            onChange={handleFileChange}
-                        />
-
-                        {imagePreviewUrl ? (
-                            <div className="relative overflow-hidden rounded-md border border-border">
-                                <img
-                                    src={imagePreviewUrl}
-                                    alt="Facility preview"
-                                    className="h-32 w-full object-cover"
-                                />
-                                {imagePreviewUrl && (
+                            {imagePreviewUrl ? (
+                                <div className="relative overflow-hidden rounded-md border border-border">
+                                    <img
+                                        src={imagePreviewUrl}
+                                        alt="Main preview"
+                                        className="h-32 w-full object-cover"
+                                    />
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -416,35 +424,74 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                     >
                                         <X className="h-4 w-4" />
                                     </button>
-                                )}
-                            </div>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={() => imageInputRef.current?.click()}
-                                className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
-                            >
-                                <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
-                                <p className="text-center text-base text-foreground">
-                                    Click or drag and drop to upload a file
-                                </p>
-                                <p className="mt-1 text-center text-xs text-muted-foreground">
-                                    PNG, JPEG (Max 5 MB)
-                                </p>
-                            </button>
-                        )}
-                    </div>
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => imageInputRef.current?.click()}
+                                    className="flex min-h-32 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-6 transition-colors hover:border-foreground/50"
+                                >
+                                    <Upload className="mb-2 h-6 w-6 text-muted-foreground" />
+                                    <p className="text-center text-sm text-foreground">Click to upload main display image</p>
+                                    <p className="mt-1 text-center text-xs text-muted-foreground">PNG, JPEG (Max 5 MB)</p>
+                                </button>
+                            )}
+                        </div>
                     </section>
 
+                    {/* Other Images Multi-Upload Grid Section */}
+                    <section className="space-y-2">
+                        <div>
+                            <label className="text-sm font-medium text-foreground block mb-2">Other Room Gallery Images</label>
+                            <input
+                                ref={otherImageInputRef}
+                                type="file"
+                                multiple
+                                accept="image/png,image/jpeg,image/jpg"
+                                className="hidden"
+                                onChange={handleOtherImagesChange}
+                            />
+
+                            {/* Clean fluid grid structure layout */}
+                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
+                                {otherImages.map((img) => (
+                                    <div key={img.id} className="group relative aspect-square w-full overflow-hidden border border-border rounded-md">
+                                        <img
+                                            src={img.url}
+                                            alt="gallery preview"
+                                            className="h-full w-full object-cover"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => removeOtherImage(img.id, img.url)}
+                                            className="absolute right-1 top-1 rounded-sm bg-white/90 p-1 text-foreground shadow opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                        >
+                                            <X size={14} />
+                                        </button>
+                                    </div>
+                                ))}
+
+                                {/* Always visible small grid upload action module trigger */}
+                                <button
+                                    type="button"
+                                    onClick={() => otherImageInputRef.current?.click()}
+                                    className="flex aspect-square w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-2 transition-colors hover:border-foreground/50 rounded-md bg-neutral-50"
+                                >
+                                    <Upload className="mb-1 h-5 w-5 text-muted-foreground" />
+                                    <span className="text-center text-xs font-medium text-foreground">Add Image</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Dynamic Amenities / Facilities Mapping Checklist UI */}
                     <div className="space-y-3 border-t border-border pt-3">
                         {facilityGroups.map((group) => (
                             <section key={group.category.id} className="space-y-2">
                                 <h3 className="text-sm font-medium text-neutral-9">{group.category.name}</h3>
-
                                 <div className="flex flex-wrap gap-2">
                                     {group.items.map((facility) => {
                                         const isSelected = selectedFacilities.includes(String(facility.id))
-
                                         return (
                                             <FacilityCard
                                                 key={facility.id}
@@ -464,7 +511,6 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                 <div className="flex flex-wrap gap-2">
                                     {uncategorizedFacilities.map((facility) => {
                                         const isSelected = selectedFacilities.includes(String(facility.id))
-
                                         return (
                                             <FacilityCard
                                                 key={facility.id}
@@ -488,7 +534,6 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                 <div className="flex flex-wrap gap-2">
                                     {menuItems.map((menuItem) => {
                                         const isSelected = selectedMenuItems.includes(String(menuItem.id))
-
                                         return (
                                             <FacilityCard
                                                 key={menuItem.id}
@@ -503,6 +548,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                         )}
                     </div>
 
+                    {/* Footer Trigger Operations Toolbar */}
                     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">
                         <Button
                             type="button"

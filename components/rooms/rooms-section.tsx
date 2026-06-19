@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { createRoom, deleteRoom, getRoomDashboardData, getRooms, updateRoom } from "@/services/client/website-builder/rooms/room.api";
+import { createRoom, deleteOtherImage, deleteRoom, getRoomDashboardData, getRooms, updateOtherImage, updateRoom, uploadOtherImage } from "@/services/client/website-builder/rooms/room.api";
 import { getRoomFloors, type RoomFloorApiItem } from "@/services/client/website-builder/rooms/room-floor.api";
 import {
   getRoomFacilityCategories,
@@ -37,6 +37,11 @@ type RoomManagerProps = {
   openAddSignal?: number;
 };
 
+type ExistingRoomImage = {
+  id: number;
+  image: string;
+};
+
 type RoomMode = "add" | "edit";
 
 type RoomFormValues = {
@@ -46,9 +51,15 @@ type RoomFormValues = {
   floorId: string;
   price: string;
   capacity: string;
+  otherImages: File[],
   facilityIds: string[];
   menuItemIds: string[];
   mainImage: File | null;
+  deletedImageIds: number[];
+  replacedImages: {
+    imageId: number;
+    file: File;
+  }[];
 };
 
 type RoomViewModel = RoomApiItem & {
@@ -120,6 +131,15 @@ function RoomFormDialog({
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const otherImageInputRef = useRef<HTMLInputElement>(null);
+  const replaceInputRef = useRef<HTMLInputElement>(null);
+  const [deletedImageIds, setDeletedImageIds] = useState<number[]>([]);
+  const [replacedImages, setReplacedImages] = useState<
+    { imageId: number; file: File }[]
+  >([]);
+  const [selectedImageToReplace, setSelectedImageToReplace] = useState<number | null>(null);
+  const [existingImages, setExistingImages] = useState<ExistingRoomImage[]>([]);
+  const [otherImages, setOtherImages] = useState<File[]>([])
   const isEditMode = mode === "edit";
 
   useEffect(() => {
@@ -131,6 +151,7 @@ function RoomFormDialog({
       setPrice("");
       setCapacity("");
       setFacilityIds([]);
+      setOtherImages([]);
       setMenuItemIds([]);
       setMainImage(null);
       setPreviewUrl(null);
@@ -148,7 +169,7 @@ function RoomFormDialog({
     setPrice(String(room?.price ?? ""));
     setCapacity(String(room?.capacity ?? ""));
     setFacilityIds(room?.facilityItemIds ?? []);
-    
+
     const initialMenuItems = (room as any)?.menu_items ?? [];
     const mappedMenuItems = initialMenuItems.map((item: any) => {
       if (typeof item === 'object' && item !== null) {
@@ -157,7 +178,7 @@ function RoomFormDialog({
       return String(item);
     });
     setMenuItemIds(mappedMenuItems);
-    
+
     setMainImage(null);
     setPreviewUrl(getImageUrl(room?.main_image));
 
@@ -165,6 +186,20 @@ function RoomFormDialog({
     getRestaurantMenuItems()
       .then((items) => setMenuItems(items))
       .catch(() => setMenuItems([]));
+  }, [open, room]);
+
+
+  useEffect(() => {
+    if (!open) {
+      setExistingImages([]);
+      setOtherImages([]);
+      setDeletedImageIds([]);
+      setReplacedImages([]);
+      return;
+    }
+
+    setExistingImages(room?.room_image ?? []);
+
   }, [open, room]);
 
   const groupedFacilities = useMemo(() => {
@@ -196,6 +231,80 @@ function RoomFormDialog({
     setPreviewUrl(file ? URL.createObjectURL(file) : null);
   };
 
+  const handleOtherImagesChange = (
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = e.target.files;
+
+    if (!files) return;
+
+    setOtherImages((prev) => [
+      ...prev,
+      ...Array.from(files),
+    ]);
+
+    e.target.value = "";
+  };
+
+  const handleReplaceImage = (
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (!file || !selectedImageToReplace) return;
+
+    setReplacedImages((prev) => {
+      const existing = prev.find(
+        (img) => img.imageId === selectedImageToReplace
+      );
+
+      if (existing) {
+        return prev.map((img) =>
+          img.imageId === selectedImageToReplace
+            ? { ...img, file }
+            : img
+        );
+      }
+
+      return [
+        ...prev,
+        {
+          imageId: selectedImageToReplace,
+          file,
+        },
+      ];
+    });
+
+    setExistingImages((prev) =>
+      prev.map((img) =>
+        img.id === selectedImageToReplace
+          ? {
+            ...img,
+            image: URL.createObjectURL(file),
+          }
+          : img
+      )
+    );
+
+    setSelectedImageToReplace(null);
+
+    e.target.value = "";
+  };
+
+  const removeOtherImage = (indexToRemove: number) => {
+    setOtherImages((prev) =>
+      prev.filter((_, index) => index !== indexToRemove)
+    );
+  };
+
+  const removeExistingImage = (imageId: number) => {
+    setDeletedImageIds((prev) => [...prev, imageId]);
+
+    setExistingImages((prev) =>
+      prev.filter((img) => img.id !== imageId)
+    );
+  };
+
   const handleSubmit = async () => {
     const nextName = name.trim();
     const nextRoomNumber = roomNumber.trim();
@@ -215,7 +324,11 @@ function RoomFormDialog({
       facilityIds,
       menuItemIds,
       mainImage,
+      otherImages,
+      deletedImageIds,
+      replacedImages,
     });
+
 
     onOpenChange(false);
   };
@@ -327,6 +440,96 @@ function RoomFormDialog({
                   </p>
                 </button>
               )}
+            </div>
+          </div>
+
+          {/* Optimized Other Images Section */}
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground block">
+              Other Images
+            </Label>
+
+            <input
+              ref={otherImageInputRef}
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/jpg"
+              className="hidden"
+              onChange={handleOtherImagesChange}
+            />
+
+            <input
+              ref={replaceInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleReplaceImage}
+            />
+
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8">
+              {/* Existing Images */}
+              {existingImages.map((image: any) => (
+                <div key={image.id} className="group relative h-24 w-24 overflow-hidden rounded-md border border-border bg-muted">
+                  <button
+                    type="button"
+                    className="h-full w-full"
+                    onClick={() => {
+                      setSelectedImageToReplace(image.id);
+                      replaceInputRef.current?.click();
+                    }}
+                    title="Click to replace image"
+                  >
+                    <img
+                      src={
+                        replacedImages.find((item) => item.imageId === image.id)?.file
+                          ? URL.createObjectURL(replacedImages.find((item) => item.imageId === image.id)!.file)
+                          : getImageUrl(image.image) || "/placeholder.jpg"
+                      }
+                      alt="Room gallery"
+                      className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="text-[10px] font-medium text-white">Replace</span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => removeExistingImage(image.id)}
+                    className="absolute right-1 top-1 rounded-full bg-background/80 p-1 text-muted-foreground shadow-sm hover:bg-background hover:text-destructive"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ))}
+
+              {/* Brand New (Staged) Uploaded Images */}
+              {otherImages.map((image, index) => (
+                <div key={index} className="group relative h-24 w-24 overflow-hidden rounded-md border border-border bg-muted">
+                  <img
+                    src={URL.createObjectURL(image)}
+                    alt={`other-${index}`}
+                    className="h-full w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeOtherImage(index)}
+                    className="absolute right-1 top-1 rounded-full bg-background/80 p-1 text-muted-foreground shadow-sm hover:bg-background hover:text-destructive"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ))}
+
+              {/* Inline Upload Trigger Block */}
+              <button
+                type="button"
+                onClick={() => otherImageInputRef.current?.click()}
+                className="flex h-24 w-24 flex-col items-center justify-center rounded-md border border-dashed border-border bg-background transition-colors hover:border-foreground/50 hover:bg-muted/50"
+              >
+                <Plus className="h-5 w-5 text-muted-foreground" />
+                <span className="mt-1 text-[11px] font-medium text-muted-foreground">Add More</span>
+              </button>
             </div>
           </div>
 
@@ -585,7 +788,7 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
   const confirmDeleteRoom = async () => {
     if (!roomToDelete) return;
-    
+
     setIsSaving(true);
 
     try {
@@ -606,7 +809,8 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
 
     try {
       if (modalMode === "edit" && editingRoom) {
-        await updateRoom(editingRoom.slug, {
+
+        const updatedRoom = await updateRoom(editingRoom.slug, {
           name: values.name,
           room_number: values.roomNumber,
           room_type: values.roomTypeId,
@@ -617,6 +821,37 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           facilities: values.facilityIds,
           menu_items: values.menuItemIds,
         });
+
+        console.log("Updated Room:", updatedRoom)
+        // Delete selected images
+        await Promise.all(
+          values.deletedImageIds.map((imageId) =>
+            deleteOtherImage(imageId)
+          )
+        );
+
+        await Promise.all(
+          values.replacedImages.map(({ imageId, file }) =>
+
+            updateOtherImage(
+              {
+                room: editingRoom.id,
+                image: file,
+              },
+              imageId
+            )
+          )
+        );
+
+        // Upload new images
+        await Promise.all(
+          values.otherImages.map((image) =>
+            uploadOtherImage({
+              room: updatedRoom.id,
+              image,
+            })
+          )
+        );
         toast.success("Room updated successfully");
       } else {
         await createRoom({
@@ -630,6 +865,8 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           facilities: values.facilityIds,
           menu_items: values.menuItemIds,
         });
+
+
         toast.success("Room created successfully");
       }
 

@@ -55,6 +55,7 @@ const topNavigation = [
       { title: "Privacy Policy", href: "/website-builder/privacy-policy" },
       { title: "Terms & Conditions", href: "/website-builder/terms-conditions" },
       { title: "Booking", href: "/website-builder/booking" },
+      { title: "Contact Us", href: "/website-builder/contact-us" },
     ],
   },
   { title: "Analytics", href: "/analytics", icon: BarChart3 },

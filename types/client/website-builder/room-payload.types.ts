@@ -6,6 +6,7 @@ export type RoomApiItem = {
   slug: string;
   price: number;
   main_image?: string | null;
+  room_image: any;
   capacity: number;
   room_number: string;
   floor: number | string;
@@ -14,6 +15,14 @@ export type RoomApiItem = {
   is_visible?: boolean;
   menu_items?: Array<number | string>;
 };
+
+export type UploadOtherImageAPIResponse = {
+  id: number,
+  created_at: string,
+  updated_at: string,
+  image: string,
+  room: number,
+}
 
 export type CreateRoomPayload = {
   name: string;
@@ -26,6 +35,11 @@ export type CreateRoomPayload = {
   facilities: Array<string | number>;
   menu_items?: Array<string | number>;
 };
+
+export type UploadOtherImagePayload = {
+  room: number,
+  image: File,
+}
 
 export type UpdateRoomPayload = {
   name?: string;

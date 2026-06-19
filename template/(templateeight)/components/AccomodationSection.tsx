@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function AccomodationSection() {

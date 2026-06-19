@@ -14,6 +14,7 @@ export const PAGE_TYPES = {
   privacyPolicy: 'privacy-policy',
   termsConditions: 'terms-conditions',
   booking: 'bookings',
+  contact: 'contact-us',
 } as const;
 
 export type PageType = (typeof PAGE_TYPES)[keyof typeof PAGE_TYPES];
@@ -37,6 +38,11 @@ export const ABOUT_SECTIONS: Section[] = [
   { id: '3', name: 'Our Achievement', type: 'achievement' },
   { id: '4', name: 'Our Values', type: 'values' },
   { id: '5', name: 'Our Leadership Team', type: 'leadership' },
+  { id: '6', name: 'Contact Us', type: 'contact' },
+];
+
+export const CONTACT_SECTIONS: Section[] = [
+  { id: '1', name: 'Header', type: 'header' },
   { id: '6', name: 'Contact Us', type: 'contact' },
 ];
 
