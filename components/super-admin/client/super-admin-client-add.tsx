@@ -13,13 +13,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useCreateClient } from "@/hooks/super-admin/client"
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { toast } from "sonner"
 
 type FieldErrors = {
   clientName?: string
@@ -150,11 +150,7 @@ export default function SuperAdminClientAdd() {
     createClient(payload, {
       onSuccess: () => {
         setLoading(false)
-
-        showAppToast({
-          title: "Client Created",
-          subtitle: `Client ${clientName} has been successfully created.`,
-        })
+        toast.success(`Client ${clientName} has been successfully created.`)
 
         router.push("/superadmin/clients")
       },
@@ -188,10 +184,12 @@ export default function SuperAdminClientAdd() {
             setErrors((prev) => ({ ...prev, ...serverErrors }))
           } else {
             const message = Object.values(data).flat().join(", ")
-            showAppToast({ title: "Error", subtitle: message })
+            // showAppToast({ title: "Error", subtitle: message })
+            toast.error(message)
           }
         } else {
-          showAppToast({ title: "Error", subtitle: "Failed to create client." })
+          // showAppToast({ title: "Error", subtitle: "Failed to create client." })
+          toast.error("Failed to create client.")
         }
       },
     })

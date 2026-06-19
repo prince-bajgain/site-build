@@ -19,12 +19,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useUpdateClient } from "@/hooks/super-admin/client"
-import { showAppToast } from "@/components/common/toaster"
+// import { showAppToast } from "@/components/common/toaster"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
+import { toast } from "sonner"
 
 interface EditClientDialogProps {
   open: boolean
@@ -186,10 +187,10 @@ export function EditClientDialog({
                   `${field}: ${Array.isArray(errs) ? errs.join(", ") : errs}`
                 )
                 .join(" | ")
-              showAppToast({ title: "Error", subtitle: message })
+              toast.error(message)
             }
           } else {
-            showAppToast({ title: "Error", subtitle: "Failed to update client." })
+            toast.error("Failed to update client.")
           }
         },
       }

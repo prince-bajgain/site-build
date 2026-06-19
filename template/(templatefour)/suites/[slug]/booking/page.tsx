@@ -6,7 +6,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
-import { showAppToast } from "@/components/common/toaster";
+// import { showAppToast } from "@/components/common/toaster";
 import { ChevronDown } from "lucide-react";
 import GuestInfo from "@/template/(templateNine)/your-stay/components/GuestInfo";
 import { RoomDetail } from "@/schema/public/room";
@@ -244,10 +244,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
             },
             {
                 onSuccess: () => {
-                    showAppToast({
-                        title: "Booking Confirmed",
-                        subtitle: "Your booking is created successfully!",
-                    });
+                    toast.success("Booking Confirmed!");
                     setCurrentStep(0);
                     setCheckIn("");
                     setCheckOut("");
@@ -260,10 +257,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                     setStep2Errors({});
                 },
                 onError: () => {
-                    showAppToast({
-                        title: "Error",
-                        subtitle: "Booking failed. Please try again.",
-                    });
+                    toast.error("Booking failed. Please try again.");
                 },
             }
         );

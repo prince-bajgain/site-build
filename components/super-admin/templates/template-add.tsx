@@ -14,8 +14,9 @@ import {
 } from "@/components/ui/dialog";
 import { useCreateTemplate } from "@/hooks/super-admin/template";
 import { Template } from "@/schema/super-admin/template.schema";
-import { showAppToast } from "@/components/common/toaster";
+// import { showAppToast } from "@/components/common/toaster";
 import Image from "next/image";
+import { toast } from "sonner";
 
 interface AddTemplateDialogProps {
   open: boolean;
@@ -134,10 +135,7 @@ export function AddTemplateDialog({
       },
       {
         onSuccess: () => {
-          showAppToast({
-            title: "Template Created",
-            subtitle: "Template created successfully!",
-          });
+       toast.success("Template created successfully!")
           reset();
           onClose();
         },
@@ -155,16 +153,10 @@ export function AddTemplateDialog({
             if (Object.keys(serverErrors).length > 0) {
               setErrors((prev) => ({ ...prev, ...serverErrors }));
             } else {
-              showAppToast({
-                title: "Error",
-                subtitle: err?.message || "Something went wrong.",
-              });
+              toast.error(err?.message || "Something went wrong.");
             }
           } else {
-            showAppToast({
-              title: "Error",
-              subtitle: err?.message || "Something went wrong.",
-            });
+            toast.error(err?.message || "Something went wrong.");
           }
         },
       }

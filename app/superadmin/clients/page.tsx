@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import SuperAdminClientsTable from "@/components/super-admin/client/super-admin-clients-table"
-import { showAppToast } from "@/components/common/toaster"
 import { Search, Download, Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -18,6 +17,7 @@ import { useRouter } from "next/navigation"
 import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
+import { toast } from "sonner"
 
 type DateRangeValue = "week" | "month" | "year"
 
@@ -51,35 +51,23 @@ export default function ClientsPage() {
   const deleteClientMutation = useDeleteClient()
 
   const handleEditSave = () => {
-    showAppToast({
-      title: "Client Updated",
-      subtitle: "Client was updated successfully",
-      type: "success",
-    })
+    toast.success("Client Updated")
   }
 
   const handleDelete = (id: number) => {
     deleteClientMutation.mutate(id, {
       onSuccess: () => {
-        showAppToast({
-          title: "Client Deleted",
-          subtitle: "Client was deleted successfully",
-          type: "success",
-        })
+        toast.success("Client Deleted")
       },
       onError: () => {
-        showAppToast({
-          title: "Error",
-          subtitle: "Failed to delete client",
-          type: "error",
-        })
+        toast.error("Failed to delete client")
       },
     })
   }
 
   const handleExport = () => {
     if (clients.length === 0) {
-      showAppToast({ title: "No Clients", subtitle: "No clients to export", type: "error" })
+      toast.error("No Clients")
       return
     }
 
@@ -99,7 +87,7 @@ export default function ClientsPage() {
     link.click()
     document.body.removeChild(link)
 
-    showAppToast({ title: "Clients Exported", subtitle: "Clients were exported successfully", type: "success" })
+    toast.success("Clients Exported")
   }
 
   const handleDateRangeChange = (value: DateRangeValue) => {

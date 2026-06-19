@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select";
 
 import { useCreateStaff } from "@/hooks/super-admin/staff";
-import { showAppToast } from "@/components/common/toaster";
+import { toast } from "sonner"
 
 interface Props {
   open: boolean;
@@ -80,10 +80,7 @@ export function InviteStaffModal({ open, setOpen }: Props) {
       },
       {
         onSuccess: async () => {
-          showAppToast({
-            title: "Staff Created",
-            subtitle: "Staff created successfully!",
-          });
+          toast.success("Staff created successfully!")
           await queryClient.refetchQueries({ queryKey: ["staff"] });
           setForm({ email: "", role: "", password: "" });
           setErrors({});
@@ -102,16 +99,10 @@ export function InviteStaffModal({ open, setOpen }: Props) {
             if (Object.keys(serverErrors).length > 0) {
               setErrors((prev) => ({ ...prev, ...serverErrors }));
             } else {
-              showAppToast({
-                title: "Error",
-                subtitle: err?.message || "Failed to create staff.",
-              });
+              toast.error(err?.message || "Failed to create staff.")
             }
           } else {
-            showAppToast({
-              title: "Error",
-              subtitle: err?.message || "Failed to create staff.",
-            });
+            toast.error(err?.message || "Failed to create staff.")
           }
         },
       }

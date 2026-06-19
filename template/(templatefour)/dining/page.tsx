@@ -30,7 +30,7 @@ function MenuSection({
   items,
 }: {
   title: string;
-  items: { id:number,created_at:string,updated_at:string,category:number,is_visible:boolean,name: string,price: number}[];
+  items: { id: number, created_at: string, updated_at: string, category: number, is_visible: boolean, name: string, price: number }[];
 }) {
   return (
     <div className="flex flex-col">
@@ -59,7 +59,7 @@ function MenuSection({
 }
 
 export default function RestaurantPage() {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
   const { data: menuItemsData, isLoading: itemsLoading } = useMenuItems();
 
@@ -67,7 +67,7 @@ export default function RestaurantPage() {
 
   const menuItems = menuItemsData?.results ?? [];
   const firstCategory = categories?.[0]?.name ?? null;
-  
+
   const [openCategory, setOpenCategory] = useState<string | null>(firstCategory);
 
   const toggle = (label: string) => {
@@ -114,7 +114,7 @@ export default function RestaurantPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
 
             <div className="flex flex-col gap-14">
-              {left.map((section,index) => (
+              {left.map((section, index) => (
                 <MenuSection
                   key={index}
                   title={section.label}
@@ -124,7 +124,7 @@ export default function RestaurantPage() {
             </div>
 
             <div className="flex flex-col gap-14">
-              {right.map((section,index) => (
+              {right.map((section, index) => (
                 <MenuSection
                   key={index}
                   title={section.label}
