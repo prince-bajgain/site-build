@@ -26,6 +26,8 @@ const getBannerField = (pageType: PageType): CommonBannerImageField | null => {
       return "contact_page";
     case "bookings":
       return "booking_page";
+    case "contact-us":
+      return "contact_page"
     default:
       return null;
   }
