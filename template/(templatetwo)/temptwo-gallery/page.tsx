@@ -70,7 +70,7 @@ export default function Gallery() {
 
         <div className="absolute inset-0 bg-foreground/45" />
 
-        <div className="absolute inset-0 flex items-center px-8 lg:px-16">
+        <div className="absolute inset-0 flex items-center px-5 lg:px-10">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
             className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
