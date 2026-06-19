@@ -42,7 +42,7 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
       </div>
 
       <div className="bg-background px-6 py-5">
-        {/* Room Name */}
+        {/* Room  */}
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-foreground text-3xl md:text-4xl font-light mb-3 leading-snug"
@@ -96,9 +96,7 @@ function RoomCardSkeleton({ wide = false }: { wide?: boolean }) {
 }
 
 const RoomSection = () => {
-  const { room_types, status } = useAppSelector(
-    (state) => state.websiteContent,
-  );
+  const { room_types, status } = useAppSelector((state) => state.websiteContent);
 
   const isLoading = status === "idle" || status === "loading";
 
@@ -150,7 +148,7 @@ const RoomSection = () => {
         )}
 
         {/* Rooms grid */}
-        {!isLoading && room_types.length > 0 && (
+        {status === "succeeded" && room_types.length > 0 && (
           <div className="flex flex-col gap-4">
             {/* First room — wide */}
             {wideRoom && <RoomCard room={wideRoom} wide />}

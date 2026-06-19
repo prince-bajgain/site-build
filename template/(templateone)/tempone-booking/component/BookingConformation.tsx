@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle } from "lucide-react";
+import { useRef } from "react";
+import { useReactToPrint } from "react-to-print";
+import BookingReceiptPrintLayout from "@/components/printer-layout/booking-print";
 
 
 export default function TempOneBookingConfirmedPage() {
@@ -19,6 +22,14 @@ export default function TempOneBookingConfirmedPage() {
         roomPrice: sp.get("roomPrice") ?? "",
         specialRequests: sp.get("specialRequests") ?? "None",
     };
+
+
+    const printRef = useRef<HTMLDivElement | null>(null);
+    const handleDownloadReceipt = useReactToPrint({
+        contentRef: printRef,
+        documentTitle: `Booking Confirmation Receipt-${new Date().toLocaleDateString()}`,
+    });
+
 
     return (
         <main className="bg-[#FDFDFD] min-h-screen py-12 px-6">
@@ -152,7 +163,9 @@ export default function TempOneBookingConfirmedPage() {
 
                         {/* ─── Action Buttons ─── */}
                         <div className="flex items-center justify-end gap-4 flex-wrap">
-                            <button className="border border-[#15395B] text-[#15395B] hover:bg-[#15395B] hover:text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200 cursor-pointer"
+                            <button
+                                onClick={handleDownloadReceipt}
+                                className="border border-[#15395B] text-[#15395B] hover:bg-[#15395B] hover:text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200 cursor-pointer"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 Download Receipt
                             </button>
@@ -164,7 +177,12 @@ export default function TempOneBookingConfirmedPage() {
                                 Back to Home
                             </Link>
                         </div>
-
+                        {/* Printable layout */}
+                        <div style={{ display: "none" }}>
+                            <div ref={printRef}>
+                                <BookingReceiptPrintLayout booking={booking} />
+                            </div>
+                        </div>
                     </div>
                 </div>
 

@@ -23,7 +23,7 @@ interface RoomCardProps {
 }
 
 function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
-  const roomTypeName = typeof room.room_type === "object" ? room.room_type.name : "Standard Room";
+
   const router = useRouter();
 
   {/* Room Facilities Data*/ }
@@ -63,7 +63,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 
         <p className="text-sm md:text-[18px] font-light text-foreground mb-4"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-          {room.capacity} Guests <span className="mx-1.5">·</span> {roomTypeName}
+          {room.capacity} Guests <span className="mx-1.5">·</span> {room.name}
         </p>
 
         {/* Facilities */}
@@ -106,10 +106,6 @@ export default function RoomsSuites() {
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
   useEffect(() => {
-    console.log("Backend URL:", BACKEND_URL);
-  }, [BACKEND_URL])
-
-  useEffect(() => {
     console.log("Rooms Data:", rooms);
   }, [rooms])
   useEffect(() => {
@@ -129,30 +125,28 @@ export default function RoomsSuites() {
     }
   }, [searchParams]);
 
-  const mappedRooms =
-    (rooms as any)?.map((room: any) => {
-      const image =
-        room.images?.[0]?.image ||
-        room.main_image ||
-        "/placeholder.jpg"; // fallback prevents crash
 
+  const roomList = (rooms as any)?.results ?? rooms ?? [];
 
-      return {
-        id: room.id,
-        name: room.name || `Room ${room.room_number}`,
-        price: Number(room.price),
-        guests: room.capacity || 0,
-        slug: room.slug,
+  const mappedRooms = roomList.map((room: any) => {
+    const image =
+      room.room_image?.[0]?.image ||
+      room.main_image ||
+      "/"
 
-        // room_type is OBJECT → use name safely
-        type: room.room_type?.name || "Standard",
+    return {
+      id: room.id,
+      name: room.name || `Room ${room.room_number}`,
+      price: Number(room.price),
+      capacity: room.capacity || 0,
+      room_number: room.room_number,
+      type: room.room_type?.name || "Standard",
+      slug: room.slug,
+      category: room.room_type?.name?.toUpperCase() || "SINGLE",
+      image,
+    };
+  }) || [];
 
-        // normalize category safely
-        category: room.room_type?.name?.toUpperCase() || "SINGLE",
-
-        image,
-      };
-    }) || [];
 
   useEffect(() => {
     setCurrentPage(1);
