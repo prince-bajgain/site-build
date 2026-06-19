@@ -3,11 +3,18 @@ import TemplateOneContactPage from "@/template/(templateone)/tempone-contact/pag
 import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
 import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
+import TempEightContactPage from "@/template/(templateeight)/contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteContactDataLoader from "@/components/common/public/PublicWebsiteContactDataLoader";
 
 export default async function ContactPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return <TempEightContactPage />;
+  }
+
+
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"
