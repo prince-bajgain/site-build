@@ -8,8 +8,7 @@ export default function TemplateEightTermsPage() {
   const { data: termsData } = useTerms();
 
   return (
-    <main className="container bg-white min-h-screen py-16">
-      {/* Dynamic Style Injection for parsed rich text contents */}
+    <main className="container bg-white min-h-screen pt-28 pb-16">
       <style>{`
         .terms-content h1, .terms-content h2, .terms-content h3 {
           color: #0d0d0d;
@@ -41,15 +40,13 @@ export default function TemplateEightTermsPage() {
       `}</style>
 
       <div className="mx-auto">
-        {/* Page Title */}
         <h1
           style={fieldFont}
-          className="text-3xl md:text-4xl font-extrabold text-[#0d0d0d] tracking-tight mb-12 text-center"
+          className="text-3xl md:text-5xl font-extrabold text-[#0d0d0d] tracking-tight mb-12 text-center"
         >
           Terms & Conditions
         </h1>
 
-        {/* Content Body */}
         <div
           className="terms-content text-sm md:text-base"
           dangerouslySetInnerHTML={{ __html: termsData?.content || "" }}

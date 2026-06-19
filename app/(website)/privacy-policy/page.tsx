@@ -3,10 +3,9 @@ import TemplateFourPrivacyPage from "@/template/(templatefour)/privacy/page";
 import TemplateNinePrivacyPage from "@/template/(templateNine)/confidential/page";
 import TemplateTwoPrivacyPage from "@/template/(templatetwo)/temptwo-privacy/page";
 import TemplateOnePrivacyPage from "@/template/(templateone)/tempone-privacy/page";
+import TemplateEightPrivacyPage from "@/template/(templateeight)/privacy-policy/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsitePrivacyPolicyDataLoader } from "@/components/common/public/PublicWebsitePrivacyPolicyDataLoader";
-
-
 
 export default async function PrivacyPolicyRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -44,7 +43,7 @@ export default async function PrivacyPolicyRoutePage() {
     );
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
     return (
@@ -55,13 +54,24 @@ export default async function PrivacyPolicyRoutePage() {
     );
   }
 
-    if (
+  if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
     return (
       <>
         <PublicWebsitePrivacyPolicyDataLoader />
         <TemplateOnePrivacyPage />
+      </>
+    );
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-8"
+  ) {
+    return (
+      <>
+        <PublicWebsitePrivacyPolicyDataLoader />
+        <TemplateEightPrivacyPage />
       </>
     );
   }
