@@ -69,8 +69,8 @@ export default function HotelRoomsPage() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${activeCategory === cat
-                    ? "border-primary text-primary"
-                    : "border-transparent text-zinc-400 hover:text-primary"
+                    ? "text-primary"
+                    : "text-zinc-400 hover:text-primary"
                   }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >

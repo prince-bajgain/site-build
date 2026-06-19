@@ -3,11 +3,22 @@ import TemplateFourMenuPage from "@/template/(templatefour)/dining/page";
 import TemplateNineMenuPage from "@/template/(templateNine)/flavors/page";
 import TemplateTwoMenuPage from "@/template/(templatetwo)/temptwo-resturant/page";
 import TemplateOneMenuPage from "@/template/(templateone)/tempone-menu/page";
+import TempEightMenuPage from "@/template/(templateeight)/menu/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteMenuAndResturantPageDataLoader from "@/components/common/public/publicWebsiteMenu&ResturantLoader";
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return (
+      <>
+        <PublicWebsiteMenuAndResturantPageDataLoader />
+        <TempEightMenuPage />
+      </>
+    );
+  }
+
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"
