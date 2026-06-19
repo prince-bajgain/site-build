@@ -188,8 +188,10 @@ export default function RoomAddModal({
                         {isReadOnly ? (
                             <div
                                 className="min-h-40 w-full rounded-md border border-input bg-muted/30 px-3 py-2 text-base text-foreground prose prose-sm max-w-none [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:ml-4"
-                                dangerouslySetInnerHTML={{ __html: facilities }}
-                            />
+                               // dangerouslySetInnerHTML={{ __html: facilities }}
+                            >
+                                
+                            </div>
                         ) : (
                         <Input
                             id="facilities"
