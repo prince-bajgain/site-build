@@ -41,34 +41,34 @@ type AddRoomModalProps = {
     onSuccess?: () => void
 }
 
-const roomFacilityGroups = [
-    {
-        title: "Room Facilities",
-        items: [
-            "Free Wi-Fi",
-            "Smart TV",
-            "Air Conditioning",
-            "Mini Bar",
-            "Hot Shower",
-            "Hair Dryer",
-            "Daily Housekeeping",
-            "Bathtub",
-            "Work desk",
-        ],
-    },
-    {
-        title: "Food & Dining",
-        items: ["Restaurant", "Bar / Lounge", "Cafe", "In-room Dining", "Banquet Hall"],
-    },
-    {
-        title: "Leisure & Wellness",
-        items: ["Swimming Pool", "SPA", "Gym / Fitness Center", "Sauna / Steam Room", "Massage Services"],
-    },
-    {
-        title: "Business & Events",
-        items: ["Meeting Rooms", "Conference Hall", "Business Center"],
-    },
-] as const
+// const roomFacilityGroups = [
+//     {
+//         title: "Room Facilities",
+//         items: [
+//             "Free Wi-Fi",
+//             "Smart TV",
+//             "Air Conditioning",
+//             "Mini Bar",
+//             "Hot Shower",
+//             "Hair Dryer",
+//             "Daily Housekeeping",
+//             "Bathtub",
+//             "Work desk",
+//         ],
+//     },
+//     {
+//         title: "Food & Dining",
+//         items: ["Restaurant", "Bar / Lounge", "Cafe", "In-room Dining", "Banquet Hall"],
+//     },
+//     {
+//         title: "Leisure & Wellness",
+//         items: ["Swimming Pool", "SPA", "Gym / Fitness Center", "Sauna / Steam Room", "Massage Services"],
+//     },
+//     {
+//         title: "Business & Events",
+//         items: ["Meeting Rooms", "Conference Hall", "Business Center"],
+//     },
+// ] as const
 
 export function AddRoomModal({ open, onOpenChange, onSuccess }: AddRoomModalProps) {
     const [roomName, setRoomName] = useState("")

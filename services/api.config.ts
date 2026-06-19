@@ -39,6 +39,7 @@ export const API_ENDPOINTS = {
     RESTAURANT_MENU_BASE: `/api/v1/resturant-menu/menu-item/`,
     ROOM_ORDERS_BASE: `/api/v1/resturant-menu/room-orders/`,
     ROOM_BASE: `/api/v1/room/rooms/`,
+    OTHER_IMAGE: `/api/v1/room/room-image/`,
     ROOM_FACILITIES_CATEGORY_BASE: `/api/v1/room/room-facilities-categories/`,
     ROOM_FACILITIES_ITEM_BASE: `/api/v1/room/room-facilities-items/`,
     ROOM_TYPE_BASE: `/api/v1/room/room-type/`,
