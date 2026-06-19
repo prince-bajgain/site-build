@@ -4,6 +4,7 @@ import FacilitiesSection from '../components/FacilitiesSection'
 import AccomodationSection from '../components/AccomodationSection'
 import AwardSection from '../components/AwardSection'
 import TestimonialSection from '../components/TestimonialSection'
+import BenefitSection from '../components/BenefitSection'
 
 const TempEightHome = () => {
   return (
@@ -14,6 +15,7 @@ const TempEightHome = () => {
       <AccomodationSection />
       <AwardSection />
       <TestimonialSection />
+      <BenefitSection/>
     </>
   )
 }

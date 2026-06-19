@@ -34,7 +34,7 @@ export default function ContactSection() {
 
     try {
       const fullName = `${form.firstName} ${form.lastName}`.trim();
-      
+
       if (!fullName) {
         alert("Please enter your name");
         return;
@@ -68,14 +68,14 @@ export default function ContactSection() {
   };
 
   const mapSrc = contact_info?.imap;
-  const address = contact_info?.address1 || "Kathmandu, Nepal";
-  const phoneNumber = contact_info?.phone_number1 || "+977 1 234 5678";
-  const emailAddress = contact_info?.email1 || "himalaya@company.com";
+  const address = contact_info?.address1;
+  const phoneNumber = contact_info?.phone_number1;
+  const emailAddress = contact_info?.email1;
 
   return (
     <section className="w-full bg-primary text-white py-16" id="contact">
       <div className="container">
-        
+
         <div className="max-w-3xl mb-10">
           <h2
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4 uppercase"
@@ -90,7 +90,7 @@ export default function ContactSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-12 lg:gap-16 items-start">
-          
+
           <form onSubmit={handleSubmit} className="flex flex-col gap-10">
             <h3
               className="text-2xl sm:text-3xl font-medium tracking-wide"
@@ -178,16 +178,16 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={contactMutation.isPending}
-              className="w-full bg-white text-primary text-xs font-bold tracking-[0.2em] uppercase py-4 hover:bg-white/95 transition-all duration-200 text-center select-none cursor-pointer"
+              className="w-full bg-white text-primary text-base font-semibold tracking-widest uppercase py-4 hover:bg-white/95 transition-all duration-200 text-center select-none cursor-pointer"
             >
               {contactMutation.isPending ? "Sending..." : "SEND MESSAGE"}
             </button>
           </form>
 
           <div className="flex flex-col gap-8">
-            
+
             <div className="flex flex-col gap-4">
-              
+
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 bg-white text-primary flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" strokeWidth={2} />
@@ -220,7 +220,7 @@ export default function ContactSection() {
                   }
                   width="100%"
                   height="100%"
-                  style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) grayscale(80%) contrast(90%)" }}
+                  style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -230,7 +230,12 @@ export default function ContactSection() {
                   Map coordinates not available
                 </div>
               )}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] h-12 bg-white rounded-xs shadow-md z-10" />
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] bg-white/95 backdrop-blur-md text-gray-900 rounded shadow-xl z-10 p-3 text-center">
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <MapPin className="w-5 h-5" />
+                  <span>{address}</span>
+                </div>
+              </div>
             </div>
 
           </div>
