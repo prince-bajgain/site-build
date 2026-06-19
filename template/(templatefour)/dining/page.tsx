@@ -30,7 +30,7 @@ function MenuSection({
   items,
 }: {
   title: string;
-  items: { id:number,created_at:string,updated_at:string,category:number,is_visible:boolean,name: string,price: number}[];
+  items: { id: number, created_at: string, updated_at: string, category: number, is_visible: boolean, name: string, price: number }[];
 }) {
   return (
     <div className="flex flex-col">
@@ -59,7 +59,7 @@ function MenuSection({
 }
 
 export default function RestaurantPage() {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
   const { data: menuItemsData, isLoading: itemsLoading } = useMenuItems();
 
@@ -67,7 +67,7 @@ export default function RestaurantPage() {
 
   const menuItems = menuItemsData?.results ?? [];
   const firstCategory = categories?.[0]?.name ?? null;
-  
+
   const [openCategory, setOpenCategory] = useState<string | null>(firstCategory);
 
   const toggle = (label: string) => {
@@ -99,7 +99,7 @@ export default function RestaurantPage() {
 
         <div className="absolute inset-0 bg-foreground/35 z-10" />
 
-        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-15">
+        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Restaurant & Menu
           </h1>
@@ -114,7 +114,7 @@ export default function RestaurantPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
 
             <div className="flex flex-col gap-14">
-              {left.map((section,index) => (
+              {left.map((section, index) => (
                 <MenuSection
                   key={index}
                   title={section.label}
@@ -124,7 +124,7 @@ export default function RestaurantPage() {
             </div>
 
             <div className="flex flex-col gap-14">
-              {right.map((section,index) => (
+              {right.map((section, index) => (
                 <MenuSection
                   key={index}
                   title={section.label}
