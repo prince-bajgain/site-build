@@ -3,11 +3,23 @@ import TemplateFourGalleryPage from "@/template/(templatefour)/showcase/page";
 import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/page";
 import TemplateNineGalleryPage from "@/template/(templateNine)/photos/page";
 import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
+import TempEightGalleryPage from "@/template/(templateeight)/gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
 
 export default async function GalleryRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return (
+      <>
+        <PublicWebsiteGalleryDataLoader />
+        <TempEightGalleryPage />
+      </>
+    );
+  }
+
+
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"

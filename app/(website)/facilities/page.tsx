@@ -3,11 +3,21 @@ import TemplateFourFacilitiesPage from "@/template/(templatefour)/amenities/page
 import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/temptwo-facilities/page";
 import TemplateOneFacilitiesPage from "@/template/(templateone)/tempone-facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
+import TempEightFacilitiesPage from "@/template/(templateeight)/facilities/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteFacilitiesDataLoader from "@/components/common/public/PublicWebsiteFacilitiesDataLoader";
 
 export default async function FacilitiesRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TempEightFacilitiesPage />
+      </>
+    );
+  }
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"

@@ -3,11 +3,18 @@ import TempOneRoomDetail from "@/template/(templateone)/tempone-rooms/[slug]/pag
 import TemplateTwoRoomDetail from "@/template/(templatetwo)/temptwo-rooms/[slug]/page";
 import TempFourRoomDetail from "@/template/(templatefour)/suites/[slug]/page";
 import TempFiveRoomDetail from "@/template/(templatefive)/roomsandsuites/[slug]/page";
+import TempEightRoomDetail from "@/template/(templateeight)/hotelrooms/[slug]/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 
 export default async function RoomDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();
   const { slug } = await params;
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return <TempEightRoomDetail slug={slug} />;
+  }
+
+
 
   if (
     currentOrganization.uniqueIdentifier === "template-2" ||

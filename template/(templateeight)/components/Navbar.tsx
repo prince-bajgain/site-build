@@ -42,11 +42,15 @@ export default function Navbar() {
 
   const hotelName = header_and_hero?.title;
 
+  const isSpecialPage = pathname === "/terms-conditions" || pathname === "/privacy-policy";
+  const headerBg = isSpecialPage
+    ? "bg-primary/90 backdrop-blur-md shadow-lg"
+    : (scrolled ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent");
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 ${scrolled ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent"
-          }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 ${headerBg}`}
       >
         <div className="container flex items-center justify-between">
 
@@ -71,7 +75,11 @@ export default function Navbar() {
 
             <Link
               href="/booking"
-              className="bg-primary text-white text-xs tracking-widest font-semibold uppercase px-8 py-3.5 transition-colors duration-200"
+              className={`text-xs tracking-widest font-semibold uppercase px-8 py-3.5 transition-colors duration-200 ${
+                isSpecialPage
+                  ? "bg-white text-primary hover:bg-white/90"
+                  : "bg-primary text-white hover:bg-primary/95"
+              }`}
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Book Now
