@@ -3,10 +3,17 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TempTwoRoomBookingPage from "@/template/(templatetwo)/temptwo-rooms/[slug]/booking/page";
 import TempNineRoomBookingPage from "@/template/(templateNine)/retreats/[slug]/booking/page";
 import TempFourRoomBookingPage from "@/template/(templatefour)/suites/[slug]/booking/page";
+import TempEightBookingPage from "@/template/(templateeight)/hotelrooms/[slug]/booking/page";
 
 export default async function RoomBookingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();
   const { slug } = await params;
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return <TempEightBookingPage slug={slug} />;
+  }
+
+
 
   if (
     currentOrganization.uniqueIdentifier === "template-1" ||

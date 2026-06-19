@@ -3,6 +3,7 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TempFourBookingConfirmedPage from "@/template/(templatefour)/reservations/BookingConformation";
 import TempNineBookingConfirmedPage from "@/template/(templateNine)/your-stay/components/BookingConformation";
 import TempOneBookingConfirmedPage from "@/template/(templateone)/tempone-booking/component/BookingConformation";
+import TempEightBookingConfirmedPage from "@/template/(templateeight)/booking/BookingConformation";
 import { Suspense } from "react";
 
 export default async function BookingConfirmedRoutePage() {
@@ -16,7 +17,7 @@ export default async function BookingConfirmedRoutePage() {
     );
   }
 
-    if (currentOrganization.uniqueIdentifier === "template-9") {
+  if (currentOrganization.uniqueIdentifier === "template-9") {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <TempNineBookingConfirmedPage />
@@ -24,10 +25,18 @@ export default async function BookingConfirmedRoutePage() {
     );
   }
 
-    if (currentOrganization.uniqueIdentifier === "template-4") {
+  if (currentOrganization.uniqueIdentifier === "template-4") {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <TempFourBookingConfirmedPage />
+      </Suspense>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-8") {
+    return (
+      <Suspense fallback={<div>Loading...</div>}>
+        <TempEightBookingConfirmedPage />
       </Suspense>
     );
   }
