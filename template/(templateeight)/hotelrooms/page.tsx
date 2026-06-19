@@ -60,17 +60,18 @@ export default function HotelRoomsPage() {
       <main className="bg-white min-h-screen">
         <div className="container py-10 lg:py-14">
 
-          {/* Category Filter Tabs */}
-          <div className="flex items-center gap-6 flex-wrap mb-10">
+          <div
+            className="flex items-center gap-6 mb-10 overflow-x-auto pb-1"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`text-sm font-semibold tracking-widest uppercase pb-1 transition-all duration-200 cursor-pointer ${
-                  activeCategory === cat
+                className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${activeCategory === cat
                     ? "border-primary text-primary"
                     : "border-transparent text-zinc-400 hover:text-primary"
-                }`}
+                  }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 {cat}
@@ -78,7 +79,6 @@ export default function HotelRoomsPage() {
             ))}
           </div>
 
-          {/* Loading skeleton */}
           {isPageLoading && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -92,14 +92,12 @@ export default function HotelRoomsPage() {
             </div>
           )}
 
-          {/* Empty state */}
           {!isPageLoading && filteredRooms.length === 0 && (
             <div className="py-24 text-center text-zinc-400 text-sm tracking-widest uppercase">
               No rooms found in this category
             </div>
           )}
 
-          {/* Rooms grid */}
           {!isPageLoading && filteredRooms.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {filteredRooms.map((room: any) => (
@@ -117,7 +115,6 @@ export default function HotelRoomsPage() {
                     </div>
                   </Link>
 
-                  {/* Room name */}
                   <h3
                     className="text-base sm:text-lg font-bold tracking-wide uppercase text-[#0d0d0d] mb-1"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
@@ -125,7 +122,6 @@ export default function HotelRoomsPage() {
                     {room.name}
                   </h3>
 
-                  {/* Facilities */}
                   {room.facilities.length > 0 && (
                     <p
                       className="text-xs text-zinc-500 mb-2 leading-relaxed"
@@ -137,7 +133,6 @@ export default function HotelRoomsPage() {
                     </p>
                   )}
 
-                  {/* Price */}
                   <p
                     className="text-sm font-bold text-primary tracking-widest uppercase"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
