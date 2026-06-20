@@ -65,10 +65,10 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([])
     const [selectedMenuItems, setSelectedMenuItems] = useState<string[]>([])
     const [isLoadingOptions, setIsLoadingOptions] = useState(false)
-    
+
     const [imageFile, setImageFile] = useState<File | null>(null)
     const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
-    
+
     // Manage multiple other images cleanly with generated object URLs
     const [otherImages, setOtherImages] = useState<PreviewFile[]>([])
 
@@ -174,11 +174,11 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setFloor("")
         setSelectedFacilities([])
         setSelectedMenuItems([])
-        
+
         // Safely revoke all multiple image URLs on clear
         otherImages.forEach(img => URL.revokeObjectURL(img.url))
         setOtherImages([])
-        
+
         setImageFile(null)
         setImagePreviewUrl(null)
 
@@ -257,9 +257,18 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             if (onSuccess) {
                 onSuccess()
             }
-        } catch (error) {
-            console.error("Failed to create room:", error)
-            toast.error("Failed to create room")
+        } catch (error: any) {
+            console.error("Failed to create room:", error);
+
+            const data = error?.response?.data;
+
+            const message =
+                data?.room_number?.[0] ||
+                data?.non_field_errors?.[0] ||
+                data?.detail ||
+                "Failed to create room";
+
+            toast.error(message);
         } finally {
             setIsSubmitting(false)
         }

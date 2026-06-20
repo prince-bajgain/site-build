@@ -126,6 +126,7 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         return {
             id: String(aggregate.roomType.id),
             roomName: aggregate.roomType.name,
+            room_counts: aggregate.roomType.room_counts || 0,
             price: String(aggregate.roomType.starting_price),
             // facilities: aggregate.facilities.map((item) => item.name),
             roomPhotoUrl: aggregate.imageUrl,
