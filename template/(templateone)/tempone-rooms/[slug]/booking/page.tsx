@@ -1,15 +1,12 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import GuestInfo from "@/template/(templateone)/tempone-booking/component/GuestInfo";
-import { useCreateBooking } from "@/hooks/public/booking";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { getRoomBySlug } from "@/services/public/room.api";
 import PageBanner from "@/components/(public)/PageBanner";
-import Image from "next/image";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import Container from "@/components/ui/container";
 import type { RoomDetail } from "@/schema/public/room";
@@ -39,6 +36,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [specialRequests, setSpecialRequests] = useState("");
+  const [guests, setGuests] = useState("");
 
   const today = new Date().toISOString().split("T")[0];
 
@@ -63,18 +61,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
     }
   }, [slug]);
 
-  const mainImage = room
-    ? (() => {
-      const path = room.main_image;
-      if (!path) return "/placeholder.jpg";
-      if (path.startsWith("http://") || path.startsWith("https://"))
-        return path;
-      if (path.startsWith("/media/")) return `${BACKEND_URL}${path}`;
-      return `${BACKEND_URL}/media/${path}`;
-    })()
-    : "/placeholder.jpg";
 
-  const guests = room ? String(room.capacity) : "";
 
   const handleContinue = () => {
     if (currentStep === 0) {
@@ -184,16 +171,6 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                     Room Details
                   </h2>
 
-                  {/* Pre-selected Room (read only) */}
-                  {/* <div className="mb-6">
-                    <label className="text-[10px] uppercase text-primary font-bold">
-                      Selected Room
-                    </label>
-                    <div className="w-full bg-primary/5 border-b border-primary py-3 px-3 text-sm text-primary font-medium">
-                      {room.name} — Room {room.room_number}
-                    </div>
-                  </div> */}
-
                   <div className="grid grid-cols-2 gap-6 mb-6">
                     {/* Check-in */}
                     <div>
@@ -239,29 +216,32 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                   </div>
 
                   <div className="grid grid-cols-2 gap-6 mb-8">
-                    {/* Guests (from backend) */}
-                    <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
-                        No of Guests
-                      </label>
-                      <div className="w-full  border-b border-primary py-2 text-sm text-primary font-medium">
-                        {room.capacity} {room.capacity === 1 ? "Guest" : "Guests"}
-                      </div>
-                    </div>
-
                     {/* Room Type (read only info) */}
                     <div>
                       <label className="text-[10px] uppercase text-primary font-bold">
-                        Room
+                        Room Type
                       </label>
-                      {/* <div className="w-full border-b border-primary py-2 text-sm text-primary/70">
-                        {room.room_type?.name ?? "—"}
-                      </div> */}
-
                       <div className="w-full  border-b border-primary py-2 text-sm text-primary font-medium">
                         {room.name} — Room {room.room_number}
                       </div>
                     </div>
+
+                    <div>
+                      <label className="text-[10px] uppercase text-primary font-bold">
+                        No of Guests
+                      </label>
+                      <input
+                        type="number"
+                        value={guests}
+                        onChange={(e) => setGuests(e.target.value)}
+                        min={1}
+                        max={10}
+                        required
+                        placeholder="Enter number of guests"
+                        className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                      />
+                    </div>
+
                   </div>
 
                   <div className="flex justify-end">

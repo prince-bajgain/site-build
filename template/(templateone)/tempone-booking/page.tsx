@@ -5,7 +5,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Calendar } from "@/components/ui/calendar";
@@ -14,14 +13,15 @@ import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 
 const steps = ["Room Details", "Guest Info"];
 
 export default function BookingPage() {
     const { data: bannerData } = useBanners();
-
-    const { roomData: rooms = [] } = useCommonRoomPageData();
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || [];
 
     const [currentStep, setCurrentStep] = useState(0);
 
@@ -47,7 +47,7 @@ export default function BookingPage() {
         if (currentStep === 0) {
             if (!checkIn) return toast.error("Check-in date is required");
             if (!checkOut) return toast.error("Check-out date is required");
-            if (!room) return toast.error("Please select a room");
+            if (!room) return toast.error("Please select a room type");
             if (!guests) return toast.error("Please select number of guests");
         }
 
@@ -74,8 +74,8 @@ export default function BookingPage() {
             full_name: `${firstName} ${lastName}`,
             email: email,
             phone: phoneNumber,
-            check_in: checkIn,
-            check_out: checkOut,
+            check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+            check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
             guests: Number(guests),
         };
 
@@ -207,12 +207,13 @@ export default function BookingPage() {
 
                             <div className="grid grid-cols-2 gap-6 mb-8">
 
-                                {/* Room */}
+                                {/* Room Type */}
                                 <div>
                                     <label className="text-[10px] uppercase text-primary font-bold">
-                                        Room <span className="text-red-500">*</span>
+                                        Room Type <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
+
                                         <select
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
@@ -220,14 +221,16 @@ export default function BookingPage() {
                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>
-                                                Select Room
+                                                Select Room Type
                                             </option>
 
-                                            {rooms.map((r) => (
-                                                <option key={r.id} value={r.id}>
-                                                    Room {r.name} - {r.room_number}
-                                                </option>
-                                            ))}
+                                            {room_types.length > 0 && (
+                                                room_types.map((type) => (
+                                                    <option key={type.id} value={type.id}>
+                                                        {type.name}
+                                                    </option>
+                                                ))
+                                            )}
                                         </select>
 
                                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
@@ -239,25 +242,17 @@ export default function BookingPage() {
                                     <label className="text-[10px] uppercase text-primary font-bold">
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
-                                    <div className="relative">
-                                        <select
-                                            value={guests}
-                                            onChange={(e) => setGuests(e.target.value)}
-                                            required
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
-                                        >
-                                            <option value="" disabled>
-                                                Select Guests
-                                            </option>
 
-                                            {rooms.map((r) => (
-                                                <option key={r.id} value={r.id}>
-                                                    {r.capacity}
-                                                </option>
-                                            ))}
-                                        </select>
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                                    </div>
+                                    <input
+                                        type="number"
+                                        value={guests}
+                                        onChange={(e) => setGuests(e.target.value)}
+                                        min={1}
+                                        max={10}
+                                        required
+                                        placeholder="Enter number of guests"
+                                        className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                    />
                                 </div>
                             </div>
 

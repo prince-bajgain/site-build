@@ -52,6 +52,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     // Step 1
     const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
     const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+    const [guests, setGuests] = useState("");
 
     // Step 2
     const [firstName, setFirstName] = useState("");
@@ -59,6 +60,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const [phoneNumber, setPhoneNumber] = useState("");
     const [email, setEmail] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
+
 
     // Fetch room by slug
     useEffect(() => {
@@ -81,7 +83,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
         }
     }, [slug]);
 
-    const guests = room ? String(room.capacity) : "";
+
 
     // Errors
     const [step1Errors, setStep1Errors] = useState<Step1Errors>({});
@@ -301,12 +303,23 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
-                                    <div className="w-full tex  border-b border-primary py-1 text-sm text-primary font-medium">
-                                        {room?.capacity} {room?.capacity === 1 ? "Guest" : "Guests"}
+
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            value={guests}
+                                            onChange={(e) => setGuests(e.target.value)}
+                                            min={1}
+                                            max={10}
+                                            required
+                                            placeholder="Enter number of guests"
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                        />
                                     </div>
-                                    <FieldError message={step1Errors.guests} />
                                 </div>
+                                <FieldError message={step1Errors.guests} />
                             </div>
+
 
                             <div className="flex justify-end">
                                 <button

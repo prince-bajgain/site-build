@@ -55,6 +55,7 @@ function Label({ children }: { children: React.ReactNode }) {
 function RoomDetails({
     checkIn, setCheckIn,
     checkOut, setCheckOut,
+    guests, setGuests,
     room,
     errors, clearError,
     onContinue,
@@ -62,6 +63,7 @@ function RoomDetails({
     checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
     checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
     room: RoomDetail | null;
+    guests: string; setGuests: (v: string) => void;
     errors: Step1Errors;
     clearError: (f: keyof Step1Errors) => void;
     onContinue: () => void;
@@ -161,12 +163,18 @@ function RoomDetails({
                 {/* Guests — read-only, pre-filled from room capacity */}
                 <div>
                     <Label>No of Guests</Label>
-                    <input
-                        type="text"
-                        readOnly
-                        value={room ? `${room.capacity} Guest${room.capacity !== 1 ? "s" : ""}` : "—"}
-                        className={inputClass(false)}
-                    />
+                    <div className="relative">
+                        <input
+                            type="number"
+                            value={guests}
+                            onChange={(e) => setGuests(e.target.value)}
+                            min={1}
+                            max={10}
+                            required
+                            placeholder="Enter number of guests"
+                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                        />
+                    </div>
                     <FieldError message={errors.guests} />
                 </div>
             </div>
@@ -194,6 +202,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     // Step 1
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
+    const [guests, setGuests] = useState("");
 
     // Step 2
     const [firstName, setFirstName] = useState("");
@@ -215,6 +224,9 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                 setRoomLoading(true);
                 const res = await getRoomBySlug(slug);
                 setRoom(res.data);
+                if (res.data?.capacity) {
+                    setGuests(String(res.data.capacity));
+                }
             } catch (err) {
                 console.error("Failed to fetch room:", err);
                 toast.error("Failed to load room details");
@@ -225,7 +237,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         fetchRoom();
     }, [slug]);
 
-    const guests = room ? String(room.capacity) : "";
+
 
     const clearStep1Error = (field: keyof Step1Errors) =>
         setStep1Errors((prev) => ({ ...prev, [field]: undefined }));
@@ -286,6 +298,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                     setCurrentStep(0);
                     setCheckIn(undefined);
                     setCheckOut(undefined);
+                    setGuests(room ? String(room.capacity) : "");
                     setFirstName("");
                     setLastName("");
                     setPhoneNumber("");
@@ -359,6 +372,8 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                             setCheckIn={setCheckIn}
                             checkOut={checkOut}
                             setCheckOut={setCheckOut}
+                            guests={guests}
+                            setGuests={setGuests}
                             room={room}
                             errors={step1Errors}
                             clearError={clearStep1Error}

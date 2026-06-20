@@ -86,29 +86,39 @@ export default function GuestInfo({
     };
 
     mutate(payload, {
-      onSuccess: (data) => {
+      onSuccess: (response) => {
+        const booking = response.data;
+
         toast.success("Booking confirmed!");
 
-        const roomData = rooms.find((r: any) => String(r.id) === String(room));
-        const roomName = roomData ? `${roomData.name}` : room;
+        const roomData = rooms.find(
+          (r: any) => String(r.id) === String(room)
+        );
+
+        const roomName = roomData ? roomData.name : room;
 
         const checkInDate = new Date(checkIn);
         const checkOutDate = new Date(checkOut);
+
         const nights = Math.ceil(
-          (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
+          (checkOutDate.getTime() - checkInDate.getTime()) /
+          (1000 * 60 * 60 * 24)
         );
 
         const params = new URLSearchParams({
           guestName: `${firstName} ${lastName}`,
           phone: phoneNumber,
           room: roomName,
-          checkIn: checkIn,
-          checkOut: checkOut,
+          checkIn,
+          checkOut,
           nights: `${nights} night${nights > 1 ? "s" : ""}`,
-          roomPrice: data.data.total_price ?? "",
-          specialRequests: specialRequests,
+          roomPrice: booking.total_price ?? "0",
+          specialRequests: specialRequests || "",
         });
-        router.push(`/booking/BookingConformation?${params.toString()}`);
+
+        router.push(
+          `/booking/BookingConformation?${params.toString()}`
+        );
       },
       onError: () => {
         toast.error("Failed to save guest info");

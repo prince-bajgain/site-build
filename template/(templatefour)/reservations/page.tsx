@@ -175,7 +175,7 @@ function RoomDetails({
                 </option>
               ))}
             </select>
-            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+
           </div>
           <FieldError message={errors.room} />
         </div>
@@ -184,27 +184,16 @@ function RoomDetails({
         <div>
           <Label>No of Guests <span className="text-red-500">*</span></Label>
           <div className="relative">
-            <select
+            <input
+              type="number"
               value={guests}
-              onChange={(e) => {
-                setGuests(e.target.value);
-                clearError("guests");
-              }}
-              disabled={!room}
+              onChange={(e) => setGuests(e.target.value)}
+              min={1}
+              max={10}
               required
-              className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none disabled:opacity-50"
-            >
-              <option value="" disabled>
-                {room ? "Select Guests" : "Select Room First"}
-              </option>
-
-              {Array.from({ length: maxGuests }, (_, i) => i + 1).map((num) => (
-                <option key={num} value={String(num)}>
-                  {num} {num === 1 ? "Guest" : "Guests"}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+              placeholder="Enter number of guests"
+              className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+            />
           </div>
           <FieldError message={errors.guests} />
         </div>

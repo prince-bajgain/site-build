@@ -10,7 +10,7 @@ import { useCreateBooking } from "@/hooks/public/booking";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import GuestInfo from "./components/GuestInfo";
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -44,7 +44,8 @@ function FieldError({ message }: { message?: string }) {
 const YourStay = () => {
   const { data: bannerData } = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
-  const { roomData: rooms = [] } = useCommonRoomPageData();
+  const { commonHomePageData } = useCommonHomePageData();
+  const room_types = commonHomePageData?.room_types || [];
 
   // Step 1
   const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
@@ -65,6 +66,8 @@ const YourStay = () => {
 
   const today = new Date().toISOString().split("T")[0];
   const { mutate } = useCreateBooking();
+
+
 
   const clearStep1Error = (field: keyof Step1Errors) =>
     setStep1Errors((prev) => ({ ...prev, [field]: undefined }));
@@ -111,8 +114,8 @@ const YourStay = () => {
         full_name: `${firstName} ${lastName}`,
         email: email,
         phone: phoneNumber,
-        check_in: checkIn,
-        check_out: checkOut,
+        check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+        check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
         guests: Number(guests),
       },
       {
@@ -263,9 +266,10 @@ const YourStay = () => {
                 {/* Room */}
                 <div>
                   <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                    Room <span className="text-red-500">*</span>
+                    Room Type <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
+
                     <select
                       value={room}
                       onChange={(e) => setRoom(e.target.value)}
@@ -273,14 +277,16 @@ const YourStay = () => {
                       className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                     >
                       <option value="" disabled>
-                        Select Room
+                        Select Room Type
                       </option>
 
-                      {rooms.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          Room {r.name} - {r.room_number}
-                        </option>
-                      ))}
+                      {room_types.length > 0 && (
+                        room_types.map((type) => (
+                          <option key={type.id} value={type.id}>
+                            {type.name}
+                          </option>
+                        ))
+                      )}
                     </select>
 
                     <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
@@ -294,27 +300,21 @@ const YourStay = () => {
                     No of Guests <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <input
+                      type="number"
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
+                      min={1}
+                      max={10}
                       required
-                      className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
-                    >
-                      <option value="" disabled>
-                        Select Guests
-                      </option>
-
-                      {rooms.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.capacity}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                      placeholder="Enter number of guests"
+                      className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                    />
                   </div>
                   <FieldError message={step1Errors.guests} />
                 </div>
               </div>
+
 
               <div className="flex justify-end">
                 <button
