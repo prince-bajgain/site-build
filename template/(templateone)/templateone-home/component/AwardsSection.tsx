@@ -59,7 +59,7 @@ export default function AwardsSection() {
                             className="flex flex-col items-center text-center border border-background/50 bg-background rounded-sm p-8 lg:p-12 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                         >
                             {/* Award Icon */}
-                            <div className="relative flex items-center justify-center w-20 h-20 mb-5 rounded-full bg-primary/10 border border-primary/20 shadow-sm">
+                            <div className="relative flex items-center justify-center shadow-sm">
                                 <Image
                                     src={getImageUrl(award.image)}
                                     alt={award.title}
