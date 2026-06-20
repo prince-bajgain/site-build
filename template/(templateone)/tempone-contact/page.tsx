@@ -18,6 +18,8 @@ const ContactPage = () => {
         message: "",
         phone_number: "",
     });
+    const [phoneError, setPhoneError] = useState<string>("");
+
     // Get contact info
     const { data: contactInfoData, isLoading } = useGetContactInfo();
     const contact = contactInfoData?.data;
@@ -28,7 +30,14 @@ const ContactPage = () => {
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+
+        setFormData({ ...formData, [name]: value });
+
+        if (name === "phone_number") {
+            const error = validatePhone(value);
+            setPhoneError(error);
+        }
     };
 
     const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -61,6 +70,21 @@ const ContactPage = () => {
             text: contact?.email1 || "arveshchaudhary@gmail.com",
         },
     ];
+
+    const validatePhone = (value: string) => {
+        // allow + at start, digits only after that
+        if (!/^\+?\d*$/.test(value)) {
+            return "Invalid phone number format";
+        }
+
+        const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+
+        if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+            return "Phone number must be 8 to 15 digits";
+        }
+
+        return "";
+    };
 
     return (
         <div>
@@ -164,18 +188,24 @@ const ContactPage = () => {
                                                 className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
                                             />
                                         </div>
-                                        <div className="flex-1 flex flex-col gap-1">
-                                            <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
-                                                Phone Number
-                                            </label>
-                                            <input
-                                                type="text"
-                                                name="phone_number"
-                                                value={formData.phone_number}
-                                                onChange={handleChange}
-                                                className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
-                                            />
-                                        </div>
+
+                                    </div>
+                                    <div className="flex-1 flex flex-col gap-1">
+                                        <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-background mb-3">
+                                            Phone Number
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="phone_number"
+                                            value={formData.phone_number}
+                                            onChange={handleChange}
+                                            className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                        />
+                                        {phoneError && (
+                                            <p className="text-red-500 text-xs mt-1">
+                                                {phoneError}
+                                            </p>
+                                        )}
                                     </div>
 
                                     <div className="flex flex-col gap-1">

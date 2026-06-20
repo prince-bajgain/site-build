@@ -18,6 +18,8 @@ export default function ContactSection() {
     phone: "",
   });
 
+  const [phoneError, setPhoneError] = useState<string>("");
+
   const { contact_info } = useAppSelector(
     (state) => state.websiteContent
   );
@@ -32,10 +34,29 @@ export default function ContactSection() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setForm({ ...form, [name]: value });
+
+    if (name === "phone") {
+      const error = validatePhone(value);
+      setPhoneError(error);
+    }
+  };
+
+  const validatePhone = (value: string) => {
+    // allow + at start, digits only after that
+    if (!/^\+?\d*$/.test(value)) {
+      return "Invalid phone number format";
+    }
+
+    const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+
+    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+      return "Phone number must be 8 to 15 digits";
+    }
+
+    return "";
   };
 
   const handleSubmit = async (
@@ -202,6 +223,11 @@ export default function ContactSection() {
                   onChange={handleChange}
                   className="bg-transparent w-70 border-0 border-b border-background/30 rounded-none px-0 pb-3 h-auto text-sm text-background placeholder:text-background/30 focus-visible:ring-0 focus-visible:border-primary"
                 />
+                {phoneError && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {phoneError}
+                  </p>
+                )}
               </div>
 
               {/* Message */}
