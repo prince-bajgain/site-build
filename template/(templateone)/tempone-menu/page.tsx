@@ -86,7 +86,7 @@ const MenuPage = () => {
                                                         category.items.map((item) => (
                                                             <div
                                                                 key={item.id}
-                                                                className="flex items-center justify-between py-3 border-b border-foreground last:border-0"
+                                                                className="flex items-center justify-between py-3 border-b border-foreground"
                                                             >
                                                                 <span className="text-[16px] text-foreground/80">
                                                                     {item.name}
