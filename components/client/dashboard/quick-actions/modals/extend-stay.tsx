@@ -3,8 +3,6 @@
 import { useEffect, useId, useMemo, useState } from "react"
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-
-import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
 import { extendBookingStay } from "@/services/client/dashboard/extend-stay.api"
 // import { getRooms } from "@/services/client/website-builder/rooms/room.api"
@@ -13,6 +11,7 @@ import { QuickActionModalShell } from "../quick-action-modal-shell"
 import {
   ExtendStayForm,
 } from "../sub-modals/extend-stay/extend-stay-form"
+import { toast } from "sonner"
 
 type ExtendStayModalProps = {
   open: boolean
@@ -80,18 +79,12 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
     onSuccess: async (response) => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
 
-      showAppToast({
-        title: "Extend Stay",
-        subtitle: response.message || "Stay extended successfully",
-      })
+      toast.success(response.message || "Stay extended successfully")
 
       handleModalOpenChange(false)
     },
     onError: () => {
-      showAppToast({
-        title: "Extend Stay",
-        subtitle: "Failed to extend stay",
-      })
+      toast.error("Failed to extend stay")
     },
   })
 

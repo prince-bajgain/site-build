@@ -3,8 +3,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import type { ChangeEvent } from "react"
 import { ImagePlus, X } from "lucide-react"
-
-import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -34,6 +32,7 @@ import {
 import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.api"
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import { createRoom } from "@/services/client/website-builder/rooms/room.api"
+import { toast } from "sonner"
 
 type AddRoomModalProps = {
     open: boolean
@@ -117,10 +116,7 @@ export function AddRoomModal({ open, onOpenChange, onSuccess }: AddRoomModalProp
                 setFacilityItems(fetchedFacilityItems)
             } catch (error) {
                 console.error("Failed to load room modal options:", error)
-                showAppToast({
-                    title: "Failed to load room options",
-                    subtitle: "Please try again",
-                })
+                toast.error("Failed to load room options")
             } finally {
                 if (isMounted) {
                     setIsLoadingOptions(false)
@@ -190,11 +186,7 @@ export function AddRoomModal({ open, onOpenChange, onSuccess }: AddRoomModalProp
 
     const handleSubmit = async () => {
         if (!roomName || !roomType || !floor || !price || !capacity || !roomNumber) {
-            showAppToast({
-                title: "Validation Error",
-                subtitle: "Please fill in all required fields",
-                
-            })
+            toast.error("Please fill in all required fields")
             return
         }
 
@@ -211,21 +203,14 @@ export function AddRoomModal({ open, onOpenChange, onSuccess }: AddRoomModalProp
                 room_number: roomNumber
             })
             
-            showAppToast({
-                title: "Room Added",
-                subtitle: "New room was added successfully",
-            })
+            toast.success("New room was added successfully");
             handleModalOpenChange(false)
             if (onSuccess) {
                 onSuccess()
             }
         } catch (error) {
+            toast.error("Failed to create room")
             console.error("Failed to create room:", error)
-            showAppToast({
-                title: "Error",
-                subtitle: "Failed to create room",
-                
-            })
         } finally {
             setIsSubmitting(false)
         }

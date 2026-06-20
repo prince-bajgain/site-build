@@ -3,8 +3,6 @@
 import { useEffect, useId, useMemo, useState } from "react"
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-
-import { showAppToast } from "@/components/common/toaster"
 import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable"
 import { getConfirmedBookings } from "@/services/client/dashboard/check-out.api"
 // import {getRooms} from "@/services/client/website-builder/rooms/room.api"
@@ -17,6 +15,7 @@ import {
 	TimelyCheckOutForm,
 	type CheckOutRoomDetails,
 } from "@/components/client/dashboard/quick-actions/sub-modals/check-out/timely-checkout-form"
+import { toast } from "sonner"
 
 type CheckOutModalProps = {
 	open: boolean
@@ -150,19 +149,12 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 		},
 		onSuccess: async (response) => {
 			await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
-
-			showAppToast({
-				title: "Checked Out",
-				subtitle: response.message || "Guest checked out successfully",
-			})
+            toast.success(response.message || "Guest checked out successfully")
 
 			handleModalOpenChange(false)
 		},
 		onError: (error: any) => {
-			showAppToast({
-				title: "Check Out Error",
-				subtitle: error?.response?.data?.check_out?.[0] || error?.message || "Failed to check out guest",
-			})
+			toast.error(error?.response?.data?.check_out?.[0] || error?.message || "Failed to check out guest")
 		},
 	})
 

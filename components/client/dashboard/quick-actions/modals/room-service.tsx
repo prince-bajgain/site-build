@@ -2,8 +2,6 @@
 
 import { useEffect, useId, useMemo, useState } from "react"
 import { Search, Trash2 } from "lucide-react"
-
-import { showAppToast } from "@/components/common/toaster"
 import {
   Dialog,
   DialogContent,
@@ -33,6 +31,7 @@ import { useQueryClient, useQuery, useMutation } from "@tanstack/react-query"
 import { getRestaurantCategories } from "@/services/client/website-builder/restro-category.api"
 import { getRestaurantMenuItems } from "@/services/client/website-builder/restro-menu.api"
 import { createRoomOrder } from "@/services/client/dashboard/room-service.api"
+import { toast } from "sonner"
 
 type RoomServiceModalProps = {
   open: boolean
@@ -212,31 +211,22 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
       })
     },
     onSuccess: () => {
-      showAppToast({
-        title: "Order Confirmed",
-        subtitle: `Room service order confirmed for Rs ${cartSummary.totalAmount}`,
-      })
+      toast.success(`Room service order confirmed for Rs ${cartSummary.totalAmount}`)
       handleModalOpenChange(false)
     },
     onError: (error) => {
-      showAppToast({
-        title: "Order Failed",
-        subtitle: error instanceof Error ? error.message : "Failed to place room service order",
-      })
+      toast.error(error instanceof Error ? error.message : "Failed to place room service order")
     }
   })
 
   const handleConfirmOrder = () => {
     if (!selectedBookingId) {
-      showAppToast({ title: "Booking Required", subtitle: "Please select a booking first" })
+      toast.error("Please select a booking first")
       return
     }
 
     if (cartSummary.items.length === 0) {
-      showAppToast({
-        title: "Cart Empty",
-        subtitle: "Please add at least one dish to confirm order",
-      })
+      toast.error("Please add at least one dish to confirm order");
       return
     }
 

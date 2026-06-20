@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import { cancelBooking } from "@/services/client/dashboard/cancel-reservation.api"
+import { toast } from "sonner"
 
 export type CancelReservationRoomDetails = {
   value: string
@@ -33,16 +33,10 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
     onSuccess: async (response) => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
       onCancel()
-      showAppToast({
-        title: "Reservation Canceled",
-        subtitle: response.message || `Reservation for ${room.label} canceled successfully`,
-      })
+      toast.success(response.message || `Reservation for ${room.label} canceled successfully`)
     },
     onError: (error: any) => {
-      showAppToast({
-        title: "Cancellation Failed",
-        subtitle: error?.response?.data?.message || error?.message || "Failed to cancel reservation",
-      })
+      toast.error(error?.response?.data?.message || error?.message || "Failed to cancel reservation")
     },
   })
 
