@@ -39,7 +39,15 @@ import { Button } from "@/components/ui/button"
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "Bookings", href: "/bookings", icon: ReceiptText },
-  { title: "Rooms", href: "/rooms", icon: Building2 },
+ {
+    title: "Rooms",
+    icon: Building2,
+    sub: [
+      { title: "Dashboard", href: "/rooms/dashboard" },
+      { title: "Facilities & Floors", href: "/rooms/facilities" },
+      { title: "Room & Suites Types", href: "/rooms/types" },
+    ],
+  },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
   { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
   {
