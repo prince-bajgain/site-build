@@ -53,6 +53,7 @@ export function showAppToast({
 }
 
 export function showCheckInSuccessToast() {
+  toast
 	showAppToast({
 		title: "Checked In",
 		subtitle: "Guest Checked In Successfully",
