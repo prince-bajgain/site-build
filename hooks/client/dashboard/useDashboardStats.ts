@@ -60,7 +60,7 @@ export const useDashboardStats = () => {
       {
         id: "total_revenue",
         label: "Revenue",
-        value: `$${stats.total_revenue}`,
+        value: `${stats.total_revenue}`,
         icon: DollarSign,
         iconClassName: "text-emerald-500",
         iconContainerClassName: "bg-emerald-100",
