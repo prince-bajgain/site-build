@@ -45,7 +45,7 @@ export default function CommonHeaderSection({
               <img
                 src={imagePreviewUrl}
                 alt="Banner preview"
-                className="h-56 w-full object-cover"
+                className="h-125 w-full object-cover"
               />
             </label>
           ) : (

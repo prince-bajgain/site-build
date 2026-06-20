@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import apiClient from "@/services/axios-api-client";
-import dynamic from "next/dynamic";
-
-const MapPicker = dynamic(
-  () => import("./MapPicker"),
-  { ssr: false }
-);
+import { toast } from "sonner";
 
 type ContactForm = {
   phone_number1: string;
@@ -132,14 +127,14 @@ export default function ContactSection({
       };
       console.log('Saving contact info payload:', payload);
       await apiClient.patch('/api/v1/contact/contact-info/update/', payload);
-      setMessage('Saved successfully');
+      toast.success('Contact details updated successfully');
       cachedContactForm = null;
       await fetchData();
       setDirty(false);
       onDirtyChange?.(false);
     } catch (err) {
       console.error('Save contact info error:', (err as any)?.response?.data || err);
-      setMessage('Failed to save contact info');
+      toast.error('Failed to update contact details');
     } finally {
       setSaving(false);
       onSavingChange?.(false);
@@ -288,28 +283,19 @@ export default function ContactSection({
           />
         </div>
       </div>
-       <div>
-          <label className="text-sm font-medium block mb-2">
-            Select Location
-          </label>
+      <div>
+        <label className="text-sm font-medium text-foreground block mb-2">
+          Google Map Iframe
+        </label>
 
-          <MapPicker
-            onLocationSelect={(iframe) => {
-              handleChange("imap", iframe);
-            }}
-          />
-        </div>
-        
-        {form.imap && (
-          <div className="mt-4">
-            <p className="text-sm font-medium mb-2">Map Preview</p>
-            <div
-              dangerouslySetInnerHTML={{
-                __html: form.imap,
-              }}
-            />
-          </div>
-        )}
+        <textarea
+          placeholder='Paste Google Maps iframe code here'
+          value={form.imap}
+          onChange={(e) => handleChange("imap", e.target.value)}
+          rows={6}
+          className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-6"
+        />
+      </div>
     </div>
   )
 }

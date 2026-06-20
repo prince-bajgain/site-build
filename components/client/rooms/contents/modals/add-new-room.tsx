@@ -52,7 +52,7 @@ interface PreviewFile {
 export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomModalProps) {
     const [roomName, setRoomName] = useState("")
     const [roomNumber, setRoomNumber] = useState("")
-    const [roomStatus, setRoomStatus] = useState("")
+    // const [roomStatus, setRoomStatus] = useState("")
     const [roomType, setRoomType] = useState("")
     const [floor, setFloor] = useState("")
     const [capacity, setCapacity] = useState("")
@@ -173,7 +173,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setRoomNumber("")
         setCapacity("")
         setPrice("")
-        setRoomStatus("")
+        // setRoomStatus("")
         setRoomType("")
         setFloor("")
         setSelectedFacilities([])
@@ -356,7 +356,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                 </Select>
                             </div>
 
-                            <div className="space-y-1">
+                            {/* <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Status</label>
                                 <Select value={roomStatus} onValueChange={setRoomStatus}>
                                     <SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
@@ -368,7 +368,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                         <SelectItem value="reserved">Reserved</SelectItem>
                                     </SelectContent>
                                 </Select>
-                            </div>
+                            </div> */}
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Max Occupancy</label>

@@ -10,7 +10,7 @@ type Facility = {
   image: string;
 };
 
-export default function HotelFacilitiesSection() {
+export default function  HotelFacilitiesSection() {
   const { facilities: apiFacilities = [] } =
     useCommonFacilitiesPageData();
 
