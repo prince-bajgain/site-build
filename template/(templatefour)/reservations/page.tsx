@@ -8,12 +8,13 @@ import GuestInfo from "./component/Guest_Info";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
 // import { showAppToast } from "@/components/common/toaster";
+import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 
 const steps = ["Room Details", "Guest Info"];
@@ -64,10 +65,10 @@ function RoomDetails({
   guests, setGuests,
   errors, clearError,
   onContinue,
-  rooms, // ✅ Fix 1: accept rooms as a prop
+  rooms,
 }: {
-  checkIn: string; setCheckIn: (v: string) => void;
-  checkOut: string; setCheckOut: (v: string) => void;
+  checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
+  checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
   room: string; setRoom: (v: string) => void;
   guests: string; setGuests: (v: string) => void;
   errors: Step1Errors;
@@ -77,7 +78,6 @@ function RoomDetails({
 }) {
   const today = new Date().toISOString().split("T")[0];
 
-  // ✅ Fix 2: derive max capacity from the selected room
   const selectedRoom = rooms.find((r) => String(r.id) === room);
   const maxGuests = selectedRoom?.capacity ?? 0;
 
@@ -94,26 +94,62 @@ function RoomDetails({
         {/* Check-In */}
         <div>
           <Label>Check-In Date <span className="text-red-500">*</span></Label>
-          <input
-            type="date"
-            value={checkIn}
-            min={today}
-            onChange={(e) => { setCheckIn(e.target.value); clearError("checkIn"); }}
-            className={inputClass(!!errors.checkIn)}
-          />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkIn && "text-slate-400 font-medium"
+                )}
+              >
+                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+              <Calendar
+                mode="single"
+                selected={checkIn}
+                onSelect={(date) => {
+                  setCheckIn(date);
+                  clearError("checkIn");
+                }}
+                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+              />
+            </PopoverContent>
+          </Popover>
           <FieldError message={errors.checkIn} />
         </div>
 
         {/* Check-Out */}
         <div>
           <Label>Check-Out Date <span className="text-red-500">*</span></Label>
-          <input
-            type="date"
-            value={checkOut}
-            min={checkIn || today}
-            onChange={(e) => { setCheckOut(e.target.value); clearError("checkOut"); }}
-            className={inputClass(!!errors.checkOut)}
-          />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkOut && "text-slate-400 font-medium"
+                )}
+              >
+                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+              <Calendar
+                mode="single"
+                selected={checkOut}
+                onSelect={(date) => {
+                  setCheckOut(date);
+                  clearError("checkOut");
+                }}
+                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+              />
+            </PopoverContent>
+          </Popover>
           <FieldError message={errors.checkOut} />
         </div>
       </div>
@@ -150,17 +186,21 @@ function RoomDetails({
           <div className="relative">
             <select
               value={guests}
-              onChange={(e) => setGuests(e.target.value)}
+              onChange={(e) => {
+                setGuests(e.target.value);
+                clearError("guests");
+              }}
+              disabled={!room}
               required
-              className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+              className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none disabled:opacity-50"
             >
               <option value="" disabled>
-                Select Guests
+                {room ? "Select Guests" : "Select Room First"}
               </option>
 
-              {rooms.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.capacity}
+              {Array.from({ length: maxGuests }, (_, i) => i + 1).map((num) => (
+                <option key={num} value={String(num)}>
+                  {num} {num === 1 ? "Guest" : "Guests"}
                 </option>
               ))}
             </select>
@@ -188,8 +228,8 @@ export default function BookingPage() {
   const { roomData: rooms = [] } = useCommonRoomPageData();
 
   // Step 1
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
+  const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
   const [room, setRoom] = useState("");
   const [guests, setGuests] = useState("");
 
@@ -252,15 +292,15 @@ export default function BookingPage() {
         full_name: `${firstName} ${lastName}`,
         email,
         phone: phoneNumber,
-        check_in: checkIn,
-        check_out: checkOut,
+        check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+        check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
         guests: Number(guests),
       },
       {
         onSuccess: () => {
           toast.success("Booking Confirmed!")
           setCurrentStep(0);
-          setCheckIn(""); setCheckOut(""); setRoom(""); setGuests("");
+          setCheckIn(undefined); setCheckOut(undefined); setRoom(""); setGuests("");
           setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
           setStep1Errors({}); setStep2Errors({});
         },
@@ -351,8 +391,8 @@ export default function BookingPage() {
               onBack={handleBack}
               onContinue={handleContinue}
               room={room}
-              checkIn={checkIn}
-              checkOut={checkOut}
+              checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
+              checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
               guests={guests}
 
             />
