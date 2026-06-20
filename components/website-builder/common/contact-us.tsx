@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import apiClient from "@/services/axios-api-client";
+import { toast } from "sonner";
 
 type ContactForm = {
   phone_number1: string;
@@ -126,14 +127,14 @@ export default function ContactSection({
       };
       console.log('Saving contact info payload:', payload);
       await apiClient.patch('/api/v1/contact/contact-info/update/', payload);
-      setMessage('Saved successfully');
+      toast.success('Contact details updated successfully');
       cachedContactForm = null;
       await fetchData();
       setDirty(false);
       onDirtyChange?.(false);
     } catch (err) {
       console.error('Save contact info error:', (err as any)?.response?.data || err);
-      setMessage('Failed to save contact info');
+      toast.error('Failed to update contact details');
     } finally {
       setSaving(false);
       onSavingChange?.(false);
