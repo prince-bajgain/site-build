@@ -9,19 +9,8 @@ import type { z } from "zod";
 import type { Room, RoomDetailSchema, RoomFacilityItem } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { getImageUrl } from "@/utils/getImageUrl";
 
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -107,7 +96,7 @@ export default function RoomDetailPage({
 
                     <h1 className="text-4xl md:text-5xl font-light text-neutral-900 mb-2"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                        Room {room.room_number}
+                        {room.name}
                     </h1>
 
                     <p className="text-base text-neutral-500 mb-8"
@@ -115,14 +104,14 @@ export default function RoomDetailPage({
                         {room.capacity} Guest · {room.room_type.name}
                     </p>
 
-                    {/* FACILITIES (static UI OR dynamic API optional) */}
+
                     <h2 className="text-2xl font-light text-neutral-800 mb-6"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         Facilities
                     </h2>
 
                     <div className="flex flex-wrap gap-5  mb-8">
-                        {roomFacilities?.map((amenity, index) => (
+                        {room.facilities?.map((facility, index) => (
                             <div
                                 key={index}
                                 className="flex  gap-3 text-neutral-600"
@@ -133,7 +122,7 @@ export default function RoomDetailPage({
                                         fontFamily: "'Cormorant Garamond', serif",
                                     }}
                                 >
-                                    {amenity}
+                                    {facility.name}
                                 </span>
                             </div>
                         ))}

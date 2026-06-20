@@ -6,20 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { Room } from "@/schema/public/room";
 
-export type Amenity = {
-    name: string;
-};
-
-export type Room = {
-    id: number;
-    name: string;
-    slug: string;
-    price: string;
-    category: string;
-    image: string;
-    amenities: Amenity[];
-};
 
 function RoomCard({ room }: { room: Room }) {
     const router = useRouter();
@@ -47,19 +35,19 @@ function RoomCard({ room }: { room: Room }) {
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-neutral-11 text-3xl font-light mb-3"
                 >
-                    {room.id}
+                    {room.name}
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-0">
-                    {room.amenities.map((amenity, index) => (
+                    {room.facilities?.map((facility: any, index) => (
                         <span
                             key={index}
                             className="flex items-center text-sm text-neutral-500"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
-                            {amenity.name}
+                            {facility.name}
 
-                            {index < room.amenities.length - 1 && (
+                            {index < room.facilities.length - 1 && (
                                 <span className="mx-2 text-neutral-300">|</span>
                             )}
                         </span>
@@ -69,7 +57,7 @@ function RoomCard({ room }: { room: Room }) {
                 {/* Price */}
                 <p className="mt-6 text-light-4 text-[18px] tracking-wide font-medium"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    {room.price}
+                    Rs {room.price.toLocaleString()}/Night
                 </p>
             </div>
         </div>
@@ -103,31 +91,27 @@ const Retreats = () => {
         }
     }, [searchParams]);
 
-    const mappedRooms =
-        (rooms as any)?.map((room: any) => {
-            const image =
-                room.images?.[0]?.image ||
-                room.main_image ||
-                "/placeholder.jpg"; // fallback prevents crash
+    const roomList = (rooms as any)?.results ?? rooms ?? [];
 
+    const mappedRooms = roomList.map((room: any) => {
+        const image =
+            room.room_image?.[0]?.image ||
+            room.main_image ||
+            "/placeholder.jpg";
 
-            return {
-                id: room.id,
-                name: room.name || `Room ${room.room_number}`,
-                price: Number(room.price),
-                guests: room.capacity || 0,
-                slug: room.slug || `room-${room.id}`,
-                amenities: room.facilities || [],
-
-                // room_type is OBJECT → use name safely
-                type: room.room_type?.name || "Standard",
-
-                // normalize category safely
-                category: room.room_type?.name?.toUpperCase() || "SINGLE",
-
-                image,
-            };
-        }) || [];
+        return {
+            id: room.id,
+            name: room.name || `Room ${room.room_number}`,
+            price: Number(room.price),
+            capacity: room.capacity || 0,
+            room_number: room.room_number,
+            type: room.room_type?.name || "Standard",
+            slug: room.slug,
+            category: room.room_type?.name?.toUpperCase() || "SINGLE",
+            image,
+            facilities: room.facilities || []
+        };
+    }) || [];
 
     const filteredRooms =
         activeCategory === "ALL"
