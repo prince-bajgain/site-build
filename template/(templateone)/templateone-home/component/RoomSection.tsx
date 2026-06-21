@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
 import type { RoomType } from "@/store/features/website-content-slice";
-import { getImageUrl } from "./HeroSection";
+import { getImageUrl } from "@/utils/getImageUrl";
 import { useRouter } from "next/navigation";
 
 function RoomCard({ room }: { room: RoomType }) {

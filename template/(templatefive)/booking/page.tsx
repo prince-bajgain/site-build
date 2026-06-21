@@ -272,24 +272,17 @@ const BookingPage = () => {
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
 
-                                    <div className="relative">
-                                        <select
+                                   <div className="relative">
+                                        <input
+                                            type="number"
                                             value={guests}
-                                            onChange={(e) =>
-                                                setGuests(e.target.value)
-                                            }
-                                            className={`${inter.className} w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none outline-none`}
-                                        >
-                                            <option value="" disabled>
-                                                Select Guests
-                                            </option>
-
-                                            <option value="1">1 Guest</option>
-                                            <option value="2">2 Guests</option>
-                                            <option value="3">3 Guests</option>
-                                        </select>
-
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
+                                            onChange={(e) => setGuests(e.target.value)}
+                                            min={1}
+                                            max={10}
+                                            required
+                                            placeholder="Enter number of guests"
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                        />
                                     </div>
                                 </div>
                             </div>

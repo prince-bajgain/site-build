@@ -75,9 +75,8 @@ export default function GuestInfo({
       return;
     }
 
-    //  CREATE PARTIAL BOOKING IN API
     const payload = {
-      room: Number(room),
+      room_type: Number(room),
       full_name: `${firstName} ${lastName}`,
       email: email,
       phone: phoneNumber,
@@ -88,6 +87,7 @@ export default function GuestInfo({
 
     mutate(payload, {
       onSuccess: (data) => {
+        console.log("booking response:", data);
         toast.success("Booking confirmed!");
 
         const roomData = rooms.find((r: any) => String(r.id) === String(room));

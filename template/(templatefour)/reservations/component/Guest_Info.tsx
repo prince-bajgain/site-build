@@ -82,7 +82,7 @@ export default function GuestInfo({
 
     //  CREATE PARTIAL BOOKING IN API
     const payload = {
-      room: Number(room),
+      room_type: Number(room),
       full_name: `${firstName} ${lastName}`,
       email: email,
       phone: phoneNumber,

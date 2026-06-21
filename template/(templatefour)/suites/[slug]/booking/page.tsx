@@ -7,11 +7,17 @@ import { getImageUrl } from "@/utils/getImageUrl";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
 // import { showAppToast } from "@/components/common/toaster";
-import { ChevronDown } from "lucide-react";
 import GuestInfo from "@/template/(templateNine)/your-stay/components/GuestInfo";
 import { RoomDetail } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { toast } from "sonner";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -47,17 +53,18 @@ function Label({ children }: { children: React.ReactNode }) {
     );
 }
 
-// ✅ RoomDetails only needs checkIn/checkOut now — room & guests are derived from slug
 function RoomDetails({
     checkIn, setCheckIn,
     checkOut, setCheckOut,
-    room,
+    room_types,
+    guests, setGuests,
     errors, clearError,
     onContinue,
 }: {
-    checkIn: string; setCheckIn: (v: string) => void;
-    checkOut: string; setCheckOut: (v: string) => void;
-    room: RoomDetail | null;
+    checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
+    checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
+    room_types: any
+    guests: string; setGuests: (v: string) => void;
     errors: Step1Errors;
     clearError: (f: keyof Step1Errors) => void;
     onContinue: () => void;
@@ -77,56 +84,107 @@ function RoomDetails({
                 {/* Check-In */}
                 <div>
                     <Label>Check-In Date <span className="text-red-500">*</span></Label>
-                    <input
-                        type="date"
-                        value={checkIn}
-                        min={today}
-                        onChange={(e) => { setCheckIn(e.target.value); clearError("checkIn"); }}
-                        className={inputClass(!!errors.checkIn)}
-                    />
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button
+                                variant="outline"
+                                className={cn(
+                                    "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                    !checkIn && "text-slate-400 font-medium"
+                                )}
+                            >
+                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                            <Calendar
+                                mode="single"
+                                selected={checkIn}
+                                onSelect={(date) => {
+                                    setCheckIn(date);
+                                    clearError("checkIn");
+                                }}
+                                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                            />
+                        </PopoverContent>
+                    </Popover>
                     <FieldError message={errors.checkIn} />
                 </div>
 
                 {/* Check-Out */}
                 <div>
                     <Label>Check-Out Date <span className="text-red-500">*</span></Label>
-                    <input
-                        type="date"
-                        value={checkOut}
-                        min={checkIn || today}
-                        onChange={(e) => { setCheckOut(e.target.value); clearError("checkOut"); }}
-                        className={inputClass(!!errors.checkOut)}
-                    />
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button
+                                variant="outline"
+                                className={cn(
+                                    "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                    !checkOut && "text-slate-400 font-medium"
+                                )}
+                            >
+                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                            <Calendar
+                                mode="single"
+                                selected={checkOut}
+                                onSelect={(date) => {
+                                    setCheckOut(date);
+                                    clearError("checkOut");
+                                }}
+                                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                            />
+                        </PopoverContent>
+                    </Popover>
                     <FieldError message={errors.checkOut} />
                 </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-                {/* Room — read-only, pre-filled from slug */}
+
                 <div>
-                    <Label>Room</Label>
-                    <input
-                        type="text"
-                        readOnly
-                        value={
-                            room
-                                ? `Room ${room.name} - ${room.room_number}`
-                                : "Loading..."
-                        }
-                        className={inputClass(false)}
-                    />
+                    <Label>Room Type</Label>
+                    <div className="relative">
+
+                        <select
+                            required
+                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                        >
+                            <option value="" disabled>
+                                Select Room Type
+                            </option>
+
+                            {room_types.length > 0 && (
+                                room_types.map((type: any) => (
+                                    <option key={type.id} value={type.id}>
+                                        {type.name}
+                                    </option>
+                                ))
+                            )}
+                        </select>
+                    </div>
                     <FieldError message={errors.room} />
                 </div>
 
-                {/* Guests — read-only, pre-filled from room capacity */}
+
                 <div>
                     <Label>No of Guests</Label>
-                    <input
-                        type="text"
-                        readOnly
-                        value={room ? `${room.capacity} Guest${room.capacity !== 1 ? "s" : ""}` : "—"}
-                        className={inputClass(false)}
-                    />
+                    <div className="relative">
+                        <input
+                            type="number"
+                            value={guests}
+                            onChange={(e) => setGuests(e.target.value)}
+                            min={1}
+                            max={10}
+                            required
+                            placeholder="Enter number of guests"
+                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                        />
+                    </div>
                     <FieldError message={errors.guests} />
                 </div>
             </div>
@@ -134,7 +192,7 @@ function RoomDetails({
             <div className="flex justify-end">
                 <button
                     onClick={onContinue}
-                    disabled={!room}
+                    disabled={!room_types}
                     className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     Continue
@@ -146,14 +204,17 @@ function RoomDetails({
 
 export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     const { data: bannerData } = useBanners();
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || []
 
-    const [room, setRoom] = useState<RoomDetail | null>(null);
+    const [room, setRoom] = useState<RoomDetail | null>();
     const [roomLoading, setRoomLoading] = useState(true);
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1
-    const [checkIn, setCheckIn] = useState("");
-    const [checkOut, setCheckOut] = useState("");
+    const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
+    const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
+    const [guests, setGuests] = useState("");
 
     // Step 2
     const [firstName, setFirstName] = useState("");
@@ -175,6 +236,9 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                 setRoomLoading(true);
                 const res = await getRoomBySlug(slug);
                 setRoom(res.data);
+                if (res.data?.capacity) {
+                    setGuests(String(res.data.capacity));
+                }
             } catch (err) {
                 console.error("Failed to fetch room:", err);
                 toast.error("Failed to load room details");
@@ -185,8 +249,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         fetchRoom();
     }, [slug]);
 
-    // ✅ Derived from fetched room — no separate state needed
-    const guests = room ? String(room.capacity) : "";
+
 
     const clearStep1Error = (field: keyof Step1Errors) =>
         setStep1Errors((prev) => ({ ...prev, [field]: undefined }));
@@ -200,7 +263,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         if (!checkOut) errors.checkOut = "Check-out date is required.";
         else if (checkIn && checkOut <= checkIn)
             errors.checkOut = "Check-out must be after check-in.";
-        // ✅ room & guests are auto-filled — only validate they loaded
+        // room & guests are auto-filled — only validate they loaded
         if (!room) errors.room = "Room details are still loading. Please wait.";
         if (!guests) errors.guests = "Guest count unavailable.";
         setStep1Errors(errors);
@@ -228,26 +291,26 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         if (currentStep > 0) setCurrentStep(currentStep - 1);
     };
 
-    // ✅ Fix: room.id used correctly (was passing the whole room object as Number())
     const handleSubmit = () => {
         if (!validateStep2()) return;
         if (!room) return;
         mutate(
             {
-                room: room.id,
+                room: Number(room),
                 full_name: `${firstName} ${lastName}`,
-                email,
+                email: email,
                 phone: phoneNumber,
-                check_in: checkIn,
-                check_out: checkOut,
-                guests: room.capacity,
+                check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+                check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
+                guests: Number(guests),
             },
             {
                 onSuccess: () => {
                     toast.success("Booking Confirmed!");
                     setCurrentStep(0);
-                    setCheckIn("");
-                    setCheckOut("");
+                    setCheckIn(undefined);
+                    setCheckOut(undefined);
+                    setGuests(room ? String(room.capacity) : "");
                     setFirstName("");
                     setLastName("");
                     setPhoneNumber("");
@@ -317,12 +380,16 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                 <div className="max-w-2xl mx-auto bg-background rounded-2xl p-8 lg:p-10 shadow-sm">
                     {currentStep === 0 && (
                         <RoomDetails
-                            checkIn={checkIn} setCheckIn={setCheckIn}
-                            checkOut={checkOut} setCheckOut={setCheckOut}
-                            room={room}
+                            checkIn={checkIn}
+                            setCheckIn={setCheckIn}
+                            checkOut={checkOut}
+                            setCheckOut={setCheckOut}
+                            guests={guests}
+                            setGuests={setGuests}
                             errors={step1Errors}
                             clearError={clearStep1Error}
                             onContinue={handleContinue}
+                            room_types={room_types}
                         />
                     )}
 
@@ -341,8 +408,8 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                             onBack={handleBack}
                             onContinue={handleContinue}
                             room={String(room?.id)}
-                            checkIn={checkIn}
-                            checkOut={checkOut}
+                            checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
+                            checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                             guests={guests}
                         />
                     )}

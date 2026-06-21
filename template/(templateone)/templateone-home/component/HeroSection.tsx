@@ -12,25 +12,10 @@ import {
 } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-
-export const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
-
-
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function RoyalHotelHero() {
   const [checkIn, setCheckIn] = React.useState<Date | undefined>();

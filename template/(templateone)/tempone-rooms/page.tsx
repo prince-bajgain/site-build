@@ -10,19 +10,7 @@ import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
-
-const getImageUrl = (path?: string | null) => {
-    if (!path) return "/placeholder.jpg";
-
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-        return path;
-    }
-    if (path.startsWith("/media/")) {
-        return `${BACKEND_URL}${path}`;
-    }
-
-    return `${BACKEND_URL}/media/${path}`;
-};
+import { getImageUrl } from "@/utils/getImageUrl";
 
 
 const RoomsContent = () => {
@@ -173,11 +161,11 @@ const RoomsContent = () => {
                                         <div>
                                             <h5 className="text-[20px] font-bold"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                                Room {room.room_number}
+                                                {room.name}
                                             </h5>
                                             <p className="text-[17px] font-medium mt-1"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                                {room.capacity} Guest · {room.name}
+                                                {room.capacity} Guest · {room.slug}
                                             </p>
                                         </div>
 

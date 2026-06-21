@@ -8,12 +8,14 @@ import GuestInfo from "./component/Guest_Info";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
 // import { showAppToast } from "@/components/common/toaster";
+import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 
 const steps = ["Room Details", "Guest Info"];
@@ -21,8 +23,9 @@ const steps = ["Room Details", "Guest Info"];
 type Room = {
   id: number;
   name: string;
-  room_number: string;
-  capacity: number;
+  room_number?: string;
+  capacity?: number;
+
 };
 
 type Step1Errors = {
@@ -64,22 +67,21 @@ function RoomDetails({
   guests, setGuests,
   errors, clearError,
   onContinue,
-  rooms, // ✅ Fix 1: accept rooms as a prop
+  rooms_Type
 }: {
-  checkIn: string; setCheckIn: (v: string) => void;
-  checkOut: string; setCheckOut: (v: string) => void;
+  checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
+  checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
   room: string; setRoom: (v: string) => void;
   guests: string; setGuests: (v: string) => void;
   errors: Step1Errors;
   clearError: (f: keyof Step1Errors) => void;
   onContinue: () => void;
-  rooms: Room[];
+  rooms_Type: Room[]
 }) {
   const today = new Date().toISOString().split("T")[0];
 
-  // ✅ Fix 2: derive max capacity from the selected room
-  const selectedRoom = rooms.find((r) => String(r.id) === room);
-  const maxGuests = selectedRoom?.capacity ?? 0;
+  const selectedRoom = rooms_Type.find((r) => String(r.id) === room);
+
 
   return (
     <>
@@ -94,34 +96,71 @@ function RoomDetails({
         {/* Check-In */}
         <div>
           <Label>Check-In Date <span className="text-red-500">*</span></Label>
-          <input
-            type="date"
-            value={checkIn}
-            min={today}
-            onChange={(e) => { setCheckIn(e.target.value); clearError("checkIn"); }}
-            className={inputClass(!!errors.checkIn)}
-          />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkIn && "text-slate-400 font-medium"
+                )}
+              >
+                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+              <Calendar
+                mode="single"
+                selected={checkIn}
+                onSelect={(date) => {
+                  setCheckIn(date);
+                  clearError("checkIn");
+                }}
+                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+              />
+            </PopoverContent>
+          </Popover>
           <FieldError message={errors.checkIn} />
         </div>
 
         {/* Check-Out */}
         <div>
           <Label>Check-Out Date <span className="text-red-500">*</span></Label>
-          <input
-            type="date"
-            value={checkOut}
-            min={checkIn || today}
-            onChange={(e) => { setCheckOut(e.target.value); clearError("checkOut"); }}
-            className={inputClass(!!errors.checkOut)}
-          />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkOut && "text-slate-400 font-medium"
+                )}
+              >
+                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+              <Calendar
+                mode="single"
+                selected={checkOut}
+                onSelect={(date) => {
+                  setCheckOut(date);
+                  clearError("checkOut");
+                }}
+                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+              />
+            </PopoverContent>
+          </Popover>
           <FieldError message={errors.checkOut} />
         </div>
       </div>
 
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
         {/* Room */}
         <div>
-          <Label>Room <span className="text-red-500">*</span></Label>
+          <Label>Room Type<span className="text-red-500">*</span></Label>
           <div className="relative">
             <select
               value={room}
@@ -133,13 +172,13 @@ function RoomDetails({
               className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
             >
               <option value="" disabled>Select Room</option>
-              {rooms.map((r) => (
+              {rooms_Type.map((r) => (
                 <option key={r.id} value={r.id}>
-                  Room {r.name} - {r.room_number}
+                  Room {r.name}
                 </option>
               ))}
             </select>
-            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+
           </div>
           <FieldError message={errors.room} />
         </div>
@@ -148,23 +187,16 @@ function RoomDetails({
         <div>
           <Label>No of Guests <span className="text-red-500">*</span></Label>
           <div className="relative">
-            <select
+            <input
+              type="number"
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
+              min={1}
+              max={10}
               required
-              className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
-            >
-              <option value="" disabled>
-                Select Guests
-              </option>
-
-              {rooms.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.capacity}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+              placeholder="Enter number of guests"
+              className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+            />
           </div>
           <FieldError message={errors.guests} />
         </div>
@@ -185,11 +217,12 @@ function RoomDetails({
 export default function BookingPage() {
   const { data: bannerData } = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
-  const { roomData: rooms = [] } = useCommonRoomPageData();
+  const { commonHomePageData } = useCommonHomePageData();
+  const room_types = commonHomePageData?.room_types || [];
 
   // Step 1
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
+  const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
   const [room, setRoom] = useState("");
   const [guests, setGuests] = useState("");
 
@@ -245,22 +278,22 @@ export default function BookingPage() {
   };
 
   const handleSubmit = () => {
-    if (!validateStep2()) return;
     mutate(
       {
         room: Number(room),
         full_name: `${firstName} ${lastName}`,
-        email,
+        email: email,
         phone: phoneNumber,
-        check_in: checkIn,
-        check_out: checkOut,
+        check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+        check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
         guests: Number(guests),
       },
       {
         onSuccess: () => {
-          toast.success("Booking Confirmed!")
+          toast.success("Booking Confirmed!");
           setCurrentStep(0);
-          setCheckIn(""); setCheckOut(""); setRoom(""); setGuests("");
+          setCheckIn(new Date()); setCheckOut(new Date());
+          setRoom(""); setGuests("");
           setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
           setStep1Errors({}); setStep2Errors({});
         },
@@ -332,7 +365,7 @@ export default function BookingPage() {
               errors={step1Errors}
               clearError={clearStep1Error}
               onContinue={handleContinue}
-              rooms={rooms}
+              rooms_Type={room_types}
             />
           )}
 
@@ -351,8 +384,8 @@ export default function BookingPage() {
               onBack={handleBack}
               onContinue={handleContinue}
               room={room}
-              checkIn={checkIn}
-              checkOut={checkOut}
+              checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
+              checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
               guests={guests}
 
             />

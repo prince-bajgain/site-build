@@ -15,6 +15,7 @@ const ContactContent = () => {
     message: "",
     phone_number: "",
   });
+   const [phoneError, setPhoneError] = useState<string>("");
 
   // Get contact info
   const { data: contactInfoData } = useGetContactInfo();
@@ -26,10 +27,29 @@ const ContactContent = () => {
    const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData({ ...formData, [name]: value });
+
+    if (name === "phone") {
+      const error = validatePhone(value);
+      setPhoneError(error);
+    }
+  };
+
+  const validatePhone = (value: string) => {
+    // allow + at start, digits only after that
+    if (!/^\+?\d*$/.test(value)) {
+      return "Invalid phone number format";
+    }
+
+    const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+
+    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+      return "Phone number must be 8 to 15 digits";
+    }
+
+    return "";
   };
 
   const handleSubmit = async (
@@ -204,6 +224,11 @@ const ContactContent = () => {
                       onChange={handleChange}
                       className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
                     />
+                       {phoneError && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {phoneError}
+                      </p>
+                    )}
                   </div>
                 </div>
 

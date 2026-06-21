@@ -1,13 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
-
 import { useCreateBooking } from "@/hooks/public/booking";
-
-// import PaymentInfo from "./components/PaymentInfo";
-// import { showAppToast } from "@/components/common/toaster";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
@@ -15,6 +10,13 @@ import GuestInfo from "@/template/(templateNine)/your-stay/components/GuestInfo"
 import { toast } from "sonner";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { RoomDetail } from "@/schema/public/room";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 
 const steps = ["Room Details", "Guest Info"];
@@ -44,14 +46,17 @@ interface RetreatBookingPageProps {
 
 const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const { data: bannerData } = useBanners();
-    // Room data fetched by slug
-    const [room, setRoom] = useState<RoomDetail | null>(null);
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || [];
+    const [room, setRoom] = useState<RoomDetail | null>();
     const [roomLoading, setRoomLoading] = useState(true);
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1
-    const [checkIn, setCheckIn] = useState("");
-    const [checkOut, setCheckOut] = useState("");
+    const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
+    const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+    const [roomType, setRoomType] = useState("");
+    const [guests, setGuests] = useState("");
 
     // Step 2
     const [firstName, setFirstName] = useState("");
@@ -60,6 +65,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const [email, setEmail] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
 
+
     // Fetch room by slug
     useEffect(() => {
         const fetchRoom = async () => {
@@ -67,7 +73,6 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                 setRoomLoading(true);
                 const res = await getRoomBySlug(slug);
                 setRoom(res.data);
-                // guests value comes directly from backend
             } catch (err) {
                 console.error("Failed to fetch room:", err);
                 toast.error("Failed to load room details");
@@ -81,7 +86,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
         }
     }, [slug]);
 
-    const guests = room ? String(room.capacity) : "";
+
 
     // Errors
     const [step1Errors, setStep1Errors] = useState<Step1Errors>({});
@@ -135,15 +140,16 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                 full_name: `${firstName} ${lastName}`,
                 email: email,
                 phone: phoneNumber,
-                check_in: checkIn,
-                check_out: checkOut,
+                check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+                check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
                 guests: Number(guests),
             },
             {
                 onSuccess: () => {
                     toast.success("Booking Confirmed!");
                     setCurrentStep(0);
-                    setCheckIn(""); setCheckOut("");
+                    setCheckIn(new Date()); setCheckOut(new Date());
+                    setRoom(null); setGuests("");
                     setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
                     setStep1Errors({}); setStep2Errors({});
                 },
@@ -153,7 +159,6 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
             }
         );
     };
-
     const inputBorder = (hasError: boolean) =>
         `w-full bg-transparent border-b py-2 text-sm outline-none ${hasError ? "border-red-400" : "border-neutral-9"}`;
 
@@ -224,16 +229,29 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
                                         Check-in Date <span className="text-red-500">*</span>
                                     </label>
-                                    <input
-                                        type={checkIn ? "date" : "text"}
-                                        placeholder="Select check-in date"
-                                        value={checkIn}
-                                        min={today}
-                                        onFocus={(e) => (e.target.type = "date")}
-                                        onBlur={(e) => !checkIn && (e.target.type = "text")}
-                                        onChange={(e) => { setCheckIn(e.target.value); clearStep1Error("checkIn"); }}
-                                        className={inputBorder(!!step1Errors.checkIn)}
-                                    />
+                                    <Popover>
+                                        <PopoverTrigger asChild>
+                                            <Button
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkIn && "text-slate-400 font-medium"
+                                                )}
+                                            >
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                            <Calendar
+                                                mode="single"
+                                                selected={checkIn}
+                                                onSelect={setCheckIn}
+                                                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
+                                            />
+                                        </PopoverContent>
+                                    </Popover>
                                     <FieldError message={step1Errors.checkIn} />
                                 </div>
 
@@ -242,16 +260,28 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
                                         Check-out Date <span className="text-red-500">*</span>
                                     </label>
-                                    <input
-                                        type={checkOut ? "date" : "text"}
-                                        placeholder="Select check-out date"
-                                        value={checkOut}
-                                        min={checkIn || today}
-                                        onFocus={(e) => (e.target.type = "date")}
-                                        onBlur={(e) => !checkOut && (e.target.type = "text")}
-                                        onChange={(e) => { setCheckOut(e.target.value); clearStep1Error("checkOut"); }}
-                                        className={inputBorder(!!step1Errors.checkOut)}
-                                    />
+                                    <Popover>
+                                        <PopoverTrigger asChild>
+                                            <Button
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkOut && "text-slate-400 font-medium"
+                                                )}
+                                            >
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                            <Calendar
+                                                mode="single"
+                                                selected={checkOut}
+                                                onSelect={setCheckOut}
+                                                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                                            />
+                                        </PopoverContent>
+                                    </Popover>
                                     <FieldError message={step1Errors.checkOut} />
                                 </div>
                             </div>
@@ -261,12 +291,28 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Room */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        Room <span className="text-red-500">*</span>
+                                        Room Type <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
-                                        <div className="w-full  border-b border-primary py-2 text-sm text-primary font-medium">
-                                            {room?.name} — Room {room?.room_number}
-                                        </div>
+
+                                        <select
+                                            required
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                                        >
+                                            <option value="" disabled>
+                                                Select Room Type
+                                            </option>
+
+                                            {room_types.length > 0 && (
+                                                room_types.map((type: any) => (
+                                                    <option key={type.id} value={type.id}>
+                                                        {type.name}
+                                                    </option>
+                                                ))
+                                            )}
+                                        </select>
+
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
                                     <FieldError message={step1Errors.room} />
                                 </div>
@@ -276,12 +322,23 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
-                                    <div className="w-full tex  border-b border-primary py-1 text-sm text-primary font-medium">
-                                        {room?.capacity} {room?.capacity === 1 ? "Guest" : "Guests"}
+
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            value={guests}
+                                            onChange={(e) => setGuests(e.target.value)}
+                                            min={1}
+                                            max={10}
+                                            required
+                                            placeholder="Enter number of guests"
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                        />
                                     </div>
-                                    <FieldError message={step1Errors.guests} />
                                 </div>
+                                <FieldError message={step1Errors.guests} />
                             </div>
+
 
                             <div className="flex justify-end">
                                 <button
@@ -310,20 +367,11 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                             onBack={handleBack}
                             onContinue={handleContinue}
                             room={String(room?.id)}
-                            checkIn={checkIn}
-                            checkOut={checkOut}
+                            checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
+                            checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                             guests={guests}
                         />
                     )}
-
-                    {/* STEP 3 */}
-                    {/* {currentStep === 2 && (
-            <PaymentInfo
-              data={{}}
-              onBack={handleBack}
-              onSubmit={handleSubmit}
-            />
-          )} */}
                 </div>
             </div>
         </div>

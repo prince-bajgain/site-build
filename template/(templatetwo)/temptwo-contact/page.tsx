@@ -20,6 +20,7 @@ const Contact = () => {
     message: "",
     phone_number: "",
   });
+  const [phoneError, setPhoneError] = useState<string>("");
 
   // Get contact info
   const { data: contactInfoData } = useGetContactInfo();
@@ -31,10 +32,29 @@ const Contact = () => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData({ ...formData, [name]: value });
+
+    if (name === "phone") {
+      const error = validatePhone(value);
+      setPhoneError(error);
+    }
+  };
+
+  const validatePhone = (value: string) => {
+    // allow + at start, digits only after that
+    if (!/^\+?\d*$/.test(value)) {
+      return "Invalid phone number format";
+    }
+
+    const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+
+    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+      return "Phone number must be 8 to 15 digits";
+    }
+
+    return "";
   };
 
   const handleSubmit = async (
@@ -207,7 +227,7 @@ const Contact = () => {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1">
-                     <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                       Email Address
                     </label>
 
@@ -221,7 +241,7 @@ const Contact = () => {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1">
-                     <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                       Phone Number
                     </label>
 
@@ -232,13 +252,18 @@ const Contact = () => {
                       onChange={handleChange}
                       className="bg-transparent border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300"
                     />
+                    {phoneError && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {phoneError}
+                      </p>
+                    )}
                   </div>
 
                 </div>
 
                 {/* Message */}
                 <div className="flex flex-col gap-1">
-                   <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                     Your Message
                   </label>
 

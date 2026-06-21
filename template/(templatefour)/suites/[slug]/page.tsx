@@ -157,10 +157,10 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
             <div className="flex-1">
               {/* Title */}
               <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
-                Room {room.room_number}
+                Room {room.name}
               </h1>
               <p className="text-neutral-11  text-[16px] mb-8">
-                {room.capacity} Guest · {room.name}
+                {room.capacity} Guest · {room.room_type?.name}
               </p>
 
               {/* Facilities */}
