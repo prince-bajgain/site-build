@@ -87,6 +87,7 @@ export default function GuestInfo({
 
     mutate(payload, {
       onSuccess: (data) => {
+        console.log("booking response:", data);
         toast.success("Booking confirmed!");
 
         const roomData = rooms.find((r: any) => String(r.id) === String(room));

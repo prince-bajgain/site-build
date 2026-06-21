@@ -10,20 +10,8 @@ import z from "zod";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getRoomBySlug } from "@/services/public/room.api";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { getImageUrl } from "@/utils/getImageUrl";
 
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
