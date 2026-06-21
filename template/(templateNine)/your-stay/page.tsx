@@ -281,7 +281,7 @@ const YourStay = () => {
                       </option>
 
                       {room_types.length > 0 && (
-                        room_types.map((type) => (
+                        room_types.map((type:any) => (
                           <option key={type.id} value={type.id}>
                             {type.name}
                           </option>

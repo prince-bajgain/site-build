@@ -16,6 +16,8 @@ import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
+
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -44,14 +46,16 @@ interface RetreatBookingPageProps {
 
 const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const { data: bannerData } = useBanners();
-    // Room data fetched by slug
-    const [room, setRoom] = useState<RoomDetail | null>(null);
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || [];
+    const [room, setRoom] = useState<RoomDetail | null>();
     const [roomLoading, setRoomLoading] = useState(true);
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1
     const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
     const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+    const [roomType, setRoomType] = useState("");
     const [guests, setGuests] = useState("");
 
     // Step 2
@@ -69,7 +73,6 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                 setRoomLoading(true);
                 const res = await getRoomBySlug(slug);
                 setRoom(res.data);
-                // guests value comes directly from backend
             } catch (err) {
                 console.error("Failed to fetch room:", err);
                 toast.error("Failed to load room details");
@@ -137,8 +140,8 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                 full_name: `${firstName} ${lastName}`,
                 email: email,
                 phone: phoneNumber,
-                check_in: checkIn,
-                check_out: checkOut,
+                check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+                check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
                 guests: Number(guests),
             },
             {
@@ -146,6 +149,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                     toast.success("Booking Confirmed!");
                     setCurrentStep(0);
                     setCheckIn(new Date()); setCheckOut(new Date());
+                    setRoom(null); setGuests("");
                     setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
                     setStep1Errors({}); setStep2Errors({});
                 },
@@ -155,7 +159,6 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
             }
         );
     };
-
     const inputBorder = (hasError: boolean) =>
         `w-full bg-transparent border-b py-2 text-sm outline-none ${hasError ? "border-red-400" : "border-neutral-9"}`;
 
@@ -288,12 +291,28 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Room */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        Room <span className="text-red-500">*</span>
+                                        Room Type <span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative">
-                                        <div className="w-full  border-b border-primary py-2 text-sm text-primary font-medium">
-                                            {room?.name} — Room {room?.room_number}
-                                        </div>
+
+                                        <select
+                                            required
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                                        >
+                                            <option value="" disabled>
+                                                Select Room Type
+                                            </option>
+
+                                            {room_types.length > 0 && (
+                                                room_types.map((type: any) => (
+                                                    <option key={type.id} value={type.id}>
+                                                        {type.name}
+                                                    </option>
+                                                ))
+                                            )}
+                                        </select>
+
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
                                     <FieldError message={step1Errors.room} />
                                 </div>

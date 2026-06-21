@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const CreateBookingSchema = z.object({
-  room: z.number(),
+  room_type: z.number(),
   full_name: z.string(),
   email: z.string().email(),
   phone: z.string(),
@@ -34,7 +34,7 @@ export const BookingSchema = z.object({
 
   special_request: z.string().nullable(),
 
-  room: z.number(),
+  room_type: z.number()
 });
 
 export const BookingResponseSchema = z.object({
