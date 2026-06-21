@@ -52,7 +52,7 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
       toast.success("Guest Checked In Successfully")
     },
     onError: (error: any) => {
-      const msg = error?.response?.data?.check_out?.[0] || error?.message || "Failed to check in guest"
+      const msg = error?.response?.data?.message || error?.message || "Failed to check in guest"
       toast.error(msg)
     },
   })
