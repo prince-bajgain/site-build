@@ -2,6 +2,7 @@
 
 import PageBanner from "@/components/(public)/PageBanner";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
 import { useCreateBooking } from "@/hooks/public/booking";
@@ -22,13 +23,21 @@ export default function BookingPage() {
     const { data: bannerData } = useBanners();
     const { commonHomePageData } = useCommonHomePageData();
     const room_types = commonHomePageData?.room_types || [];
+    
 
+    const searchParams = useSearchParams();
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1 data
-    const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
-    const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
-    const [room, setRoom] = useState("");
+    const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkIn");
+        return param ? new Date(param) : new Date();
+    });
+    const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkOut");
+        return param ? new Date(param) : new Date();
+    });
+    const [room, setRoom] = useState(() => searchParams.get("room") || "");
     const [guests, setGuests] = useState("");
 
     // Guest Information
