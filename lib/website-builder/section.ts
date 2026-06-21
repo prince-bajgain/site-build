@@ -49,7 +49,7 @@ export const CONTACT_SECTIONS: Section[] = [
 export const ROOMS_SECTIONS: Section[] = [
   { id: '1', name: 'Header', type: 'header' },
   { id: '2', name: 'Rooms', type: 'room-types' },
-  { id: '5', name: 'Contact Us', type: 'contact' },
+  { id: '3', name: 'Contact Us', type: 'contact' },
 ];
 
 

@@ -2,6 +2,7 @@ export type RoomTypeApiItem = {
   id: number;
   created_at: string;
   updated_at: string;
+  room_counts: number;
   name: string;
   slug: string;
   starting_price: number;

@@ -1,7 +1,7 @@
 "use client"
 
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react"
-import { GripVertical, Loader2, Plus, Upload, X } from "lucide-react"
+import { Loader2, Upload, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,6 +19,7 @@ type ModalMode = "add" | "view" | "edit"
 export type RoomTypeFormValues = {
     roomName: string
     price: string
+    room_counts: number
     // facilities: string[]
     roomPhoto: File | null
 }
@@ -27,6 +28,7 @@ export type RoomTypeModalValue = {
     id: string
     roomName: string
     price: string
+    room_counts: number
     // facilities: string[]
     roomPhotoUrl?: string | null
 }
@@ -58,6 +60,7 @@ export default function RoomTypeModal({
 }: RoomTypeModalProps) {
     const [roomName, setRoomName] = useState("")
     const [price, setPrice] = useState("")
+    const [roomCounts, setRoomCounts] = useState(0);
     const [facilities, setFacilities] = useState<string[]>([""])
     const [roomPhoto, setRoomPhoto] = useState<File | null>(null)
     const [roomPhotoPreview, setRoomPhotoPreview] = useState<string | undefined>(undefined)
@@ -79,12 +82,14 @@ export default function RoomTypeModal({
             setRoomName("")
             setPrice("")
             setFacilities([""])
+            setRoomCounts(0)
             setRoomPhoto(null)
             setRoomPhotoPreview(undefined)
             return
         }
 
         setRoomName(room?.roomName || "")
+        setRoomCounts(room?.room_counts || 0)
         setPrice(room?.price || "")
         // setFacilities(room?.facilities.length ? room.facilities : [""])
         setRoomPhoto(null)
@@ -130,16 +135,18 @@ export default function RoomTypeModal({
 
     const handleSubmit = async () => {
         const nextRoomName = roomName.trim()
+        const nextRoomCounts = roomCounts
         const nextPrice = price.trim()
         // const nextFacilities = normalizeFacilities(facilities)
 
-        if (!nextRoomName || !nextPrice ) {
+        if (!nextRoomName || !nextPrice || !nextRoomCounts) {
             return
         }
 
         const values: RoomTypeFormValues = {
             roomName: nextRoomName,
             price: nextPrice,
+            room_counts: Number(roomCounts),
             // facilities: nextFacilities,
             roomPhoto,
         }
@@ -172,7 +179,7 @@ export default function RoomTypeModal({
                 </DialogHeader>
 
                 <div className="space-y-5 px-6 py-5">
-                  
+
 
                     <div className="space-y-2">
                         <Label htmlFor="room-type-name" className="block text-sm font-medium text-foreground">
@@ -205,6 +212,26 @@ export default function RoomTypeModal({
                                 className="h-11 pl-12 text-base"
                             />
                         </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label
+                            htmlFor="room-counts"
+                            className="block text-sm font-medium text-foreground"
+                        >
+                            Room Counts
+                        </Label>
+
+                        <Input
+                            id="room-counts"
+                            type="number"
+                            min="0"
+                            value={roomCounts}
+                            onChange={(e) => !isReadOnly && setRoomCounts(Number(e.target.value))}
+                            placeholder="10"
+                            disabled={isReadOnly}
+                            className="h-11 text-base"
+                        />
                     </div>
 
                     <div className="space-y-2">
@@ -277,7 +304,12 @@ export default function RoomTypeModal({
                             onClick={() => {
                                 void handleSubmit()
                             }}
-                            disabled={!roomName.trim() || !price.trim() || isSaving}
+                            disabled={
+                                !roomName.trim() ||
+                                !price.trim() ||
+                                !roomCounts ||
+                                isSaving
+                            }
                         >
                             {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                             {isSaving ? "Saving..." : submitLabel}

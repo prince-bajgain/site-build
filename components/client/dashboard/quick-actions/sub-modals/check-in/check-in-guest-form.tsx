@@ -1,13 +1,12 @@
 import { CalendarDays } from "lucide-react"
 import { useState } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-
-import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
 import { checkInWalkBooking, checkInReservedBooking } from "@/services/client/dashboard/check-in.api"
+import { toast } from "sonner"
 
 type CheckInGuestFormProps = {
   room: CheckInRoomDetails
@@ -50,17 +49,11 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
       onCancel()
-      showAppToast({
-        title: "Checked In",
-        subtitle: "Guest Checked In Successfully",
-      })
+      toast.success("Guest Checked In Successfully")
     },
     onError: (error: any) => {
-      const msg = error?.response?.data?.check_out?.[0] || error?.message || "Failed to check in guest"
-      showAppToast({
-        title: "Check In Failed",
-        subtitle: msg,
-      })
+      const msg = error?.response?.data?.message || error?.message || "Failed to check in guest"
+      toast.error(msg)
     },
   })
 

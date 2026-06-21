@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent } from "react"
 import { Upload, X } from "lucide-react"
-
-import { showAppToast } from "@/components/common/toaster"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -35,6 +33,7 @@ import { getRoomTypes } from "@/services/client/website-builder/rooms/room-type.
 import type { RoomTypeApiItem } from "@/types/client/website-builder/room-categories.types"
 import { createRoom, uploadOtherImage } from "@/services/client/website-builder/rooms/room.api"
 import { getRestaurantMenuItems, type RestaurantMenuItem } from "@/services/client/website-builder/restro-menu.api"
+import { toast } from "sonner"
 
 type AddNewRoomModalProps = {
     open: boolean
@@ -66,10 +65,10 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([])
     const [selectedMenuItems, setSelectedMenuItems] = useState<string[]>([])
     const [isLoadingOptions, setIsLoadingOptions] = useState(false)
-    
+
     const [imageFile, setImageFile] = useState<File | null>(null)
     const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
-    
+
     // Manage multiple other images cleanly with generated object URLs
     const [otherImages, setOtherImages] = useState<PreviewFile[]>([])
 
@@ -124,10 +123,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 setMenuItems(fetchedMenuItems)
             } catch (error) {
                 console.error("Failed to load room modal options:", error)
-                showAppToast({
-                    title: "Failed to load room options",
-                    subtitle: "Please try again",
-                })
+                toast.error("Failed to load room options")
             } finally {
                 if (isMounted) {
                     setIsLoadingOptions(false)
@@ -178,11 +174,11 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setFloor("")
         setSelectedFacilities([])
         setSelectedMenuItems([])
-        
+
         // Safely revoke all multiple image URLs on clear
         otherImages.forEach(img => URL.revokeObjectURL(img.url))
         setOtherImages([])
-        
+
         setImageFile(null)
         setImagePreviewUrl(null)
 
@@ -226,10 +222,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
     const handleSubmit = async () => {
         if (!roomName || !roomType || !floor || !price || !capacity || !roomNumber) {
-            showAppToast({
-                title: "Validation Error",
-                subtitle: "Please fill in all required fields",
-            })
+            toast.error("Please fill in all required fields")
             return
         }
 
@@ -256,10 +249,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 )
             )
 
-            showAppToast({
-                title: "Room Added",
-                subtitle: "New room was added successfully",
-            })
+            toast.success("New room was added successfully")
             handleModalOpenChange(false)
             if (typeof window !== "undefined") {
                 window.dispatchEvent(new Event("rooms-changed"))
@@ -267,12 +257,18 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             if (onSuccess) {
                 onSuccess()
             }
-        } catch (error) {
-            console.error("Failed to create room:", error)
-            showAppToast({
-                title: "Error",
-                subtitle: "Failed to create room",
-            })
+        } catch (error: any) {
+            console.error("Failed to create room:", error);
+
+            const data = error?.response?.data;
+
+            const message =
+                data?.room_number?.[0] ||
+                data?.non_field_errors?.[0] ||
+                data?.detail ||
+                "Failed to create room";
+
+            toast.error(message);
         } finally {
             setIsSubmitting(false)
         }

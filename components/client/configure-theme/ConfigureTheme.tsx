@@ -12,7 +12,7 @@ import {
 } from "./types";
 
 import { useThemeSettings } from "@/hooks/client/configure-theme/useTheme";
-import { showAppToast } from "@/components/common/toaster";
+import { toast } from "sonner";
 
 export default function ConfigureTheme() {
   const {
@@ -64,32 +64,17 @@ export default function ConfigureTheme() {
 
   const validateTheme = () => {
     if (!isDark(theme.foreground_color)) {
-      showAppToast({
-        title: "Invalid Theme",
-        subtitle:
-          "Foreground color must be dark for proper readability.",
-        type: "error"
-      });
+      toast.error("Foreground color must be dark for proper readability.");
       return false;
     }
 
     if (!isLight(theme.background_color)) {
-      showAppToast({
-        title: "Invalid Theme",
-        subtitle:
-          "Background color must be light for proper contrast.",
-        type: "error"
-      });
+      toast.error("Background color must be light for proper contrast.")
       return false;
     }
 
     if (!isMedium(theme.primary_color)) {
-      showAppToast({
-        title: "Invalid Theme",
-        subtitle:
-          "Primary color should be medium intensity (not too dark and not too bright).",
-        type: "error"
-      });
+      toast.error("Primary color should be medium intensity (not too dark and not too bright).")
       return false;
     }
 
@@ -102,10 +87,7 @@ export default function ConfigureTheme() {
     try {
       await updateThemeSettings(theme);
     } catch (error) {
-      console.error(
-        "Failed to save theme configuration:",
-        error
-      );
+      toast.error("Failed to save theme configuration:")
     }
   };
 
