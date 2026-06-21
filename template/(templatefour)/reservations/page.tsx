@@ -15,6 +15,7 @@ import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 
 const steps = ["Room Details", "Guest Info"];
@@ -22,8 +23,9 @@ const steps = ["Room Details", "Guest Info"];
 type Room = {
   id: number;
   name: string;
-  room_number: string;
-  capacity: number;
+  room_number?: string;
+  capacity?: number;
+
 };
 
 type Step1Errors = {
@@ -65,7 +67,7 @@ function RoomDetails({
   guests, setGuests,
   errors, clearError,
   onContinue,
-  rooms,
+  rooms_Type
 }: {
   checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
   checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
@@ -74,12 +76,12 @@ function RoomDetails({
   errors: Step1Errors;
   clearError: (f: keyof Step1Errors) => void;
   onContinue: () => void;
-  rooms: Room[];
+  rooms_Type: Room[]
 }) {
   const today = new Date().toISOString().split("T")[0];
 
-  const selectedRoom = rooms.find((r) => String(r.id) === room);
-  const maxGuests = selectedRoom?.capacity ?? 0;
+  const selectedRoom = rooms_Type.find((r) => String(r.id) === room);
+
 
   return (
     <>
@@ -154,10 +156,11 @@ function RoomDetails({
         </div>
       </div>
 
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
         {/* Room */}
         <div>
-          <Label>Room <span className="text-red-500">*</span></Label>
+          <Label>Room Type<span className="text-red-500">*</span></Label>
           <div className="relative">
             <select
               value={room}
@@ -169,9 +172,9 @@ function RoomDetails({
               className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
             >
               <option value="" disabled>Select Room</option>
-              {rooms.map((r) => (
+              {rooms_Type.map((r) => (
                 <option key={r.id} value={r.id}>
-                  Room {r.name} - {r.room_number}
+                  Room {r.name}
                 </option>
               ))}
             </select>
@@ -214,7 +217,8 @@ function RoomDetails({
 export default function BookingPage() {
   const { data: bannerData } = useBanners();
   const [currentStep, setCurrentStep] = useState(0);
-  const { roomData: rooms = [] } = useCommonRoomPageData();
+  const { commonHomePageData } = useCommonHomePageData();
+  const room_types = commonHomePageData?.room_types || [];
 
   // Step 1
   const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
@@ -274,12 +278,11 @@ export default function BookingPage() {
   };
 
   const handleSubmit = () => {
-    if (!validateStep2()) return;
     mutate(
       {
         room: Number(room),
         full_name: `${firstName} ${lastName}`,
-        email,
+        email: email,
         phone: phoneNumber,
         check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
         check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
@@ -287,9 +290,10 @@ export default function BookingPage() {
       },
       {
         onSuccess: () => {
-          toast.success("Booking Confirmed!")
+          toast.success("Booking Confirmed!");
           setCurrentStep(0);
-          setCheckIn(undefined); setCheckOut(undefined); setRoom(""); setGuests("");
+          setCheckIn(new Date()); setCheckOut(new Date());
+          setRoom(""); setGuests("");
           setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
           setStep1Errors({}); setStep2Errors({});
         },
@@ -361,7 +365,7 @@ export default function BookingPage() {
               errors={step1Errors}
               clearError={clearStep1Error}
               onContinue={handleContinue}
-              rooms={rooms}
+              rooms_Type={room_types}
             />
           )}
 

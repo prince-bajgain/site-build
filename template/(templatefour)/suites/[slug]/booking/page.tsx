@@ -17,6 +17,7 @@ import { CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -55,14 +56,14 @@ function Label({ children }: { children: React.ReactNode }) {
 function RoomDetails({
     checkIn, setCheckIn,
     checkOut, setCheckOut,
+    room_types,
     guests, setGuests,
-    room,
     errors, clearError,
     onContinue,
 }: {
     checkIn: Date | undefined; setCheckIn: (v: Date | undefined) => void;
     checkOut: Date | undefined; setCheckOut: (v: Date | undefined) => void;
-    room: RoomDetail | null;
+    room_types: any
     guests: string; setGuests: (v: string) => void;
     errors: Step1Errors;
     clearError: (f: keyof Step1Errors) => void;
@@ -144,23 +145,32 @@ function RoomDetails({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-                {/* Room — read-only, pre-filled from slug */}
+
                 <div>
-                    <Label>Room</Label>
-                    <input
-                        type="text"
-                        readOnly
-                        value={
-                            room
-                                ? `Room ${room.name} - ${room.room_number}`
-                                : "Loading..."
-                        }
-                        className={inputClass(false)}
-                    />
+                    <Label>Room Type</Label>
+                    <div className="relative">
+
+                        <select
+                            required
+                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                        >
+                            <option value="" disabled>
+                                Select Room Type
+                            </option>
+
+                            {room_types.length > 0 && (
+                                room_types.map((type: any) => (
+                                    <option key={type.id} value={type.id}>
+                                        {type.name}
+                                    </option>
+                                ))
+                            )}
+                        </select>
+                    </div>
                     <FieldError message={errors.room} />
                 </div>
 
-                {/* Guests — read-only, pre-filled from room capacity */}
+
                 <div>
                     <Label>No of Guests</Label>
                     <div className="relative">
@@ -182,7 +192,7 @@ function RoomDetails({
             <div className="flex justify-end">
                 <button
                     onClick={onContinue}
-                    disabled={!room}
+                    disabled={!room_types}
                     className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     Continue
@@ -194,8 +204,10 @@ function RoomDetails({
 
 export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     const { data: bannerData } = useBanners();
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || []
 
-    const [room, setRoom] = useState<RoomDetail | null>(null);
+    const [room, setRoom] = useState<RoomDetail | null>();
     const [roomLoading, setRoomLoading] = useState(true);
     const [currentStep, setCurrentStep] = useState(0);
 
@@ -284,13 +296,13 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         if (!room) return;
         mutate(
             {
-                room: room.id,
+                room: Number(room),
                 full_name: `${firstName} ${lastName}`,
-                email,
+                email: email,
                 phone: phoneNumber,
                 check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
                 check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
-                guests: room.capacity,
+                guests: Number(guests),
             },
             {
                 onSuccess: () => {
@@ -374,10 +386,10 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                             setCheckOut={setCheckOut}
                             guests={guests}
                             setGuests={setGuests}
-                            room={room}
                             errors={step1Errors}
                             clearError={clearStep1Error}
                             onContinue={handleContinue}
+                            room_types={room_types}
                         />
                     )}
 
