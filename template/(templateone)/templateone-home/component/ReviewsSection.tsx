@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
-import { getImageUrl } from "./HeroSection";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function GuestReviewsSection() {
   const { testemonials } = useAppSelector((state) => state.websiteContent);

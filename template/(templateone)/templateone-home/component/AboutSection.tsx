@@ -2,7 +2,7 @@
 
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
-import { getImageUrl } from "./HeroSection";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const AboutSection = () => {
 
