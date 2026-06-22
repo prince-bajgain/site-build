@@ -89,6 +89,7 @@ export default function GuestInfo({
       check_in: checkIn,
       check_out: checkOut,
       guests: Number(guests),
+      special_request: specialRequests,
     };
 
     mutate(payload, {
@@ -221,7 +222,7 @@ export default function GuestInfo({
       </div>
 
       {/* BUTTONS */}
-      <div className="flex justify-end gap-5">
+      <div className="flex justify-end mt-5 gap-5">
         <button
           onClick={onBack}
           className="border border-primary cursor-pointer text-primary px-8 py-2 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 hover:text-background transition-colors"

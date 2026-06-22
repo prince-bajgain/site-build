@@ -24,17 +24,18 @@ export const BookingSchema = z.object({
   check_out: z.string(),
 
   guests: z.number(),
-  total_price: z.string(),
+
+  total_price: z.string().optional(),
+  is_extended: z.boolean().optional(),
+  booking_type: z.string().optional(),
+  before_extended_check_out: z.string().nullable().optional(),
+  special_request: z.string().nullable().optional(),
+
+  checkout_type: z.string().nullable().optional(),
+  room: z.number().nullable().optional(),
 
   status: z.string(),
-  is_extended: z.boolean(),
-  booking_type: z.string(),
-
-  before_extended_check_out: z.string().nullable(),
-
-  special_request: z.string().nullable(),
-
-  room_type: z.number()
+  room_type: z.number().nullable().optional(),
 });
 
 export const BookingResponseSchema = z.object({
