@@ -10,12 +10,9 @@ import { checkOutBooking, updateBooking } from "@/services/client/dashboard/chec
 
 import { QuickActionModalShell } from "../quick-action-modal-shell"
 
-import { EarlyCheckOutForm } from "@/components/client/dashboard/quick-actions/sub-modals/check-out/early-checkout-form"
-import {
-	TimelyCheckOutForm,
-	type CheckOutRoomDetails,
-} from "@/components/client/dashboard/quick-actions/sub-modals/check-out/timely-checkout-form"
 import { toast } from "sonner"
+import { EarlyCheckOutForm } from "../sub-modals/check-out/early-checkout-form"
+import { TimelyCheckOutForm } from "../sub-modals/check-out/timely-checkout-form"
 
 type CheckOutModalProps = {
 	open: boolean

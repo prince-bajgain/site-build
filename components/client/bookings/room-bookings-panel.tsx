@@ -24,11 +24,11 @@ import {
 } from "./table/row-actions-menu"
 
 import { RoomBookingsFilterPanel } from "./table/filter-panel"
-import { BookingDetailsModal } from "../dashboard/quick-actions/modals/booking-details"
-import { CheckInModal } from "../dashboard/quick-actions/modals/check-in"
-import { CheckOutModal } from "../dashboard/quick-actions/modals/check-out"
-import { ExtendStayModal } from "../dashboard/quick-actions/modals/extend-stay"
-import { CancelReservationModal } from "../dashboard/quick-actions/modals/cancel-reservation"
+import { BookingDetailsModal } from "../reservations/quick-actions/modals/booking-details"
+import { CheckInModal } from "../reservations/quick-actions/modals/check-in"
+import { CheckOutModal } from "../reservations/quick-actions/modals/check-out"
+import { ExtendStayModal } from "../reservations/quick-actions/modals/extend-stay"
+import { CancelReservationModal } from "../reservations/quick-actions/modals/cancel-reservation"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]

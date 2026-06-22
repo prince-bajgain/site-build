@@ -1,0 +1,258 @@
+"use client"
+
+import { CalendarDays } from "lucide-react"
+import { useState } from "react"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+
+import type { CheckInRoomDetails } from "./check-in-room-summary"
+import { checkInReservation, checkInWalkBooking } from "@/services/client/dashboard/check-in.api"
+
+import { toast } from "sonner"
+
+type CheckInGuestFormProps = {
+  room: CheckInRoomDetails
+  onCancel: () => void
+}
+
+export function CheckInGuestForm({
+  room,
+  onCancel,
+}: CheckInGuestFormProps) {
+  const queryClient = useQueryClient()
+
+  const [formData, setFormData] = useState({
+    check_in: new Date().toISOString().split("T")[0],
+    check_out: "",
+    total_amount: Number(room.price ?? 0),
+    paid_amount: 0,
+    discount: 0,
+    guests: 1,
+  })
+
+  const remainingAmount =
+    Number(formData.total_amount) -
+    Number(formData.paid_amount) -
+    Number(formData.discount)
+
+  const checkInMutation = useMutation({
+    mutationFn: async () => {
+      const payload = {
+        booking: null,
+        room: Number(room.value),
+        check_in: formData.check_in,
+        check_out: formData.check_out,
+        total_amount: Number(formData.total_amount),
+        paid_amount: Number(formData.paid_amount),
+        discount: Number(formData.discount),
+        guests: Number(formData.guests),
+      }
+
+      return checkInReservation(payload)
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["reservations"],
+      })
+
+      toast.success("Guest checked in successfully")
+      onCancel()
+    },
+
+    onError: (error: any) => {
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Failed to check in guest"
+      )
+    },
+  })
+
+  const handleSubmit = () => {
+    checkInMutation.mutate()
+  }
+
+  return (
+    <div className="space-y-4 border-t border-border pt-3">
+      <h3 className="text-base font-medium text-neutral-8">
+        Check In Information
+      </h3>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Check In Date
+          </label>
+
+          <div className="relative">
+            <Input
+              type="date"
+              value={formData.check_in}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  check_in: e.target.value,
+                }))
+              }
+              className="h-10 rounded-none pr-8"
+            />
+
+            <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Check Out Date
+          </label>
+
+          <div className="relative">
+            <Input
+              type="date"
+              value={formData.check_out}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  check_out: e.target.value,
+                }))
+              }
+              className="h-10 rounded-none pr-8"
+            />
+
+            <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Guests
+          </label>
+
+          <Input
+            type="number"
+            min={1}
+            value={formData.guests}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                guests: Number(e.target.value),
+              }))
+            }
+            className="h-10 rounded-none"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Total Amount
+          </label>
+
+          <Input
+            type="number"
+            value={formData.total_amount}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                total_amount: Number(e.target.value),
+              }))
+            }
+            className="h-10 rounded-none"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Paid Amount
+          </label>
+
+          <Input
+            type="number"
+            value={formData.paid_amount}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                paid_amount: Number(e.target.value),
+              }))
+            }
+            className="h-10 rounded-none"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Discount
+          </label>
+
+          <Input
+            type="number"
+            value={formData.discount}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                discount: Number(e.target.value),
+              }))
+            }
+            className="h-10 rounded-none"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center justify-between bg-warning-2 px-3 py-2">
+          <span className="font-medium text-warning-9">
+            Paid Amount
+          </span>
+
+          <span className="font-semibold text-warning-9">
+            Rs. {formData.paid_amount}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between bg-primary-6 px-3 py-2 text-white">
+          <span className="font-medium">
+            Remaining Amount
+          </span>
+
+          <span className="font-semibold">
+            Rs. {remainingAmount > 0 ? remainingAmount : 0}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between border px-3 py-2">
+          <span className="font-medium">
+            Total Amount
+          </span>
+
+          <span className="font-semibold">
+            Rs. {formData.total_amount}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end gap-2 pt-2">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-10 min-w-28 rounded-none"
+          onClick={onCancel}
+        >
+          Cancel
+        </Button>
+
+        <Button
+          type="button"
+          disabled={checkInMutation.isPending}
+          className="h-10 min-w-40 rounded-none bg-primary-6 text-white hover:bg-primary-7"
+          onClick={handleSubmit}
+        >
+          {checkInMutation.isPending
+            ? "Checking In..."
+            : "Check In Guest"}
+        </Button>
+      </div>
+    </div>
+  )
+}

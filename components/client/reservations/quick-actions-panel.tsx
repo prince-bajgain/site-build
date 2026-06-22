@@ -4,15 +4,20 @@ import { useState } from "react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { quickActions } from "@/lib/client/dashboard.data"
+import { CheckInModal } from "./quick-actions/modals/check-in"
+import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
+import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
+import { AddRoomModal } from "./quick-actions/modals/add-room"
+import { RoomServiceModal } from "./quick-actions/modals/room-service"
+import { CheckOutModal } from "./quick-actions/modals/check-out"
+import { ReservationList } from "@/schema/client/reservation/reservation.schema"
 
-import { CheckOutModal } from "@/components/client/dashboard/quick-actions/modals/check-out"
-import { CheckInModal } from "@/components/client/dashboard/quick-actions/modals/check-in"
-import { CancelReservationModal } from "@/components/client/dashboard/quick-actions/modals/cancel-reservation"
-import { AddRoomModal } from "@/components/client/dashboard/quick-actions/modals/add-room"
-import { ExtendStayModal } from "@/components/client/dashboard/quick-actions/modals/extend-stay"
-import { RoomServiceModal } from "@/components/client/dashboard/quick-actions/modals/room-service"
+type QuickActionsPanelProps = {
+  allRows: ReservationList
+}
 
-export function QuickActionsPanel() {
+
+export function QuickActionsPanel({allRows}: QuickActionsPanelProps) {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
@@ -82,8 +87,8 @@ export function QuickActionsPanel() {
       </Card>
 
       <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
-      <CheckOutModal open={isCheckOutModalOpen} onOpenChange={setIsCheckOutModalOpen} />
-      <ExtendStayModal open={isExtendStayModalOpen} onOpenChange={setIsExtendStayModalOpen} />
+      <CheckOutModal open={isCheckOutModalOpen} allRows={allRows} onOpenChange={setIsCheckOutModalOpen} />
+      <ExtendStayModal open={isExtendStayModalOpen} allRows={allRows} onOpenChange={setIsExtendStayModalOpen} />
       <CancelReservationModal
         open={isCancelReservationModalOpen}
         onOpenChange={setIsCancelReservationModalOpen}
