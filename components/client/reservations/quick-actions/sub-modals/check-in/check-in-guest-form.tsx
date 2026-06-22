@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
-import { checkInReservation, checkInWalkBooking } from "@/services/client/dashboard/check-in.api"
 
 import { toast } from "sonner"
+import { checkInReservation } from "@/services/client/dashboard/reservation.api"
 
 type CheckInGuestFormProps = {
   room: CheckInRoomDetails
