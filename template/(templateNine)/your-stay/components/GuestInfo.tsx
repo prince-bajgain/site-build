@@ -83,6 +83,7 @@ export default function GuestInfo({
       check_in: checkIn,
       check_out: checkOut,
       guests: Number(guests),
+      special_request: specialRequests,
     };
     // console.log('payload', payload);
 
@@ -93,11 +94,8 @@ export default function GuestInfo({
 
         toast.success("Booking confirmed!");
 
-        const roomData = rooms.find(
-          (r: any) => String(r.id) === String(room)
-        );
-
-        const roomName = roomData ? roomData.name : room;
+        const roomData = rooms.find((r: any) => String(r.id) === String(room));
+        const roomName = roomData ? `${roomData.name}` : room;
 
         const checkInDate = new Date(checkIn);
         const checkOutDate = new Date(checkOut);
@@ -107,15 +105,15 @@ export default function GuestInfo({
           (1000 * 60 * 60 * 24)
         );
 
-        const params = new URLSearchParams({
+      const params = new URLSearchParams({
           guestName: `${firstName} ${lastName}`,
           phone: phoneNumber,
           room: roomName,
-          checkIn,
-          checkOut,
+          checkIn: checkIn,
+          checkOut: checkOut,
           nights: `${nights} night${nights > 1 ? "s" : ""}`,
-          roomPrice: booking.total_price ?? "0",
-          specialRequests: specialRequests || "",
+          roomPrice: booking.total_price ?? "",
+          specialRequests: specialRequests,
         });
 
         router.push(

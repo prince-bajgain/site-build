@@ -83,6 +83,7 @@ export default function GuestInfo({
       check_in: checkIn,
       check_out: checkOut,
       guests: Number(guests),
+      special_request: specialRequests,
     };
 
     mutate(payload, {

@@ -13,11 +13,13 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import GuestInfo from "./component/GuestInfo";
 import PaymentInfo from "./component/PaymentInfo";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -27,12 +29,25 @@ const steps = ["Room Details", "Guest Info", "Payment"];
 
 const BookingPage = () => {
     const { data: bannerData } = useBanners();
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || [];
+
     const [currentStep, setCurrentStep] = useState(0);
 
-    const [checkIn, setCheckIn] = useState<Date>();
-    const [checkOut, setCheckOut] = useState<Date>();
-    const [room, setRoom] = useState("");
+    const searchParams = useSearchParams();
+
+
+   const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkIn");
+        return param ? new Date(param) : new Date();
+    });
+    const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkOut");
+        return param ? new Date(param) : new Date();
+    });
+    const [room, setRoom] = useState(() => searchParams.get("room") || "");
     const [guests, setGuests] = useState("");
+;
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -247,23 +262,27 @@ const BookingPage = () => {
                                     </label>
 
                                     <div className="relative">
+
                                         <select
                                             value={room}
-                                            onChange={(e) =>
-                                                setRoom(e.target.value)
-                                            }
-                                            className={`${inter.className} w-full bg-transparent border-b border-foreground py-2 text-sm appearance-none outline-none`}
+                                            onChange={(e) => setRoom(e.target.value)}
+                                            required
+                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled>
-                                                Select Room No.
+                                                Select Room Type
                                             </option>
 
-                                            <option value="1">Room No. 1</option>
-                                            <option value="2">Room No. 2</option>
-                                            <option value="3">Room No. 3</option>
+                                            {room_types.length > 0 && (
+                                                room_types.map((type) => (
+                                                    <option key={type.id} value={type.id}>
+                                                        {type.name}
+                                                    </option>
+                                                ))
+                                            )}
                                         </select>
 
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
                                 </div>
 

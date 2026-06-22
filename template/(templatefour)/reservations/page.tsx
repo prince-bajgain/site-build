@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import GuestInfo from "./component/Guest_Info";
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
-// import { showAppToast } from "@/components/common/toaster";
 import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -220,10 +219,18 @@ export default function BookingPage() {
   const { commonHomePageData } = useCommonHomePageData();
   const room_types = commonHomePageData?.room_types || [];
 
+  const searchParams = useSearchParams();
+
   // Step 1
-  const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
-  const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
-  const [room, setRoom] = useState("");
+  const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+    const param = searchParams.get("checkIn");
+    return param ? new Date(param) : new Date();
+  });
+  const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
+    const param = searchParams.get("checkOut");
+    return param ? new Date(param) : new Date();
+  });
+  const [room, setRoom] = useState(() => searchParams.get("room") || "");
   const [guests, setGuests] = useState("");
 
   // Step 2
@@ -280,13 +287,14 @@ export default function BookingPage() {
   const handleSubmit = () => {
     mutate(
       {
-        room: Number(room),
+        room_type: Number(room),
         full_name: `${firstName} ${lastName}`,
         email: email,
         phone: phoneNumber,
         check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
         check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
         guests: Number(guests),
+        special_request: specialRequests,
       },
       {
         onSuccess: () => {

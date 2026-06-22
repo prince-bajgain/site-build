@@ -1,5 +1,6 @@
 "use client"
 
+import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,14 +12,26 @@ import {
 } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ChevronDown } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import Image from "next/image";
 import { useState } from "react";
 import { getImageUrl } from "@/utils/getImageUrl";
 
+type BookingBarErrors = {
+  checkIn?: string;
+  checkOut?: string;
+  room?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="mt-1 text-xs font-medium text-red-500">{message}</p>;
+}
+
 export default function HeroSection() {
+  const router = useRouter();
 
   const { header_and_hero, room_types } = useAppSelector(
     (state) => state.websiteContent,
@@ -31,7 +44,35 @@ export default function HeroSection() {
 
   const [checkIn, setCheckIn] = useState<Date | undefined>();
   const [checkOut, setCheckOut] = useState<Date | undefined>();
-  const [selectedRoom, setSelectedRoom] = useState("");
+  const [room, setRoom] = useState<string>("");
+  const [errors, setErrors] = useState<BookingBarErrors>({});
+
+  const clearFieldError = (field: keyof BookingBarErrors) =>
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
+
+  const validate = (): boolean => {
+    const newErrors: BookingBarErrors = {};
+
+    if (!checkIn) newErrors.checkIn = "Please select a check-in date.";
+    if (!checkOut) newErrors.checkOut = "Please select a check-out date.";
+    else if (checkIn && checkOut < checkIn)
+      newErrors.checkOut = "Check-out must be after check-in.";
+    if (!room) newErrors.room = "Please select a room category.";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleCheckAvailability = () => {
+    if (!validate()) return;
+
+    const params = new URLSearchParams();
+    if (checkIn) params.set("checkIn", format(checkIn, "yyyy-MM-dd"));
+    if (checkOut) params.set("checkOut", format(checkOut, "yyyy-MM-dd"));
+    if (room) params.set("room", room);
+
+    router.push(`/booking?${params.toString()}`);
+  };
 
   return (
     <main className="w-full bg-background">
@@ -64,20 +105,21 @@ export default function HeroSection() {
 
         {/* ─── Booking Bar ─── */}
         <div className="absolute bottom-10 left-17 right-17 z-20">
-          <div className="bg-background rounded-full shadow-2xl overflow-hidden grid grid-cols-[1fr_1fr_1.3fr_auto]">
+          <div className="bg-background rounded-full shadow-2xl overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
+
             {/* Check-In */}
             <div className="flex flex-col justify-center px-9 py-5 border-r border-background">
               <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
                 Check-In
               </label>
-
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500  text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkIn && "text-slate-400 font-medium"
+                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkIn && "text-slate-400 font-medium",
+                      errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
                   >
                     <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
@@ -88,12 +130,12 @@ export default function HeroSection() {
                   <Calendar
                     mode="single"
                     selected={checkIn}
-                    onSelect={setCheckIn}
+                    onSelect={(date) => { setCheckIn(date); clearFieldError("checkIn"); }}
                     disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-
                   />
                 </PopoverContent>
               </Popover>
+              <FieldError message={errors.checkIn} />
             </div>
 
             {/* Check-Out */}
@@ -107,7 +149,8 @@ export default function HeroSection() {
                     variant="outline"
                     className={cn(
                       "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkOut && "text-slate-400 font-medium"
+                      !checkOut && "text-slate-400 font-medium",
+                      errors.checkOut && "border-red-400 hover:border-red-400"
                     )}
                   >
                     <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
@@ -118,11 +161,12 @@ export default function HeroSection() {
                   <Calendar
                     mode="single"
                     selected={checkOut}
-                    onSelect={setCheckOut}
+                    onSelect={(date) => { setCheckOut(date); clearFieldError("checkOut"); }}
                     disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
                   />
                 </PopoverContent>
               </Popover>
+              <FieldError message={errors.checkOut} />
             </div>
 
             {/* Room Category */}
@@ -131,28 +175,35 @@ export default function HeroSection() {
                 Room Category
               </label>
               <Select
-                value={selectedRoom}
-                onValueChange={(value) => setSelectedRoom(value)}
+                value={room}
+                onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
               >
-                <SelectTrigger className="h-12 w-60 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0">
+                <SelectTrigger
+                  className={cn(
+                    "h-12 w-60 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0",
+                    errors.room && "border-red-400"
+                  )}
+                >
                   <SelectValue placeholder="Select room category" />
                 </SelectTrigger>
-
                 <SelectContent className="rounded-xl">
                   {room_types.length > 0 &&
-                    room_types.map((room: any) => (
-                      <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
-                        {room.name}
+                    room_types.map((r: any) => (
+                      <SelectItem className="text-amber-500" key={r.id} value={String(r.slug)}>
+                        {r.name}
                       </SelectItem>
-                    ))
-                  }
+                    ))}
                 </SelectContent>
               </Select>
+              <FieldError message={errors.room} />
             </div>
 
             {/* CTA */}
             <div className="flex items-center px-3 py-3">
-              <button className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer hover:bg-primary transition-colors duration-200 backgroundspace-nowrap py-5">
+              <button
+                onClick={handleCheckAvailability}
+                className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer hover:bg-primary transition-colors duration-200 whitespace-nowrap py-5"
+              >
                 Check Availability
               </button>
             </div>
