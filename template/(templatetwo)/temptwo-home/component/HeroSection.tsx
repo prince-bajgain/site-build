@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { Inter } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { CalendarIcon } from "lucide-react";
@@ -22,8 +22,11 @@ import { useState } from "react";
 const inter = Inter({ subsets: ["latin"] });
 
 export default function TempTwoHeroSection() {
+    const router = useRouter();
+
     const [checkIn, setCheckIn] = useState<Date | undefined>();
     const [checkOut, setCheckOut] = useState<Date | undefined>();
+    const [room, setRoom] = useState<string>("")
     const [selectedRoom, setSelectedRoom] = useState("");
 
     const { header_and_hero, room_types } = useAppSelector(
@@ -34,6 +37,15 @@ export default function TempTwoHeroSection() {
     const heroSubtitle = header_and_hero?.sub_title ?? "";
     const heroImage = header_and_hero?.background_image ?? "";
     const heroImageFinalUrl = getImageUrl(heroImage);
+
+    const handleCheckAvailability = () => {
+        const params = new URLSearchParams();
+        if (checkIn) params.set("checkIn", format(checkIn, "yyyy-MM-dd"));
+        if (checkOut) params.set("checkOut", format(checkOut, "yyyy-MM-dd"));
+        if (room) params.set("room", room);
+
+        router.push(`/booking?${params.toString()}`);
+    };
 
     return (
         <section className="relative min-h-screen w-full overflow-hidden text-background">
@@ -126,30 +138,28 @@ export default function TempTwoHeroSection() {
                         <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground">
                             Room Category
                         </label>
-
                         <Select
-                            value={selectedRoom}
-                            onValueChange={(value) => setSelectedRoom(value)}
+                            value={room}
+                            onValueChange={setRoom}
                         >
                             <SelectTrigger className="h-12 w-full rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0">
                                 <SelectValue placeholder="Select a room category" />
                             </SelectTrigger>
-
-                            <SelectContent className="rounded-xl">
-                                {room_types.length > 0 && (
-                                    room_types.map((room: any) => (
-                                        <SelectItem className=" text-amber-500" key={room.id} value={room.slug}>
-                                            {room.name}
-                                        </SelectItem>
-                                    ))
-                                )}
+                            <SelectContent>
+                                {room_types.map((r) => (
+                                    <SelectItem key={r.id} value={String(r.id)}>
+                                        {r.name}
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                     </div>
 
                     {/* Button */}
                     <div className="flex items-center justify-center px-2">
-                        <Button className="h-14 w-full rounded-none bg-foreground text-sm font-semibold uppercase tracking-wide text-background hover:bg-foreground/40">
+                        <Button
+                            onClick={handleCheckAvailability}
+                            className="h-14 cursor-pointer w-full rounded-none bg-foreground text-sm font-semibold uppercase tracking-wide text-background hover:bg-foreground/40">
                             Check Availability
                         </Button>
                     </div>
