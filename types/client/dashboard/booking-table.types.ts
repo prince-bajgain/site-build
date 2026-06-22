@@ -17,6 +17,7 @@ export type ClientDashboardBookingStatus =
 	| "cancelled"
 	| "completed";
 
+
 export type ClientDashboardRoomDetails = {
 	id: number;
 	created_at: string;

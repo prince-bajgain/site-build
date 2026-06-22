@@ -4,13 +4,13 @@ import { useState } from "react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { quickActions } from "@/lib/client/dashboard.data"
-
-import { CheckOutModal } from "./quick-actions/modals/check-out"
-import { CheckInModal } from "./quick-actions/modals/check-in"
-import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
-import { AddRoomModal } from "./quick-actions/modals/add-room"
 import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
-import { RoomServiceModal } from "./quick-actions/modals/room-service"
+import { CancelReservationModal } from "../reservations/quick-actions/modals/cancel-reservation"
+import { AddRoomModal } from "../reservations/quick-actions/modals/add-room"
+import { RoomServiceModal } from "../reservations/quick-actions/modals/room-service"
+import { CheckInModal } from "./quick-actions/modals/check-in"
+import { CheckOutModal } from "./quick-actions/modals/check-out"
+
 
 export function QuickActionsPanel() {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)

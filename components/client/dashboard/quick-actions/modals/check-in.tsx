@@ -14,6 +14,17 @@ import {
   type CheckInRoomDetails,
 } from "../sub-modals/check-in/check-in-room-summary"
 
+type checkInData = {
+  booking: null,
+  room: number,
+  check_in: string,
+  check_out: string,
+  total_amount: number,
+  paid_amount: number,
+  discount: number,
+  guests: number,
+}
+
 type CheckInModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void

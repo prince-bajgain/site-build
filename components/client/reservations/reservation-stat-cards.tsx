@@ -5,11 +5,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import type { DashboardMetric } from "@/lib/client/dashboard.data"
 import { cn } from "@/lib/utils"
 
-type BookingStatCardsProps = {
+type ReservationStatCardsProps = {
   metrics: DashboardMetric[]
 }
 
-export function BookingStatCards({ metrics }: BookingStatCardsProps) {
+export function ReservationStatCards({ metrics }: ReservationStatCardsProps) {
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
