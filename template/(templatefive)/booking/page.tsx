@@ -1,296 +1,301 @@
 "use client";
 
-import { useCreateBooking } from "@/hooks/public/booking";
-import { ChevronDown } from "lucide-react";
-import Image from "next/image";
-import { Inter } from "next/font/google";
+import PageBanner from "@/components/(public)/PageBanner";
 import { useState } from "react";
-import { toast } from "sonner";
+import { useSearchParams } from "next/navigation";
 import GuestInfo from "./component/GuestInfo";
-import PaymentInfo from "./component/PaymentInfo";
+import { useCreateBooking } from "@/hooks/public/booking";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Calendar } from "@/components/ui/calendar";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
+import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
+import { showAppToast } from "@/components/common/toaster";
 
-const inter = Inter({
-    subsets: ["latin"],
-});
+const steps = ["Room Details", "Guest Info"];
 
-const steps = ["Room Details", "Guest Info", "Payment"];
+type Step1Errors = {
+    checkIn?: string;
+    checkOut?: string;
+    room?: string;
+    guests?: string;
+};
 
-const BookingPage = () => {
+type Step2Errors = {
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    phoneNumber?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+    if (!message) return null;
+    return <p className="text-xs text-red-500 mt-1">{message}</p>;
+}
+
+export default function BookingPage() {
     const { data: bannerData } = useBanners();
+    const { commonHomePageData } = useCommonHomePageData();
+    const room_types = commonHomePageData?.room_types || [];
+
+    const searchParams = useSearchParams();
     const [currentStep, setCurrentStep] = useState(0);
 
-    const [checkIn, setCheckIn] = useState<Date>();
-    const [checkOut, setCheckOut] = useState<Date>();
-    const [room, setRoom] = useState("");
+    // Step 1 data
+    const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkIn");
+        return param ? new Date(param) : undefined;
+    });
+    const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
+        const param = searchParams.get("checkOut");
+        return param ? new Date(param) : undefined;
+    });
+    const [room, setRoom] = useState(() => searchParams.get("room") || "");
     const [guests, setGuests] = useState("");
 
+    // Guest Information
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
 
+    // Errors
+    const [step1Errors, setStep1Errors] = useState<Step1Errors>({});
+    const [step2Errors, setStep2Errors] = useState<Step2Errors>({});
+
     const { mutate } = useCreateBooking();
 
+    const clearStep1Error = (field: keyof Step1Errors) =>
+        setStep1Errors((prev) => ({ ...prev, [field]: undefined }));
+
+    const clearStep2Error = (field: keyof Step2Errors) =>
+        setStep2Errors((prev) => ({ ...prev, [field]: undefined }));
+
+    const validateStep1 = (): boolean => {
+        const errors: Step1Errors = {};
+        if (!checkIn) errors.checkIn = "Check-in date is required.";
+        if (!checkOut) errors.checkOut = "Check-out date is required.";
+        else if (checkIn && checkOut < checkIn)
+            errors.checkOut = "Check-out must be after check-in.";
+        if (!room) errors.room = "Please select a room type.";
+        if (!guests) errors.guests = "Please enter number of guests.";
+        else if (isNaN(Number(guests)) || Number(guests) < 1 || Number(guests) > 10)
+            errors.guests = "Guests must be between 1 and 10.";
+        setStep1Errors(errors);
+        return Object.keys(errors).length === 0;
+    };
+
+    const validateStep2 = (): boolean => {
+        const errors: Step2Errors = {};
+        if (!firstName.trim()) errors.firstName = "First name is required.";
+        if (!lastName.trim()) errors.lastName = "Last name is required.";
+        if (!email.trim()) errors.email = "Email is required.";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+            errors.email = "Enter a valid email address.";
+        if (!phoneNumber.trim()) errors.phoneNumber = "Phone number is required.";
+        setStep2Errors(errors);
+        return Object.keys(errors).length === 0;
+    };
+
     const handleContinue = () => {
-        if (currentStep === 0) {
-            if (!checkIn) return toast.error("Check-in date is required");
-            if (!checkOut) return toast.error("Check-out date is required");
-            if (!room) return toast.error("Please select a room");
-            if (!guests) return toast.error("Please select number of guests");
-        }
-
-        if (currentStep === 1) {
-            if (!firstName) return toast.error("First name is required");
-            if (!lastName) return toast.error("Last name is required");
-            if (!phoneNumber) return toast.error("Phone number is required");
-        }
-
-        if (currentStep < steps.length - 1) {
-            setCurrentStep(currentStep + 1);
-        }
+        if (currentStep === 0 && !validateStep1()) return;
+        if (currentStep === 1 && !validateStep2()) return;
+        if (currentStep < steps.length - 1) setCurrentStep(currentStep + 1);
     };
 
     const handleBack = () => {
-        if (currentStep > 0) {
-            setCurrentStep(currentStep - 1);
-        }
+        if (currentStep > 0) setCurrentStep(currentStep - 1);
     };
 
     const handleSubmit = () => {
         const payload = {
             room: Number(room),
             full_name: `${firstName} ${lastName}`,
-            email: "guest@example.com",
+            email: email,
             phone: phoneNumber,
-            check_in: checkIn
-                ? format(checkIn, "yyyy-MM-dd")
-                : "",
-            check_out: checkOut
-                ? format(checkOut, "yyyy-MM-dd")
-                : "",
+            check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+            check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
             guests: Number(guests),
         };
 
         mutate(payload, {
             onSuccess: () => {
-                toast.success("Booking submitted successfully!");
-
+                showAppToast({ title: "Booking Confirmed", subtitle: "Your booking was confirmed successfully!" });
                 setCurrentStep(0);
-                setCheckIn(undefined);
-                setCheckOut(undefined);
-                setRoom("");
-                setGuests("");
-                setFirstName("");
-                setLastName("");
-                setPhoneNumber("");
-                setSpecialRequests("");
+                setCheckIn(undefined); setCheckOut(undefined);
+                setRoom(""); setGuests("");
+                setFirstName(""); setLastName(""); setEmail(""); setPhoneNumber(""); setSpecialRequests("");
+                setStep1Errors({}); setStep2Errors({});
             },
             onError: () => {
-                toast.error("Booking failed. Please try again.");
+                showAppToast({ title: "Error", subtitle: "Booking failed. Please try again." });
             },
         });
     };
 
     return (
-        <div className="bg-himalyan-2 min-h-screen">
+        <div>
+            {/* Banner */}
+            <PageBanner
+                image={getImageUrl(bannerData?.booking_page) || "/public/about-banner.png"}
+                title="Book Your Stay"
+                name=""
+            />
 
-            {/* Hero Banner */}
-            <section className="relative w-full h-80 md:h-125 overflow-hidden">
-                <Image
-                    src={getImageUrl(bannerData?.booking_page) || "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"}
-                    alt="Booking Banner"
-                    fill
-                    priority
-                    className="object-cover object-center"
-                    sizes="100vw"
-                />
-
-                <div className="absolute inset-0 bg-black/45" />
-
-                <div className="absolute inset-0 flex items-center px-8 lg:px-16">
-                    <h1
-                        style={{ fontFamily: "var(--font-playfair)" }}
-                        className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
-                    >
-                        Book Your Stay
-                    </h1>
-                </div>
-            </section>
-
-            {/* Main Content */}
-            <div className="max-w-5xl mx-auto px-5 py-16">
+            <div className="bg-background min-h-screen py-10 px-4 font-serif">
 
                 {/* Step Indicator */}
-                <div className="flex items-center justify-center mb-10 flex-wrap gap-3">
+                <div className="flex items-center justify-center mb-10">
                     {steps.map((label, i) => (
                         <div key={i} className="flex items-center">
                             <div className="flex flex-col items-center gap-1.5">
                                 <div
-                                    className={`w-12 h-12 md:w-20 md:h-20 border flex items-center justify-center text-sm
-                                        ${i === currentStep
-                                            ? "bg-[#463F37] text-white border-[#463F37]"
-                                            : "border-[#463F37] text-[#463F37]"
+                                    className={`w-10 h-10 border flex items-center justify-center text-sm
+                                    ${i === currentStep
+                                            ? "bg-primary text-background border-primary"
+                                            : "border-primary text-primary"
                                         }`}
                                 >
                                     {i + 1}
                                 </div>
-
-                                <span className={`${inter.className} text-[12px] tracking-widest font-medium text-[#463F37] uppercase text-center`}>
+                                <span className="text-[10px] tracking-widest font-bold text-primary uppercase">
                                     {label}
                                 </span>
                             </div>
 
                             {i < steps.length - 1 && (
-                                <div className="w-16 md:w-20 h-px bg-[#463F37] mb-5" />
+                                <div className="w-20 h-px bg-primary mb-5" />
                             )}
                         </div>
                     ))}
                 </div>
 
-                {/* Booking Card */}
-                <div className="max-w-2xl mx-auto bg-[#E7E3DF] border border-[#C1B6AB] p-6 md:p-10">
+                {/* Card */}
+                <div className="max-w-2xl mx-auto bg-background border border-primary/5 p-10">
 
                     {/* STEP 1 */}
                     {currentStep === 0 && (
                         <>
-                            <h2 className="text-xl md:text-2xl font-bold mb-7 ]"
-                                style={{
-                                    fontFamily: "'Cormorant Garamond', serif"
-                                }}>
-                                Room Details
-                            </h2>
+                            <h2 className="text-xl font-bold mb-7">Room Details</h2>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div className="grid grid-cols-2 gap-6 mb-6">
 
                                 {/* Check-in */}
                                 <div>
-                                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         Check-in Date <span className="text-red-500">*</span>
                                     </label>
-
                                     <Popover>
                                         <PopoverTrigger asChild>
                                             <Button
-                                                type="button"
-                                                variant="ghost"
-                                                className="w-full justify-start border-b border-[#463F37] rounded-none px-0 py-2 font-normal bg-transparent"
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkIn && "text-slate-400 font-medium",
+                                                    step1Errors.checkIn && "border-red-400 hover:border-red-400"
+                                                )}
                                             >
-                                                {checkIn
-                                                    ? format(checkIn, "MMM dd, yyyy")
-                                                    : "Select check-in date"}
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
                                             </Button>
                                         </PopoverTrigger>
-
-                                        <PopoverContent className="w-auto p-0">
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={checkIn}
-                                                onSelect={setCheckIn}
-                                                disabled={(date) => date < new Date()}
+                                                onSelect={(date) => { setCheckIn(date); clearStep1Error("checkIn"); }}
+                                                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
                                             />
                                         </PopoverContent>
                                     </Popover>
+                                    <FieldError message={step1Errors.checkIn} />
                                 </div>
 
                                 {/* Check-out */}
                                 <div>
-                                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         Check-out Date <span className="text-red-500">*</span>
                                     </label>
-
                                     <Popover>
                                         <PopoverTrigger asChild>
                                             <Button
-                                                type="button"
-                                                variant="ghost"
-                                                className="w-full justify-start border-b border-[#463F37] rounded-none px-0 py-2 font-normal bg-transparent"
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkOut && "text-slate-400 font-medium",
+                                                    step1Errors.checkOut && "border-red-400 hover:border-red-400"
+                                                )}
                                             >
-                                                {checkOut
-                                                    ? format(checkOut, "MMM dd, yyyy")
-                                                    : "Select check-out date"}
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
                                             </Button>
                                         </PopoverTrigger>
-
-                                        <PopoverContent className="w-auto p-0">
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={checkOut}
-                                                onSelect={setCheckOut}
-                                                disabled={(date) =>
-                                                    checkIn
-                                                        ? date <= checkIn
-                                                        : date < new Date()
-                                                }
+                                                onSelect={(date) => { setCheckOut(date); clearStep1Error("checkOut"); }}
+                                                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
                                             />
                                         </PopoverContent>
                                     </Popover>
+                                    <FieldError message={step1Errors.checkOut} />
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div className="grid grid-cols-2 gap-6 mb-8">
 
-                                {/* Room */}
+                                {/* Room Type */}
                                 <div>
-                                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
-                                        Room <span className="text-red-500">*</span>
+                                    <label className="text-[10px] uppercase text-primary font-bold">
+                                        Room Type <span className="text-red-500">*</span>
                                     </label>
-
                                     <div className="relative">
                                         <select
                                             value={room}
-                                            onChange={(e) =>
-                                                setRoom(e.target.value)
-                                            }
-                                            className={`${inter.className} w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none outline-none`}
+                                            onChange={(e) => { setRoom(e.target.value); clearStep1Error("room"); }}
+                                            className={`w-full bg-transparent border-b py-2 text-sm appearance-none ${step1Errors.room ? "border-red-400" : "border-primary"}`}
                                         >
-                                            <option value="" disabled>
-                                                Select Room No.
-                                            </option>
-
-                                            <option value="1">Room No. 1</option>
-                                            <option value="2">Room No. 2</option>
-                                            <option value="3">Room No. 3</option>
+                                            <option value="" disabled>Select Room Type</option>
+                                            {room_types.length > 0 &&
+                                                room_types.map((type) => (
+                                                    <option key={type.id} value={type.id}>
+                                                        {type.name}
+                                                    </option>
+                                                ))}
                                         </select>
-
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                                     </div>
+                                    <FieldError message={step1Errors.room} />
                                 </div>
 
                                 {/* Guests */}
                                 <div>
-                                    <label className={`${inter.className} text-[12px] tracking-widest font-medium text-[#6F6357] uppercase text-center`}>
+                                    <label className="text-[10px] uppercase text-primary font-bold">
                                         No of Guests <span className="text-red-500">*</span>
                                     </label>
-
-                                   <div className="relative">
-                                        <input
-                                            type="number"
-                                            value={guests}
-                                            onChange={(e) => setGuests(e.target.value)}
-                                            min={1}
-                                            max={10}
-                                            required
-                                            placeholder="Enter number of guests"
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
-                                        />
-                                    </div>
+                                    <input
+                                        type="number"
+                                        value={guests}
+                                        onChange={(e) => { setGuests(e.target.value); clearStep1Error("guests"); }}
+                                        min={1}
+                                        max={10}
+                                        placeholder="Enter number of guests"
+                                        className={`w-full bg-transparent border-b py-2 text-sm outline-none ${step1Errors.guests ? "border-red-400" : "border-primary"}`}
+                                    />
+                                    <FieldError message={step1Errors.guests} />
                                 </div>
                             </div>
 
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className={`${inter.className} bg-[#463F37] text-[#FDFDFD] px-7 py-2.5 text-xs uppercase tracking-widest cursor-pointer`}
+                                    className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer"
                                 >
                                     Continue
                                 </button>
@@ -303,11 +308,13 @@ const BookingPage = () => {
                         <GuestInfo
                             firstName={firstName}
                             lastName={lastName}
+                            email={email}
                             phoneNumber={phoneNumber}
                             specialRequests={specialRequests}
-                            setFirstName={setFirstName}
-                            setLastName={setLastName}
-                            setPhoneNumber={setPhoneNumber}
+                            setFirstName={(val: string) => { setFirstName(val); clearStep2Error("firstName"); }}
+                            setLastName={(val: string) => { setLastName(val); clearStep2Error("lastName"); }}
+                            setEmail={(val: string) => { setEmail(val); clearStep2Error("email"); }}
+                            setPhoneNumber={(val: string) => { setPhoneNumber(val); clearStep2Error("phoneNumber"); }}
                             setSpecialRequests={setSpecialRequests}
                             onBack={handleBack}
                             onContinue={handleContinue}
@@ -315,21 +322,11 @@ const BookingPage = () => {
                             checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
                             checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                             guests={guests}
-                        />
-                    )}
-
-                    {/* STEP 3 */}
-                    {currentStep === 2 && (
-                        <PaymentInfo
-                            data={{}}
-                            onBack={handleBack}
-                            onSubmit={handleSubmit}
+                            
                         />
                     )}
                 </div>
             </div>
         </div>
     );
-};
-
-export default BookingPage;
+}
