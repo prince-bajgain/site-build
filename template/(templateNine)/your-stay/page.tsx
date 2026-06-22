@@ -2,15 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
 import { useCreateBooking } from "@/hooks/public/booking";
-
-// import PaymentInfo from "./components/PaymentInfo";
-// import { showAppToast } from "@/components/common/toaster";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import GuestInfo from "./components/GuestInfo";
 import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -47,10 +44,18 @@ const YourStay = () => {
   const { commonHomePageData } = useCommonHomePageData();
   const room_types = commonHomePageData?.room_types || [];
 
+  const searchParams = useSearchParams();
+
   // Step 1
-  const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
-  const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
-  const [room, setRoom] = useState("");
+  const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+    const param = searchParams.get("checkIn");
+    return param ? new Date(param) : new Date();
+  });
+  const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
+    const param = searchParams.get("checkOut");
+    return param ? new Date(param) : new Date();
+  });
+  const [room, setRoom] = useState(() => searchParams.get("room") || "");
   const [guests, setGuests] = useState("");
 
   // Step 2
@@ -281,7 +286,7 @@ const YourStay = () => {
                       </option>
 
                       {room_types.length > 0 && (
-                        room_types.map((type:any) => (
+                        room_types.map((type: any) => (
                           <option key={type.id} value={type.id}>
                             {type.name}
                           </option>
