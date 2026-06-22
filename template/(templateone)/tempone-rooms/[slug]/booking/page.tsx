@@ -54,8 +54,8 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
   const [roomLoading, setRoomLoading] = useState(true);
 
   // Step 1 data
-  const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
-  const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+  const [checkIn, setCheckIn] = useState<Date | undefined>();
+  const [checkOut, setCheckOut] = useState<Date | undefined>();
 
   // Guest Information
   const [firstName, setFirstName] = useState("");
