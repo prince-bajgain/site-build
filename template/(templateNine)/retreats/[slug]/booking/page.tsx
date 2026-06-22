@@ -53,8 +53,8 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1
-    const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
-    const [checkOut, setCheckOut] = useState<Date | undefined>(new Date());
+    const [checkIn, setCheckIn] = useState<Date | undefined>();
+    const [checkOut, setCheckOut] = useState<Date | undefined>();
     const [roomType, setRoomType] = useState("");
     const [guests, setGuests] = useState("");
 

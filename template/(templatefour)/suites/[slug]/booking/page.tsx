@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useCreateBooking } from "@/hooks/public/booking";
 // import { showAppToast } from "@/components/common/toaster";
 import GuestInfo from "@/template/(templateNine)/your-stay/components/GuestInfo";
@@ -212,8 +211,8 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     const [currentStep, setCurrentStep] = useState(0);
 
     // Step 1
-    const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
-    const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
+    const [checkIn, setCheckIn] = useState<Date | undefined>();
+    const [checkOut, setCheckOut] = useState<Date | undefined>();
     const [guests, setGuests] = useState("");
 
     // Step 2
@@ -228,7 +227,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
 
     const { mutate } = useCreateBooking();
 
-    // ✅ Fetch room by slug
+    //  Fetch room by slug
     useEffect(() => {
         if (!slug) return;
         const fetchRoom = async () => {
