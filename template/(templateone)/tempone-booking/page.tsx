@@ -31,11 +31,11 @@ export default function BookingPage() {
     // Step 1 data
     const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
         const param = searchParams.get("checkIn");
-        return param ? new Date(param) : new Date();
+        return param ? new Date(param) : undefined;
     });
     const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
         const param = searchParams.get("checkOut");
-        return param ? new Date(param) : new Date();
+        return param ? new Date(param) : undefined;
     });
     const [room, setRoom] = useState(() => searchParams.get("room") || "");
     const [guests, setGuests] = useState("");
