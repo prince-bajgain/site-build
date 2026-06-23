@@ -65,8 +65,11 @@ export default function AboutUS() {
         </div>
 
         <div className="flex flex-col gap-5">
-          <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center">
-            {aboutData?.title1}
+          <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center"
+          dangerouslySetInnerHTML={{
+            __html: aboutData?.title1 || "",
+          }}>
+            {/* {aboutData?.title1} */}
           </p>
         </div>
       </section>
@@ -75,12 +78,18 @@ export default function AboutUS() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
           {stats.map(({ value, label },index) => (
             <div key={index} className="flex flex-col gap-3 px-8 py-10">
-              <span className="leading-none text-xl tracking-tight text-[#1a1a1a]">
-                {value}
+              <span className="leading-none text-xl tracking-tight text-[#1a1a1a]"
+                dangerouslySetInnerHTML={{
+                  __html: value || "",
+                }}>
+                {/* {value} */}
               </span>
 
-              <span className="font-inter text-xs font-normal uppercase tracking-[0.14em]">
-                {label}
+              <span className="font-inter text-xs font-normal uppercase tracking-[0.14em]"
+              dangerouslySetInnerHTML={{
+            __html: label || "",
+          }}>
+                {/* {label} */}
               </span>
             </div>
           ))}

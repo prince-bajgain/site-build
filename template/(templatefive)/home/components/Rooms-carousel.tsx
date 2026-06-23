@@ -100,9 +100,13 @@ export default function RoomsCarouselSection() {
                         style={{
                           fontFamily: "Georgia, 'Times New Roman', serif",
                         }}
+                        dangerouslySetInnerHTML={{
+                          __html: room.name || "",
+                        }}
                       >
-                        {room.name}
+                        {/* {room.name} */}
                       </h3>
+                      
                       {/* <div className="flex flex-wrap gap-x-3 gap-y-1">
                         {amenities.map(({ label }) => (
                           <span

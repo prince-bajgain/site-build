@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function OurStorySection() {
   const { about_us } = useAppSelector((state) => state.websiteContent);
-  
+
   return (
     <section className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-20">
       {/* Header */}
@@ -36,8 +36,11 @@ export default function OurStorySection() {
 
       {/* Body text */}
       <div className="flex flex-col gap-5">
-        <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center">
-        {about_us?.title2}
+        <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center"
+          dangerouslySetInnerHTML={{
+            __html: about_us?.title2 || "",
+          }}>
+          {/* {about_us?.title2} */}
         </p>
       </div>
     </section>

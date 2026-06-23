@@ -59,8 +59,11 @@ export default function MenuSection() {
                 <h2
                   className="mb-5 text-[1.5rem] font-normal leading-none text-[#1a1a1a]"
                   style={{ fontFamily: "var(--font-dancing-script, cursive)" }}
+                  dangerouslySetInnerHTML={{
+                    __html: category.title || "",
+                  }}
                 >
-                  {category.title}
+                  {/* {category.title} */}
                 </h2>
 
                 <div className="flex flex-col">
@@ -75,8 +78,11 @@ export default function MenuSection() {
                       <span
                         className="text-sm font-light tracking-[0.02em] text-[#2a2a2a]"
                         style={{ fontFamily: "var(--font-manrope)" }}
+                        dangerouslySetInnerHTML={{
+                          __html: item.name || "",
+                        }}
                       >
-                        {item.name}
+                        {/* {item.name} */}
                       </span>
 
                       <span

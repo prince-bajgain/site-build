@@ -132,8 +132,11 @@ export default function RoomsGridSection() {
               </div>
 
               <div className="flex flex-col gap-3 p-4">
-                <p className="text-xl font-semibold text-[#1a1a1a]">
-                  {room.name}
+                <p className="text-xl font-semibold text-[#1a1a1a]"
+                dangerouslySetInnerHTML={{
+            __html: room.name || "",
+          }}>
+                  {/* {room.name} */}
                 </p>
 
                 <div className="flex flex-wrap gap-x-1.5 gap-y-1">
@@ -141,8 +144,11 @@ export default function RoomsGridSection() {
                     <span
                       key={index}
                       className="text-[15px] font-light tracking-[0.04em] text-[#1a1a1a] before:mr-0.5 before:text-[#C9960C] before:content-['•']"
+                      dangerouslySetInnerHTML={{
+                        __html: a.name || "",
+                      }}
                     >
-                      {a.name}
+                      {/* {a.name} */}
                     </span>
                   ))}
                 </div>
