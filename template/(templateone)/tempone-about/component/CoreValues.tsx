@@ -17,7 +17,7 @@ const CoreValues = () => {
                         </p>
 
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-[2px] after:bg-primary after:mt-2 after:mx-auto"
+                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2 after:mx-auto"
                             style={{ fontFamily: "var(--font-cormorant)" }}
                         >
                             Our Core Values
@@ -29,7 +29,7 @@ const CoreValues = () => {
                         <ValuesSkeleton />
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {coreValues?.slice(0,3)?.map((value, index) => (
+                            {coreValues?.slice(0, 3)?.map((value, index) => (
                                 <div
                                     key={index}
                                     className="border border-primary bg-background rounded-sm px-8 py-10 text-center"
@@ -37,13 +37,15 @@ const CoreValues = () => {
                                     <h4
                                         className="text-[22px] font-bold text-primary mb-4"
                                         style={{ fontFamily: "var(--font-cormorant)" }}
-                                    >
-                                        {value.name}
+                                        dangerouslySetInnerHTML={{
+                                            __html: value.name || "",
+                                        }}>
+                                        {/* {value.name} */}
                                     </h4>
 
                                     <p
                                         className="text-primary text-sm leading-relaxed"
-                                        dangerouslySetInnerHTML={{ __html: value.description }}
+                                        dangerouslySetInnerHTML={{ __html: value.description || "" }}
                                     />
                                 </div>
                             ))}

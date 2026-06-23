@@ -58,8 +58,10 @@ export default function FacilitiesSection() {
                                 <span className="text-[16px] text-neutral-1 mb-4 font-light">
                                     {faclities.name}
                                 </span>
-                                <span className="text-[16px] text-neutral-1 mb-4 font-light">
-                                    {faclities.discription}
+                                <span className="text-[16px] text-neutral-1 mb-4 font-light" dangerouslySetInnerHTML={{
+                                    __html: faclities.discription || "",
+                                }}>
+                                    {/* {faclities.discription} */}
                                 </span>
                             </div>
                         ))

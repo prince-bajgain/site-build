@@ -37,8 +37,11 @@ export default function AboutSection() {
           </div>
 
           <div className="flex flex-col gap-6 text-sm sm:text-base leading-relaxed text-gray-700 font-light">
-            <p style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-              {mainTitle}
+            <p style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              dangerouslySetInnerHTML={{
+                __html: mainTitle || "",
+              }}>
+              {/* {mainTitle} */}
             </p>
           </div>
         </div>
