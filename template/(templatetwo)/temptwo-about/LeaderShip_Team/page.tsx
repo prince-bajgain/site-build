@@ -51,14 +51,18 @@ export default function LeadershipTeamSection() {
                   <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-2xl font-light text-[#463F37] mb-1"
-                  >
-                    {member.name}
+                    dangerouslySetInnerHTML={{
+                      __html: member?.name || "",
+                    }}>
+                    {/* {member.name} */}
                   </h3>
 
                   <p
                     className={`${inter.className} text-[11px] font-semibold tracking-[0.18em] uppercase text-[#6F6357]`}
-                  >
-                    {member.position}
+                    dangerouslySetInnerHTML={{
+                      __html: member?.position || "",
+                    }}>
+                    {/* {member.position} */}
                   </p>
                 </div>
               </div>

@@ -68,12 +68,17 @@ const GuestSection = () => {
               <p
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-xl md:text-2xl font-light text-foreground leading-[1.8] mb-4"
-              >
-                "{review.quote}"
+                dangerouslySetInnerHTML={{
+                  __html: review?.quote || "",
+                }}>
+                {/* "{review.quote}" */}
               </p>
 
-              <p className={`${inter.className} text-md md:text-[15px]  text-foreground `}>
-                {review.name}
+              <p className={`${inter.className} text-md md:text-[15px]  text-foreground `}
+                dangerouslySetInnerHTML={{
+                  __html: review?.name || "",
+                }}>
+                {/* {review.name} */}
               </p>
             </div>
 

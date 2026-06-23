@@ -32,8 +32,12 @@ const AboutSection = () => {
 
                         {/* Body */}
                         <div className="space-y-4 text-[16px] text-background/60 leading-[1.9] mb-10 max-w-7xl ">
-                            <p className={` ${inter.className} text-[15px] text-background/60 leading-relaxed max-w-7xl `}>
-                             {about_us?.title1}
+                            <p className={` ${inter.className} text-[15px] text-background/60 leading-relaxed max-w-7xl `}
+                             dangerouslySetInnerHTML={{
+                                 __html: about_us?.title1 || "",
+                             }}
+                             >
+                             {/* {about_us?.title1} */}
                             </p>
                         </div>
 

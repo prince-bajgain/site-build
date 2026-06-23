@@ -42,11 +42,19 @@ export default function AwardsSection() {
                                 className="mb-4 object-contain transition-transform duration-300"
                             />
 
-                            <h3 className="text-md md:text-lg font-bold text-background mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}>
-                                {award.title}
+                            <h3 className="text-md md:text-lg font-bold text-background mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}
+                             dangerouslySetInnerHTML={{
+                                 __html: award.title || "",
+                             }}
+                            >
+                                {/* {award.title} */}
                             </h3>
-                            <p className={`${inter.className} text-md md:text-[15px]  text-background `}>
-                                {award.description}
+                            <p className={`${inter.className} text-md md:text-[15px]  text-background `}
+                             dangerouslySetInnerHTML={{
+                                 __html: award.description || "",
+                             }}
+                            >
+                                {/* {award.description} */}
                             </p>
                         </div>
                     ))}

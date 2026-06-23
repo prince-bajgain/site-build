@@ -22,8 +22,10 @@ function MenuItem({
       {/* Name */}
       <span
         className={`${inter.className} text-foreground text-[16px]  whitespace-nowrap shrink-0`}
-      >
-        {name}
+        dangerouslySetInnerHTML={{
+          __html: name || "",
+        }}>
+        {/* {name} */}
       </span>
 
       {/* Dotted Line */}
