@@ -50,7 +50,7 @@ export default function AboutUS() {
             className="text-3xl sm:text-4xl lg:text-5xl font-light text-gray-900 tracking-tight"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            {aboutData?.title1 || "Our Story"}
+            Our Story
           </h2>
         </div>
 
@@ -66,7 +66,7 @@ export default function AboutUS() {
 
         <div className="flex flex-col gap-5">
           <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center">
-            {aboutData?.title2}
+            {aboutData?.title1}
           </p>
         </div>
       </section>

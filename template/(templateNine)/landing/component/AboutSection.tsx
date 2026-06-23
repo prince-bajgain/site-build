@@ -33,7 +33,7 @@ import { getImageUrl } from '@/utils/getImageUrl';
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
           >
-            {about_us?.title1}
+            Our Story
           </h1>
 
           {/* Decorative red SVG underline */}
@@ -43,7 +43,7 @@ import { getImageUrl } from '@/utils/getImageUrl';
 
           <div className="space-y-6 mt-4 text-[16px] leading-[1.9]  text-neutral-9 text-center lg:text-left">
             <p style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-              {about_us?.title2}
+              {about_us?.title1}
 
             </p>
           </div>

@@ -77,14 +77,14 @@ export default function AboutContent() {
                 About Us
               </p>
               <h2 className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans">
-                {safeAbout?.title1 || "Our Story"}
+                Our Story
               </h2>
             </div>
 
             {/* Right — Body Text */}
             <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
               <p className={inter.className}>
-                {safeAbout?.title2}
+                {safeAbout?.title1}
               </p>
             </div>
           </div>

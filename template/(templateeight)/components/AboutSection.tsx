@@ -43,7 +43,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="relative w-full shadow-xl aspect-[14/9] lg:aspect-[21/9]">
+        <div className="relative w-full shadow-xl aspect-14/9 lg:aspect-21/9">
           {mainImageUrl ? (
             <Image
               src={mainImageUrl}

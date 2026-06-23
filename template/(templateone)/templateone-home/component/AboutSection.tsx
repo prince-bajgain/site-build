@@ -25,13 +25,13 @@ const AboutSection = () => {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-4xl md:text-5xl font-light text-foregrounnd mb-3 leading-tight"
             >
-              {about_us?.title1}
+             Our Story
             </h2>
             <span className="block w-16 h-0.5 bg-primary mb-8" />
 
             {/* Body */}
             <p className="text-foreground leading-[1.9] text-sm md:text-[15px]">
-              {about_us?.title2}
+              {about_us?.title1}
             </p>
             {/* <p className="text-foreground leading-[1.9] text-sm md:text-[15px] mt-5">
               {about_us?.subtitle1}

@@ -44,11 +44,11 @@ const AboutContent = () => {
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-tight"
               >
-                {aboutUs?.title1 || "Our Story"}
+                Our Story
               </h2>
               <span className="block w-16 h-0.5 bg-primary mb-8" />
               <p className="text-foreground/80 leading-[1.9] text-sm md:text-[15px] mt-5">
-                {aboutUs?.title2}
+                {aboutUs?.title1}
               </p>
             </div>
 

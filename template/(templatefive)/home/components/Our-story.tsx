@@ -18,7 +18,7 @@ export default function OurStorySection() {
           className="text-3xl sm:text-4xl lg:text-5xl font-light text-gray-900 tracking-tight"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
         >
-          {about_us?.title1}
+          Our Story
         </h2>
       </div>
 

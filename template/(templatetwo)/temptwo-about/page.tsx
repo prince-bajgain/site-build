@@ -101,21 +101,15 @@ export default function AboutUsPage() {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-3xl md:text-7xl font-light text-foreground mb-6 leading-tight "
             >
-              {safeAbout?.title1}
+              Our Story
             </h2>
 
             {/* Body */}
             <div className="space-y-4 text-[16px] text-foreground leading-[1.9] mb-10 max-w-7xl ">
               <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
-                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
-                sophistication since 1892. Our grand architecture, impeccable service, and attention
-                to every detail create an unforgettable experience.
+               {safeAbout?.title1}
               </p>
-              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
-                From our Michelin-starred restaurant to our world-class spa, every moment at The
-                Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
-                and discerning travelers from around the globe.
-              </p>
+             
             </div>
 
             {/* Image */}
