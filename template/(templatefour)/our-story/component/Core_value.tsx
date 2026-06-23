@@ -88,11 +88,16 @@ export default function CoreValuesSection() {
                   <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-[22px] font-light text-foreground mb-3 leading-snug"
-                  >
-                    {value.name}
+                    dangerouslySetInnerHTML={{
+                      __html: value.name || "",
+                    }}>
+                    {/* {value.name} */}
                   </h3>
-                  <p className="text-[14px] leading-[1.85] text-foreground/25 max-w-120">
-                    {value.description}
+                  <p className="text-[14px] leading-[1.85] text-foreground/25 max-w-120"
+                    dangerouslySetInnerHTML={{
+                      __html: value.description || "",
+                    }}>
+                    {/* {value.description} */}
                   </p>
                 </div>
               </div>

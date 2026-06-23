@@ -37,13 +37,16 @@ export default function AboutSection() {
           </div>
 
           <div className="flex flex-col gap-6 text-sm sm:text-base leading-relaxed text-gray-700 font-light">
-            <p style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-              {mainTitle}
+            <p style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              dangerouslySetInnerHTML={{
+                __html: mainTitle || "",
+              }}>
+              {/* {mainTitle} */}
             </p>
           </div>
         </div>
 
-        <div className="relative w-full shadow-xl aspect-[14/9] lg:aspect-[21/9]">
+        <div className="relative w-full shadow-xl aspect-14/9 lg:aspect-21/9">
           {mainImageUrl ? (
             <Image
               src={mainImageUrl}

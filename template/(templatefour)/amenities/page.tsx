@@ -66,8 +66,10 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-background text-xl font-light tracking-wide"
-        >
-          {facility.name}
+          dangerouslySetInnerHTML={{
+            __html: facility.name || "",
+          }}>
+          {/* {facility.name} */}
         </h3>
       </div>
 
@@ -76,11 +78,15 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-background text-xl font-light tracking-wide mb-3"
-        >
-          {facility.name}
+          dangerouslySetInnerHTML={{
+            __html: facility.name || "",
+          }}>
         </h3>
-        <p className="text-background/85 text-sm leading-relaxed line-clamp-4">
-          {facility.description}
+        <p className="text-background/85 text-sm leading-relaxed line-clamp-4"
+          dangerouslySetInnerHTML={{
+            __html: facility.description || "",
+          }}>
+          {/* {facility.description} */}
         </p>
       </div>
     </div>
@@ -88,7 +94,7 @@ function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
 }
 
 export default function FacilitiesPage() {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const { data: facilities = [] } = useFacilitiesPage();
 
   useEffect(() => {

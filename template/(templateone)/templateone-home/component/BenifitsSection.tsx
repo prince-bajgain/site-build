@@ -34,7 +34,7 @@ export default function BenefitsSection() {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {benefits?.length > 0 ? (
-            benefits.slice(0,6).map((benefit:any) => (
+            benefits.slice(0, 6).map((benefit: any) => (
               <div
                 key={benefit.id}
                 className="border border-foreground bg-background p-8"
@@ -45,8 +45,10 @@ export default function BenefitsSection() {
                 >
                   {benefit.name}
                 </h3>
-                <p className="text-[14px] leading-[1.85] text-primary">
-                  {benefit.description}
+                <p className="text-[14px] leading-[1.85] text-primary" dangerouslySetInnerHTML={{
+                  __html: benefit.description || "",
+                }}>
+                  {/* {benefit.description} */}
                 </p>
               </div>
             ))

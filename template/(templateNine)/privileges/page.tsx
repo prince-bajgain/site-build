@@ -37,15 +37,19 @@ function FacilityCard({
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-lg font-semibold tracking-widest text-neutral-11"
-        >
-          {facility.name}
+          dangerouslySetInnerHTML={{
+            __html: facility.name || "",
+          }}>
+          {/* {facility.name} */}
         </h3>
 
         <p
           className="text-sm text-neutral-9 leading-[1.85]"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        >
-          {facility.description}
+          dangerouslySetInnerHTML={{
+            __html: facility.description || "",
+          }}>
+          {/* {facility.description} */}
         </p>
       </div>
     </div>
@@ -53,7 +57,7 @@ function FacilityCard({
 }
 
 export default function AmenitiesPage() {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (

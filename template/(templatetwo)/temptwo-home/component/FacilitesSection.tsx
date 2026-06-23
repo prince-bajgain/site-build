@@ -57,8 +57,12 @@ export default function FacilitiesSection() {
                                 className="text-primary mb-2"
                             />
 
-                            <span className="text-[14px] text-background">
-                                {faclities.name}
+                            <span className="text-[14px] text-background"
+                                dangerouslySetInnerHTML={{
+                                    __html: faclities.name || "",
+                                }}
+                            >
+                                {/* {faclities.name} */}
                             </span>
                         </div>
                     ))}

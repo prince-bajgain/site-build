@@ -130,8 +130,9 @@ export const RoomsSection = () => {
                               <h3
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                 className="text-2xl font-light text-foreground mb-3"
-                              >
-                                {room.name}
+                                dangerouslySetInnerHTML={{
+                                  __html: room.name || "",
+                                }}>
                               </h3>
                               {/* <div className="flex flex-wrap gap-x-4 gap-y-1">
                               {DEFAULT_AMENITIES.map((a) => (

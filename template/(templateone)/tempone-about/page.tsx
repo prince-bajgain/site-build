@@ -44,11 +44,13 @@ const AboutContent = () => {
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-tight"
               >
-                {aboutUs?.title1 || "Our Story"}
+                Our Story
               </h2>
               <span className="block w-16 h-0.5 bg-primary mb-8" />
-              <p className="text-foreground/80 leading-[1.9] text-sm md:text-[15px] mt-5">
-                {aboutUs?.title2}
+              <p className="text-foreground/80 leading-[1.9] text-sm md:text-[15px] mt-5" dangerouslySetInnerHTML={{
+                __html: aboutUs?.title1 || "",
+              }}>
+                {/* {aboutUs?.title1} */}
               </p>
             </div>
 
@@ -83,8 +85,10 @@ const AboutContent = () => {
                 <h4
                   className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  {aboutUs?.year_of_establishment || 0}
+                  dangerouslySetInnerHTML={{
+                    __html: aboutUs?.year_of_establishment || "",
+                  }}>
+                  {/* {aboutUs?.year_of_establishment || 0} */}
                 </h4>
               </div>
 
@@ -99,8 +103,10 @@ const AboutContent = () => {
                 <h4
                   className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  {aboutUs?.team_member_counts || 0}
+                  dangerouslySetInnerHTML={{
+                    __html: aboutUs?.team_member_counts || "",
+                  }}>
+                  {/* {aboutUs?.team_member_counts || 0} */}
                 </h4>
 
                 <span className="text-2xl md:text-3xl text-primary font-bold">
@@ -119,8 +125,10 @@ const AboutContent = () => {
                 <h4
                   className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  {aboutUs?.happy_guests_count || 0}
+                  dangerouslySetInnerHTML={{
+                    __html: aboutUs?.happy_guests_count || "",
+                  }}>
+                  {/* {aboutUs?.happy_guests_count || 0} */}
                 </h4>
 
                 <span className="text-2xl md:text-3xl text-primary font-bold">
@@ -139,8 +147,10 @@ const AboutContent = () => {
                 <h4
                   className="text-4xl md:text-5xl font-bold text-primary"
                   style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  {aboutUs?.awards_count || 0}
+                  dangerouslySetInnerHTML={{
+                    __html: aboutUs?.awards_count || "",
+                  }}>
+                  {/* {aboutUs?.awards_count || 0} */}
                 </h4>
 
                 <span className="text-2xl md:text-3xl text-primary font-bold">

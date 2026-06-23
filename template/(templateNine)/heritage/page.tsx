@@ -92,7 +92,7 @@ const Heritage = () => {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
             >
-              {aboutData?.title1 || "Our Story"}
+              Our Story
             </h1>
 
             {/* Decorative red SVG underline */}
@@ -101,8 +101,11 @@ const Heritage = () => {
             </div>
 
             <div className="space-y-6 mt-4 text-[15px] leading-[1.9]  text-neutral-600 text-center lg:text-left">
-              <p style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                {aboutData?.title2}
+              <p style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                dangerouslySetInnerHTML={{
+                  __html: aboutData?.title1 || "",
+                }}>
+                {/* {aboutData?.title1} */}
               </p>
             </div>
 

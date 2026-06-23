@@ -20,15 +20,16 @@ export const AboutSection = () => {
               // style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans "
             >
-              {about_us?.title1}
+              Our Story
             </h2>
           </div>
 
           {/* Right — Body Text */}
-          <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-foreground">
-            <p>
-              {about_us?.title2}
-            </p>
+          <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-foreground"
+            dangerouslySetInnerHTML={{
+              __html: about_us?.title1 || "",
+            }}>
+            {/* {about_us?.title1} */}
           </div>
         </div>
 

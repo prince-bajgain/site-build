@@ -53,7 +53,7 @@ export default function AwardsSection() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    {awards_and_recognition?.slice(0,4)?.map((award: any) => (
+                    {awards_and_recognition?.slice(0, 4)?.map((award: any) => (
                         <div
                             key={award.id}
                             className="flex flex-col items-center text-center border border-background/50 bg-background rounded-sm p-8 lg:p-12 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
@@ -72,12 +72,16 @@ export default function AwardsSection() {
                             <h3
                                 className="text-lg md:text-xl font-bold text-primary mb-3"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
-                            >
-                                {award.title}
+                                dangerouslySetInnerHTML={{
+                                    __html: award.title || "",
+                                }}>
+                                {/* {award.title} */}
                             </h3>
 
-                            <p className="text-sm md:text-[15px] text-primary/80 leading-relaxed">
-                                {award.description}
+                            <p className="text-sm md:text-[15px] text-primary/80 leading-relaxed" dangerouslySetInnerHTML={{
+                                __html: award.description || "",
+                            }}>
+                                {/* {award.description} */}
                             </p>
                         </div>
                     ))}

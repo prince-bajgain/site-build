@@ -25,7 +25,7 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
 
   return (
     <div className="group cursor-pointer"
-     onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
+      onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
       <div
         className="relative overflow-hidden"
         style={{ height: wide ? "490px" : "410px" }}
@@ -46,8 +46,10 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-foreground text-3xl md:text-4xl font-light mb-3 leading-snug"
-        >
-          {room.name}
+          dangerouslySetInnerHTML={{
+            __html: room?.name || "",
+          }}>
+          {/* {room.name} */}
         </h3>
 
         {/* Amenities */}
@@ -156,7 +158,7 @@ const RoomSection = () => {
             {/* Remaining rooms — 2-col grid */}
             {halfRooms.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {halfRooms?.slice(0,3).map((room) => (
+                {halfRooms?.slice(0, 3).map((room) => (
                   <RoomCard key={room.id} room={room} />
                 ))}
               </div>

@@ -24,14 +24,19 @@ function AwardCard({ award }: { award: any }) {
       <h3
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         className="text-xl font-light text-[#1A1A2E] mb-1 leading-snug"
-      >
-        {award.title}
+        dangerouslySetInnerHTML={{
+          __html: award.title || "",
+        }}>
+        {/* {award.title} */}
       </h3>
 
       {/* Description */}
       <p className="text-sm text-neutral-500 leading-[1.45] font-light"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-        {award.description}
+        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        dangerouslySetInnerHTML={{
+          __html: award.description || "",
+        }}>
+        {/* {award.description} */}
       </p>
     </div>
   );

@@ -7,9 +7,9 @@ import { getImageUrl } from "@/utils/getImageUrl";
 export default function GuestReviewsSection() {
   const { testemonials } = useAppSelector((state) => state.websiteContent);
 
- const reviews =
-  testemonials?.length > 0
-    ? testemonials.map((t: any) => ({
+  const reviews =
+    testemonials?.length > 0
+      ? testemonials.map((t: any) => ({
         id: t.id,
         quote:
           t.description ??
@@ -24,7 +24,7 @@ export default function GuestReviewsSection() {
           t.profile_image ??
           "",
       }))
-    : [];
+      : [];
 
   return (
     <section className="bg-foreground py-20 md:py-28">
@@ -52,8 +52,10 @@ export default function GuestReviewsSection() {
               className="border border-foreground/90 bg-background/20 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
             >
               {/* Quote */}
-              <p className="text-background text-[15px] leading-[1.85] font-light">
-                {t.quote }
+              <p className="text-background text-[15px] leading-[1.85] font-light" dangerouslySetInnerHTML={{
+                __html: t.quote || "",
+              }}>
+                {/* {t.quote } */}
               </p>
 
               {/* Author */}
@@ -67,8 +69,10 @@ export default function GuestReviewsSection() {
                     sizes="40px"
                   />
                 </div>
-                <span className="text-background text-[13px] font-semibold tracking-wide">
-                  {t.name}
+                <span className="text-background text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
+                  __html: t.name || "",
+                }}>
+                  {/* {t.name} */}
                 </span>
               </div>
             </div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import CoreValuesHimalaya from "./core_value/page";
-import {useEffect} from "react"
+import { useEffect } from "react"
 import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import { useBanners } from "@/hooks/public/banner";
@@ -29,10 +29,10 @@ export default function AboutUsPage() {
   const { aboutUs } = useTemplateAbout();
   const safeAbout = aboutUs ?? null;
 
-  useEffect(()=>{
-    console.log("About Us Data:",aboutUs);
-    
-  },[aboutUs])
+  useEffect(() => {
+    console.log("About Us Data:", aboutUs);
+
+  }, [aboutUs])
 
   const stats = safeAbout
     ? [
@@ -55,11 +55,11 @@ export default function AboutUsPage() {
     ]
     : [];
 
-    useEffect(() => {
-      if(safeAbout){
-        console.log("About Content:",safeAbout);
-      }
-    },[safeAbout])
+  useEffect(() => {
+    if (safeAbout) {
+      console.log("About Content:", safeAbout);
+    }
+  }, [safeAbout])
 
   return (
     <main className="bg-background min-h-screen">
@@ -101,21 +101,18 @@ export default function AboutUsPage() {
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
               className="text-3xl md:text-7xl font-light text-foreground mb-6 leading-tight "
             >
-              {safeAbout?.title1}
+              Our Story
             </h2>
 
             {/* Body */}
             <div className="space-y-4 text-[16px] text-foreground leading-[1.9] mb-10 max-w-7xl ">
-              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
-                Nestled in the heart of London&apos;s Mayfair, The Royal Hotel has been a beacon of
-                sophistication since 1892. Our grand architecture, impeccable service, and attention
-                to every detail create an unforgettable experience.
+              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}
+                dangerouslySetInnerHTML={{
+                  __html: safeAbout?.title1 || "",
+                }}>
+                {/* {safeAbout?.title1} */}
               </p>
-              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}>
-                From our Michelin-starred restaurant to our world-class spa, every moment at The
-                Royal is designed to exceed your expectations. We&apos;ve hosted royalty, dignitaries,
-                and discerning travelers from around the globe.
-              </p>
+
             </div>
 
             {/* Image */}
@@ -125,7 +122,7 @@ export default function AboutUsPage() {
             >
               {safeAbout?.section_img ? (
                 <Image
-                  src={process.env.NEXT_PUBLIC_SERVER_URL+safeAbout.section_img}
+                  src={process.env.NEXT_PUBLIC_SERVER_URL + safeAbout.section_img}
                   alt="Hotel Interior"
                   fill
                   className="object-cover object-center"
@@ -136,7 +133,7 @@ export default function AboutUsPage() {
           </div>
         </div>
         <div className="border mt-10 border-background grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-background">
-          {stats.map((stat,index) => (
+          {stats.map((stat, index) => (
             <div
               key={index}
               className="flex flex-col items-center justify-center py-10 px-6 text-center"
@@ -144,11 +141,16 @@ export default function AboutUsPage() {
               <p
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-none"
-              >
-                {stat.value}
+                dangerouslySetInnerHTML={{
+                  __html: stat?.value || "",
+                }}>
+                {/* {stat.value} */}
               </p>
-              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-foreground">
-                {stat.label}
+              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-foreground"
+                dangerouslySetInnerHTML={{
+                  __html: stat?.label || "",
+                }}>
+                {/* {stat.label} */}
               </p>
             </div>
           ))}

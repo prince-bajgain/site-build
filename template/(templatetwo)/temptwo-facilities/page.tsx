@@ -36,11 +36,16 @@ function FacilityCard({
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-2xl md:text-4xl font-light text-background mb-3 leading-snug"
-        >
-          {facility.name}
+          dangerouslySetInnerHTML={{
+            __html: facility?.name || "",
+          }}>
+          {/* {facility.name} */}
         </h3>
-        <p className={` ${inter.className}text-[12px] md:text-[16px] text-background/80 leading-[1.85]`}>
-          {facility.description}
+        <p className={` ${inter.className}text-[12px] md:text-[16px] text-background/80 leading-[1.85]`}
+          dangerouslySetInnerHTML={{
+            __html: facility?.description || "",
+          }}>
+          {/* {facility.description} */}
         </p>
       </div>
     </div>

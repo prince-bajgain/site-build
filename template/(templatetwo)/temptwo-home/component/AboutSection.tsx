@@ -27,13 +27,17 @@ const AboutSection = () => {
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             className="text-3xl md:text-7xl font-light text-background mb-6 leading-tight "
                         >
-                           {about_us?.title1}
+                           Our Story
                         </h2>
 
                         {/* Body */}
                         <div className="space-y-4 text-[16px] text-background/60 leading-[1.9] mb-10 max-w-7xl ">
-                            <p className={` ${inter.className} text-[15px] text-background/60 leading-relaxed max-w-7xl `}>
-                             {about_us?.title2}
+                            <p className={` ${inter.className} text-[15px] text-background/60 leading-relaxed max-w-7xl `}
+                             dangerouslySetInnerHTML={{
+                                 __html: about_us?.title1 || "",
+                             }}
+                             >
+                             {/* {about_us?.title1} */}
                             </p>
                         </div>
 

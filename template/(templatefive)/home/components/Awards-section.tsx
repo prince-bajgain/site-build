@@ -52,8 +52,11 @@ export default function AwardsSection() {
                     height={28}
                     className="object-cover transition-transform duration-300 hover:scale-110"
                   />
-                <span className="text-base text-gray-700 font-light tracking-wide text-center">
-                  {award.title}
+                <span className="text-base text-gray-700 font-light tracking-wide text-center"
+                dangerouslySetInnerHTML={{
+                __html: award.title || "",
+              }}>
+                  {/* {award.title} */}
                 </span>
               </div>
             );

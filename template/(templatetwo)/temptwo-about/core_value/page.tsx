@@ -32,19 +32,24 @@ export default function CoreValuesHimalaya() {
                             <div
                                 key={value.id}
                                 className={`p-10 lg:p-12 flex flex-col gap-5 ${index < coreValuesData.length - 1
-                                        ? "border-b md:border-b-0 md:border-r border-background"
-                                        : ""
+                                    ? "border-b md:border-b-0 md:border-r border-background"
+                                    : ""
                                     }`}
                             >
                                 <h3
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                     className="text-2xl font-light text-background leading-snug"
-                                >
-                                    {value.name}
+                                    dangerouslySetInnerHTML={{
+                                        __html: value?.name || "",
+                                    }}>
+                                    {/* {value.name} */}
                                 </h3>
 
-                                <p className={`${inter.className} text-[12px] text-background leading-[1.9]`}>
-                                    {value.description}
+                                <p className={`${inter.className} text-[12px] text-background leading-[1.9]`}
+                                    dangerouslySetInnerHTML={{
+                                        __html: value?.description || "",
+                                    }}>
+                                    {/* {value.description} */}
                                 </p>
                             </div>
                         ))

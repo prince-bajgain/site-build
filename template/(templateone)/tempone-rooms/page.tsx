@@ -160,12 +160,18 @@ const RoomsContent = () => {
                                     <div className="flex justify-between px-4 py-3">
                                         <div>
                                             <h5 className="text-[20px] font-bold"
-                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                                {room.name}
+                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                                dangerouslySetInnerHTML={{
+                                                    __html: room.name || "",
+                                                }}>
+                                                {/* {room.name} */}
                                             </h5>
                                             <p className="text-[17px] font-medium mt-1"
-                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                                {room.capacity} Guest · {room.slug}
+                                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                                dangerouslySetInnerHTML={{
+                                                    __html: room.capacity || "",
+                                                }}>
+                                                {/* {room.capacity} Guest · {room.slug} */}
                                             </p>
                                         </div>
 

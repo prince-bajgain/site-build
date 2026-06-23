@@ -44,12 +44,17 @@ export default function BenefitsSection() {
                 <h3
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   className="text-xl md:text-2xl font-medium text-foreground mb-5 leading-snug"
-                >
-                  {benefit.name}
+                  dangerouslySetInnerHTML={{
+                    __html: benefit?.name || "",
+                  }}>
+                  {/* {benefit.name} */}
                 </h3>
 
-                <p className={`${inter.className} text-[15px] leading-[1.85] text-foreground/80`}>
-                  {benefit.description}
+                <p className={`${inter.className} text-[15px] leading-[1.85] text-foreground/80`}
+                  dangerouslySetInnerHTML={{
+                    __html: benefit?.description || "",
+                  }} >
+                  {/* {benefit.description} */}
                 </p>
               </div>
             ))

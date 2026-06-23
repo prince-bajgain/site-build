@@ -81,11 +81,14 @@ const FacilitiesPage = () => {
                                         <h3
                                             className="relative text-3xl md:text-4xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2"
                                             style={{ fontFamily: 'var(--font-cormorant)' }}
-                                        >
-                                            {facility.name}
+                                            dangerouslySetInnerHTML={{
+                                                __html: facility.name || "",
+                                            }}>
+                                            {/* {facility.name} */}
                                         </h3>
-                                        <p className="text-[16px] font-medium text-foreground/80 leading-relaxed">
-                                            {facility.description}
+                                        <p className="text-[16px] font-medium text-foreground/80 leading-relaxed"
+                                            dangerouslySetInnerHTML={{ __html: facility.description || "" }}>
+                                            {/* {facility.description} */}
                                         </p>
                                     </div>
                                 </div>

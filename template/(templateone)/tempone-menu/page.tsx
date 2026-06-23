@@ -88,8 +88,11 @@ const MenuPage = () => {
                                                                 key={item.id}
                                                                 className="flex items-center justify-between py-3 border-b border-foreground"
                                                             >
-                                                                <span className="text-[16px] text-foreground/80">
-                                                                    {item.name}
+                                                                <span className="text-[16px] text-foreground/80"
+                                                                    dangerouslySetInnerHTML={{
+                                                                        __html: item.name || "",
+                                                                    }}>
+                                                                    {/* {item.name} */}
                                                                 </span>
                                                                 <span className="text-[16px] text-foreground/80 font-medium">
                                                                     Rs {item.price}
