@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react"
+import { useMemo, useState, type Dispatch, type SetStateAction } from "react"
 
 import { CalendarDays, SlidersHorizontal } from "lucide-react"
 
@@ -22,27 +22,21 @@ type RoomBookingsFilters = {
   statuses: string[]
 }
 
-type RoomOption = {
-  id: number
-  roomNo: string
-}
-
-
 type RoomBookingsFilterPanelProps = {
   className?: string
   onApply?: (filters: RoomBookingsFilters) => void
-
-  roomOptions: RoomOption[]
-  statusOptions: string[]
 }
 
-export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statusOptions }: RoomBookingsFilterPanelProps) {
+const roomOptions = ["Room 201", "Room 202", "Room 203", "Room 204", "Room 205"]
+const statusOptions = ["Available", "Occupied", "Maintenance", "Needs Cleaning"]
+
+export function RoomBookingsFilterPanel({ className, onApply }: RoomBookingsFilterPanelProps) {
   const [open, setOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<RoomFilterSection>("room")
+  const [selectedRooms, setSelectedRooms] = useState<string[]>(["Room 201"])
   const [checkInDate, setCheckInDate] = useState("")
   const [checkOutDate, setCheckOutDate] = useState("")
-  const [selectedRooms, setSelectedRooms] = useState<string[]>([])
-  const [selectedStatuses, setSelectedStatuses] = useState<string[]>([])
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>(["Available"])
 
   const hasSelectedFilters = useMemo(
     () =>
@@ -66,6 +60,8 @@ export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statu
     })
   }
 
+  const checkboxOptions = activeSection === "room" ? roomOptions : statusOptions
+  const selectedOptions = activeSection === "room" ? selectedRooms : selectedStatuses
   const toggleSelectedOption = (value: string) => {
     if (activeSection === "room") {
       toggleFilterValue(value, setSelectedRooms)
@@ -83,17 +79,12 @@ export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statu
       checkOutDate,
       statuses: selectedStatuses,
     })
-
     setOpen(false)
   }
 
- const handleCancel = () => {
-  setSelectedRooms([])
-  setSelectedStatuses([])
-  setCheckInDate("")
-  setCheckOutDate("")
-  setOpen(false)
-}
+  const handleCancel = () => {
+    setOpen(false)
+  }
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -179,45 +170,24 @@ export function RoomBookingsFilterPanel({ className, onApply, roomOptions, statu
                 </div>
               </div>
             ) : (
-              <div className={cn("grid gap-x-6 gap-y-3", checkboxGridColumns)}>
-                {activeSection === "room"
-                  ? roomOptions.map((room) => {
-                    const value = String(room.id)
-                    const checked = selectedRooms.includes(value)
+              <div className="space-y-3 p-4">
+                <div className={cn("grid gap-x-6 gap-y-3", checkboxGridColumns)}>
+                  {checkboxOptions.map((option) => {
+                    const checked = selectedOptions.includes(option)
 
                     return (
-                      <label
-                        key={room.id}
-                        className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
-                      >
+                      <label key={option} className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
                         <input
                           type="checkbox"
                           checked={checked}
-                          onChange={() => toggleSelectedOption(value)}
+                          onChange={() => toggleSelectedOption(option)}
                           className="size-4 rounded-sm border-border accent-primary-6"
                         />
-                        {room.roomNo}
-                      </label>
-                    )
-                  })
-                  : statusOptions.map((status) => {
-                    const checked = selectedStatuses.includes(status)
-
-                    return (
-                      <label
-                        key={status}
-                        className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleSelectedOption(status)}
-                          className="size-4 rounded-sm border-border accent-primary-6"
-                        />
-                        {status}
+                        {option}
                       </label>
                     )
                   })}
+                </div>
               </div>
             )}
 

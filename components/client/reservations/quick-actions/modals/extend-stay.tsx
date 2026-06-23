@@ -24,8 +24,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { extendReservation } from "@/services/client/dashboard/check-in.api";
 import { ReservationList } from "@/schema/client/reservation/reservation.schema";
+import { extendReservation } from "@/services/client/dashboard/reservation.api";
 
 interface ExtendStayModalProps {
   open: boolean;
