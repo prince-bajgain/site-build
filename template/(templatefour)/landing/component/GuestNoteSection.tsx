@@ -61,8 +61,10 @@ export default function GuestNoteSection() {
                     A Guest&apos;s Note
                 </p>
 
-                <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold">
-                    {review.quote}
+                <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold"
+                    dangerouslySetInnerHTML={{
+                        __html: review?.quote || "",
+                    }}>
                 </h2>
 
                 {/* User */}
@@ -81,8 +83,10 @@ export default function GuestNoteSection() {
                     </div>
 
                     {/* Name */}
-                    <p className="text-[13px] tracking-[0.12em] uppercase text-background">
-                        {review.name}
+                    <p className="text-[13px] tracking-[0.12em] uppercase text-background"
+                        dangerouslySetInnerHTML={{
+                            __html: review?.name || "",
+                        }}>
                     </p>
                 </div>
 

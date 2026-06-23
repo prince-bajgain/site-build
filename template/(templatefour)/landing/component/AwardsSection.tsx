@@ -32,21 +32,27 @@ export default function AwardsSection() {
                                 key={award.id}
                                 className="flex flex-col items-center justify-center border bg-background border-primary rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
                             >
-                            <Image
-                                src={getImageUrl(award.image)}
-                                alt={award.title}
-                                width={80}
-                                height={80}
-                                className="mb-4 object-contain transition-transform duration-300"
-                            />
-                            {/* <Award className="w-12 h-12 text-primary mb-6" strokeWidth={1} /> */}
-                            <h3 className="text-md md:text-lg font-bold text-foreground mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}>
-                                {award.title}
-                            </h3>
-                            <p className="text-md md:text-[14px]  text-foreground/80 ">
-                                {award.description}
-                            </p>
-                        </div>
+                                <Image
+                                    src={getImageUrl(award.image)}
+                                    alt={award.title}
+                                    width={80}
+                                    height={80}
+                                    className="mb-4 object-contain transition-transform duration-300"
+                                />
+                                {/* <Award className="w-12 h-12 text-primary mb-6" strokeWidth={1} /> */}
+                                <h3 className="text-md md:text-lg font-bold text-foreground mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}
+                                    dangerouslySetInnerHTML={{
+                                        __html: award?.title || "",
+                                    }}>
+                                    {/* {award.title} */}
+                                </h3>
+                                <p className="text-md md:text-[14px]  text-foreground/80 "
+                                    dangerouslySetInnerHTML={{
+                                        __html: award?.description || "",
+                                    }}>
+                                    {/* {award.description} */}
+                                </p>
+                            </div>
                         ))) :
                         <div className="col-span-full flex items-center justify-center min-h-64 py-20">
                             <p

@@ -35,8 +35,11 @@ function MenuSection({
   return (
     <div className="flex flex-col">
       <div className="mb-4">
-        <h2 className="font-playfair text-2xl font-semibold text-foreground mb-2">
-          {title}
+        <h2 className="font-playfair text-2xl font-semibold text-foreground mb-2"
+          dangerouslySetInnerHTML={{
+            __html: title || "",
+          }}>
+          {/* {title} */}
         </h2>
         <div className="h-px bg-primary w-full opacity-40" />
       </div>
@@ -47,7 +50,12 @@ function MenuSection({
             key={idx}
             className="flex items-center justify-between py-3 border-b border-background last:border-b-0"
           >
-            <span className="text-lg text-foreground">{item.name}</span>
+            <span className="text-lg text-foreground"
+              dangerouslySetInnerHTML={{
+                __html: item.name || "",
+              }}>
+              {/* {item.name} */}
+            </span>
             <span className="text-lg text-foreground/60 ml-4 shrink-0">
               {item.price}
             </span>

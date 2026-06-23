@@ -90,11 +90,17 @@ const LeaderShipTeam = () => {
                     />
                   </div>
                   <div className="p-6 text-center">
-                    <h4 className="text-xl font-bold text-neutral-11 mb-2 font-gill-sans">
-                      {member.name}
+                    <h4 className="text-xl font-bold text-neutral-11 mb-2 font-gill-sans"
+                      dangerouslySetInnerHTML={{
+                        __html: member.name || "",
+                      }}>
+                      {/* {member.name} */}
                     </h4>
-                    <p className="text-neutral-11 text-sm tracking-wide font-gill-sans">
-                      {member.position}
+                    <p className="text-neutral-11 text-sm tracking-wide font-gill-sans"
+                      dangerouslySetInnerHTML={{
+                        __html: member.position || "",
+                      }}>
+                      {/* {member.position} */}
                     </p>
                   </div>
                 </div>

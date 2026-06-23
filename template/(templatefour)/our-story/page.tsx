@@ -13,36 +13,36 @@ import { getImageUrl } from "@/utils/getImageUrl";
 const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutContent() {
-   const {data: banner} = useBanners();
-   const { aboutUs } = useTemplateAbout();
-   const safeAbout = aboutUs ?? null;
- 
-   const stats = safeAbout
-     ? [
-       {
-         label: "Team Members",
-         value: safeAbout.team_member_counts ?? 0,
-       },
-       {
-         label: "Year of Establishment",
-         value: safeAbout.year_of_establishment ?? "-",
-       },
-       {
-         label: "Awards",
-         value: safeAbout.awards_count ?? 0,
-       },
-       {
-         label: "Awards",
-         value: safeAbout.awards_count ?? 0,
-       },
-     ]
-     : [];
- 
-     useEffect(() => {
-       if(safeAbout){
-         console.log("About Content:",safeAbout);
-       }
-     },[safeAbout])
+  const { data: banner } = useBanners();
+  const { aboutUs } = useTemplateAbout();
+  const safeAbout = aboutUs ?? null;
+
+  const stats = safeAbout
+    ? [
+      {
+        label: "Team Members",
+        value: safeAbout.team_member_counts ?? 0,
+      },
+      {
+        label: "Year of Establishment",
+        value: safeAbout.year_of_establishment ?? "-",
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+      {
+        label: "Awards",
+        value: safeAbout.awards_count ?? 0,
+      },
+    ]
+    : [];
+
+  useEffect(() => {
+    if (safeAbout) {
+      console.log("About Content:", safeAbout);
+    }
+  }, [safeAbout])
 
   return (
     <div>
@@ -83,8 +83,11 @@ export default function AboutContent() {
 
             {/* Right — Body Text */}
             <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
-              <p className={inter.className}>
-                {safeAbout?.title1}
+              <p className={inter.className}
+                dangerouslySetInnerHTML={{
+                  __html: safeAbout?.title1 || "",
+                }}>
+                {/* {safeAbout?.title1} */}
               </p>
             </div>
           </div>
@@ -103,17 +106,23 @@ export default function AboutContent() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-4 lg:pt-16">
-            {stats.map((item,index) => (
+            {stats.map((item, index) => (
               <div
                 key={`${item.label}-${index}`}
                 className="flex flex-col items-center text-center"
               >
-                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-primary md:text-[42px]">
-                  {item.value}
+                <h3 className="mb-3 text-[36px] font-semibold font-gill-sans text-primary md:text-[42px]"
+                  dangerouslySetInnerHTML={{
+                    __html: item.value || "",
+                  }}>
+                  {/* {item.value} */}
                 </h3>
 
-                <p className="max-w-42.5 text-[11px] uppercase tracking-[0.15em] text-foreground/60 md:text-xs font-gill-sans">
-                  {item.label}
+                <p className="max-w-42.5 text-[11px] uppercase tracking-[0.15em] text-foreground/60 md:text-xs font-gill-sans"
+                  dangerouslySetInnerHTML={{
+                    __html: item.label || "",
+                  }}>
+                  {/* {item.label} */}
                 </p>
               </div>
             ))}
