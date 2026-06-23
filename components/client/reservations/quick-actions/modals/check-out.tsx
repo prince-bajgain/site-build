@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/select";
 
 import { ReservationList } from "@/schema/client/reservation/reservation.schema";
-
+import { checkOutReservation } from "@/services/client/dashboard/reservation.api";
 
 interface CheckOutModalProps {
 	open: boolean;
