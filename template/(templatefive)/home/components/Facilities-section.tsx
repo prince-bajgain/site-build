@@ -61,8 +61,11 @@ export default function FacilitiesSection() {
                     unoptimized
                     className="text-primary mb-2"
                   />
-                  <span className="text-[20px] text-gray-700 font-light tracking-wide text-center">
-                    {faclities.name}
+                  <span className="text-[20px] text-gray-700 font-light tracking-wide text-center"
+                    dangerouslySetInnerHTML={{
+                      __html: faclities.name || "",
+                    }}>
+                    {/* {faclities.name} */}
                   </span>
                 </div>
               )

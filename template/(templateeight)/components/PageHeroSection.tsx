@@ -29,7 +29,7 @@ export default function PageHeroSection({
   const imageSrc = getImageUrl(banner?.[bannerKey] ?? null);
 
   return (
-    <section className="relative w-full h-[45vh] min-h-[280px] md:h-[47vh] overflow-hidden">
+    <section className="relative w-full h-[45vh] min-h-[280px] md:h-[60vh] overflow-hidden">
       <div className="absolute inset-0 z-0">
         {imageSrc ? (
           <Image
