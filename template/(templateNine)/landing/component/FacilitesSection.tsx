@@ -56,8 +56,10 @@ export default function FacilitiesIconSection() {
                   <p
                     className="text-[16px] text-neutral-11 font-light tracking-wide"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    {facility.name}
+                  dangerouslySetInnerHTML={{
+                    __html: facility.name || "",
+                  }} >
+                    {/*  */}
                   </p>
                 </div>
               ))}

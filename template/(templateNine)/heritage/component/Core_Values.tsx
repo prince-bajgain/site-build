@@ -5,7 +5,7 @@ import Image from 'next/image'
 export default function CoreValuesSection() {
 
   const { data: coreValues = [], isLoading } = useCoreValues();
-  
+
   return (
     <section className="bg-neutral-2 py-20 lg:py-28">
       <div className="max-w-7xl mx-auto  ">
@@ -38,7 +38,7 @@ export default function CoreValuesSection() {
             >
               {/* Large faded number */}
               <span className="absolute top-2 left-8 text-[80px] font-light text-neutral-5 leading-none select-none"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 {value.id}
               </span>
@@ -47,13 +47,17 @@ export default function CoreValuesSection() {
               <div className="relative z-10 mt-16">
                 <h3 className="text-xl font-bold text-neutral-11 mb-4"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  {value.name}
+                  dangerouslySetInnerHTML={{
+                    __html: value.name || "",
+                  }}>
+                  {/* {value.name} */}
                 </h3>
                 <p className="text-sm text-neutral-9 leading-[1.85]"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  {value.description}
+                  dangerouslySetInnerHTML={{
+                    __html: value.description || "",
+                  }}>
+                  {/* {value.description} */}
                 </p>
               </div>
             </div>

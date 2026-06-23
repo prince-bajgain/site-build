@@ -7,7 +7,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 
 const Flavors = () => {
-    const {data: banner} = useBanners();
+    const { data: banner } = useBanners();
     const {
         restaurantMenuData,
         resturantMenuCategoryList,
@@ -139,8 +139,10 @@ const Flavors = () => {
                                                 "'Cormorant Garamond', serif",
                                         }}
                                         className="text-neutral-11 text-[18px] font-medium"
-                                    >
-                                        {item.name}
+                                        dangerouslySetInnerHTML={{
+                                            __html: item.name || "",
+                                        }}>
+                                        {/* {item.name} */}
                                     </span>
 
                                     <span

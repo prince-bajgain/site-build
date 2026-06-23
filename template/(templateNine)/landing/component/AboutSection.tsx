@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useAppSelector } from '@/store/hooks'
 import { getImageUrl } from '@/utils/getImageUrl';
 
- export default function AboutSection(){
+export default function AboutSection() {
 
   const { about_us } = useAppSelector((state) => state.websiteContent);
   return (
@@ -25,8 +25,10 @@ import { getImageUrl } from '@/utils/getImageUrl';
           <p
             className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            {about_us?.banner_title}
+            dangerouslySetInnerHTML={{
+              __html: about_us?.banner_title || "",
+            }}>
+            {/* {about_us?.banner_title} */}
           </p>
 
           <h1
@@ -42,8 +44,11 @@ import { getImageUrl } from '@/utils/getImageUrl';
           </div>
 
           <div className="space-y-6 mt-4 text-[16px] leading-[1.9]  text-neutral-9 text-center lg:text-left">
-            <p style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-              {about_us?.title1}
+            <p style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              dangerouslySetInnerHTML={{
+                __html: about_us?.title1 || "",
+              }}>
+              {/* {about_us?.title1} */}
 
             </p>
           </div>

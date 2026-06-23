@@ -101,8 +101,11 @@ const Heritage = () => {
             </div>
 
             <div className="space-y-6 mt-4 text-[15px] leading-[1.9]  text-neutral-600 text-center lg:text-left">
-              <p style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                {aboutData?.title1}
+              <p style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                dangerouslySetInnerHTML={{
+                  __html: aboutData?.title1 || "",
+                }}>
+                {/* {aboutData?.title1} */}
               </p>
             </div>
 

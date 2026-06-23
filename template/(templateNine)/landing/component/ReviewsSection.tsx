@@ -24,8 +24,10 @@ function ReviewCard({ review }: { review: any }) {
       <h3
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         className="text-2xl font-light text-neutral-11 mb-0"
-      >
-        {review.name}
+        dangerouslySetInnerHTML={{
+          __html: review.name || "",
+        }}>
+        {/* {review.name} */}
       </h3>
 
       {/* Decorative line */}
@@ -41,8 +43,10 @@ function ReviewCard({ review }: { review: any }) {
       {/* Quote */}
       <p className="text-sm text-neutral-9 leading-normal font-light"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-      >
-        {review.quote}
+        dangerouslySetInnerHTML={{
+          __html: review.quote || "",
+        }}>
+        {/* {review.quote} */}
       </p>
     </div>
   );

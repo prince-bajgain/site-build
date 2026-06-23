@@ -48,7 +48,7 @@ const BenifitsSection = () => {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 min-h-87.5 ">
           {benefits?.length > 0 ? (
-            benefits.slice(0,6).map((value:any) => (
+            benefits.slice(0, 6).map((value: any) => (
               <div
                 key={value.id}
                 className="relative bg-neutral-1 px-10 py-12 flex flex-col shadow-xl hover:shadow-2xl"
@@ -63,13 +63,17 @@ const BenifitsSection = () => {
                 <div className="relative z-10 mt-16">
                   <h3 className="text-xl font-bold text-neutral-11 mb-4"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    {value.name}
+                    dangerouslySetInnerHTML={{
+                      __html: value.name || "",
+                    }}>
+                    {/* {value.name} */}
                   </h3>
                   <p className="text-sm text-neutral-9 leading-[1.85]"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    {value.description}
+                    dangerouslySetInnerHTML={{
+                      __html: value.description || "",
+                    }}>
+                    {/* {value.description} */}
                   </p>
                 </div>
               </div>
