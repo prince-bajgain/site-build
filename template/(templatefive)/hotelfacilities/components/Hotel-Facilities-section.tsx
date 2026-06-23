@@ -59,15 +59,21 @@ export default function  HotelFacilitiesSection() {
                       fontFamily: "var(--font-cormorant)",
                       letterSpacing: "-0.01em",
                     }}
+                    dangerouslySetInnerHTML={{
+                      __html: facility.title || "",
+                    }}
                   >
-                    {facility.title}
+                    {/* {facility.title} */}
                   </h3>
 
                   <p
                     className="text-sm lg:text-base font-light leading-relaxed text-[#888]"
                     style={{ fontFamily: "var(--font-manrope)" }}
+                    dangerouslySetInnerHTML={{
+                      __html: facility.description || "",
+                    }}
                   >
-                    {facility.description}
+                    {/* {facility.description} */}
                   </p>
                 </div>
               </div>
