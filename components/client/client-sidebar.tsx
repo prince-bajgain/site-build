@@ -19,6 +19,7 @@ import {
   Users,
   Wrench,
   Settings2,
+  Book,
 } from "lucide-react"
 
 import {
@@ -38,7 +39,8 @@ import { Button } from "@/components/ui/button"
 
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { title: "Bookings", href: "/bookings", icon: ReceiptText },
+  { title: "Website Bookings", href: "/bookings", icon: ReceiptText },
+  { title: "Reservations", href: "/reservations", icon: Book },
  {
     title: "Rooms",
     icon: Building2,

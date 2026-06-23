@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useState } from "react"
 
 import { Search } from "lucide-react"
 
@@ -16,35 +16,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { BookingRow, ClientDashboardBooking } from "@/types/client/dashboard/booking-table.types"
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types"
 
 import {
   type RoomBookingAction,
   RoomBookingRowActionsMenu,
 } from "./table/row-actions-menu"
-
+import { BookingDetailsModal } from "@/components/client/dashboard/quick-actions/modals/booking-details"
+import { CancelReservationModal } from "@/components/client/dashboard/quick-actions/modals/cancel-reservation"
+import { CheckInModal } from "@/components/client/dashboard/quick-actions/modals/check-in"
+import { CheckOutModal } from "@/components/client/dashboard/quick-actions/modals/check-out"
+import { ExtendStayModal } from "@/components/client/dashboard/quick-actions/modals/extend-stay"
 import { RoomBookingsFilterPanel } from "./table/filter-panel"
-import { BookingDetailsModal } from "../dashboard/quick-actions/modals/booking-details"
-import { CheckInModal } from "../dashboard/quick-actions/modals/check-in"
-import { CheckOutModal } from "../dashboard/quick-actions/modals/check-out"
-import { ExtendStayModal } from "../dashboard/quick-actions/modals/extend-stay"
-import { CancelReservationModal } from "../dashboard/quick-actions/modals/cancel-reservation"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[]
-  isLoading?: boolean
-  onFilterChange?: (filters: Record<string, string>) => void
 }
 
-const getRoomId = (booking: ClientDashboardBooking) => {
-  if (typeof booking.room === "object" && booking.room !== null) {
-    return booking.room.id
-  }
-
-  return booking.room
-}
-
-export function RoomBookingsPanel({ rows, isLoading, onFilterChange }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -53,56 +42,6 @@ export function RoomBookingsPanel({ rows, isLoading, onFilterChange }: RoomBooki
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
-
-
-  const roomOptions = useMemo(
-  () =>
-    [...new Map(
-      rows.map(row => [
-        getRoomId(row.raw),
-        {
-          id: getRoomId(row.raw),
-          roomNo: row.roomNo,
-        },
-      ])
-    ).values()],
-  [rows]
-)
-
-  const statusOptions = useMemo(
-    () => [...new Set(rows.map(row => row.status))],
-    [rows]
-  );
-
-
-  useEffect(() => {
-    console.log("Rows Options:", roomOptions)
-  }, [roomOptions])
-
-
-  if (isLoading) {
-    return (
-      <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
-        <CardHeader className="border-b border-border/40 py-3">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-2">
-              <CardTitle className="text-xl font-semibold text-foreground">Room Bookings</CardTitle>
-              <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
-                Loading...
-              </Badge>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
-          <div className="space-y-2 p-4">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-10 bg-neutral-3 rounded animate-pulse" />
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    )
-  }
 
   const openBookingDetails = (booking: BookingRow) => {
     setSelectedBooking(booking)
@@ -166,7 +105,7 @@ export function RoomBookingsPanel({ rows, isLoading, onFilterChange }: RoomBooki
           <div className="flex items-center gap-2">
             <CardTitle className="text-xl font-semibold text-foreground">Room Bookings</CardTitle>
             <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
-              {rows.length} {rows.length === 1 ? "Booking" : "Bookings"}
+              10 New Bookings
             </Badge>
           </div>
 
@@ -179,34 +118,7 @@ export function RoomBookingsPanel({ rows, isLoading, onFilterChange }: RoomBooki
               />
             </div>
 
-            <RoomBookingsFilterPanel
-              className="rounded-none"
-              roomOptions={roomOptions}
-              statusOptions={statusOptions}
-              onApply={(filters) => {
-                const params: Record<string, string> = {}
-
-                 console.log("Filters received in panel", filters)
-
-
-                if (filters.rooms.length) {
-                  params.room = filters.rooms[0]
-                }
-
-                if (filters.statuses.length) {
-                  params.status = filters.statuses.join(",")
-                }
-
-                if (filters.checkInDate) {
-                  params.check_in = filters.checkInDate
-                }
-
-                if (filters.checkOutDate) {
-                  params.check_out = filters.checkOutDate
-                }
-                onFilterChange?.(params)
-              }}
-            />
+            <RoomBookingsFilterPanel className="rounded-none" />
           </div>
         </div>
       </CardHeader>

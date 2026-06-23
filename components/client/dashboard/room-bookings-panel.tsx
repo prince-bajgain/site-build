@@ -18,16 +18,12 @@ import {
 } from "@/components/ui/table"
 import type { BookingRow, ClientDashboardBooking } from "@/types/client/dashboard/booking-table.types"
 
-import {
-  type RoomBookingAction,
-  RoomBookingRowActionsMenu,
-} from "./table/row-actions-menu"
+import { RoomBookingsFilterPanel } from "./table/filter-panel"
 import { BookingDetailsModal } from "./quick-actions/modals/booking-details"
-import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
 import { ExtendStayModal } from "./quick-actions/modals/extend-stay"
-import { RoomBookingsFilterPanel } from "./table/filter-panel"
+import { CancelReservationModal } from "./quick-actions/modals/cancel-reservation"
 
 type RoomBookingsPanelProps = {
   rows: BookingRow[],
@@ -45,7 +41,7 @@ const getRoomId = (booking: ClientDashboardBooking) => {
   return booking.room
 }
 
-export function RoomBookingsPanel({ rows, allRows,isLoading,rooms, onFilterChange }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rows, allRows,isLoading, onFilterChange }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -114,33 +110,6 @@ export function RoomBookingsPanel({ rows, allRows,isLoading,rooms, onFilterChang
     }
   }
 
-  const handleRowActionSelect = (action: RoomBookingAction, booking: BookingRow) => {
-    if (action === "details") {
-      openBookingDetails(booking)
-      return
-    }
-
-    if (action === "check-in") {
-      setIsCheckInModalOpen(true)
-      return
-    }
-
-    if (action === "check-out") {
-      setSelectedCheckOutBookingId(booking.id)
-      setIsCheckOutModalOpen(true)
-      return
-    }
-
-    if (action === "extend-stay") {
-      setSelectedExtendBookingId(booking.id)
-      setIsExtendStayModalOpen(true)
-      return
-    }
-
-    if (action === "cancel-reservation") {
-      setIsCancelReservationModalOpen(true)
-    }
-  }
 
   const isInteractiveTarget = (target: EventTarget | null) => {
     const element = target as HTMLElement | null
@@ -257,12 +226,6 @@ export function RoomBookingsPanel({ rows, allRows,isLoading,rooms, onFilterChang
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
-                  <TableCell className="w-16 pl-4 pr-6 py-2 text-right">
-                    <RoomBookingRowActionsMenu
-                      booking={row}
-                      onActionSelect={handleRowActionSelect}
-                    />
-                  </TableCell>
                 </TableRow>
               )
             })}
@@ -270,11 +233,11 @@ export function RoomBookingsPanel({ rows, allRows,isLoading,rooms, onFilterChang
         </Table>
       </CardContent>
 
-      <BookingDetailsModal
+      {/* <BookingDetailsModal
         open={isBookingDetailsOpen}
         onOpenChange={closeBookingDetails}
         booking={selectedBooking}
-      />
+      /> */}
       <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
       <CheckOutModal
         open={isCheckOutModalOpen}
