@@ -60,7 +60,7 @@ export default function GuestReviewsSection() {
 
               {/* Author */}
               <div className="flex items-center gap-3">
-                <div className="relative w-15 h-20 shrink-0 overflow-hidden">
+                <div className="relative w-14 h-14 shrink-0 overflow-hidden">
                   <Image
                     src={getImageUrl(t.avatar)}
                     alt={t.name}
