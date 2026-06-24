@@ -3,7 +3,7 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TempFourBookingConfirmedPage from "@/template/(templatefour)/reservations/BookingConformation";
 import TempNineBookingConfirmedPage from "@/template/(templateNine)/your-stay/components/BookingConformation";
 import TempOneBookingConfirmedPage from "@/template/(templateone)/tempone-booking/component/BookingConformation";
-import TempEightBookingConfirmedPage from "@/template/(templateeight)/booking/BookingConformation";
+import TempEightBookingConfirmedPage from "@/template/(templateeight)/booking/components/BookingConformation";
 import { Suspense } from "react";
 import TempTwoBookingConfirmedPage from "@/template/(templatetwo)/temptwo-booking/component/BookingConformation";
 

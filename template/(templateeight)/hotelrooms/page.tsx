@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRooms, useRoomTypes } from "@/hooks/public/room";
+import { useRooms } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import PageHeroSection from "../components/PageHeroSection";
 
@@ -16,15 +16,20 @@ export default function HotelRoomsPage() {
   );
 
   const { data: rooms, isLoading } = useRooms(0);
-  const { data: roomTypesData, isLoading: typesLoading } = useRoomTypes();
 
-  // Build category tabs from room types
+  // Build category tabs from available rooms
   useEffect(() => {
-    if (roomTypesData?.length) {
-      const cats = roomTypesData.map((t: any) => t.name.toUpperCase());
-      setCategories(["ALL", ...cats]);
+    if (Array.isArray(rooms)) {
+      const uniqueCats = Array.from(
+        new Set(
+          rooms
+            .map((r: any) => r.room_type?.name?.toUpperCase())
+            .filter(Boolean)
+        )
+      );
+      setCategories(["ALL", ...uniqueCats]);
     }
-  }, [roomTypesData]);
+  }, [rooms]);
 
   // Sync category from URL param
   useEffect(() => {
@@ -51,7 +56,7 @@ export default function HotelRoomsPage() {
       ? mappedRooms
       : mappedRooms.filter((r: any) => r.category === activeCategory);
 
-  const isPageLoading = isLoading || typesLoading;
+  const isPageLoading = isLoading;
 
   return (
     <>

@@ -26,7 +26,7 @@ export default function StepIndicator({ steps, currentStep }: StepIndicatorProps
               {i + 1}
             </div>
             <span
-              className={`text-[8px] sm:text-[9px] tracking-[0.1em] sm:tracking-[0.18em] uppercase font-bold shrink-0 ${
+              className={`text-[8px] sm:text-[12px] tracking-[0.1em] sm:tracking-[0.18em] uppercase font-bold shrink-0 ${
                 i <= currentStep ? "text-primary" : "text-zinc-400"
               }`}
               style={fieldFont}
