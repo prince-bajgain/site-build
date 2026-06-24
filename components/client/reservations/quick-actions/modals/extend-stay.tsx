@@ -122,8 +122,8 @@ export function ExtendStayModal({
                     key={reservation.id}
                     value={String(reservation.id)}
                   >
-                    {reservation.guest_name} - Room{" "}
-                    {reservation.room_number}
+                    {reservation.full_name} - Room{" "}
+                    {reservation.room.room_number}
                   </SelectItem>
                 ))}
               </SelectContent>

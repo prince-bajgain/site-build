@@ -35,23 +35,14 @@ const formatAmount = (totalPrice: string) => {
     }).format(value);
 };
 
-const getRoomNumber = (booking: ClientDashboardBooking) => {
-    if (typeof booking.room === "object" && booking.room !== null) {
-        return booking.room.room_number;
-    }
-
-    return String(booking.room);
-};
 
 const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
     return {
         id: String(booking.id),
         guestId: `GST-${String(booking.id).padStart(4, "0")}`,
         guestName: booking.full_name,
-        roomNo: getRoomNumber(booking),
         checkIn: booking.check_in,
         checkOut: booking.check_out,
-        amount: formatAmount(booking.total_price),
         status: toUiStatus(booking.status),
         guestCount: booking.guests,
         raw: booking,
@@ -81,6 +72,8 @@ export const useBookingTable = (options?: UseBookingTableOptions) => {
 
   const rows = useMemo(() => {
     if (!query.data) return [];
+
+    console.log("Query Data",query.data);
 
     const mapped = query.data.map(mapBookingToRow);
 

@@ -11,7 +11,17 @@ export type RoomApiItem = {
   room_number: string;
   floor: number | string;
   facilities: Array<number | string>;
-  room_type?: number | string;
+  room_type?: {
+    id: number;
+    created_at: string;
+    updated_at: string;
+    room_counts: number;
+    name: string;
+    slug: string;
+    starting_price: number;
+    image: string | null;
+    is_visible?: boolean;
+  };
   is_visible?: boolean;
   menu_items?: Array<number | string>;
 };
