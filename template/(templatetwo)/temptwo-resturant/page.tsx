@@ -83,7 +83,7 @@ export default function Restaurant() {
   const rightCol = filtered.slice(half);
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-background ">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
