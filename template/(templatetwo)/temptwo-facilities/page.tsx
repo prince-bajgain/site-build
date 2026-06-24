@@ -57,7 +57,7 @@ const Facility = () => {
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (
-    <div className="bg-himalyan-2 min-h-screen ">
+    <div className="bg-himalyan-2 ">
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
@@ -83,7 +83,7 @@ const Facility = () => {
       </section>
 
       {/* ─── Facilities Section ─── */}
-      <main className="bg-background min-h-screen ">
+      <main className="bg-background  ">
         <div className="max-w-7xl mx-auto py-16">
           <div className="border border-background p-4 lg:p-5 bg-background">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">

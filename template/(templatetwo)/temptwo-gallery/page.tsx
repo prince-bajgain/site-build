@@ -54,7 +54,7 @@ export default function Gallery() {
   };
 
   return (
-    <div className="bg-background mb-20 min-h-screen">
+    <div className="bg-background mb-20 ">
 
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
