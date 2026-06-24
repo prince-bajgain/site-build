@@ -109,9 +109,6 @@ const AboutContent = () => {
                   {/* {aboutUs?.team_member_counts || 0} */}
                 </h4>
 
-                <span className="text-2xl md:text-3xl text-primary font-bold">
-                  +
-                </span>
               </div>
 
               <p className="text-neutral-5 text-sm md:text-base mt-2">
@@ -130,10 +127,6 @@ const AboutContent = () => {
                   }}>
                   {/* {aboutUs?.happy_guests_count || 0} */}
                 </h4>
-
-                <span className="text-2xl md:text-3xl text-primary font-bold">
-                  +
-                </span>
               </div>
 
               <p className="text-neutral-5 text-sm md:text-base mt-2">
