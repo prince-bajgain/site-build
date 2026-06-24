@@ -172,7 +172,7 @@ const ContactPage = () => {
                                                 name="fullName"
                                                 value={formData.fullName}
                                                 onChange={handleChange}
-                                                className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                                className="bg-transparent border-b border-text-foreground/30  text-background text-sm py-2"
                                             />
                                         </div>
 
