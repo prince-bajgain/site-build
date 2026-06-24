@@ -27,9 +27,9 @@ export default function MenuPage() {
     active === "ALL"
       ? menuItems
       : menuItems.filter((item: any) => {
-          const cat = categoryList.find((c: any) => c.id === item.category);
-          return cat?.name?.toUpperCase().trim() === active;
-        });
+        const cat = categoryList.find((c: any) => c.id === item.category);
+        return cat?.name?.toUpperCase().trim() === active;
+      });
 
   const half = Math.ceil(filtered.length / 2);
   const leftCol = filtered.slice(0, half);
@@ -50,11 +50,10 @@ export default function MenuPage() {
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${
-                  active === cat
+                className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${active === cat
                     ? "text-primary"
                     : "text-zinc-400 hover:text-primary"
-                }`}
+                  }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 {cat}

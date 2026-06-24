@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { getImageUrl } from "@/utils/getImageUrl";
 
-// Map facility names to icons
 function FacilityIcon({ name }: { name: string }) {
   const n = name.toLowerCase();
   if (n.includes("wifi") || n.includes("wi-fi") || n.includes("internet")) return <Wifi size={16} />;
@@ -85,10 +84,9 @@ export default function RoomDetailPage({ slug }: Props) {
       : room.room_type || "Standard Room";
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white">
 
-      {/* ── Image carousel ── */}
-      <div className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden">
+      <div className="relative w-full h-[50vh] min-h-screen overflow-hidden">
         {images.map((src, idx) => (
           <div
             key={idx}
@@ -107,7 +105,6 @@ export default function RoomDetailPage({ slug }: Props) {
           </div>
         ))}
 
-        {/* Prev / Next — bottom right */}
         {images.length > 1 && (
           <div className="absolute bottom-5 right-5 z-20 flex gap-2">
             <button
@@ -128,14 +125,11 @@ export default function RoomDetailPage({ slug }: Props) {
         )}
       </div>
 
-      {/* ── Content ── */}
       <div className="container py-10 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10 lg:gap-16 items-start">
 
-          {/* ── Left ── */}
           <div className="flex flex-col gap-8">
 
-            {/* Room name + meta */}
             <div>
               <h1
                 className="text-3xl sm:text-4xl font-bold tracking-tight uppercase text-[#0d0d0d] mb-2"
@@ -153,7 +147,6 @@ export default function RoomDetailPage({ slug }: Props) {
               </p>
             </div>
 
-            {/* Facilities */}
             {facilities.length > 0 && (
               <div>
                 <h2
@@ -180,8 +173,7 @@ export default function RoomDetailPage({ slug }: Props) {
             )}
           </div>
 
-          {/* ── Right: Price + Actions ── */}
-          <div className="flex flex-col gap-4 border border-zinc-200 p-7 bg-zinc-50">
+          <div className="flex flex-col gap-4 border border-zinc-200 p-7 sm:w-100 bg-zinc-50">
             <div>
               <p
                 className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-2"
