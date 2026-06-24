@@ -99,12 +99,10 @@ export default function AboutUS() {
       <BenefitsSection
         eyebrow="WHAT WE BELIEVE"
         heading="Our Core Values"
-        benefits={[]}
       />
       <TeamCarouselSection
         eyebrow="OUR PEOPLE"
         heading="Leadership Team"
-        reviews={[]}
       />
     </>
   );

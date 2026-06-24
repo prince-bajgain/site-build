@@ -172,7 +172,7 @@ const ContactPage = () => {
                                                 name="fullName"
                                                 value={formData.fullName}
                                                 onChange={handleChange}
-                                                className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                                className="bg-transparent border-b border-text-foreground/30  text-background text-sm py-2"
                                             />
                                         </div>
 
@@ -185,7 +185,7 @@ const ContactPage = () => {
                                                 name="email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                                className="bg-transparent border-b border-text-foreground/30  text-background text-sm py-2"
                                             />
                                         </div>
 
@@ -199,7 +199,7 @@ const ContactPage = () => {
                                             name="phone_number"
                                             value={formData.phone_number}
                                             onChange={handleChange}
-                                            className="bg-transparent border-b border-foreground/30 text-background text-sm py-2"
+                                            className="bg-transparent border-b border-text-foreground/30 text-background text-sm py-2"
                                         />
                                         {phoneError && (
                                             <p className="text-red-500 text-xs mt-1">
@@ -217,7 +217,7 @@ const ContactPage = () => {
                                             rows={5}
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className="bg-transparent border-b border-foreground/30 text-background text-sm py-2 resize-none"
+                                            className="bg-transparent border-b border-text-foreground/30  text-background text-sm py-2 resize-none"
                                         />
                                     </div>
 
