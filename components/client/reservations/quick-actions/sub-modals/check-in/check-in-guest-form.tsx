@@ -24,6 +24,9 @@ export function CheckInGuestForm({
   const queryClient = useQueryClient()
 
   const [formData, setFormData] = useState({
+    full_name: "",
+    phone: "",
+    email: "",
     check_in: new Date().toISOString().split("T")[0],
     check_out: "",
     total_amount: Number(room.price ?? 0),
@@ -48,6 +51,9 @@ export function CheckInGuestForm({
         paid_amount: Number(formData.paid_amount),
         discount: Number(formData.discount),
         guests: Number(formData.guests),
+        full_name: formData.full_name,
+        phone: formData.phone,
+        email: formData.email,
       }
 
       return checkInReservation(payload)
@@ -65,13 +71,34 @@ export function CheckInGuestForm({
     onError: (error: any) => {
       toast.error(
         error?.response?.data?.message ||
-          error?.message ||
-          "Failed to check in guest"
+        error?.message ||
+        "Failed to check in guest"
       )
     },
   })
 
   const handleSubmit = () => {
+    console.log(formData)
+    if (!formData.full_name.trim()) {
+      toast.error("Full name is required")
+      return
+    }
+
+    if (!formData.phone.trim()) {
+      toast.error("Phone number is required")
+      return
+    }
+
+    if (!formData.email.trim()) {
+      toast.error("Email is required")
+      return
+    }
+
+    if (!formData.check_out) {
+      toast.error("Check out date is required")
+      return
+    }
+
     checkInMutation.mutate()
   }
 
@@ -82,6 +109,60 @@ export function CheckInGuestForm({
       </h3>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Full Name
+          </label>
+
+          <Input
+            value={formData.full_name}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                full_name: e.target.value,
+              }))
+            }
+            className="h-10 rounded-none"
+            placeholder="Enter guest name"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Phone Number
+          </label>
+
+          <Input
+            value={formData.phone}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                phone: e.target.value,
+              }))
+            }
+            className="h-10 rounded-none"
+            placeholder="9800000000"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs text-muted-foreground">
+            Email
+          </label>
+
+          <Input
+            type="email"
+            value={formData.email}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                email: e.target.value,
+              }))
+            }
+            className="h-10 rounded-none"
+            placeholder="guest@example.com"
+          />
+        </div>
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">
             Check In Date

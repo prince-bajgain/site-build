@@ -55,6 +55,7 @@ export const getRoomById = async (id: number | string) => {
   return response.data as RoomApiItem;
 };
 
+
 export const createRoom = async (payload: CreateRoomPayload) => {
   const formData = new FormData();
   formData.append("name", payload.name);

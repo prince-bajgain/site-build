@@ -16,6 +16,20 @@ export type checkInReservationPayload = {
 	total_amount: number,
 	paid_amount: number,
 	discount: number,
+    full_name: string,
+    phone: string,
+    email: string,
+}
+
+export type checkInReservationWithBookingPayload = {
+	booking: number,
+	room: number,
+	check_in: string,
+	check_out: string,
+	guests: number | string,
+	total_amount: number,
+	paid_amount: number,
+	discount: number,
 }
 
 export const getReservations = async (
@@ -40,6 +54,13 @@ export const getReservations = async (
 };
 
 export const checkInReservation = async (payload: checkInReservationPayload) => {
+	console.log("Payload:",payload);
+	
+	const response = await apiClient.post(`${API_ENDPOINTS.RESERVATION.BASE}`,payload)
+	return response.data;
+}
+
+export const createReservationWithBooking = async (payload: checkInReservationWithBookingPayload) => {
 	const response = await apiClient.post(`${API_ENDPOINTS.RESERVATION.BASE}`,payload)
 	return response.data;
 }
