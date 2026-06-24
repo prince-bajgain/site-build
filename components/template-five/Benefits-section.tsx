@@ -1,8 +1,9 @@
 "use client";
 
-import { useCoreValues } from "@/hooks/public/about";
+import { useAppSelector } from "@/store/hooks";
 
 type Benefit = {
+  id: string;
   number: string;
   title: string;
   description: string;
@@ -14,51 +15,19 @@ type BenefitsSectionProps = {
   benefits: Benefit[];
 };
 
-// const defaultBenefits: Benefit[] = [
-//   {
-//     number: "01",
-//     title: "Best Rate Guarantee",
-//     description:
-//       "Book directly with us and enjoy the lowest rates available, guaranteed. If you find a lower price, we'll match it.",
-//   },
-//   {
-//     number: "02",
-//     title: "24/7 Concierge Service",
-//     description:
-//       "Our dedicated concierge team is available around the clock to arrange theatre tickets, restaurant reservations, and bespoke experiences.",
-//   },
-//   {
-//     number: "03",
-//     title: "Personalised Experience",
-//     description:
-//       "From pillow preferences to dietary requirements, we remember every detail to tailor your stay perfectly.",
-//   },
-//   {
-//     number: "04",
-//     title: "Wellness & Wellbeing",
-//     description:
-//       "Enjoy complimentary access to our spa facilities, morning yoga sessions, and a curated wellness minibar in every room.",
-//   },
-//   {
-//     number: "05",
-//     title: "Complimentary Upgrades",
-//     description:
-//       "Loyalty members enjoy complimentary room upgrades, late checkout, and exclusive access to our private lounge.",
-//   },
-//   {
-//     number: "06",
-//     title: "Prime Location",
-//     description:
-//       "Situated in the heart of Mayfair, steps away from Hyde Park, Bond Street, and London's finest cultural landmarks.",
-//   },
-// ];
-
 export default function BenefitsSection({
   eyebrow = "Benefits",
   heading = "What makes us different",
 }: BenefitsSectionProps) {
 
-  const { data: coreValuesData } = useCoreValues();
+  const { benefits: reduxBenefits } = useAppSelector(
+    (state) => state.websiteContent,
+  );
+
+  const benefits =
+    reduxBenefits?.length > 0
+      ? (reduxBenefits as Array<{ title: string; description: string }>)
+      : [];
 
   return (
     <section className="w-full min-h-125 bg-black py-8 sm:py-10 lg:py-16">
@@ -76,8 +45,8 @@ export default function BenefitsSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          {coreValuesData && coreValuesData.length > 0 ? (
-            coreValuesData.map((benefit) => (
+          {benefits && benefits.length > 0 ? (
+            benefits.map((benefit: any) => (
               <div
                 key={benefit.id}
                 className="flex flex-col gap-4 py-3 last:border-b-0 sm:py-6 lg:pr-24"
