@@ -90,10 +90,10 @@ export default function BookingReceiptPrintLayout({
                         {booking.checkOut}
                     </div>
 
-                    <div>
+                    {/* <div>
                         <span className="font-medium">Room Price: </span>
                         Rs. {booking.roomPrice}
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
@@ -110,7 +110,7 @@ export default function BookingReceiptPrintLayout({
 
             {/* Footer */}
             <footer className="mt-8 border-t border-gray-200 pt-4 text-center text-xs text-gray-500">
-                <p>Thank you for choosing Your Hotel Name.</p>
+                <p>Thank you for choosing {header_and_hero?.title}.</p>
                 <p>We look forward to welcoming you.</p>
             </footer>
         </div>
