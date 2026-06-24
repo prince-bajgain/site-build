@@ -22,7 +22,6 @@ type QuickActionTab = {
 
 type QuickActionRoomOption = {
   value: string
-  label: string
 }
 
 type QuickActionModalShellProps = {
@@ -107,7 +106,7 @@ export function QuickActionModalShell({
               <SelectContent>
                 {roomOptions.map((room) => (
                   <SelectItem key={room.value} value={room.value}>
-                    {room.label}
+                    {room.value}
                   </SelectItem>
                 ))}
               </SelectContent>

@@ -165,10 +165,8 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                 >
                   <TableCell className="pl-6 pr-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.roomNo}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkIn}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.amount}</TableCell>
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>

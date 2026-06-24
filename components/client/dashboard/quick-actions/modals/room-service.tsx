@@ -113,7 +113,6 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
     () =>
       rows.map((booking) => ({
         value: booking.id,
-        label: `Room - ${booking.roomNo} · ${booking.guestName}`,
       })),
     [rows]
   )
@@ -199,14 +198,10 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
     mutationFn: async () => {
       if (!selectedBooking) throw new Error("Select a booking first")
       
-      const roomId = typeof selectedBooking.raw.room === 'object' && selectedBooking.raw.room !== null 
-        ? selectedBooking.raw.room.id 
-        : selectedBooking.raw.room;
         
       const menu_items = cartItems.flatMap(item => Array(item.quantity).fill(item.dishId))
 
       return createRoomOrder({
-        room: Number(roomId),
         menu_items: menu_items as number[]
       })
     },
@@ -282,7 +277,7 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
               <SelectContent>
                 {roomOptions.map((room) => (
                   <SelectItem key={room.value} value={room.value}>
-                    {room.label}
+                    {room.value}
                   </SelectItem>
                 ))}
               </SelectContent>

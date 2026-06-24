@@ -66,15 +66,12 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 		() =>
 			rows.map((booking) => ({
 				value: booking.id,
-				label: `Room - ${booking.roomNo}`,
 				guestName: booking.guestName,
 				guestPhone: booking.raw.phone,
 				checkedInDate: booking.checkIn,
 				checkedOutDate: booking.checkOut,
 				nights: calculateNights(booking.checkIn, booking.checkOut),
-				roomCharges: booking.amount,
 				foodServices: formatCurrency("0"),
-				totalAmount: booking.amount,
 			})),
 		[rows]
 	)

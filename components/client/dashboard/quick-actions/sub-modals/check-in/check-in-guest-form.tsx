@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
-import { checkInWalkBooking, checkInReservedBooking } from "@/services/client/dashboard/check-in.api"
+import { checkInWalkBooking} from "@/services/client/dashboard/check-in.api"
 import { toast } from "sonner"
 
 type CheckInGuestFormProps = {
@@ -38,10 +38,6 @@ export function CheckInGuestForm({ room, isReservedGuest, onCancel }: CheckInGue
         check_in: formData.checkIn,
         check_out: formData.checkOut,
         guests: formData.guests,
-      }
-
-      if (isReservedGuest && room.bookingId) {
-        return checkInReservedBooking(payload, room.bookingId)
       }
 
       return checkInWalkBooking(payload)
