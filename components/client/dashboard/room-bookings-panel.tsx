@@ -183,6 +183,7 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Check In</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Check Out</TableHead>
               <TableHead className="w-42.5 px-4 py-2 text-xs text-neutral-7">Status</TableHead>
+              <TableHead className="w-42.5 px-4 py-2 text-xs text-neutral-7">Create Reservation</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -199,6 +200,9 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
+                  </TableCell>
+                  <TableCell>
+                    Check In
                   </TableCell>
                 </TableRow>
               )
