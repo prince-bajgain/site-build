@@ -1,18 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
-import { useQuery } from "@tanstack/react-query";
-
-import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable";
-import { getConfirmedBookings } from "@/services/client/dashboard/check-out.api";
-
-import { QuickActionModalShell } from "../quick-action-modal-shell";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 import {
-  CancelReservationForm,
-  type CancelReservationRoomDetails,
-} from "../sub-modals/cancel-reservation/cancel-reservation-form";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 import {
   Select,
@@ -22,184 +25,141 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { Reservation } from "@/schema/client/reservation/reservation.schema";
+import { cancelReservation } from "@/services/client/dashboard/reservation.api";
+
 type CancelReservationModalProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-};
-
-const calculateNights = (
-  checkIn: string,
-  checkOut: string
-) => {
-  const start = new Date(checkIn);
-  const end = new Date(checkOut);
-
-  if (
-    Number.isNaN(start.getTime()) ||
-    Number.isNaN(end.getTime())
-  ) {
-    return "1 night";
-  }
-
-  const diffDays = Math.max(
-    1,
-    Math.round(
-      (end.getTime() - start.getTime()) /
-        (1000 * 60 * 60 * 24)
-    )
-  );
-
-  return `${diffDays} night${
-    diffDays === 1 ? "" : "s"
-  }`;
-};
-
-const formatCurrency = (value: string) => {
-  const amount = Number(value);
-
-  if (!Number.isFinite(amount)) {
-    return value;
-  }
-
-  return new Intl.NumberFormat("en-NP", {
-    style: "currency",
-    currency: "NPR",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(amount);
+  allRows: Reservation[];
 };
 
 export function CancelReservationModal({
   open,
   onOpenChange,
+  allRows,
 }: CancelReservationModalProps) {
-  const [selectedBookingId, setSelectedBookingId] =
-    useState("");
+  const queryClient = useQueryClient();
 
-  const {
-    rows,
-    isLoading: isLoadingBookings,
-  } = useBookingTable({
-    enabled: open,
-    statuses: ["confirmed"],
+  const [selectedReservationId, setSelectedReservationId] = useState<
+    number | null
+  >(null);
+
+  const [message, setMessage] = useState("");
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      if (!selectedReservationId) {
+        throw new Error("Please select a reservation.");
+      }
+
+      return cancelReservation(message, selectedReservationId);
+    },
+
+    onSuccess: () => {
+      toast.success("Reservation cancelled successfully.");
+
+      queryClient.invalidateQueries({
+        queryKey: ["reservations"],
+      });
+
+      setSelectedReservationId(null);
+      setMessage("");
+
+      onOpenChange(false);
+    },
+
+    onError: (error: any) => {
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Failed to cancel reservation."
+      );
+    },
   });
 
-  const {
-    isLoading: isLoadingRooms,
-  } = useQuery({
-    queryKey: [
-      "client",
-      "dashboard",
-      "confirmed-bookings",
-    ],
-    queryFn: getConfirmedBookings,
-    enabled: open,
-  });
-
-  const isLoading =
-    isLoadingBookings || isLoadingRooms;
-
-  const bookingOptions = useMemo(
-    () =>
-      rows.map((booking) => ({
-        value: booking.id,
-        label: `Room ${booking.roomNo} • ${booking.guestName}`,
-      })),
-    [rows]
-  );
-
-  const roomOptions: CancelReservationRoomDetails[] =
-    useMemo(
-      () =>
-        rows.map((booking) => ({
-          value: booking.id,
-          label: `Room ${booking.roomNo}`,
-          guestName: booking.guestName,
-          guestPhone: booking.raw.phone,
-          checkedInDate: booking.checkIn,
-          checkedOutDate: booking.checkOut,
-          nights: calculateNights(
-            booking.checkIn,
-            booking.checkOut
-          ),
-          roomCharges: booking.amount,
-          foodServices: formatCurrency("0"),
-          totalAmount: booking.amount,
-        })),
-      [rows]
-    );
-
-  const selectedRoomDetails =
-    roomOptions.find(
-      (room) =>
-        room.value === selectedBookingId
-    );
-
-  const handleModalOpenChange = (
-    nextOpen: boolean
-  ) => {
-    if (!nextOpen) {
-      setSelectedBookingId("");
+  const handleSubmit = () => {
+    if (!selectedReservationId) {
+      toast.error("Please select a reservation.");
+      return;
     }
 
-    onOpenChange(nextOpen);
+    if (!message.trim()) {
+      toast.error("Please enter cancellation reason.");
+      return;
+    }
+
+    mutate();
   };
 
   return (
-    <QuickActionModalShell
-      open={open}
-      onOpenChange={handleModalOpenChange}
-      title="Cancel Reservation"
-      description="Select a reservation to cancel."
-    >
-      <div className="space-y-2">
-        <label className="text-sm font-medium">
-          Select Reservation
-        </label>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Cancel Reservation</DialogTitle>
+          <DialogDescription>
+            Select a reservation and provide a cancellation reason.
+          </DialogDescription>
+        </DialogHeader>
 
-        <Select
-          value={selectedBookingId}
-          onValueChange={
-            setSelectedBookingId
-          }
-          disabled={
-            bookingOptions.length === 0
-          }
-        >
-          <SelectTrigger className="rounded-none">
-            <SelectValue
-              placeholder={
-                isLoading
-                  ? "Loading reservations..."
-                  : "Choose reservation"
-              }
-            />
-          </SelectTrigger>
+        <div className="space-y-4">
+          <Select
+            value={selectedReservationId?.toString()}
+            onValueChange={(value) =>
+              setSelectedReservationId(Number(value))
+            }
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select reservation" />
+            </SelectTrigger>
 
-          <SelectContent>
-            {bookingOptions.map(
-              (booking) => (
-                <SelectItem
-                  key={booking.value}
-                  value={booking.value}
-                >
-                  {booking.label}
-                </SelectItem>
-              )
+            <SelectContent>
+              {allRows
+                .filter(
+                  (reservation) =>
+                    reservation.status !== "cancelled"
+                )
+                .map((reservation) => (
+                  <SelectItem
+                    key={reservation.id}
+                    value={reservation.id.toString()}
+                  >
+                    #{reservation.id} - {reservation.full_name} - Room{" "}
+                    {reservation.room.room_number}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
+
+          <Textarea
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Enter cancellation reason..."
+            rows={5}
+          />
+        </div>
+
+        <DialogFooter>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isPending}
+          >
+            Close
+          </Button>
+
+          <Button
+            variant="destructive"
+            onClick={handleSubmit}
+            disabled={isPending}
+          >
+            {isPending && (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {selectedRoomDetails && (
-        <CancelReservationForm
-          key={selectedBookingId}
-          room={selectedRoomDetails}
-          onCancel={() =>
-            handleModalOpenChange(false)
-          }
-        />
-      )}
-    </QuickActionModalShell>
+            Cancel Reservation
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

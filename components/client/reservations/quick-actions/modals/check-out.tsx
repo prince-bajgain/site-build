@@ -114,7 +114,7 @@ export function CheckOutModal({
 									key={reservation.id}
 									value={String(reservation.id)}
 								>
-									{reservation.id} - Room {reservation.room.id}
+									{reservation.id} - Room Number {reservation.room.room_number}
 								</SelectItem>
 							))}
 						</SelectContent>

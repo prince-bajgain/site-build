@@ -51,10 +51,7 @@ export function CheckInModal({
 
     return map;
   }, [facilityItems]);
-  
 
-  // Room types, deduped by slug. value = slug (used to filter rooms below),
-  // label = the room type's own name (e.g. "Deluxe"), NOT a room number.
   const roomTypeOptions = useMemo(() => {
     const unique = new Map<string, { value: string; label: string }>();
 
@@ -72,15 +69,7 @@ export function CheckInModal({
     return Array.from(unique.values());
   }, [rooms]);
 
-  useEffect(() => {
-    console.log("Rooms:", rooms);
-  }, [rooms]);
-
-
-  useEffect(() => {
-    console.log("Room Type Options:", roomTypeOptions)
-  }, [roomTypeOptions])
-
+  
   const filteredRooms = useMemo(() => {
     if (!selectedRoomType) return [];
 
@@ -98,8 +87,6 @@ export function CheckInModal({
       floor: `Floor ${room.floor}`,
       nightlyRate: `Rs ${room.price}`,
       maxOccupancy: String(room.capacity),
-      // Check-in only ever offers rooms to check guests into; this flow
-      // doesn't do live vacancy checks, so this is fixed rather than derived.
       status: "Available",
 
       facilities: room.facilities.map(
@@ -135,64 +122,67 @@ export function CheckInModal({
       title="Check In"
       description="Select room type and room."
     >
-      <div className="space-y-2">
-        <label className="text-sm font-medium">Room Type</label>
-         
-        <Select
-          value={selectedRoomType}
-          onValueChange={(value) => {
-            setSelectedRoomType(value);
-            setSelectedRoom("");
-          }}
-        >
-          <SelectTrigger className="rounded-none" onClick={() => console.log("Clicked")}>
-            <SelectValue placeholder="Select room type" />
-          </SelectTrigger>
-
-          <SelectContent>
-            {roomTypeOptions.map((type) => {
-              console.log("rendering", type.value);
-              return (
-
-                <SelectItem key={type.value} value={type.value}>
-                  {type.label}
-                </SelectItem>)
-            })}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {selectedRoomType && (
+      <div className="space-y-4">
         <div className="space-y-2">
-          <label className="text-sm font-medium">Room</label>
+          <label className="text-sm font-medium text-foreground">
+            Room Type
+          </label>
 
-          <Select value={selectedRoom} onValueChange={setSelectedRoom}>
-            <SelectTrigger className="rounded-none">
-              <SelectValue placeholder="Select room" />
+          <Select
+            value={selectedRoomType}
+            onValueChange={(value) => {
+              setSelectedRoomType(value);
+              setSelectedRoom("");
+            }}
+          >
+            <SelectTrigger className="w-full rounded-none">
+              <SelectValue placeholder="Select room type" />
             </SelectTrigger>
 
             <SelectContent>
-              {roomOptions.map((room) => (
-                <SelectItem key={room.value} value={room.value}>
-                  {room.label}
+              {roomTypeOptions.map((type) => (
+                <SelectItem key={type.value} value={type.value}>
+                  {type.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-      )}
 
-      {selectedRoomDetails && (
-        <div className="space-y-4">
-          <CheckInRoomSummary room={selectedRoomDetails} />
+        {selectedRoomType && (
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-foreground">
+              Room
+            </label>
 
-          <CheckInGuestForm
-            key={selectedRoom}
-            room={selectedRoomDetails}
-            onCancel={() => handleModalOpenChange(false)}
-          />
-        </div>
-      )}
+            <Select value={selectedRoom} onValueChange={setSelectedRoom}>
+              <SelectTrigger className="w-full rounded-none">
+                <SelectValue placeholder="Select room" />
+              </SelectTrigger>
+
+              <SelectContent>
+                {roomOptions.map((room) => (
+                  <SelectItem key={room.value} value={room.value}>
+                    {room.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+
+        {selectedRoomDetails && (
+          <div className="space-y-4 border-t pt-4">
+            <CheckInRoomSummary room={selectedRoomDetails} />
+
+            <CheckInGuestForm
+              key={selectedRoom}
+              room={selectedRoomDetails}
+              onCancel={() => handleModalOpenChange(false)}
+            />
+          </div>
+        )}
+      </div>
     </QuickActionModalShell>
   );
 }

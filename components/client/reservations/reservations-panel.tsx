@@ -8,6 +8,7 @@ import { ClientReservationStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { useRouter } from "next/navigation";
 import {
   Table,
   TableBody,
@@ -53,12 +54,11 @@ const getRoomId = (booking: ClientDashboardBooking) => {
 export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterChange }: RoomReservationsPanelProps) {
   const [selectedExtendReservationId, setSelectedExtendReservationId] = useState<number | null>(null)
   const [selectedCheckOutReservationId, setSelectedCheckOutReservationId] = useState<number | null>(null)
-  const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null)
-  const [isReservationDetailsOpen, setIsReservationDetailsOpen] = useState(false)
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+  const router = useRouter();
 
 
 
@@ -114,17 +114,9 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
   }
 
   const openReservationDetails = (reservation: Reservation) => {
-    setSelectedReservation(reservation)
-    setIsReservationDetailsOpen(true)
-  }
+    router.push(`/reservations/${reservation.id}`);
+  };
 
-  const closeReservationDetails = (open: boolean) => {
-    setIsReservationDetailsOpen(open)
-
-    if (!open) {
-      setSelectedReservation(null)
-    }
-  }
 
   const handleRowActionSelect = (action: RoomBookingAction, reservation: Reservation) => {
     if (action === "details") {
@@ -275,11 +267,6 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
         </Table>
       </CardContent>
 
-      <ReservationDetailsModal
-        open={isReservationDetailsOpen}
-        onOpenChange={closeReservationDetails}
-        reservation={selectedReservation}
-      />
       <CheckInModal open={isCheckInModalOpen} rooms={rooms} onOpenChange={setIsCheckInModalOpen} />
       <CheckOutModal
         open={isCheckOutModalOpen}
@@ -305,6 +292,7 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
       />
       <CancelReservationModal
         open={isCancelReservationModalOpen}
+        allRows={allRows}
         onOpenChange={setIsCancelReservationModalOpen}
       />
     </Card>

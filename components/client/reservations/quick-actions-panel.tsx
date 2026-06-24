@@ -19,7 +19,7 @@ type QuickActionsPanelProps = {
 }
 
 
-export function QuickActionsPanel({rooms,allRows}: QuickActionsPanelProps) {
+export function QuickActionsPanel({ rooms, allRows }: QuickActionsPanelProps) {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
@@ -93,6 +93,7 @@ export function QuickActionsPanel({rooms,allRows}: QuickActionsPanelProps) {
       <ExtendStayModal open={isExtendStayModalOpen} allRows={allRows} onOpenChange={setIsExtendStayModalOpen} />
       <CancelReservationModal
         open={isCancelReservationModalOpen}
+        allRows={allRows}
         onOpenChange={setIsCancelReservationModalOpen}
       />
       <AddRoomModal open={isAddRoomModalOpen} onOpenChange={setIsAddRoomModalOpen} />
