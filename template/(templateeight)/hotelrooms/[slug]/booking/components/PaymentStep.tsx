@@ -38,8 +38,7 @@ export default function PaymentStep({
       >
         Payment
       </h2>
-      
-      {/* Cardholder Name & Card Number */}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <Field>
           <Label>Cardholder Name</Label>
@@ -79,8 +78,7 @@ export default function PaymentStep({
         </Field>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex justify-end gap-3">
+      <div className="flex flex-col sm:flex-row justify-end gap-3">
         <button
           onClick={onBack}
           disabled={isPending}

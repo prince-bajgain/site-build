@@ -10,7 +10,7 @@ export default function LeaderSection() {
     return (
         <section className="w-full bg-white py-16 lg:py-24">
             <div className="container">
-                <div className="mb-12">
+                <div className="mb-12 flex flex-col items-center">
                     <span
                         className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-primary block mb-3"
                         style={{ fontFamily: "var(--font-inter), sans-serif" }}
