@@ -36,7 +36,6 @@ export type ClientDashboardRoomDetails = {
 
 export type ClientDashboardBooking = {
 	id: number;
-	room: ClientDashboardRoomDetails | number;
 	created_at: string;
 	updated_at: string;
 	full_name: string;
@@ -45,22 +44,15 @@ export type ClientDashboardBooking = {
 	check_in: string;
 	check_out: string;
 	guests: number;
-	total_price: string;
 	status: ClientDashboardBookingApiStatus;
-	is_extended: boolean;
-	booking_type: string;
-	before_extended_check_out: string | null;
-	special_request: string | null;
 };
 
 export type BookingRow = {
 	id: string;
 	guestId: string;
 	guestName: string;
-	roomNo: string;
 	checkIn: string;
 	checkOut: string;
-	amount: string;
 	status: ClientDashboardBookingStatus;
 	guestCount: number;
 	raw: ClientDashboardBooking;

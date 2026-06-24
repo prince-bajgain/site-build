@@ -43,13 +43,6 @@ type RoomReservationsPanelProps = {
   onFilterChange?: (filters: Record<string, string>) => void
 }
 
-const getRoomId = (booking: ClientDashboardBooking) => {
-  if (typeof booking.room === "object" && booking.room !== null) {
-    return booking.room.id
-  }
-
-  return booking.room
-}
 
 export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterChange }: RoomReservationsPanelProps) {
   const [selectedExtendReservationId, setSelectedExtendReservationId] = useState<number | null>(null)
