@@ -2,7 +2,6 @@ import apiClient from "@/services/axios-api-client"
 import API_ENDPOINTS from "@/services/api.config"
 
 export type CreateRoomOrderPayload = {
-  room: number;
   menu_items: number[];
 }
 

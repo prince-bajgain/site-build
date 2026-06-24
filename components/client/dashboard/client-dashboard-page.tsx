@@ -26,7 +26,7 @@ export function ClientDashboardPageContent() {
       <ContactMessagesBoard messages={contactMessages} isLoading={isLoadingMessages} />
       <RoomBookingsPanel
         rows={rows}
-        rooms={rooms}
+        rooms={rooms || []}
         allRows={allRows}
         isLoading={isBookingsLoading}
         onFilterChange={setFilters}

@@ -28,10 +28,8 @@ function getBookingDetails(booking: BookingRow | null) {
 
 	return [
 		{ label: "Guest ID", value: booking.guestId },
-		{ label: "Room", value: booking.roomNo },
 		{ label: "Check In Date", value: booking.checkIn },
 		{ label: "Check Out Date", value: booking.checkOut },
-		{ label: "Room Charges", value: formatAmount(booking.amount) },
 		{ label: "Status", value: booking.status },
 	]
 }
@@ -94,17 +92,6 @@ export function BookingDetailsModal({ open, onOpenChange, booking }: BookingDeta
 								</div>
 							</dl>
 						</section>
-
-						<div className="space-y-2">
-							<div className="flex items-center justify-between rounded-none bg-warning-2 px-5 py-3 text-sm font-medium text-warning-9">
-								<span>Amount Left To Pay</span>
-								<span>{formatAmount(booking.amount)}</span>
-							</div>
-							<div className="flex items-center justify-between rounded-none bg-primary-6 px-5 py-3 text-sm font-medium text-white">
-								<span>Total Amount</span>
-								<span>{formatAmount(booking.amount)}</span>
-							</div>
-						</div>
 					</div>
 				) : null}
 			</DialogContent>

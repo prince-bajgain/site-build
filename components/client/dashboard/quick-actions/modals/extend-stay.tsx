@@ -51,7 +51,6 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
     () =>
       rows.map((booking) => ({
         value: booking.id,
-        label: `Room - ${booking.roomNo} · ${booking.guestName}`,
       })),
     [rows]
   )

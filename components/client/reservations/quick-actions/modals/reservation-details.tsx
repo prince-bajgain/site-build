@@ -53,7 +53,7 @@ function getReservationDetails(reservation: Reservation | null) {
     },
     {
       label: "Remaining Amount",
-      value: formatAmount(reservation.remaining_amount),
+      value: formatAmount(reservation.remaining_amount || 0),
     },
     {
       label: "Status",
@@ -89,7 +89,7 @@ export function ReservationDetailsModal({
           <div className="space-y-4">
             <section className="rounded-none border border-border/25 bg-background p-4 shadow-none sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/30 pb-4">
-                <div>
+                {reservation.booking && <div>
                   <h3 className="text-lg font-medium text-foreground">
                     {reservation.booking.full_name}
                   </h3>
@@ -102,6 +102,7 @@ export function ReservationDetailsModal({
                     {reservation.booking.phone}
                   </p>
                 </div>
+                }
 
                 <ClientReservationStatusBadge
                   status={reservation.status}
@@ -210,7 +211,7 @@ export function ReservationDetailsModal({
 
                 <span>
                   {formatAmount(
-                    reservation.remaining_amount
+                    reservation.remaining_amount || 0
                   )}
                 </span>
               </div>
