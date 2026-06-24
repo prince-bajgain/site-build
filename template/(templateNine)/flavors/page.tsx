@@ -111,7 +111,7 @@ const Flavors = () => {
 
                     <div className="mt-3 w-full overflow-hidden flex items-center justify-center">
                         <Image
-                            src="/line.png"
+                            src="/Line.png"
                             alt="line"
                             unoptimized
                             width={1200}

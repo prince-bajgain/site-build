@@ -177,7 +177,7 @@ const Retreats = () => {
                     </div>
                     {/* Decorative red SVG underline */}
                     <div className="mt-3 w-full overflow-hidden flex items-center justify-center">
-                        <Image src="/line.png" alt="line" width={1200} height={18} />
+                        <Image src="/Line.png" alt="line" width={1200} height={18} />
                     </div>
                 </div>
 

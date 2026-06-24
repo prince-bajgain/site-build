@@ -149,7 +149,7 @@ const ContactContent = () => {
 
                {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-                <Image src="/line(2).png" alt="line" unoptimized width={324} height={24} />
+                <Image src="/Line(2).png" alt="line" unoptimized width={324} height={24} />
             </div>
 
             <p className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto" 
