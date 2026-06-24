@@ -49,8 +49,8 @@ export default function AboutUsPage() {
         value: safeAbout.awards_count ?? 0,
       },
       {
-        label: "Awards",
-        value: safeAbout.awards_count ?? 0,
+        label: "Happy Guests",
+        value: safeAbout.happy_guests_count ?? 0,
       },
     ]
     : [];

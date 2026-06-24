@@ -21,25 +21,19 @@ export default function MenuSection() {
   const menuItems = restaurantMenuData.menu_items ?? [];
   const categories = resturantMenuCategoryList ?? [];
 
-  const groupedCategories: MenuCategory[] = categories.map(
-    (cat) => {
-      const items = menuItems
-        .filter(
-          (item) =>
-            item.type?.toLowerCase().trim() ===
-            cat.name?.toLowerCase().trim()
-        )
-        .map((item) => ({
-          name: item.name,
-          price: `Rs ${item.price}/-`,
-        }));
+  const groupedCategories: MenuCategory[] = categories.map((cat) => {
+    const items = menuItems
+      .filter((item) => item.category === cat.id)
+      .map((item) => ({
+        name: item.name,
+        price: `Rs ${item.price}/-`,
+      }));
 
-      return {
-        title: cat.name,
-        items,
-      };
-    }
-  );
+    return {
+      title: cat.name,
+      items,
+    };
+  });
 
   return (
     <section className="w-full bg-[#f9f8f6] py-2 pb-10 px-8 ">
