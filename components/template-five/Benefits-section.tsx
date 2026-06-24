@@ -12,7 +12,6 @@ type Benefit = {
 type BenefitsSectionProps = {
   eyebrow?: string;
   heading?: string;
-  benefits: Benefit[];
 };
 
 export default function BenefitsSection({
@@ -62,13 +61,20 @@ export default function BenefitsSection({
                   <h3
                     className="text-xl font-light text-white sm:text-2xl"
                     style={{ fontFamily: "var(--font-cormorant)" }}
+                    dangerouslySetInnerHTML={{
+                      __html: benefit.name || "",
+                    }}
                   >
-                    {benefit.name}
+                    {/* {benefit.name} */}
                   </h3>
                 </div>
 
-                <p className="text-sm leading-relaxed text-gray-400 sm:text-base">
-                  {benefit.description}
+                <p className="text-sm leading-relaxed text-gray-400 sm:text-base"
+                  dangerouslySetInnerHTML={{
+                    __html: benefit.description || "",
+                  }}
+                >
+                  {/* {benefit.description} */}
                 </p>
 
                 <div className="mt-2 h-px bg-gray-800" />
