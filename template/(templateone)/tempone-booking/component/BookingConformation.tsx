@@ -32,7 +32,7 @@ export default function TempOneBookingConfirmedPage() {
 
 
     return (
-        <main className="bg-[#FDFDFD] min-h-screen py-12 px-6">
+        <main className="bg-[#FDFDFD] py-12 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center">
 
                 {/* ─── Success Icon ─── */}
