@@ -39,7 +39,7 @@ export default function MenuPage() {
     <>
       <PageHeroSection title="Restaurant & Menu" bannerKey="resturant_and_menu_page" />
 
-      <main className="bg-white min-h-screen">
+      <main className="bg-white">
         <div className="container py-10 lg:py-14">
 
           <div
