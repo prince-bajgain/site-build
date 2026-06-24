@@ -97,7 +97,7 @@ const Heritage = () => {
 
             {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-              <Image src="/line(2).png" alt="line" unoptimized width={280} height={24} />
+              <Image src="/Line(2).png" alt="line" unoptimized width={280} height={24} />
             </div>
 
             <div className="space-y-6 mt-4 text-[15px] leading-[1.9]  text-neutral-600 text-center lg:text-left">

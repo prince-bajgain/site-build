@@ -36,7 +36,7 @@ const BenifitsSection = () => {
           {/* Decorative line */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
             <Image
-              src="/line(2).png"
+              src="/Line(2).png"
               alt="line"
               unoptimized
               width={280}
