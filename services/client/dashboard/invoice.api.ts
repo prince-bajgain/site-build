@@ -1,4 +1,4 @@
-import { invoiceSchema } from "@/schema/client/reservation/invoice.schema";
+import { invoicesSchema } from "@/schema/client/reservation/invoice.schema";
 import API_ENDPOINTS from "@/services/api.config";
 import apiClient from "@/services/axios-api-client";
 
@@ -14,10 +14,17 @@ type BothIncomeExpensePayload = {
 }
 
 
-export const getInvoice = async (id: number) => {
+export const getInvoices = async (id: number) => {
 	const response = await apiClient.get(`${API_ENDPOINTS.INVOICE.BASE}${id}/invoice-of-reservation/`)
-	const parsedInvoices = invoiceSchema.parse(response.data);
-    return parsedInvoices;
+	const result = invoicesSchema.safeParse(response.data.data);
+
+if (!result.success) {
+  console.error("Zod errors:", result.error.format());
+  console.error("Raw issues:", result.error.issues);
+  return null;
+}
+
+return result.data;
 }
 
 export const addExpense = async (payload: AddExpenseIncomePayload) => {

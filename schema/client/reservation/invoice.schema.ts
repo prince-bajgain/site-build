@@ -6,7 +6,7 @@ export const invoiceSchema = z.object({
   updated_at: z.string().datetime(),
   amount: z.number(),
   invoice_type: z.enum(["income", "expense"]),
-  message: z.string(),
+  message: z.string().nullable(),
   reservation: z.number(),
 });
 
