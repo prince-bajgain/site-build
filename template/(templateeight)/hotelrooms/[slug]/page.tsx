@@ -173,7 +173,7 @@ export default function RoomDetailPage({ slug }: Props) {
             )}
           </div>
 
-          <div className="flex flex-col gap-4 border border-zinc-200 p-7 sm:w-100 bg-zinc-50">
+          <div className="flex flex-col gap-4 border border-zinc-200 p-7 bg-zinc-50">
             <div>
               <p
                 className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-2"
