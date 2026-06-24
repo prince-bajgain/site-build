@@ -43,6 +43,7 @@ export default function Navbar() {
   const hotelName = header_and_hero?.title;
 
   const isSpecialPage = pathname === "/terms-conditions" || pathname === "/privacy-policy";
+
   const headerBg = isSpecialPage
     ? "bg-primary/90 backdrop-blur-md shadow-lg"
     : (scrolled ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent");

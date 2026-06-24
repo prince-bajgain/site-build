@@ -49,15 +49,24 @@ export default function BookingPage({ slug }: { slug: string }) {
   const { mutate, isPending } = useCreateBooking();
 
   useEffect(() => {
-    if (!slug) return;
-    getRoomBySlug(slug)
-      .then((res) => {
-        const roomObj = res.data ?? res;
-        setRoom(roomObj);
-        setGuestsCount(roomObj.capacity || 1);
-      })
-      .catch(console.error);
+    if (slug) {
+      getRoomBySlug(slug)
+        .then((res) => {
+          const roomObj = res.data ?? res;
+          setRoom(roomObj);
+          setGuestsCount(roomObj.capacity || 1);
+        })
+        .catch(console.error);
+    }
   }, [slug]);
+
+  useEffect(() => {
+    if (!slug && rooms && rooms.length > 0 && !room) {
+      const firstRoom = rooms[0];
+      setRoom(firstRoom);
+      setGuestsCount(firstRoom.capacity || 1);
+    }
+  }, [slug, rooms, room]);
 
   // Adjust guests count if room changes and exceeds capacity
   useEffect(() => {
