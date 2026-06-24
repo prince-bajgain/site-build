@@ -55,7 +55,7 @@ export default function RoomDetails({
                 letterSpacing: "-0.01em",
               }}
             >
-              Room {room?.room_number}
+              {room?.name}
             </h1>
             <p
               className="text-sm font-light text-[#888]"

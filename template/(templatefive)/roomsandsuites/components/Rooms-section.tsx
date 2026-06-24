@@ -95,7 +95,7 @@ export default function RoomsGridSection() {
           <button
             key={index}
             onClick={() => setActiveCategory(category)}
-            className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
+            className={`border cursor-pointer px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
               ${activeCategory === category
                 ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
                 : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
