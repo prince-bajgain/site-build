@@ -44,6 +44,7 @@ export const getRoomsbyParams = async (isBooked?: boolean) => {
   const response = await apiClient.get(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, {
     params: {
       is_booked: isBooked,
+      page_size: 50,
     },
   });
 

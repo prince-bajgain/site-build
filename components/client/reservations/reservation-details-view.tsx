@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { getInvoice } from "@/services/client/dashboard/invoice.api";
+import { ReservationDetailsSkeleton } from "./reservation-details-skeleton";
 import { getReservationDetails } from "@/services/client/dashboard/reservation.api";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -33,13 +34,9 @@ export function ReservationDetailsView({
         queryFn: () => getInvoice(reservationId),
     });
 
-    if (isLoading || invoiceLoading) {
-        return (
-            <div className="p-6">
-                Loading reservation...
-            </div>
-        );
-    }
+   if (isLoading || invoiceLoading) {
+    return <ReservationDetailsSkeleton />;
+}
 
     if (!reservation) {
         return (
