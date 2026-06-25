@@ -160,15 +160,6 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 			onOpenChange={handleModalOpenChange}
 			title="Check Out"
 			description="Choose a checkout type and select a checked-in room."
-			tabs={checkOutTabs}
-			activeTab={activeTab}
-			onTabChange={(tabId) => setActiveTab(tabId as CheckOutType)}
-			selectLabel="Select Hotel Room"
-			selectedRoom={selectedBookingId}
-			onSelectedRoomChange={setSelectedBookingId}
-			roomOptions={roomOptions}
-			roomSelectId={roomSelectId}
-			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
 			{selectedRoomDetails && (
 				<div className="space-y-3">

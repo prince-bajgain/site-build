@@ -55,7 +55,7 @@ export function BookingDetailsModal({ open, onOpenChange, booking }: BookingDeta
 						<section className="rounded-none border border-border/25 bg-background p-4 shadow-none sm:p-5">
 							<div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/30 pb-4">
 								<div>
-									<h3 className="text-lg font-medium text-foreground">{booking.guestName}</h3>
+									<h3 className="text-lg font-medium text-foreground">{booking.full_name}</h3>
 									<p className="text-xs text-muted-foreground">{booking.guestId}</p>
 								</div>
 								<ClientBookingStatusBadge status={booking.status} />

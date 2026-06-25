@@ -93,12 +93,6 @@ export function ExtendStayModal({ open, onOpenChange, initialBookingId }: Extend
       onOpenChange={handleModalOpenChange}
       title="Extend Stay"
       description="Select a booking and extend the stay."
-      selectLabel="Select Booking"
-      selectedRoom={selectedBookingId}
-      onSelectedRoomChange={setSelectedBookingId}
-      roomOptions={roomOptions}
-      roomSelectId={roomSelectId}
-      selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
     >
       {selectedBooking && (
         <ExtendStayForm
