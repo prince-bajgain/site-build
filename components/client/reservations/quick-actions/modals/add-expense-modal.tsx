@@ -18,7 +18,7 @@ type Props = {
     onOpenChange: (open: boolean) => void;
 };
 
-export function AddIncomeModal({
+export function AddExpenseModal({
     open,
     reservationId,
     onOpenChange,
@@ -37,10 +37,10 @@ export function AddIncomeModal({
             }),
 
         onSuccess: () => {
-            toast.success("Income added successfully");
+            toast.success("Expense added successfully");
 
             queryClient.invalidateQueries({
-                queryKey: ["invoice", reservationId],
+                queryKey: ["invoices", reservationId],
             });
 
             setAmount("");
@@ -50,9 +50,23 @@ export function AddIncomeModal({
         },
 
         onError: () => {
-            toast.error("Failed to add income");
+            toast.error("Failed to add expense");
         },
     });
+
+    const handleSubmit = () => {
+        if (!amount.trim()) {
+            toast.error("Amount is required");
+            return;
+        }
+
+        if (!message.trim()) {
+            toast.error("Message is required");
+            return;
+        }
+
+        mutation.mutate();
+    };
 
     return (
         <QuickActionModalShell
@@ -77,10 +91,10 @@ export function AddIncomeModal({
 
                 <Button
                     className="w-full"
-                    onClick={() => mutation.mutate()}
+                    onClick={handleSubmit}
                     disabled={mutation.isPending}
                 >
-                    Save Expense
+                    {mutation.isPending ? "Saving..." : "Save Expense"}
                 </Button>
             </div>
         </QuickActionModalShell>

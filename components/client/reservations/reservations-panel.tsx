@@ -17,8 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { ClientDashboardBooking } from "@/types/client/dashboard/booking-table.types"
-import { ReservationRowActionsMenu } from "./table/rows-action-menu"
 import { ReservationsFilterPanel } from "./table/filter-panel"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
@@ -51,6 +49,7 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
+  const [search, setSearch] = useState("");
   const router = useRouter();
 
 
@@ -72,10 +71,21 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
     [rooms]
   );
 
+
   const statusOptions = useMemo(
     () => [...new Set(allRows.map(row => row.status))],
     [rows]
   );
+
+  const handleSearch = () => {
+    const params: Record<string, string> = {};
+
+    if (search.trim()) {
+      params.search = search.trim();
+    }
+
+    onFilterChange?.(params);
+  };
 
   useEffect(() => {
     console.log("Room Options:", roomOptions);
@@ -166,11 +176,19 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1 sm:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search Room by Guest ID"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by guest name, email or phone"
                 className="h-9 rounded-none border-border/40 bg-card pl-9 text-sm"
               />
+              <button
+                type="button"
+                onClick={handleSearch}
+                className="absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+              >
+                <Search className="size-4" />
+              </button>
             </div>
 
             <ReservationsFilterPanel
@@ -178,27 +196,29 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
               roomOptions={roomOptions}
               statusOptions={statusOptions}
               onApply={(filters) => {
-                const params: Record<string, string> = {}
+                const params: Record<string, string> = {};
 
-                console.log("Filters received in panel", filters)
-
+                if (search.trim()) {
+                  params.search = search.trim();
+                }
 
                 if (filters.rooms.length) {
-                  params.room = filters.rooms[0]
+                  params.room = filters.rooms[0];
                 }
 
                 if (filters.statuses.length) {
-                  params.status = filters.statuses.join(",")
+                  params.status = filters.statuses.join(",");
                 }
 
                 if (filters.checkInDate) {
-                  params.check_in = filters.checkInDate
+                  params.check_in = filters.checkInDate;
                 }
 
                 if (filters.checkOutDate) {
-                  params.check_out = filters.checkOutDate
+                  params.check_out = filters.checkOutDate;
                 }
-                onFilterChange?.(params)
+
+                onFilterChange?.(params);
               }}
             />
           </div>

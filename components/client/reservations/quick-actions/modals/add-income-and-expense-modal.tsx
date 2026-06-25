@@ -31,25 +31,41 @@ export function AddIncomeExpenseModal({
     mutationFn: () =>
       addIncomeAndExpense(
         {
-          income_amount: Number(incomeAmount),
-          expense_amount: Number(expenseAmount),
+          income_amount: Number(incomeAmount || 0),
+          expense_amount: Number(expenseAmount || 0),
         },
         reservationId
       ),
 
-    onSuccess: () => {
+    onSuccess: async () => {
       toast.success("Invoice updated");
 
-      queryClient.invalidateQueries({
-        queryKey: ["invoice", reservationId],
+      await queryClient.invalidateQueries({
+        queryKey: ["invoices", reservationId],
       });
-
-      onOpenChange(false);
 
       setIncomeAmount("");
       setExpenseAmount("");
+
+      onOpenChange(false);
+    },
+
+    onError: (error: any) => {
+      toast.error(
+        error?.response?.data?.message ||
+        "Failed to update invoice"
+      );
     },
   });
+
+  const handleSubmit = () => {
+    if (!incomeAmount.trim() && !expenseAmount.trim()) {
+      toast.error("Enter income amount or expense amount");
+      return;
+    }
+
+    mutation.mutate();
+  };
 
   return (
     <QuickActionModalShell
@@ -75,10 +91,10 @@ export function AddIncomeExpenseModal({
 
         <Button
           className="w-full"
-          onClick={() => mutation.mutate()}
+          onClick={handleSubmit}
           disabled={mutation.isPending}
         >
-          Save Changes
+          {mutation.isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
     </QuickActionModalShell>
