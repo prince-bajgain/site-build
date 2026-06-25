@@ -99,7 +99,7 @@ export default function MenuPage() {
                       className="text-sm font-bold text-primary tracking-widest ml-4 shrink-0"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
-                      ${item.price}/NIGHT
+                      Rs. {item.price}/-
                     </span>
                   </div>
                 ))}
