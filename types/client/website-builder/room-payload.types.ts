@@ -9,8 +9,10 @@ export type RoomApiItem = {
   room_image: any;
   capacity: number;
   room_number: string;
-  floor: number | string;
-  facilities: Array<number | string>;
+  floor: {
+    name: string,
+  };
+  facilities: Array<{name: string,id: number}>;
   room_type?: {
     id: number;
     created_at: string;

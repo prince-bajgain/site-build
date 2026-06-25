@@ -39,7 +39,10 @@ const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 	return {
 		id: String(booking.id),
 		guestId: `GST-${String(booking.id).padStart(4, "0")}`,
-		guestName: booking.full_name,
+		full_name: booking.full_name,
+		email: booking.email,
+		phone: booking.phone,
+		room_type: booking.room_type,
 		checkIn: booking.check_in,
 		checkOut: booking.check_out,
 		status: toUiStatus(booking.status),
