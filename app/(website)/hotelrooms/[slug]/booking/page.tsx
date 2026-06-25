@@ -4,6 +4,7 @@ import TempTwoRoomBookingPage from "@/template/(templatetwo)/temptwo-rooms/[slug
 import TempNineRoomBookingPage from "@/template/(templateNine)/retreats/[slug]/booking/page";
 import TempFourRoomBookingPage from "@/template/(templatefour)/suites/[slug]/booking/page";
 import TempEightBookingPage from "@/template/(templateeight)/hotelrooms/[slug]/booking/page";
+import TempFiveBooking from "@/template/(templatefive)/roomsandsuites/[slug]/booking/page";
 
 export default async function RoomBookingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -41,6 +42,13 @@ export default async function RoomBookingPage({ params }: { params: Promise<{ sl
     currentOrganization.templateId === 23
   ) {
     return <TempFourRoomBookingPage slug={slug} />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-5" ||
+    currentOrganization.templateId === 24
+  ) {
+    return <TempFiveBooking slug={slug} />;
   }
 
   return (

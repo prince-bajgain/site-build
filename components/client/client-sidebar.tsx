@@ -40,7 +40,6 @@ import { Button } from "@/components/ui/button"
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "Website Bookings", href: "/bookings", icon: ReceiptText },
-  { title: "Reservations", href: "/reservations", icon: Book },
  {
     title: "Rooms",
     icon: Building2,
@@ -48,6 +47,14 @@ const topNavigation = [
       { title: "Dashboard", href: "/rooms/dashboard" },
       { title: "Facilities & Floors", href: "/rooms/facilities" },
       { title: "Room & Suites Types", href: "/rooms/types" },
+    ],
+  },
+  {
+    title: "Reservations",
+    icon: Book,
+    sub: [
+      { title: "Dashboard", href: "/reservations/dashboard" },
+      { title: "Reservation Lists", href: "/reservations/reservations" },
     ],
   },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
