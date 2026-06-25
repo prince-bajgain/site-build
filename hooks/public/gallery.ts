@@ -32,5 +32,7 @@ export const useGalleriesByCategory = (slug: string) => {
     queryKey: ["galleries", slug],
     queryFn: () => getGalleriesByCategory(slug),
     enabled: !!slug && slug !== "ALL",
+    placeholderData: (prev) => prev,
+    staleTime: 1000 * 60 * 5,
   });
 };
