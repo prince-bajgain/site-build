@@ -10,9 +10,15 @@ import { AddRoomModal } from "../reservations/quick-actions/modals/add-room"
 import { RoomServiceModal } from "../reservations/quick-actions/modals/room-service"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
+import { ReservationList } from "@/schema/client/reservation/reservation.schema"
+import { RoomApiItem } from "@/types/client/website-builder/room-payload.types"
 
+type QuickActionsPanelProps = {
+  allRows: ReservationList
+  rooms: RoomApiItem[],
+}
 
-export function QuickActionsPanel() {
+export function QuickActionsPanel({rooms, allRows}: QuickActionsPanelProps) {
   const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false)
   const [isCheckOutModalOpen, setIsCheckOutModalOpen] = useState(false)
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
@@ -85,6 +91,7 @@ export function QuickActionsPanel() {
       <CheckOutModal open={isCheckOutModalOpen} onOpenChange={setIsCheckOutModalOpen} />
       <ExtendStayModal open={isExtendStayModalOpen} onOpenChange={setIsExtendStayModalOpen} />
       <CancelReservationModal
+        allRows={allRows}
         open={isCancelReservationModalOpen}
         onOpenChange={setIsCancelReservationModalOpen}
       />

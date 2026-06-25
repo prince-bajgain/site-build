@@ -14,7 +14,7 @@ export function ClientReservationsPageContent() {
   const [filters, setFilters] = useState<Record<string, string>>({});
   const { metrics} = useDashboardKpi();
 
-  const {data:rooms} = useBookedRooms(true);
+  const {data:rooms} = useBookedRooms();
   const { data: allReservations} = useReservations();
   const { data: reservations, isLoading: isReservationsLoading } = useReservations(filters)
 
@@ -27,11 +27,11 @@ export function ClientReservationsPageContent() {
     <section className="space-y-4">
       <ReservaationTopBar />
       <ReservationStatCards metrics={metrics} />
-      <QuickActionsPanel allRows={allReservations || []}/>
+      <QuickActionsPanel rooms={rooms || []} allRows={allReservations || []}/>
       <ReservationsPanel
         rows={reservations || []}
         allRows = {allReservations || []}
-        rooms={rooms}
+        rooms={rooms || []}
         isLoading={isReservationsLoading}
         onFilterChange={setFilters}
       />

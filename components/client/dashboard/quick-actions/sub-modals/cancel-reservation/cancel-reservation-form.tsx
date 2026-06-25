@@ -5,15 +5,12 @@ import { toast } from "sonner"
 
 export type CancelReservationRoomDetails = {
   value: string
-  label: string
   guestName: string
   guestPhone: string
   checkedInDate: string
   checkedOutDate: string
   nights: string
-  roomCharges: string
   foodServices: string
-  totalAmount: string
 }
 
 type CancelReservationFormProps = {
@@ -33,7 +30,7 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
     onSuccess: async (response) => {
       await queryClient.invalidateQueries({ queryKey: ["client", "dashboard", "bookings"] })
       onCancel()
-      toast.success(response.message || `Reservation for ${room.label} canceled successfully`)
+      toast.success(response.message || `Reservation canceled successfully`)
     },
     onError: (error: any) => {
       toast.error(error?.response?.data?.message || error?.message || "Failed to cancel reservation")
@@ -54,10 +51,6 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <div>
-            <p className="text-xs text-muted-foreground">Room</p>
-            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.label}</p>
-          </div>
-          <div>
             <p className="text-xs text-muted-foreground">Checked In Date</p>
             <p className="mt-1 text-sm font-semibold text-neutral-9">{room.checkedInDate}</p>
           </div>
@@ -70,19 +63,10 @@ export function CancelReservationForm({ room, onCancel }: CancelReservationFormP
             <p className="mt-1 text-sm font-semibold text-neutral-9">{room.nights}</p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Room Charges</p>
-            <p className="mt-1 text-sm font-semibold text-neutral-9">{room.roomCharges}</p>
-          </div>
-          <div>
             <p className="text-xs text-muted-foreground">Food & Services</p>
             <p className="mt-1 text-sm font-semibold text-neutral-9">{room.foodServices}</p>
           </div>
         </div>
-      </div>
-
-      <div className="flex items-center justify-between bg-primary-6 px-3 py-2 text-white">
-        <span className="font-medium">Total Amount</span>
-        <span className="font-semibold">{room.totalAmount}</span>
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">

@@ -66,15 +66,12 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 		() =>
 			rows.map((booking) => ({
 				value: booking.id,
-				label: `Room - ${booking.roomNo}`,
-				guestName: booking.guestName,
+				guestName: booking.full_name,
 				guestPhone: booking.raw.phone,
 				checkedInDate: booking.checkIn,
 				checkedOutDate: booking.checkOut,
 				nights: calculateNights(booking.checkIn, booking.checkOut),
-				roomCharges: booking.amount,
 				foodServices: formatCurrency("0"),
-				totalAmount: booking.amount,
 			})),
 		[rows]
 	)
@@ -95,12 +92,6 @@ export function CancelReservationModal({ open, onOpenChange }: CancelReservation
 			onOpenChange={handleModalOpenChange}
 			title="Cancel Reservation"
 			description="Select a room reservation to cancel."
-			selectLabel="Select Hotel Room"
-			selectedRoom={selectedBookingId}
-			onSelectedRoomChange={setSelectedBookingId}
-			roomOptions={roomOptions}
-			roomSelectId={roomSelectId}
-			selectPlaceholder={isLoading ? "Loading bookings..." : "Choose room"}
 		>
 			{selectedRoomDetails && (
 				<CancelReservationForm 

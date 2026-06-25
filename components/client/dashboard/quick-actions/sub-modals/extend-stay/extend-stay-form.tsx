@@ -49,10 +49,6 @@ export function ExtendStayForm({ booking, isSaving, onCancel, onSubmit }: Extend
 
 				<div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
 					<div>
-						<p className="text-xs text-muted-foreground">Room</p>
-						<p className="mt-1 text-sm font-semibold text-neutral-9">{booking.roomNo}</p>
-					</div>
-					<div>
 						<p className="text-xs text-muted-foreground">Check In Date</p>
 						<p className="mt-1 text-sm font-semibold text-neutral-9">{booking.checkIn}</p>
 					</div>
@@ -63,10 +59,6 @@ export function ExtendStayForm({ booking, isSaving, onCancel, onSubmit }: Extend
 					<div>
 						<p className="text-xs text-muted-foreground">Guests</p>
 						<p className="mt-1 text-sm font-semibold text-neutral-9">{booking.guestCount}</p>
-					</div>
-					<div>
-						<p className="text-xs text-muted-foreground">Current Amount</p>
-						<p className="mt-1 text-sm font-semibold text-neutral-9">{booking.amount}</p>
 					</div>
 					<div>
 						<p className="text-xs text-muted-foreground">Status</p>

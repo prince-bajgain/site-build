@@ -16,9 +16,19 @@ export const ClientDashboardRoomDetailsSchema = z.object({
 	facilities: z.array(z.number()),
 });
 
+export const RoomTypeSchema = z.object({
+	id: z.number(),
+	created_at: z.string(),
+	updated_at: z.string(),
+	name: z.string(),
+	slug: z.string(),
+	starting_price: z.number(),
+	image: z.string(),
+	room_counts: z.number(),
+})
+
 export const ClientDashboardBookingSchema = z.object({
 	id: z.number(),
-	room: z.union([ClientDashboardRoomDetailsSchema, z.number()]),
 	created_at: z.string(),
 	updated_at: z.string(),
 	full_name: z.string(),
@@ -27,12 +37,8 @@ export const ClientDashboardBookingSchema = z.object({
 	check_in: z.string(),
 	check_out: z.string(),
 	guests: z.number(),
-	total_price: z.string(),
+	room_type: RoomTypeSchema,
 	status: z.enum(["pending", "booked", "confirmed","completed", "checked_in", "checked_out", "canceled", "cancelled"]),
-	is_extended: z.boolean().optional().default(false),
-	booking_type: z.string().optional().default(""),
-	before_extended_check_out: z.string().nullable(),
-	special_request: z.string().nullable(),
 });
 
 export const ClientDashboardBookingListSchema = z.object({

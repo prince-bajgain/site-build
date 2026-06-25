@@ -68,6 +68,9 @@ export const API_ENDPOINTS = {
   RESERVATION: {
     BASE: `/api/v1/booking/reservation/`,
   },
+  INVOICE: {
+    BASE: `/api/v1/booking/invoice/`
+  },
   TEMPLATES: {
     ABOUT_US: `/api/v1/public/aboutus/get/`,
   },

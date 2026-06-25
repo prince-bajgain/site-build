@@ -13,7 +13,6 @@ export const checkOutBooking = async (bookingId: string) => {
 };
 
 export type UpdateBookingPayload = {
-	room: number;
 	full_name: string;
 	email: string;
 	phone: string;

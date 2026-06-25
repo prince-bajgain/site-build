@@ -110,7 +110,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="bg-himalyan-2 min-h-screen">
+    <div className="bg-himalyan-2 ">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">

@@ -28,12 +28,15 @@ import { CheckInModal } from "@/components/client/dashboard/quick-actions/modals
 import { CheckOutModal } from "@/components/client/dashboard/quick-actions/modals/check-out"
 import { ExtendStayModal } from "@/components/client/dashboard/quick-actions/modals/extend-stay"
 import { RoomBookingsFilterPanel } from "./table/filter-panel"
+import { RoomApiItem } from "@/types/client/website-builder/room-payload.types"
 
 type RoomBookingsPanelProps = {
-  rows: BookingRow[]
+  rows: BookingRow[],
+  rooms: RoomApiItem[],
+  booking: BookingRow,
 }
 
-export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rows,rooms,booking }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -164,11 +167,9 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
                   }}
                 >
                   <TableCell className="pl-6 pr-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.roomNo}</TableCell>
+                  <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.full_name}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkIn}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-semibold text-neutral-9">{row.amount}</TableCell>
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
@@ -190,7 +191,7 @@ export function RoomBookingsPanel({ rows }: RoomBookingsPanelProps) {
         onOpenChange={closeBookingDetails}
         booking={selectedBooking}
       />
-      <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
+      <CheckInModal booking={booking} rooms={rooms} open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
       <CheckOutModal
         open={isCheckOutModalOpen}
         onOpenChange={(nextOpen) => {

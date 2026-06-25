@@ -151,7 +151,6 @@ export function RoomServiceModal({
     () =>
       rows.map((booking) => ({
         value: booking.id,
-        label: `Room ${booking.roomNo} • ${booking.guestName}`,
       })),
     [rows]
   );
@@ -320,13 +319,6 @@ export function RoomServiceModal({
         );
       }
 
-      const roomId =
-        typeof selectedBooking.raw.room ===
-          "object" &&
-        selectedBooking.raw.room
-          ? selectedBooking.raw.room.id
-          : selectedBooking.raw.room;
-
       const menu_items =
         cartItems.flatMap((item) =>
           Array(item.quantity).fill(
@@ -335,7 +327,6 @@ export function RoomServiceModal({
         );
 
       return createRoomOrder({
-        room: Number(roomId),
         menu_items:
           menu_items as number[],
       });
@@ -427,7 +418,7 @@ export function RoomServiceModal({
                     key={booking.value}
                     value={booking.value}
                   >
-                    {booking.label}
+                    {booking.value}
                   </SelectItem>
                 )
               )}

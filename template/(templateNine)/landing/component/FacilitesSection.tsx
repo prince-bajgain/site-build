@@ -29,7 +29,7 @@ export default function FacilitiesIconSection() {
 
           {/* Decorative red SVG underline */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-            <Image src="/line(2).png" unoptimized alt="line" width={280} height={24} />
+            <Image src="/Line(2).png" unoptimized alt="line" width={280} height={24} />
           </div>
         </div>
 

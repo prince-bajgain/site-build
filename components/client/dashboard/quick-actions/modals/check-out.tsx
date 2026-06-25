@@ -131,7 +131,6 @@ export function CheckOutModal({ open, onOpenChange, initialBookingId }: CheckOut
 				if (bookingRow?.raw) {
 					const { raw } = bookingRow
 					await updateBooking(selectedBookingId, {
-						room: typeof raw.room === "object" ? raw.room.id : Number(raw.room),
 						full_name: raw.full_name,
 						email: raw.email,
 						phone: raw.phone,

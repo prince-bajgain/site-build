@@ -4,9 +4,12 @@ type CheckInRoomSummaryProps = {
 
 export type CheckInRoomDetails = {
   value: string
-  label: string
+  label: string,
+  price?: number,
   roomType: string
-  floor: string
+  floor: {
+    name: string,
+  },
   nightlyRate: string
   maxOccupancy: string
   status: string
@@ -33,7 +36,7 @@ export function CheckInRoomSummary({ room }: CheckInRoomSummaryProps) {
         <div>
           <p className="text-lg font-semibold">{room.label}</p>
           <p className="text-xs text-white/90">
-            {compactRoomType} | {room.floor}
+            {compactRoomType} | {room.floor.name}
           </p>
         </div>
         <p className="text-lg font-semibold">
