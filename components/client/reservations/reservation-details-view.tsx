@@ -2,8 +2,18 @@
 
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { 
+    User, 
+    Calendar, 
+    BedDouble, 
+    CreditCard, 
+    ReceiptText, 
+    PlusCircle, 
+    MinusCircle, 
+    Layers 
+} from "lucide-react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -55,130 +65,123 @@ export function ReservationDetailsView({ reservationId }: Props) {
 
     if (!reservation) {
         return (
-            <div className="p-6 text-muted-foreground">
+            <div className="flex h-[50vh] items-center justify-center p-6 text-muted-foreground">
                 Reservation not found.
             </div>
         );
     }
 
     return (
-        <div className="space-y-6 p-6">
-
+        <div className="mx-auto space-y-8">
+            
             {/* HEADER */}
-            <div className="flex items-start justify-between gap-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b pb-6">
                 <div>
-                    <h1 className="text-2xl font-bold">
-                        Reservation #{reservation.id}
-                    </h1>
-
-                    <p className="text-sm text-muted-foreground">
+                    <div className="flex items-center gap-3">
+                        <h1 className="text-3xl font-extrabold tracking-tight">
+                            Reservation #{reservation.id}
+                        </h1>
+                        <Badge variant="secondary" className="capitalize px-3 py-0.5 text-xs font-semibold tracking-wide">
+                            {reservation.status}
+                        </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-1">
                         Overview, payment, invoices & financial control
                     </p>
-
-                    <Badge className="mt-2 capitalize">
-                        {reservation.status}
-                    </Badge>
                 </div>
 
                 {/* TOP RIGHT ACTIONS */}
-                <div className="flex flex-col items-end gap-2">
-                    <div className="flex flex-wrap justify-end gap-2">
-                        <Button onClick={() => setIncomeOpen(true)}>
-                            Add Income
-                        </Button>
-
-                        <Button
-                            variant="secondary"
-                            onClick={() => setExpenseOpen(true)}
-                        >
-                            Add Expense
-                        </Button>
-
-                        <Button
-                            variant="outline"
-                            onClick={() => setBothOpen(true)}
-                        >
-                            Combined Entry
-                        </Button>
-                    </div>
-
-                    <span className="text-xs text-muted-foreground">
-                        Financial actions
-                    </span>
+                <div className="flex flex-wrap gap-2 sm:justify-end items-center">
+                    <Button onClick={() => setIncomeOpen(true)} size="sm" className="gap-1.5">
+                        <PlusCircle className="h-4 w-4" /> Add Income
+                    </Button>
+                    <Button variant="secondary" onClick={() => setExpenseOpen(true)} size="sm" className="gap-1.5">
+                        <MinusCircle className="h-4 w-4" /> Add Expense
+                    </Button>
+                    <Button variant="outline" onClick={() => setBothOpen(true)} size="sm" className="gap-1.5">
+                        <Layers className="h-4 w-4" /> Combined Entry
+                    </Button>
                 </div>
             </div>
 
             {/* SUMMARY GRID */}
-            <div className="grid gap-4 md:grid-cols-3">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm">Guest</CardTitle>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <Card className="shadow-sm transition-all hover:shadow-md">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Guest Details</CardTitle>
+                        <User className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent className="space-y-1">
-                        <p className="font-medium">{reservation.full_name}</p>
-                        <p className="text-sm text-muted-foreground">
-                            {reservation.email}
-                        </p>
+                    <CardContent className="pt-2">
+                        <p className="text-lg font-semibold tracking-tight">{reservation.full_name}</p>
+                        <p className="text-sm text-muted-foreground truncate mt-0.5">{reservation.email}</p>
                     </CardContent>
                 </Card>
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm">Stay</CardTitle>
+                <Card className="shadow-sm transition-all hover:shadow-md">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Stay Information</CardTitle>
+                        <BedDouble className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent className="space-y-1 text-sm">
-                        <p>Room {reservation.room.room_number}</p>
-                        <p className="text-muted-foreground">
-                            {reservation.guests} guests
-                        </p>
+                    <CardContent className="pt-2">
+                        <p className="text-lg font-semibold tracking-tight">Room {reservation.room.room_number}</p>
+                        <p className="text-sm text-muted-foreground mt-0.5">{reservation.guests} {reservation.guests === 1 ? 'guest' : 'guests'}</p>
                     </CardContent>
                 </Card>
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm">Dates</CardTitle>
+                <Card className="shadow-sm transition-all hover:shadow-md sm:col-span-2 lg:col-span-1">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Stay Dates</CardTitle>
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent className="space-y-1 text-sm">
-                        <p>Check-in: {formatDate(reservation.check_in)}</p>
-                        <p className="text-muted-foreground">
-                            Check-out: {formatDate(reservation.check_out)}
-                        </p>
+                    <CardContent className="pt-2 space-y-1">
+                        <div className="flex justify-between text-sm">
+                            <span className="text-muted-foreground">Check-in:</span>
+                            <span className="font-medium text-end">{formatDate(reservation.check_in)}</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                            <span className="text-muted-foreground">Check-out:</span>
+                            <span className="font-medium text-end">{formatDate(reservation.check_out)}</span>
+                        </div>
                     </CardContent>
                 </Card>
             </div>
 
             {/* PAYMENT SUMMARY */}
-            <Card className="border-muted">
-                <CardHeader>
-                    <CardTitle>Payment Summary</CardTitle>
+            <Card className="shadow-sm border-muted">
+                <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-4">
+                    <CreditCard className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                        <CardTitle className="text-lg">Payment Summary</CardTitle>
+                        <CardDescription>Breakdown of fees, logic, and pending balances</CardDescription>
+                    </div>
                 </CardHeader>
 
-                <CardContent className="space-y-3">
-                    <div className="flex justify-between">
-                        <span>Total</span>
-                        <span>{formatRs(reservation.total_amount)}</span>
+                <CardContent className="space-y-3.5">
+                    <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Total</span>
+                        <span className="font-medium">{formatRs(reservation.total_amount)}</span>
                     </div>
 
-                    <div className="flex justify-between">
-                        <span>Paid</span>
-                        <span>{formatRs(reservation.paid_amount)}</span>
+                    <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Paid</span>
+                        <span className="font-medium text-green-600">{formatRs(reservation.paid_amount)}</span>
                     </div>
 
-                    <div className="flex justify-between">
-                        <span>Discount</span>
-                        <span>{formatRs(reservation.discount)}</span>
+                    <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Discount</span>
+                        <span className="font-medium text-muted-foreground">{formatRs(reservation.discount)}</span>
                     </div>
 
-                    <Separator />
+                    <Separator className="my-2" />
 
-                    <div className="flex justify-between text-lg font-semibold">
-                        <span>Remaining</span>
+                    <div className="flex justify-between items-center pt-1">
+                        <span className="text-base font-semibold">Remaining Balance</span>
                         <span
-                            className={
+                            className={`text-xl font-bold tracking-tight px-2.5 py-0.5 rounded-full${
                                 remainingAmount > 0
-                                    ? "text-red-500"
-                                    : "text-green-600"
-                            }
+                                    ? "bg-red-50 text-red-600 dark:bg-red-950/50"
+                                    : "bg-green-50 text-green-700 dark:bg-green-950/50"
+                            }`}
                         >
                             {formatRs(remainingAmount)}
                         </span>
@@ -186,43 +189,51 @@ export function ReservationDetailsView({ reservationId }: Props) {
                 </CardContent>
             </Card>
 
-            {/* INVOICES */}
-            {invoices  &&
-                invoices.map((invoice: Invoice) => (
-                    <Card key={invoice.id}>
-                        <CardHeader>
-                            <CardTitle>Invoice</CardTitle>
-                        </CardHeader>
+            {/* INVOICES SECTION */}
+            {invoices && invoices.length > 0 && (
+                <div className="space-y-4">
+                    <div className="flex items-center gap-2 border-b pb-2">
+                        <ReceiptText className="h-5 w-5 text-muted-foreground" />
+                        <h2 className="text-lg font-bold tracking-tight">Invoices ({invoices.length})</h2>
+                    </div>
 
-                        <CardContent className="space-y-2 text-sm">
-                            <div className="flex justify-between">
-                                <span>ID</span>
-                                <span>#{invoice.id}</span>
-                            </div>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        {invoices.map((invoice: Invoice) => (
+                            <Card key={invoice.id} className="shadow-sm border border-muted/60 bg-card/50">
+                                <CardHeader className="pb-3">
+                                    <div className="flex items-center justify-between">
+                                        <CardTitle className="text-sm font-semibold">Invoice #{invoice.id}</CardTitle>
+                                        <Badge variant="outline" className="capitalize text-xs font-normal">
+                                            {invoice.invoice_type}
+                                        </Badge>
+                                    </div>
+                                </CardHeader>
 
-                            <div className="flex justify-between">
-                                <span>Type</span>
-                                <Badge>{invoice.invoice_type}</Badge>
-                            </div>
+                                <CardContent className="space-y-2.5 text-sm">
+                                    <div className="flex justify-between">
+                                        <span className="text-muted-foreground">Amount</span>
+                                        <span className="font-semibold tracking-tight">{formatRs(invoice.amount)}</span>
+                                    </div>
 
-                            <div className="flex justify-between">
-                                <span>Amount</span>
-                                <span>{formatRs(invoice.amount)}</span>
-                            </div>
+                                    <div className="flex justify-between">
+                                        <span className="text-muted-foreground">Created</span>
+                                        <span className="text-muted-foreground">{formatDate(invoice.created_at)}</span>
+                                    </div>
 
-                            <div className="flex justify-between">
-                                <span>Created</span>
-                                <span>{formatDate(invoice.created_at)}</span>
-                            </div>
-
-                            <Separator />
-
-                            <p className="text-muted-foreground">
-                                {invoice.message}
-                            </p>
-                        </CardContent>
-                    </Card>
-                ))}
+                                    {invoice.message && (
+                                        <>
+                                            <Separator className="my-2" />
+                                            <p className="text-xs italic text-muted-foreground bg-muted/30 p-2 rounded-md">
+                                                "{invoice.message}"
+                                            </p>
+                                        </>
+                                    )}
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* MODALS */}
             <AddIncomeModal

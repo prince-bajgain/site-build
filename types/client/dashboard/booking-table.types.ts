@@ -43,6 +43,16 @@ export type ClientDashboardBooking = {
 	phone: string;
 	check_in: string;
 	check_out: string;
+	room_type: {
+		id: number,
+		created_at: string,
+		updated_at: string,
+		name: string,
+		slug: string,
+		starting_price: number,
+		image: string,
+		room_counts: number,
+	},
 	guests: number;
 	status: ClientDashboardBookingApiStatus;
 };
@@ -50,10 +60,22 @@ export type ClientDashboardBooking = {
 export type BookingRow = {
 	id: string;
 	guestId: string;
-	guestName: string;
+	full_name: string;
+	email: string,
+	phone: string,
 	checkIn: string;
 	checkOut: string;
 	status: ClientDashboardBookingStatus;
 	guestCount: number;
+	room_type: {
+		id: number,
+		created_at: string,
+		updated_at: string,
+		name: string,
+		slug: string,
+		starting_price: number,
+		image: string,
+		room_counts: number,
+	},
 	raw: ClientDashboardBooking;
 };

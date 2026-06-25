@@ -1,175 +1,205 @@
-"use client"
+"use client";
 
-import { useId, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-import { QuickActionModalShell } from "../quick-action-modal-shell"
-
-import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form"
-import { useQuery } from "@tanstack/react-query"
-import { getRoomsbyParams } from "@/services/client/website-builder/rooms/room.api"
-import { getRoomFacilityItems } from "@/services/client/website-builder/rooms/room-facility-item.api"
-import { getPendingBookings } from "@/services/client/dashboard/check-in.api"
+import { QuickActionModalShell } from "../quick-action-modal-shell";
+import { CheckInGuestForm } from "../sub-modals/check-in/check-in-guest-form";
 import {
   CheckInRoomSummary,
   type CheckInRoomDetails,
-} from "../sub-modals/check-in/check-in-room-summary"
+} from "../sub-modals/check-in/check-in-room-summary";
 
-type checkInData = {
-  booking: null,
-  room: number,
-  check_in: string,
-  check_out: string,
-  total_amount: number,
-  paid_amount: number,
-  discount: number,
-  guests: number,
-}
+import { getRoomFacilityItems } from "@/services/client/website-builder/rooms/room-facility-item.api";
+
+import type { RoomApiItem } from "@/types/client/website-builder/room-payload.types";
+import type { BookingRow } from "@/types/client/dashboard/booking-table.types";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type CheckInModalProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+  open: boolean;
+  rooms: RoomApiItem[];
+  booking: BookingRow | null;
+  onOpenChange: (open: boolean) => void;
+};
 
-const checkInTabs = [
-  { id: "walk-in", label: "Walk In Guest" },
-  { id: "reserved", label: "Reserved Room" },
-] as const
+export function CheckInModal({
+  open,
+  rooms,
+  booking,
+  onOpenChange,
+}: CheckInModalProps) {
+  const [selectedRoomType, setSelectedRoomType] = useState("");
+  const [selectedRoom, setSelectedRoom] = useState("");
 
-type CheckInTab = (typeof checkInTabs)[number]["id"]
+  useEffect(()=>{
+    console.log("Selected Booking:",booking);
+    console.log("Selected Room:",selectedRoom)
+    console.log("Rooms:",rooms)
+  },[booking,selectedRoom,rooms])
 
-export function CheckInModal({ open, onOpenChange }: CheckInModalProps) {
-  const [activeTab, setActiveTab] = useState<CheckInTab>("walk-in")
-  const [selectedRoom, setSelectedRoom] = useState<string>("")
-  const roomSelectId = useId()
 
-  const { data: rooms = [], isLoading: isLoadingRooms } = useQuery({
-    queryKey: ["client", "dashboard", "rooms"],
-    queryFn: () => getRoomsbyParams(false),
-    enabled: open,
-  })
-
-  const { data: facilityItems = [], isLoading: isLoadingFacilities } = useQuery({
+  const { data: facilityItems = [] } = useQuery({
     queryKey: ["client", "dashboard", "facility-items"],
     queryFn: getRoomFacilityItems,
     enabled: open,
-  })
+  });
 
-  const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
-    queryKey: ["client", "dashboard", "pending-bookings"],
-    queryFn: getPendingBookings,
-    enabled: open && activeTab === "reserved",
-  })
+  useEffect(() => {
+    if (!open || !booking) return;
 
-  const isReservedTab = activeTab === "reserved"
-  const isLoading = isLoadingRooms || isLoadingFacilities || (isReservedTab && isLoadingBookings)
+    setSelectedRoom("");
+
+    const roomTypeSlug =
+      (booking as any)?.roomType?.slug ??
+      (booking as any)?.room_type?.slug ??
+      "";
+
+    setSelectedRoomType(roomTypeSlug);
+  }, [booking, open]);
 
   const facilityMap = useMemo(() => {
-    const map = new Map<number | string, string>()
-    for (const item of facilityItems) {
-      map.set(item.id, item.name)
-      map.set(String(item.id), item.name)
-    }
-    return map
-  }, [facilityItems])
+    const map = new Map<number | string, string>();
 
-  const walkInRoomOptions: CheckInRoomDetails[] = useMemo(() => {
-    return rooms.map((room) => ({
+    facilityItems.forEach((item) => {
+      map.set(item.id, item.name);
+      map.set(String(item.id), item.name);
+    });
+
+    return map;
+  }, [facilityItems]);
+
+  const filteredRooms = useMemo(() => {
+    if (!selectedRoomType) return [];
+
+    return rooms.filter(
+      (room) =>
+        room.room_type?.slug === selectedRoomType &&
+        !(room as any).is_booked
+    );
+  }, [rooms, selectedRoomType]);
+
+  const roomOptions: CheckInRoomDetails[] = useMemo(() => {
+    return filteredRooms.map((room) => ({
       value: String(room.id),
-      label: `Room - ${room.room_number}`,
-      roomType: room.name ?? "Standard Room",
-      floor: `Floor ${room.floor}`,
+      label: `Room ${room.room_number}`,
+      price: room.price,
+      roomType: room.room_type?.name ?? "",
+      floor: {
+        name: `${room.floor.name}`
+      },
       nightlyRate: `Rs ${room.price}`,
       maxOccupancy: String(room.capacity),
       status: "Available",
-      facilities: room.facilities?.map((f: any) => facilityMap.get(f) ?? facilityMap.get(String(f)) ?? String(f)) ?? [],
+
+      facilities: room.facilities.map(
+        (facility) =>
+          facilityMap.get(facility.id) ??
+          facilityMap.get(String(facility.id)) ??
+          String(facility.id)
+      ),
+
       totalAmount: `Rs ${room.price}`,
       amountLeftToPay: `Rs ${room.price}`,
-    }))
-  }, [rooms, facilityMap])
+    }));
+  }, [filteredRooms, facilityMap]);
 
-  const reservedRoomOptions: CheckInRoomDetails[] = useMemo(() => {
-    return bookings.map((booking: any) => {
-      const room = typeof booking.room === "object" ? booking.room : null
-      const roomNumber = room?.room_number ?? String(booking.room)
-      const roomName = room?.name ?? "Room"
-      const roomPrice = room?.price ?? 0
-      const roomCapacity = room?.capacity ?? 0
-      const roomFloor = room?.floor ?? 0
-      const roomFacilities = room?.facilities?.map(
-        (f: any) => facilityMap.get(f) ?? facilityMap.get(String(f)) ?? String(f)
-      ) ?? []
-
-      return {
-        value: String(room?.id ?? booking.room),
-        label: `Room - ${roomNumber}`,
-        roomType: roomName,
-        floor: `Floor ${roomFloor}`,
-        nightlyRate: `Rs ${roomPrice}`,
-        maxOccupancy: String(roomCapacity),
-        status: booking.status === "confirmed" ? "Confirmed" : "Pending",
-        facilities: roomFacilities,
-        totalAmount: `Rs ${booking.total_price}`,
-        amountLeftToPay: `Rs ${booking.total_price}`,
-        bookingId: String(booking.id),
-        guestName: booking.full_name,
-        guestEmail: booking.email,
-        guestPhone: booking.phone,
-        guestCheckInDate: booking.check_in,
-        guestCheckOutDate: booking.check_out,
-        guestCount: String(booking.guests),
-        guestSpecialNote: booking.special_request ?? undefined,
-        guestAmountPaid: `Rs ${booking.total_price}`,
-      }
-    })
-  }, [bookings, facilityMap])
-
-  const roomOptions = isReservedTab ? reservedRoomOptions : walkInRoomOptions
-  const selectedRoomDetails = roomOptions.find((room) => room.value === selectedRoom)
-  const hasSelectedRoom = Boolean(selectedRoomDetails)
-
-  const selectRoomLabel = isReservedTab ? "Select Reserved Room" : "Select Available Room"
-
-  const handleTabChange = (tabId: CheckInTab) => {
-    setActiveTab(tabId)
-    setSelectedRoom("")
-  }
+  const selectedRoomDetails = roomOptions.find(
+    (room) => room.value === selectedRoom
+  );
 
   const handleModalOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {
-      setActiveTab("walk-in")
-      setSelectedRoom("")
+      setSelectedRoom("");
+      setSelectedRoomType("");
     }
 
-    onOpenChange(nextOpen)
-  }
+    onOpenChange(nextOpen);
+  };
+
+  const roomTypeName =
+    (booking as any)?.roomType?.name ??
+    (booking as any)?.room_type?.name ??
+    "N/A";
+
+
+  useEffect(()=>{
+    console.log("Room Options:",roomOptions)
+  },[roomOptions])
 
   return (
     <QuickActionModalShell
       open={open}
       onOpenChange={handleModalOpenChange}
-      title="Check In"
-      description="Choose a check-in type and select an available room."
-      tabs={checkInTabs}
-      activeTab={activeTab}
-      onTabChange={(tabId) => handleTabChange(tabId as CheckInTab)}
-      selectLabel={selectRoomLabel}
-      selectedRoom={selectedRoom}
-      onSelectedRoomChange={setSelectedRoom}
-      roomOptions={roomOptions}
-      roomSelectId={roomSelectId}
-      selectPlaceholder={isLoading ? "Loading..." : "Option"}
+      title="Check In Guest"
+      description="Select an available room and complete check in."
     >
-      {hasSelectedRoom && selectedRoomDetails && (
-        <div className="space-y-3">
-          <CheckInRoomSummary room={selectedRoomDetails} />
-          <CheckInGuestForm
-            key={`${activeTab}-${selectedRoom}`}
-            room={selectedRoomDetails}
-            isReservedGuest={isReservedTab}
-            onCancel={() => handleModalOpenChange(false)}
-          />
+      <div className="space-y-5">
+        <div className="rounded-none border bg-muted/20 p-4">
+          <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Guest
+          </div>
+
+          <div className="mt-2 text-sm font-medium">
+            {(booking as any)?.full_name ?? "-"}
+          </div>
+
+          <div className="text-xs text-muted-foreground">
+            Guest ID: {(booking as any)?.guestId ?? "-"}
+          </div>
         </div>
-      )}
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-foreground">
+            Room Type
+          </label>
+
+          <div className="flex h-10 items-center rounded-none border bg-muted/30 px-3 text-sm">
+            {roomTypeName}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-foreground">
+            Room Number
+          </label>
+
+          <Select value={selectedRoom} onValueChange={setSelectedRoom}>
+            <SelectTrigger className="w-full rounded-none">
+              <SelectValue placeholder="Select available room" />
+            </SelectTrigger>
+
+            <SelectContent>
+              {roomOptions.map((room) => (
+                <SelectItem key={room.value} value={room.value}>
+                  {room.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {selectedRoomDetails && (
+          <div className="space-y-4 border-t pt-4">
+            <CheckInRoomSummary room={selectedRoomDetails} />
+
+            <CheckInGuestForm
+              key={`${selectedRoom}-${booking?.id}`}
+              booking={booking}
+              room={selectedRoomDetails}
+              selectedRoomId={Number(selectedRoom)}
+              onCancel={() => handleModalOpenChange(false)}
+            />
+          </div>
+        )}
+      </div>
     </QuickActionModalShell>
-  )
+  );
 }

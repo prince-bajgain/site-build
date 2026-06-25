@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import { Search } from "lucide-react"
 
@@ -8,6 +8,8 @@ import { ClientBookingStatusBadge } from "@/components/common/status"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { LogIn } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -35,7 +37,7 @@ type RoomBookingsPanelProps = {
 }
 
 
-export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChange }: RoomBookingsPanelProps) {
+export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterChange }: RoomBookingsPanelProps) {
   const [selectedExtendBookingId, setSelectedExtendBookingId] = useState<string | null>(null)
   const [selectedCheckOutBookingId, setSelectedCheckOutBookingId] = useState<string | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<BookingRow | null>(null)
@@ -45,9 +47,7 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
   const [isExtendStayModalOpen, setIsExtendStayModalOpen] = useState(false)
   const [isCancelReservationModalOpen, setIsCancelReservationModalOpen] = useState(false)
 
-
-
-   const roomOptions = useMemo(
+  const roomOptions = useMemo(
     () =>
       [
         ...new Map(
@@ -149,7 +149,7 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
               onApply={(filters) => {
                 const params: Record<string, string> = {}
 
-                 console.log("Filters received in panel", filters)
+                console.log("Filters received in panel", filters)
 
 
                 if (filters.rooms.length) {
@@ -177,7 +177,7 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
       <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
         <Table>
           <TableHeader>
-            <TableRow className="border-border/40 hover:bg-transparent">
+            <TableRow className="border-border/40">
               <TableHead className="pl-6 pr-4 py-2 text-xs text-neutral-7">Guest ID</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Guest Name</TableHead>
               <TableHead className="px-4 py-2 text-xs text-neutral-7">Check In</TableHead>
@@ -192,17 +192,29 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
               return (
                 <TableRow
                   key={row.id}
-                  className="cursor-pointer border-border/30 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40"
+                  className="cursor-pointer border-border/30 transition-colors"
                 >
                   <TableCell className="pl-6 pr-4 py-2 text-xs font-medium text-neutral-9">{row.guestId}</TableCell>
-                  <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.guestName}</TableCell>
+                  <TableCell className="px-4 py-2 text-xs font-medium text-neutral-9">{row.full_name}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkIn}</TableCell>
                   <TableCell className="px-4 py-2 text-xs font-medium text-neutral-8">{row.checkOut}</TableCell>
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
-                  <TableCell>
-                    Check In
+                  <TableCell className="px-4 py-2">
+                    <Button
+                      size="sm"
+                      className="h-8 rounded-none cursor-pointer bg-primary hover:primary/80"
+                      onClick={(e) => {
+                        e.stopPropagation();
+
+                        setSelectedBooking(row);
+                        setIsCheckInModalOpen(true);
+                      }}
+                    >
+                      <LogIn className="mr-1 h-4 w-4" />
+                      Check In
+                    </Button>
                   </TableCell>
                 </TableRow>
               )
@@ -216,7 +228,12 @@ export function RoomBookingsPanel({ rooms,rows, allRows,isLoading, onFilterChang
         onOpenChange={closeBookingDetails}
         booking={selectedBooking}
       /> */}
-      <CheckInModal open={isCheckInModalOpen} onOpenChange={setIsCheckInModalOpen} />
+      <CheckInModal
+        open={isCheckInModalOpen}
+        onOpenChange={setIsCheckInModalOpen}
+        booking={selectedBooking}
+        rooms={rooms}
+      />
       <CheckOutModal
         open={isCheckOutModalOpen}
         onOpenChange={(nextOpen) => {

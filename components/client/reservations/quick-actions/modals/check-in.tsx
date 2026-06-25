@@ -90,10 +90,10 @@ export function CheckInModal({
       status: "Available",
 
       facilities: room.facilities.map(
-        (facilityId) =>
-          facilityMap.get(facilityId) ??
-          facilityMap.get(String(facilityId)) ??
-          String(facilityId)
+        (facility) =>
+          facilityMap.get(facility.name) ??
+          facilityMap.get(String(facility.id)) ??
+          String(facility.id)
       ),
 
       totalAmount: `Rs ${room.price}`,
