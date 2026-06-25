@@ -81,7 +81,7 @@ const Navbar = () => {
           </div>
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-secondary text-background uppercase px-4 py-3 text-base font-semibold hover:bg-primary transition cursor-pointer">
+              <button className="bg-secondary text-background uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
                 Book Now
               </button>
             </Link>

@@ -465,6 +465,14 @@
   }
 }
 
+  a,
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"] {
+    cursor: pointer;
+  }
+
 /* Scoped container utility for template-eight */
 .template-eight {
   & .container {
