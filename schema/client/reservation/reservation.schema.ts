@@ -63,8 +63,16 @@ export const ReservationSchema = z.object({
   room: RoomSchema,
 });
 
+export const ReservationDashboardSchema = z.object({
+  total_guests: z.number(),
+  total_bookings: z.number(),
+  total_completed: z.number(),
+  total_ongoing: z.number(),
+});
+
 export const ReservationListSchema = z.array(ReservationSchema);
 
+export type ReservationDashboard = z.infer<typeof ReservationDashboardSchema>;
 export type ReservationStatus =
   z.infer<typeof ReservationStatusSchema>;
 export type ReservationList = z.infer<typeof ReservationListSchema>;

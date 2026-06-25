@@ -1,22 +1,31 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { 
-    User, 
-    Calendar, 
-    BedDouble, 
-    CreditCard, 
-    ReceiptText, 
-    PlusCircle, 
-    MinusCircle, 
-    Layers 
+import {
+    User,
+    Calendar,
+    BedDouble,
+    CreditCard,
+    ReceiptText,
+    PlusCircle,
+    MinusCircle,
+    Layers,
+    Download
 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 
 import { getInvoices } from "@/services/client/dashboard/invoice.api";
 import { getReservationDetails } from "@/services/client/dashboard/reservation.api";
@@ -25,6 +34,8 @@ import { ReservationDetailsSkeleton } from "./reservation-details-skeleton";
 import { AddIncomeExpenseModal } from "./quick-actions/modals/add-income-and-expense-modal";
 import { AddIncomeModal } from "./quick-actions/modals/add-income-modal";
 import { Invoice } from "@/schema/client/reservation/invoice.schema";
+import { useReactToPrint } from "react-to-print";
+import ReservationPrintLayout from "./reservation-print-layout";
 
 type Props = {
     reservationId: number;
@@ -43,6 +54,8 @@ export function ReservationDetailsView({ reservationId }: Props) {
     const [incomeOpen, setIncomeOpen] = useState(false);
     const [expenseOpen, setExpenseOpen] = useState(false);
     const [bothOpen, setBothOpen] = useState(false);
+    const printRef = useRef<HTMLDivElement | null>(null);
+
 
     const { data: reservation, isLoading } = useQuery({
         queryKey: ["reservation", reservationId],
@@ -54,10 +67,17 @@ export function ReservationDetailsView({ reservationId }: Props) {
         queryFn: () => getInvoices(reservationId),
     });
 
+    const handlePrint = useReactToPrint({
+        contentRef: printRef,
+        documentTitle: `Reservation-${reservation?.id ?? ""}`,
+    });
+
+
     const remainingAmount = useMemo(() => {
         if (!reservation) return 0;
         return reservation.total_amount - reservation.paid_amount;
     }, [reservation]);
+
 
     if (isLoading || invoicesLoading) {
         return <ReservationDetailsSkeleton />;
@@ -73,7 +93,7 @@ export function ReservationDetailsView({ reservationId }: Props) {
 
     return (
         <div className="mx-auto space-y-8">
-            
+
             {/* HEADER */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b pb-6">
                 <div>
@@ -101,6 +121,24 @@ export function ReservationDetailsView({ reservationId }: Props) {
                     <Button variant="outline" onClick={() => setBothOpen(true)} size="sm" className="gap-1.5">
                         <Layers className="h-4 w-4" /> Combined Entry
                     </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handlePrint}
+                    >
+                        <Download className="mr-2 h-4 w-4" />
+                        Export
+                    </Button>
+
+                    {/* Print Layout */}
+                    <div style={{ display: "none" }}>
+                        <div ref={printRef}>
+                            <ReservationPrintLayout
+                                reservation={reservation}
+                                invoices={invoices ?? []}
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -177,11 +215,10 @@ export function ReservationDetailsView({ reservationId }: Props) {
                     <div className="flex justify-between items-center pt-1">
                         <span className="text-base font-semibold">Remaining Balance</span>
                         <span
-                            className={`text-xl font-bold tracking-tight px-2.5 py-0.5 rounded-full${
-                                remainingAmount > 0
-                                    ? "bg-red-50 text-red-600 dark:bg-red-950/50"
-                                    : "bg-green-50 text-green-700 dark:bg-green-950/50"
-                            }`}
+                            className={`text-xl font-bold tracking-tight px-2.5 py-0.5 rounded-full text-sm ${remainingAmount > 0
+                                ? "bg-red-50 text-red-600 dark:bg-red-950/50"
+                                : "bg-green-50 text-green-700 dark:bg-green-950/50"
+                                }`}
                         >
                             {formatRs(remainingAmount)}
                         </span>
@@ -189,51 +226,66 @@ export function ReservationDetailsView({ reservationId }: Props) {
                 </CardContent>
             </Card>
 
-            {/* INVOICES SECTION */}
-            {invoices && invoices.length > 0 && (
-                <div className="space-y-4">
-                    <div className="flex items-center gap-2 border-b pb-2">
+            {/* INVOICES TABULAR SECTION */}
+            <Card className="flex min-h-0 flex-1 flex-col gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
+                <CardHeader className="border-b border-border/40 py-3">
+                    <div className="flex items-center gap-2">
                         <ReceiptText className="h-5 w-5 text-muted-foreground" />
-                        <h2 className="text-lg font-bold tracking-tight">Invoices ({invoices.length})</h2>
+                        <CardTitle className="text-xl font-semibold text-foreground">Invoices</CardTitle>
+                        <Badge className="h-6 rounded-none bg-primary px-2 text-xs font-medium text-white">
+                            {invoices?.length || 0} {invoices?.length === 1 ? "Invoice" : "Invoices"}
+                        </Badge>
                     </div>
+                </CardHeader>
 
-                    <div className="grid gap-4 md:grid-cols-2">
-                        {invoices.map((invoice: Invoice) => (
-                            <Card key={invoice.id} className="shadow-sm border border-muted/60 bg-card/50">
-                                <CardHeader className="pb-3">
-                                    <div className="flex items-center justify-between">
-                                        <CardTitle className="text-sm font-semibold">Invoice #{invoice.id}</CardTitle>
-                                        <Badge variant="outline" className="capitalize text-xs font-normal">
-                                            {invoice.invoice_type}
-                                        </Badge>
-                                    </div>
-                                </CardHeader>
-
-                                <CardContent className="space-y-2.5 text-sm">
-                                    <div className="flex justify-between">
-                                        <span className="text-muted-foreground">Amount</span>
-                                        <span className="font-semibold tracking-tight">{formatRs(invoice.amount)}</span>
-                                    </div>
-
-                                    <div className="flex justify-between">
-                                        <span className="text-muted-foreground">Created</span>
-                                        <span className="text-muted-foreground">{formatDate(invoice.created_at)}</span>
-                                    </div>
-
-                                    {invoice.message && (
-                                        <>
-                                            <Separator className="my-2" />
-                                            <p className="text-xs italic text-muted-foreground bg-muted/30 p-2 rounded-md">
-                                                "{invoice.message}"
-                                            </p>
-                                        </>
-                                    )}
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            )}
+                <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="border-border/40">
+                                <TableHead className="pl-6 pr-4 py-2 text-xs text-muted-foreground">Invoice ID</TableHead>
+                                <TableHead className="px-4 py-2 text-xs text-muted-foreground">Type</TableHead>
+                                <TableHead className="px-4 py-2 text-xs text-muted-foreground">Created Date</TableHead>
+                                <TableHead className="px-4 py-2 text-xs text-muted-foreground">Message</TableHead>
+                                <TableHead className="pr-6 pl-4 py-2 text-xs text-end text-muted-foreground">Amount</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {invoices && invoices.length > 0 ? (
+                                invoices.map((invoice: Invoice) => (
+                                    <TableRow
+                                        key={invoice.id}
+                                        className="border-border/30 transition-colors"
+                                    >
+                                        <TableCell className="pl-6 pr-4 py-3 text-xs font-medium text-foreground">
+                                            #{invoice.id}
+                                        </TableCell>
+                                        <TableCell className="px-4 py-3 text-xs">
+                                            <Badge variant="outline" className="capitalize px-2 py-0.5 text-[11px] font-normal">
+                                                {invoice.invoice_type}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                                            {formatDate(invoice.created_at)}
+                                        </TableCell>
+                                        <TableCell className="px-4 py-3 text-xs italic text-muted-foreground max-w-xs truncate">
+                                            {invoice.message ? `"${invoice.message}"` : "—"}
+                                        </TableCell>
+                                        <TableCell className="pr-6 pl-4 py-3 text-xs font-semibold text-end text-foreground">
+                                            {formatRs(invoice.amount)}
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={5} className="h-24 text-center text-sm text-muted-foreground">
+                                        No invoices linked to this reservation.
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
 
             {/* MODALS */}
             <AddIncomeModal
