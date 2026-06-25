@@ -51,7 +51,7 @@ const Navbar = () => {
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
         ${scrolled ? "bg-primary/95 backdrop-blur-md shadow-md" : "bg-primary"}`}
       >
-        <Container extraClasses="flex items-center justify-between h-18">
+        <div className="container flex items-center justify-between h-18">
           <Link href="/" className="flex items-center">
             {header_and_hero?.logo && (
               <Image
@@ -92,7 +92,7 @@ const Navbar = () => {
           >
             <Menu className="w-7 h-7"/>
           </button>
-        </Container>
+        </div>
       </nav>
 
       {/* OVERLAY */}
