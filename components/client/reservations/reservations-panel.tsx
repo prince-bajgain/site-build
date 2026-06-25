@@ -17,8 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { ClientDashboardBooking } from "@/types/client/dashboard/booking-table.types"
-import { ReservationRowActionsMenu } from "./table/rows-action-menu"
 import { ReservationsFilterPanel } from "./table/filter-panel"
 import { CheckInModal } from "./quick-actions/modals/check-in"
 import { CheckOutModal } from "./quick-actions/modals/check-out"
