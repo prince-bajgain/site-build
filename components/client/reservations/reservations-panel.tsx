@@ -87,6 +87,18 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
     onFilterChange?.(params);
   };
 
+  const handleKeyDown = (e: any) => {
+    const params: Record<string, string> = {};
+    if (e.key === 'Enter') {
+
+      if (search.trim()) {
+        params.search = search.trim();
+      }
+
+      onFilterChange?.(params);
+    }
+  };
+
   useEffect(() => {
     console.log("Room Options:", roomOptions);
   }, [roomOptions])
@@ -179,6 +191,7 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={handleKeyDown}
                 placeholder="Search by guest name, email or phone"
                 className="h-9 rounded-none border-border/40 bg-card pl-9 text-sm"
               />
