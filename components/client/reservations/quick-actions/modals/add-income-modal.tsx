@@ -40,7 +40,7 @@ export function AddIncomeModal({
       toast.success("Income added successfully");
 
       queryClient.invalidateQueries({
-        queryKey: ["invoice", reservationId],
+        queryKey: ["invoices", reservationId],
       });
 
       setAmount("");
@@ -53,6 +53,20 @@ export function AddIncomeModal({
       toast.error("Failed to add income");
     },
   });
+
+  const handleSubmit = () => {
+    if (!amount.trim()) {
+      toast.error("Amount is required");
+      return;
+    }
+
+    if (!message.trim()) {
+      toast.error("Message is required");
+      return;
+    }
+
+    mutation.mutate();
+  };
 
   return (
     <QuickActionModalShell
@@ -77,10 +91,10 @@ export function AddIncomeModal({
 
         <Button
           className="w-full"
-          onClick={() => mutation.mutate()}
+          onClick={handleSubmit}
           disabled={mutation.isPending}
         >
-          Save Income
+          {mutation.isPending ? "Saving..." : "Save Income"}
         </Button>
       </div>
     </QuickActionModalShell>
