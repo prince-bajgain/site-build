@@ -6,6 +6,7 @@ import { Inter } from "next/font/google";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -38,20 +39,40 @@ export default function Gallery() {
 
   const filtered = galleries;
 
-  if (isLoading) return <div>Loading ...</div>
+  {/* GRID */ }
+  <div className="max-w-7xl mx-auto min-h-56 relative">
+    {isLoading && (
+      <div className="absolute inset-0 z-10 flex items-center justify-center bg-background/60 backdrop-blur-sm">
+        <p>Loading...</p>
+      </div>
+    )}
 
-  const getImageUrl = (path?: string | null) => {
-    if (!path) return "/placeholder.jpg";
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {filtered.length > 0 ? (
+        filtered.map((img) => (
+          <div
+            key={img.id}
+            className="relative overflow-hidden group w-full h-72 cursor-pointer"
+          >
+            <Image
+              src={getImageUrl(img.image)}
+              alt={img.name || "gallery image"}
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover transition duration-500 group-hover:scale-105"
+            />
+          </div>
+        ))
+      ) : (
+        <div className="col-span-full flex items-center justify-center min-h-51">
+          <p>No Gallery Images available</p>
+        </div>
+      )}
+    </div>
+  </div>
 
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-      return path;
-    }
-    if (path.startsWith("/media/")) {
-      return `${BACKEND_URL}${path}`;
-    }
 
-    return `${BACKEND_URL}/media/${path}`;
-  };
 
   return (
     <div className="bg-background mb-20 ">

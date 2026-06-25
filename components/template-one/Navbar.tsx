@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import Container from "../ui/container"
 import { useAppSelector } from "@/store/hooks"
 import { getImageUrl } from "@/utils/getImageUrl"
+import { X } from "lucide-react"
 
 type NavLink = {
   name: string
@@ -123,7 +124,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center p-4 border-b border-foreground/90">
           <h2 className="text-lg font-semibold text-background">Menu</h2>
           <button onClick={() => setMenuOpen(false)} className="text-2xl text-background">
-            ✕
+           <X size={24} />
           </button>
         </div>
 

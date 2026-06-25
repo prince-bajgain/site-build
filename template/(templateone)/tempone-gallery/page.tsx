@@ -13,21 +13,9 @@ import {
 
 import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useBanners } from "@/hooks/public/banner";
+import { getImageUrl } from "@/utils/getImageUrl";
 
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
 
 const GalleryPage = () => {
   const { data: banner } = useBanners();
