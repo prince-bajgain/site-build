@@ -82,10 +82,11 @@ export default function ConfigureTheme() {
   };
 
   const handleSave = async () => {
-    if (!validateTheme()) return;
+    // if (!validateTheme()) return;
 
     try {
       await updateThemeSettings(theme);
+      toast.success("Theme Configuration Saved Successfully.")
     } catch (error) {
       toast.error("Failed to save theme configuration:")
     }
