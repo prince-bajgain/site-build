@@ -15,7 +15,7 @@ type RoomBookingRowActionsMenuProps = {
 export function RoomBookingRowActionsMenu({ booking, onActionSelect }: RoomBookingRowActionsMenuProps) {
   return (
     <TableActionDropdown
-      ariaLabel={`Open actions for ${booking.guestName}`}
+      ariaLabel={`Open actions for ${booking.full_name}`}
       items={[
         {
           label: "View Details",

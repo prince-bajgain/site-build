@@ -39,8 +39,11 @@ const formatAmount = (totalPrice: string) => {
 const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
     return {
         id: String(booking.id),
+        email: booking.email,
+        phone: booking.phone,
+        room_type: booking.room_type,
         guestId: `GST-${String(booking.id).padStart(4, "0")}`,
-        guestName: booking.full_name,
+        full_name: booking.full_name,
         checkIn: booking.check_in,
         checkOut: booking.check_out,
         status: toUiStatus(booking.status),

@@ -238,12 +238,6 @@ export function RoomServiceModal({ open, onOpenChange, initialBookingId }: RoomS
         onOpenChange={handleModalOpenChange}
         title="Room Service"
         description="Select a booking to place a room service order."
-        selectLabel="Select Booking"
-        selectedRoom={selectedBookingId}
-        onSelectedRoomChange={setSelectedBookingId}
-        roomOptions={roomOptions}
-        roomSelectId={roomSelectId}
-        selectPlaceholder={isLoading ? "Loading bookings..." : "Choose booking"}
       >
           <p className="text-sm text-muted-foreground">Please select a booking from the list above to view the menu.</p>
       </QuickActionModalShell>
