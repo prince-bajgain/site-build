@@ -1,4 +1,4 @@
-import { ReservationListSchema, ReservationSchema } from "@/schema/client/reservation/reservation.schema";
+import { ReservationDashboardSchema, ReservationListSchema, ReservationSchema } from "@/schema/client/reservation/reservation.schema";
 import API_ENDPOINTS from "@/services/api.config";
 import apiClient from "@/services/axios-api-client";
 
@@ -52,6 +52,12 @@ export const getReservations = async (
 
     return result.data;
 };
+
+export const getReservationDashboard = async () => {
+	const response = await apiClient.get(`${API_ENDPOINTS.RESERVATION.RESERVATION_DASHBOARD}`)
+	const parsedReservationDashboard = ReservationDashboardSchema.parse(response.data.data);
+	return parsedReservationDashboard;
+}
 
 export const getReservationDetails = async (id: number) => {
 	

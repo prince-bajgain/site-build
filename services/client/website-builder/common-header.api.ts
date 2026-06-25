@@ -12,6 +12,8 @@ export type CommonBannerImageField =
   | "gallery_page"
   | "resturant_and_menu_page"
   | "booking_page"
+  | "privacy_and_policy_page"
+  | "terms_and_conditions_page"
   ;
 
 export type CommonBannerImages = {
@@ -25,6 +27,8 @@ export type CommonBannerImages = {
   gallery_page: string | null;
   resturant_and_menu_page: string | null;
   booking_page: string | null;
+  privacy_and_policy_page: string | null;
+  terms_and_conditions_page: string | null;
 };
 
 type CommonBannerImagesResponse = {
