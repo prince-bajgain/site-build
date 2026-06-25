@@ -22,8 +22,9 @@ const getBannerField = (pageType: PageType): CommonBannerImageField | null => {
     case "restaurant-menu":
       return "resturant_and_menu_page";
     case "privacy-policy":
+      return "privacy_and_policy_page";
     case "terms-conditions":
-      return "contact_page";
+      return "terms_and_conditions_page";
     case "bookings":
       return "booking_page";
     case "contact-us":
