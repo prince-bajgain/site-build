@@ -43,7 +43,7 @@ export function ExtendStayForm({ booking, isSaving, onCancel, onSubmit }: Extend
 
 			<div className="space-y-3 border border-border/60 p-3">
 				<div>
-					<p className="text-lg font-semibold text-neutral-9">{booking.guestName}</p>
+					<p className="text-lg font-semibold text-neutral-9">{booking.full_name}</p>
 					<p className="text-sm text-neutral-8">{booking.guestId}</p>
 				</div>
 
