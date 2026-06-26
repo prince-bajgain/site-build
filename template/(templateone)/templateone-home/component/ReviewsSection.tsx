@@ -6,6 +6,13 @@ import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function GuestReviewsSection() {
   const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const cleanQuote = (html = "") => {
+    return html
+      .replace(/<p[^>]*>/g, "")
+      .replace(/<\/p>/g, "")
+      .replace(/<br\s*\/?>/g, " ")
+      .trim();
+  };
 
   const reviews =
     testemonials?.length > 0
@@ -27,38 +34,36 @@ export default function GuestReviewsSection() {
       : [];
 
   return (
-    <section className="bg-foreground py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-1 lg:px-2">
+    <section className="bg-primary py-16 md:py-20">
+      <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-primary">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase  text-secondary">
             Guest Review
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
+            className="text-4xl md:text-5xl font-light text-accent leading-tight"
           >
             What our Guests Say
           </h2>
-          <span className="block w-16 h-0.5 bg-primary" />
+          <span className="block w-16 h-0.5 bg-secondary" />
         </div>
 
-        {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {reviews.map((t: any) => (
             <div
               key={t.id}
-              className="border border-foreground/90 bg-background/20 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
+              className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
             >
-              {/* Quote */}
-              <p className="text-background text-[15px] leading-[1.85] font-light" dangerouslySetInnerHTML={{
-                __html: t.quote || "",
-              }}>
-                {/* {t.quote } */}
-              </p>
+              <blockquote
+                className="text-accent text-[15px] leading-[1.85] font-light"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                "{cleanQuote(t.quote)}"
+              </blockquote>
 
-              {/* Author */}
               <div className="flex items-center gap-3">
                 <div className="relative w-14 h-14 shrink-0 overflow-hidden">
                   <Image
@@ -69,7 +74,7 @@ export default function GuestReviewsSection() {
                     sizes="40px"
                   />
                 </div>
-                <span className="text-background text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
+                <span className="text-accent text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
                   __html: t.name || "",
                 }}>
                   {/* {t.name} */}
