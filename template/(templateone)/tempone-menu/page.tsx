@@ -43,31 +43,28 @@ const MenuPage = () => {
             />
 
             {/* Menu Section */}
-            <section className="bg-background py-16 ">
+            <section className="bg-foreground py-16 ">
                 <Container>
                     {isLoading ? (
                         <MenuSkeleton />
                     ) : (
-                        <div className="max-w-2xl mx-auto">
+                        <div className="container mx-auto">
                             {/* Page Title */}
                             <h3
-                                className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2 after:mx-auto"
+                                className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary after:mt-2 after:mx-auto"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                                 Our Menu
                             </h3>
 
-                            {/* Accordion */}
                             <div className="flex flex-col gap-0">
                                 {groupedMenu.map((category) => {
                                     const isOpen = openCategory === category.label;
-
                                     return (
                                         <div key={category.label}>
-                                            {/* Category Header */}
                                             <button
                                                 onClick={() => toggle(category.label)}
-                                                className="w-full flex items-center justify-center gap-2 py-3 text-primary hover:opacity-80 transition-opacity"
+                                                className="w-full flex items-center justify-center gap-2 py-3 text-secondary hover:opacity-80 transition-opacity"
                                             >
                                                 <span
                                                     className="text-xl font-bold"
@@ -87,15 +84,15 @@ const MenuPage = () => {
                                                         category.items.map((item) => (
                                                             <div
                                                                 key={item.id}
-                                                                className="flex items-center justify-between py-3 border-b border-foreground"
+                                                                className="flex items-center justify-between py-3 border-b border-primary"
                                                             >
-                                                                <span className="text-[16px] text-foreground/80"
+                                                                <span className="text-[16px] text-primary"
                                                                     dangerouslySetInnerHTML={{
                                                                         __html: item.name || "",
                                                                     }}>
                                                                     {/* {item.name} */}
                                                                 </span>
-                                                                <span className="text-[16px] text-foreground/80 font-medium">
+                                                                <span className="text-[16px] text-primary font-medium">
                                                                     Rs {item.price}
                                                                 </span>
                                                             </div>

@@ -4,7 +4,6 @@ import FacilitiesSection from "./component/FacilitesSection"
 import RoomSection from "./component/RoomSection"
 import AwardsSection from "./component/AwardsSection"
 import BenefitsSection from "./component/BenifitsSection"
-import ContactSection from "./component/ContactSection"
 import GuestReviewsSection from "./component/ReviewsSection"
 
 
@@ -18,7 +17,6 @@ const TemplateOneHome = () => {
    <AwardsSection/>
    <GuestReviewsSection/>
    <BenefitsSection/>
-   <ContactSection/>
    </>
   )
 }
