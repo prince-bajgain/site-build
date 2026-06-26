@@ -73,12 +73,6 @@ export function CheckOutModal({
 		);
 	}, [allRows, searchedReservations, searchTerm]);
 
-	useEffect(()=>{
-		console.log("FIlteredReservations:",reservations)
-		console.log("Searched:",searchedReservations)
-		console.log("All Rows:",allRows)
-	},[reservations,searchedReservations,allRows])
-
 	const selectedReservation = useMemo(
 		() =>
 			reservations.find(
@@ -149,7 +143,7 @@ export function CheckOutModal({
 						<Input
 							value={searchTerm}
 							onChange={(e) => setSearchTerm(e.target.value)}
-							placeholder="Search by reservation ID, guest, phone or room..."
+							placeholder="Search by reservation ID, guest, or email..."
 							className="pl-9 pr-9"
 						/>
 
