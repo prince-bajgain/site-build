@@ -47,22 +47,9 @@ export default function AwardAddModal({
 	const [imageFile, setImageFile] = useState<File | null>(null)
 	const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
 	const fileInputRef = useRef<HTMLInputElement>(null)
+
 	useEffect(() => {
 		let objectUrl: string | null = null
-
-		if (!open) {
-			setTitle("")
-			setDescription("")
-			setImageFile(null)
-			setImagePreviewUrl(null)
-		} else if (mode === "view" || mode === "edit") {
-			setTitle(award?.title || "")
-			setDescription(award?.description || "")
-			setImageFile(null)
-			setImagePreviewUrl(award?.image || null)
-		} else {
-			setImagePreviewUrl(null)
-		}
 
 		if (imageFile) {
 			objectUrl = URL.createObjectURL(imageFile)
@@ -74,11 +61,37 @@ export default function AwardAddModal({
 				URL.revokeObjectURL(objectUrl)
 			}
 		}
-	}, [open, mode, award, imageFile])
+	}, [imageFile])
+
+	useEffect(() => {
+    if (!open) {
+        setTitle("");
+        setDescription("");
+        setImageFile(null);
+        setImagePreviewUrl(null);
+        return;
+    }
+
+    if (mode === "view" || mode === "edit") {
+        setTitle(award?.title ?? "");
+        setDescription(award?.description ?? "");
+
+        if (!imageFile) {
+            setImagePreviewUrl(award?.image ?? null);
+        }
+    } else {
+        setTitle("");
+        setDescription("");
+        setImageFile(null);
+        setImagePreviewUrl(null);
+    }
+}, [open, mode, award, imageFile]);
 
 	const handleSubmit = async () => {
 		const nextTitle = title.trim()
 		const nextDescription = description.trim()
+
+		console.log("Submitted Image File:", imagePreviewUrl)
 
 		if (!nextTitle || !nextDescription) {
 			return
@@ -100,17 +113,22 @@ export default function AwardAddModal({
 		onOpenChange(false)
 	}
 
-	
-		const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-			const file = e.target.files?.[0]
-			if (!file) return
-	
-			setImageFile(file)
-			if (fileInputRef.current) {
-				fileInputRef.current.value = ""
-			}
+
+	const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0]
+		if (!file) return
+
+		setImageFile(file)
+		if (fileInputRef.current) {
+			fileInputRef.current.value = ""
 		}
-	
+	}
+
+	useEffect(() => {
+		console.log("Image File:", imageFile)
+		console.log("Image Preview Url:", imagePreviewUrl)
+	}, [imageFile, imagePreviewUrl])
+
 
 	const isReadOnly = mode === "view"
 	const modalTitle = mode === "add" ? "Add New Award" : mode === "edit" ? "Edit Award" : "View Award"
@@ -169,57 +187,57 @@ export default function AwardAddModal({
 						)}
 					</div>
 					<div>
-                        <label className="text-sm font-medium text-foreground block mb-2">
-                            Award Image
-                        </label>
+						<label className="text-sm font-medium text-foreground block mb-2">
+							Award Image
+						</label>
 
-                        <input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="image/png,image/jpeg,image/jpg"
-                            className="hidden"
-                            onChange={handleFileChange}
-                            disabled={isReadOnly}
-                        />
+						<input
+							ref={fileInputRef}
+							type="file"
+							accept="image/png,image/jpeg,image/jpg"
+							className="hidden"
+							onChange={handleFileChange}
+							disabled={isReadOnly}
+						/>
 
-                        {imagePreviewUrl ? (
-                            <div className="relative overflow-hidden rounded-md border border-border">
-                                <img
-                                    src={imagePreviewUrl}
-                                    alt="Facility preview"
-                                    className="h-32 w-full object-cover"
-                                />
-                                {!isReadOnly && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setImageFile(null)
-                                            setImagePreviewUrl(null)
-                                        }}
-                                        className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
-                                        aria-label="Remove image"
-                                    >
-                                        <X className="h-4 w-4" />
-                                    </button>
-                                )}
-                            </div>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={() => fileInputRef.current?.click()}
-                                disabled={isReadOnly}
-                                className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
-                            >
-                                <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
-                                <p className="text-center text-base text-foreground">
-                                    Click or drag and drop to upload a file
-                                </p>
-                                <p className="mt-1 text-center text-xs text-muted-foreground">
-                                    PNG, JPEG (Max 5 MB)
-                                </p>
-                            </button>
-                        )}
-                    </div>
+						{imagePreviewUrl ? (
+							<div className="relative overflow-hidden rounded-md border border-border">
+								<img
+									src={imagePreviewUrl}
+									alt="Facility preview"
+									className="h-32 w-full object-cover"
+								/>
+								{!isReadOnly && (
+									<button
+										type="button"
+										onClick={() => {
+											setImageFile(null)
+											setImagePreviewUrl(null)
+										}}
+										className="absolute right-2 top-2 rounded-sm bg-white/90 p-1 text-foreground shadow hover:bg-white"
+										aria-label="Remove image"
+									>
+										<X className="h-4 w-4" />
+									</button>
+								)}
+							</div>
+						) : (
+							<button
+								type="button"
+								onClick={() => fileInputRef.current?.click()}
+								disabled={isReadOnly}
+								className="flex min-h-44 w-full cursor-pointer flex-col items-center justify-center border border-dashed border-border p-8 transition-colors hover:border-foreground/50 disabled:cursor-not-allowed disabled:opacity-70"
+							>
+								<Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+								<p className="text-center text-base text-foreground">
+									Click or drag and drop to upload a file
+								</p>
+								<p className="mt-1 text-center text-xs text-muted-foreground">
+									PNG, JPEG (Max 5 MB)
+								</p>
+							</button>
+						)}
+					</div>
 				</div>
 
 				<div className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">

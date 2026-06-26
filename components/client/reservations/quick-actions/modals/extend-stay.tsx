@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -44,8 +44,10 @@ export function ExtendStayModal({
   const [selectedReservationId, setSelectedReservationId] = useState("");
   const [extendedDate, setExtendedDate] = useState("");
 
-  const reservations = useMemo(() => {
-    return allRows ?? [];
+  const filteredReservations = useMemo(() => {
+    return (allRows ?? []).filter(
+      (reservation) => reservation.status === "ongoing"
+    );
   }, [allRows]);
 
   const handleExtendStay = async () => {
@@ -77,8 +79,8 @@ export function ExtendStayModal({
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          error?.response?.data?.detail ||
-          "Failed to extend reservation."
+        error?.response?.data?.detail ||
+        "Failed to extend reservation."
       );
     } finally {
       setLoading(false);
@@ -117,7 +119,7 @@ export function ExtendStayModal({
               </SelectTrigger>
 
               <SelectContent>
-                {reservations.map((reservation: any) => (
+                {filteredReservations.map((reservation: any) => (
                   <SelectItem
                     key={reservation.id}
                     value={String(reservation.id)}
