@@ -115,8 +115,8 @@ const ContactSection = () => {
 
 
       {/* ─── Contact Section ─── */}
-      <section className="bg-foreground py-16 ">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-foreground  ">
+        <div className="max-w-7xl mx-auto py-14 md:py-16">
           <div className="flex flex-col md:flex-row gap-8">
 
             {/* Left Side */}

@@ -7,6 +7,7 @@ import Container from "@/components/ui/container";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../landing/component/ContactSection";
 
 
 export default function GalleryPage() {
@@ -62,7 +63,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main className="min-h-screen bg-background pb-20">
+      <main className=" bg-background ">
         <Container>
           <div className="pt-14">
             {/* Filter Tabs */}
@@ -118,8 +119,13 @@ export default function GalleryPage() {
 
                 {/* Empty state */}
                 {filtered.length === 0 && (
-                  <div className="text-center py-24 text-foreground/50 text-sm">
-                    No images in this category yet.
+                  <div className="col-span-full flex items-center justify-center min-h-62">
+                    <p
+                      className="text-lg font-light text-black"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      No Images Available
+                    </p>
                   </div>
                 )}
               </>
@@ -155,6 +161,7 @@ export default function GalleryPage() {
           </button>
         </div>
       )}
+      <ContactSection />
     </div>
   );
 }

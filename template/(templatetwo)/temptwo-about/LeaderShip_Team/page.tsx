@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useTeams } from "@/hooks/public/about";
+import ContactSection from "../../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -10,7 +11,7 @@ export default function LeadershipTeamSection() {
   const { data: teamsData = [], isLoading } = useTeams();
 
   return (
-    <section className="bg-background py-16 lg:py-20 ">
+    <section className="bg-background py-14 lg:py-16 ">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
@@ -78,8 +79,8 @@ export default function LeadershipTeamSection() {
             </div>
           )}
         </div>
-
       </div>
+      <ContactSection />
     </section>
   );
 }

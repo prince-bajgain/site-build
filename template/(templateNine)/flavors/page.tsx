@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../landing/component/ContactSection";
 
 const Flavors = () => {
     const { data: banner } = useBanners();
@@ -76,7 +77,7 @@ const Flavors = () => {
             </section>
 
             {/* Menu Section */}
-            <main className="bg-neutral-2 min-h-screen">
+            <main className="bg-neutral-2">
                 {/* Category Tabs */}
                 <div className="pt-14 pb-0">
                     <div
@@ -123,7 +124,10 @@ const Flavors = () => {
                 {/* Menu Items */}
                 <div className="max-w-7xl mx-auto py-10 px-4">
                     {filteredItems.length === 0 ? (
-                        <div className="text-center text-gray-500">
+                        <div
+                            className="text-center text-gray-500"
+                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                        >
                             No menu items found.
                         </div>
                     ) : (
@@ -160,6 +164,7 @@ const Flavors = () => {
                     )}
                 </div>
             </main>
+            <ContactSection/>
         </div>
     );
 };

@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -92,19 +93,18 @@ const Facility = () => {
                   <FacilityCard key={facility.id} facility={facility} />
                 ))
               ) : (
-                <div className="col-span-full flex items-center justify-center py-20 min-h-56">
-                  <div className="flex items-center justify-center py-20 min-h-56">
+                <div className="col-span-full flex items-center justify-center min-h-32">
                     <p className="text-lg text-[#6F6357] font-light sm:text-lg"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                       No facilities available
                     </p>
-                  </div>
                 </div>
               )}
             </div>
           </div>
         </div>
       </main>
+       <ContactSection />
     </div>
   );
 };

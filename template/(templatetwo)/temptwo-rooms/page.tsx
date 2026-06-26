@@ -5,15 +5,13 @@ import Image from "next/image";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-
 import Pagination from "@/components/common/pagination";
-
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import type { Room, RoomFacilityItem } from "@/schema/public/room";
 import { useEffect } from "react";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -53,7 +51,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-3xl font-light text-foreground"
           >
-           {room.name}
+            {room.name}
           </h3>
 
           <span className="text-sm md:text-lg font-light text-foreground whitespace-nowrap mt-1">
@@ -254,6 +252,7 @@ export default function RoomsSuites() {
           )}
         </div>
       </main>
+      <ContactSection />
     </div>
   );
 }

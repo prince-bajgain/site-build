@@ -7,6 +7,7 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
+import ContactSection from "../landing/component/ContactSection";
 
 
 function RoomCard({ room }: { room: Room }) {
@@ -18,7 +19,7 @@ function RoomCard({ room }: { room: Room }) {
             {/* Image */}
             <div
                 className="relative overflow-hidden"
-                style={{ height: "468px" }}
+                style={{ height: "450px" }}
             >
                 <Image
                     src={getImageUrl(room.image)}
@@ -158,7 +159,7 @@ const Retreats = () => {
                 </div>
             </section>
 
-            <main className="bg-neutral-2 min-h-screen">
+            <main className="bg-neutral-2 ">
                 {/* ─── Filter Tabs ─── */}
                 <div className="pt-12 pb-0">
                     <div className="flex items-center justify-center gap-10 px-6 flex-wrap">
@@ -184,12 +185,21 @@ const Retreats = () => {
                 {/* ─── Rooms Grid ─── */}
                 <div className="max-w-7xl mx-auto  py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                        {filteredRooms.map((room: any, index: number) => (
-                            <RoomCard key={index} room={room} />
-                        ))}
+                        {filteredRooms.length > 0 ? (
+                            filteredRooms.map((room: any, index: number) => (
+                                <RoomCard key={index} room={room} />
+                            ))
+                        ) : (
+                            <div
+                                className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                No Rooms Available
+                            </div>
+                        )}
                     </div>
                 </div>
             </main>
+            <ContactSection/>
         </div>
     );
 };

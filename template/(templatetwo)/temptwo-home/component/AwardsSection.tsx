@@ -12,7 +12,7 @@ export default function AwardsSection() {
     );
 
     return (
-        <section className="w-full bg-foreground py-20 lg:py-24">
+        <section className="w-full bg-foreground py-14 lg:py-16">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
                 {/* Header */}
@@ -29,35 +29,48 @@ export default function AwardsSection() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 ">
-                    {awards_and_recognition?.slice(0,3).map((award: any) => (
-                        <div
-                            key={award.id}
-                            className="flex flex-col items-center justify-center border border-background/10 bg-background/5 rounded-sm  mb-8 p-8 lg:p-12 gap-none"
-                        >
-                            <Image
-                                src={getImageUrl(award.image)}
-                                alt={award.title}
-                                width={60}
-                                height={60}
-                                className="mb-4 object-contain transition-transform duration-300"
-                            />
+                    {
+                        awards_and_recognition?.length > 0 ?
 
-                            <h3 className="text-md md:text-lg font-bold text-background mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}
-                             dangerouslySetInnerHTML={{
-                                 __html: award.title || "",
-                             }}
-                            >
-                                {/* {award.title} */}
-                            </h3>
-                            <p className={`${inter.className} text-md md:text-[15px]  text-background `}
-                             dangerouslySetInnerHTML={{
-                                 __html: award.description || "",
-                             }}
-                            >
-                                {/* {award.description} */}
-                            </p>
-                        </div>
-                    ))}
+                            (awards_and_recognition?.slice(0, 3).map((award: any) => (
+                                <div
+                                    key={award.id}
+                                    className="flex flex-col items-center justify-center border border-background/10 bg-background/5 rounded-sm  mb-8 p-8 lg:p-12 gap-none"
+                                >
+                                    <Image
+                                        src={getImageUrl(award.image)}
+                                        alt={award.title}
+                                        width={60}
+                                        height={60}
+                                        className="mb-4 object-contain transition-transform duration-300"
+                                    />
+
+                                    <h3 className="text-md md:text-lg font-bold text-background mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: award.title || "",
+                                        }}
+                                    >
+                                        {/* {award.title} */}
+                                    </h3>
+                                    <p className={`${inter.className} text-md md:text-[15px]  text-background `}
+                                        dangerouslySetInnerHTML={{
+                                            __html: award.description || "",
+                                        }}
+                                    >
+                                        {/* {award.description} */}
+                                    </p>
+                                </div>
+                            )))
+                            :
+                            <div className="col-span-full flex items-center justify-center min-h-32">
+                                <p
+                                    className="text-lg font-light text-black"
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                >
+                                    No awards and recognition available
+                                </p>
+                            </div>
+                    }   
                 </div>
             </div>
 
