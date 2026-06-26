@@ -5,25 +5,7 @@ import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-
-const menuSections = [
-  {
-    title: "Breakfast",
-    items: Array(9).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Lunch",
-    items: Array(7).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Dinner",
-    items: Array(9).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-  {
-    title: "Desserts",
-    items: Array(12).fill({ name: "Lobster Bisque", price: "Rs 1250" }),
-  },
-];
+import ContactSection from "../landing/component/ContactSection";
 
 function MenuSection({
   title,
@@ -132,18 +114,30 @@ export default function RestaurantPage() {
             </div>
 
             <div className="flex flex-col gap-14">
-              {right.map((section, index) => (
-                <MenuSection
-                  key={index}
-                  title={section.label}
-                  items={section.items}
-                />
-              ))}
+              {right.length === 0 ? (
+                <div className="col-span-full flex items-center justify-center min-h-32">
+                  <p
+                    className="text-lg font-light text-black"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    No menu available
+                  </p>
+                </div>
+              ) : (
+                right.map((section, index) => (
+                  <MenuSection
+                    key={index}
+                    title={section.label}
+                    items={section.items}
+                  />
+                ))
+              )}
             </div>
 
           </div>
         </div>
-      </section>
-    </div>
+      </section >
+      <ContactSection />
+    </div >
   );
 }

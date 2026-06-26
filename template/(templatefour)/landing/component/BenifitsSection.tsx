@@ -14,7 +14,7 @@ export default function BenefitsSection() {
 
 
     return (
-        <section className="w-full bg-background py-20 lg:py-24">
+        <section className="w-full bg-background py-12 lg:py-24 ">
             <div className="max-w-7xl mx-auto ">
                 <p className="text-[15px] text-center  uppercase text-primary font-medium mb-3">
                     Benefits
@@ -53,9 +53,12 @@ export default function BenefitsSection() {
                             </div>
                         ))
                     ) : (
-                        <div className="col-span-full text-center">
-                            <p className="text-[14px] leading-[1.85] text-foreground/60">
-                                No benefits available yet.
+                        <div className="col-span-full flex items-center justify-center min-h-64 py-20">
+                            <p
+                                className="text-lg font-light text-black"
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                            >
+                                No benefits available
                             </p>
                         </div>
                     )}
