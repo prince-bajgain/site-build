@@ -99,11 +99,6 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
     }
   };
 
-  useEffect(() => {
-    console.log("Room Options:", roomOptions);
-  }, [roomOptions])
-
-
   if (isLoading) {
     return (
       <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">

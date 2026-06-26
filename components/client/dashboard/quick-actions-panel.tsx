@@ -98,7 +98,7 @@ export function QuickActionsPanel({rooms, allRows, booking}: QuickActionsPanelPr
         onOpenChange={setIsCancelReservationModalOpen}
       />
       <AddRoomModal open={isAddRoomModalOpen} onOpenChange={setIsAddRoomModalOpen} />
-      <RoomServiceModal open={isRoomServiceModalOpen} onOpenChange={setIsRoomServiceModalOpen} />
+      <RoomServiceModal allRows={allRows} open={isRoomServiceModalOpen} onOpenChange={setIsRoomServiceModalOpen} />
     </>
   )
 }

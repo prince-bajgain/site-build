@@ -52,10 +52,6 @@ export function RoomServiceModal({
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
 
-  useEffect(()=>{
-    console.log("All Rows of reservations:",allRows)
-  },[allRows])
-
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
       if (!selectedReservationId) {
