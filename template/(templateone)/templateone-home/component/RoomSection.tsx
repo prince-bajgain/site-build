@@ -77,10 +77,10 @@ export default function LuxuryRoomsSection() {
         )}
 
         {status === "succeeded" && room_types.length === 0 && (
-          <div className="flex justify-center items-center h-115">
-            <p className="text-primary/40 tracking-widest uppercase text-sm">
-              No rooms available
-            </p>
+          <div className="col-span-full">
+            <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+              No Rooms Available
+            </div>
           </div>
         )}
       </div>

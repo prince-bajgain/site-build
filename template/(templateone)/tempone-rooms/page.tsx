@@ -11,6 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../templateone-home/component/ContactSection";
 
 
 const RoomsContent = () => {
@@ -188,6 +189,7 @@ const RoomsContent = () => {
 
                 </Container>
             </section>
+            <ContactSection />
         </div>
     );
 };

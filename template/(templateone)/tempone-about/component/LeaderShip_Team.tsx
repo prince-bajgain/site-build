@@ -2,12 +2,13 @@ import { TeamSkeleton } from '@/components/(public)/loader/about';
 import Container from '@/components/ui/container'
 import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
+import ContactSection from '../../templateone-home/component/ContactSection';
 
 const LeaderShipTeam = () => {
 
     const { data: teams = [], isLoading } = useTeams();
 
-   
+
     return (
         <div>
             {/* Leadership Team Section */}
@@ -29,38 +30,46 @@ const LeaderShipTeam = () => {
                     {/* Team Cards */}
                     {isLoading ? <TeamSkeleton /> : (
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {teams?.slice(0,3)?.map((member, index) => (
-                            <div
-                                key={index}
-                                className="border border-primary bg-background rounded-sm overflow-hidden"
-                            >
-                                <div className="relative h-64">
-                                    <Image
-                                        src={member.image}
-                                        alt={member.name}
-                                        fill
-                                        unoptimized
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div className="p-6 text-center">
-                                    <h4
-                                        className="text-xl font-bold text-primary mb-2"
-                                        style={{ fontFamily: 'var(--font-cormorant)' }}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {
+                                teams?.length > 0 ? teams?.slice(0, 3)?.map((member, index) => (
+                                    <div
+                                        key={index}
+                                        className="border border-primary bg-background rounded-sm overflow-hidden"
                                     >
-                                        {member.name}
-                                    </h4>
-                                    <p className="text-primary text-sm uppercase tracking-wide">
-                                        {member.position}
-                                    </p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                                        <div className="relative h-64">
+                                            <Image
+                                                src={member.image}
+                                                alt={member.name}
+                                                fill
+                                                unoptimized
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                        <div className="p-6 text-center">
+                                            <h4
+                                                className="text-xl font-bold text-primary mb-2"
+                                                style={{ fontFamily: 'var(--font-cormorant)' }}
+                                            >
+                                                {member.name}
+                                            </h4>
+                                            <p className="text-primary text-sm uppercase tracking-wide">
+                                                {member.position}
+                                            </p>
+                                        </div>
+                                    </div>
+                                )) :
+                                    <div className="col-span-full">
+                                        <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                            No Team Members Available
+                                        </div>
+                                    </div>
+                            }
+                        </div>
                     )}
                 </Container>
             </section>
+            <ContactSection />
         </div>
     )
 }
