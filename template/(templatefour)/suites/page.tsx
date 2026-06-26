@@ -30,7 +30,7 @@ type MappedRoom = {
 
 function RoomCard({ room }: { room: MappedRoom }) {
     return (
-        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group shadow-lg">
+        <div className="bg-background mb-10 rounded-2xl overflow-hidden flex flex-col group shadow-lg">
             {/* Image — clickable */}
             <Link
                 href={`/hotelrooms/${room.slug}`}
