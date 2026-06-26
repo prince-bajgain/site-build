@@ -7,6 +7,7 @@ import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
 import { MenuSkeleton } from "@/components/(public)/loader/menu";
 import { useBanners } from "@/hooks/public/banner";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import ContactSection from "../templateone-home/component/ContactSection";
 
 
 const MenuPage = () => {
@@ -114,6 +115,7 @@ const MenuPage = () => {
                     )}
                 </Container>
             </section>
+            <ContactSection />
         </div>
     );
 };

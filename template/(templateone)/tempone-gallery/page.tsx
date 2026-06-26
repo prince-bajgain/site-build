@@ -15,6 +15,7 @@ import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../templateone-home/component/ContactSection";
 
 
 const GalleryPage = () => {
@@ -157,6 +158,7 @@ const GalleryPage = () => {
           </div>
         </div>
       )}
+      <ContactSection />
     </div>
   );
 };
