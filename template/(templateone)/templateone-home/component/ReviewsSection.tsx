@@ -52,7 +52,8 @@ export default function GuestReviewsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((t: any) => (
+          {reviews.length > 0 ? (
+          reviews.map((t: any) => (
             <div
               key={t.id}
               className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
@@ -81,7 +82,14 @@ export default function GuestReviewsSection() {
                 </span>
               </div>
             </div>
-          ))}
+          ))
+          ) : (
+            <div className="col-span-full">
+              <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                No Guest Reviews Available
+              </div>
+            </div>
+          )}
         </div>
 
       </div>
