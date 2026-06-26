@@ -105,7 +105,7 @@ export default function ConfigureTheme() {
   }
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto p-6 text-foreground">
+    <div className="space-y-8 mx-auto p-6 text-foreground">
       <ThemeHeader
         isSaving={isUpdating}
         onSave={handleSave}
