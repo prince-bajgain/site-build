@@ -41,10 +41,6 @@ export type CheckInData = {
 export function CheckInRoomSummary({ room }: CheckInRoomSummaryProps) {
   const compactRoomType = room.roomType.replace(/\s*Room$/i, "")
 
-  useEffect(()=>{
-    console.log("Room Data:",room)
-  },[room])
-
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between bg-primary-6 px-3 py-2.5 text-white">

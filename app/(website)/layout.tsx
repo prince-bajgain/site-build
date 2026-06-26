@@ -43,9 +43,6 @@ export default function WebsiteLayout({
   const currentOrganization = useAppSelector(
     (state) => state.currentOrganization,
   );
-
-  console.log("demoooooo",currentOrganization);
-  
   const LayoutComponent =
     (currentOrganization.uniqueIdentifier &&
       TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier]) ||

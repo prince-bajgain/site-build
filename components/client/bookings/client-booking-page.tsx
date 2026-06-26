@@ -15,10 +15,6 @@ export function ClientBookingPageContent() {
   const { rows: allBookings} = useDashboardRoomBookings();
   const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
 
-  useEffect(()=>{
-    console.log("All Booking Rows:",rows)
-  },[rows])
-
   return (
     <section className="space-y-4">
       <BookingTopBar />

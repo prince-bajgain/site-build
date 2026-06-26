@@ -149,8 +149,6 @@ export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterCha
               onApply={(filters) => {
                 const params: Record<string, string> = {}
 
-                console.log("Filters received in panel", filters)
-
 
                 if (filters.rooms.length) {
                   params.room = filters.rooms[0]
