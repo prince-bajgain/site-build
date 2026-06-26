@@ -83,17 +83,20 @@ export default function Footer() {
         {/* Brand intro */}
         <div className="text-center mb-12">
           <h2 className="font-playfair text-2xl font-semibold tracking-wide mb-3">
-            <Image
-              src={getImageUrl(header_and_hero?.logo)}
-              alt={header_and_hero?.title || ""}
-              width={100}
-              height={100}
-              unoptimized
-              className="w-24 max-w-30 object-contain"
-              priority
-            />
+            <Link href="/">
+              <Image
+                src={getImageUrl(header_and_hero?.logo)}
+                alt={header_and_hero?.title || "Logo"}
+                width={100}
+                height={100}
+                unoptimized
+                className="w-24 max-w-30 object-contain cursor-pointer"
+                priority
+              />
+            </Link>
           </h2>
-          <p className="text-neutal-1 text-sm leading-relaxed max-w-sm mx-auto">
+
+          <p className="text-neutral-1 text-sm leading-relaxed max-w-sm mx-auto">
             {header_and_hero?.sub_title}
           </p>
         </div>

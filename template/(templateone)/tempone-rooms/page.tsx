@@ -6,12 +6,13 @@ import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
+import { RoomsSkeleton } from "@/components/(public)/loader/Room";
+
 
 
 const RoomsContent = () => {
@@ -23,9 +24,7 @@ const RoomsContent = () => {
 
     useEffect(() => {
         const categoryQuery = searchParams.get("category");
-        if (categoryQuery) {
-            setActiveCategory(categoryQuery);
-        }
+        if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
     const { data: rooms, isLoading } = useRooms();
@@ -33,10 +32,7 @@ const RoomsContent = () => {
 
     useEffect(() => {
         if (roomTypesData?.length) {
-            const roomCategories = roomTypesData.map(
-                (type: any) => type.name.toUpperCase()
-            );
-
+            const roomCategories = roomTypesData.map((type: any) => type.name.toUpperCase());
             setCategories(["ALL", ...roomCategories]);
         }
     }, [roomTypesData]);
@@ -65,20 +61,10 @@ const RoomsContent = () => {
     const filteredRooms =
         activeCategory === "ALL"
             ? mappedRooms
-            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+            : mappedRooms.filter((room: { category: string }) => room.category === activeCategory);
 
     if (isLoading || RoomTypesLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                {/* Spinner */}
-                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-
-                {/* Text */}
-                <p className="text-foreground/80 text-lg font-medium">
-                    Loading rooms...
-                </p>
-            </div>
-        );
+        return <RoomsSkeleton />;
     }
 
     return (
@@ -158,7 +144,6 @@ const RoomsContent = () => {
                                                 {room.capacity} Guest · {room.slug}
                                             </p>
                                         </div>
-
                                         <Link
                                             href={`/hotelrooms/${room.slug}`}
                                             className="bg-secondary self-center  font-semibold text-accent text-[16px] px-4 py-2"
@@ -181,16 +166,7 @@ const RoomsContent = () => {
 
 const RoomsAndSuites = () => {
     return (
-        <Suspense
-            fallback={
-                <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                    <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-                    <p className="text-foreground/80 text-lg font-medium">
-                        Loading rooms...
-                    </p>
-                </div>
-            }
-        >
+        <Suspense fallback={<RoomsSkeleton />}>
             <RoomsContent />
         </Suspense>
     );
