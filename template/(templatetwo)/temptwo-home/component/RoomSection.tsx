@@ -123,9 +123,14 @@ const RoomSection = () => {
 
         {/* Empty state */}
         {status === "succeeded" && room_types.length === 0 && (
-          <p className="text-center text-foreground/60 py-16">
-            No rooms available at this time.
-          </p>
+          <div className="col-span-full flex items-center justify-center min-h-32">
+            <p
+              className="text-lg font-light text-black"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              No Rooms available
+            </p>
+          </div>
         )}
 
         {/* Rooms grid */}

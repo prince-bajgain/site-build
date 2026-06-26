@@ -33,6 +33,39 @@ const GuestSection = () => {
       }))
       : [];
 
+  if (reviews.length === 0) {
+    return (
+      <section className="bg-background py-14 lg:py-16">
+        <div className="max-w-7xl mx-auto">
+
+          {/* Header */}
+          <div className="flex flex-col items-start text-start mb-14">
+            <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-foreground mb-3">
+              Guest Review
+            </p>
+
+            <h2
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="text-4xl md:text-5xl font-light text-foreground leading-tight"
+            >
+              What our guests say
+            </h2>
+          </div>
+
+          {/* Review Card */}
+          <div className="col-span-full flex items-center justify-center min-h-32">
+            <p
+              className="text-lg font-light text-black"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              No reviews available
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   const prev = () =>
     setCurrent((i) => (i === 0 ? reviews.length - 1 : i - 1));
 
@@ -42,7 +75,7 @@ const GuestSection = () => {
   const review = reviews[current];
 
   return (
-    <section className="bg-background py-16 lg:py-20">
+    <section className="bg-background py-14 lg:py-16">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
