@@ -40,13 +40,14 @@ import { Button } from "@/components/ui/button"
 const topNavigation = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "Website Bookings", href: "/bookings", icon: ReceiptText },
- {
+  {
     title: "Rooms",
     icon: Building2,
     sub: [
       { title: "Dashboard", href: "/rooms/dashboard" },
       { title: "Facilities & Floors", href: "/rooms/facilities" },
       { title: "Room & Suites Types", href: "/rooms/types" },
+      { title: "Rooms List", href: "/rooms/rooms-lists" },
     ],
   },
   {
@@ -79,7 +80,7 @@ const topNavigation = [
   { title: "Plans", href: "/plans", icon: BriefcaseBusiness },
   { title: "SEO", href: "/seo", icon: ShieldCheck },
   { title: "Domain", href: "/domain", icon: Globe },
-  { title: "Configure Theme", href: "/configure-theme", icon: Settings2},
+  { title: "Configure Theme", href: "/configure-theme", icon: Settings2 },
 ]
 
 const bottomNavigation = [{ title: "Settings", href: "/settings", icon: Settings }]
@@ -109,7 +110,7 @@ export default function ClientSidebar() {
             <Image src="/icons/icon.png" alt="Sajilo Webs" width={32} height={32} className="rounded-md" />
             <div className="min-w-0 group-data-[collapsible=icon]:hidden">
               <p className="truncate text-lg font-bold text-primary-6 leading-tight">
-              Sajilo Webs
+                Sajilo Webs
               </p>
             </div>
           </Link>
@@ -157,9 +158,8 @@ export default function ClientSidebar() {
                     <Icon className="size-4" />
                     <span>{item.title}</span>
                     <ChevronDown
-                      className={`ml-auto size-4 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
+                      className={`ml-auto size-4 transition-transform ${isExpanded ? "rotate-180" : ""
+                        }`}
                     />
                   </SidebarMenuButton>
                   {isExpanded && (
