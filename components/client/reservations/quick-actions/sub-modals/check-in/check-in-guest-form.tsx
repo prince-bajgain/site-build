@@ -78,7 +78,6 @@ export function CheckInGuestForm({
   })
 
   const handleSubmit = () => {
-    console.log(formData)
     if (!formData.full_name.trim()) {
       toast.error("Full name is required")
       return

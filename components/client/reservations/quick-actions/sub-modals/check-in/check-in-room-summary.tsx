@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+
 type CheckInRoomSummaryProps = {
   room: CheckInRoomDetails
 }

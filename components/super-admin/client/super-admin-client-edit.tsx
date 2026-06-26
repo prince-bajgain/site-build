@@ -77,7 +77,6 @@ export function EditClientDialog({
 
   useEffect(() => {
     if (client) {
-      console.log("CLIENT:", JSON.stringify(client, null, 2))
       setName(client.name ?? "")
       setFullName(client.full_name ?? "")
       setStatus(client.is_active ? "active" : "inactive")

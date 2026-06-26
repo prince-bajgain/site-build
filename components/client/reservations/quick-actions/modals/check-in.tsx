@@ -84,7 +84,7 @@ export function CheckInModal({
       label: `Room ${room.room_number}`,
       price: room.price,
       roomType: room.room_type?.name ?? "",
-      floor: `Floor ${room.floor}`,
+      floor: `${room.floor.name}`,
       nightlyRate: `Rs ${room.price}`,
       maxOccupancy: String(room.capacity),
       status: "Available",

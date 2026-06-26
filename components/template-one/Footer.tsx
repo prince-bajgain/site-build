@@ -22,16 +22,16 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-primary mt-0.5 shrink-0" />,
-      text: contact_info?.address1 ?? "450 Lexicon Avenue, Financial District, New York, NY 10004",
+      icon: <MapPin size={16} className="text-secondary mt-0.5 shrink-0" />,
+      text: contact_info?.address1,
     },
     {
-      icon: <Phone size={16} className="text-primary shrink-0" />,
-      text: contact_info?.phone_number1 ?? "+1 (212) 888-ARCH",
+      icon: <Phone size={16} className="text-secondary shrink-0" />,
+      text: contact_info?.phone_number1,
     },
     {
-      icon: <Mail size={16} className="text-primary shrink-0" />,
-      text: contact_info?.email1 ?? "concierge@arch-ledger.com",
+      icon: <Mail size={16} className="text-secondary shrink-0" />,
+      text: contact_info?.email1,
     },
   ]
 
@@ -43,12 +43,8 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-foreground/90">
-
-      {/* MAIN FOOTER */}
-      <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
-
-        {/* BRAND */}
+    <footer className="bg-primary">
+      <div className=" container py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="flex flex-col gap-5">
           {header_and_hero?.logo && (
             <Image
@@ -61,14 +57,11 @@ const Footer = () => {
               priority
             />
           )}
-
           {header_and_hero?.sub_title && (
-            <p className="text-background text-sm leading-relaxed">
+            <p className="text-accent text-sm leading-relaxed">
               {header_and_hero.sub_title}
             </p>
           )}
-
-          {/* SOCIAL */}
           <div className="flex items-center gap-4 mt-1">
             {socialLinks.map((social, index) => (
               <Link
@@ -76,17 +69,15 @@ const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-background hover:text-primary transition-colors duration-200 border border-foreground/90 hover:border-primary p-2"
+                className="text-accent hover:text-primary transition-colors duration-200 border border-primary/90 hover:border-primary p-2"
               >
                 {social.icon}
               </Link>
             ))}
           </div>
         </div>
-
-        {/* EXPLORE */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-secondary text-xs font-semibold tracking-widest uppercase">
             Explore
           </h5>
           <ul className="flex flex-col gap-3">
@@ -94,7 +85,7 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-background text-sm hover:text-primary transition-colors duration-200"
+                  className="text-accent text-sm hover:text-primary transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -102,49 +93,43 @@ const Footer = () => {
             ))}
           </ul>
         </div>
-
-        {/* CONTACT */}
         <div className="flex flex-col gap-5">
-          <h5 className="text-primary text-xs font-semibold tracking-widest uppercase">
+          <h5 className="text-secondary text-xs font-semibold tracking-widest uppercase">
             Contact
           </h5>
           <ul className="flex flex-col gap-4">
             {contactDetails.map((item, index) => (
-              <li key={index} className="flex items-start gap-3">
+              <li key={index} className="flex text-secondary items-start gap-3">
                 {item.icon}
-                <span className="text-background text-sm leading-relaxed">
+                <span className="text-accent text-sm leading-relaxed">
                   {item.text}
                 </span>
               </li>
             ))}
           </ul>
         </div>
-
-      </Container>
-
-      {/* BOTTOM BAR */}
-      <div className="border-t border-foreground/80 font-bold">
+      </div>
+      <div className="border-t border-primary/80 font-bold">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-background text-xs tracking-wide">
+          <p className="text-accent text-xs tracking-wide">
             © {new Date().getFullYear()} {header_and_hero?.title}. ALL RIGHTS RESERVED
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="text-background text-xs hover:text-primary transition-colors duration-200"
+              className="text-accent text-xs hover:text-primary transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
             <Link
               href="/terms-conditions"
-              className="text-background text-xs hover:text-primary transition-colors duration-200"
+              className="text-accent text-xs hover:text-primary transition-colors duration-200"
             >
               TERMS & CONDITIONS
             </Link>
           </div>
         </Container>
       </div>
-
     </footer>
   )
 }

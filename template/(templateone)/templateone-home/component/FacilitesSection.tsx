@@ -15,7 +15,7 @@ export default function FacilitiesSection() {
 
     return (
         <section className="w-full bg-primary py-20 lg:py-20">
-            <div className="container mx-auto px-1 lg:px-2">
+            <div className="container mx-auto">
                 <div className="flex flex-col items-center text-center mb-14">
                     <p className="text-[14px] font-bold tracking-widest uppercase mb-5 text-secondary">
                         World Class
@@ -35,13 +35,12 @@ export default function FacilitiesSection() {
                         facilities_home_page?.slice(0, 4).map((faclities: any, index: number) => (
                             <div
                                 key={index}
-                                className="border border-primary/10 bg-primary/10 flex flex-col items-center justify-center py-6 px-6 text-center">
+                                className="border border-accent/10 bg-primary flex flex-col items-center justify-center py-6 text-center">
                                 {/* <Icon
                                 size={30}
                                 className="text-primary mb-3"
                                 strokeWidth={1.5}
                             /> */}
-
                                 <Image
                                     src={getImageUrl(faclities.image)}
                                     alt={faclities.name}
