@@ -7,24 +7,19 @@ const CoreValues = () => {
 
     return (
         <div>
-            {/* Core Values Section */}
-            <section className="bg-background py-16 md:py-24">
-                <Container>
-                    {/* Section Heading */}
+            <section className="bg-foreground py-16 md:py-20">
+                <div className="container max-auto">
                     <div className="text-center mb-10">
-                        <p className="text-sm font-bold text-primary uppercase mb-2">
+                        <p className="text-sm font-bold text-secondary uppercase mb-2">
                             What We Believe
                         </p>
-
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2 after:mx-auto"
+                            className="relative text-2xl md:text-3xl font-bold text-primary mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary after:mt-2 after:mx-auto"
                             style={{ fontFamily: "var(--font-cormorant)" }}
                         >
                             Our Core Values
                         </h3>
                     </div>
-
-                    {/* Values Cards */}
                     {isLoading ? (
                         <ValuesSkeleton />
                     ) : (
@@ -32,26 +27,25 @@ const CoreValues = () => {
                             {coreValues?.slice(0, 3)?.map((value, index) => (
                                 <div
                                     key={index}
-                                    className="border border-primary bg-background rounded-sm px-8 py-10 text-center"
+                                    className="border border-secondary/20 bg-foreground px-8 py-10 text-center"
                                 >
                                     <h4
-                                        className="text-[22px] font-bold text-primary mb-4"
+                                        className="text-[22px] font-bold text-secondary mb-2"
                                         style={{ fontFamily: "var(--font-cormorant)" }}
                                         dangerouslySetInnerHTML={{
                                             __html: value.name || "",
                                         }}>
                                         {/* {value.name} */}
                                     </h4>
-
                                     <p
-                                        className="text-primary text-sm leading-relaxed"
+                                        className="text-secindary text-sm leading-relaxed"
                                         dangerouslySetInnerHTML={{ __html: value.description || "" }}
                                     />
                                 </div>
                             ))}
                         </div>
                     )}
-                </Container>
+                </div>
             </section>
         </div>
     );

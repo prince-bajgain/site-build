@@ -104,10 +104,9 @@ export default function RoomDetails({
   };
 
   return (
-    <div className="bg-primary/10">
-      {/* Gallery Section */}
-      <section className="py-14">
-        <Container>
+    <div className="bg-foreground">
+      <section className="py-28 -mb-20">
+        <div className="container max-auto">
           <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3">
 
             <div className="relative h-62.5 md:h-100 lg:h-112.5">
@@ -144,17 +143,13 @@ export default function RoomDetails({
             </div>
 
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Content */}
       <section className="pb-8">
-        <Container>
+        <div className="container max-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-            {/* LEFT CONTENT */}
             <div className="lg:col-span-2">
-
               <h1
                 className="text-2xl md:text-3xl font-bold text-[#0D243A] mb-4"
                 style={{ fontFamily: "var(--font-cormorant)" }}
@@ -165,7 +160,7 @@ export default function RoomDetails({
               <div className="flex flex-wrap items-center gap-2 text-[15px] font-light text-[#0D243A]">
                 <span className="pr-1">{room.capacity} Guests</span>
                 <span>•</span>
-                <span>{room.room_type?.name}</span>
+                <span className="capitalize">{room.room_type?.name}</span>
               </div>
 
               {/* FACILITIES */}
@@ -211,12 +206,12 @@ export default function RoomDetails({
                 <div className="space-y-4 pt-6">
                   <Link
                     href={`/hotelrooms/${slug}/booking`}
-                    className="block w-full text-center bg-primary text-[#FDFDFD] py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300 cursor-pointer"
+                    className="block w-full text-center bg-secondary text-accent py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300 cursor-pointer"
                   >
                     Book Now
                   </Link>
 
-                  <button className="w-full font-bold border border-primary text-primary py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-background transition-all duration-300 cursor-pointer"
+                  <button className="w-full font-bold border border-secondary text-secondary py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-accent transition-all duration-300 cursor-pointer"
                     onClick={() => router.push(`/contact`)}>
                     Contact Us
                   </button>
@@ -225,7 +220,7 @@ export default function RoomDetails({
             </div>
 
           </div>
-        </Container>
+        </div>
       </section>
 
     </div >

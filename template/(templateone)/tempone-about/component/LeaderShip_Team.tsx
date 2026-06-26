@@ -10,10 +10,8 @@ const LeaderShipTeam = () => {
    
     return (
         <div>
-            {/* Leadership Team Section */}
-            <section className="bg-background py-16 md:py-24">
+            <section className="bg-accent py-16 md:py-20">
                 <Container>
-                    {/* Section Heading */}
                     <div className="text-center mb-10">
                         <p className="text-sm font-bold text-primary uppercase mb-2">
                             Our People
@@ -25,15 +23,12 @@ const LeaderShipTeam = () => {
                             Leadership Team
                         </h3>
                     </div>
-
-                    {/* Team Cards */}
                     {isLoading ? <TeamSkeleton /> : (
-
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {teams?.slice(0,3)?.map((member, index) => (
                             <div
                                 key={index}
-                                className="border border-primary bg-background rounded-sm overflow-hidden"
+                                className="border border-secondary/20 bg-accent overflow-hidden"
                             >
                                 <div className="relative h-64">
                                     <Image
