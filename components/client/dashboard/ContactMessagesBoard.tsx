@@ -1,112 +1,204 @@
-"use client"
-import { Mail, User, Calendar } from "lucide-react"
-import { ContactMessages } from "@/schema/client/dashboard/contact-message.schema"
+"use client";
+
+import { useMemo, useState } from "react";
+
+import {
+    Mail,
+    Search,
+} from "lucide-react";
+
+import {
+    ContactMessages,
+    ContactMessage,
+} from "@/schema/client/dashboard/contact-message.schema";
+
+import { Badge } from "@/components/ui/badge";
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 
 type ContactMessagesBoardProps = {
-    messages?: ContactMessages,
-    isLoading?: boolean
-}
+    messages?: ContactMessages;
+    isLoading?: boolean;
+};
 
-export function ContactMessagesBoard({ messages, isLoading }: ContactMessagesBoardProps) {
+export function ContactMessagesBoard({
+    messages,
+    isLoading,
+}: ContactMessagesBoardProps) {
+    const [search, setSearch] = useState("");
 
-    const formatDate = (dateString: string) => {
+    const formatDate = (date: string) => {
         try {
-            return new Date(dateString).toLocaleDateString("en-US", {
+            return new Date(date).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
-            })
+            });
         } catch {
-            return dateString
+            return date;
         }
-    }
+    };
+
+    const filteredMessages = useMemo(() => {
+        if (!messages) return [];
+
+        const keyword = search.toLowerCase();
+
+        return messages.filter((item) => {
+            return (
+                item.name.toLowerCase().includes(keyword) ||
+                item.email.toLowerCase().includes(keyword) ||
+                item.message.toLowerCase().includes(keyword)
+            );
+        });
+    }, [messages, search]);
 
     if (isLoading) {
         return (
-            <div className="flex flex-col divide-y divide-border/35 border border-border/35 rounded-none">
-                {[1, 2, 3].map((i) => (
-                    <div
-                        key={i}
-                        className="p-4 space-y-3 bg-background"
-                    >
-                        <div className="flex items-center justify-between pb-2">
-                            <div className="flex items-center gap-2">
-                                <span className="flex size-6 items-center justify-center rounded-none bg-neutral-3 animate-pulse" />
-                                <div className="h-4 w-24 bg-neutral-3 rounded animate-pulse" />
-                            </div>
-                            <div className="h-3 w-16 bg-neutral-3 rounded animate-pulse" />
-                        </div>
-                        <div className="space-y-2">
-                            <div className="h-3 w-32 bg-neutral-3 rounded animate-pulse" />
-                            <div className="space-y-1 pt-1">
-                                <div className="h-3 w-full bg-neutral-3 rounded animate-pulse" />
-                                <div className="h-3 w-[90%] bg-neutral-3 rounded animate-pulse" />
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        )
-    }
+            <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
+                <CardHeader className="border-b border-border/40 py-3">
+                    <div className="flex items-center gap-2">
+                        <CardTitle className="text-xl font-semibold">
+                            Contact Messages
+                        </CardTitle>
 
-    if (!messages || messages.length === 0) {
-        return (
-            <div className="flex flex-col items-center justify-center border border-dashed border-border/60 py-12 text-center rounded-none">
-                <Mail className="size-8 text-neutral-5 mb-2 stroke-[1.5]" />
-                <p className="text-sm font-medium text-neutral-9">No messages found</p>
-                <p className="text-xs text-neutral-6 mt-0.5">When users fill out your contact form, they will appear here.</p>
-            </div>
-        )
+                        <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
+                            Loading...
+                        </Badge>
+                    </div>
+                </CardHeader>
+
+                <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
+                    <div className="space-y-2 p-4">
+                        {[1, 2, 3, 4, 5].map((i) => (
+                            <div
+                                key={i}
+                                className="h-10 rounded bg-neutral-3 animate-pulse"
+                            />
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        );
     }
 
     return (
-        <div>
-            <div className="mb-4">
-                <h2 className="text-xl font-semibold text-foreground">
-                    Contact Messages Board
-                </h2>
-            </div>
+        <Card className="flex min-h-0 flex-1 gap-2 rounded-none border border-border/35 py-0 shadow-none ring-0">
+            <CardHeader className="border-b border-border/40 py-3">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex items-center gap-2">
+                        <CardTitle className="text-xl font-semibold">
+                            Contact Messages
+                        </CardTitle>
 
-            <div className="flex flex-col divide-y divide-border/35 border border-border/35 rounded-none">
-                {messages.map((item) => (
-                    <div
-                        key={item.id}
-                        className="p-4 flex flex-col space-y-3 bg-background animate-fade-in"
-                    >
-                        <div>
-                            {/* Header Info */}
-                            <div className="flex items-center justify-between pb-2 mb-3">
-                                <div className="flex items-center gap-2 min-w-0">
-                                    <span className="flex size-6 shrink-0 items-center justify-center rounded-none bg-neutral-100 dark:bg-neutral-800">
-                                        <User className="size-3.5 text-neutral-9" />
-                                    </span>
-                                    <p className="text-sm font-semibold text-foreground truncate">{item.name}</p>
-                                </div>
-                                <div className="flex items-center gap-1 text-neutral-5 text-xs whitespace-nowrap shrink-0 ml-2">
-                                    <Calendar className="size-3" />
-                                    <span>{formatDate(item.created_at)}</span>
-                                </div>
-                            </div>
-
-                            {/* Email Hook */}
-                            <div className="flex items-center gap-1.5 text-xs text-neutral-5 mb-2.5">
-                                <Mail className="size-3" />
-                                <a
-                                    href={`mailto:${item.email}`}
-                                    className="hover:text-primary hover:underline truncate transition-colors"
-                                >
-                                    {item.email}
-                                </a>
-                            </div>
-
-                            {/* Message Body Block */}
-                            <p className="text-sm text-neutral-9 leading-relaxed bg-neutral-50/50 dark:bg-neutral-900/40 p-2.5 border border-border/20 rounded-none whitespace-pre-line">
-                                "{item.message}"
-                            </p>
-                        </div>
+                        <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
+                            {filteredMessages.length}{" "}
+                            {filteredMessages.length === 1
+                                ? "Message"
+                                : "Messages"}
+                        </Badge>
                     </div>
-                ))}
-            </div>
-        </div>
-    )
+
+                    <div className="relative min-w-0 flex-1 sm:w-80">
+                        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+
+                        <Input
+                            placeholder="Search by name, email or message..."
+                            className="h-9 rounded-none border-border/40 bg-card pl-9 text-sm"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
+                </div>
+            </CardHeader>
+
+            <CardContent className="min-h-0 flex-1 overflow-x-auto px-0 pb-0">
+                {!filteredMessages.length ? (
+                    <div className="flex flex-col items-center justify-center py-16 text-center">
+                        <Mail className="mb-3 size-10 text-muted-foreground" />
+
+                        <h3 className="text-base font-semibold">
+                            No contact messages
+                        </h3>
+
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Messages submitted from your contact form will
+                            appear here.
+                        </p>
+                    </div>
+                ) : (
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="border-border/40">
+                                <TableHead className="pl-6 py-2 text-xs">
+                                    Name
+                                </TableHead>
+
+                                <TableHead className="px-4 py-2 text-xs">
+                                    Email
+                                </TableHead>
+
+                                <TableHead className="px-4 py-2 text-xs">
+                                    Message
+                                </TableHead>
+
+                                <TableHead className="px-4 py-2 text-xs">
+                                    Received
+                                </TableHead>
+                            </TableRow>
+                        </TableHeader>
+
+                        <TableBody>
+                            {filteredMessages.map((item: ContactMessage) => (
+                                <TableRow
+                                    key={item.id}
+                                    className="border-border/30 transition-colors hover:bg-muted/30"
+                                >
+                                    <TableCell className="pl-6 py-3 font-medium">
+                                        {item.name}
+                                    </TableCell>
+
+                                    <TableCell className="px-4 py-3">
+                                        <a
+                                            href={`mailto:${item.email}`}
+                                            className="text-primary hover:underline"
+                                        >
+                                            {item.email}
+                                        </a>
+                                    </TableCell>
+
+                                    <TableCell className="max-w-md px-4 py-3">
+                                        <div
+                                            className="max-w-md truncate"
+                                            title={item.message}
+                                        >
+                                            {item.message}
+                                        </div>
+                                    </TableCell>
+
+                                    <TableCell className="px-4 py-3 whitespace-nowrap text-muted-foreground">
+                                        {formatDate(item.created_at)}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                )}
+            </CardContent>
+        </Card>
+    );
 }

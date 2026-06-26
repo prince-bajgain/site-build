@@ -6,6 +6,7 @@ import { Inter } from "next/font/google";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -158,7 +159,7 @@ export default function Restaurant() {
 
               </div>
             ) : (
-              <div className="flex items-center justify-center py-20 min-h-56">
+              <div className="flex items-center justify-center py-20 min-h-32">
                 <p className="text-lg text-foreground/20 font-light sm:text-lg"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   No menu items available
@@ -169,6 +170,7 @@ export default function Restaurant() {
 
         </div>
       </main>
+       <ContactSection />
     </div>
   );
 }

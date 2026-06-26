@@ -7,11 +7,11 @@ export default function CoreValuesSection() {
   const { data: coreValues = [], isLoading } = useCoreValues();
 
   return (
-    <section className="bg-neutral-2 py-20 lg:py-28">
+    <section className="bg-neutral-2 py-6 lg:py-10">
       <div className="max-w-7xl mx-auto  ">
 
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <div className="flex flex-col items-center text-center mb-8">
           <p className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
@@ -30,8 +30,9 @@ export default function CoreValuesSection() {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 h-87.5 shadow-2xl shadow-black/10">
-          {coreValues.map((value) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 shadow-2xl shadow-black/10">
+        {coreValues.length > 0 ? ( 
+          coreValues.map((value) => (
             <div
               key={value.id}
               className="relative bg-neutral-1 px-10 py-12 flex flex-col border-r border-neutral-500/10 shadow-lg last:border-r-0"
@@ -61,7 +62,14 @@ export default function CoreValuesSection() {
                 </p>
               </div>
             </div>
-          ))}
+          )) 
+           ) : (
+            <div
+              className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              No Benefits Available
+            </div>
+          )}
         </div>
 
       </div>

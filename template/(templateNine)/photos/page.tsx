@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../landing/component/ContactSection";
 
 const Photos = () => {
   const {data: banner} = useBanners();
@@ -116,7 +117,7 @@ const Photos = () => {
       </div>
 
       {/* ─── Image Grid ─── */}
-      <main className="bg-neutral-1 min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="bg-neutral-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {status === "loading" && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p className="text-neutral-8 text-lg">
@@ -125,7 +126,10 @@ const Photos = () => {
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex items-center justify-center py-20">
-            <p className="text-neutral-8 text-lg">
+            <p
+              className="text-neutral-8 text-lg"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
               No gallery images found.
             </p>
           </div>
@@ -152,6 +156,7 @@ const Photos = () => {
           </div>
         )}
       </main>
+      <ContactSection/>
     </div>
   );
 };

@@ -28,26 +28,13 @@ function CoreValuesEmptyState() {
 
 function CoreValuesNoContent() {
   return (
-    <div className="flex flex-col items-center justify-center py-24 text-center">
-      {/* Decorative rule */}
-      <div className="flex items-center gap-4 mb-10">
-        <span className="block w-12 h-px bg-foreground/30" />
-        <span className="block w-1.5 h-1.5 rounded-full bg-foreground/40" />
-        <span className="block w-12 h-px bg-foreground/30" />
-      </div>
-
+    <div className="col-span-full flex items-center justify-center min-h-32">
       <p
+        className="text-lg font-light text-black"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-[32px] font-light text-foreground/40 leading-snug mb-4"
       >
-        No Core Values Found
+        No Core Values available
       </p>
-
-      <div className="flex items-center gap-4 mt-10">
-        <span className="block w-12 h-px bg-foreground/30" />
-        <span className="block w-1.5 h-1.5 rounded-full bg-foreground/40" />
-        <span className="block w-12 h-px bg-foreground/30" />
-      </div>
     </div>
   );
 }
@@ -56,8 +43,8 @@ export default function CoreValuesSection() {
   const { data: coreValues = [], isLoading } = useCoreValues();
 
   return (
-    <section className="bg-background min-h-screen px-6 lg:px-16 py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-background ">
+      <div className="max-w-7xl mx-auto py-20 lg:py-24">
 
         {/* Header */}
         <div className="flex flex-col items-center mb-16 text-center">
@@ -72,7 +59,6 @@ export default function CoreValuesSection() {
           </h2>
         </div>
 
-        {/* Values Grid — loading / empty / populated */}
         {isLoading ? (
           <CoreValuesEmptyState />
         ) : coreValues.length === 0 ? (

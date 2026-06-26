@@ -822,7 +822,6 @@ export default function RoomsSection({ showAddButton = true, showHeader = true, 
           menu_items: values.menuItemIds,
         });
 
-        console.log("Updated Room:", updatedRoom)
         // Delete selected images
         await Promise.all(
           values.deletedImageIds.map((imageId) =>

@@ -4,6 +4,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
+import ContactSection from "../landing/component/ContactSection";
 
 
 function FacilityCard({
@@ -89,19 +90,25 @@ export default function AmenitiesPage() {
       </section>
 
       {/* ─── Facilities Grid ─── */}
-      <main className="bg-white min-h-screen py-16">
-        <div className="max-w-7xl mx-auto">
+      <main className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {facilities.length > 0 ? (
               facilities.map((facility) => (
                 <FacilityCard key={facility.id} facility={facility} />
               ))
             ) : (
-              <div className="col-span-full text-center text-neutral-500 py-10">No amenities available.</div>
+              <div
+                className="col-span-full text-center text-neutral-500 py-10"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              >
+                No facilities available.
+              </div>
             )}
           </div>
         </div>
       </main>
+      <ContactSection/>
     </div>
   );
 }

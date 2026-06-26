@@ -6,6 +6,7 @@ import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPa
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useEffect } from "react";
+import ContactSection from "../landing/component/ContactSection";
 
 const facilities = [
   {
@@ -129,13 +130,25 @@ export default function FacilitiesPage() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             style={{ gridAutoRows: "320px" }}
           >
-            {facilities.map((facility) => (
-              <FacilityCard key={facility.id} facility={facility} />
-            ))}
+            {
+              facilities.length === 0 ? (
+                <div className="col-span-full flex items-center justify-center min-h-32">
+                  <p
+                    className="text-lg font-light text-black"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    No facilities available
+                  </p>
+                </div>
+              ) : (
+                facilities.map((facility) => (
+                  <FacilityCard key={facility.id} facility={facility} />
+                ))
+              )}
           </div>
         </div>
       </section>
-
+      <ContactSection />
     </div>
   );
 }

@@ -226,7 +226,7 @@ export default function GuestInfo({
                     <textarea
                         value={specialRequests}
                         onChange={(e) => setSpecialRequests(e.target.value)}
-                        className="w-full bg-transparent border-b border-foreground py-2 text-sm outline-none"
+                        className="w-full bg-transparent border-b border-foreground  text-sm outline-none"
                     />
                 </div>
             </div>

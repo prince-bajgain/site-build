@@ -17,11 +17,6 @@ export function ClientReservationsPageContent() {
   const { data: allReservations} = useReservations();
   const { data: reservations, isLoading: isReservationsLoading } = useReservations(filters)
 
-  useEffect(()=>{
-     console.log("Reservations",allReservations);
-     
-  },[allReservations])
-
   return (
     <section className="space-y-4">
       <ReservaationTopBar />

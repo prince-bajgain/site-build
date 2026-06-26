@@ -7,7 +7,7 @@ export default function CoreValuesHimalaya() {
     const { data: coreValuesData = [], isLoading } = useCoreValues();
 
     return (
-        <section className="bg-background text-foreground py-16 lg:py-20 ">
+        <section className="bg-background text-foreground py-14 lg:py-16 ">
             <div className="max-w-7xl mx-auto">
 
                 {/* Header */}

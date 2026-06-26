@@ -39,12 +39,6 @@ export function CheckInModal({
   const [selectedRoomType, setSelectedRoomType] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("");
 
-  useEffect(()=>{
-    console.log("Selected Booking:",booking);
-    console.log("Selected Room:",selectedRoom)
-    console.log("Rooms:",rooms)
-  },[booking,selectedRoom,rooms])
-
 
   const { data: facilityItems = [] } = useQuery({
     queryKey: ["client", "dashboard", "facility-items"],
@@ -128,11 +122,6 @@ export function CheckInModal({
     (booking as any)?.roomType?.name ??
     (booking as any)?.room_type?.name ??
     "N/A";
-
-
-  useEffect(()=>{
-    console.log("Room Options:",roomOptions)
-  },[roomOptions])
 
   return (
     <QuickActionModalShell

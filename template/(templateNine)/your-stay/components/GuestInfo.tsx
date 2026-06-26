@@ -227,7 +227,7 @@ export default function GuestInfo({
 
         <button
           onClick={onBack}
-          className="border cursor-pointer border-light-4 text-neutral-11 px-7 py-2 text-[16px] font-serif"
+          className="border cursor-pointer border-[#000000] text-neutral-11 px-7 py-2 text-[16px] font-serif"
         >
           Back
         </button>
@@ -235,7 +235,7 @@ export default function GuestInfo({
         <button
           onClick={handleContinueClick}
           disabled={isPending}
-          className="bg-light-4 cursor-pointer text-neutral-1 px-7 py-2 text-[16px] font-serif"
+          className="bg-[#000000] cursor-pointer text-neutral-1 px-7 py-2 text-[16px] font-serif"
         >
           {isPending ? "Saving..." : "Continue"}
         </button>

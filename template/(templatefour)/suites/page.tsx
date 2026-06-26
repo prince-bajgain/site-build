@@ -10,6 +10,7 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
+import ContactSection from "../landing/component/ContactSection";
 
 type MappedRoom = {
     id: number;
@@ -26,11 +27,11 @@ type MappedRoom = {
 
 function RoomCard({ room }: { room: MappedRoom }) {
     return (
-        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group">
+        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group shadow-lg">
             {/* Image — clickable */}
             <Link
                 href={`/hotelrooms/${room.slug}`}
-                className="relative w-full aspect-4/3 overflow-hidden block"
+                className="relative w-full aspect-4/3 overflow-hidden block "
             >
                 <Image
                     src={getImageUrl(room.image)}
@@ -50,9 +51,9 @@ function RoomCard({ room }: { room: MappedRoom }) {
                 </Link>
 
                 <ul className="flex flex-wrap gap-x-3 gap-y-2">
-                    {room.facilities?.map((facility, i) => (
+                    {room.facilities?.map((facility) => (
                         <li
-                            key={facility.id ?? i}
+                            key={facility.id}
                             className="flex items-center gap-2 text-sm text-foreground/70"
                         >
                             <span className="w-1.5 h-1.5 text-sm rounded-full bg-primary/80" />
@@ -148,7 +149,7 @@ export default function RoomsPage() {
     }
 
     return (
-        <main className="min-h-screen bg-background">
+        <main className=" bg-background">
             {/* Hero Section */}
             <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
@@ -169,8 +170,8 @@ export default function RoomsPage() {
             </section>
 
             {/* Content */}
-            <section className="bg-background mx-auto px-6 lg:px-18 py-18 md:py-22">
-                <div className="max-w-7xl mx-auto">
+            <section className="bg-background mx-auto px-6 lg:px-18 ">
+                <div className="max-w-7xl mx-auto py-10">
                     <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
                         {categories.map((tab) => (
                             <button
@@ -179,8 +180,8 @@ export default function RoomsPage() {
                                 className={cn(
                                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                     activeCategory === tab
-                                        ? "bg-primary text-neutral-1 border-primary"
-                                        : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
+                                        ? "bg-primary text-neutral-1 border-black"
+                                        : "bg-background text-neutral-7 border-black hover:border-primary hover:text-primary"
                                 )}
                             >
                                 {tab}
@@ -198,11 +199,17 @@ export default function RoomsPage() {
 
                 {/* Empty State */}
                 {filteredRooms.length === 0 && (
-                    <div className="text-center py-20 text-foreground/20">
-                        No rooms available in this category.
+                    <div className="col-span-full flex items-center justify-center min-h-32">
+                        <p
+                            className="text-lg font-light text-black"
+                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                        >
+                            No rooms available
+                        </p>
                     </div>
                 )}
             </section>
+            <ContactSection />
         </main>
     );
 }

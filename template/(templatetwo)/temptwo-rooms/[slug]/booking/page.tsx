@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import GuestInfo from "@/template/(templateone)/tempone-booking/component/GuestInfo";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { getRoomBySlug } from "@/services/public/room.api";
@@ -17,6 +16,12 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import GuestInfo from "@/template/(templatetwo)/temptwo-booking/component/GuestInfo";
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+});
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -174,8 +179,8 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-primary/70 tracking-widest uppercase">
+          <div className="w-8 h-8 border-2 border-[#463F37] border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm text-[#463F37]/70 tracking-widest uppercase">
             Loading room details...
           </p>
         </div>
@@ -188,7 +193,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <h1
-            className="text-3xl font-bold text-primary mb-2"
+            className="text-3xl font-bold text-[#463F37] mb-2"
             style={{ fontFamily: "var(--font-cormorant)" }}
           >
             Room Not Found
@@ -219,21 +224,21 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
             <div key={i} className="flex items-center">
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className={`w-10 h-10 border flex items-center justify-center text-sm
+                  className={` ${inter.className}  w-10 h-10 border flex items-center justify-center text-xs
                   ${i <= currentStep
-                      ? "bg-primary text-background border-primary"
-                      : "border-primary text-primary"
+                      ? "bg-[#463F37] text-background border-[#463F37]"
+                      : "border-[#463F37] text-[#463F37]"
                     }`}
                 >
                   {i + 1}
                 </div>
-                <span className="text-[10px] tracking-widest font-bold text-primary uppercase">
+                <span className="text-[10px] tracking-widest font-bold text-[#463F37] uppercase">
                   {label}
                 </span>
               </div>
 
               {i < steps.length - 1 && (
-                <div className="w-20 h-px bg-primary mb-5" />
+                <div className={`${inter.className} w-20 h-px bg-[#463F37] mb-5`} />
               )}
             </div>
           ))}
@@ -241,15 +246,14 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
 
         {/* Main Content */}
         <Container>
-          <div className="max-w-2xl mx-auto bg-background border border-primary/5 p-10">
+          <div className="max-w-2xl mx-auto bg-background border border-[#463F37]/5 p-10">
             {/* Left – Form Card */}
             <div className="bg-background w-full  ">
               {/* STEP 1 */}
               {currentStep === 0 && (
                 <>
                   <h2
-                    className="text-xl font-bold mb-7"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
+                    className={`${inter.className} text-xl font-bold mb-7`}
                   >
                     Room Details
                   </h2>
@@ -257,7 +261,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="grid grid-cols-2 gap-6 mb-6">
                     {/* Check-in */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className={`${inter.className} text-[12px] uppercase text-[#463F37] font-bold`}>
                         Check-in Date{" "}
                         <span className="text-red-500">*</span>
                       </label>
@@ -266,7 +270,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                           <Button
                             variant="outline"
                             className={cn(
-                              "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                              ` ${inter.className} w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5`,
                               !checkIn && "text-slate-400 font-medium",
                               step1Errors.checkIn && "border-red-400 hover:border-red-400"
                             )}
@@ -290,7 +294,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
 
                     {/* Check-out */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className={`${inter.className} text-[12px] uppercase text-[#463F37] font-bold`}>
                         Check-out Date{" "}
                         <span className="text-red-500">*</span>
                       </label>
@@ -299,7 +303,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                           <Button
                             variant="outline"
                             className={cn(
-                              "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                              `${inter.className}  w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5`,
                               !checkOut && "text-slate-400 font-medium",
                               step1Errors.checkOut && "border-red-400 hover:border-red-400"
                             )}
@@ -324,13 +328,13 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="grid grid-cols-2 gap-6 mb-8">
                     {/* Room Type  */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className=" ${inter.className} text-[12px] uppercase text-[#463F37] font-bold">
                         Room Type
                       </label>
                       <div className="relative">
                         <select
                           required
-                          className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                          className={`${inter.className} w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none`}
                         >
                           <option value="" disabled>
                             Select Room Type
@@ -348,7 +352,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                     </div>
 
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className="text-[10px] uppercase text-[#463F37] font-bold">
                         No of Guests <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -358,7 +362,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                         min={1}
                         max={10}
                         placeholder="Enter number of guests"
-                        className={`w-full bg-transparent border-b py-2 text-sm outline-none ${step1Errors.guests ? "border-red-400" : "border-primary"}`}
+                        className={`${inter.className} w-full bg-transparent border-b py-2 text-sm outline-none ${step1Errors.guests ? "border-red-400" : "border-[#463F37]"}`}
                       />
                       <FieldError message={step1Errors.guests} />
                     </div>
@@ -368,7 +372,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="flex justify-end">
                     <button
                       onClick={handleContinue}
-                      className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer hover:bg-primary/90 transition-all duration-300"
+                      className={`${inter.className} text-[12px] bg-[#463F37] text-background px-7 py-2  uppercase tracking-widest cursor-pointer hover:bg-[#463F37]/90 transition-all duration-300`}
                     >
                       Continue
                     </button>

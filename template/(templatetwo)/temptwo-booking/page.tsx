@@ -263,7 +263,7 @@ const BookingPage = () => {
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
                                             required
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none"
                                         >
                                             <option value="" disabled className={`${inter.className} font-medium text-gray-300`}>
                                                 Select Room Type
@@ -278,7 +278,7 @@ const BookingPage = () => {
                                             )}
                                         </select>
 
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
                                     </div>
                                 </div>
 
@@ -297,7 +297,7 @@ const BookingPage = () => {
                                             max={10}
                                             required
                                             placeholder="Enter number of guests"
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
                                         />
                                     </div>
                                 </div>

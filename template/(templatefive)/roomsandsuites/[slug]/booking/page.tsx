@@ -194,7 +194,7 @@ const TempFiveBooking = ({ slug }: TempFiveBookingProps) => {
                             <div className="flex flex-col items-center gap-1.5">
                                 <div
                                     className={`w-10 h-10 border flex items-center justify-center text-sm ${i === currentStep
-                                        ? "bg-light-4 text-neutral-1 border-light-4"
+                                        ? "bg-[#000000] text-neutral-1 border-[#000000]"
                                         : "border-neutral-9 text-neutral-9 bg-neutral-1"
                                         }`}
                                 >
@@ -343,7 +343,7 @@ const TempFiveBooking = ({ slug }: TempFiveBookingProps) => {
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className="bg-light-4 text-neutral-1 px-7 cursor-pointer py-2 text-[16px] font-serif"
+                                    className="bg-[#000000] text-neutral-1 px-7 cursor-pointer py-2 text-[16px] font-serif"
                                 >
                                     Continue
                                 </button>

@@ -45,9 +45,14 @@ export default function GuestNoteSection() {
                         A Guest&apos;s Note
                     </p>
 
-                    <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold">
-                        No guest reviews available yet.
-                    </h2>
+                    <div className="col-span-full flex items-center justify-center min-h-64 py-20">
+                        <p
+                            className="text-lg font-light text-black"
+                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                        >
+                            No testimonial available
+                        </p>
+                    </div>
                 </div>
             </section>
         );
