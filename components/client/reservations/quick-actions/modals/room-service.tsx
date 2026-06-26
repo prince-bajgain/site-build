@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
-import { Search, Trash2 } from "lucide-react";
-
-import {
-  useMutation,
-  useQuery,
-} from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
+  DialogFooter,
 } from "@/components/ui/dialog";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 import {
   Select,
@@ -25,427 +26,220 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { Input } from "@/components/ui/input";
-
-import { QuickActionModalShell } from "../quick-action-modal-shell";
-
-import { useBookingTable } from "@/hooks/client/dashboard/useBookingTable";
+import { Reservation } from "@/schema/client/reservation/reservation.schema";
 
 import {
-  RoomServiceDishCard,
-  type RoomServiceDish,
-} from "../sub-modals/room-service/dish-card";
-
-import { RoomServiceCartSidebar } from "../sub-modals/room-service/cart-sidebar";
-
-import {
-  RoomServiceTabBar,
-  type RoomServiceCategory,
-} from "../sub-modals/room-service/service-tabbar";
-
-import { getRestaurantCategories } from "@/services/client/website-builder/restro-category.api";
-import { getRestaurantMenuItems } from "@/services/client/website-builder/restro-menu.api";
-
-import { createRoomOrder } from "@/services/client/dashboard/room-service.api";
-
-import { toast } from "sonner";
+  addExpense,
+  addIncome,
+} from "@/services/client/dashboard/invoice.api";
 
 type RoomServiceModalProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  initialBookingId?: string | null;
-};
-
-type CartItem = {
-  dishId: string | number;
-  quantity: number;
+  allRows: Reservation[];
 };
 
 export function RoomServiceModal({
   open,
   onOpenChange,
-  initialBookingId,
+  allRows,
 }: RoomServiceModalProps) {
-  const [searchText, setSearchText] = useState("");
-  const [activeCategory, setActiveCategory] =
-    useState<RoomServiceCategory>("");
-  const [vegOnly, setVegOnly] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [selectedBookingId, setSelectedBookingId] =
-    useState("");
+  const queryClient = useQueryClient();
 
-  const {
-    rows,
-    isLoading: isLoadingBookings,
-  } = useBookingTable({
-    enabled: open,
-    statuses: ["confirmed"],
-  });
+  const [selectedReservationId, setSelectedReservationId] = useState<number | null>(null);
 
-  const {
-    data: categories = [],
-    isLoading: isLoadingCategories,
-  } = useQuery({
-    queryKey: [
-      "client",
-      "restaurant",
-      "categories",
-    ],
-    queryFn: getRestaurantCategories,
-    enabled: open,
-  });
+  const [type, setType] = useState<"expense" | "income">("expense");
+  const [amount, setAmount] = useState("");
+  const [message, setMessage] = useState("");
 
-  const {
-    data: menuItems = [],
-    isLoading: isLoadingMenuItems,
-  } = useQuery({
-    queryKey: [
-      "client",
-      "restaurant",
-      "menuItems",
-    ],
-    queryFn: getRestaurantMenuItems,
-    enabled: open,
-  });
+  useEffect(()=>{
+    console.log("All Rows of reservations:",allRows)
+  },[allRows])
 
-  const isLoading =
-    isLoadingBookings ||
-    isLoadingCategories ||
-    isLoadingMenuItems;
-
-  const dishCategories = useMemo(() => {
-    return categories.map((cat) => ({
-      id: cat.id,
-      label: cat.name,
-    }));
-  }, [categories]);
-
-  const dishes: RoomServiceDish[] = useMemo(() => {
-    return menuItems.map((item) => ({
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      category: item.category,
-      isVeg: item.type === "veg",
-    }));
-  }, [menuItems]);
-
-  useEffect(() => {
-    if (categories.length > 0 && !activeCategory) {
-      setActiveCategory(categories[0].id);
-    }
-  }, [categories, activeCategory]);
-
-  useEffect(() => {
-    if (!open) {
-      setSelectedBookingId("");
-      return;
-    }
-
-    if (initialBookingId) {
-      setSelectedBookingId(initialBookingId);
-    }
-  }, [initialBookingId, open]);
-
-  const bookingOptions = useMemo(
-    () =>
-      rows.map((booking) => ({
-        value: booking.id,
-      })),
-    [rows]
-  );
-
-  const selectedBooking =
-    rows.find(
-      (booking) =>
-        booking.id === selectedBookingId
-    ) ?? null;
-
-  const filteredDishes = useMemo(() => {
-    const query = searchText
-      .trim()
-      .toLowerCase();
-
-    return dishes.filter((dish) => {
-      const matchesCategory =
-        dish.category === activeCategory;
-
-      const matchesVeg = vegOnly
-        ? dish.isVeg
-        : true;
-
-      const matchesQuery =
-        query.length > 0
-          ? dish.name
-              .toLowerCase()
-              .includes(query)
-          : true;
-
-      return (
-        matchesCategory &&
-        matchesVeg &&
-        matchesQuery
-      );
-    });
-  }, [
-    dishes,
-    activeCategory,
-    searchText,
-    vegOnly,
-  ]);
-
-  const cartSummary = useMemo(() => {
-    const items = cartItems
-      .map((entry) => {
-        const dish = dishes.find(
-          (item) =>
-            item.id === entry.dishId
-        );
-
-        if (!dish) return null;
-
-        return {
-          ...dish,
-          quantity: entry.quantity,
-        };
-      })
-      .filter(
-        (
-          item
-        ): item is RoomServiceDish & {
-          quantity: number;
-        } => Boolean(item)
-      );
-
-    const totalAmount = items.reduce(
-      (sum, item) =>
-        sum + item.price * item.quantity,
-      0
-    );
-
-    return {
-      items,
-      totalAmount,
-    };
-  }, [cartItems, dishes]);
-
-  const resetForm = () => {
-    setSearchText("");
-
-    if (categories.length > 0) {
-      setActiveCategory(categories[0].id);
-    }
-
-    setVegOnly(false);
-    setCartItems([]);
-    setSelectedBookingId("");
-  };
-
-  const handleModalOpenChange = (
-    nextOpen: boolean
-  ) => {
-    if (!nextOpen) {
-      resetForm();
-    }
-
-    onOpenChange(nextOpen);
-  };
-
-  const addDishToCart = (
-    dishId: string | number
-  ) => {
-    setCartItems((prev) => {
-      const existing = prev.find(
-        (item) => item.dishId === dishId
-      );
-
-      if (existing) {
-        return prev.map((item) =>
-          item.dishId === dishId
-            ? {
-                ...item,
-                quantity:
-                  item.quantity + 1,
-              }
-            : item
-        );
-      }
-
-      return [
-        ...prev,
-        {
-          dishId,
-          quantity: 1,
-        },
-      ];
-    });
-  };
-
-  const updateCartQuantity = (
-    dishId: string | number,
-    nextQuantity: number
-  ) => {
-    if (nextQuantity <= 0) {
-      setCartItems((prev) =>
-        prev.filter(
-          (item) =>
-            item.dishId !== dishId
-        )
-      );
-
-      return;
-    }
-
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item.dishId === dishId
-          ? {
-              ...item,
-              quantity: nextQuantity,
-            }
-          : item
-      )
-    );
-  };
-
-  const clearCart = () =>
-    setCartItems([]);
-
-  const orderMutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async () => {
-      if (!selectedBooking) {
-        throw new Error(
-          "Select a booking first"
-        );
+      if (!selectedReservationId) {
+        throw new Error("Please select a reservation.");
       }
 
-      const menu_items =
-        cartItems.flatMap((item) =>
-          Array(item.quantity).fill(
-            item.dishId
-          )
-        );
+      const payload = {
+        reservation: selectedReservationId,
+        amount: Number(amount),
+        message,
+      };
 
-      return createRoomOrder({
-        menu_items:
-          menu_items as number[],
-      });
+      if (type === "expense") {
+        return addExpense(payload);
+      }
+
+      return addIncome(payload);
     },
 
     onSuccess: () => {
       toast.success(
-        `Room service order confirmed for Rs ${cartSummary.totalAmount}`
+        `${type === "expense" ? "Expense" : "Income"} added successfully.`
       );
 
-      handleModalOpenChange(false);
+      queryClient.invalidateQueries({
+        queryKey: ["reservations"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["invoices"],
+      });
+
+      setSelectedReservationId(null);
+      setType("expense");
+      setAmount("");
+      setMessage("");
+
+      onOpenChange(false);
     },
 
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to place room service order"
+        error?.response?.data?.message ||
+        error?.message ||
+        "Failed to add room service."
       );
     },
   });
 
-  const handleConfirmOrder = () => {
-    if (!selectedBookingId) {
-      toast.error(
-        "Please select a booking first"
-      );
+  const handleSubmit = () => {
+    if (!selectedReservationId) {
+      toast.error("Please select a reservation.");
       return;
     }
 
-    if (
-      cartSummary.items.length === 0
-    ) {
-      toast.error(
-        "Please add at least one dish"
-      );
+    if (!amount || Number(amount) <= 0) {
+      toast.error("Please enter a valid amount.");
       return;
     }
 
-    orderMutation.mutate();
+    if (!message.trim()) {
+      toast.error("Please enter a description.");
+      return;
+    }
+
+    mutate();
   };
 
-  const getDishQuantity = (
-    dishId: string | number
-  ) =>
-    cartItems.find(
-      (entry) =>
-        entry.dishId === dishId
-    )?.quantity ?? 0;
-
-  if (!selectedBooking) {
-    return (
-      <QuickActionModalShell
-        open={open}
-        onOpenChange={
-          handleModalOpenChange
-        }
-        title="Room Service"
-        description="Select a booking to place a room service order."
-      >
-        <div className="space-y-2">
-          <label className="text-sm font-medium">
-            Select Booking
-          </label>
-
-          <Select
-            value={selectedBookingId}
-            onValueChange={
-              setSelectedBookingId
-            }
-            disabled={
-              bookingOptions.length === 0
-            }
-          >
-            <SelectTrigger className="rounded-none">
-              <SelectValue
-                placeholder={
-                  isLoading
-                    ? "Loading bookings..."
-                    : "Choose booking"
-                }
-              />
-            </SelectTrigger>
-
-            <SelectContent>
-              {bookingOptions.map(
-                (booking) => (
-                  <SelectItem
-                    key={booking.value}
-                    value={booking.value}
-                  >
-                    {booking.value}
-                  </SelectItem>
-                )
-              )}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <p className="text-sm text-muted-foreground">
-          Please select a booking
-          to view the menu.
-        </p>
-      </QuickActionModalShell>
-    );
-  }
+  const activeReservations = allRows.filter((reservation) =>
+    ["confirmed", "checked-in", "ongoing"].includes(reservation.status)
+  );
 
   return (
-    // KEEP YOUR EXISTING ROOM SERVICE DIALOG
-    // ONLY CHANGE THE BOOKING SELECT INSIDE HEADER
-    // TO USE selectedBookingId + bookingOptions
-    // AS SHOWN ABOVE.
-    <Dialog
-      open={open}
-      onOpenChange={
-        handleModalOpenChange
-      }
-    >
-      {/* Rest of your existing dialog remains unchanged */}
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Room Service</DialogTitle>
+          <DialogDescription>
+            Add a room service charge or income to a reservation.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          {/* Reservation */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Reservation</label>
+
+            <Select
+              value={selectedReservationId?.toString()}
+              onValueChange={(value) =>
+                setSelectedReservationId(Number(value))
+              }
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select reservation" />
+              </SelectTrigger>
+
+              <SelectContent>
+                {activeReservations.map((reservation) => (
+                  <SelectItem
+                    key={reservation.id}
+                    value={reservation.id.toString()}
+                  >
+                    #{reservation.id} • {reservation.full_name} • Room{" "}
+                    {reservation.room.room_number}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Type */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Transaction Type</label>
+
+            <Select
+              value={type}
+              onValueChange={(value) =>
+                setType(value as "expense" | "income")
+              }
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+
+              <SelectContent>
+                <SelectItem value="expense">
+                  Expense (Guest Charge)
+                </SelectItem>
+
+                <SelectItem value="income">
+                  Income
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Amount */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Amount</label>
+
+            <Input
+              type="number"
+              min="0"
+              placeholder="Enter amount"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+            />
+          </div>
+
+          {/* Description */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Description</label>
+
+            <Textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="e.g. Room service, Laundry, Mini bar, Food..."
+              rows={4}
+            />
+          </div>
+        </div>
+
+        <DialogFooter>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isPending}
+          >
+            Close
+          </Button>
+
+          <Button
+            onClick={handleSubmit}
+            disabled={isPending}
+          >
+            {isPending && (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            )}
+
+            Add {type === "expense" ? "Expense" : "Income"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   );
 }
