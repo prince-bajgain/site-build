@@ -60,7 +60,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Logo */}
         <Link
-          href="/landing"
+          href="/"
           className={cn(
             "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
             transparent ? "text-background" : "text-neutral-1"
