@@ -71,8 +71,8 @@ const Navbar = () => {
                 key={link.name}
                 href={link.path}
                 className={`transition-colors uppercase text-base ${pathname === link.path
-                  ? "text-accent"
-                  : "text-secondary hover:text-accent"
+                  ? "text-secondary"
+                  : "text-accent hover:text-secondary"
                   }`}
               >
                 {link.name}

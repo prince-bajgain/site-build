@@ -24,7 +24,7 @@ const AboutSection = () => {
             </h2>
             <span className="block w-16 h-0.5 bg-secondary mb-4" />
             <div
-              className="text-slate-600 leading-[1.85] text-[15px] md:text-base text-justify"
+              className="text-primary leading-[1.85] text-[15px] md:text-base text-justify"
               dangerouslySetInnerHTML={{
                 __html: about_us?.title1 || "",
               }}
