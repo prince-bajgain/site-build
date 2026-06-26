@@ -53,8 +53,10 @@ export default function BenefitsSection() {
               </div>
             ))
           ) : (
-            <div className="col-span-full text-lg text-center text-primary font-light tracking-wide py-10">
-              No Benefits Available
+            <div className="col-span-full">
+              <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                No Benefits Available
+              </div>
             </div>
           )}
         </div>

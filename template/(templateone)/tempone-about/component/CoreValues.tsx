@@ -29,7 +29,8 @@ const CoreValues = () => {
                         <ValuesSkeleton />
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {coreValues?.slice(0, 3)?.map((value, index) => (
+                            {coreValues?.length > 0 ? (
+                            coreValues?.slice(0, 3)?.map((value, index) => (
                                 <div
                                     key={index}
                                     className="border border-primary bg-background rounded-sm px-8 py-10 text-center"
@@ -48,7 +49,14 @@ const CoreValues = () => {
                                         dangerouslySetInnerHTML={{ __html: value.description || "" }}
                                     />
                                 </div>
-                            ))}
+                            ))
+                            ) : (
+                                <div className="col-span-full">
+                                    <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                        No Core Values Available
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     )}
                 </Container>

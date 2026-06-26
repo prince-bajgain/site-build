@@ -61,9 +61,11 @@ export default function FacilitiesSection() {
                             </div>
                         ))
                     ) : (
-                        <div className="col-span-full text-lg text-center text-neutral-1 font-light tracking-wide py-10">
+                       <div className="col-span-full">
+                            <div className="col-span-full text-lg text-center text-neutral-1 font-light tracking-wide py-10">
                             No Facilities Available
                         </div>
+                       </div>
                     )}
                 </div>
             </div>
