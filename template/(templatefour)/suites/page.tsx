@@ -26,11 +26,11 @@ type MappedRoom = {
 
 function RoomCard({ room }: { room: MappedRoom }) {
     return (
-        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group">
+        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group shadow-lg">
             {/* Image — clickable */}
             <Link
                 href={`/hotelrooms/${room.slug}`}
-                className="relative w-full aspect-4/3 overflow-hidden block"
+                className="relative w-full aspect-4/3 overflow-hidden block "
             >
                 <Image
                     src={getImageUrl(room.image)}
@@ -50,9 +50,9 @@ function RoomCard({ room }: { room: MappedRoom }) {
                 </Link>
 
                 <ul className="flex flex-wrap gap-x-3 gap-y-2">
-                    {room.facilities?.map((facility, i) => (
+                    {room.facilities?.map((facility) => (
                         <li
-                            key={facility.id ?? i}
+                            key={facility.id}
                             className="flex items-center gap-2 text-sm text-foreground/70"
                         >
                             <span className="w-1.5 h-1.5 text-sm rounded-full bg-primary/80" />
