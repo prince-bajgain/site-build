@@ -57,8 +57,8 @@ const Navbar = () => {
               <Image
                 src={getImageUrl(header_and_hero.logo)}
                 alt={header_and_hero.title ?? "Hotel Logo"}
-                width={120}
-                height={80}
+                width={110}
+                height={60}
                 unoptimized
                 className="w-24 max-w-30 object-contain"
                 priority
