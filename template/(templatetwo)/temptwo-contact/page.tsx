@@ -211,7 +211,6 @@ const Contact = () => {
 
                 {/* Inputs */}
                 <div className="flex flex-col md:flex-row gap-4">
-
                   <div className="flex-1 flex flex-col gap-1">
                     <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
                       Full Name
@@ -239,18 +238,20 @@ const Contact = () => {
                       className="bg-transparent border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300"
                     />
                   </div>
+                </div>
 
-                  <div className="flex-1 flex flex-col gap-1">
-                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
-                      Phone Number
-                    </label>
+                {/* Phone Number */}
+                <div className="flex flex-col gap-1">
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-foreground mb-3`}>
+                    Phone Number
+                  </label>
 
                     <input
                       type="text"
                       name="phone_number"
                       value={formData.phone_number}
                       onChange={handleChange}
-                      className="bg-transparent border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300"
+                      className="bg-transparent w-70 border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300"
                     />
                     {phoneError && (
                       <p className="text-red-500 text-xs mt-1">
@@ -258,8 +259,6 @@ const Contact = () => {
                       </p>
                     )}
                   </div>
-
-                </div>
 
                 {/* Message */}
                 <div className="flex flex-col gap-1">
