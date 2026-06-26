@@ -48,14 +48,16 @@ export default function AboutContent() {
     <div>
       {/* Hero Banner */}
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
-        <Image
-          src={getImageUrl(banner?.our_story_page) || "/goa_baech.jpg"}
-          alt={safeAbout?.banner_title || "About Us — Easy Stay Hotel"}
-          unoptimized
-          fill
-          priority
-          className="object-cover object-center"
-        />
+        {banner?.our_story_page && (
+          <Image
+            src={getImageUrl(banner.our_story_page)}
+            alt={safeAbout?.banner_title || ""}
+            unoptimized
+            fill
+            priority
+            className="object-cover object-center"
+          />
+        )}
 
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-foreground/45" />

@@ -47,15 +47,17 @@ const Footer = () => {
       <div className=" container py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="flex flex-col gap-5">
           {header_and_hero?.logo && (
-            <Image
-              src={getImageUrl(header_and_hero.logo)}
-              alt={header_and_hero.title ?? "Hotel Logo"}
-              width={100}
-              height={100}
-              unoptimized
-              className="w-24 max-w-30 object-contain"
-              priority
-            />
+            <Link href="/" className="w-fit">
+              <Image
+                src={getImageUrl(header_and_hero.logo)}
+                alt={header_and_hero.title ?? "Hotel Logo"}
+                width={100}
+                height={100}
+                unoptimized
+                className="w-24 max-w-30 object-contain cursor-pointer"
+                priority
+              />
+            </Link>
           )}
           {header_and_hero?.sub_title && (
             <p className="text-accent text-sm leading-relaxed">

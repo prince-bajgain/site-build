@@ -6,12 +6,13 @@ import Container from "@/components/ui/container";
 import Image from "next/image";
 import Link from "next/link";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
+import { RoomsSkeleton } from "@/components/(public)/loader/Room";
+
 
 
 const RoomsContent = () => {
@@ -23,9 +24,7 @@ const RoomsContent = () => {
 
     useEffect(() => {
         const categoryQuery = searchParams.get("category");
-        if (categoryQuery) {
-            setActiveCategory(categoryQuery);
-        }
+        if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
     const { data: rooms, isLoading } = useRooms();
@@ -33,10 +32,7 @@ const RoomsContent = () => {
 
     useEffect(() => {
         if (roomTypesData?.length) {
-            const roomCategories = roomTypesData.map(
-                (type: any) => type.name.toUpperCase()
-            );
-
+            const roomCategories = roomTypesData.map((type: any) => type.name.toUpperCase());
             setCategories(["ALL", ...roomCategories]);
         }
     }, [roomTypesData]);
@@ -65,20 +61,10 @@ const RoomsContent = () => {
     const filteredRooms =
         activeCategory === "ALL"
             ? mappedRooms
-            : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
+            : mappedRooms.filter((room: { category: string }) => room.category === activeCategory);
 
     if (isLoading || RoomTypesLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                {/* Spinner */}
-                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-
-                {/* Text */}
-                <p className="text-foreground/80 text-lg font-medium">
-                    Loading rooms...
-                </p>
-            </div>
-        );
+        return <RoomsSkeleton />;
     }
 
     return (
@@ -99,10 +85,9 @@ const RoomsContent = () => {
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`px-5 py-2 cursor-pointer border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
-                                    ? "bg-primary text-background"
-                                    : "hover:text-background text-foreground hover:bg-foreground/90"
-                                    }`
-                                }
+                                        ? "bg-primary text-background"
+                                        : "hover:text-background text-foreground hover:bg-foreground/90"
+                                    }`}
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 {cat}
@@ -112,36 +97,20 @@ const RoomsContent = () => {
 
                     {/* Empty State */}
                     {filteredRooms.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-
-                            {/* Icon */}
-                            <div className="w-14 h-14 flex items-center justify-center bg-foreground/90 text-primary text-2xl">
-                                🛏️
+                        <div className="col-span-full">
+                            <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                No Rooms Available
                             </div>
-
-                            {/* Title */}
-                            <h3 className="text-xl font-semibold text-foreground/70">
-                                No rooms found
-                            </h3>
-
-                            {/* Description */}
-                            <p className="text-sm text-foreground/20 max-w-sm">
-                                We couldn’t find any rooms in this category. Try selecting a different type or check back later.
-                            </p>
-
-                            <button
-                                onClick={() => setActiveCategory("ALL")}
-                                className="mt-2 px-5 py-2 bg-primary text-background text-sm rounded-md hover:bg-primary transition"
-                            >
-                                View All Rooms
-                            </button>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredRooms.map((room: Room) => (
                                 <div key={room.id} className="bg-background shadow-sm">
                                     {/* Image */}
-                                    <div className="relative w-full aspect-4/3" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
+                                    <div
+                                        className="relative w-full aspect-4/3"
+                                        onClick={() => router.push(`/hotelrooms/${room.slug}`)}
+                                    >
                                         <Image
                                             src={getImageUrl(room.image)}
                                             alt={room.name}
@@ -149,9 +118,8 @@ const RoomsContent = () => {
                                             className="object-cover object-center transition-transform duration-700 cursor-pointer ease-in-out group-hover:scale-90"
                                             sizes="(max-width: 728px) 100vw, 23vw"
                                         />
-
                                         <div className="absolute bottom-3 left-3">
-                                            <span className="text-[15px] text-primary font-semibold ">
+                                            <span className="text-[15px] text-primary font-semibold">
                                                 $ {room.price}/Night
                                             </span>
                                         </div>
@@ -160,23 +128,21 @@ const RoomsContent = () => {
                                     {/* Info */}
                                     <div className="flex justify-between px-4 py-3">
                                         <div>
-                                            <h5 className="text-[20px] font-bold"
+                                            <h5
+                                                className="text-[20px] font-bold"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                                dangerouslySetInnerHTML={{
-                                                    __html: room.name || "",
-                                                }}>
-                                                {/* {room.name} */}
-                                            </h5>
-                                            <p className="text-[17px] font-medium mt-1"
+                                                dangerouslySetInnerHTML={{ __html: room.name || "" }}
+                                            />
+                                            <p
+                                                className="text-[17px] font-medium mt-1"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                             >
                                                 {room.capacity} Guest · {room.slug}
                                             </p>
                                         </div>
-
                                         <Link
                                             href={`/hotelrooms/${room.slug}`}
-                                            className="bg-primary self-center  font-medium text-background text-[16px] px-4 py-2"
+                                            className="bg-primary self-center font-medium text-background text-[16px] px-4 py-2"
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             Book Now
@@ -196,16 +162,7 @@ const RoomsContent = () => {
 
 const RoomsAndSuites = () => {
     return (
-        <Suspense
-            fallback={
-                <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                    <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-                    <p className="text-foreground/80 text-lg font-medium">
-                        Loading rooms...
-                    </p>
-                </div>
-            }
-        >
+        <Suspense fallback={<RoomsSkeleton />}>
             <RoomsContent />
         </Suspense>
     );
