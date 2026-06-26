@@ -8,31 +8,14 @@ import LeaderShipTeamHimalya from "./LeaderShip_Team/page";
 import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import { useBanners } from "@/hooks/public/banner";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 const inter = Inter({ subsets: ["latin"] });
-
-const getImageUrl = (path?: string | null) => {
-  if (!path) return "/placeholder.jpg";
-
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  if (path.startsWith("/media/")) {
-    return `${BACKEND_URL}${path}`;
-  }
-
-  return `${BACKEND_URL}/media/${path}`;
-};
 
 export default function AboutUsPage() {
   const { data: banner } = useBanners();
   const { aboutUs } = useTemplateAbout();
   const safeAbout = aboutUs ?? null;
-
-  useEffect(() => {
-    console.log("About Us Data:", aboutUs);
-
-  }, [aboutUs])
 
   const stats = safeAbout
     ? [
@@ -116,19 +99,17 @@ export default function AboutUsPage() {
             </div>
 
             {/* Image */}
-            <div
-              className="relative w-full overflow-hidden"
-              style={{ height: "420px" }}
-            >
+            <div className="relative w-full h-105 overflow-hidden">
               {safeAbout?.section_img ? (
                 <Image
-                  src={process.env.NEXT_PUBLIC_SERVER_URL + safeAbout.section_img}
-                  alt="Hotel Interior"
+                  src={getImageUrl(safeAbout.section_img)}
+                  alt={aboutUs?.banner_title || "Hotel-Image"}
                   fill
                   className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 70vw"
                 />
-              ) : null}
+              ) : (
+                <div className="w-full h-full bg-gray-200 animate-pulse" />
+              )}
             </div>
           </div>
         </div>
