@@ -14,12 +14,10 @@ export default function FacilitiesSection() {
     const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
 
     return (
-        <section className="w-full bg-foreground py-20 lg:py-24">
-            <div className="max-w-7xl mx-auto px-1 lg:px-2">
-
-                {/* Header */}
+        <section className="w-full bg-primary py-20 lg:py-20">
+            <div className="container mx-auto px-1 lg:px-2">
                 <div className="flex flex-col items-center text-center mb-14">
-                    <p className="text-[14px] font-bold tracking-[0.22em] uppercase mb-5 text-primary">
+                    <p className="text-[14px] font-bold tracking-widest uppercase mb-5 text-secondary">
                         World Class
                     </p>
                     <h2
@@ -28,19 +26,16 @@ export default function FacilitiesSection() {
                     >
                         Facilities
                     </h2>
-                    <span className="block w-16 h-0.5 bg-primary" />
+                    <span className="block w-16 h-0.5 bg-secondary" />
                 </div>
 
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                     {facilities_home_page && facilities_home_page.length > 0 ? (
-                        facilities_home_page?.slice(0,4).map((faclities: any, index: number) => (
+                        facilities_home_page?.slice(0, 4).map((faclities: any, index: number) => (
                             <div
                                 key={index}
-                                className="border border-background/10 bg-background/10
-          flex flex-col items-center justify-center 
-          py-6 px-6 text-center"
-                            >
+                                className="border border-primary/10 bg-primary/10 flex flex-col items-center justify-center py-6 px-6 text-center">
                                 {/* <Icon
                                 size={30}
                                 className="text-primary mb-3"

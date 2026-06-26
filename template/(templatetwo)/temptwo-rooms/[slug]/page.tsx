@@ -29,7 +29,7 @@ interface RoomDetailProps {
   slug: string;
 }
 
-export default function RoomDetailPage({slug}: RoomDetailProps) {
+export default function RoomDetailPage({ slug }: RoomDetailProps) {
   const router = useRouter();
 
   const [room, setRoom] = useState<RoomDetail | null>(null);
@@ -59,25 +59,25 @@ export default function RoomDetailPage({slug}: RoomDetailProps) {
   }, [slug]);
 
   if (loading) {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <p>Loading...</p>
-    </div>
-  );
-}
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
-if (!room) {
-  return (
-    <div className="min-h-screen pt-20">
-      <p className="text-2xl text-neutral-500">
-        Room not found.
-      </p>
-    </div>
-  );
-}
+  if (!room) {
+    return (
+      <div className="min-h-screen pt-20">
+        <p className="text-2xl text-neutral-500">
+          Room not found.
+        </p>
+      </div>
+    );
+  }
 
-  const images = room.room_image && room.room_image.length > 0 
-    ? room.room_image.map((img: any) => getImageUrl(img?.image || img)) 
+  const images = room.room_image && room.room_image.length > 0
+    ? room.room_image.map((img: any) => getImageUrl(img?.image || img))
     : [getImageUrl(room.main_image)];
 
   const prev = () => setCurrent((i) => (i === 0 ? images.length - 1 : i - 1));
@@ -147,12 +147,12 @@ if (!room) {
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-3xl font-light text-[#1A1A2E] mb-1"
               >
-                Room {room.room_number}
+                {room.name}
               </h1>
               <p className="text-[14px] text-[#6F6357] flex items-center gap-2 font-semibold">
                 <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.capacity} Guest</span>
                 <span className="text-[#6F6357]">·</span>
-                <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.name}</span>
+                <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.room_type.name}</span>
               </p>
             </div>
 

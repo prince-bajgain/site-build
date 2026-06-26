@@ -10,14 +10,6 @@ import { useRouter } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const DEFAULT_AMENITIES = [
-  "Wifi",
-  "Hair dryer",
-  "Wardrobe",
-  "Air Conditioning",
-  "Hot Shower",
-];
-
 function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
   const router = useRouter();
   const imageUrl = room.image ?? '';
@@ -51,19 +43,6 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
           }}>
           {/* {room.name} */}
         </h3>
-
-        {/* Amenities */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
-          {DEFAULT_AMENITIES.map((a, i) => (
-            <span
-              key={a}
-              className={`${inter.className} flex items-center gap-2 text-foreground text-xs font-semibold uppercase tracking-[0.08em]`}
-            >
-              {i > 0 && <span className="text-foreground font-bold">•</span>}
-              {a}
-            </span>
-          ))}
-        </div>
 
         {/* Price */}
         <p
@@ -144,9 +123,14 @@ const RoomSection = () => {
 
         {/* Empty state */}
         {status === "succeeded" && room_types.length === 0 && (
-          <p className="text-center text-foreground/60 py-16">
-            No rooms available at this time.
-          </p>
+          <div className="col-span-full flex items-center justify-center min-h-32">
+            <p
+              className="text-lg font-light text-black"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              No Rooms available
+            </p>
+          </div>
         )}
 
         {/* Rooms grid */}

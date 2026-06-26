@@ -15,6 +15,7 @@ import StepIndicator from "./components/StepIndicator";
 import RoomDetailsStep from "./components/RoomDetailsStep";
 import GuestInfoStep from "./components/GuestInfoStep";
 import PaymentStep from "./components/PaymentStep";
+import PageHeroSection from "@/template/(templateeight)/components/PageHeroSection";
 
 const STEPS = ["ROOM DETAILS", "GUEST INFO", "PAYMENT"];
 
@@ -49,15 +50,24 @@ export default function BookingPage({ slug }: { slug: string }) {
   const { mutate, isPending } = useCreateBooking();
 
   useEffect(() => {
-    if (!slug) return;
-    getRoomBySlug(slug)
-      .then((res) => {
-        const roomObj = res.data ?? res;
-        setRoom(roomObj);
-        setGuestsCount(roomObj.capacity || 1);
-      })
-      .catch(console.error);
+    if (slug) {
+      getRoomBySlug(slug)
+        .then((res) => {
+          const roomObj = res.data ?? res;
+          setRoom(roomObj);
+          setGuestsCount(roomObj.capacity || 1);
+        })
+        .catch(console.error);
+    }
   }, [slug]);
+
+  useEffect(() => {
+    if (!slug && rooms && rooms.length > 0 && !room) {
+      const firstRoom = rooms[0];
+      setRoom(firstRoom);
+      setGuestsCount(firstRoom.capacity || 1);
+    }
+  }, [slug, rooms, room]);
 
   // Adjust guests count if room changes and exceeds capacity
   useEffect(() => {
@@ -99,7 +109,7 @@ export default function BookingPage({ slug }: { slug: string }) {
   const handleContinue = () => {
     if (step === 0 && !validate1()) return;
     if (step === 1 && !validate2()) return;
-    
+
     if (step < 2) {
       setStep(step + 1);
       return;
@@ -148,25 +158,11 @@ export default function BookingPage({ slug }: { slug: string }) {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero */}
-      <section className="relative h-52 md:h-72 overflow-hidden">
-        <Image
-          src={getImageUrl(bannerData?.booking_page) || "/placeholder.jpg"}
-          alt="Book Your Stay"
-          fill
-          priority
-          unoptimized
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute inset-0 flex items-end px-6 pb-8 md:pb-12">
-          <h1
-            className="text-white text-4xl md:text-5xl font-bold tracking-wide uppercase"
-            style={fieldFont}
-          >
-            Book Your Stay
-          </h1>
-        </div>
-      </section>
+      <PageHeroSection
+        title="Book Your Stay"
+        bannerKey="booking_page"
+        align="center"
+      />
 
       <div className="container py-10 lg:py-14 px-4 sm:px-6">
         {/* Step indicator */}

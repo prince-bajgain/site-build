@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import Container from "../ui/container"
 import { useAppSelector } from "@/store/hooks"
 import { getImageUrl } from "@/utils/getImageUrl"
+import { Menu, X } from "lucide-react"
 
 type NavLink = {
   name: string
@@ -46,16 +47,11 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="h-20 md:h-24" />
-
-      {/* NAVBAR */}
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-foreground/95 backdrop-blur-md shadow-md" : "bg-foreground"}`}
+        ${scrolled ? "bg-primary/95 backdrop-blur-md shadow-md" : "bg-primary"}`}
       >
-        <Container extraClasses="flex items-center justify-between h-20 md:h-24">
-
-          {/* LOGO */}
+        <div className="container flex items-center justify-between h-18">
           <Link href="/" className="flex items-center">
             {header_and_hero?.logo && (
               <Image
@@ -68,42 +64,35 @@ const Navbar = () => {
                 priority
               />
             )}
-
           </Link>
-
-          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
             {links.map((link) => (
               <Link
                 key={link.name}
                 href={link.path}
-                className={`transition-colors ${pathname === link.path
-                    ? "text-background"
-                    : "text-background hover:text-primary"
+                className={`transition-colors uppercase text-base ${pathname === link.path
+                  ? "text-accent"
+                  : "text-secondary hover:text-accent"
                   }`}
               >
                 {link.name}
               </Link>
             ))}
           </div>
-
-          {/* BOOK BUTTON */}
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-primary text-background px-4 py-2 text-sm font-semibold rounded hover:bg-primary transition cursor-pointer">
-                BOOK NOW
+              <button className="bg-secondary text-background uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
+                Book Now
               </button>
             </Link>
           </div>
-
-          {/* MOBILE BUTTON */}
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden text-3xl text-background"
+            className="md:hidden text-3xl text-accent"
           >
-            ☰
+            <Menu className="w-7 h-7"/>
           </button>
-        </Container>
+        </div>
       </nav>
 
       {/* OVERLAY */}
@@ -116,14 +105,14 @@ const Navbar = () => {
 
       {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-foreground/80 z-50 transform transition-transform duration-300 md:hidden
+        className={`fixed top-0 right-0 h-full w-72 bg-accent z-50 transform transition-transform duration-300 md:hidden
         ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* HEADER */}
-        <div className="flex justify-between items-center p-4 border-b border-foreground/90">
+        <div className="flex justify-between items-center p-4 border-b border-primary/50">
           <h2 className="text-lg font-semibold text-background">Menu</h2>
           <button onClick={() => setMenuOpen(false)} className="text-2xl text-background">
-            ✕
+            <X className="w-7 h-7"/>
           </button>
         </div>
 
@@ -134,9 +123,9 @@ const Navbar = () => {
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className={`text-lg ${pathname === link.path
-                  ? "text-primary border-b border-primary w-fit"
-                  : "text-foreground/30 hover:text-primary"
+              className={`text-base ${pathname === link.path
+                ? "text-secondary"
+                : "text-primary"
                 }`}
             >
               {link.name}
@@ -144,8 +133,8 @@ const Navbar = () => {
           ))}
 
           <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-            <button className="bg-primary text-foreground/80 w-full py-2 mt-4 font-semibold rounded">
-              BOOK NOW
+            <button className="bg-secondary text-accent uppercase w-full py-2 mt-4 font-semibold">
+              book now
             </button>
           </Link>
         </div>

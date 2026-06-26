@@ -94,7 +94,7 @@ const ContactSection = () => {
             {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
               <Image
-                src="/line(2).png"
+                src="/Line(2).png"
                 alt="line"
                 width={324}
                 height={24}

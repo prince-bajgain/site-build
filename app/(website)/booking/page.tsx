@@ -4,6 +4,7 @@ import TemplateTwoBookingPage from "@/template/(templatetwo)/temptwo-booking/pag
 import TemplateFourBookingPage from "@/template/(templatefour)/reservations/page";
 import TemplateFiveBookingPage from "@/template/(templatefive)/booking/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import TemplateEightBookingPage from "@/template/(templateeight)/booking/page";
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -38,6 +39,12 @@ export default async function MenuRoutePage() {
     currentOrganization.uniqueIdentifier === "template-1" 
   ) {
     return <TemplateOneBookingPage />;
+  }
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-8" 
+  ) {
+    return <TemplateEightBookingPage />;
   }
 
   return (

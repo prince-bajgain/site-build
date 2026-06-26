@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -57,7 +58,7 @@ const Facility = () => {
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (
-    <div className="bg-himalyan-2 min-h-screen ">
+    <div className="bg-himalyan-2 ">
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
@@ -83,7 +84,7 @@ const Facility = () => {
       </section>
 
       {/* ─── Facilities Section ─── */}
-      <main className="bg-background min-h-screen ">
+      <main className="bg-background  ">
         <div className="max-w-7xl mx-auto py-16">
           <div className="border border-background p-4 lg:p-5 bg-background">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
@@ -92,19 +93,18 @@ const Facility = () => {
                   <FacilityCard key={facility.id} facility={facility} />
                 ))
               ) : (
-                <div className="col-span-full flex items-center justify-center py-20 min-h-56">
-                  <div className="flex items-center justify-center py-20 min-h-56">
+                <div className="col-span-full flex items-center justify-center min-h-32">
                     <p className="text-lg text-[#6F6357] font-light sm:text-lg"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                       No facilities available
                     </p>
-                  </div>
                 </div>
               )}
             </div>
           </div>
         </div>
       </main>
+       <ContactSection />
     </div>
   );
 };

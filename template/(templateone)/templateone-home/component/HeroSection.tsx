@@ -74,7 +74,7 @@ export default function RoyalHotelHero() {
   };
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden text-background">
+    <section className="relative min-h-screen w-full overflow-hidden">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -82,38 +82,38 @@ export default function RoyalHotelHero() {
       />
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-foreground/60" />
+      <div className="absolute inset-0 bg-primary/20" />
 
       {/* Hero Content */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-serif text-4xl font-light tracking-wide md:text-5xl lg:text-6xl">
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center text-center px-4 -mt-25 sm:mt-0">
+        <h1 className="font-serif text-4xl font-light tracking-wide md:text-5xl lg:text-6xl text-accent">
           {heroTitle}
         </h1>
-        <p className="mt-4 text-base leading-relaxed md:text-lg">
+        <p className="mt-4 text-base text-accent leading-relaxed md:text-lg">
           {heroSubtitle}
         </p>
       </div>
 
       {/* Booking Bar */}
-      <div className="absolute bottom-7 left-1/2 z-20 w-[94%] max-w-6xl -translate-x-1/2 rounded-md bg-background p-4 shadow-2xl lg:p-6">
+      <div className="absolute bottom-7 left-1/2 z-10 w-[94%] max-w-6xl -translate-x-1/2 bg-accent p-4 shadow-2xl lg:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {/* Check In */}
           <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
             <div className="space-y-2">
-              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
                 Check-in
               </label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
-                    variant="outline"
+                    variant="default"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500  text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkIn && "text-slate-400 font-medium",
+                      "w-full h-12 justify-start text-primary font-bold bg-accent hover:bg-foreground border-r-slate-200 rounded-none transition-all px-5",
+                      !checkIn && "text-slate-400 hover:text-secondary font-medium",
                       errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                     {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
                   </Button>
                 </PopoverTrigger>
@@ -133,20 +133,20 @@ export default function RoyalHotelHero() {
           {/* Check Out */}
           <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
             <div className="space-y-2">
-              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
                 Check-out
               </label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
-                    variant="outline"
+                    variant="default"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkOut && "text-slate-400 font-medium",
+                      "w-full h-12 justify-start text-primary font-bold bg-accent hover:bg-foreground border-r-slate-200 rounded-none transition-all px-5",
+                      !checkOut && "text-slate-400 hover:text-secondary font-medium",
                       errors.checkOut && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                     {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
                   </Button>
                 </PopoverTrigger>
@@ -165,7 +165,7 @@ export default function RoyalHotelHero() {
 
           {/* Room Category */}
           <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
-            <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
+            <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
               Room Category
             </label>
             <Select
@@ -173,9 +173,11 @@ export default function RoyalHotelHero() {
               onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
             >
               <SelectTrigger
+                size="default"
                 className={cn(
-                  "h-12 border-slate-100 rounded-2xl font-bold px-5 bg-white text-amber-500 hover:bg-slate-50 hover:border-slate-200 transition-all",
-                  errors.room && "border-red-400 hover:border-red-400"
+                  "w-full h-12 bg-accent text-primary font-bold border-0 shadow-none rounded-none px-0 hover:bg-accent focus:ring-0",
+                  !room && "text-slate-200 font-medium",
+                  errors.room && "border-red-400"
                 )}
               >
                 <SelectValue placeholder="Select a room" />
@@ -193,10 +195,10 @@ export default function RoyalHotelHero() {
           </div>
 
           {/* Button */}
-          <div className="flex items-center justify-center px-2">
+          <div className="flex items-center justify-center px-2 mt-5">
             <Button
               onClick={handleCheckAvailability}
-              className="h-14 w-full cursor-pointer rounded-none bg-primary text-sm font-semibold uppercase tracking-wide text-background hover:bg-primary"
+              className="h-14 w-full cursor-pointer rounded-none bg-secondary text-sm font-semibold uppercase tracking-wide text-accent hover:bg-secondary/90"
             >
               Check Availability
             </Button>

@@ -23,25 +23,25 @@ export default function RoomDetails({
 }: RoomDetailProps) {
   const router = useRouter();
   const pathname = usePathname();
-    const [room, setRoom] = useState<RoomDetail | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [current, setCurrent] = useState(0);
+  const [room, setRoom] = useState<RoomDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [current, setCurrent] = useState(0);
 
-    useEffect(() => {
-      const fetchRoom = async () => {
-        try {
-          setLoading(true);
-          const res = await getRoomBySlug(slug);
-          setRoom(res.data);
-        } catch (err) {
-          console.error(err);
-        } finally {
-          setLoading(false);
-        }
-      };
-  
-      if (slug) fetchRoom();
-    }, [slug]);
+  useEffect(() => {
+    const fetchRoom = async () => {
+      try {
+        setLoading(true);
+        const res = await getRoomBySlug(slug);
+        setRoom(res.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (slug) fetchRoom();
+  }, [slug]);
 
   return (
     <section className="w-full bg-white  py-10   lg:py-14">
@@ -55,7 +55,7 @@ export default function RoomDetails({
                 letterSpacing: "-0.01em",
               }}
             >
-              Room {room?.room_number}
+              {room?.name}
             </h1>
             <p
               className="text-sm font-light text-[#888]"
@@ -108,9 +108,10 @@ export default function RoomDetails({
             $ {room?.price.toLocaleString()}/night
           </p>
 
+
           <div className="flex flex-col gap-3">
             <button
-              onClick={() => router.push(`${pathname}/booking`)}
+              onClick={() => router.push(`/hotelrooms/${room?.slug}/booking`)}
               className="w-full bg-[#1a1a1a] py-3.5 text-[11px] font-medium uppercase cursor-pointer tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#C9960C]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >

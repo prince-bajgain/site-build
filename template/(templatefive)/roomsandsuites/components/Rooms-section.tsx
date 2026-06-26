@@ -95,7 +95,7 @@ export default function RoomsGridSection() {
           <button
             key={index}
             onClick={() => setActiveCategory(category)}
-            className={`border px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
+            className={`border cursor-pointer px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
               ${activeCategory === category
                 ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
                 : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
@@ -121,12 +121,13 @@ export default function RoomsGridSection() {
               key={index}
               className="group flex flex-col"
             >
-              <div className="relative aspect-5/3 overflow-hidden">
+              <div className="relative aspect-5/3 overflow-hidden"
+              onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                 <Image
                   src={getImageUrl(room.image)}
                   fill
                   alt={room.name}
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform cursor-pointer duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/10" />
               </div>

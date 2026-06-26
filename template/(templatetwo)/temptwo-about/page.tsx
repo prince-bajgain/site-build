@@ -49,8 +49,8 @@ export default function AboutUsPage() {
         value: safeAbout.awards_count ?? 0,
       },
       {
-        label: "Awards",
-        value: safeAbout.awards_count ?? 0,
+        label: "Happy Guests",
+        value: safeAbout.happy_guests_count ?? 0,
       },
     ]
     : [];
@@ -62,7 +62,7 @@ export default function AboutUsPage() {
   }, [safeAbout])
 
   return (
-    <main className="bg-background min-h-screen">
+    <main className="bg-background">
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">

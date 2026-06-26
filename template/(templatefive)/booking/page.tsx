@@ -113,15 +113,16 @@ export default function BookingPage() {
     };
 
     const handleSubmit = () => {
-        const payload = {
-            room: Number(room),
+     const payload = {
+            room_type: Number(room),
             full_name: `${firstName} ${lastName}`,
             email: email,
             phone: phoneNumber,
             check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
             check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
             guests: Number(guests),
-        };
+            special_request: specialRequests,
+        } ;
 
         mutate(payload, {
             onSuccess: () => {

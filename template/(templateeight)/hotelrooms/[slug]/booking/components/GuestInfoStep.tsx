@@ -47,7 +47,6 @@ export default function GuestInfoStep({
         Guest Information
       </h2>
       
-      {/* First Name & Last Name */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <Field>
           <Label>First Name</Label>
@@ -75,7 +74,6 @@ export default function GuestInfoStep({
         </Field>
       </div>
 
-      {/* Phone Number & Email Address */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <Field>
           <Label>Phone Number</Label>
@@ -104,7 +102,6 @@ export default function GuestInfoStep({
         </Field>
       </div>
 
-      {/* Special Requests */}
       <div className="grid grid-cols-1 gap-8 mb-10">
         <Field>
           <Label>Special Requests</Label>
@@ -116,8 +113,7 @@ export default function GuestInfoStep({
         </Field>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex justify-end gap-3">
+      <div className="flex flex-col sm:flex-row justify-end gap-3">
         <button
           onClick={onBack}
           disabled={isPending}

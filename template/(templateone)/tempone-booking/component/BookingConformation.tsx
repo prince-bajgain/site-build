@@ -32,7 +32,7 @@ export default function TempOneBookingConfirmedPage() {
 
 
     return (
-        <main className="bg-[#FDFDFD] min-h-screen py-12 px-6">
+        <main className="bg-[#FDFDFD] py-12 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center">
 
                 {/* ─── Success Icon ─── */}
@@ -135,7 +135,7 @@ export default function TempOneBookingConfirmedPage() {
                                     {booking.nights}
                                 </p>
                             </div>
-                            <div>
+                            {/* <div>
                                 <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Room Price
@@ -146,7 +146,7 @@ export default function TempOneBookingConfirmedPage() {
                                 >
                                     Rs. {booking.roomPrice}
                                 </p>
-                            </div>
+                            </div> */}
                             <div>
                                 <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>

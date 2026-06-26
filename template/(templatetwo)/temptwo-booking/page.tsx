@@ -1,7 +1,7 @@
 "use client";
 
 import { useCreateBooking } from "@/hooks/public/booking";
-import { ChevronDown } from "lucide-react";
+import { CalendarIcon, ChevronDown } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import {
     Popover,
@@ -20,12 +20,13 @@ import PaymentInfo from "./component/PaymentInfo";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
+import { cn } from "@/lib/utils";
 
 const inter = Inter({
     subsets: ["latin"],
 });
 
-const steps = ["Room Details", "Guest Info", "Payment"];
+const steps = ["Room Details", "Guest Info"];
 
 const BookingPage = () => {
     const { data: bannerData } = useBanners();
@@ -37,20 +38,21 @@ const BookingPage = () => {
     const searchParams = useSearchParams();
 
 
-   const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
+    const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
         const param = searchParams.get("checkIn");
-        return param ? new Date(param) : new Date();
+        return param ? new Date(param) : undefined;
     });
     const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
         const param = searchParams.get("checkOut");
-        return param ? new Date(param) : new Date();
+        return param ? new Date(param) : undefined;
     });
     const [room, setRoom] = useState(() => searchParams.get("room") || "");
     const [guests, setGuests] = useState("");
-;
+    ;
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
     const [specialRequests, setSpecialRequests] = useState("");
 
@@ -83,18 +85,14 @@ const BookingPage = () => {
 
     const handleSubmit = () => {
         const payload = {
-            room: Number(room),
+            room_type: Number(room),
             full_name: `${firstName} ${lastName}`,
-            email: "guest@example.com",
+            email: email,
             phone: phoneNumber,
-            check_in: checkIn
-                ? format(checkIn, "yyyy-MM-dd")
-                : "",
-
-            check_out: checkOut
-                ? format(checkOut, "yyyy-MM-dd")
-                : "",
+            check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+            check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
             guests: Number(guests),
+            special_request: specialRequests,
         };
 
         mutate(payload, {
@@ -108,6 +106,7 @@ const BookingPage = () => {
                 setGuests("");
                 setFirstName("");
                 setLastName("");
+                setEmail("")
                 setPhoneNumber("");
                 setSpecialRequests("");
             },
@@ -152,7 +151,7 @@ const BookingPage = () => {
                         <div key={i} className="flex items-center">
                             <div className="flex flex-col items-center gap-1.5">
                                 <div
-                                    className={`w-12 h-12 md:w-20 md:h-20 border flex items-center justify-center text-sm
+                                    className={`w-10 h-10 border flex items-center justify-center text-sm
                                         ${i === currentStep
                                             ? "bg-foreground text-background border-foreground"
                                             : "border-foreground text-foreground"
@@ -197,22 +196,23 @@ const BookingPage = () => {
                                     <Popover>
                                         <PopoverTrigger asChild>
                                             <Button
-                                                type="button"
-                                                variant="ghost"
-                                                className="w-full justify-start border-b border-foreground rounded-none px-0 py-2 font-normal"
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkIn && "text-slate-400 font-medium"
+                                                )}
                                             >
-                                                {checkIn
-                                                    ? format(checkIn, "MMM dd, yyyy")
-                                                    : "Select check-in date"}
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
                                             </Button>
                                         </PopoverTrigger>
-
-                                        <PopoverContent className="w-auto p-0">
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={checkIn}
                                                 onSelect={setCheckIn}
-                                                disabled={(date) => date < new Date()}
+                                                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+
                                             />
                                         </PopoverContent>
                                     </Popover>
@@ -227,26 +227,22 @@ const BookingPage = () => {
                                     <Popover>
                                         <PopoverTrigger asChild>
                                             <Button
-                                                type="button"
-                                                variant="ghost"
-                                                className="w-full justify-start border-b border-foreground rounded-none px-0 py-2 font-normal"
+                                                variant="outline"
+                                                className={cn(
+                                                    "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                                    !checkOut && "text-slate-400 font-medium"
+                                                )}
                                             >
-                                                {checkOut
-                                                    ? format(checkOut, "MMM dd, yyyy")
-                                                    : "Select check-out date"}
+                                                <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
                                             </Button>
                                         </PopoverTrigger>
-
-                                        <PopoverContent className="w-auto p-0">
+                                        <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={checkOut}
                                                 onSelect={setCheckOut}
-                                                disabled={(date) =>
-                                                    checkIn
-                                                        ? date <= checkIn
-                                                        : date < new Date()
-                                                }
+                                                disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
                                             />
                                         </PopoverContent>
                                     </Popover>
@@ -255,10 +251,10 @@ const BookingPage = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
 
-                                {/* Room */}
+                                {/* Room  Type*/}
                                 <div>
                                     <label className={`${inter.className} text-[12px] tracking-widest font-medium text-foreground/70 uppercase text-center`}>
-                                        Room <span className="text-red-500">*</span>
+                                        Room Type <span className="text-red-500">*</span>
                                     </label>
 
                                     <div className="relative">
@@ -267,14 +263,14 @@ const BookingPage = () => {
                                             value={room}
                                             onChange={(e) => setRoom(e.target.value)}
                                             required
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm appearance-none"
                                         >
-                                            <option value="" disabled>
+                                            <option value="" disabled className={`${inter.className} font-medium text-gray-300`}>
                                                 Select Room Type
                                             </option>
 
                                             {room_types.length > 0 && (
-                                                room_types.map((type) => (
+                                                room_types.map((type:any) => (
                                                     <option key={type.id} value={type.id}>
                                                         {type.name}
                                                     </option>
@@ -282,7 +278,7 @@ const BookingPage = () => {
                                             )}
                                         </select>
 
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#463F37]" />
                                     </div>
                                 </div>
 
@@ -301,7 +297,7 @@ const BookingPage = () => {
                                             max={10}
                                             required
                                             placeholder="Enter number of guests"
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                                            className="w-full bg-transparent border-b border-[#463F37] py-2 text-sm outline-none"
                                         />
                                     </div>
                                 </div>
@@ -324,6 +320,8 @@ const BookingPage = () => {
                             firstName={firstName}
                             lastName={lastName}
                             phoneNumber={phoneNumber}
+                            email={email}
+                            setEmail={setEmail}
                             specialRequests={specialRequests}
                             setFirstName={setFirstName}
                             setLastName={setLastName}
@@ -339,13 +337,13 @@ const BookingPage = () => {
                     )}
 
                     {/* STEP 3 */}
-                    {currentStep === 2 && (
+                    {/* {currentStep === 2 && (
                         <PaymentInfo
                             data={{}}
                             onBack={handleBack}
                             onSubmit={handleSubmit}
                         />
-                    )}
+                    )} */}
                 </div>
             </div>
         </div>

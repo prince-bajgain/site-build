@@ -36,7 +36,7 @@ const BenifitsSection = () => {
           {/* Decorative line */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
             <Image
-              src="/line(2).png"
+              src="/Line(2).png"
               alt="line"
               unoptimized
               width={280}
@@ -46,7 +46,7 @@ const BenifitsSection = () => {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 min-h-87.5 ">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5  ">
           {benefits?.length > 0 ? (
             benefits.slice(0, 6).map((value: any) => (
               <div

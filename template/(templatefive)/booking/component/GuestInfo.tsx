@@ -47,7 +47,7 @@ export default function GuestInfo({
     guests,
     onBack,
     onContinue,
-    
+
 }: GuestInfoProps) {
     const router = useRouter();
 
@@ -84,6 +84,7 @@ export default function GuestInfo({
             check_in: checkIn,
             check_out: checkOut,
             guests: Number(guests),
+            special_request: specialRequests,
         };
 
         mutate(payload, {
@@ -206,7 +207,6 @@ export default function GuestInfo({
 
             </div>
 
-            {/* SPECIAL REQUESTS */}
             {/* SPECIAL REQUESTS */}
             <div className="mb-6">
                 <div className="flex flex-col gap-1.5">

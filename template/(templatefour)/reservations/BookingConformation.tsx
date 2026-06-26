@@ -80,7 +80,7 @@ export default function TempFourBookingConfirmedPage() {
                         </div>
 
                         {/* Details Grid Row 1 */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-7">
+                        {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-7">
                             <div>
                                 <p className="text-[14px] font-bold  uppercase text-[#0D243A] mb-0"
                                 >
@@ -117,7 +117,7 @@ export default function TempFourBookingConfirmedPage() {
                                     {booking.checkOut}
                                 </p>
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* Details Grid Row 2 */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-10">

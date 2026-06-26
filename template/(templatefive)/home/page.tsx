@@ -94,12 +94,10 @@ export default function TempFiveHomePage() {
       <TeamCarouselSection
         eyebrow="Guests Review"
         heading="What Our Guests Say"
-        reviews={defaultReviews}
       />
       <BenefitsSection
         eyebrow="Benefits"
         heading="What makes us different"
-        benefits={myBenefits}
       />
     </main>
   );

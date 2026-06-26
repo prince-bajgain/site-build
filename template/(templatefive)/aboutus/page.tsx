@@ -31,8 +31,8 @@ export default function AboutUS() {
         value: safeAbout.awards_count ?? 0,
       },
       {
-        label: "Awards",
-        value: safeAbout.awards_count ?? 0,
+        label: "Happy Guests",
+        value: safeAbout.happy_guests_count ?? 0,
       },
     ]
     : [];
@@ -99,12 +99,10 @@ export default function AboutUS() {
       <BenefitsSection
         eyebrow="WHAT WE BELIEVE"
         heading="Our Core Values"
-        benefits={[]}
       />
       <TeamCarouselSection
         eyebrow="OUR PEOPLE"
         heading="Leadership Team"
-        reviews={[]}
       />
     </>
   );

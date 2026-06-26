@@ -42,7 +42,7 @@ const MenuPage = () => {
             />
 
             {/* Menu Section */}
-            <section className="bg-background py-16 min-h-screen">
+            <section className="bg-background py-16 ">
                 <Container>
                     {isLoading ? (
                         <MenuSkeleton />

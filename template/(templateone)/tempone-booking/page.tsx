@@ -117,7 +117,7 @@ export default function BookingPage() {
                 name=""
             />
 
-            <div className="bg-background min-h-screen py-10 px-4 font-serif">
+            <div className="bg-background  py-10 px-4 font-serif">
 
                 {/* Step Indicator */}
                 <div className="flex items-center justify-center mb-10">

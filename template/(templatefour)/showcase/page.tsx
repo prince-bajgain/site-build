@@ -4,70 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Container from "@/components/ui/container";
-import { useAppSelector } from "@/store/hooks";
-import {
-  selectGalleries,
-  selectCategories,
-  selectGalleryStatus,
-} from "@/store/features/template/gallery-slice";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import ContactSection from "../landing/component/ContactSection";
 
-const defaultTabs = ["ALL", "ROOMS", "RESTAURANT & BAR", "FACILITIES"] as const;
-type Tab = string;
-
-const allImages = [
-  {
-    id: 1,
-    src: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
-    alt: "Luxury room with pillows",
-    category: "ROOMS",
-  },
-  {
-    id: 2,
-    src: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
-    alt: "Hotel suite interior",
-    category: "ROOMS",
-  },
-  {
-    id: 3,
-    src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
-    alt: "Cozy bedroom",
-    category: "ROOMS",
-  },
-  {
-    id: 4,
-    src: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
-    alt: "Restaurant dining",
-    category: "RESTAURANT & BAR",
-  },
-  {
-    id: 5,
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
-    alt: "Fine dining table",
-    category: "RESTAURANT & BAR",
-  },
-  {
-    id: 6,
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-    alt: "Hotel pool",
-    category: "FACILITIES",
-  },
-  {
-    id: 7,
-    src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
-    alt: "Spa facility",
-    category: "FACILITIES",
-  },
-  {
-    id: 8,
-    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
-    alt: "Hotel exterior",
-    category: "ROOMS",
-  },
-];
 
 export default function GalleryPage() {
   const {data: banner} = useBanners();
@@ -122,7 +63,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main className="min-h-screen bg-background pb-20">
+      <main className=" bg-background ">
         <Container>
           <div className="pt-14">
             {/* Filter Tabs */}
@@ -178,8 +119,13 @@ export default function GalleryPage() {
 
                 {/* Empty state */}
                 {filtered.length === 0 && (
-                  <div className="text-center py-24 text-foreground/50 text-sm">
-                    No images in this category yet.
+                  <div className="col-span-full flex items-center justify-center min-h-62">
+                    <p
+                      className="text-lg font-light text-black"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      No Images Available
+                    </p>
                   </div>
                 )}
               </>
@@ -215,6 +161,7 @@ export default function GalleryPage() {
           </button>
         </div>
       )}
+      <ContactSection />
     </div>
   );
 }

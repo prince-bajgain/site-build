@@ -133,7 +133,7 @@ export default function TempNineBookingConfirmedPage() {
                                     {booking.nights}
                                 </p>
                             </div>
-                            <div>
+                            {/* <div>
                                 <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Room Price
@@ -144,7 +144,7 @@ export default function TempNineBookingConfirmedPage() {
                                 >
                                     Rs. {booking.roomPrice}
                                 </p>
-                            </div>
+                            </div> */}
                             <div>
                                 <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>

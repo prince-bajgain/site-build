@@ -17,7 +17,7 @@ const ContactSection = () => {
     message: "",
     phone: "",
   });
-    const [phoneError, setPhoneError] = useState<string>("");
+  const [phoneError, setPhoneError] = useState<string>("");
 
   // Get contact info
   const { contact_info } = useAppSelector(
@@ -44,20 +44,20 @@ const ContactSection = () => {
     }
   };
 
-   const validatePhone = (value: string) => {
-        // allow + at start, digits only after that
-        if (!/^\+?\d*$/.test(value)) {
-            return "Invalid phone number format";
-        }
+  const validatePhone = (value: string) => {
+    // allow + at start, digits only after that
+    if (!/^\+?\d*$/.test(value)) {
+      return "Invalid phone number format";
+    }
 
-        const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+    const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
 
-        if (digitsOnly.length < 8 || digitsOnly.length > 15) {
-            return "Phone number must be 8 to 15 digits";
-        }
+    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+      return "Phone number must be 8 to 15 digits";
+    }
 
-        return "";
-    };
+    return "";
+  };
 
   const handleSubmit = async (
     e: React.MouseEvent<HTMLButtonElement>
@@ -111,12 +111,12 @@ const ContactSection = () => {
   ];
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-background ">
 
 
       {/* ─── Contact Section ─── */}
-      <section className="bg-foreground py-16 ">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-foreground  ">
+        <div className="max-w-7xl mx-auto py-14 md:py-16">
           <div className="flex flex-col md:flex-row gap-8">
 
             {/* Left Side */}
@@ -232,11 +232,11 @@ const ContactSection = () => {
                     onChange={handleChange}
                     className="bg-transparent border-0 border-b border-foreground focus:border-foreground text-foreground text-sm py-2 outline-none transition-all duration-300 w-70"
                   />
-                     {phoneError && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {phoneError}
-                      </p>
-                    )}
+                  {phoneError && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {phoneError}
+                    </p>
+                  )}
                 </div>
 
                 {/* Message */}

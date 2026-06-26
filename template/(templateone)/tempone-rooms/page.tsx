@@ -88,7 +88,7 @@ const RoomsContent = () => {
                 name="bannerImage"
             />
 
-            <section className="bg-background py-14 min-h-screen">
+            <section className="bg-background py-14">
                 <Container>
 
                     {/* Filter Tabs */}
@@ -168,10 +168,8 @@ const RoomsContent = () => {
                                             </h5>
                                             <p className="text-[17px] font-medium mt-1"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                                dangerouslySetInnerHTML={{
-                                                    __html: room.capacity || "",
-                                                }}>
-                                                {/* {room.capacity} Guest · {room.slug} */}
+                                            >
+                                                {room.capacity} Guest · {room.slug}
                                             </p>
                                         </div>
 
