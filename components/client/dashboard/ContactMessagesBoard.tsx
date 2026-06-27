@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { SetStateAction, useMemo, useState } from "react";
 
 import {
     Mail,
@@ -33,13 +33,17 @@ import {
 type ContactMessagesBoardProps = {
     messages?: ContactMessages;
     isLoading?: boolean;
+    setSearch: any,
+    search: string,
 };
 
 export function ContactMessagesBoard({
     messages,
     isLoading,
+    search,
+    setSearch
 }: ContactMessagesBoardProps) {
-    const [search, setSearch] = useState("");
+    // const [search, setSearch] = useState("");
 
     const formatDate = (date: string) => {
         try {
@@ -56,16 +60,15 @@ export function ContactMessagesBoard({
     const filteredMessages = useMemo(() => {
         if (!messages) return [];
 
-        const keyword = search.toLowerCase();
 
         return messages.filter((item) => {
             return (
-                item.name.toLowerCase().includes(keyword) ||
-                item.email.toLowerCase().includes(keyword) ||
-                item.message.toLowerCase().includes(keyword)
+                item.name.toLowerCase()||
+                item.email.toLowerCase() ||
+                item.message.toLowerCase()
             );
         });
-    }, [messages, search]);
+    }, [messages]);
 
     if (isLoading) {
         return (
