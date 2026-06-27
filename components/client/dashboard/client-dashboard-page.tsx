@@ -10,9 +10,10 @@ import { useState } from "react"
 import { useBookedRooms } from "@/hooks/client/useBookedRooms"
 
 export function ClientDashboardPageContent() {
+  const [search,setSearch] = useState("")
   const [filters, setFilters] = useState<Record<string, string>>({})
   const { data: cards, isLoading: isLoadingStats } = useDashboardStats();
-  const { data: contactMessages, isLoading: isLoadingMessages } = useContactMessages();
+  const { data: contactMessages, isLoading: isLoadingMessages } = useContactMessages({page_size: 5,search: search});
 
   const {rows: allRows} = useDashboardRoomBookings();
   const { rows, isLoading: isBookingsLoading } = useDashboardRoomBookings(filters);
@@ -23,7 +24,7 @@ export function ClientDashboardPageContent() {
       <DashboardTopBar metrics={cards} isLoading={isLoadingStats} />
       <KpiStatCards metrics={cards} isLoading={isLoadingStats} />
       {/* <QuickActionsPanel /> */}
-      <ContactMessagesBoard messages={contactMessages} isLoading={isLoadingMessages} />
+      <ContactMessagesBoard search={search} messages={contactMessages} setSearch={setSearch} isLoading={isLoadingMessages} />
       <RoomBookingsPanel
         rows={rows}
         rooms={rooms || []}
