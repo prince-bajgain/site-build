@@ -123,6 +123,7 @@ export const UpdateCustomerSchema = z.object({
   is_active: z.boolean().optional(),
   template: z.number().optional(),
   planning: z.string().optional(),
+  frontend_domain: z.string().optional(),
 });
 
 export type UpdateCustomerPayload = z.infer<typeof UpdateCustomerSchema>;

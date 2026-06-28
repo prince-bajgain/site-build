@@ -38,6 +38,7 @@ type FieldErrors = {
   name?: string
   fullName?: string
   password?: string
+  frontendDomain?: string
   phone?: string
   email?: string
   address?: string
@@ -63,6 +64,7 @@ export function EditClientDialog({
   const [status, setStatus] = useState("")
   const [phone, setPhone] = useState("")
   const [password, setPassword] = useState("")
+  const [frontendDomain, setFrontendDomain] = useState("")
   const [email, setEmail] = useState("")
   const [address, setAddress] = useState("")
   const [expiryDate, setExpiryDate] = useState<Date | undefined>(undefined)
@@ -89,6 +91,7 @@ export function EditClientDialog({
       setEmail(client.email ?? "")
       setAddress(client.location ?? "")
       setPassword("")
+      setFrontendDomain(client.frontend_domain ?? "")
       setErrors({})
     }
   }, [client])
@@ -105,6 +108,7 @@ export function EditClientDialog({
     if (!phone.trim()) newErrors.phone = "Phone number is required."
     if (password && password.length < 8)
       newErrors.password = "Password must be at least 8 characters."
+    if (!frontendDomain.trim()) newErrors.frontendDomain = "Frontend domain is required."
     if (!email.trim()) newErrors.email = "Email is required."
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       newErrors.email = "Enter a valid email address."
@@ -139,6 +143,7 @@ export function EditClientDialog({
           template: Number(selectedTemplate),
           planning,
           password,
+          frontend_domain: frontendDomain,
         },
       },
       {
@@ -161,6 +166,7 @@ export function EditClientDialog({
             phone_number: user.phone,
             email: user.email,
             password: user.password,
+            frontend_domain: org.frontend_domain,
             location: user.address,
           })
 
@@ -315,6 +321,21 @@ export function EditClientDialog({
                 </button>
               </div>
               <FieldError message={errors.password} />
+            </div>
+
+            {/* Frontend Domain */}
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-gray-700">
+                Frontend Domain <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                type="text"
+                value={frontendDomain}
+                onChange={(e) => { setFrontendDomain(e.target.value); clearFieldError("frontendDomain") }}
+                placeholder="Enter frontend domain"
+                className={inputClass("frontendDomain")}
+              />
+              <FieldError message={errors.frontendDomain} />
             </div>
 
             {/* Address */}

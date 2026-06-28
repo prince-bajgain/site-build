@@ -43,7 +43,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-primary">
+    <footer className="bg-primary border-t border-accent/10">
       <div className=" container py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="flex flex-col gap-5">
           {header_and_hero?.logo && (
@@ -54,7 +54,7 @@ const Footer = () => {
                 width={100}
                 height={100}
                 unoptimized
-                className="w-24 max-w-30 object-contain cursor-pointer"
+                className="w-24 max-w-30 h-13 object-contain cursor-pointer"
                 priority
               />
             </Link>
