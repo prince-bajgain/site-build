@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -71,11 +72,16 @@ type RoomViewModel = RoomApiItem & {
   imageUrl: string | null;
 };
 
-let cachedRooms: RoomApiItem[] | null = null;
-let cachedRoomTypes: RoomTypeApiItem[] | null = null;
-let cachedFloors: RoomFloorApiItem[] | null = null;
-let cachedFacilityCategories: RoomFacilityCategory[] | null = null;
-let cachedFacilityItems: RoomFacilityItemApiItem[] | null = null;
+// Query keys
+const QUERY_KEYS = {
+  rooms: ["rooms"] as const,
+  roomTypes: ["roomTypes"] as const,
+  floors: ["roomFloors"] as const,
+  facilityCategories: ["facilityCategories"] as const,
+  facilityItems: ["facilityItems"] as const,
+  dashboardData: ["roomDashboardData"] as const,
+  menuItems: ["restaurantMenuItems"] as const,
+};
 
 const displayValue = (value: number | string | undefined | null) =>
   value === undefined || value === null ? "" : String(value);
@@ -126,7 +132,10 @@ function RoomFormDialog({
   const [capacity, setCapacity] = useState("");
   const [facilityIds, setFacilityIds] = useState<string[]>([]);
   const [menuItemIds, setMenuItemIds] = useState<string[]>([]);
-  const [menuItems, setMenuItems] = useState<RestaurantMenuItem[]>([]);
+  const { data: menuItems = [] } = useQuery<RestaurantMenuItem[]>({
+    queryKey: QUERY_KEYS.menuItems,
+    queryFn: getRestaurantMenuItems,
+  });
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -180,11 +189,6 @@ function RoomFormDialog({
 
     setMainImage(null);
     setPreviewUrl(getImageUrl(room?.main_image));
-
-    // Fetch menu items when opening
-    getRestaurantMenuItems()
-      .then((items) => setMenuItems(items))
-      .catch(() => setMenuItems([]));
   }, [open, room]);
 
 
@@ -602,15 +606,51 @@ function RoomFormDialog({
 }
 
 export default function RoomsListsSection({ showAddButton = true, showHeader = true, openAddSignal }: RoomManagerProps) {
-  const [rooms, setRooms] = useState<RoomApiItem[]>(() => cachedRooms ?? []);
-  const [roomTypes, setRoomTypes] = useState<RoomTypeApiItem[]>(() => cachedRoomTypes ?? []);
-  const [floors, setFloors] = useState<RoomFloorApiItem[]>(() => cachedFloors ?? []);
-  const [facilityCategories, setFacilityCategories] = useState<RoomFacilityCategory[]>(() => cachedFacilityCategories ?? []);
-  const [facilityItems, setFacilityItems] = useState<RoomFacilityItemApiItem[]>(() => cachedFacilityItems ?? []);
-  const [dashboardData, setDashboardData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(
-    () => cachedRooms === null || cachedRoomTypes === null || cachedFloors === null || cachedFacilityCategories === null || cachedFacilityItems === null,
-  );
+  const queryClient = useQueryClient();
+
+  const { data: rooms = [], isLoading: isRoomsLoading } = useQuery<RoomApiItem[]>({
+    queryKey: QUERY_KEYS.rooms,
+    queryFn: getRooms,
+  });
+
+  const { data: roomTypes = [], isLoading: isRoomTypesLoading } = useQuery<RoomTypeApiItem[]>({
+    queryKey: QUERY_KEYS.roomTypes,
+    queryFn: getRoomTypes,
+  });
+
+  const { data: floors = [], isLoading: isFloorsLoading } = useQuery<RoomFloorApiItem[]>({
+    queryKey: QUERY_KEYS.floors,
+    queryFn: getRoomFloors,
+  });
+
+  const { data: facilityCategories = [], isLoading: isFacilityCategoriesLoading } = useQuery<RoomFacilityCategory[]>({
+    queryKey: QUERY_KEYS.facilityCategories,
+    queryFn: getRoomFacilityCategories,
+  });
+
+  const { data: facilityItems = [], isLoading: isFacilityItemsLoading } = useQuery<RoomFacilityItemApiItem[]>({
+    queryKey: QUERY_KEYS.facilityItems,
+    queryFn: getRoomFacilityItems,
+  });
+
+  const { data: dashboardResponse } = useQuery({
+    queryKey: QUERY_KEYS.dashboardData,
+    queryFn: getRoomDashboardData,
+  });
+
+  const dashboardData = dashboardResponse?.data ?? null;
+
+  const isLoading =
+    isRoomsLoading ||
+    isRoomTypesLoading ||
+    isFloorsLoading ||
+    isFacilityCategoriesLoading ||
+    isFacilityItemsLoading;
+
+  const invalidateAll = () => {
+    void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.rooms });
+    void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.dashboardData });
+  };
   const [isSaving, setIsSaving] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [floorFilter, setFloorFilter] = useState("all");
@@ -622,44 +662,6 @@ export default function RoomsListsSection({ showAddButton = true, showHeader = t
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const lastHandledSignalRef = useRef<number | undefined>(openAddSignal);
 
-  const loadData = useCallback(async (forceRefresh = false) => {
-    setIsLoading(true);
-
-    try {
-      const [fetchedRooms, fetchedRoomTypes, fetchedFloors, fetchedFacilityCategories, fetchedFacilityItems, fetchedDashboardData] = await Promise.all([
-        cachedRooms && !forceRefresh ? Promise.resolve(cachedRooms) : getRooms(),
-        cachedRoomTypes && !forceRefresh ? Promise.resolve(cachedRoomTypes) : getRoomTypes(),
-        cachedFloors && !forceRefresh ? Promise.resolve(cachedFloors) : getRoomFloors(),
-        cachedFacilityCategories && !forceRefresh ? Promise.resolve(cachedFacilityCategories) : getRoomFacilityCategories(),
-        cachedFacilityItems && !forceRefresh ? Promise.resolve(cachedFacilityItems) : getRoomFacilityItems(),
-        getRoomDashboardData().catch(() => null),
-      ]);
-
-      cachedRooms = fetchedRooms;
-      cachedRoomTypes = fetchedRoomTypes;
-      cachedFloors = fetchedFloors;
-      cachedFacilityCategories = fetchedFacilityCategories;
-      cachedFacilityItems = fetchedFacilityItems;
-
-      setRooms(fetchedRooms);
-      setRoomTypes(fetchedRoomTypes);
-      setFloors(fetchedFloors);
-      setFacilityCategories(fetchedFacilityCategories);
-      setFacilityItems(fetchedFacilityItems);
-      if (fetchedDashboardData?.data) {
-        setDashboardData(fetchedDashboardData.data);
-      }
-    } catch (error) {
-      console.error("Failed to load rooms data:", error);
-      toast.error("Failed to load rooms");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
 
   useEffect(() => {
     if (typeof openAddSignal === "number" && openAddSignal > 0 && openAddSignal !== lastHandledSignalRef.current) {
@@ -671,14 +673,14 @@ export default function RoomsListsSection({ showAddButton = true, showHeader = t
 
   useEffect(() => {
     const handleRoomsChanged = () => {
-      void loadData(true);
+      invalidateAll();
     };
 
     window.addEventListener("rooms-changed", handleRoomsChanged);
     return () => {
       window.removeEventListener("rooms-changed", handleRoomsChanged);
     };
-  }, [loadData]);
+  }, []);
 
   const roomTypeMap = useMemo(() => new Map(roomTypes.map((roomType) => [roomType.id, roomType])), [roomTypes]);
   const floorMap = useMemo(() => new Map(floors.map((floor) => [floor.id, floor])), [floors]);
@@ -792,7 +794,7 @@ export default function RoomsListsSection({ showAddButton = true, showHeader = t
 
     try {
       await deleteRoom(roomToDelete.slug);
-      void loadData(true);
+      invalidateAll();
       toast.success("Room deleted successfully");
       setRoomToDelete(null);
     } catch (error) {
@@ -868,7 +870,7 @@ export default function RoomsListsSection({ showAddButton = true, showHeader = t
         toast.success("Room created successfully");
       }
 
-      void loadData(true);
+      invalidateAll();
     } catch (error) {
       console.error("Failed to save room:", error);
       toast.error("Failed to save room");
