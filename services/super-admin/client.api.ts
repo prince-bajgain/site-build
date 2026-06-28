@@ -65,6 +65,7 @@ export const updateCustomer = async (
   appendIfExists("phone_number", payload.phone_number);
 
   appendIfExists("password", payload.password);
+  appendIfExists("frontend_domain", payload.frontend_domain);
   appendIfExists("address", payload.address);
   appendIfExists("location", payload.location);
 
