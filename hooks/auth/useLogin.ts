@@ -6,9 +6,11 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { loginUser } from "@/store/features/authentication-slice";
 import type { LoginFormValues } from "@/schema/auth/login.schema";
 
-const getErrorMessage = (error: unknown) => {
-  if (error instanceof Error) return error.message;
+
+const getErrorMessage = (error: any) => {
   if (typeof error === "string") return error;
+  if (error instanceof Error) return error.message;
+  
   return "Login failed";
 };
 
@@ -46,8 +48,8 @@ export const useLogin = () => {
       }
 
       return { success: true, data: result };
-    } catch (err: unknown) {
-      const message = getErrorMessage(err);
+    } catch (err: any) {
+      const message = getErrorMessage(err.message);
       return { success: false, error: message };
     }
   };

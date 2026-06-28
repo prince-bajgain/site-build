@@ -37,7 +37,7 @@ export const ClientDashboardBookingSchema = z.object({
 	check_in: z.string(),
 	check_out: z.string(),
 	guests: z.number(),
-	room_type: RoomTypeSchema,
+	room_type: RoomTypeSchema.nullable(),
 	status: z.enum(["pending", "booked", "confirmed","completed", "checked_in", "checked_out", "canceled", "cancelled"]),
 });
 

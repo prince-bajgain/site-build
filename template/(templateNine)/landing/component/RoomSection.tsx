@@ -54,11 +54,12 @@ const RoomSection = () => {
         {/* Cards */}
         {status !== "loading" && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
-            {room_types.map((room) => (
-              <div
-                key={room.id}
-                className="shadow-sm hover:shadow-lg transition overflow-hidden bg-neutral-1"
-              >
+            {room_types.length > 0 ? (
+              room_types.map((room) => (
+                <div
+                  key={room.id}
+                  className="shadow-sm hover:shadow-lg transition overflow-hidden bg-neutral-1"
+                >
                 {/* Image */}
                 <div className="relative h-80 w-full cursor-pointer"
                   onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}>
@@ -95,7 +96,13 @@ const RoomSection = () => {
                   </p>
                 </div>
               </div>
-            ))}
+            ))
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+              <p className="text-center text-neutral-9">No room types available</p>
+            </div>
+          )
+          }
           </div>
         )}
 

@@ -156,7 +156,7 @@ export function RoomServiceModal({
                     value={reservation.id.toString()}
                   >
                     #{reservation.id} • {reservation.full_name} • Room{" "}
-                    {reservation.room.room_number}
+                    {reservation.room?.room_number || ": Not found"}
                   </SelectItem>
                 ))}
               </SelectContent>
