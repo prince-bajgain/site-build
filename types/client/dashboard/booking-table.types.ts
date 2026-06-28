@@ -43,7 +43,7 @@ export type ClientDashboardBooking = {
 	phone: string;
 	check_in: string;
 	check_out: string;
-	room_type: {
+	room_type?: {
 		id: number,
 		created_at: string,
 		updated_at: string,
@@ -52,7 +52,7 @@ export type ClientDashboardBooking = {
 		starting_price: number,
 		image: string,
 		room_counts: number,
-	},
+	} | null,
 	guests: number;
 	status: ClientDashboardBookingApiStatus;
 };
@@ -76,6 +76,6 @@ export type BookingRow = {
 		starting_price: number,
 		image: string,
 		room_counts: number,
-	},
+	} | null,
 	raw: ClientDashboardBooking;
 };

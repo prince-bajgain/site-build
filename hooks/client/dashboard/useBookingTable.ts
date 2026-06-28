@@ -42,7 +42,7 @@ const mapBookingToRow = (booking: ClientDashboardBooking): BookingRow => {
 		full_name: booking.full_name,
 		email: booking.email,
 		phone: booking.phone,
-		room_type: booking.room_type,
+		room_type: booking.room_type || null,
 		checkIn: booking.check_in,
 		checkOut: booking.check_out,
 		status: toUiStatus(booking.status),
