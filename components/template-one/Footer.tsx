@@ -43,7 +43,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-primary">
+    <footer className="bg-primary border-t border-accent/10">
       <div className=" container py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="flex flex-col gap-5">
           {header_and_hero?.logo && (
