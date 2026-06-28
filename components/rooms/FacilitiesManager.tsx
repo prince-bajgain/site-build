@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Building2, Layers, ListChecks, Pencil, Plus, Search, Tag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -312,14 +313,15 @@ function FloorFormDialog({
   );
 }
 
-export default function FacilitiesManager() {
-  const [activeTab, setActiveTab] = useState<FacilitiesTab>("categories");
+const facilitiesKeys = {
+  categories: ["room-facility-categories"] as const,
+  items: ["room-facility-items"] as const,
+  floors: ["room-floors"] as const,
+};
 
-  const [categories, setCategories] = useState<RoomFacilityCategory[]>([]);
-  const [items, setItems] = useState<RoomFacilityItemApiItem[]>([]);
-  const [floors, setFloors] = useState<RoomFloorApiItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+export default function FacilitiesManager() {
+  const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<FacilitiesTab>("categories");
 
   const [categorySearch, setCategorySearch] = useState("");
   const [itemSearch, setItemSearch] = useState("");
@@ -337,30 +339,172 @@ export default function FacilitiesManager() {
 
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
 
-  const loadData = async () => {
-    setIsLoading(true);
+  // Queries
 
-    try {
-      const [fetchedCategories, fetchedItems, fetchedFloors] = await Promise.all([
-        getRoomFacilityCategories(),
-        getRoomFacilityItems(),
-        getRoomFloors(),
-      ]);
+  const {
+    data: categories = [],
+    isLoading: isCategoriesLoading,
+    isError: isCategoriesError,
+  } = useQuery({
+    queryKey: facilitiesKeys.categories,
+    queryFn: getRoomFacilityCategories,
+  });
 
-      setCategories(fetchedCategories);
-      setItems(fetchedItems);
-      setFloors(fetchedFloors);
-    } catch (error) {
-      console.error("Failed to load facilities data:", error);
-      toast.error("Failed to load facilities");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const {
+    data: items = [],
+    isLoading: isItemsLoading,
+    isError: isItemsError,
+  } = useQuery({
+    queryKey: facilitiesKeys.items,
+    queryFn: getRoomFacilityItems,
+  });
 
-  useEffect(() => {
-    void loadData();
-  }, []);
+  const {
+    data: floors = [],
+    isLoading: isFloorsLoading,
+    isError: isFloorsError,
+  } = useQuery({
+    queryKey: facilitiesKeys.floors,
+    queryFn: getRoomFloors,
+  });
+
+  const isInitialLoading = isCategoriesLoading || isItemsLoading || isFloorsLoading;
+  const isLoadError = isCategoriesError || isItemsError || isFloorsError;
+
+  // Mutations - Category
+
+  const createCategoryMutation = useMutation({
+    mutationFn: createRoomFacilityCategory,
+    onSuccess: () => {
+      toast.success("Category created successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.categories });
+      setCategoryDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save category:", error);
+      toast.error("Failed to save category");
+    },
+  });
+
+  const updateCategoryMutation = useMutation({
+    mutationFn: ({ id, name }: { id: number; name: string }) => updateRoomFacilityCategory(id, { name }),
+    onSuccess: () => {
+      toast.success("Category updated successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.categories });
+      setCategoryDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save category:", error);
+      toast.error("Failed to save category");
+    },
+  });
+
+  const deleteCategoryMutation = useMutation({
+    mutationFn: deleteRoomFacilityCategory,
+    onSuccess: () => {
+      toast.success("Category deleted successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.categories });
+      setDeleteTarget(null);
+    },
+    onError: (error) => {
+      console.error("Failed to delete:", error);
+      toast.error("Failed to delete category");
+    },
+  });
+
+  // Mutations - Item
+
+  const createItemMutation = useMutation({
+    mutationFn: createRoomFacilityItem,
+    onSuccess: () => {
+      toast.success("Facility item created successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.items });
+      setItemDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save facility item:", error);
+      toast.error("Failed to save facility item");
+    },
+  });
+
+  const updateItemMutation = useMutation({
+    mutationFn: ({ id, name, category }: { id: number; name: string; category: number }) =>
+      updateRoomFacilityItem(id, { name, category }),
+    onSuccess: () => {
+      toast.success("Facility item updated successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.items });
+      setItemDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save facility item:", error);
+      toast.error("Failed to save facility item");
+    },
+  });
+
+  const deleteItemMutation = useMutation({
+    mutationFn: deleteRoomFacilityItem,
+    onSuccess: () => {
+      toast.success("Facility item deleted successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.items });
+      setDeleteTarget(null);
+    },
+    onError: (error) => {
+      console.error("Failed to delete:", error);
+      toast.error("Failed to delete facility item");
+    },
+  });
+
+  // Mutations - Floor
+
+  const createFloorMutation = useMutation({
+    mutationFn: createRoomFloor,
+    onSuccess: () => {
+      toast.success("Floor created successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.floors });
+      setFloorDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save floor:", error);
+      toast.error("Failed to save floor");
+    },
+  });
+
+  const updateFloorMutation = useMutation({
+    mutationFn: ({ id, name }: { id: number; name: string }) => updateRoomFloor(id, { name }),
+    onSuccess: () => {
+      toast.success("Floor updated successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.floors });
+      setFloorDialogOpen(false);
+    },
+    onError: (error) => {
+      console.error("Failed to save floor:", error);
+      toast.error("Failed to save floor");
+    },
+  });
+
+  const deleteFloorMutation = useMutation({
+    mutationFn: deleteRoomFloor,
+    onSuccess: () => {
+      toast.success("Floor deleted successfully");
+      queryClient.invalidateQueries({ queryKey: facilitiesKeys.floors });
+      setDeleteTarget(null);
+    },
+    onError: (error) => {
+      console.error("Failed to delete:", error);
+      toast.error("Failed to delete floor");
+    },
+  });
+
+  const isSaving =
+    createCategoryMutation.isPending ||
+    updateCategoryMutation.isPending ||
+    deleteCategoryMutation.isPending ||
+    createItemMutation.isPending ||
+    updateItemMutation.isPending ||
+    deleteItemMutation.isPending ||
+    createFloorMutation.isPending ||
+    updateFloorMutation.isPending ||
+    deleteFloorMutation.isPending;
 
   const categoryMap = useMemo(() => new Map(categories.map((category) => [category.id, category])), [categories]);
 
@@ -404,24 +548,14 @@ export default function FacilitiesManager() {
   };
 
   const handleCategorySubmit = async (values: CategoryFormState) => {
-    setIsSaving(true);
-
     try {
       if (values.id !== null) {
-        await updateRoomFacilityCategory(values.id, { name: values.name });
-        toast.success("Category updated successfully");
+        await updateCategoryMutation.mutateAsync({ id: values.id, name: values.name });
       } else {
-        await createRoomFacilityCategory({ name: values.name });
-        toast.success("Category created successfully");
+        await createCategoryMutation.mutateAsync({ name: values.name });
       }
-
-      setCategoryDialogOpen(false);
-      await loadData();
-    } catch (error) {
-      console.error("Failed to save category:", error);
-      toast.error("Failed to save category");
-    } finally {
-      setIsSaving(false);
+    } catch {
+      // Error feedback is handled by the mutation's onError callback.
     }
   };
 
@@ -441,26 +575,16 @@ export default function FacilitiesManager() {
   };
 
   const handleItemSubmit = async (values: ItemFormState) => {
-    setIsSaving(true);
+    const category = Number(values.categoryId);
 
     try {
-      const payload = { name: values.name, category: Number(values.categoryId) };
-
       if (values.id !== null) {
-        await updateRoomFacilityItem(values.id, payload);
-        toast.success("Facility item updated successfully");
+        await updateItemMutation.mutateAsync({ id: values.id, name: values.name, category });
       } else {
-        await createRoomFacilityItem(payload);
-        toast.success("Facility item created successfully");
+        await createItemMutation.mutateAsync({ name: values.name, category });
       }
-
-      setItemDialogOpen(false);
-      await loadData();
-    } catch (error) {
-      console.error("Failed to save facility item:", error);
-      toast.error("Failed to save facility item");
-    } finally {
-      setIsSaving(false);
+    } catch {
+      // Error feedback is handled by the mutation's onError callback.
     }
   };
 
@@ -477,24 +601,14 @@ export default function FacilitiesManager() {
   };
 
   const handleFloorSubmit = async (values: FloorFormState) => {
-    setIsSaving(true);
-
     try {
       if (values.id !== null) {
-        await updateRoomFloor(values.id, { name: values.name });
-        toast.success("Floor updated successfully");
+        await updateFloorMutation.mutateAsync({ id: values.id, name: values.name });
       } else {
-        await createRoomFloor({ name: values.name });
-        toast.success("Floor created successfully");
+        await createFloorMutation.mutateAsync({ name: values.name });
       }
-
-      setFloorDialogOpen(false);
-      await loadData();
-    } catch (error) {
-      console.error("Failed to save floor:", error);
-      toast.error("Failed to save floor");
-    } finally {
-      setIsSaving(false);
+    } catch {
+      // Error feedback is handled by the mutation's onError callback.
     }
   };
 
@@ -503,35 +617,31 @@ export default function FacilitiesManager() {
   const confirmDelete = async () => {
     if (!deleteTarget) return;
 
-    setIsSaving(true);
-
     try {
       if (deleteTarget.type === "category") {
-        await deleteRoomFacilityCategory(deleteTarget.id);
-        toast.success("Category deleted successfully");
+        await deleteCategoryMutation.mutateAsync(deleteTarget.id);
       } else if (deleteTarget.type === "item") {
-        await deleteRoomFacilityItem(deleteTarget.id);
-        toast.success("Facility item deleted successfully");
+        await deleteItemMutation.mutateAsync(deleteTarget.id);
       } else {
-        await deleteRoomFloor(deleteTarget.id);
-        toast.success("Floor deleted successfully");
+        await deleteFloorMutation.mutateAsync(deleteTarget.id);
       }
-
-      setDeleteTarget(null);
-      await loadData();
-    } catch (error) {
-      console.error("Failed to delete:", error);
-      const label = deleteTarget.type === "category" ? "category" : deleteTarget.type === "item" ? "facility item" : "floor";
-      toast.error(`Failed to delete ${label}`);
-    } finally {
-      setIsSaving(false);
+    } catch {
+      // Error feedback is handled by the relevant mutation's onError callback.
     }
   };
 
-  if (isLoading) {
+  if (isInitialLoading) {
     return (
       <div className="rounded-none border border-border bg-background p-6 text-sm text-muted-foreground">
         Loading facilities...
+      </div>
+    );
+  }
+
+  if (isLoadError) {
+    return (
+      <div className="rounded-none border border-border bg-background p-6 text-sm text-destructive">
+        Failed to load facilities. Please try refreshing the page.
       </div>
     );
   }

@@ -92,8 +92,6 @@ export default function AwardAddModal({
 		const nextTitle = title.trim()
 		const nextDescription = description.trim()
 
-		console.log("Submitted Image File:", imagePreviewUrl)
-
 		if (!nextTitle || !nextDescription) {
 			return
 		}
