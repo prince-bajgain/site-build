@@ -57,12 +57,12 @@ export default function AboutUsPage() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-foreground/45" />
+        <div className="absolute inset-0 bg-primary/20" />
 
         <div className="absolute inset-0 flex items-center px-5 lg:px-10 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-background/80 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
           >
             {aboutUs?.banner_title || "About Us"}
           </h1>
@@ -70,72 +70,74 @@ export default function AboutUsPage() {
       </section>
 
       {/* ─── Main Content ─── */}
-      <section className="max-w-7xl mx-auto py-16">
-        <div className="grid grid-cols-1 gap-10">
+      <section className="bg-accent py-16 w-full">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10">
+          <div className="grid grid-cols-1 gap-10">
 
-          <div>
-            {/* Label */}
-            <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-foreground mb-3 ">
-              About Us
-            </p>
-
-            {/* Heading */}
-            <h2
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-3xl md:text-7xl font-light text-foreground mb-6 leading-tight "
-            >
-              Our Story
-            </h2>
-
-            {/* Body */}
-            <div className="space-y-4 text-[16px] text-foreground leading-[1.9] mb-10 max-w-7xl ">
-              <p className={` ${inter.className} text-[15px] text-foreground/80 leading-relaxed max-w-7xl `}
-                dangerouslySetInnerHTML={{
-                  __html: safeAbout?.title1 || "",
-                }}>
-                {/* {safeAbout?.title1} */}
+            <div>
+              {/* Label */}
+              <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-primary mb-3 ">
+                About Us
               </p>
 
-            </div>
+              {/* Heading */}
+              <h2
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-3xl md:text-7xl font-light text-primary mb-6 leading-tight "
+              >
+                Our Story
+              </h2>
 
-            {/* Image */}
-            <div className="relative w-full h-105 overflow-hidden">
-              {safeAbout?.section_img ? (
-                <Image
-                  src={getImageUrl(safeAbout.section_img)}
-                  alt={aboutUs?.banner_title || "Hotel-Image"}
-                  fill
-                  className="object-cover object-center"
-                />
-              ) : (
-                <div className="w-full h-full bg-gray-200 animate-pulse" />
-              )}
+              {/* Body */}
+              <div className="space-y-4 text-[16px] text-primary leading-[1.9] mb-10 max-w-7xl ">
+                <p className={` ${inter.className} text-[15px] text-primary/80 leading-relaxed max-w-7xl `}
+                  dangerouslySetInnerHTML={{
+                    __html: safeAbout?.title1 || "",
+                  }}>
+                  {/* {safeAbout?.title1} */}
+                </p>
+
+              </div>
+
+              {/* Image */}
+              <div className="relative w-full h-105 overflow-hidden">
+                {safeAbout?.section_img ? (
+                  <Image
+                    src={getImageUrl(safeAbout.section_img)}
+                    alt={aboutUs?.banner_title || "Hotel-Image"}
+                    fill
+                    className="object-cover object-center"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gray-200 animate-pulse" />
+                )}
+              </div>
             </div>
           </div>
-        </div>
-        <div className="border mt-10 border-background grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-background">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-center justify-center py-10 px-6 text-center"
-            >
-              <p
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-4xl md:text-5xl font-light text-foreground mb-3 leading-none"
-                dangerouslySetInnerHTML={{
-                  __html: stat?.value || "",
-                }}>
-                {/* {stat.value} */}
-              </p>
-              <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-foreground"
-                dangerouslySetInnerHTML={{
-                  __html: stat?.label || "",
-                }}>
-                {/* {stat.label} */}
-              </p>
-            </div>
-          ))}
+          <div className="border mt-10 border-primary/20 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-primary/20">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center justify-center py-10 px-6 text-center"
+              >
+                <p
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="text-4xl md:text-5xl font-light text-primary mb-3 leading-none"
+                  dangerouslySetInnerHTML={{
+                    __html: stat?.value || "",
+                  }}>
+                  {/* {stat.value} */}
+                </p>
+                <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-primary"
+                  dangerouslySetInnerHTML={{
+                    __html: stat?.label || "",
+                  }}>
+                  {/* {stat.label} */}
+                </p>
+              </div>
+            ))}
 
+          </div>
         </div>
       </section>
 
