@@ -197,7 +197,7 @@ export function ReservationDetailsView({ reservationId }: Props) {
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                         <div>
                             <span className="text-muted-foreground block">Accommodations</span>
-                            <span className="font-medium text-foreground">Room {reservation.room.room_number}</span>
+                            <span className="font-medium text-foreground">Room {reservation.room?.room_number || ": Not Found"}</span>
                         </div>
                         <div>
                             <span className="text-muted-foreground block">Occupants</span>

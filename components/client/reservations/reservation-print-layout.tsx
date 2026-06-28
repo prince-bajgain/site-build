@@ -57,7 +57,7 @@ export default function ReservationPrintLayout({
                     </div>
                     <div>
                         <span className="font-medium text-gray-600">Room: </span>
-                        <span className="text-gray-900">Room {reservation.room.room_number}</span>
+                        <span className="text-gray-900">Room {reservation.room?.room_number || ": Not found"} </span>
                     </div>
                     <div>
                         <span className="font-medium text-gray-600">Guests: </span>
