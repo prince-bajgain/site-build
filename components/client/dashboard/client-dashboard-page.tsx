@@ -24,7 +24,7 @@ export function ClientDashboardPageContent() {
       <DashboardTopBar metrics={cards} isLoading={isLoadingStats} />
       <KpiStatCards metrics={cards} isLoading={isLoadingStats} />
       {/* <QuickActionsPanel /> */}
-      <ContactMessagesBoard search={search} messages={contactMessages} setSearch={setSearch} isLoading={isLoadingMessages} />
+      <ContactMessagesBoard messages={contactMessages} setSearch={setSearch} isLoading={isLoadingMessages} />
       <RoomBookingsPanel
         rows={rows}
         rooms={rooms || []}

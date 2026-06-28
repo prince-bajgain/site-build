@@ -34,16 +34,13 @@ type ContactMessagesBoardProps = {
     messages?: ContactMessages;
     isLoading?: boolean;
     setSearch: any,
-    search: string,
 };
 
 export function ContactMessagesBoard({
     messages,
     isLoading,
-    search,
     setSearch
 }: ContactMessagesBoardProps) {
-    // const [search, setSearch] = useState("");
     const [searchString, setSearchString] = useState("");
 
     const handleSearch = () => {
