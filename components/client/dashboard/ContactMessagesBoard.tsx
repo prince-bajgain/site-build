@@ -44,14 +44,10 @@ export function ContactMessagesBoard({
     const [searchString, setSearchString] = useState("");
 
     const handleSearch = () => {
-        if(!searchString) return;
-
         setSearch(searchString);
     }
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if(!searchString) return;
-
         if(e.key === "Enter"){
             setSearch(searchString)
         }
