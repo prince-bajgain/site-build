@@ -7,55 +7,77 @@ import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/conta
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 
+type FormErrors = {
+  fullName?: string;
+  email?: string;
+  phone_number?: string;
+  message?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="text-red-500 text-xs mt-1">{message}</p>;
+}
+
 const ContactContent = () => {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     message: "",
     phone_number: "",
   });
-   const [phoneError, setPhoneError] = useState<string>("");
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  // Get contact info
   const { data: contactInfoData } = useGetContactInfo();
   const contact = contactInfoData?.data;
 
-  // Create contact message
   const contactMutation = useCreateContactMessage();
 
-   const handleChange = (
+  const clearFieldError = (field: keyof FormErrors) =>
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
+
+  const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-
-    setFormData({ ...formData, [name]: value });
-
-    if (name === "phone") {
-      const error = validatePhone(value);
-      setPhoneError(error);
-    }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    clearFieldError(name as keyof FormErrors);
   };
 
-  const validatePhone = (value: string) => {
-    // allow + at start, digits only after that
-    if (!/^\+?\d*$/.test(value)) {
-      return "Invalid phone number format";
+  const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!formData.fullName.trim())
+      newErrors.fullName = "Full name is required.";
+
+    if (!formData.email.trim())
+      newErrors.email = "Email is required.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      newErrors.email = "Enter a valid email address.";
+
+    if (!formData.phone_number.trim()) {
+      newErrors.phone_number = "Phone number is required.";
+    } else if (!/^\+?\d+$/.test(formData.phone_number)) {
+      newErrors.phone_number = "Only digits are allowed (optionally starting with +).";
+    } else {
+      const digits = formData.phone_number.replace(/\D/g, "");
+      if (digits.length < 8)
+        newErrors.phone_number = "Phone number must be at least 8 digits.";
+      else if (digits.length > 15)
+        newErrors.phone_number = "Phone number must not exceed 15 digits.";
     }
 
-    const digitsOnly = value.replace(/\D/g, ""); // remove + and non-digits
+    if (!formData.message.trim())
+      newErrors.message = "Message is required.";
 
-    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
-      return "Phone number must be 8 to 15 digits";
-    }
-
-    return "";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (
-    e: React.MouseEvent<HTMLButtonElement>
-  ) => {
+  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    if (!validate()) return;
 
     await contactMutation.mutateAsync({
       name: formData.fullName,
@@ -64,53 +86,36 @@ const ContactContent = () => {
       phone_number: formData.phone_number,
     });
 
-    setFormData({
-      fullName: "",
-      email: "",
-      message: "",
-      phone_number: ""
-    });
+    setFormData({ fullName: "", email: "", message: "", phone_number: "" });
+    setErrors({});
   };
-
 
   const contactInfo = [
     {
-      icon: (
-        <MapPin
-          size={18}
-          className=" text-light-4 mt-0.5 shrink-0"
-        />
-      ),
-      text:
-        contact?.address1 ||
-       "",
+      icon: <MapPin size={18} className="text-light-4 mt-0.5 shrink-0" />,
+      text: contact?.address1 || "",
     },
     {
-      icon: (
-        <Phone
-          size={18}
-          className=" text-light-4 shrink-0"
-        />
-      ),
-      text: contact?.phone_number1 ,
+      icon: <Phone size={18} className="text-light-4 shrink-0" />,
+      text: contact?.phone_number1,
     },
     {
-      icon: (
-        <Mail
-          size={18}
-          className=" text-light-4 shrink-0"
-        />
-      ),
-      text: contact?.email2 ,
+      icon: <Mail size={18} className="text-light-4 shrink-0" />,
+      text: contact?.email2,
     },
   ];
+
+  const inputClass = (field: keyof FormErrors) =>
+    `w-full border-b pb-3 text-sm bg-transparent outline-none transition-colors placeholder:text-neutral-300 ${
+      errors[field]
+        ? "border-red-400 focus:border-red-400"
+        : "border-neutral-300 focus:border-light-4"
+    }`;
 
   return (
     <div>
       {/* ─── Hero Section ─── */}
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
-        
-        {/* Background Image */}
         <Image
           src={getImageUrl(banner?.contact_page) || "/public/hotel-image.jpg"}
           alt="About Us - Hotel Darbar"
@@ -119,11 +124,7 @@ const ContactContent = () => {
           priority
           className="object-cover object-center"
         />
-
-        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-black/35 z-10" />
-
-        {/* Heading */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
           <h1
             className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
@@ -146,14 +147,12 @@ const ContactContent = () => {
             >
               Get In Touch
             </h1>
-
-               {/* Decorative red SVG underline */}
             <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
-                <Image src="/Line(2).png" alt="line" unoptimized width={324} height={24} />
+              <Image src="/Line(2).png" alt="line" unoptimized width={324} height={24} />
             </div>
-
-            <p className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto" 
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            <p
+              className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               Whether you have a question about our suites or wish to make a
               special request, our concierge team is at your service.
@@ -164,7 +163,7 @@ const ContactContent = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6">
 
             {/* Left — Form */}
-            <div className="border border-neutral-2  shadow-sm p-8 lg:p-10">
+            <div className="border border-neutral-2 shadow-sm p-8 lg:p-10">
               <h2
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 className="text-3xl font-light text-neutral-11 mb-8"
@@ -172,90 +171,98 @@ const ContactContent = () => {
                 Send a Message
               </h2>
 
-              <form
-                className="flex flex-col gap-8"
-              >
+              <form className="flex flex-col gap-8">
 
-                {/* First + Last Name */}
+                {/* Name + Email + Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  
-                  <div>
-                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                      First name
-                    </label>
 
+                  {/* Full Name */}
+                  <div>
+                    <label
+                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      First name <span className="text-red-500">*</span>
+                    </label>
                     <input
                       type="text"
                       name="fullName"
                       value={formData.fullName}
-                      style={{ fontFamily: "'Cormorant Garamond', serif"}}
                       onChange={handleChange}
-                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-9 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className={`${inputClass("fullName")} text-neutral-9`}
                     />
+                    <FieldError message={errors.fullName} />
                   </div>
 
+                  {/* Email */}
                   <div>
-                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                      Email
+                    <label
+                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      Email <span className="text-red-500">*</span>
                     </label>
-
                     <input
                       type="email"
                       name="email"
-                       style={{ fontFamily: "'Cormorant Garamond', serif"}}
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className={`${inputClass("email")} text-neutral-800`}
                     />
+                    <FieldError message={errors.email} />
                   </div>
-                  <div>
-                    <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                      Phone
-                    </label>
 
+                  {/* Phone */}
+                  <div>
+                    <label
+                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      Phone <span className="text-red-500">*</span>
+                    </label>
                     <input
                       type="text"
                       name="phone_number"
-                       style={{ fontFamily: "'Cormorant Garamond', serif"}}
                       value={formData.phone_number}
                       onChange={handleChange}
-                      className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors placeholder:text-neutral-300"
+                      placeholder="+977 9800000000"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className={`${inputClass("phone_number")} text-neutral-800`}
                     />
-                       {phoneError && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {phoneError}
-                      </p>
-                    )}
+                    <FieldError message={errors.phone_number} />
                   </div>
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    Message
+                  <label
+                    className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    Message <span className="text-red-500">*</span>
                   </label>
-
                   <textarea
                     rows={6}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    style={{ fontFamily: "'Cormorant Garamond', serif"}}
-                    className="w-full border-b border-neutral-300 pb-3 text-sm text-neutral-800 bg-transparent outline-none focus:border-light-4 transition-colors resize-none"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className={`${inputClass("message")} text-neutral-800 resize-none`}
                   />
+                  <FieldError message={errors.message} />
                 </div>
 
                 {/* Submit */}
                 <button
-                onClick={handleSubmit}
+                  onClick={handleSubmit}
                   type="submit"
-                  className="w-full bg-light-4 hover:bg-red-800 text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                  Send Message
+                  disabled={contactMutation.isPending}
+                  className="w-full bg-light-4 hover:bg-red-800 text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer disabled:opacity-60"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  {contactMutation.isPending ? "Sending..." : "Send Message"}
                 </button>
               </form>
             </div>
@@ -264,26 +271,25 @@ const ContactContent = () => {
             <div className="flex flex-col gap-0">
 
               {/* Contact Info */}
-              <div className=" flex flex-col gap-6 pb-4">
-
-               {
-                contactInfo.map((item,index) => (
-                 <div key={index} className="flex items-center gap-4">
-                  <div className="w-10 h-10  border border-red-200 flex items-center justify-center shrink-0">
-                    {item.icon}
+              <div className="flex flex-col gap-6 pb-4">
+                {contactInfo.map((item, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    <div className="w-10 h-10 border border-red-200 flex items-center justify-center shrink-0">
+                      {item.icon}
+                    </div>
+                    <span
+                      className="text-[16px] text-neutral-11"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      {item.text}
+                    </span>
                   </div>
-
-                  <span className="text-[16px] text-neutral-11" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    {item.text}
-                  </span>
-                </div>
-                ))
-               }
+                ))}
               </div>
 
               {/* Map */}
               <div className="border border-neutral-200 flex-1 min-h-70">
-               {contact?.imap && (
+                {contact?.imap && (
                   <div className="w-full h-full">
                     <iframe
                       src={
