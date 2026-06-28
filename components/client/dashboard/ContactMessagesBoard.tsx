@@ -1,6 +1,6 @@
 "use client";
 
-import { SetStateAction, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
     Mail,
@@ -44,6 +44,21 @@ export function ContactMessagesBoard({
     setSearch
 }: ContactMessagesBoardProps) {
     // const [search, setSearch] = useState("");
+    const [searchString, setSearchString] = useState("");
+
+    const handleSearch = () => {
+        if(!searchString) return;
+
+        setSearch(searchString);
+    }
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if(!searchString) return;
+
+        if(e.key === "Enter"){
+            setSearch(searchString)
+        }
+    }
 
     const formatDate = (date: string) => {
         try {
@@ -117,13 +132,14 @@ export function ContactMessagesBoard({
                     </div>
 
                     <div className="relative min-w-0 flex-1 sm:w-80">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="cursor-pointer absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" onClick={handleSearch}/>
 
                         <Input
                             placeholder="Search by name, email or message..."
                             className="h-9 rounded-none border-border/40 bg-card pl-9 text-sm"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            value={searchString}
+                            onChange={(e) => setSearchString(e.target.value)}
+                            onKeyDown={(e)=>handleKeyDown(e)}
                         />
                     </div>
                 </div>
