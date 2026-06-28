@@ -12,17 +12,17 @@ export default function AwardsSection() {
     );
 
     return (
-        <section className="w-full bg-foreground py-14 lg:py-16">
+        <section className="w-full bg-background py-14 lg:py-16">
             <div className="max-w-7xl mx-auto px-1 lg:px-2">
 
                 {/* Header */}
                 <div className="flex flex-col items-start text-start mb-14">
-                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-background mb-3 ">
+                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-accent mb-3 ">
                         Awards
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
+                        className="text-4xl md:text-5xl font-light text-accent mb-4 leading-tight"
                     >
                         Awards & Recognition
                     </h2>
@@ -35,7 +35,7 @@ export default function AwardsSection() {
                             (awards_and_recognition?.slice(0, 3).map((award: any) => (
                                 <div
                                     key={award.id}
-                                    className="flex flex-col items-center justify-center border border-background/10 bg-background/5 rounded-sm  mb-8 p-8 lg:p-12 gap-none"
+                                    className="flex flex-col items-center justify-center border border-accent/10 bg-background/5 rounded-sm  mb-8 p-8 lg:p-12 gap-none"
                                 >
                                     <Image
                                         src={getImageUrl(award.image)}
@@ -45,14 +45,14 @@ export default function AwardsSection() {
                                         className="mb-4 object-contain transition-transform duration-300"
                                     />
 
-                                    <h3 className="text-md md:text-lg font-bold text-background mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}
+                                    <h3 className="text-md md:text-lg font-bold text-accent mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}
                                         dangerouslySetInnerHTML={{
                                             __html: award.title || "",
                                         }}
                                     >
                                         {/* {award.title} */}
                                     </h3>
-                                    <p className={`${inter.className} text-md md:text-[15px]  text-background `}
+                                    <p className={`${inter.className} text-md md:text-[15px]  text-accent `}
                                         dangerouslySetInnerHTML={{
                                             __html: award.description || "",
                                         }}
@@ -64,7 +64,7 @@ export default function AwardsSection() {
                             :
                             <div className="col-span-full flex items-center justify-center min-h-32">
                                 <p
-                                    className="text-lg font-light text-black"
+                                    className="text-lg font-light text-accent"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                 >
                                     No awards and recognition available
@@ -77,4 +77,3 @@ export default function AwardsSection() {
         </section>
     );
 }
-

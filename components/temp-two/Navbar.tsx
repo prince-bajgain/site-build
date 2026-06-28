@@ -78,7 +78,7 @@ const Navbar = () => {
                             <Link
                                 key={link.name}
                                 href={link.path}
-                                className={`${inter.className} transition-colors  text-[14px] font-medium ${pathname === link.path
+                                className={`${inter.className} transition-colors  text-[14px] font-medium uppercase ${pathname === link.path
                                         ? "text-background"
                                         : "text-background hover:text-background/80"
                                     }`}
@@ -135,7 +135,7 @@ const Navbar = () => {
                             key={link.name}
                             href={link.path}
                             onClick={() => setMenuOpen(false)}
-                            className={`${inter.className} text-lg font-light text-[15px] ${pathname === link.path
+                            className={`${inter.className} text-lg font-light text-[15px] uppercase ${pathname === link.path
                                 ? "text-foreground"
                                 : "text-foreground/80 hover:text-foreground/80/90"
                                 }`}
