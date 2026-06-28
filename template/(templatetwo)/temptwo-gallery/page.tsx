@@ -48,7 +48,7 @@ export default function Gallery() {
   );
 
   return (
-    <div className="bg-background mb-20">
+    <div className="bg-accent mb-20">
       {/* HERO */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
@@ -61,12 +61,12 @@ export default function Gallery() {
           className="object-cover object-center"
         />
 
-        <div className="absolute inset-0 bg-foreground/45" />
+        <div className="absolute inset-0 bg-primary/20" />
 
         <div className="absolute inset-0 flex items-center px-5 lg:px-10">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
-            className="text-himalyan-2 text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Gallery
           </h1>
@@ -74,16 +74,16 @@ export default function Gallery() {
       </section>
 
       {/* FILTER BUTTONS */}
-      <section className="max-w-7xl mx-auto py-12 px-5 lg:px-0">
+      <section className="max-w-7xl mx-auto py-12 px-5 lg:px-10">
         <div className="flex flex-wrap gap-3">
           {categories.map((cat) => (
             <button
               key={cat.slug}
               onClick={() => setActiveCategory(cat.slug)}
-              className={`${inter.className} px-5 py-2 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${
+              className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${
                 activeCategory === cat.slug
-                  ? "bg-foreground text-white border-foreground"
-                  : "bg-transparent text-foreground/40 border-foreground/40 hover:border-foreground hover:text-foreground"
+                  ? "bg-primary text-accent border-primary"
+                  : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
               }`}
             >
               {cat.name}
@@ -93,12 +93,12 @@ export default function Gallery() {
       </section>
 
       {/* GALLERY GRID */}
-      <section className="max-w-7xl mx-auto px-5 lg:px-0">
+      <section className="max-w-7xl mx-auto px-5 lg:px-10 pb-16">
         <div className="relative min-h-56">
           {/* Loading Overlay */}
           {isLoading && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/70 backdrop-blur-sm">
-              <p className="text-[#857668] text-lg">Loading gallery...</p>
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-accent/70 backdrop-blur-sm">
+              <p className="text-primary text-lg">Loading gallery...</p>
             </div>
           )}
 
@@ -106,7 +106,7 @@ export default function Gallery() {
           {!isLoading && galleries.length === 0 ? (
             <div className="flex items-center justify-center min-h-72">
               <p
-                className="text-lg sm:text-xl text-[#6F6357] font-light"
+                className="text-lg sm:text-xl text-primary font-light"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 No Gallery Images Available
