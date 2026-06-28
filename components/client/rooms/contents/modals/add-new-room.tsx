@@ -48,6 +48,16 @@ interface PreviewFile {
     url: string;
 }
 
+// Keys of the fields we validate inline
+type FormErrors = {
+    roomName?: string
+    roomNumber?: string
+    roomType?: string
+    floor?: string
+    capacity?: string
+    price?: string
+}
+
 export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomModalProps) {
     const [roomName, setRoomName] = useState("")
     const [roomNumber, setRoomNumber] = useState("")
@@ -71,6 +81,9 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
     // Manage multiple other images cleanly with generated object URLs
     const [otherImages, setOtherImages] = useState<PreviewFile[]>([])
+
+    // Inline field validation errors
+    const [errors, setErrors] = useState<FormErrors>({})
 
     const imageInputRef = useRef<HTMLInputElement>(null)
     const otherImageInputRef = useRef<HTMLInputElement>(null)
@@ -174,6 +187,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
         setFloor("")
         setSelectedFacilities([])
         setSelectedMenuItems([])
+        setErrors({})
 
         // Safely revoke all multiple image URLs on clear
         otherImages.forEach(img => URL.revokeObjectURL(img.url))
@@ -184,6 +198,62 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
         if (imageInputRef.current) imageInputRef.current.value = ""
         if (otherImageInputRef.current) otherImageInputRef.current.value = ""
+    }
+
+    // Clears a single field's error as soon as the user fixes it
+    const clearError = (field: keyof FormErrors) => {
+        setErrors((prev) => {
+            if (!prev[field]) return prev
+            const next = { ...prev }
+            delete next[field]
+            return next
+        })
+    }
+
+    const handleRoomNameChange = (value: string) => {
+        setRoomName(value)
+        clearError("roomName")
+    }
+
+    const handleRoomNumberChange = (value: string) => {
+        setRoomNumber(value)
+        clearError("roomNumber")
+    }
+
+    const handleRoomTypeChange = (value: string) => {
+        setRoomType(value)
+        clearError("roomType")
+    }
+
+    const handleFloorChange = (value: string) => {
+        setFloor(value)
+        clearError("floor")
+    }
+
+    const handleCapacityChange = (value: string) => {
+        setCapacity(value)
+        clearError("capacity")
+    }
+
+    const handlePriceChange = (value: string) => {
+        setPrice(value)
+        clearError("price")
+    }
+
+    // Validates required fields and returns whether the form is valid.
+    // Also populates `errors` so each field highlights inline.
+    const validateForm = () => {
+        const nextErrors: FormErrors = {}
+
+        if (!roomName.trim()) nextErrors.roomName = "Room name is required"
+        if (!roomNumber.trim()) nextErrors.roomNumber = "Room number is required"
+        if (!roomType) nextErrors.roomType = "Room type is required"
+        if (!floor) nextErrors.floor = "Floor is required"
+        if (!capacity) nextErrors.capacity = "Max occupancy is required"
+        if (!price) nextErrors.price = "Room price is required"
+
+        setErrors(nextErrors)
+        return Object.keys(nextErrors).length === 0
     }
 
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -221,7 +291,8 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
     }
 
     const handleSubmit = async () => {
-        if (!roomName || !roomType || !floor || !price || !capacity || !roomNumber) {
+        const isValid = validateForm()
+        if (!isValid) {
             toast.error("Please fill in all required fields")
             return
         }
@@ -262,11 +333,28 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
             const data = error?.response?.data;
 
+            const roomNumberError = data?.room_number?.[0]
+            const priceError = data?.price?.[0]
+            const capacityError = data?.price?.[0]
             const message =
-                data?.room_number?.[0] ||
+                roomNumberError || priceError || capacityError ||
                 data?.non_field_errors?.[0] ||
                 data?.detail ||
                 "Failed to create room";
+
+            // Highlight the room number field if the server flagged it
+            // (e.g. duplicate room number), in addition to the toast.
+            if (roomNumberError) {
+                setErrors((prev) => ({ ...prev, roomNumber: roomNumberError }))
+            }
+
+            if (priceError) {
+                setErrors((prev) => ({ ...prev, roomNumber: priceError }))
+            }
+
+            if (capacityError) {
+                setErrors((prev) => ({ ...prev, roomNumber: capacityError }))
+            }
 
             toast.error(message);
         } finally {
@@ -295,27 +383,38 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                             <div className="space-y-1 sm:col-span-2">
                                 <label className="text-xs text-muted-foreground">Room Name</label>
                                 <Input
-                                    className="h-10 rounded-none"
+                                    className={`h-10 rounded-none ${errors.roomName ? "border-destructive focus-visible:ring-destructive" : ""}`}
                                     placeholder="Enter Room Name"
                                     value={roomName}
-                                    onChange={(e) => setRoomName(e.target.value)}
+                                    onChange={(e) => handleRoomNameChange(e.target.value)}
+                                    aria-invalid={!!errors.roomName}
                                 />
+                                {errors.roomName && (
+                                    <p className="text-xs text-destructive">{errors.roomName}</p>
+                                )}
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Number</label>
                                 <Input
-                                    className="h-10 rounded-none"
+                                    className={`h-10 rounded-none ${errors.roomNumber ? "border-destructive focus-visible:ring-destructive" : ""}`}
                                     placeholder="Enter Room Number"
                                     value={roomNumber}
-                                    onChange={(e) => setRoomNumber(e.target.value)}
+                                    onChange={(e) => handleRoomNumberChange(e.target.value)}
+                                    aria-invalid={!!errors.roomNumber}
                                 />
+                                {errors.roomNumber && (
+                                    <p className="text-xs text-destructive">{errors.roomNumber}</p>
+                                )}
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Floor</label>
-                                <Select value={floor} onValueChange={setFloor}>
-                                    <SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
+                                <Select value={floor} onValueChange={handleFloorChange}>
+                                    <SelectTrigger
+                                        className={`h-10 rounded-none border text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0 ${errors.floor ? "border-destructive" : "border-border/60"}`}
+                                        aria-invalid={!!errors.floor}
+                                    >
                                         <SelectValue placeholder="Choose floor" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -330,12 +429,18 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                         )}
                                     </SelectContent>
                                 </Select>
+                                {errors.floor && (
+                                    <p className="text-xs text-destructive">{errors.floor}</p>
+                                )}
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Type</label>
-                                <Select value={roomType} onValueChange={setRoomType}>
-                                    <SelectTrigger className="h-10 rounded-none border border-border/60 text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0">
+                                <Select value={roomType} onValueChange={handleRoomTypeChange}>
+                                    <SelectTrigger
+                                        className={`h-10 rounded-none border text-sm shadow-none outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:ring-0 ${errors.roomType ? "border-destructive" : "border-border/60"}`}
+                                        aria-invalid={!!errors.roomType}
+                                    >
                                         <SelectValue placeholder="Choose room type" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -350,6 +455,9 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                                         )}
                                     </SelectContent>
                                 </Select>
+                                {errors.roomType && (
+                                    <p className="text-xs text-destructive">{errors.roomType}</p>
+                                )}
                             </div>
 
                             {/* <div className="space-y-1">
@@ -369,23 +477,31 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Max Occupancy</label>
                                 <Input
-                                    className="h-10 rounded-none"
-                                    type="number"
+                                    className={`h-10 rounded-none ${errors.capacity ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                                    type="text"
                                     placeholder="Enter maximum occupancy"
                                     value={capacity}
-                                    onChange={(e) => setCapacity(e.target.value)}
+                                    onChange={(e) => handleCapacityChange(e.target.value)}
+                                    aria-invalid={!!errors.capacity}
                                 />
+                                {errors.capacity && (
+                                    <p className="text-xs text-destructive">{errors.capacity}</p>
+                                )}
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs text-muted-foreground">Room Price (Per Night)</label>
                                 <Input
-                                    className="h-10 rounded-none"
-                                    type="number"
+                                    className={`h-10 rounded-none ${errors.price ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                                    type="text"
                                     placeholder="Enter room price per night"
                                     value={price}
-                                    onChange={(e) => setPrice(e.target.value)}
+                                    onChange={(e) => handlePriceChange(e.target.value)}
+                                    aria-invalid={!!errors.price}
                                 />
+                                {errors.price && (
+                                    <p className="text-xs text-destructive">{errors.price}</p>
+                                )}
                             </div>
                         </div>
                     </section>
