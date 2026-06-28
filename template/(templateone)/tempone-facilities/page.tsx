@@ -5,6 +5,7 @@ import Container from "@/components/ui/container";
 import Image from "next/image";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
 import { useBanners } from "@/hooks/public/banner";
+import ContactSection from "../templateone-home/component/ContactSection";
 
 //Skeleton Loader 
 const FacilitySkeleton = () => (
@@ -53,7 +54,7 @@ const FacilitiesPage = () => {
             />
 
             {/* Facilities Section */}
-            <section className="bg-background py-16">
+            <section className="bg-foreground py-16 md:py-20">
                 <Container>
                     {isLoading ? (
                         <FacilitySkeleton />
@@ -79,14 +80,14 @@ const FacilitiesPage = () => {
                                     {/* Text */}
                                     <div className="w-full md:w-1/2 flex flex-col gap-4">
                                         <h3
-                                            className="relative text-3xl md:text-4xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary after:mt-2"
+                                            className="relative text-3xl md:text-4xl font-bold text-primary-12 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary "
                                             style={{ fontFamily: 'var(--font-cormorant)' }}
                                             dangerouslySetInnerHTML={{
                                                 __html: facility.name || "",
                                             }}>
                                             {/* {facility.name} */}
                                         </h3>
-                                        <p className="text-[16px] font-medium text-foreground/80 leading-relaxed"
+                                        <p className="text-[16px] font-medium text-prumary leading-relaxed"
                                             dangerouslySetInnerHTML={{ __html: facility.description || "" }}>
                                             {/* {facility.description} */}
                                         </p>
@@ -97,6 +98,7 @@ const FacilitiesPage = () => {
                     )}
                 </Container>
             </section>
+            <ContactSection />
         </div>
     );
 };

@@ -11,6 +11,7 @@ import { getImageUrl } from "@/utils/getImageUrl";
 import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
 import ContactSection from "../landing/component/ContactSection";
+import { RoomsSkeleton } from "@/components/(public)/loader/Room";
 
 type MappedRoom = {
     id: number;
@@ -25,13 +26,15 @@ type MappedRoom = {
     facilities: { id?: number; name: string }[];
 };
 
+
+
 function RoomCard({ room }: { room: MappedRoom }) {
     return (
-        <div className="bg-background rounded-2xl overflow-hidden flex flex-col group shadow-lg">
+        <div className="bg-background mb-10 rounded-2xl overflow-hidden flex flex-col group shadow-lg">
             {/* Image — clickable */}
             <Link
                 href={`/hotelrooms/${room.slug}`}
-                className="relative w-full aspect-4/3 overflow-hidden block "
+                className="relative w-full aspect-4/3 overflow-hidden block"
             >
                 <Image
                     src={getImageUrl(room.image)}
@@ -94,9 +97,7 @@ export default function RoomsPage() {
 
     useEffect(() => {
         const categoryQuery = searchParams.get("category");
-        if (categoryQuery) {
-            setActiveCategory(categoryQuery);
-        }
+        if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
     useEffect(() => {
@@ -113,10 +114,7 @@ export default function RoomsPage() {
     const mappedRooms: MappedRoom[] = roomList.map((room: any) => {
         const image =
             room.room_image?.[0]?.image || room.main_image || "/placeholder.jpg";
-
-        // Adjust this path to wherever facilities actually live on your API response
-        const facilities =
-            room.facilities ?? room.room_type?.facilities ?? [];
+        const facilities = room.facilities ?? room.room_type?.facilities ?? [];
 
         return {
             id: room.id,
@@ -138,18 +136,11 @@ export default function RoomsPage() {
             : mappedRooms.filter((room) => room.category === activeCategory);
 
     if (isLoading || roomTypesLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-                <p className="text-foreground/80 text-lg font-medium">
-                    Loading rooms...
-                </p>
-            </div>
-        );
+        return <RoomsSkeleton />;
     }
 
     return (
-        <main className=" bg-background">
+        <main className="bg-background">
             {/* Hero Section */}
             <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
@@ -159,9 +150,7 @@ export default function RoomsPage() {
                     priority
                     className="object-cover object-center"
                 />
-
                 <div className="absolute inset-0 bg-foreground/40 z-10" />
-
                 <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
                     <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
                         Rooms & Suites
@@ -170,7 +159,7 @@ export default function RoomsPage() {
             </section>
 
             {/* Content */}
-            <section className="bg-background mx-auto px-6 lg:px-18 ">
+            <section className="bg-background mx-auto px-6 lg:px-18">
                 <div className="max-w-7xl mx-auto py-10">
                     <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
                         {categories.map((tab) => (

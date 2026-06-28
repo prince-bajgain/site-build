@@ -52,36 +52,47 @@ export default function GuestReviewsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((t: any) => (
-            <div
-              key={t.id}
-              className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
-            >
-              <blockquote
-                className="text-accent text-[15px] leading-[1.85] font-light"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          {reviews.length > 0 ? (
+            reviews.map((t: any) => (
+              <div
+                key={t.id}
+                className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
               >
-                "{cleanQuote(t.quote)}"
-              </blockquote>
+                <p
+                  className="text-accent text-[15px] leading-[1.85] font-light"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                  dangerouslySetInnerHTML={{
+                    __html: cleanQuote(t.quote) || "",
+                  }}
+                >
+                  {/* {cleanQuote(t.quote)} */}
+                </p>
 
-              <div className="flex items-center gap-3">
-                <div className="relative w-14 h-14 shrink-0 overflow-hidden">
-                  <Image
-                    src={getImageUrl(t.avatar)}
-                    alt={t.name}
-                    fill
-                    className="object-cover object-center"
-                    sizes="40px"
-                  />
+                <div className="flex items-center gap-3">
+                  <div className="relative w-14 h-14 shrink-0 overflow-hidden">
+                    <Image
+                      src={getImageUrl(t.avatar)}
+                      alt={t.name}
+                      fill
+                      className="object-cover object-center"
+                      sizes="40px"
+                    />
+                  </div>
+                  <span className="text-accent text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
+                    __html: t.name || "",
+                  }}>
+                    {/* {t.name} */}
+                  </span>
                 </div>
-                <span className="text-accent text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
-                  __html: t.name || "",
-                }}>
-                  {/* {t.name} */}
-                </span>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full">
+              <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                No Guest Reviews Available
               </div>
             </div>
-          ))}
+          )}
         </div>
 
       </div>

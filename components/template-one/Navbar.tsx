@@ -57,8 +57,8 @@ const Navbar = () => {
               <Image
                 src={getImageUrl(header_and_hero.logo)}
                 alt={header_and_hero.title ?? "Hotel Logo"}
-                width={120}
-                height={80}
+                width={110}
+                height={60}
                 unoptimized
                 className="w-24 max-w-30 object-contain"
                 priority
@@ -81,7 +81,7 @@ const Navbar = () => {
           </div>
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-secondary text-background uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
+              <button className="bg-secondary text-accent uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
                 Book Now
               </button>
             </Link>
