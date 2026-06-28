@@ -54,7 +54,7 @@ const Footer = () => {
                 width={100}
                 height={100}
                 unoptimized
-                className="w-24 max-w-30 object-contain cursor-pointer"
+                className="w-24 max-w-30 h-13 object-contain cursor-pointer"
                 priority
               />
             </Link>

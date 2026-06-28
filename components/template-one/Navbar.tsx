@@ -51,16 +51,16 @@ const Navbar = () => {
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
         ${scrolled ? "bg-primary/95 backdrop-blur-md shadow-md" : "bg-primary"}`}
       >
-        <div className="container flex items-center justify-between h-18">
+        <div className="container flex items-center justify-between h-20">
           <Link href="/" className="flex items-center">
             {header_and_hero?.logo && (
               <Image
                 src={getImageUrl(header_and_hero.logo)}
                 alt={header_and_hero.title ?? "Hotel Logo"}
-                width={110}
-                height={60}
+                width={50}
+                height={30}
                 unoptimized
-                className="w-24 max-w-30 object-contain"
+                className="w-24 max-w-30 h-16 object-contain"
                 priority
               />
             )}
