@@ -98,8 +98,10 @@ const MenuPage = () => {
                                                             </div>
                                                         ))
                                                     ) : (
-                                                        <div className="py-3 text-center text-sm text-foreground/20">
-                                                            No menu items available
+                                                        <div className="col-span-full">
+                                                            <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                                                No Menu Items Available
+                                                            </div>
                                                         </div>
                                                     )}
                                                 </div>

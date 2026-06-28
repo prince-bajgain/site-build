@@ -60,7 +60,14 @@ const FacilitiesPage = () => {
                         <FacilitySkeleton />
                     ) : (
                         <div className="flex flex-col gap-12">
-                            {data?.map((facility: any, index: any) => (
+                            {data?.length === 0 ? (
+                                <div className="col-span-full">
+                                    <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                        No Facilities Available
+                                    </div>
+                                </div>
+                            ) : (
+                            data?.map((facility: any, index: any) => (
                                 <div
                                     key={index}
                                     className={`flex flex-col md:flex-row justify-between gap-8 ${index % 2 !== 0 ? "md:flex-row-reverse" : ""
@@ -93,7 +100,7 @@ const FacilitiesPage = () => {
                                         </p>
                                     </div>
                                 </div>
-                            ))}
+                            )))}
                         </div>
                     )}
                 </Container>
