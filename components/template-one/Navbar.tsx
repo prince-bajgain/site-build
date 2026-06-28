@@ -65,19 +65,30 @@ const Navbar = () => {
               />
             )}
           </Link>
-          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-light">
-            {links.map((link) => (
-              <Link
-                key={link.name}
-                href={link.path}
-                className={`transition-colors uppercase text-base ${pathname === link.path
-                  ? "text-secondary"
-                  : "text-accent hover:text-secondary"
-                  }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <div className="hidden md:flex items-center gap-4 lg:gap-8 text-sm">
+            {links.map((link) => {
+              const isActive = pathname === link.path;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.path}
+                  className={`relative uppercase text-base transition-colors duration-300
+          ${isActive
+                      ? "text-secondary"
+                      : "text-accent hover:text-secondary"
+                    }`}
+                >
+                  {link.name}
+
+                  <span
+                    className={`absolute left-0 -bottom-1 h-0.5 bg-secondary transition-all duration-300
+            ${isActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                  />
+                </Link>
+              );
+            })}
           </div>
           <div className="hidden md:block">
             <Link href="/booking">
@@ -90,7 +101,7 @@ const Navbar = () => {
             onClick={() => setMenuOpen(true)}
             className="md:hidden text-3xl text-accent"
           >
-            <Menu className="w-7 h-7"/>
+            <Menu className="w-7 h-7" />
           </button>
         </div>
       </nav>
@@ -112,7 +123,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center p-4 border-b border-primary/50">
           <h2 className="text-lg font-semibold text-background">Menu</h2>
           <button onClick={() => setMenuOpen(false)} className="text-2xl text-background">
-            <X className="w-7 h-7"/>
+            <X className="w-7 h-7" />
           </button>
         </div>
 
