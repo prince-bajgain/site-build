@@ -48,6 +48,7 @@ export default function AwardAddModal({
 	const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
+
 	useEffect(() => {
 		let objectUrl: string | null = null
 
@@ -85,13 +86,11 @@ export default function AwardAddModal({
         setImageFile(null);
         setImagePreviewUrl(null);
     }
-}, [open, mode, award, imageFile]);
+}, [open, mode, award]);
 
 	const handleSubmit = async () => {
 		const nextTitle = title.trim()
 		const nextDescription = description.trim()
-
-		console.log("Submitted Image File:", imagePreviewUrl)
 
 		if (!nextTitle || !nextDescription) {
 			return
@@ -123,11 +122,6 @@ export default function AwardAddModal({
 			fileInputRef.current.value = ""
 		}
 	}
-
-	useEffect(() => {
-		console.log("Image File:", imageFile)
-		console.log("Image Preview Url:", imagePreviewUrl)
-	}, [imageFile, imagePreviewUrl])
 
 
 	const isReadOnly = mode === "view"
