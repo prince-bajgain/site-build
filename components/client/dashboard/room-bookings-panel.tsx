@@ -56,7 +56,7 @@ export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterCha
             {
               id: room.id,
               roomNo: room.room_number,
-              roomType: room.room_type,
+              roomType: room.room_type || "no room",
             },
           ])
         ).values(),

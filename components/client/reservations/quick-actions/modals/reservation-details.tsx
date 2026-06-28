@@ -33,11 +33,11 @@ function getReservationDetails(reservation: Reservation | null) {
     },
     {
       label: "Room Number",
-      value: reservation.room.room_number,
+      value: reservation.room?.room_number || "not found",
     },
     {
       label: "Room Name",
-      value: reservation.room.name,
+      value: reservation.room?.name || "not found",
     },
     {
       label: "Check In",
@@ -140,36 +140,38 @@ export function ReservationDetailsModal({
                     {reservation.guests}
                   </dd>
                 </div>
+                {reservation.room && (<>
+                  <div className="space-y-1">
+                    <dt className="text-xs uppercase tracking-wide text-neutral-7">
+                      Floor
+                    </dt>
 
-                <div className="space-y-1">
-                  <dt className="text-xs uppercase tracking-wide text-neutral-7">
-                    Floor
-                  </dt>
+                    <dd className="text-sm font-medium text-foreground">
+                      {reservation.room.floor}
+                    </dd>
+                  </div>
 
-                  <dd className="text-sm font-medium text-foreground">
-                    {reservation.room.floor}
-                  </dd>
-                </div>
+                  <div className="space-y-1">
+                    <dt className="text-xs uppercase tracking-wide text-neutral-7">
+                      Room Capacity
+                    </dt>
 
-                <div className="space-y-1">
-                  <dt className="text-xs uppercase tracking-wide text-neutral-7">
-                    Room Capacity
-                  </dt>
+                    <dd className="text-sm font-medium text-foreground">
+                      {reservation.room.capacity}
+                    </dd>
+                  </div>
 
-                  <dd className="text-sm font-medium text-foreground">
-                    {reservation.room.capacity}
-                  </dd>
-                </div>
+                  <div className="space-y-1">
+                    <dt className="text-xs uppercase tracking-wide text-neutral-7">
+                      Room Price
+                    </dt>
 
-                <div className="space-y-1">
-                  <dt className="text-xs uppercase tracking-wide text-neutral-7">
-                    Room Price
-                  </dt>
+                    <dd className="text-sm font-medium text-foreground">
+                      {formatAmount(reservation.room.price)}
+                    </dd>
+                  </div>
+                </>)}
 
-                  <dd className="text-sm font-medium text-foreground">
-                    {formatAmount(reservation.room.price)}
-                  </dd>
-                </div>
 
                 <div className="space-y-1">
                   <dt className="text-xs uppercase tracking-wide text-neutral-7">

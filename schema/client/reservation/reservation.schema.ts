@@ -60,7 +60,7 @@ export const ReservationSchema = z.object({
   extended_date: z.string().nullable(),
   guests: z.number().nullable(),
   booking: BookingSchema.nullable(),
-  room: RoomSchema,
+  room: RoomSchema.nullable(),
 });
 
 export const ReservationDashboardSchema = z.object({

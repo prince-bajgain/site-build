@@ -125,7 +125,7 @@ export function CancelReservationModal({
                     value={reservation.id.toString()}
                   >
                     #{reservation.id} - {reservation.full_name} - Room{" "}
-                    {reservation.room.room_number}
+                    {reservation.room?.room_number || "not found"}
                   </SelectItem>
                 ))}
             </SelectContent>

@@ -175,7 +175,7 @@ export function CheckOutModal({
 
 											<span className="text-xs text-muted-foreground">
 												Room{" "}
-												{reservation.room.room_number}
+												{reservation.room?.room_number || ": Not found"}
 											</span>
 										</div>
 									</SelectItem>
@@ -202,8 +202,7 @@ export function CheckOutModal({
 							<div className="text-sm text-muted-foreground">
 								Room{" "}
 								{
-									selectedReservation.room
-										.room_number
+									selectedReservation.room?.room_number || ": Not found"
 								}
 							</div>
 

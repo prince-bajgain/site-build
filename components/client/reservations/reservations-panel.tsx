@@ -274,7 +274,7 @@ export function ReservationsPanel({ rooms, rows, allRows, isLoading, onFilterCha
                 >
                   <TableCell>{row.id}</TableCell>
                   <TableCell>{row.full_name}</TableCell>
-                  <TableCell>{row.room.room_number}</TableCell>
+                  <TableCell>{row.room?.room_number || "No room"}</TableCell>
                   <TableCell>{row.check_in}</TableCell>
                   <TableCell>{row.check_out}</TableCell>
                   <TableCell>{row.total_amount}</TableCell>
