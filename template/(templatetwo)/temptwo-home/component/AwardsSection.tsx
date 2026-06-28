@@ -42,7 +42,7 @@ export default function AwardsSection() {
                                         alt={award.title}
                                         width={60}
                                         height={60}
-                                        className="mb-4 object-contain transition-transform duration-300"
+                                        className="mb-4 object-contain transition-transform duration-300 brightness-0 invert"
                                     />
 
                                     <h3 className="text-md md:text-lg font-bold text-accent mb-0" style={{ fontFamily: 'var(--font-cormorant)' }}

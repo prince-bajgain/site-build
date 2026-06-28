@@ -27,16 +27,15 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-background/80 mt-0.5 shrink-0" />,
-      text:
-        contact_info?.address1,
+      icon: <MapPin size={16} className="text-accent/80 mt-0.5 shrink-0" />,
+      text: contact_info?.address1,
     },
     {
-      icon: <Phone size={16} className="text-himalyan-4 shrink-0" />,
+      icon: <Phone size={16} className="text-accent/80 shrink-0" />,
       text: contact_info?.phone_number1,
     },
     {
-      icon: <Mail size={16} className="text-himalyan-4 shrink-0" />,
+      icon: <Mail size={16} className="text-accent/80 shrink-0" />,
       text: contact_info?.email1,
     },
   ];
@@ -49,8 +48,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-foreground">
-      <div className="border-t border-white">
+    <footer className="bg-background">
+      <div className="border-t border-accent/20">
 
         {/* MAIN FOOTER */}
         <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -64,12 +63,12 @@ const Footer = () => {
                 alt="Hotel Logo"
                 width={100}
                 height={100}
-                className="w-24 max-w-30 object-contain"
+                className="w-24 max-w-30 object-contain brightness-0 invert"
                 priority
               />
             </Link>
 
-            <p className={`${inter.className} text-background/50 text-sm leading-relaxed`}>
+            <p className={`${inter.className} text-accent/60 text-sm leading-relaxed`}>
               {contact_info?.short_info || ""}
             </p>
 
@@ -81,20 +80,20 @@ const Footer = () => {
                     key={index}
                     href={social.href}
                     target="_blank"
-                    className="text-himalyan-4 hover:text-himalyan-3 transition-colors duration-200 border border-foreground/10 hover:border-himalyan-4 p-2"
+                    className="text-accent/80 hover:text-accent transition-colors duration-200 border border-accent/20 hover:border-accent p-2"
                   >
                     {social.icon}
                   </Link>
                 ))
               ) : (
-                <span className="text-xs text-background">No social links</span>
+                <span className="text-xs text-accent">No social links</span>
               )}
             </div>
           </div>
 
           {/* EXPLORE */}
           <div className="flex flex-col gap-5">
-            <h5 className={` ${inter.className} text-background/80 text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={` ${inter.className} text-accent text-xs font-semibold tracking-widest uppercase`}>
               Explore
             </h5>
 
@@ -103,7 +102,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className={`${inter.className} text-background/80 text-[14px] hover:text-background transition-colors duration-200`}
+                    className={`${inter.className} text-accent/80 text-[14px] hover:text-accent transition-colors duration-200`}
                   >
                     {link.label}
                   </Link>
@@ -114,22 +113,22 @@ const Footer = () => {
 
           {/* CONTACT */}
           <div className="flex flex-col gap-5">
-            <h5 className={`${inter.className} text-background/80 text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={`${inter.className} text-accent text-xs font-semibold tracking-widest uppercase`}>
               Contact
             </h5>
 
             <ul className="flex flex-col gap-4">
               {contactDetails.length > 0 ? (
                 contactDetails.map((item: any, index) => (
-                  <li key={index} className="flex text-background items-start gap-3">
+                  <li key={index} className="flex text-accent items-start gap-3">
                     {item.icon}
-                    <span className={` ${inter.className} text-background/80 text-[14px] leading-relaxed`}>
+                    <span className={` ${inter.className} text-accent/80 text-[14px] leading-relaxed`}>
                       {item.text}
                     </span>
                   </li>
                 ))
               ) : (
-                <span className="text-xs text-background">No contact info</span>
+                <span className="text-xs text-accent">No contact info</span>
               )}
             </ul>
           </div>
@@ -137,24 +136,24 @@ const Footer = () => {
         </Container>
       </div>
       {/* BOTTOM BAR */}
-      <div className="border-t border-foreground/20 ">
+      <div className="border-t border-accent/20">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className={`${inter.className} text-background/80 text-xs tracking-wide`}>
+          <p className={`${inter.className} text-accent/60 text-xs tracking-wide`}>
             © {new Date().getFullYear()} {header_and_hero?.title}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="privacy-policy"
-              className={` ${inter.className} text-background/80 text-xs hover:text-himalyan-3 transition-colors duration-200`}
+              className={` ${inter.className} text-accent/80 text-xs hover:text-accent transition-colors duration-200`}
             >
               PRIVACY POLICY
             </Link>
 
             <Link
               href="terms-conditions"
-              className={` ${inter.className} text-background/80 text-xs hover:text-himalyan-3 transition-colors duration-200`}
+              className={` ${inter.className} text-accent/80 text-xs hover:text-accent transition-colors duration-200`}
             >
               TERMS & CONDITIONS
             </Link>

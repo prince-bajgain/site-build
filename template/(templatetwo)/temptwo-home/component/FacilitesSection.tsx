@@ -40,7 +40,7 @@ export default function FacilitiesSection() {
                                     alt={faclities.name}
                                     width={60}
                                     height={60}
-                                    className="text-accent mb-2"
+                                    className="text-accent mb-2 brightness-0 invert"
                                 />
 
                                 <span className="text-[14px] text-accent"
