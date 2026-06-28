@@ -66,7 +66,6 @@ export function CheckInModal({
       map.set(item.id, item.name);
       map.set(String(item.id), item.name);
     });
-
     return map;
   }, [facilityItems]);
 

@@ -20,6 +20,7 @@ import {
   Wrench,
   Settings2,
   Book,
+  MessagesSquareIcon,
 } from "lucide-react"
 
 import {
@@ -60,6 +61,7 @@ const topNavigation = [
   },
   { title: "Restaurant & Menu", href: "/restaurant-menu", icon: HandPlatter },
   { title: "Hotel Staff", href: "/hotel-staff", icon: Users },
+  { title: "Contact Messages", href: "/contact-messages", icon: MessagesSquareIcon },
   {
     title: "Website Builder",
     icon: Wrench,
