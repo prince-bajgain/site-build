@@ -6,6 +6,23 @@ import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/pa
 import TempEightFacilitiesPage from "@/template/(templateeight)/facilities/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteFacilitiesDataLoader from "@/components/common/public/PublicWebsiteFacilitiesDataLoader";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Facilities | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Facilities" };
+  }
+}
 
 export default async function FacilitiesRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

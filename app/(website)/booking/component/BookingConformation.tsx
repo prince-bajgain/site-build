@@ -7,7 +7,23 @@ import TempEightBookingConfirmedPage from "@/template/(templateeight)/booking/co
 import { Suspense } from "react";
 import TempTwoBookingConfirmedPage from "@/template/(templatetwo)/temptwo-booking/component/BookingConformation";
 import TempFiveBookingConfirmedPage from "@/template/(templatefive)/booking/component/BookingConformation";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Booking Confirmation | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Booking Confirmation" };
+  }
+}
 export default async function BookingConfirmedRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
 
