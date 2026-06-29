@@ -45,8 +45,6 @@ export const getReservations = async (
     const result = ReservationListSchema.safeParse(response.data.data.data);
 
     if (!result.success) {
-        console.log(result.error.format());
-        console.log(result.error.issues);
         throw result.error;
     }
 

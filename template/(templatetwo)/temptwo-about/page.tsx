@@ -38,12 +38,6 @@ export default function AboutUsPage() {
     ]
     : [];
 
-  useEffect(() => {
-    if (safeAbout) {
-      console.log("About Content:", safeAbout);
-    }
-  }, [safeAbout])
-
   return (
     <main className="bg-background">
 

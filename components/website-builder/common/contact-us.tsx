@@ -125,7 +125,6 @@ export default function ContactSection({
         whatsapp_link: form.whatsapp_link || null,
         imap: form.imap || null,
       };
-      console.log('Saving contact info payload:', payload);
       await apiClient.patch('/api/v1/contact/contact-info/update/', payload);
       toast.success('Contact details updated successfully');
       cachedContactForm = null;

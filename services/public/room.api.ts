@@ -9,7 +9,6 @@ export const getRooms = async (roomTypeId?: number, page: number = 1) => {
     url += `&room_type=${roomTypeId}`;
   }
   const res = await apiClient.get(url);
-  console.log("roomget->", res.data);
   
   // Return the full data object with pagination info
   return res.data.data.results;
@@ -37,7 +36,6 @@ export const getRoomFacilityCategories = async () => {
 //Get All Room Types
 export const getRoomTypes = async () => {
   const res = await apiClient.get(API_ENDPOINTS.ROOM.GET_ROOM_TYPES);
-  console.log("roomtypeget->", res.data);
 
   // Handle both array and wrapped response formats
   if (Array.isArray(res.data)) {

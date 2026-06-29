@@ -97,10 +97,8 @@ export const updateTemplate = async (
 
 //Delete Template
 export const deleteTemplate = async (slug: string) => {
-  console.log("Attempting to delete template with slug:", slug)
   try {
     const res = await apiClient.delete(`/api/v1/template/templates/${slug}/`);
-    console.log("Delete response:", res.data)
     return res.data;
   } catch (error) {
     console.error("Delete API error:", error)

@@ -49,7 +49,6 @@ export const fetchRestaurantMenu = createAsyncThunk(
   "restaurantMenu/fetchRestaurantMenu",
   async () => {
     const response = await getMenuItems();
-    // console.log("API Response:", response.results);
     return response.results;
   }
 );

@@ -10,13 +10,6 @@ import { getImageUrl } from "@/utils/getImageUrl";
 const Heritage = () => {
   const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
-  
-  console.log("Image from backend:",banner?.our_story_page);
-  console.log("Image about us data",aboutData)
-  
-  console.log(getImageUrl(banner?.our_story_page));
-  console.log("About us image Url",getImageUrl(aboutData?.section_img));
-  
 
   const aboutStats = [
     {

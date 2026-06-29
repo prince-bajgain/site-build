@@ -38,12 +38,6 @@ export default function AboutContent() {
     ]
     : [];
 
-  useEffect(() => {
-    if (safeAbout) {
-      console.log("About Content:", safeAbout);
-    }
-  }, [safeAbout])
-
   return (
     <div>
       {/* Hero Banner */}

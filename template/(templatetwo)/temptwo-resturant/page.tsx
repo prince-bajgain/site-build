@@ -72,13 +72,6 @@ export default function Restaurant() {
           
       );
 
-    useEffect(() => {
-    console.log("Menu Items:", menuItems);
-    console.log("Categories:", categoryList);
-    console.log("Active Category:", active);
-    console.log("Filtered Items:", filtered);
-  },[menuItems, categoryList,active,filtered]);
-
   const half = Math.ceil(filtered.length / 2);
   const leftCol = filtered.slice(0, half);
   const rightCol = filtered.slice(half);

@@ -33,7 +33,6 @@ export const fetchGalleries = createAsyncThunk(
   "gallery/fetchGalleries",
   async () => {
     const res = await getGalleries();
-    console.log("galleries from thunk:", res);
     return res ?? [];
   }
 );
