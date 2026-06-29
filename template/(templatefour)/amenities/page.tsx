@@ -101,7 +101,7 @@ export default function FacilitiesPage() {
   return (
     <div className="bg-background">
 
-      <section className="relative h-[360px] md:h-[420px] lg:h-[490px] overflow-hidden">
+      <section className="relative h-90 md:h-105 lg:h-122.5 overflow-hidden">
         <Image
           src={getImageUrl(banner?.facilities_page) || "/goa_baech.jpg"}
           alt="Facilities — Easy Stay Hotel"
@@ -122,7 +122,7 @@ export default function FacilitiesPage() {
 
       {/* ─── Facilities Grid ─── */}
       <section className="px-6 lg:px-16 py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto">
+        <div className="max-w-300 mx-auto">
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             style={{ gridAutoRows: "320px" }}
