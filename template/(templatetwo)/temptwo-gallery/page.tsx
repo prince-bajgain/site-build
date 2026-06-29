@@ -11,6 +11,8 @@ import {
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../temptwo-home/component/ContactSection";
+import Pagination from "@/components/common/pagination";
+
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,18 +20,19 @@ export default function Gallery() {
   const { data: banner } = useBanners();
 
   const [activeCategory, setActiveCategory] = useState("ALL");
+  const [page, setPage] = useState(1);
 
   const isAll = activeCategory === "ALL";
 
   // Gallery data
-  const { data: allData, isLoading: isLoadingAll } = useGalleries();
+  const { data: allData, isLoading: isLoadingAll } = useGalleries(page);
 
   const { data: categoryData, isLoading: isLoadingCategory } =
-    useGalleriesByCategory(activeCategory);
+    useGalleriesByCategory(activeCategory, page);
 
   const galleries = isAll
-    ? allData ?? []
-    : categoryData?.data?.data ?? [];
+    ? (allData?.results ?? allData?.data?.results ?? [])
+    : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
@@ -46,6 +49,18 @@ export default function Gallery() {
     ],
     [galleryCategories]
   );
+
+  const currentPage = isAll
+    ? (allData?.current_page ??
+      allData?.data?.current_page ??
+      1)
+    : (categoryData?.data?.current_page ?? 1);
+
+  const totalPages = isAll
+    ? (allData?.total_pages ??
+      allData?.data?.total_pages ??
+      1)
+    : (categoryData?.data?.total_pages ?? 1);
 
   return (
     <div className="bg-accent mb-20">
@@ -79,12 +94,14 @@ export default function Gallery() {
           {categories.map((cat) => (
             <button
               key={cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
-              className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${
-                activeCategory === cat.slug
+              onClick={() => {
+                setActiveCategory(cat.slug);
+                setPage(1);  // Reset to page 1 on category change
+              }}
+              className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${activeCategory === cat.slug
                   ? "bg-primary text-accent border-primary"
                   : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
-              }`}
+                }`}
             >
               {cat.name}
             </button>
@@ -133,7 +150,13 @@ export default function Gallery() {
           )}
         </div>
       </section>
-
+      {totalPages > 9 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={(val) => setPage(val)}
+        />
+      )}
       {/* <ContactSection /> */}
     </div>
   );
