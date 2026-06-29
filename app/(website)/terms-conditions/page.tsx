@@ -6,6 +6,23 @@ import TemplateOneTermsPage from "@/template/(templateone)/tempone-terms&conditi
 import TemplateEightTermsPage from "@/template/(templateeight)/terms-conditions/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsiteTermsConditionsDataLoader } from "@/components/common/public/PublicWebsiteTermsConditionsLoader";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Terms & Conditions | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Terms & Conditions" };
+  }
+}
 
 export default async function TermsRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

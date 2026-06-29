@@ -6,23 +6,38 @@ import TemplateTwoAboutPage from "../../../template/(templatetwo)/temptwo-about/
 import TemplateNineAboutPage from "../../../template/(templateNine)/heritage/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteAboutDataLoader from "@/components/common/public/PublicWebsiteAboutDataLoader";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+  
+    return {
+      title: `About Us | ${hotelName}`,
+      description,
+    };
+  } catch(err:any) {
+    return { title: "About Us" };
+  }
+}
 
 export default async function AboutUsPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
-  if (
-    currentOrganization.uniqueIdentifier === "template-5"
-  ) {
+
+  if (currentOrganization.uniqueIdentifier === "template-5") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
-        <AboutUsPage  />
+        <AboutUsPage />
       </>
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-8"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-8") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
@@ -31,9 +46,7 @@ export default async function AboutUsPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-9"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-9") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
@@ -42,9 +55,7 @@ export default async function AboutUsPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-4"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-4") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
@@ -53,9 +64,7 @@ export default async function AboutUsPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-2"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-2") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
@@ -64,13 +73,11 @@ export default async function AboutUsPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-1"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-1") {
     return (
       <>
         <PublicWebsiteAboutDataLoader />
-        <TemplateOneAboutPage  />
+        <TemplateOneAboutPage />
       </>
     );
   }

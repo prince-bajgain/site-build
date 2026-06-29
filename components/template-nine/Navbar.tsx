@@ -45,8 +45,8 @@ export default function Navbar({ }: NavbarProps) {
               src={getImageUrl(header_and_hero.logo)}
               alt={header_and_hero.title ?? "Hotel Logo"}
               width={90}
-              height={50}
-              className="h-14 w-auto object-contain"
+              height={40}
+              className="h-12 w-auto object-contain"
               unoptimized
               priority
             />

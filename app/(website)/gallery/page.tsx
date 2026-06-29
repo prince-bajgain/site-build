@@ -6,6 +6,23 @@ import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/pag
 import TempEightGalleryPage from "@/template/(templateeight)/gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Gallery | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Gallery" };
+  }
+}
 
 export default async function GalleryRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

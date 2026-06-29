@@ -5,7 +5,23 @@ import TemplateFourBookingPage from "@/template/(templatefour)/reservations/page
 import TemplateFiveBookingPage from "@/template/(templatefive)/booking/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TemplateEightBookingPage from "@/template/(templateeight)/booking/page";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Bookings | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Bookings" };
+  }
+}
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
 
