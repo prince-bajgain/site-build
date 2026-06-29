@@ -11,7 +11,7 @@ export default function AwardsSection() {
 
   return (
     <section className="w-full bg-foreground/5 py-20 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
           <p className="text-sm font-bold tracking-[0.22em] uppercase text-primary mb-4">
@@ -25,7 +25,7 @@ export default function AwardsSection() {
             Awards & Recognition
           </h2>
 
-          <span className="w-16 h-[2px] bg-primary" />
+          <span className="w-16 h-0.5 bg-primary" />
         </div>
 
         {/* Cards */}
@@ -37,7 +37,7 @@ export default function AwardsSection() {
                 className="bg-white rounded-md shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 {/* Image */}
-                <div className="relative w-full h-50 overflow-hidden">
+                <div className="relative flex items-center mt-6 justify-center w-full h-50 overflow-hidden">
                   <Image src={getImageUrl(award.image)} alt={award.title} width={308} height={28} className="object-contain p-4" unoptimized
                   />
                 </div>
