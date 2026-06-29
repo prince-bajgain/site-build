@@ -2,10 +2,8 @@
 
 import { useBanners } from "@/hooks/public/banner";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
-import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
-import { useEffect } from "react";
 import ContactSection from "../landing/component/ContactSection";
 
 const facilities = [
