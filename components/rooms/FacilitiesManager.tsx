@@ -463,9 +463,9 @@ export default function FacilitiesManager() {
       queryClient.invalidateQueries({ queryKey: facilitiesKeys.floors });
       setFloorDialogOpen(false);
     },
-    onError: (error) => {
+    onError: (error: any) => {
       console.error("Failed to save floor:", error);
-      toast.error("Failed to save floor");
+      toast.error(error.response.data.name[0] || "Failed to save floor");
     },
   });
 

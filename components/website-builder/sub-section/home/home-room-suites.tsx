@@ -160,7 +160,6 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
         // }
 
         setIsSaving(true)
-
         try {
             const createdRoomType = await createRoomType({
                 name: values.roomName,
@@ -179,9 +178,8 @@ export default function RoomSuitesSection({ openAddModalSignal }: RoomSuitesSect
 
             await loadRoomData()
             toast.success("Room type created successfully")
-        } catch (error) {
-            console.error("Failed to create room type:", error)
-            toast.error("Failed to create room type")
+        } catch (error: any) {
+            toast.error(error.response?.data.name[0] || "Failed to create room type")
             throw error
         } finally {
             setIsSaving(false)
