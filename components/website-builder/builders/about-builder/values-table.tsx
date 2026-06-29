@@ -54,8 +54,7 @@ export default function ValuesTable({
             <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
               {value.title}
             </TableCell>
-            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
-              {value.description}
+            <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground" dangerouslySetInnerHTML={{__html: value.description}}>
             </TableCell>
             <TableCell className="px-2 py-4 text-center">
               <div className="flex justify-center">

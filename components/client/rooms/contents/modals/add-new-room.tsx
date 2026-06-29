@@ -335,12 +335,16 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
 
             const roomNumberError = data?.room_number?.[0]
             const priceError = data?.price?.[0]
-            const capacityError = data?.price?.[0]
+            const capacityError = data?.capacity?.[0]
             const message =
                 roomNumberError || priceError || capacityError ||
                 data?.non_field_errors?.[0] ||
                 data?.detail ||
                 "Failed to create room";
+
+
+            console.log("Room Number:",roomNumberError)
+            console.log("capacity:",capacityError)
 
             // Highlight the room number field if the server flagged it
             // (e.g. duplicate room number), in addition to the toast.
@@ -349,11 +353,11 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             }
 
             if (priceError) {
-                setErrors((prev) => ({ ...prev, roomNumber: priceError }))
+                setErrors((prev) => ({ ...prev, price: priceError }))
             }
 
             if (capacityError) {
-                setErrors((prev) => ({ ...prev, roomNumber: capacityError }))
+                setErrors((prev) => ({ ...prev, capacity: capacityError }))
             }
 
             toast.error(message);

@@ -188,7 +188,7 @@ export default function PropertiesPanel({
         {isRoomsSection ? (
           <button className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
             onClick={() => setOpenRoomTypeSignal((prev) => prev + 1)}
-            >
+          >
             <Plus className="h-4 w-4" />
             Add New Room Type
           </button>
@@ -225,30 +225,30 @@ export default function PropertiesPanel({
             Add New Value
           </button>
         ) : isHomeFacilitiesSection ? (
-            <button
-              onClick={() => setOpenFacilityItemSignal((prev) => prev + 1)}
-              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-            >
-              <Plus className="h-4 w-4" />
-              Add Facility Item
-            </button>
+          <button
+            onClick={() => setOpenFacilityItemSignal((prev) => prev + 1)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add Facility Item
+          </button>
         ) : isFacilityCategoriesSection ? (
-            <button
-              onClick={() => setOpenFacilityCategorySignal((prev) => prev + 1)}
-              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-            >
-              <Plus className="h-4 w-4" />
-              Add Facility Category
-            </button>
-        ) :  isRooomFloorsSection ? (
-            <button
-              onClick={() => setOpenRoomFloorSignal((prev) => prev + 1)}
-              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
-            >
-              <Plus className="h-4 w-4" />
-              Add Room Floor
-            </button>
-        ) :  isFacilitiesSection ? (
+          <button
+            onClick={() => setOpenFacilityCategorySignal((prev) => prev + 1)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add Facility Category
+          </button>
+        ) : isRooomFloorsSection ? (
+          <button
+            onClick={() => setOpenRoomFloorSignal((prev) => prev + 1)}
+            className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
+          >
+            <Plus className="h-4 w-4" />
+            Add Room Floor
+          </button>
+        ) : isFacilitiesSection ? (
           <button
             onClick={() => setOpenFacilitiesSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
@@ -256,7 +256,7 @@ export default function PropertiesPanel({
             <Plus className="h-4 w-4" />
             Add New Facility
           </button>
-        ): isLeadershipSection ? (
+        ) : isLeadershipSection ? (
           <button
             onClick={() => setOpenLeadershipSignal((prev) => prev + 1)}
             className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary-5"
@@ -347,40 +347,40 @@ export default function PropertiesPanel({
               )}
             </button>
           ) : null
-          ) : selectedSection.type === 'contact' ? (
-            isContactDirty ? (
-              <button
-                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-                disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
-                onClick={() => void contactSaveHandlerRef.current?.()}
-              >
-                {isContactSaving ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  'Save Changes'
-                )}
-              </button>
-            ) : null
-          ) : isPolicySection ? (
-            isPolicyDirty ? (
-              <button
-                className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
-                disabled={isPolicySaving || isPolicyLoading}
-                onClick={() => void savePolicyContent()}
-              >
-                {isPolicySaving ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  'Save Changes'
-                )}
-              </button>
-            ) : null
+        ) : selectedSection.type === 'contact' ? (
+          isContactDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isContactSaving || isContactLoading || !isContactSaveHandlerReady}
+              onClick={() => void contactSaveHandlerRef.current?.()}
+            >
+              {isContactSaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
+        ) : isPolicySection ? (
+          isPolicyDirty ? (
+            <button
+              className="inline-flex items-center gap-2 bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isPolicySaving || isPolicyLoading}
+              onClick={() => void savePolicyContent()}
+            >
+              {isPolicySaving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          ) : null
         ) : (
           <button className="bg-primary-6 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-2">
             Save Changes
@@ -519,7 +519,7 @@ export default function PropertiesPanel({
       )}
 
       {selectedSection.type === 'values' && pageType === PAGE_TYPES.about && (
-        <AboutValuesSection 
+        <AboutValuesSection
           values={aboutValues}
           openAddModalSignal={openValuesSignal}
           onAddValue={addValue}
@@ -569,19 +569,14 @@ export default function PropertiesPanel({
         open={isGalleryModalOpen}
         onOpenChange={setIsGalleryModalOpen}
         categories={galleryCategories}
-        onAdd={async (file, categoryId) => {
-          try {
-            await addImageFromPanel(file, categoryId);
-            setIsGalleryModalOpen(false);
-          } catch (e) {
-            console.error(e);
-          }
-        }}
-        />
+        onAdd={(files, categoryId) =>
+          Promise.all(files.map((file) => addImageFromPanel(file, categoryId)))
+        }
+      />
       <GalleryCategoryModal
         open={isGalleryCategoryModalOpen}
         onOpenChange={setIsGalleryCategoryModalOpen}
-      />      
+      />
     </div>
   );
 }

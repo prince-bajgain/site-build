@@ -9,8 +9,6 @@ export const useCreateBooking = () => {
     mutationFn: createBooking,
 
     onSuccess: () => {
-      console.log("Booking created successfully");
-
       queryClient.invalidateQueries({
         queryKey: ["bookings"],
       });
