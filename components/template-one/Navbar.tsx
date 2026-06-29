@@ -65,7 +65,7 @@ const Navbar = () => {
               />
             )}
           </Link>
-          <div className="hidden md:flex items-center gap-4 lg:gap-8">
+          <div className="hidden md:flex items-center gap-4 lg:gap-8 text-sm">
             {links.map((link) => {
               const isActive = pathname === link.path;
 
@@ -73,7 +73,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.path}
-                  className={`relative text-base transition-colors duration-300
+                  className={`relative uppercase text-base transition-colors duration-300
           ${isActive
                       ? "text-secondary"
                       : "text-accent hover:text-secondary"
