@@ -60,23 +60,41 @@ export default function ContactSection() {
   };
 
   const handleSubmit = async (
-    e: React.MouseEvent<HTMLButtonElement>
+    e: React.FormEvent<HTMLFormElement>
   ) => {
     e.preventDefault();
 
-    await contactMutation.mutateAsync({
-      name: form.fullName,
-      email: form.email,
-      message: form.message,
-      phone_number: form.phone,
-    });
+    // Prevent duplicate submissions
+    if (contactMutation.isPending) return;
 
-    setForm({
-      fullName: "",
-      email: "",
-      message: "",
-      phone: "",
-    });
+    // Validate phone number before submitting
+    const error = validatePhone(form.phone);
+    if (error) {
+      setPhoneError(error);
+      return;
+    }
+
+    try {
+      await contactMutation.mutateAsync({
+        name: form.fullName,
+        email: form.email,
+        message: form.message,
+        phone_number: form.phone,
+      });
+
+      // Reset form after successful submission
+      setForm({
+        fullName: "",
+        email: "",
+        message: "",
+        phone: "",
+      });
+
+      setPhoneError("");
+    } catch (error) {
+      console.error("Failed to send contact message:", error);
+      // Error toast/message can be handled in the mutation hook
+    }
   };
 
   return (
@@ -158,7 +176,10 @@ export default function ContactSection() {
             >
               Send a Message
             </h3>
-            <form className="flex flex-col gap-8">
+            <form
+              className="flex flex-col gap-8"
+              onSubmit={handleSubmit}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                   <label className="block text-[12px] font-bold tracking-[0.18em] uppercase text-accent mb-3">
@@ -221,11 +242,11 @@ export default function ContactSection() {
 
               {/* Submit Button */}
               <Button
-                onClick={handleSubmit}
                 type="submit"
-                className="w-full rounded-none bg-primary hover:bg-secondary text-accent text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer"
+                disabled={contactMutation.isPending || !!phoneError}
+                className="w-full rounded-none bg-primary hover:bg-secondary text-accent text-[11px] font-bold tracking-[0.22em] uppercase py-6 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
+                {contactMutation.isPending ? "Sending..." : "Send Message"}
               </Button>
             </form>
           </div>
