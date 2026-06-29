@@ -1,6 +1,5 @@
-import { BACKEND_URL } from "@/apiConfig/backendURL"
 import { getImageUrl } from "@/utils/getImageUrl"
-import Image, { StaticImageData } from "next/image"
+import Image from "next/image"
 
 type PageBannerProps = {
   name: string
@@ -8,31 +7,30 @@ type PageBannerProps = {
   title: string
 }
 
-
 export default function PageBanner({ name, image, title }: PageBannerProps) {
   return (
-    <section className="relative h-60 md:h-120">
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-primary opacity-30 z-10" />
-
+    <section className="relative h-80 sm:h-80 md:h-96 lg:h-120">
       {/* Background image */}
       <Image
         src={getImageUrl(image)}
         alt={name}
         fill
         priority
-        className="object-cover"
+        className="object-cover object-center"
       />
 
-      {/* Content */}
-      <div className="absolute inset-0 bg-primary/20 flex justify-center items-center z-20">
-        <div className="flex flex-col items-center gap-1">
-          <h1 className="text-neutral-1 text-4xl md:text-7xl font-heading" style={{ fontFamily: 'var(--font-cormorant)' }}>
-            {title}
-          </h1>
-          <hr className="w-20 md:w-26 h-0.5 mb-7  bg-secondary border-0" />
-        </div>
+      {/* Gradient overlay — stronger at bottom for legibility on mobile */}
+      <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-primary/30 to-primary/20 z-10" />
 
+      {/* Content */}
+      <div className="absolute inset-0 z-20 flex flex-col justify-end items-center pb-8 sm:pb-10 md:justify-center md:pb-0">
+        <h1
+          className="text-neutral-1 text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-center px-4 leading-tight tracking-wide"
+          style={{ fontFamily: "var(--font-cormorant)" }}
+        >
+          {title}
+        </h1>
+        <hr className="w-16 sm:w-20 md:w-26 h-0.5 mt-3 bg-secondary border-0" />
       </div>
     </section>
   )

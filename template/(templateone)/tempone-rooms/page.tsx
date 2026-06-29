@@ -113,7 +113,7 @@ const RoomsContent = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredRooms.map((room: Room) => (
                                 <div key={room.id} className="bg-foreground shadow-sm">
-                                    <div className="relative w-full aspect-4/3" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
+                                    <div className="relative w-full aspect-4/3 cursor-pointer" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                                         <Image
                                             src={getImageUrl(room.image)}
                                             alt={room.name}

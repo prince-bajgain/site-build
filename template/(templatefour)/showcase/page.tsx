@@ -8,40 +8,59 @@ import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../landing/component/ContactSection";
+import Pagination from "@/components/common/pagination";
 
 
 export default function GalleryPage() {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const [lightbox, setLightbox] = useState<string | null>(null);
-   const [activeCategory, setActiveCategory] =
-      useState<string>("ALL");
-  
-    // galleries
-    const isAll = activeCategory === "ALL";
-    const { data: allData, isLoading: isLoadingAll } = useGalleries();
-    const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory);
-  
-  
-    const galleries = isAll
-      ? (allData ?? [])
-      : (categoryData?.data?.data ?? []);
-  
-    const isLoading = isAll ? isLoadingAll : isLoadingCategory;
-  
-    // categories
-    const { data: galleryCategories = [] } =
-      useGetGalleryCategories();
-  
-    // dynamic categories
-    const categories = [
-      { name: "ALL", slug: "ALL" },
-      ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
-    ];
-  
-    const filtered = galleries;
-  
-    if(isLoading) return <div>Loading ...</div>
-  
+  const [activeCategory, setActiveCategory] = useState("ALL");
+  const [page, setPage] = useState(1);
+
+  // galleries
+  const isAll = activeCategory === "ALL";
+  const {
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
+
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(activeCategory, page);
+
+  const galleries = isAll
+    ? (allData?.results ?? allData?.data?.results ?? [])
+    : (categoryData?.data?.data ?? []);
+
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  // categories
+  const { data: galleryCategories = [] } =
+    useGetGalleryCategories();
+
+  // dynamic categories
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
+  ];
+
+  const filtered = galleries;
+
+  const currentPage = isAll
+    ? (allData?.current_page ??
+      allData?.data?.current_page ??
+      1)
+    : (categoryData?.data?.current_page ?? 1);
+
+  const totalPages = isAll
+    ? (allData?.total_pages ??
+      allData?.data?.total_pages ??
+      1)
+    : (categoryData?.data?.total_pages ?? 1);
+
+  if (isLoading) return <div>Loading ...</div>
+
 
   return (
     <div>
@@ -71,7 +90,10 @@ export default function GalleryPage() {
               {categories.map((tab) => (
                 <button
                   key={tab.slug}
-                  onClick={() => setActiveCategory(tab.slug)}
+                  onClick={() => {
+                    setActiveCategory(tab.slug);
+                    setPage(1);  // Reset to page 1 on category change
+                  }}
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                     activeCategory === tab.slug
@@ -85,7 +107,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Loading / Image Grid */}
-            {status === "loading" && galleries.length === 0 ? (
+            {isLoading && galleries.length === 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
@@ -160,6 +182,14 @@ export default function GalleryPage() {
             ✕
           </button>
         </div>
+      )}
+      {/* Pagination */}
+      {totalPages > 9 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={(val) => setPage(val)}
+        />
       )}
       <ContactSection />
     </div>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import {
   useGalleries,
@@ -16,40 +17,38 @@ import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
+import Pagination from "@/components/common/pagination";
 
 
 const GalleryPage = () => {
   const { data: banner } = useBanners();
-  const [activeCategory, setActiveCategory] = useState<string>("ALL");
+  const [activeCategory, setActiveCategory] = useState("ALL");
+  const [page, setPage] = useState(1);
 
-  // Track the image currently opened in the pop-out modal
-  const [selectedImage, setSelectedImage] = useState<Gallery | null>(null);
-
-  // Block body scroll when modal is active
-  useEffect(() => {
-    if (selectedImage) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [selectedImage]);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   // galleries
   const isAll = activeCategory === "ALL";
-  const { data: allData, isLoading: isLoadingAll } = useGalleries();
-  const { data: categoryData, isLoading: isLoadingCategory } =
-    useGalleriesByCategory(activeCategory);
+  const {
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
 
-  const galleries = isAll
-    ? (allData ?? [])
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(activeCategory, page);
+
+  const galleries: Gallery[] = isAll
+    ? (allData?.results ?? allData?.data?.results ?? [])
     : (categoryData?.data?.data ?? []);
 
-  // Only show loading state for the grid — NOT as a full-page early return
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  const totalPages = isAll
+    ? (allData?.count ?? 0)
+    : (categoryData?.data?.count ?? 0);
+
 
   // categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
@@ -59,7 +58,40 @@ const GalleryPage = () => {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  const filtered = galleries;
+  const selectedImage = selectedIndex !== null ? galleries[selectedIndex] : null;
+
+  const openImage = (index: number) => setSelectedIndex(index);
+  const closeImage = () => setSelectedIndex(null);
+
+  const goPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev !== null ? (prev - 1 + galleries.length) % galleries.length : null
+    );
+  }, [galleries.length]);
+
+  const goNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev !== null ? (prev + 1) % galleries.length : null
+    );
+  }, [galleries.length]);
+
+  // Block body scroll when modal is active
+  useEffect(() => {
+    document.body.style.overflow = selectedImage ? "hidden" : "unset";
+    return () => { document.body.style.overflow = "unset"; };
+  }, [selectedImage]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeImage();
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "ArrowRight") goNext();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [selectedIndex, goPrev, goNext]);
 
   return (
     <div>
@@ -79,31 +111,33 @@ const GalleryPage = () => {
             {categories.map((cat) => (
               <button
                 key={cat.slug}
-                onClick={() => setActiveCategory(cat.slug)}
-                className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${
-                  activeCategory === cat.slug
-                    ? "bg-secondary text-accent"
-                    : "bg-transparent text-secondary hover:text-background hover:bg-foreground/80"
-                }`}
+                onClick={() => {
+                  setActiveCategory(cat.slug);
+                  setPage(1);
+                }}
+                className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
+                  ? "bg-secondary text-accent"
+                  : "bg-transparent text-secondary hover:text-background hover:bg-foreground/80"
+                  }`}
               >
                 {cat.name}
               </button>
             ))}
           </div>
 
-          {/* Grid — skeleton shown here only, never as a full-page takeover */}
+          {/* Grid */}
           {isLoading ? (
             <GallerySkeleton />
-          ) : filtered.length === 0 ? (
+          ) : galleries.length === 0 ? (
             <p className="text-center text-foreground/50 py-10">
               No images found.
             </p>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map((image: Gallery) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+              {galleries.map((image: Gallery, index: number) => (
                 <div
                   key={image.id}
-                  onClick={() => setSelectedImage(image)}
+                  onClick={() => openImage(index)}
                   className="relative w-full aspect-4/3 overflow-hidden group cursor-pointer"
                 >
                   <Image
@@ -113,6 +147,8 @@ const GalleryPage = () => {
                     unoptimized
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
                 </div>
               ))}
             </div>
@@ -121,43 +157,77 @@ const GalleryPage = () => {
       </section>
 
       {/* Lightbox Modal */}
-      {selectedImage && (
+      {selectedImage && selectedIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity duration-300"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={closeImage}
         >
-          {/* Close Button */}
+          {/* Close */}
           <button
-            className="absolute top-6 right-6 text-white text-3xl font-light hover:text-gray-300 transition-colors z-50 cursor-pointer focus:outline-none"
-            onClick={() => setSelectedImage(null)}
+            className="absolute top-4 right-4 z-50 text-white bg-white/10 hover:bg-white/20 rounded-full p-2 transition-colors duration-200 cursor-pointer"
+            onClick={closeImage}
+            aria-label="Close"
           >
-            &times;
+            <X size={22} />
           </button>
 
-          {/* Image Container */}
+          {/* Counter */}
+          <p className="absolute top-5 left-1/2 -translate-x-1/2 text-white/70 text-xs tracking-widest z-50 pointer-events-none">
+            {selectedIndex + 1} / {galleries.length}
+          </p>
+
+          {/* Prev */}
+          <button
+            className="absolute left-3 sm:left-5 z-50 text-white bg-white/10 hover:bg-white/25 rounded-full p-2 sm:p-3 transition-colors duration-200 cursor-pointer"
+            onClick={(e) => { e.stopPropagation(); goPrev(); }}
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={26} />
+          </button>
+
+          {/* Image */}
           <div
-            className="relative max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"
+            className="relative w-full max-w-4xl mx-14 sm:mx-20 max-h-[80vh] aspect-4/3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative w-full h-full max-h-[80vh] aspect-4/3 md:aspect-auto">
-              <Image
-                src={getImageUrl(selectedImage.image)}
-                alt={selectedImage.name || "Expanded view"}
-                fill
-                unoptimized
-                className="object-contain"
-              />
-            </div>
-
-            {/* Caption */}
-            {selectedImage.name && (
-              <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-white/90 text-sm tracking-wide bg-black/40 px-4 py-1 rounded-full pointer-events-none">
-                {selectedImage.name}
-              </p>
-            )}
+            <Image
+              src={getImageUrl(selectedImage.image)}
+              alt={selectedImage.name || "Gallery image"}
+              fill
+              unoptimized
+              className="object-contain"
+              priority
+            />
           </div>
+
+          {/* Next */}
+          <button
+            className="absolute right-3 sm:right-5 z-50 text-white bg-white/10 hover:bg-white/25 rounded-full p-2 sm:p-3 transition-colors duration-200 cursor-pointer"
+            onClick={(e) => { e.stopPropagation(); goNext(); }}
+            aria-label="Next image"
+          >
+            <ChevronRight size={26} />
+          </button>
+
+          {/* Caption */}
+          {selectedImage.name && (
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/80 text-xs sm:text-sm tracking-wide bg-black/50 px-4 py-1.5 rounded-full pointer-events-none whitespace-nowrap">
+              {selectedImage.name}
+            </p>
+          )}
         </div>
       )}
+      {totalPages > 9 && (
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+
+          }}
+        />
+      )}
+
       <ContactSection />
     </div>
   );
