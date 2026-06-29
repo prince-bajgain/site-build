@@ -6,6 +6,23 @@ import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/pag
 import TempEightContactPage from "@/template/(templateeight)/contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteContactDataLoader from "@/components/common/public/PublicWebsiteContactDataLoader";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Contact Us | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Contact Us" };
+  }
+}
 
 export default async function ContactPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
@@ -14,51 +31,49 @@ export default async function ContactPageRoute() {
     return <TempEightContactPage />;
   }
 
-
-
-  if (
-    currentOrganization.uniqueIdentifier === "template-5"
-  ) {
-    return <>
-      <PublicWebsiteContactDataLoader />
-      <TemplateFiveContactPage />
-    </>
+  if (currentOrganization.uniqueIdentifier === "template-5") {
+    return (
+      <>
+        <PublicWebsiteContactDataLoader />
+        <TemplateFiveContactPage />
+      </>
+    );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-9"
-  ) {
-    return <>
-      <PublicWebsiteContactDataLoader />
-      <TemplateNineContactPage />
-    </>
+  if (currentOrganization.uniqueIdentifier === "template-9") {
+    return (
+      <>
+        <PublicWebsiteContactDataLoader />
+        <TemplateNineContactPage />
+      </>
+    );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-2"
-  ) {
-    return <>
-      <PublicWebsiteContactDataLoader />
-      <TemplateTwoContactPage />
-    </>
+  if (currentOrganization.uniqueIdentifier === "template-2") {
+    return (
+      <>
+        <PublicWebsiteContactDataLoader />
+        <TemplateTwoContactPage />
+      </>
+    );
   }
 
-
-  if (
-    currentOrganization.uniqueIdentifier === "template-4"
-  ) {
-    return <> <PublicWebsiteContactDataLoader />
-      <TemplateFourContactPage />
-    </>
+  if (currentOrganization.uniqueIdentifier === "template-4") {
+    return (
+      <>
+        <PublicWebsiteContactDataLoader />
+        <TemplateFourContactPage />
+      </>
+    );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-1"
-  ) {
-    return <>
-      <PublicWebsiteContactDataLoader />
-      <TemplateOneContactPage />
-    </>
+  if (currentOrganization.uniqueIdentifier === "template-1") {
+    return (
+      <>
+        <PublicWebsiteContactDataLoader />
+        <TemplateOneContactPage />
+      </>
+    );
   }
 
   return (

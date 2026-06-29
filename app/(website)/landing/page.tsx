@@ -1,17 +1,34 @@
 import TemplateFourHomePage from "@/template/(templatefour)/landing/page";
 import TemplateOneHomePage from "@/template/(templateone)/templateone-home/page";
 import TemplateTwoHomePage from "@/template/(templatetwo)/temptwo-home/page";
-import TemplateNineHomePage from "@/template/(templateNine)/landing/page"
+import TemplateNineHomePage from "@/template/(templateNine)/landing/page";
 import TempFiveHomePage from "@/template/(templatefive)/home/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteHomePageDataLoader from "@/components/common/PublicWebsiteHomePageDataLoader";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    console.log("METADATA CALLED"); 
+    const data = await getCommonHomePageData();
+    console.log("METADATA TITLE:", data?.header_and_hero?.title); 
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: hotelName,
+      description,
+    };
+  } catch (err: any) {
+    console.error("METADATA ERROR:", err?.message); 
+    return { title: "Home" };
+  }
+}
 
 export default async function LandingPageRoute() {
   const { currentOrganization } = await getPublicTemplateContext();
-
-  if (
-    currentOrganization.uniqueIdentifier === "template-5"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-5") {
     return (
       <>
         <PublicWebsiteHomePageDataLoader />
@@ -20,9 +37,7 @@ export default async function LandingPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-4"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-4") {
     return (
       <>
         <PublicWebsiteHomePageDataLoader />
@@ -31,9 +46,7 @@ export default async function LandingPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-9"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-9") {
     return (
       <>
         <PublicWebsiteHomePageDataLoader />
@@ -42,9 +55,7 @@ export default async function LandingPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-2"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-2") {
     return (
       <>
         <PublicWebsiteHomePageDataLoader />
@@ -53,9 +64,7 @@ export default async function LandingPageRoute() {
     );
   }
 
-  if (
-    currentOrganization.uniqueIdentifier === "template-1"
-  ) {
+  if (currentOrganization.uniqueIdentifier === "template-1") {
     return (
       <>
         <PublicWebsiteHomePageDataLoader />
@@ -63,7 +72,7 @@ export default async function LandingPageRoute() {
       </>
     );
   }
-  
+
   return (
     <div className="py-16 md:py-24 px-6 text-center">
       <h1 className="text-3xl md:text-4xl font-semibold">Home</h1>
@@ -72,5 +81,4 @@ export default async function LandingPageRoute() {
       </p>
     </div>
   );
-
 }

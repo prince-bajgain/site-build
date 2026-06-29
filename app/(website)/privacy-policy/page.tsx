@@ -6,6 +6,23 @@ import TemplateOnePrivacyPage from "@/template/(templateone)/tempone-privacy/pag
 import TemplateEightPrivacyPage from "@/template/(templateeight)/privacy-policy/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsitePrivacyPolicyDataLoader } from "@/components/common/public/PublicWebsitePrivacyPolicyDataLoader";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Privacy Policy | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Privacy Policy" };
+  }
+}
 
 export default async function PrivacyPolicyRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();

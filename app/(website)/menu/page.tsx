@@ -6,6 +6,23 @@ import TemplateOneMenuPage from "@/template/(templateone)/tempone-menu/page";
 import TempEightMenuPage from "@/template/(templateeight)/menu/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteMenuAndResturantPageDataLoader from "@/components/common/public/publicWebsiteMenu&ResturantLoader";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Menu | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Menu" };
+  }
+}
 
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
