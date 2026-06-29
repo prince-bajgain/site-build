@@ -98,9 +98,6 @@ export default function FacilitiesPage() {
   const { data: banner } = useBanners();
   const { data: facilities = [] } = useFacilitiesPage();
 
-  useEffect(() => {
-    console.log("Facilities Data:", facilities);
-  });
   return (
     <div className="bg-background">
 

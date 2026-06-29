@@ -76,8 +76,6 @@ export const useBookingTable = (options?: UseBookingTableOptions) => {
   const rows = useMemo(() => {
     if (!query.data) return [];
 
-    console.log("Query Data",query.data);
-
     const mapped = query.data.map(mapBookingToRow);
 
     if (!options?.statuses?.length) {

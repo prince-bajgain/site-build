@@ -37,7 +37,6 @@ export default function RoomDetailPage({
                 setLoading(true);
 
                 const res = await getRoomBySlug(slug);
-                // console.log("room data", res.data);
 
                 setRoom(res.data);
             } catch (err) {

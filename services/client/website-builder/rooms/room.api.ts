@@ -87,7 +87,6 @@ export const createRoom = async (payload: CreateRoomPayload) => {
 
 export const uploadOtherImage = async (payload: UploadOtherImagePayload) => {
   const formData = new FormData();
-  console.log("room", payload.room, typeof payload.room);
   formData.append("room", String(payload.room));
 
   await appendCompressedImage(formData, "image", payload.image);
@@ -97,8 +96,6 @@ export const uploadOtherImage = async (payload: UploadOtherImagePayload) => {
       "Content-Type": "multipart/form-data",
     },
   });
-
-  console.log("Response othe Images", response);
 
 
   return response.data as UploadOtherImageAPIResponse;

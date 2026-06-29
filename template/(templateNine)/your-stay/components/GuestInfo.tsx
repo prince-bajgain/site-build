@@ -85,11 +85,9 @@ export default function GuestInfo({
       guests: Number(guests),
       special_request: specialRequests,
     };
-    // console.log('payload', payload);
 
     mutate(payload, {
       onSuccess: (response) => {
-         console.log("Booking Response",response.data);
 
         const booking = response.data;
 

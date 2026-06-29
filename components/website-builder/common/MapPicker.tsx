@@ -23,7 +23,6 @@ function LocationMarker({
         style="border:0;"
         loading="lazy">
       </iframe>`;
-      console.log('MapPicker generated iframe:', iframe);
       onLocationSelect(iframe);
     },
   });
