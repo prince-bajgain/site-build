@@ -17,25 +17,38 @@ import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
+import Pagination from "@/components/common/pagination";
 
 
 const GalleryPage = () => {
   const { data: banner } = useBanners();
-  const [activeCategory, setActiveCategory] = useState<string>("ALL");
+  const [activeCategory, setActiveCategory] = useState("ALL");
+  const [page, setPage] = useState(1);
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   // galleries
   const isAll = activeCategory === "ALL";
-  const { data: allData, isLoading: isLoadingAll } = useGalleries();
-  const { data: categoryData, isLoading: isLoadingCategory } =
-    useGalleriesByCategory(activeCategory);
+  const {
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
+
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(activeCategory, page);
 
   const galleries: Gallery[] = isAll
-    ? (allData ?? [])
+    ? (allData?.results ?? allData?.data?.results ?? [])
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  const totalPages = isAll
+    ? (allData?.count ?? 0)
+    : (categoryData?.data?.count ?? 0);
+
 
   // categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
@@ -98,12 +111,14 @@ const GalleryPage = () => {
             {categories.map((cat) => (
               <button
                 key={cat.slug}
-                onClick={() => setActiveCategory(cat.slug)}
-                className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${
-                  activeCategory === cat.slug
-                    ? "bg-secondary text-accent"
-                    : "bg-transparent text-secondary hover:text-background hover:bg-foreground/80"
-                }`}
+                onClick={() => {
+                  setActiveCategory(cat.slug);
+                  setPage(1);
+                }}
+                className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
+                  ? "bg-secondary text-accent"
+                  : "bg-transparent text-secondary hover:text-background hover:bg-foreground/80"
+                  }`}
               >
                 {cat.name}
               </button>
@@ -201,6 +216,16 @@ const GalleryPage = () => {
             </p>
           )}
         </div>
+      )}
+      {totalPages > 9 && (
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+
+          }}
+        />
       )}
 
       <ContactSection />

@@ -1,15 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
-import { getGalleries, getGalleriesByCategory, getGalleryCategories, getGalleryCategoryBySlug } from "@/services/public/gallery.api";
+import {
+  getGalleries,
+  getGalleriesByCategory,
+  getGalleryCategories,
+  getGalleryCategoryBySlug,
+} from "@/services/public/gallery.api";
 
-//Gallery
-export const useGalleries = () => {
+// GET ALL
+export const useGalleries = (page: number) => {
   return useQuery({
-    queryKey: ["galleries"],
-    queryFn: getGalleries,
+    queryKey: ["galleries", page],
+    queryFn: () => getGalleries(page),
+    placeholderData: (prev) => prev,
   });
 };
 
-//Gallery Category
+// Categories
 export const useGetGalleryCategories = () => {
   return useQuery({
     queryKey: ["gallery-categories"],
@@ -17,7 +23,7 @@ export const useGetGalleryCategories = () => {
   });
 };
 
-// GET SINGLE BY SLUG
+// Category
 export const useGetGalleryCategoryBySlug = (slug: string) => {
   return useQuery({
     queryKey: ["gallery-category", slug],
@@ -26,11 +32,14 @@ export const useGetGalleryCategoryBySlug = (slug: string) => {
   });
 };
 
-// GET GALLERIES BY CATEGORY
-export const useGalleriesByCategory = (slug: string) => {
+// By Category
+export const useGalleriesByCategory = (
+  slug: string,
+  page: number
+) => {
   return useQuery({
-    queryKey: ["galleries", slug],
-    queryFn: () => getGalleriesByCategory(slug),
+    queryKey: ["galleries", slug, page],
+    queryFn: () => getGalleriesByCategory(slug, page),
     enabled: !!slug && slug !== "ALL",
     placeholderData: (prev) => prev,
     staleTime: 1000 * 60 * 5,
