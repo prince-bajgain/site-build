@@ -41,8 +41,8 @@ export default function FooterDarbar() {
       <div className="border-t border-neutral-1" />
 
       {/* ─── Main Grid ─── */}
-      <div className="max-w-7xl mx-auto py-8">
-        <div className="grid grid-cols-1 [17px]:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-20">
+      <div className="max-w-7xl mx-auto px-4  py-8">
+        <div className="grid grid-cols-1 grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-20">
 
           {/* Tagline */}
           <div className="lg:col-span-1">
