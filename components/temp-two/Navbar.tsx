@@ -51,14 +51,14 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="h-14 md:h-18 max-w-7xl mx-auto " />
+            <div className="h-14 md:h-18 max-w-7xl mx-auto px-4 lg:px-8 " />
 
             {/* NAVBAR */}
             <nav
                 className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300
         ${scrolled ? "bg-foreground backdrop-blur-md shadow-md" : "bg-foreground"}`}
             >
-                <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto ">
+                <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto px-4 lg:px-8 ">
 
                     <Link href="/landing" className="flex items-center">
                         <Image

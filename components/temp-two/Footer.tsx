@@ -52,7 +52,7 @@ const Footer = () => {
       <div className="border-t border-accent/20">
 
         {/* MAIN FOOTER */}
-        <Container extraClasses="py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="py-14 max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
 
 
           {/* BRAND */}
@@ -133,7 +133,7 @@ const Footer = () => {
             </ul>
           </div>
 
-        </Container>
+        </div>
       </div>
       {/* BOTTOM BAR */}
       <div className="border-t border-accent/20">

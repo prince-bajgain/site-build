@@ -12,7 +12,7 @@ export default function LeadershipTeamSection() {
 
   return (
     <section className="bg-accent py-14 lg:py-16 w-full">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
         {/* Header */}
         <div className="mb-10">
