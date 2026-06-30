@@ -85,7 +85,7 @@ export default function TempTwoHeroSection() {
 
             <div className="absolute inset-0 bg-primary/20" />
 
-            <div className="max-w-7xl mx-auto relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
+            <div className="max-w-7xl mx-auto px-4 lg:px-8 relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
                 <h1 className="font-serif text-5xl font-light tracking-wide text-accent md:text-6xl lg:text-8xl"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {heroTitle}

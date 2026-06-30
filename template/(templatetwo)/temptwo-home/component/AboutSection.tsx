@@ -13,7 +13,7 @@ const AboutSection = () => {
     
     return (
         <div>
-            <section className="max-w-7xl mx-auto  py-16">
+            <section className="max-w-7xl mx-auto px-4 lg:px-8  py-16">
                 <div className="grid grid-cols-1 gap-10">
 
                     <div>

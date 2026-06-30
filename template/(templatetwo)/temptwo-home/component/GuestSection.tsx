@@ -43,7 +43,7 @@ const GuestSection = () => {
   if (reviews.length === 0) {
     return (
       <section className="bg-foreground py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
           {/* Header */}
           <div className="flex flex-col items-start text-start mb-14">
@@ -83,7 +83,7 @@ const GuestSection = () => {
 
   return (
     <section className="bg-foreground py-14 lg:py-16">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl px-4 lg:px-8 mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
@@ -103,28 +103,8 @@ const GuestSection = () => {
         {review && (
           <div className="border border-primary/20 bg-accent/20 grid grid-cols-1 lg:grid-cols-[1fr_auto_500px] overflow-hidden">
 
-            {/* Quote Section */}
-            <div className="flex flex-col justify-center p-6 bg-primary/5">
-              <p
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-xl md:text-2xl font-light text-primary leading-[1.8] mb-4"
-              >
-                "{cleanQuote(review?.quote)}"
-              </p>
-
-              <p className={`${inter.className} text-md md:text-[15px]  text-primary `}
-                dangerouslySetInnerHTML={{
-                  __html: review?.name || "",
-                }}>
-                {/* {review.name} */}
-              </p>
-            </div>
-
-            {/* Divider */}
-            <div className="hidden lg:block w-px bg-primary/20" />
-
             {/* Image */}
-            <div className="relative min-h-87.5 lg:min-h-104.5">
+            <div className="relative order-1 lg:order-3 h-64 sm:h-80 lg:h-auto lg:min-h-104.5">
               <Image
                 src={getImageUrl(review.avatar)}
                 alt={review.name}
@@ -134,6 +114,26 @@ const GuestSection = () => {
                 key={review.id}
                 className="object-cover object-center transition-all duration-500"
               />
+            </div>
+
+            {/* Divider */}
+            <div className="hidden lg:block order-2 w-px bg-primary/20" />
+
+            {/* Quote Section */}
+            <div className="order-3 lg:order-1 flex flex-col justify-center p-5 sm:p-6 bg-primary/5">
+              <p
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-lg sm:text-xl md:text-2xl font-light text-primary leading-[1.7] sm:leading-[1.8] mb-4"
+              >
+                "{cleanQuote(review?.quote)}"
+              </p>
+
+              <p className={`${inter.className} text-sm md:text-[15px]  text-primary `}
+                dangerouslySetInnerHTML={{
+                  __html: review?.name || "",
+                }}>
+                {/* {review.name} */}
+              </p>
             </div>
           </div>
         )}
