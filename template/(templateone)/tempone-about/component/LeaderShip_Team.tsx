@@ -14,11 +14,11 @@ const LeaderShipTeam = () => {
             <section className="bg-accent py-16 md:py-20">
                 <Container>
                     <div className="text-center mb-10">
-                        <p className="text-sm font-bold text-primary uppercase mb-2">
+                        <p className="text-sm font-bold text-secondary uppercase mb-2">
                             Our People
                         </p>
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary-12 mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-primary  after:mt-2 after:mx-auto"
+                            className="relative text-2xl md:text-3xl font-bold text-primary mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary  after:mt-2 after:mx-auto"
                             style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Leadership Team

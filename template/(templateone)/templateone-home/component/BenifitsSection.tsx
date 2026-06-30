@@ -21,8 +21,8 @@ export default function BenefitsSection() {
             Benefits
           </p>
           <h2
-            style={{ fontFamily: "'Cormorant Garamond'primary, serif" }}
-            className="text-4xl md:text-5xl font-light text--12 mb-4 leading-tight"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-primary text-4xl md:text-5xl font-light text--12 mb-4 leading-tight"
           >
             What makes us different
           </h2>

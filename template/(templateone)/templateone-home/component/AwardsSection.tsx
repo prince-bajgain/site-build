@@ -14,18 +14,18 @@ export default function AwardsSection() {
       <div className="max-w-7xl mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-sm font-bold tracking-[0.22em] uppercase text-primary mb-4">
+          <p className="text-sm font-bold tracking-[0.22em] uppercase text-secondary">
             Awards
           </p>
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-[#0D2137] mb-4"
+            className="text-4xl md:text-5xl font-light text-primary"
           >
             Awards & Recognition
           </h2>
 
-          <span className="w-16 h-0.5 bg-primary" />
+          <span className="w-16 h-0.5 bg-secondary" />
         </div>
 
         {/* Cards */}
