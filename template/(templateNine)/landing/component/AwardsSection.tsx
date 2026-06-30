@@ -51,7 +51,7 @@ const AwardsSection = () => {
 
   return (
     <section className="bg-neutral-2 py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto ">
+      <div className="max-w-7xl mx-auto px-4  ">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
