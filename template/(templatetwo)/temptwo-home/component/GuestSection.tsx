@@ -104,7 +104,7 @@ const GuestSection = () => {
           <div className="border border-primary/20 bg-accent/20 grid grid-cols-1 lg:grid-cols-[1fr_auto_500px] overflow-hidden">
 
             {/* Image */}
-            <div className="relative order-1 lg:order-3 h-64 sm:h-80 lg:h-auto lg:min-h-104.5">
+            <div className="relative order-1 lg:order-3 h-90 sm:h-100 lg:h-100 lg:min-h-110.5">
               <Image
                 src={getImageUrl(review.avatar)}
                 alt={review.name}
