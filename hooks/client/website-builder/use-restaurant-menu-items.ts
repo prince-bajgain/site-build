@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   getRestaurantMenuItems,
@@ -14,193 +15,178 @@ import {
 import { getRestaurantCategories } from "@/services/client/website-builder/restro-category.api";
 import type { RestaurantCategory } from "@/services/client/website-builder/restro-category.api";
 
-let cachedMenuItems: RestaurantMenuItem[] | null = null;
-let cachedMenuItemsPromise: Promise<RestaurantMenuItem[]> | null = null;
-let cachedCategories: RestaurantCategory[] | null = null;
-
-const notifyMenuChanged = () => {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event("restaurant-menu-changed"));
-  }
+export const restaurantMenuKeys = {
+  all: ["restaurant-menu"] as const,
+  items: () => [...restaurantMenuKeys.all, "items"] as const,
+  categories: () => [...restaurantMenuKeys.all, "categories"] as const,
+  stats: () => [...restaurantMenuKeys.all, "stats"] as const,
 };
 
 export const useRestaurantMenuItems = (enabled: boolean = true) => {
-  const [items, setItems] = useState<RestaurantMenuItem[]>([]);
-  const [categories, setCategories] = useState<RestaurantCategory[]>([]);
-  const [stats, setStats] = useState<RestaurantDashboardStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const queryClient = useQueryClient();
 
-  const loadData = useCallback(async () => {
-    if (!enabled) {
-      setIsLoading(false);
-      return;
-    }
+  const itemsQuery = useQuery({
+    queryKey: restaurantMenuKeys.items(),
+    queryFn: getRestaurantMenuItems,
+    enabled,
+    staleTime: 60 * 1000, // 1 min — avoids refetch flicker on remount
+  });
 
-    setIsLoading(true);
-    try {
-      // Load categories
-      if (cachedCategories) {
-        setCategories(cachedCategories);
-      } else {
-        const fetchedCategories = await getRestaurantCategories();
-        cachedCategories = fetchedCategories;
-        setCategories(fetchedCategories);
-      }
+  const categoriesQuery = useQuery({
+    queryKey: restaurantMenuKeys.categories(),
+    queryFn: getRestaurantCategories,
+    enabled,
+    staleTime: 5 * 60 * 1000, // categories change rarely
+  });
 
-      // Load menu items
-      let fetchedItems: RestaurantMenuItem[];
-      if (cachedMenuItems) {
-        fetchedItems = cachedMenuItems;
-      } else if (cachedMenuItemsPromise) {
-        fetchedItems = await cachedMenuItemsPromise;
-      } else {
-        cachedMenuItemsPromise = getRestaurantMenuItems();
-        fetchedItems = await cachedMenuItemsPromise;
-        cachedMenuItemsPromise = null;
-      }
-      cachedMenuItems = fetchedItems;
-      setItems(fetchedItems);
+  const statsQuery = useQuery({
+    queryKey: restaurantMenuKeys.stats(),
+    queryFn: getRestaurantDashboardStats,
+    enabled,
+    staleTime: 60 * 1000,
+    retry: 1,
+  });
 
-      // Load stats
-      try {
-        const dashboardStats = await getRestaurantDashboardStats();
-        setStats(dashboardStats);
-      } catch (err) {
-        console.error("Failed to load restaurant dashboard stats:", err);
-      }
-    } catch (error) {
-      cachedMenuItemsPromise = null;
-      console.error("Failed to load restaurant menu items:", error);
-      toast.error("Failed to load restaurant menu items");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [enabled]);
+  const items: RestaurantMenuItem[] = itemsQuery.data ?? [];
+  const categories: RestaurantCategory[] = categoriesQuery.data ?? [];
+  const stats: RestaurantDashboardStats | null = statsQuery.data ?? null;
 
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
+  // Only block UI on the *initial* fetch with no cached data yet.
+  const isLoading =
+    (itemsQuery.isLoading && !itemsQuery.data) ||
+    (categoriesQuery.isLoading && !categoriesQuery.data);
 
-  useEffect(() => {
-    const handler = () => {
-      cachedCategories = null;
-      void loadData();
-    }
-    if (typeof window !== "undefined") {
-      window.addEventListener("restaurant-categories-changed", handler)
-      window.addEventListener("restaurant-menu-changed", handler)
-    }
-    return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener("restaurant-categories-changed", handler)
-        window.removeEventListener("restaurant-menu-changed", handler)
-      }
-    }
-  }, [loadData])
+  const getCategoryName = useCallback(
+    (categoryId: number): string => {
+      return categories.find((cat) => cat.id === categoryId)?.name || "Unknown";
+    },
+    [categories]
+  );
 
-  const getCategoryName = useCallback((categoryId: number): string => {
-    return categories.find((cat) => cat.id === categoryId)?.name || "Unknown";
-  }, [categories]);
+  const invalidateStats = () => {
+    queryClient.invalidateQueries({ queryKey: restaurantMenuKeys.stats() });
+  };
 
-  const addMenuItem = useCallback(async (item: {
-    name: string;
-    price: number;
-    type: string;
-    category: number;
-  }) => {
-    setIsSaving(true);
-    try {
-      const newItem = await createRestaurantMenuItem({
-        ...item,
-        is_visible: true,
-      });
-      setItems((prev) => [newItem, ...prev]);
-      cachedMenuItems = [newItem, ...(cachedMenuItems || [])];
-      notifyMenuChanged();
+  const addMutation = useMutation({
+    mutationFn: (item: { name: string; price: number; type: string; category: number }) =>
+      createRestaurantMenuItem({ ...item, is_visible: true }),
+    onSuccess: (newItem) => {
+      queryClient.setQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items(), (prev) =>
+        prev ? [newItem, ...prev] : [newItem]
+      );
+      invalidateStats();
       toast.success("Menu item added successfully");
-      return newItem;
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to create menu item:", error);
       toast.error("Failed to create menu item");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
 
-  const updateMenuItem = useCallback(async (id: number, item: Partial<RestaurantMenuItem>) => {
-    setIsSaving(true);
-    try {
-      const updatedItem = await updateRestaurantMenuItem(id, item as any);
-      setItems((prev) =>
-        prev.map((i) => (i.id === id ? updatedItem : i))
+  const updateMutation = useMutation({
+    mutationFn: ({ id, item }: { id: number; item: Partial<RestaurantMenuItem> }) =>
+      updateRestaurantMenuItem(id, item as any),
+    onSuccess: (updatedItem) => {
+      queryClient.setQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items(), (prev) =>
+        (prev ?? []).map((i) => (i.id === updatedItem.id ? updatedItem : i))
       );
-      cachedMenuItems = (cachedMenuItems || []).map((i) =>
-        i.id === id ? updatedItem : i
-      );
-      notifyMenuChanged();
+      invalidateStats();
       toast.success("Menu item updated successfully");
-      return updatedItem;
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to update menu item:", error);
       toast.error("Failed to update menu item");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
 
-  const removeMenuItem = useCallback(async (id: number) => {
-    setIsSaving(true);
-    try {
-      await deleteRestaurantMenuItem(id);
-      setItems((prev) => prev.filter((i) => i.id !== id));
-      cachedMenuItems = (cachedMenuItems || []).filter((i) => i.id !== id);
-      notifyMenuChanged();
+  const removeMutation = useMutation({
+    mutationFn: (id: number) => deleteRestaurantMenuItem(id),
+    onSuccess: (_data, id) => {
+      queryClient.setQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items(), (prev) =>
+        (prev ?? []).filter((i) => i.id !== id)
+      );
+      invalidateStats();
       toast.success("Menu item deleted successfully");
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to delete menu item:", error);
       toast.error("Failed to delete menu item");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
 
-  const toggleItemVisibility = useCallback(async (id: number, isVisible: boolean) => {
-    setIsSaving(true);
-    try {
-      const updatedItem = await updateRestaurantMenuItem(id, { is_visible: isVisible });
-      setItems((prev) =>
-        prev.map((i) => (i.id === id ? updatedItem : i))
+  const toggleVisibilityMutation = useMutation({
+    mutationFn: ({ id, isVisible }: { id: number; isVisible: boolean }) =>
+      updateRestaurantMenuItem(id, { is_visible: isVisible }),
+    onMutate: async ({ id, isVisible }) => {
+      // Optimistic update so the toggle switch feels instant.
+      await queryClient.cancelQueries({ queryKey: restaurantMenuKeys.items() });
+      const previous = queryClient.getQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items());
+      queryClient.setQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items(), (prev) =>
+        (prev ?? []).map((i) => (i.id === id ? { ...i, is_visible: isVisible } : i))
       );
-      cachedMenuItems = (cachedMenuItems || []).map((i) =>
-        i.id === id ? updatedItem : i
-      );
-      notifyMenuChanged();
-      toast.success(`Menu item ${isVisible ? "enabled" : "disabled"}`);
-      return updatedItem;
-    } catch (error) {
+      return { previous };
+    },
+    onError: (error, _vars, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(restaurantMenuKeys.items(), context.previous);
+      }
       console.error("Failed to toggle menu item visibility:", error);
       toast.error("Failed to toggle menu item visibility");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+    onSuccess: (updatedItem, { isVisible }) => {
+      queryClient.setQueryData<RestaurantMenuItem[]>(restaurantMenuKeys.items(), (prev) =>
+        (prev ?? []).map((i) => (i.id === updatedItem.id ? updatedItem : i))
+      );
+      toast.success(`Menu item ${isVisible ? "enabled" : "disabled"}`);
+    },
+  });
+
+  const addMenuItem = useCallback(
+    (item: { name: string; price: number; type: string; category: number }) =>
+      addMutation.mutateAsync(item),
+    [addMutation]
+  );
+
+  const updateMenuItem = useCallback(
+    (id: number, item: Partial<RestaurantMenuItem>) =>
+      updateMutation.mutateAsync({ id, item }),
+    [updateMutation]
+  );
+
+  const removeMenuItem = useCallback(
+    (id: number) => removeMutation.mutateAsync(id),
+    [removeMutation]
+  );
+
+  const toggleItemVisibility = useCallback(
+    (id: number, isVisible: boolean) =>
+      toggleVisibilityMutation.mutateAsync({ id, isVisible }),
+    [toggleVisibilityMutation]
+  );
+
+  const refetch = useCallback(async () => {
+    await Promise.all([
+      itemsQuery.refetch(),
+      categoriesQuery.refetch(),
+      statsQuery.refetch(),
+    ]);
+  }, [itemsQuery, categoriesQuery, statsQuery]);
 
   return {
     items,
     categories,
     stats,
     isLoading,
-    isSaving,
+    isSaving:
+      addMutation.isPending ||
+      updateMutation.isPending ||
+      removeMutation.isPending ||
+      toggleVisibilityMutation.isPending,
     addMenuItem,
     updateMenuItem,
     removeMenuItem,
     toggleItemVisibility,
     getCategoryName,
-    refetch: loadData,
+    refetch,
   };
 };
