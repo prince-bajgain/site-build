@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   getRestaurantCategories,
@@ -9,119 +10,102 @@ import {
   deleteRestaurantCategory,
   type RestaurantCategory,
 } from "@/services/client/website-builder/restro-category.api";
-
-let cachedCategories: RestaurantCategory[] | null = null;
-let cachedCategoriesPromise: Promise<RestaurantCategory[]> | null = null;
-
-const notifyCategoryChanged = () => {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event("restaurant-categories-changed"));
-  }
-};
+import { restaurantMenuKeys } from "@/hooks/client/website-builder/use-restaurant-menu-items";
 
 export const useRestaurantCategories = (enabled: boolean = true) => {
-  const [categories, setCategories] = useState<RestaurantCategory[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const queryClient = useQueryClient();
 
-  const loadCategories = useCallback(async () => {
-    if (!enabled) {
-      setIsLoading(false);
-      return;
-    }
+  // Same query key as the categories query inside useRestaurantMenuItems —
+  // one shared cache entry, no custom window events needed to sync them.
+  const categoriesQuery = useQuery({
+    queryKey: restaurantMenuKeys.categories(),
+    queryFn: getRestaurantCategories,
+    enabled,
+    staleTime: 5 * 60 * 1000,
+  });
 
-    if (cachedCategories) {
-      setCategories(cachedCategories);
-      setIsLoading(false);
-      return;
-    }
+  const categories: RestaurantCategory[] = categoriesQuery.data ?? [];
 
-    setIsLoading(true);
-    try {
-      const fetchedCategories = cachedCategoriesPromise
-        ? await cachedCategoriesPromise
-        : await (cachedCategoriesPromise = getRestaurantCategories());
+  const invalidate = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: restaurantMenuKeys.categories() });
+    // menu rows display category.name via getCategoryName(item.category),
+    // so a rename should refresh items too.
+    queryClient.invalidateQueries({ queryKey: restaurantMenuKeys.items() });
+  }, [queryClient]);
 
-      cachedCategories = fetchedCategories;
-      cachedCategoriesPromise = null;
-      setCategories(fetchedCategories);
-    } catch (error) {
-      cachedCategoriesPromise = null;
-      console.error("Failed to load restaurant categories:", error);
-      toast.error("Failed to load restaurant categories");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [enabled]);
-
-  useEffect(() => {
-    void loadCategories();
-  }, [loadCategories]);
-
-  const addCategory = useCallback(async (name: string) => {
-    setIsSaving(true);
-    try {
-      const newCategory = await createRestaurantCategory({ name });
-      setCategories((prev) => [newCategory, ...prev]);
-      cachedCategories = [newCategory, ...(cachedCategories || [])];
-      notifyCategoryChanged();
+  const addMutation = useMutation({
+    mutationFn: (name: string) => createRestaurantCategory({ name }),
+    onSuccess: (newCategory) => {
+      queryClient.setQueryData<RestaurantCategory[]>(
+        restaurantMenuKeys.categories(),
+        (prev) => [newCategory, ...(prev ?? [])]
+      );
+      invalidate();
       toast.success("Category added successfully");
-      return newCategory;
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to create category:", error);
       toast.error("Failed to create category");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
 
-  const updateCategory = useCallback(async (slug: string, name: string) => {
-    setIsSaving(true);
-    try {
-      const updatedCategory = await updateRestaurantCategory(slug, { name });
-      setCategories((prev) =>
-        prev.map((cat) => (cat.slug === slug ? updatedCategory : cat))
+  const updateMutation = useMutation({
+    mutationFn: ({ slug, name }: { slug: string; name: string }) =>
+      updateRestaurantCategory(slug, { name }),
+    onSuccess: (updatedCategory, { slug }) => {
+      queryClient.setQueryData<RestaurantCategory[]>(
+        restaurantMenuKeys.categories(),
+        (prev) =>
+          (prev ?? []).map((cat) => (cat.slug === slug ? updatedCategory : cat))
       );
-      cachedCategories = (cachedCategories || []).map((cat) =>
-        cat.slug === slug ? updatedCategory : cat
-      );
-      notifyCategoryChanged();
+      invalidate();
       toast.success("Category updated successfully");
-      return updatedCategory;
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to update category:", error);
       toast.error("Failed to update category");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
 
-  const removeCategory = useCallback(async (slug: string) => {
-    setIsSaving(true);
-    try {
-      await deleteRestaurantCategory(slug);
-      setCategories((prev) => prev.filter((cat) => cat.slug !== slug));
-      cachedCategories = (cachedCategories || []).filter((cat) => cat.slug !== slug);
-      notifyCategoryChanged();
+  const removeMutation = useMutation({
+    mutationFn: (slug: string) => deleteRestaurantCategory(slug),
+    onSuccess: (_data, slug) => {
+      queryClient.setQueryData<RestaurantCategory[]>(
+        restaurantMenuKeys.categories(),
+        (prev) => (prev ?? []).filter((cat) => cat.slug !== slug)
+      );
+      invalidate();
       toast.success("Category deleted successfully");
-    } catch (error) {
+    },
+    onError: (error) => {
       console.error("Failed to delete category:", error);
       toast.error("Failed to delete category");
-      throw error;
-    } finally {
-      setIsSaving(false);
-    }
-  }, []);
+    },
+  });
+
+  const addCategory = useCallback(
+    (name: string) => addMutation.mutateAsync(name),
+    [addMutation]
+  );
+
+  const updateCategory = useCallback(
+    (slug: string, name: string) => updateMutation.mutateAsync({ slug, name }),
+    [updateMutation]
+  );
+
+  const removeCategory = useCallback(
+    (slug: string) => removeMutation.mutateAsync(slug),
+    [removeMutation]
+  );
 
   return {
     categories,
-    isLoading,
-    isSaving,
+    isLoading: categoriesQuery.isLoading && !categoriesQuery.data,
+    isSaving:
+      addMutation.isPending || updateMutation.isPending || removeMutation.isPending,
     addCategory,
     updateCategory,
     removeCategory,
-    refetch: loadCategories,
+    refetch: categoriesQuery.refetch,
   };
 };

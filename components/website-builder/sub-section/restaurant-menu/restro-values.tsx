@@ -8,7 +8,6 @@ import CategoryModal from "@/components/website-builder/modals/restro-modal/cate
 import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import { MenuPanel } from "@/components/website-builder/builders/restro-builder/restro-menu"
 import { useRestaurantMenuItems } from "@/hooks/client/website-builder/use-restaurant-menu-items"
-// controls moved to top properties header; no local import
 
 type ModalMode = "add" | "view" | "edit"
 
@@ -57,13 +56,13 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
             result = result.filter((item) => item.type === "non-veg")
         }
 
-            // Category filter
-            if (activeCategory && activeCategory !== "All") {
-                result = result.filter((item) => getCategoryName(item.category) === activeCategory)
-            }
+        // Category filter
+        if (activeCategory && activeCategory !== "All") {
+            result = result.filter((item) => getCategoryName(item.category) === activeCategory)
+        }
 
         return result
-    }, [items, searchQuery, vegFilter, activeCategory, categories])
+    }, [items, searchQuery, vegFilter, activeCategory, categories, getCategoryName])
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage))
 
@@ -72,7 +71,12 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
         return filtered.slice(start, start + itemsPerPage)
     }, [filtered, currentPage])
 
-    // useRestaurantMenuItems provides getCategoryName
+    // Reset to page 1 whenever the filtered set shrinks below the current page
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(1)
+        }
+    }, [totalPages, currentPage])
 
     const handleViewDetails = (id: number) => {
         const item = items.find((a) => a.id === id)
@@ -154,7 +158,11 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
         category: getCategoryName(item.category),
     }))
 
-    if (isLoading) {
+    // Only show the full-page loader on the very first load when there's no
+    // cached data yet. Subsequent background refetches (from TanStack Query's
+    // staleTime/invalidation) keep the existing rows visible instead of
+    // blanking the whole panel.
+    if (isLoading && items.length === 0) {
         return (
             <div className="mx-4 my-4 overflow-hidden border border-border bg-background">
                 <div className="flex items-center justify-center py-8">
@@ -167,18 +175,18 @@ export default function RestroMenuSection({ searchQuery: initialSearchQuery = ""
     return (
         <>
             <div className="mx-4 my-4 overflow-hidden border border-border bg-background">
-                                <MenuPanel 
-                                    rows={rows} 
-                                    categories={categories.map((c) => c.name)}
-                                    activeCategory={activeCategory}
-                                    onCategoryChange={(cat) => setActiveCategory(cat)}
-                                    vegFilter={vegFilter}
-                                    onVegFilterChange={(v) => setVegFilter(v)}
-                                    onViewDetails={(id) => handleViewDetails(parseInt(id))}
-                                    onEditDetails={(id) => handleEditDetails(parseInt(id))}
-                                    onDeleteDetails={(id) => handleDeleteDetails(parseInt(id))}
-                                    onToggleVisibility={handleToggleVisibility}
-                                />
+                <MenuPanel
+                    rows={rows}
+                    categories={categories.map((c) => c.name)}
+                    activeCategory={activeCategory}
+                    onCategoryChange={(cat) => setActiveCategory(cat)}
+                    vegFilter={vegFilter}
+                    onVegFilterChange={(v) => setVegFilter(v)}
+                    onViewDetails={(id) => handleViewDetails(parseInt(id))}
+                    onEditDetails={(id) => handleEditDetails(parseInt(id))}
+                    onDeleteDetails={(id) => handleDeleteDetails(parseInt(id))}
+                    onToggleVisibility={handleToggleVisibility}
+                />
                 <div className="flex items-center justify-center py-3">
                     <Pagination
                         currentPage={currentPage}
