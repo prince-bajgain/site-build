@@ -77,7 +77,7 @@ export default function HeroSection() {
   return (
     <main className="w-full bg-background">
       {/* ─── Hero Section ─── */}
-      <section className="relative w-full min-h-190 flex items-center overflow-hidden">
+      <section className="relative w-full min-h-[90vh] md:min-h-190 flex items-center overflow-hidden">
         {/* Background Image */}
         <Image
           src={getImageUrl(heroImageFinalUrl)}
@@ -91,38 +91,39 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/50 z-10" />
 
         {/* Hero Text */}
-        <div className="relative z-20 px-15 lg:px-16 -mt-15">
+        <div className="relative z-20 px-5 sm:px-10 md:px-15 lg:px-16 -mt-10 md:-mt-15">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-background text-6xl lg:text-8xl font-light leading-[1.05] max-w-2xl mb-5 tracking-tight"
+            className="text-background text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-light leading-[1.1] sm:leading-[1.05] max-w-2xl mb-3 sm:mb-5 tracking-tight"
           >
             {heroTitle}
           </h1>
-          <p className="text-background/85 text-base lg:text-lg font-light max-w-md leading-relaxed">
+          <p className="text-background/85 text-sm sm:text-base lg:text-lg font-light max-w-md leading-relaxed">
             {heroSubtitle}
           </p>
         </div>
 
-        {/* ─── Booking Bar ─── */}
-        <div className="absolute bottom-10 left-17 right-17 z-20">
-          <div className="bg-background rounded-full shadow-2xl overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
-
-            {/* Check-In */}
-            <div className="flex flex-col justify-center px-9 py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
-                Check-In
+        {/* ─── Booking Bar (desktop / tablet pill) ─── */}
+ {/* Booking Bar */}
+      <div className="absolute bottom-7 left-1/2 z-10 w-[94%] max-w-6xl -translate-x-1/2 bg-accent p-4 shadow-2xl lg:p-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          {/* Check In */}
+          <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
+            <div className="space-y-2">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
+                Check-in
               </label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
-                    variant="outline"
+                    variant="default"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkIn && "text-slate-400 font-medium",
+                      "w-full h-12 justify-start text-primary font-bold bg-accent hover:bg-foreground border-r-slate-200 rounded-none transition-all px-5",
+                      !checkIn && "text-slate-400 hover:text-secondary font-medium",
                       errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                     {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
                   </Button>
                 </PopoverTrigger>
@@ -137,23 +138,25 @@ export default function HeroSection() {
               </Popover>
               <FieldError message={errors.checkIn} />
             </div>
+          </div>
 
-            {/* Check-Out */}
-            <div className="flex flex-col justify-center px-9 py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
-                Check-Out
+          {/* Check Out */}
+          <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
+            <div className="space-y-2">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
+                Check-out
               </label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
-                    variant="outline"
+                    variant="default"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkOut && "text-slate-400 font-medium",
+                      "w-full h-12 justify-start text-primary font-bold bg-accent hover:bg-foreground border-r-slate-200 rounded-none transition-all px-5",
+                      !checkOut && "text-slate-400 hover:text-secondary font-medium",
                       errors.checkOut && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                     {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
                   </Button>
                 </PopoverTrigger>
@@ -168,48 +171,53 @@ export default function HeroSection() {
               </Popover>
               <FieldError message={errors.checkOut} />
             </div>
+          </div>
 
-            {/* Room Category */}
-            <div className="relative flex flex-col justify-center px-9 py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
-                Room Category
-              </label>
-              <Select
-                value={room}
-                onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
+          {/* Room Category */}
+          <div className="flex flex-col justify-center px-4 lg:border-r border-foreground/20">
+            <label className="mb-2 text-sm font-semibold uppercase tracking-wide text-secondary">
+              Room Category
+            </label>
+            <Select
+              value={room}
+              onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
+            >
+              <SelectTrigger
+                size="default"
+                className={cn(
+                  "w-full h-12 bg-accent text-primary font-bold border-0 shadow-none rounded-none px-0 hover:bg-accent focus:ring-0",
+                  !room && "text-slate-200 font-medium",
+                  errors.room && "border-red-400"
+                )}
               >
-                <SelectTrigger
-                  className={cn(
-                    "h-12 w-60 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0",
-                    errors.room && "border-red-400"
-                  )}
-                >
-                  <SelectValue placeholder="Select room category" />
-                </SelectTrigger>
-                <SelectContent className="rounded-xl">
-                  {room_types.length > 0 &&
-                    room_types.map((r: any) => (
-                      <SelectItem className="text-amber-500" key={r.id} value={String(r.slug)}>
-                        {r.name}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
-              <FieldError message={errors.room} />
-            </div>
+                <SelectValue placeholder="Select a room" />
+              </SelectTrigger>
+              <SelectContent>
+                {room_types.length > 0 &&
+                  room_types.map((r) => (
+                    <SelectItem key={r.id} value={String(r.id)}>
+                      {r.name}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+            <FieldError message={errors.room} />
+          </div>
 
-            {/* CTA */}
-            <div className="flex items-center px-3 py-3">
-              <button
-                onClick={handleCheckAvailability}
-                className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer hover:bg-primary transition-colors duration-200 whitespace-nowrap py-5"
-              >
-                Check Availability
-              </button>
-            </div>
+          {/* Button */}
+          <div className="flex items-center justify-center px-2 mt-5">
+            <Button
+              onClick={handleCheckAvailability}
+              className="h-14 w-full cursor-pointer rounded-none bg-secondary text-sm font-semibold uppercase tracking-wide text-accent hover:bg-secondary/90"
+            >
+              Check Availability
+            </Button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+
+
     </main>
   );
 }
