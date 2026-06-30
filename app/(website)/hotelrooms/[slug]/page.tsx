@@ -5,6 +5,23 @@ import TempFourRoomDetail from "@/template/(templatefour)/suites/[slug]/page";
 import TempFiveRoomDetail from "@/template/(templatefive)/roomsandsuites/[slug]/page";
 import TempEightRoomDetail from "@/template/(templateeight)/hotelrooms/[slug]/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
+import { Metadata } from "next";
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const data = await getCommonHomePageData();
+    const hotelName = data?.header_and_hero?.title || "";
+    const description = data?.header_and_hero?.sub_title || "";
+
+    return {
+      title: `Rooms | ${hotelName}`,
+      description,
+    };
+  } catch {
+    return { title: "Rooms" };
+  }
+}
 
 export default async function RoomDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();

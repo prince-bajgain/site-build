@@ -12,7 +12,7 @@ function RoomCard({ room }: { room: RoomType }) {
 
   return (
     <div
-      className="relative group cursor-pointer h-full overflow-hidden"
+      className="relative group cursor-pointer h-[40vh] md:h-[60vh] overflow-hidden"
       onClick={() => router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)}
     >
       <Image
@@ -20,7 +20,7 @@ function RoomCard({ room }: { room: RoomType }) {
         alt={room.name}
         fill
         unoptimized
-        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+        className="object-cover object-center  transition-transform duration-700 group-hover:scale-105"
         sizes="(max-width: 768px) 100vw, 33vw"
       />
 
@@ -69,7 +69,7 @@ export default function LuxuryRoomsSection() {
         )}
 
         {status === "succeeded" && room_types.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" style={{ height: "460px" }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" >
             {room_types.map((room) => (
               <RoomCard key={room.id} room={room} />
             ))}

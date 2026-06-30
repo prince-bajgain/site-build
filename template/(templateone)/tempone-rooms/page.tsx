@@ -129,16 +129,17 @@ const RoomsContent = () => {
                                         <div className="absolute inset-0 bg-primary/10" />
                                     </div>
 
-                                    <div className="flex justify-between px-4 py-3">
-                                        <div>
-                                            <h5 className="text-[20px] font-bold text-primary"
+                                    <div className="flex flex-col sm:flex-row sm:justify-between sm:px-4 sm:py-3">
+                                        <div className="px-4 pt-3 sm:p-0">
+                                            <h5
+                                                className="text-[20px] font-bold text-primary"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                                 dangerouslySetInnerHTML={{
                                                     __html: room.name || "",
-                                                }}>
-                                                {/* {room.name} */}
-                                            </h5>
-                                            <p className="text-[17px] font-medium mt-1 text-primary"
+                                                }}
+                                            />
+                                            <p
+                                                className="text-[17px] font-medium mt-1 text-primary"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                             >
                                                 {room.capacity} Guest · {room.slug}
@@ -146,7 +147,7 @@ const RoomsContent = () => {
                                         </div>
                                         <Link
                                             href={`/hotelrooms/${room.slug}`}
-                                            className="bg-secondary self-center  font-semibold text-accent text-[16px] px-4 py-2"
+                                            className="bg-secondary w-full sm:w-auto sm:self-center font-semibold text-accent text-[16px] text-center px-3 py-2 sm:py-2 mt-3 sm:mt-0"
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             Book Now

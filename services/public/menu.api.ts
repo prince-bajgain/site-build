@@ -10,9 +10,16 @@ export const getMenuCategories = async () => {
 };
 
 //Menu Items
-export const getMenuItems = async () => {
-  const res = await apiClient.get("/api/v1/public/menu-items/");
-  
+export const getMenuItems = async (
+  page = 1,
+  pageSize = 50
+) => {
+  const res = await apiClient.get("/api/v1/public/menu-items/", {
+    params: {
+      page,
+      page_size: pageSize,
+    },
+  });
 
   return MenuItemsResponseSchema.parse(res.data);
 };

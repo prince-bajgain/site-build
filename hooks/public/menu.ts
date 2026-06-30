@@ -11,9 +11,12 @@ export const useMenuCategories = () => {
 };
 
 //Menu Items
-export const useMenuItems = () => {
+export const useMenuItems = (
+  page = 1,
+  pageSize = 50
+) => {
   return useQuery({
-    queryKey: ["menu-items"],
-    queryFn: getMenuItems,
+    queryKey: ["menu-items", page, pageSize],
+    queryFn: () => getMenuItems(page, pageSize),
   });
 };
