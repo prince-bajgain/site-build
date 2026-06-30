@@ -93,7 +93,7 @@ export default function Restaurant() {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10 pt-40">
+        <div className="absolute inset-0 flex items-center px-4 lg:px-8 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
@@ -105,7 +105,7 @@ export default function Restaurant() {
 
       {/* ─── Menu Section ─── */}
       <main className="bg-accent min-h-60">
-        <div className="max-w-7xl mx-auto py-12 px-5 lg:px-10">
+        <div className="max-w-7xl mx-auto py-12 px-4 lg:px-8">
 
           {/* Filter Tabs */}
           <div className="flex items-center gap-3 flex-wrap mb-10">

@@ -73,7 +73,7 @@ const Facility = () => {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10 pt-40">
+        <div className="absolute inset-0 flex items-center px-4 lg:px-8 pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
@@ -85,7 +85,7 @@ const Facility = () => {
 
       {/* ─── Facilities Section ─── */}
       <main className="bg-accent">
-        <div className="max-w-7xl mx-auto py-16 px-5 lg:px-10">
+        <div className="max-w-7xl mx-auto py-16 px-4 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-primary/20 bg-accent">
             {facilities && facilities.length > 0 ? (
               facilities.map((facility) => (

@@ -159,8 +159,8 @@ export default function RoomsSuites() {
             </section>
 
             {/* Rooms Section */}
-            <main className="bg-accent min-h-screen px-6 lg:px-8 py-12">
-                <div className="max-w-7xl mx-auto">
+            <main className="bg-accent min-h-screen px-4 lg:px-8 py-12">
+                <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
                     {/* Filter Buttons */}
                     <div className="flex items-center gap-3 flex-wrap mb-10">
