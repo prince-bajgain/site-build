@@ -78,7 +78,7 @@ export default function Gallery() {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10">
+        <div className="absolute inset-0 flex items-center px-4 lg:px-8">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
             className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
@@ -89,7 +89,7 @@ export default function Gallery() {
       </section>
 
       {/* FILTER BUTTONS */}
-      <section className="max-w-7xl mx-auto py-12 px-5 lg:px-10">
+      <section className="max-w-7xl mx-auto py-12 px-4 lg:px-8">
         <div className="flex flex-wrap gap-3">
           {categories.map((cat) => (
             <button
@@ -99,8 +99,8 @@ export default function Gallery() {
                 setPage(1);  // Reset to page 1 on category change
               }}
               className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${activeCategory === cat.slug
-                  ? "bg-primary text-accent border-primary"
-                  : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
+                ? "bg-primary text-accent border-primary"
+                : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
                 }`}
             >
               {cat.name}
@@ -110,7 +110,7 @@ export default function Gallery() {
       </section>
 
       {/* GALLERY GRID */}
-      <section className="max-w-7xl mx-auto px-5 lg:px-10 pb-16">
+      <section className="max-w-7xl mx-auto px-4 lg:px-8 pb-16">
         <div className="relative min-h-56">
           {/* Loading Overlay */}
           {isLoading && (

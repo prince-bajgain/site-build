@@ -11,8 +11,8 @@ export default function LeadershipTeamSection() {
   const { data: teamsData = [], isLoading } = useTeams();
 
   return (
-    <section className="bg-accent py-14 lg:py-16 w-full">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="bg-accent">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 bg-accent py-14 lg:py-16 w-full">
 
         {/* Header */}
         <div className="mb-10">

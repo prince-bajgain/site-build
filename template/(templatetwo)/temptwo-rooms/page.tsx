@@ -148,10 +148,10 @@ export default function RoomsSuites() {
                     sizes="100vw"
                 />
                 <div className="absolute inset-0 bg-primary/20" />
-                <div className="absolute inset-0 flex items-center px-5 lg:px-10">
+                 <div className="absolute inset-0 flex items-center  pt-40">
                     <h1
                         style={{ fontFamily: "var(--font-playfair)" }}
-                        className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
+                        className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
                     >
                         Rooms & Suites
                     </h1>
@@ -159,8 +159,8 @@ export default function RoomsSuites() {
             </section>
 
             {/* Rooms Section */}
-            <main className="bg-accent min-h-screen px-6 lg:px-8 py-12">
-                <div className="max-w-7xl mx-auto">
+            <main className="bg-accent min-h-screen px-4 lg:px-8 py-12">
+                <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
                     {/* Filter Buttons */}
                     <div className="flex items-center gap-3 flex-wrap mb-10">

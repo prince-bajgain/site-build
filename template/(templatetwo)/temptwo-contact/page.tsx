@@ -125,7 +125,7 @@ const Contact = () => {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10">
+        <div className="absolute inset-0 flex items-center px-4 lg:px-8">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
             className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
@@ -137,7 +137,7 @@ const Contact = () => {
 
       {/* ─── Contact Section ─── */}
       <section className="bg-background py-16 ">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="flex flex-col md:flex-row gap-8">
 
             {/* Left Side */}

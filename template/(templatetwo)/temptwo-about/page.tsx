@@ -53,10 +53,10 @@ export default function AboutUsPage() {
         />
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10 pt-40">
+        <div className="absolute inset-0 flex items-center  pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
           >
             {aboutUs?.banner_title || "About Us"}
           </h1>
