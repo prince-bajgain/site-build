@@ -8,6 +8,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
 import ContactSection from "../landing/component/ContactSection";
+import Pagination from "@/components/common/pagination";
 
 
 function RoomCard({ room }: { room: Room }) {
@@ -72,7 +73,10 @@ const Retreats = () => {
     const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "ALL");
     const router = useRouter();
 
-    const { data: rooms, isLoading } = useRooms();
+    const [page, setPage] = useState(1)
+    const { data: roomResponse, isLoading } = useRooms(undefined, page)
+    const roomList = roomResponse?.data ?? []
+    const totalPages = roomResponse?.totalPages ?? 0
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -92,7 +96,7 @@ const Retreats = () => {
         }
     }, [searchParams]);
 
-    const roomList = (rooms as any)?.results ?? rooms ?? [];
+
 
     const mappedRooms = roomList.map((room: any) => {
         const image =
@@ -166,7 +170,10 @@ const Retreats = () => {
                         {categories.map((cat, index) => (
                             <button
                                 key={index}
-                                onClick={() => setActiveCategory(cat)}
+                                onClick={() => {
+                                    setActiveCategory(cat)
+                                    setPage(1)
+                                }}
                                 className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${activeCategory === cat
                                     ? "text-light-4 font-medium"
                                     : "text-neutral-8 hover:text-light-4"
@@ -197,9 +204,23 @@ const Retreats = () => {
                             </div>
                         )}
                     </div>
+
+                    {/* Pagination */}
+                    {totalPages > 1 && (
+                        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                            <Pagination
+                                currentPage={page}
+                                totalPages={totalPages}
+                                onPageChange={(p) => {
+                                    setPage(p)
+                                    window.scrollTo({ top: 0, behavior: "smooth" })
+                                }}
+                            />
+                        </div>
+                    )}
                 </div>
             </main>
-            <ContactSection/>
+            <ContactSection />
         </div>
     );
 };

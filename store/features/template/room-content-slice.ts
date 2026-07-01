@@ -31,10 +31,10 @@ type RoomContentState = {
 
   roomFacilityCategories: RoomFacilityCategory[];
   roomFacilityCategoriesStatus:
-  | "idle"
-  | "loading"
-  | "succeeded"
-  | "failed";
+    | "idle"
+    | "loading"
+    | "succeeded"
+    | "failed";
   roomFacilityCategoriesError: string | null;
 
   roomFacilityItems: RoomFacilityItem[];
@@ -45,9 +45,6 @@ type RoomContentState = {
   roomTypesStatus: "idle" | "loading" | "succeeded" | "failed";
   roomTypesError: string | null;
 };
-
-
-
 
 
 const initialState: RoomContentState = {
@@ -72,7 +69,6 @@ const initialState: RoomContentState = {
   roomTypesStatus: "idle",
   roomTypesError: null,
 };
-
 
 
 export const fetchRoomContent = createAsyncThunk(
@@ -103,7 +99,6 @@ export const fetchRoomFacilityCategories = createAsyncThunk(
   "roomContent/fetchRoomFacilityCategories",
   async () => {
     const res = await getRoomFacilityCategories();
-
     return res;
   }
 );
@@ -138,7 +133,7 @@ const roomContentSlice = createSlice({
       state.roomFacilityItems = action.payload;
       state.roomFacilityItemsStatus = "succeeded";
     },
-    
+
     setRoomContentLoading: (state) => {
       state.roomStatus = "loading";
     },
@@ -153,34 +148,26 @@ const roomContentSlice = createSlice({
 
   extraReducers: (builder) => {
 
-
+    // Fetch Rooms
     builder
       .addCase(fetchRoomContent.pending, (state) => {
         state.roomStatus = "loading";
         state.error = null;
       })
       .addCase(fetchRoomContent.fulfilled, (state, action) => {
-        // Handle both full response and results array
-        if (Array.isArray(action.payload)) {
-          state.rooms = action.payload;
-          state.currentPage = 1;
-          state.totalPages = 1;
-          state.totalCount = action.payload.length;
-        } else if (action.payload?.results) {
-          state.rooms = action.payload.results;
-          state.currentPage = action.payload.current_page || 1;
-          state.totalPages = action.payload.total_pages || 1;
-          state.totalCount = action.payload.count || 0;
-        }
+        const payload = action.payload;
+        state.rooms = payload.data ?? [];
+        state.currentPage = payload.currentPage ?? 1;
+        state.totalPages = payload.totalPages ?? 1;
+        state.totalCount = payload.count ?? 0;
         state.roomStatus = "succeeded";
       })
       .addCase(fetchRoomContent.rejected, (state, action) => {
         state.roomStatus = "failed";
-        state.error =
-          action.error.message ?? "Failed to load room content";
+        state.error = action.error.message ?? "Failed to load room content";
       });
 
-
+    // Fetch Room Facility Categories
     builder
       .addCase(fetchRoomFacilityCategories.pending, (state) => {
         state.roomFacilityCategoriesStatus = "loading";
@@ -196,6 +183,7 @@ const roomContentSlice = createSlice({
           action.error.message ?? "Failed to load categories";
       });
 
+    // Fetch Room Types
     builder
       .addCase(fetchRoomTypes.pending, (state) => {
         state.roomTypesStatus = "loading";
@@ -211,6 +199,7 @@ const roomContentSlice = createSlice({
           action.error.message ?? "Failed to load room types";
       });
 
+    // Fetch Room Facility Items
     builder
       .addCase(fetchRoomFacilityItems.pending, (state) => {
         state.roomFacilityItemsStatus = "loading";
@@ -229,7 +218,6 @@ const roomContentSlice = createSlice({
 });
 
 
-
 export const {
   setRoomContent,
   setRoomFacilityCategories,
@@ -240,6 +228,6 @@ export const {
   setRoomFacilityItems,
 } = roomContentSlice.actions;
 
-export type { RoomContentState , RoomType, RoomFacilityItem };
+export type { RoomContentState, RoomType, RoomFacilityItem };
 
 export default roomContentSlice.reducer;

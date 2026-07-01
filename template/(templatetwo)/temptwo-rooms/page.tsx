@@ -72,15 +72,18 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 }
 
 export default function RoomsSuites() {
-    const ITEMS_PER_PAGE = 6;
     const { data: banner } = useBanners();
     const searchParams = useSearchParams();
-    const [currentPage, setCurrentPage] = useState(1);
+    const [page, setPage] = useState(1);
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    const { data: rooms, isLoading } = useRooms(0);
+    // Pass page to the hook — roomTypeId 0 means no filter
+    const { data: roomResponse, isLoading } = useRooms(0, page);
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
+
+    const roomList = roomResponse?.data ?? [];
+    const totalPages = roomResponse?.totalPages ?? 0;
 
     useEffect(() => {
         if (roomTypesData?.length) {
@@ -94,48 +97,32 @@ export default function RoomsSuites() {
         if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
-    const roomList = (rooms as any)?.results ?? rooms ?? [];
-
-    const mappedRooms = roomList.map((room: any) => {
-        const image =
-            room.room_image?.[0]?.image ||
-            room.main_image ||
-            "/";
-
-        return {
-            id: room.id,
-            name: room.name || `Room ${room.room_number}`,
-            price: Number(room.price),
-            capacity: room.capacity || 0,
-            room_number: room.room_number,
-            type: room.room_type?.name || "Standard",
-            slug: room.slug,
-            category: room.room_type?.name?.toUpperCase() || "SINGLE",
-            image,
-        };
-    }) || [];
-
+    // Reset to page 1 when category changes
     useEffect(() => {
-        setCurrentPage(1);
+        setPage(1);
     }, [activeCategory]);
+
+    const mappedRooms = roomList.map((room: any) => ({
+        id: room.id,
+        name: room.name || `Room ${room.room_number}`,
+        price: Number(room.price),
+        capacity: room.capacity || 0,
+        room_number: room.room_number,
+        type: room.room_type?.name || "Standard",
+        slug: room.slug,
+        category: room.room_type?.name?.toUpperCase() || "SINGLE",
+        image: room.room_image?.[0]?.image || room.main_image || "/",
+    }));
 
     const filteredRooms =
         activeCategory === "ALL"
             ? mappedRooms
             : mappedRooms.filter((room: { category: string }) => room.category === activeCategory);
 
-    const totalPages = Math.ceil(filteredRooms.length / ITEMS_PER_PAGE);
-
-    const paginatedRooms = filteredRooms.slice(
-        (currentPage - 1) * ITEMS_PER_PAGE,
-        currentPage * ITEMS_PER_PAGE
-    );
-
-    if (isLoading || RoomTypesLoading) {
-        return <RoomsSkeleton />;
-    }
+    if (isLoading || RoomTypesLoading) return <RoomsSkeleton />;
 
     return (
+
         <div className="bg-accent">
             {/* Hero */}
             <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -148,7 +135,7 @@ export default function RoomsSuites() {
                     sizes="100vw"
                 />
                 <div className="absolute inset-0 bg-primary/20" />
-                 <div className="absolute inset-0 flex items-center  pt-40">
+                <div className="absolute inset-0 flex items-center  pt-40">
                     <h1
                         style={{ fontFamily: "var(--font-playfair)" }}
                         className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
@@ -168,11 +155,10 @@ export default function RoomsSuites() {
                             <button
                                 key={category}
                                 onClick={() => setActiveCategory(category)}
-                                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${
-                                    activeCategory === category
+                                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${activeCategory === category
                                         ? "bg-primary text-accent border-primary"
                                         : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
-                                }`}
+                                    }`}
                             >
                                 {category}
                             </button>
@@ -181,22 +167,27 @@ export default function RoomsSuites() {
 
                     {/* Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                        {paginatedRooms.map((room: Room) => (
+                        {filteredRooms.map((room: Room) => (
                             <RoomCard key={room.id} room={room} />
                         ))}
                     </div>
 
                     {/* Pagination */}
                     {totalPages > 1 && (
-                        <div className="flex items-center justify-center border-t border-primary/20 pt-8">
+                        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
                             <Pagination
-                                currentPage={currentPage}
+                                currentPage={page}
                                 totalPages={totalPages}
-                                onPageChange={(page) => setCurrentPage(page)}
+                                onPageChange={(p) => {
+                                    setPage(p);
+                                    window.scrollTo({ top: 0, behavior: "smooth" });
+                                }}
                             />
                         </div>
                     )}
                 </div>
+
+
             </main>
             <ContactSection />
         </div>

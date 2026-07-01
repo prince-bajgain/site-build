@@ -12,6 +12,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
 import ContactSection from "../landing/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
+import Pagination from "@/components/common/pagination";
 
 type MappedRoom = {
     id: number;
@@ -92,7 +93,9 @@ export default function RoomsPage() {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    const { data: roomsData, isLoading } = useRooms();
+    const [page, setPage] = useState(1)
+    const { data: roomResponse, isLoading } = useRooms(undefined, page)
+
     const { data: roomTypesData, isLoading: roomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -109,7 +112,8 @@ export default function RoomsPage() {
         }
     }, [roomTypesData]);
 
-    const roomList = (roomsData as any)?.results ?? roomsData ?? [];
+    const roomList = roomResponse?.data ?? []
+    const totalPages = roomResponse?.totalPages ?? 0
 
     const mappedRooms: MappedRoom[] = roomList.map((room: any) => {
         const image =
@@ -197,6 +201,20 @@ export default function RoomsPage() {
                         </p>
                     </div>
                 )}
+
+                {totalPages > 1 && (
+                    <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                        <Pagination
+                            currentPage={page}
+                            totalPages={totalPages}
+                            onPageChange={(p) => {
+                                setPage(p)
+                                window.scrollTo({ top: 0, behavior: "smooth" })
+                            }}
+                        />
+                    </div>
+                )}
+
             </section>
             <ContactSection />
         </main>
