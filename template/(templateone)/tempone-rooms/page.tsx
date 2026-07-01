@@ -12,6 +12,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
+import Pagination from "@/components/common/pagination";
 
 
 
@@ -27,7 +28,12 @@ const RoomsContent = () => {
         if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
-    const { data: rooms, isLoading } = useRooms();
+    const [page, setPage] = useState(1)
+    const { data: roomResponse, isLoading } = useRooms(undefined, page)
+
+    const roomList = roomResponse?.data ?? []
+    const totalPages = roomResponse?.totalPages ?? 0
+
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -36,8 +42,6 @@ const RoomsContent = () => {
             setCategories(["ALL", ...roomCategories]);
         }
     }, [roomTypesData]);
-
-    const roomList = (rooms as any)?.results ?? rooms ?? [];
 
     const mappedRooms = roomList.map((room: any) => {
         const image =
@@ -159,6 +163,20 @@ const RoomsContent = () => {
                     )}
 
                 </div>
+                {/* Pagination */}
+                {totalPages > 1 && (
+                    <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                        <Pagination
+                            currentPage={page}
+                            totalPages={totalPages}
+                            onPageChange={(p) => {
+                                setPage(p)
+                                window.scrollTo({ top: 0, behavior: "smooth" })
+                            }}
+                        />
+                    </div>
+                )}
+
             </section>
             <ContactSection />
         </div>
