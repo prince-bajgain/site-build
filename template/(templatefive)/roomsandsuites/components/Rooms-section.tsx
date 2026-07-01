@@ -1,5 +1,6 @@
 "use client";
 
+import Pagination from "@/components/common/pagination";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
@@ -7,14 +8,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type Room = {
-  id: number;
-  name: string;
-  category: "standard" | "deluxe" | "suite";
-  image: string;
-  amenities: string[];
-  price: number;
-};
+
 
 export default function RoomsGridSection() {
   const router = useRouter();
@@ -29,7 +23,10 @@ export default function RoomsGridSection() {
     }
   }, [searchParams]);
 
-  const { data: rooms, isLoading } = useRooms();
+  const [page, setPage] = useState(1)
+  const { data: roomResponse, isLoading } = useRooms(undefined, page)
+  const roomList = roomResponse?.data ?? []
+  const totalPages = roomResponse?.totalPages ?? 0
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
   useEffect(() => {
@@ -42,31 +39,24 @@ export default function RoomsGridSection() {
     }
   }, [roomTypesData]);
 
-  const mappedRooms =
-    (rooms as any)?.map((room: any) => {
-      const image =
-        room.images?.[0]?.image ||
-        room.main_image ||
-        "/placeholder.jpg"; // fallback prevents crash
+  const mappedRooms = roomList.map((room: any) => {
+    const image =
+      room.images?.[0]?.image ||
+      room.main_image ||
+      "/placeholder.jpg";
 
-
-      return {
-        id: room.id,
-        name: room.name || `Room ${room.room_number}`,
-        price: Number(room.price),
-        slug: room.slug || `room-${room.id}`,
-        guests: room.capacity || 0,
-        amenities: room.facilities || [],
-
-        // room_type is OBJECT → use name safely
-        type: room.room_type?.name || "Standard",
-
-        // normalize category safely
-        category: room.room_type?.name?.toUpperCase() || "SINGLE",
-
-        image,
-      };
-    }) || [];
+    return {
+      id: room.id,
+      name: room.name || `Room ${room.room_number}`,
+      price: Number(room.price),
+      slug: room.slug || `room-${room.id}`,
+      guests: room.capacity || 0,
+      amenities: room.facilities || [],
+      type: room.room_type?.name || "Standard",
+      category: room.room_type?.name?.toUpperCase() || "SINGLE",
+      image,
+    };
+  })
 
   const filteredRooms =
     activeCategory === "ALL"
@@ -94,7 +84,10 @@ export default function RoomsGridSection() {
         {categories.map((category, index) => (
           <button
             key={index}
-            onClick={() => setActiveCategory(category)}
+            onClick={() => {
+              setActiveCategory(category)
+              setPage(1)
+            }}
             className={`border cursor-pointer px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
               ${activeCategory === category
                 ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
@@ -122,7 +115,7 @@ export default function RoomsGridSection() {
               className="group flex flex-col"
             >
               <div className="relative aspect-5/3 overflow-hidden"
-              onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
+                onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                 <Image
                   src={getImageUrl(room.image)}
                   fill
@@ -134,9 +127,9 @@ export default function RoomsGridSection() {
 
               <div className="flex flex-col gap-3 p-4">
                 <p className="text-xl font-semibold text-[#1a1a1a]"
-                dangerouslySetInnerHTML={{
-            __html: room.name || "",
-          }}>
+                  dangerouslySetInnerHTML={{
+                    __html: room.name || "",
+                  }}>
                   {/* {room.name} */}
                 </p>
 
@@ -168,6 +161,19 @@ export default function RoomsGridSection() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={(p) => {
+              setPage(p)
+              window.scrollTo({ top: 0, behavior: "smooth" })
+            }}
+          />
         </div>
       )}
     </section>

@@ -9,9 +9,14 @@ export const getRooms = async (roomTypeId?: number, page: number = 1) => {
     url += `&room_type=${roomTypeId}`;
   }
   const res = await apiClient.get(url);
-  
-  // Return the full data object with pagination info
-  return res.data.data.results;
+  const api = res.data.data;
+
+  return {
+    data: api.results ?? [],
+    totalPages: api.total_pages ?? 0,
+    currentPage: api.current_page ?? 1,
+    count: api.count ?? 0,
+  };
 };
 
 //Get Single Room By Slug
