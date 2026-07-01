@@ -21,6 +21,9 @@ import TemplateNineLayout from "@/template/(templateNine)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 import TemplateEightLayout from "@/template/(templateeight)/layout";
 
+import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import type { Metadata } from "next";
+
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, ComponentType<any>> = {
   "template-5": TempFiveHome,
@@ -182,6 +185,20 @@ const resolveCurrentOrganization = (
     theme: theme,
   };
 };
+
+//metadata of homepage
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getCommonHomePageData();
+
+  return {
+    title: data?.header_and_hero?.title ?? "",
+    description: data?.header_and_hero?.sub_title ?? "",
+    icons: {
+      icon: data?.header_and_hero?.logo || "",
+    },
+  };
+}
+
 
 export default async function Page() {
   const requestHeaders = await headers();

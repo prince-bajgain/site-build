@@ -60,7 +60,7 @@ const Navbar = () => {
             >
                 <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto px-4 lg:px-8 ">
 
-                    <Link href="/landing" className="flex items-center">
+                    <Link href="/" className="flex items-center">
                         <Image
                             src={getImageUrl(header_and_hero?.logo)}
                             alt="Hotel Logo"
