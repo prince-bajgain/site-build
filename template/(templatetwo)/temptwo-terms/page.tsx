@@ -15,7 +15,7 @@ export default function TermsAndConditionsPage() {
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
          <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.terms_and_conditions_page) || "/placeholder.jpg"} title="Terms & Conditions"/>
 
-        <div className="space-y-8 text-[15px] leading-[1.85] text-foreground mt-10"
+        <div className="py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-neutal-9"
         style={{
           fontFamily: "'Cormorant Garamond', serif"
         }}
