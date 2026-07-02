@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sliders } from "lucide-react";
+import { InfoIcon, Sliders } from "lucide-react";
 
 import { ApiThemeConfig, ThemeColorKey } from "./types";
 
@@ -24,12 +24,32 @@ const COLOR_KEYS: ThemeColorKey[] = [
   "foreground_color",
 ];
 
-const LABELS: Record<ThemeColorKey, string> = {
-  primary_color: "Primary Brand (Theme Main)",
-  secondary_color: "Secondary Sub-brand",
-  accent_color: "Accent Color",
-  background_color: "Background Color",
-  foreground_color: "Foreground Color",
+type LABEL_OBJECT = {
+  title: string,
+  tip: string
+}
+
+const LABELS: Record<ThemeColorKey, LABEL_OBJECT> = {
+  primary_color: {
+    title:"Primary Color",
+    tip: "Main brand color, CTAs, buttons, icons, links",
+  },
+  secondary_color: {
+    title:"Secondary Color",
+    tip: "Accent brand color, eyebrows, badges, highlights",
+  },
+   accent_color: {
+    title:"Accent Color",
+    tip: "Card backgrounds, hover states, decorative selections, feature boxes",
+  },
+   background_color: {
+    title:"Background Color",
+    tip: "Website background, cards, forms, sections",
+  },
+   foreground_color: {
+    title:"Foreground Color",
+    tip: "Headings, body texts, icons, borders",
+  },
 };
 
 const HEX_COLOR_REGEX = /^#([0-9A-F]{6})$/i;
@@ -57,10 +77,17 @@ export default function ThemeCustomizer({
           const isValidHex = HEX_COLOR_REGEX.test(value);
 
           return (
-            <div key={key} className="space-y-2 group">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">
-                {LABELS[key]}
+            <div key={key} className="group flex flex-col gap-1">
+              <Label className="text-md font-semibold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">
+                {LABELS[key].title}
               </Label>
+              <div className="flex">
+                 <span className="bg-gray-100 text-black/60 items-center text-sm flex gap-3 rounded-full p-2 mb-2">
+                  <InfoIcon size={15}/>
+                 <span>{LABELS[key].tip}</span>
+                 </span>
+              </div>
+             
 
               <div className="flex items-center gap-2">
                 <div className="relative flex items-center justify-center h-10 w-12 rounded-md border border-inputfield bg-inputfield shadow-inner overflow-hidden">
