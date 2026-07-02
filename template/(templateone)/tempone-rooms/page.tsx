@@ -12,8 +12,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../templateone-home/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
-
-
+import Pagination from "@/components/common/pagination";
 
 const RoomsContent = () => {
     const { data: banner } = useBanners();
@@ -27,7 +26,18 @@ const RoomsContent = () => {
         if (categoryQuery) setActiveCategory(categoryQuery);
     }, [searchParams]);
 
-    const { data: rooms, isLoading } = useRooms();
+    const [page, setPage] = useState(1);
+
+    // Reset to page 1 whenever the category filter changes
+    useEffect(() => {
+        setPage(1);
+    }, [activeCategory]);
+
+    const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page);
+
+    const roomList = roomResponse?.results ?? [];
+    const totalPages = roomResponse?.totalPages ?? 0;
+
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -36,8 +46,6 @@ const RoomsContent = () => {
             setCategories(["ALL", ...roomCategories]);
         }
     }, [roomTypesData]);
-
-    const roomList = (rooms as any)?.results ?? rooms ?? [];
 
     const mappedRooms = roomList.map((room: any) => {
         const image =
@@ -56,7 +64,7 @@ const RoomsContent = () => {
             category: room.room_type?.name?.toUpperCase() || "SINGLE",
             image,
         };
-    }) || [];
+    });
 
     const filteredRooms =
         activeCategory === "ALL"
@@ -93,13 +101,14 @@ const RoomsContent = () => {
                             </button>
                         ))}
                     </div>
+
                     {filteredRooms.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
                             <h3 className="text-xl font-semibold text-foreground/70">
                                 No rooms found
                             </h3>
                             <p className="text-sm text-foreground/20 max-w-sm">
-                                We couldn’t find any rooms in this category. Try selecting a different type or check back later.
+                                We couldn't find any rooms in this category. Try selecting a different type or check back later.
                             </p>
 
                             <button
@@ -110,7 +119,7 @@ const RoomsContent = () => {
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${isFetching ? "opacity-60 pointer-events-none" : ""}`}>
                             {filteredRooms.map((room: Room) => (
                                 <div key={room.id} className="bg-foreground shadow-sm">
                                     <div className="relative w-full aspect-4/3 cursor-pointer" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
@@ -157,8 +166,21 @@ const RoomsContent = () => {
                             ))}
                         </div>
                     )}
-
                 </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                    <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                        <Pagination
+                            currentPage={page}
+                            totalPages={totalPages}
+                            onPageChange={(p) => {
+                                setPage(p);
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                        />
+                    </div>
+                )}
             </section>
             <ContactSection />
         </div>

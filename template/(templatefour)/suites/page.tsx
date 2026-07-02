@@ -12,6 +12,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
 import ContactSection from "../landing/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
+import Pagination from "@/components/common/pagination";
 
 type MappedRoom = {
     id: number;
@@ -92,7 +93,9 @@ export default function RoomsPage() {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    const { data: roomsData, isLoading } = useRooms();
+    const [page, setPage] = useState(1)
+    const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page)
+
     const { data: roomTypesData, isLoading: roomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -109,7 +112,8 @@ export default function RoomsPage() {
         }
     }, [roomTypesData]);
 
-    const roomList = (roomsData as any)?.results ?? roomsData ?? [];
+    const roomList = roomResponse?.results ?? []
+    const totalPages = roomResponse?.totalPages ?? 0
 
     const mappedRooms: MappedRoom[] = roomList.map((room: any) => {
         const image =
@@ -180,10 +184,23 @@ export default function RoomsPage() {
                 </div>
 
                 {/* Room Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredRooms.map((room) => (
-                        <RoomCard key={room.id} room={room} />
-                    ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
+                    {isFetching && filteredRooms.length > 0 ? (
+                        Array.from({ length: 3 }).map((_, i) => (
+                            <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
+                                <div className="h-48 w-full bg-gray-200 animate-pulse" />
+                                <div className="p-4 space-y-3">
+                                    <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
+                                    <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
+                                    <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        filteredRooms.map((room) => (
+                            <RoomCard key={room.id} room={room} />
+                        ))
+                    )}
                 </div>
 
                 {/* Empty State */}
@@ -197,6 +214,20 @@ export default function RoomsPage() {
                         </p>
                     </div>
                 )}
+
+                {totalPages > 1 && (
+                    <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                        <Pagination
+                            currentPage={page}
+                            totalPages={totalPages}
+                            onPageChange={(p) => {
+                                setPage(p)
+                                window.scrollTo({ top: 0, behavior: "smooth" })
+                            }}
+                        />
+                    </div>
+                )}
+
             </section>
             <ContactSection />
         </main>

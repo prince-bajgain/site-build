@@ -45,9 +45,11 @@ const GalleryPage = () => {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
+  const PAGE_SIZE = 10;
+
   const totalPages = isAll
-    ? (allData?.count ?? 0)
-    : (categoryData?.data?.count ?? 0);
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
 
 
   // categories
@@ -217,16 +219,16 @@ const GalleryPage = () => {
           )}
         </div>
       )}
-      {totalPages > 9 && (
+
+      {/* Pagination */}
+      <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
         <Pagination
           currentPage={page}
           totalPages={totalPages}
-          onPageChange={(newPage) => {
-            setPage(newPage);
-
-          }}
+          onPageChange={setPage}
         />
-      )}
+      </div>
+
 
       <ContactSection />
     </div>

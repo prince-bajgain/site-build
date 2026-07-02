@@ -2,6 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 import Pagination from "@/components/common/pagination"
 import TestimonialAddModal from "@/components/website-builder/modals/home-modal/testimonial-add"
@@ -33,6 +43,8 @@ export default function GuestTestimonialsSection({
     const [loading, setLoading] = useState(() => cachedTestimonials === null)
     const [isSaving, setIsSaving] = useState(false)
     const [modalOpen, setModalOpen] = useState(false)
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+    const [testimonialToDelete, setTestimonialToDelete] = useState<string | null>(null)
     const [modalMode, setModalMode] = useState<ModalMode>("add")
     const [selectedTestimonial, setSelectedTestimonial] = useState<Testimonial | null>(null)
     const lastHandledSignalRef = useRef<number | undefined>(openAddModalSignal)
@@ -142,6 +154,25 @@ export default function GuestTestimonialsSection({
         lastHandledSignalRef.current = openAddModalSignal
     }, [openAddModalSignal])
 
+    const confirmDelete = async () => {
+        if (!testimonialToDelete) return
+
+        try {
+            await deleteGuestTestimonial(testimonialToDelete)
+
+            updateTestimonials((prev) =>
+                prev.filter((item) => item.id !== testimonialToDelete)
+            )
+
+            toast.success("Testimonial deleted successfully")
+        } catch {
+            toast.error("Failed to delete testimonial")
+        } finally {
+            setDeleteDialogOpen(false)
+            setTestimonialToDelete(null)
+        }
+    }
+
     const handleViewDetails = async (id: string) => {
         try {
             const testimonial = await getGuestTestimonialById(id)
@@ -165,15 +196,8 @@ export default function GuestTestimonialsSection({
     }
 
     const handleMoveToTrash = (id: string) => {
-        void (async () => {
-            try {
-                await deleteGuestTestimonial(id)
-                updateTestimonials((prev) => prev.filter((item) => item.id !== id))
-                toast.success("Testimonial deleted successfully")
-            } catch (err) {
-                toast.error("Failed to delete testimonial")
-            }
-        })()
+        setTestimonialToDelete(id)
+        setDeleteDialogOpen(true)
     }
 
     const handleAddTestimonial = async (values: {
@@ -257,6 +281,38 @@ export default function GuestTestimonialsSection({
                 onUpdate={handleUpdateTestimonial}
                 isSaving={isSaving}
             />
+
+            <AlertDialog
+                open={deleteDialogOpen}
+                onOpenChange={setDeleteDialogOpen}
+            >
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>
+                            Delete Testimonial?
+                        </AlertDialogTitle>
+
+                        <AlertDialogDescription>
+                            This action cannot be undone. The testimonial will be
+                            permanently removed.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+
+                    <AlertDialogFooter>
+                        <AlertDialogCancel
+                            onClick={() => setTestimonialToDelete(null)}
+                        >
+                            Cancel
+                        </AlertDialogCancel>
+
+                        <AlertDialogAction
+                            onClick={confirmDelete}
+                        >
+                            Delete
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </>
     )
 }
