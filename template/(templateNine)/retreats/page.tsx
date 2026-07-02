@@ -74,8 +74,8 @@ const Retreats = () => {
     const router = useRouter();
 
     const [page, setPage] = useState(1)
-    const { data: roomResponse, isLoading } = useRooms(undefined, page)
-    const roomList = roomResponse?.data ?? []
+    const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page)
+    const roomList = roomResponse?.results ?? []
     const totalPages = roomResponse?.totalPages ?? 0
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
@@ -197,11 +197,24 @@ const Retreats = () => {
                                 <RoomCard key={index} room={room} />
                             ))
                         ) : (
-                            <div
-                                className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
-                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                No Rooms Available
-                            </div>
+                            isFetching ? (
+                                Array.from({ length: 3 }).map((_, i) => (
+                                    <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
+                                        <div className="h-48 w-full bg-gray-200 animate-pulse" />
+                                        <div className="p-4 space-y-3">
+                                            <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
+                                            <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
+                                            <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div
+                                    className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                    No Rooms Available
+                                </div>
+                            )
                         )}
                     </div>
 

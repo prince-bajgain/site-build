@@ -24,8 +24,8 @@ export default function RoomsGridSection() {
   }, [searchParams]);
 
   const [page, setPage] = useState(1)
-  const { data: roomResponse, isLoading } = useRooms(undefined, page)
-  const roomList = roomResponse?.data ?? []
+  const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page)
+  const roomList = roomResponse?.results ?? []
   const totalPages = roomResponse?.totalPages ?? 0
   const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
@@ -106,7 +106,7 @@ export default function RoomsGridSection() {
         </p>
       ) : (
         <div
-          className="grid grid-cols-1 gap-4 lg:gap-8 sm:grid-cols-2"
+          className={`grid grid-cols-1 gap-4 lg:gap-8 sm:grid-cols-2 ${isFetching ? "opacity-60 pointer-events-none" : ""}`}
           style={{ padding: "0 1px" }}
         >
           {filteredRooms.map((room: any, index: number) => (

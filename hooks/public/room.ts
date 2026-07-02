@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 //Get All Room
 export const useRooms = (roomTypeId?: number, page: number = 1) => {
   return useQuery({
-    queryKey: ["rooms", roomTypeId, page],   
+    queryKey: ["rooms", roomTypeId, page],
     queryFn: () => getRooms(roomTypeId, page),
   });
 };

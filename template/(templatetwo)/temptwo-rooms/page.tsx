@@ -78,11 +78,10 @@ export default function RoomsSuites() {
     const [categories, setCategories] = useState<string[]>(["ALL"]);
     const [activeCategory, setActiveCategory] = useState("ALL");
 
-    // Pass page to the hook — roomTypeId 0 means no filter
-    const { data: roomResponse, isLoading } = useRooms(0, page);
+    const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page);
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
-    const roomList = roomResponse?.data ?? [];
+    const roomList = roomResponse?.results ?? [];
     const totalPages = roomResponse?.totalPages ?? 0;
 
     useEffect(() => {
@@ -167,9 +166,22 @@ export default function RoomsSuites() {
 
                     {/* Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                        {filteredRooms.map((room: Room) => (
-                            <RoomCard key={room.id} room={room} />
-                        ))}
+                        {isFetching && filteredRooms.length > 0 ? (
+                            Array.from({ length: 3 }).map((_, i) => (
+                                <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
+                                    <div className="h-48 w-full bg-gray-200 animate-pulse" />
+                                    <div className="p-4 space-y-3">
+                                        <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
+                                        <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
+                                        <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            filteredRooms.map((room: Room) => (
+                                <RoomCard key={room.id} room={room} />
+                            ))
+                        )}
                     </div>
 
                     {/* Pagination */}
