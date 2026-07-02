@@ -25,7 +25,7 @@ export const AboutSection = () => {
           </div>
 
           {/* Right — Body Text */}
-          <div className="flex flex-col justify-center space-y-6 text-[16px] leading-normal text-foreground"
+          <div className="flex flex-col justify-center space-y-6 text-[15px] leading-normal text-foreground"
             dangerouslySetInnerHTML={{
               __html: about_us?.title1 || "",
             }}>
