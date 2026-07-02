@@ -184,7 +184,7 @@ export default function RoomsPage() {
                 </div>
 
                 {/* Room Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
                     {isFetching && filteredRooms.length > 0 ? (
                         Array.from({ length: 3 }).map((_, i) => (
                             <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">

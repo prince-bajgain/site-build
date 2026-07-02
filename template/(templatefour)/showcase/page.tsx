@@ -108,7 +108,7 @@ export default function GalleryPage() {
 
             {/* Loading / Image Grid */}
             {isLoading && galleries.length === 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
                     key={i}
@@ -118,7 +118,7 @@ export default function GalleryPage() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {filtered.map((img) => (
                     <div
                       key={img.id}
