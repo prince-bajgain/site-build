@@ -14,7 +14,7 @@ export default function BenefitsSection() {
       : [];
 
   return (
-    <section className="bg-foreground py-16 md:py-20">
+    <section className="bg-background py-16 md:py-20">
       <div className="container mx-auto">
         <div className="flex flex-col items-center text-center mb-14">
           <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-secondary">
@@ -22,7 +22,7 @@ export default function BenefitsSection() {
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-primary text-4xl md:text-5xl font-light text--12 mb-4 leading-tight"
+            className="text-accent text-4xl md:text-5xl font-light text--12 mb-4 leading-tight"
           >
             What makes us different
           </h2>
@@ -33,7 +33,7 @@ export default function BenefitsSection() {
             benefits.slice(0, 6).map((benefit: any) => (
               <div
                 key={benefit.id}
-                className="border border-secondary/20 bg-foreground p-8"
+                className="border border-secondary/20 bg-background p-8"
               >
                 <h3
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -41,7 +41,7 @@ export default function BenefitsSection() {
                 >
                   {benefit.name}
                 </h3>
-                <p className="text-[14px] leading-[1.85] text-secondary" dangerouslySetInnerHTML={{
+                <p className="text-[14px] leading-[1.85] text-secondary/50" dangerouslySetInnerHTML={{
                   __html: benefit.description || "",
                 }}>
                 </p>

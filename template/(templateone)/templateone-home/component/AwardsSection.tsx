@@ -10,7 +10,7 @@ export default function AwardsSection() {
   );
 
   return (
-    <section className="w-full bg-foreground/5 py-20 lg:py-24">
+    <section className="w-full bg-background py-20 lg:py-24">
       <div className="max-w-7xl mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
@@ -20,7 +20,7 @@ export default function AwardsSection() {
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary"
+            className="text-4xl md:text-5xl font-light text-accent"
           >
             Awards & Recognition
           </h2>
@@ -34,7 +34,7 @@ export default function AwardsSection() {
             {awards_and_recognition.slice(0, 4).map((award: any) => (
               <div
                 key={award.id}
-                className="bg-white rounded-md shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                className="rounded-md shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 {/* Image */}
                 <div className="relative flex items-center mt-6 justify-center w-full h-50 overflow-hidden">
@@ -45,7 +45,7 @@ export default function AwardsSection() {
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-6 text-center">
                   <h3
-                    className="text-2xl font-semibold text-primary mb-4 wrap-break-word"
+                    className="text-2xl font-semibold text-secondary mb-4 wrap-break-word"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     dangerouslySetInnerHTML={{
                       __html: award.title || "",
@@ -53,7 +53,7 @@ export default function AwardsSection() {
                   />
 
                   <div
-                    className="text-[15px] leading-7 text-gray-600 break-all whitespace-normal overflow-hidden"
+                    className="text-[15px] leading-7 text-secondary break-all whitespace-normal overflow-hidden"
                     dangerouslySetInnerHTML={{
                       __html: award.description || "",
                     }}
