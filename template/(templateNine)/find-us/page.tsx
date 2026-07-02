@@ -136,7 +136,7 @@ const ContactContent = () => {
       </section>
 
       {/* ─── Contact Section ─── */}
-      <main className="bg-neutral-1 min-h-screen py-20 px-6 lg:px-8">
+      <main className="bg-neutral-1 min-h-screen py-20 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
 
           {/* Header */}

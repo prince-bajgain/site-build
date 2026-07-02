@@ -79,7 +79,7 @@ const ContactSection = () => {
 
   return (
     <section className="bg-neutral-2 py-6 lg:py-10">
-      <main className="bg-neutral-2 min-h-screen py-16 px-6 lg:px-8">
+      <main className="bg-neutral-2 min-h-screen py-16 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
 
           {/* Header */}

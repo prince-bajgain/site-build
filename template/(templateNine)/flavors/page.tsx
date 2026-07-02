@@ -81,7 +81,7 @@ const Flavors = () => {
                 {/* Category Tabs */}
                 <div className="pt-14 pb-0">
                     <div
-                        className="flex items-center justify-center gap-10 px-6 flex-wrap"
+                        className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
                         style={{
                             fontFamily: "'Cormorant Garamond', serif",
                         }}
@@ -122,7 +122,7 @@ const Flavors = () => {
                 </div>
 
                 {/* Menu Items */}
-                <div className="max-w-7xl mx-auto py-10 px-4">
+                <div className="max-w-7xl mx-auto py-10 px-6 lg:px-10">
                     {filteredItems.length === 0 ? (
                         <div
                             className="text-center text-gray-500"
