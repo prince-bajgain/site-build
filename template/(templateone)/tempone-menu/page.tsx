@@ -43,7 +43,7 @@ const MenuPage = () => {
             />
 
             {/* Menu Section */}
-            <section className="bg-foreground py-16 ">
+            <section className="bg-background py-16 ">
                 <Container>
                     {isLoading ? (
                         <MenuSkeleton />
@@ -51,7 +51,7 @@ const MenuPage = () => {
                         <div className="container mx-auto">
                             {/* Page Title */}
                             <h3
-                                className="relative text-2xl md:text-3xl font-bold text-primary-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary after:mt-2 after:mx-auto"
+                                className="relative text-2xl md:text-3xl font-bold text-accent-12 text-center mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary after:mt-2 after:mx-auto"
                                 style={{ fontFamily: "var(--font-cormorant)" }}
                             >
                                 Our Menu
@@ -86,20 +86,20 @@ const MenuPage = () => {
                                                                 key={item.id}
                                                                 className="flex items-center justify-between py-3 border-b border-primary"
                                                             >
-                                                                <span className="text-[16px] text-primary"
+                                                                <span className="text-[16px] text-accent"
                                                                     dangerouslySetInnerHTML={{
                                                                         __html: item.name || "",
                                                                     }}>
                                                                     {/* {item.name} */}
                                                                 </span>
-                                                                <span className="text-[16px] text-primary font-medium">
+                                                                <span className="text-[16px] text-accent font-medium">
                                                                     Rs {item.price}
                                                                 </span>
                                                             </div>
                                                         ))
                                                     ) : (
                                                         <div className="col-span-full">
-                                                            <div className="col-span-full text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                                            <div className="col-span-full text-lg text-center text-accent/80 font-light tracking-wide py-10">
                                                                 No Menu Items Available
                                                             </div>
                                                         </div>

@@ -83,16 +83,16 @@ const RoomsContent = () => {
                 name="bannerImage"
             />
 
-            <section className="bg-foreground py-16 md:py-20">
+            <section className="bg-background py-16 md:py-20">
                 <div className="container max-auto">
                     <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
                         {categories.map((cat: any) => (
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2 cursor-pointer border border-foreground/90 text-xs font-semibold tracking-widest ${activeCategory === cat
-                                    ? "bg-secondary text-accent"
-                                    : "hover:text-background text-primary hover:bg-foreground/90"
+                                className={`px-5 py-2 cursor-pointer border border-background/90 text-xs font-semibold tracking-widest ${activeCategory === cat
+                                    ? "bg-secondary text-background"
+                                    : "hover:text-accent text-accent hover:bg-background/90"
                                     }`
                                 }
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -104,10 +104,10 @@ const RoomsContent = () => {
 
                     {filteredRooms.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-                            <h3 className="text-xl font-semibold text-foreground/70">
+                            <h3 className="text-xl font-semibold text-background/70">
                                 No rooms found
                             </h3>
-                            <p className="text-sm text-foreground/20 max-w-sm">
+                            <p className="text-sm text-background/20 max-w-sm">
                                 We couldn't find any rooms in this category. Try selecting a different type or check back later.
                             </p>
 
@@ -121,7 +121,7 @@ const RoomsContent = () => {
                     ) : (
                         <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${isFetching ? "opacity-60 pointer-events-none" : ""}`}>
                             {filteredRooms.map((room: Room) => (
-                                <div key={room.id} className="bg-foreground shadow-sm">
+                                <div key={room.id} className="bg-background shadow-sm">
                                     <div className="relative w-full aspect-4/3 cursor-pointer" onClick={() => router.push(`/hotelrooms/${room.slug}`)}>
                                         <Image
                                             src={getImageUrl(room.image)}
@@ -141,14 +141,14 @@ const RoomsContent = () => {
                                     <div className="flex flex-col sm:flex-row sm:justify-between sm:px-4 sm:py-3">
                                         <div className="px-4 pt-3 sm:p-0">
                                             <h5
-                                                className="text-[20px] font-bold text-primary"
+                                                className="text-[20px] font-bold text-accent"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                                 dangerouslySetInnerHTML={{
                                                     __html: room.name || "",
                                                 }}
                                             />
                                             <p
-                                                className="text-[17px] font-medium mt-1 text-primary"
+                                                className="text-[17px] font-medium mt-1 text-accent"
                                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                             >
                                                 {room.capacity} Guest · {room.slug}
@@ -156,7 +156,7 @@ const RoomsContent = () => {
                                         </div>
                                         <Link
                                             href={`/hotelrooms/${room.slug}`}
-                                            className="bg-secondary w-full sm:w-auto sm:self-center font-semibold text-accent text-[16px] text-center px-3 py-2 sm:py-2 mt-3 sm:mt-0"
+                                            className="bg-secondary w-full sm:w-auto sm:self-center font-semibold text-background text-[16px] text-center px-3 py-2 sm:py-2 mt-3 sm:mt-0"
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             Book Now

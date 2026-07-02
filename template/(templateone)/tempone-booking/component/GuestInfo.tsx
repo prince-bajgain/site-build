@@ -118,7 +118,7 @@ export default function GuestInfo({
 
     return (
         <>
-            <h2 className="text-xl font-bold text-primary mb-7 font-serif">
+            <h2 className="text-xl font-bold text-secondary mb-7 font-serif">
                 Guest Information
             </h2>
 
@@ -132,7 +132,7 @@ export default function GuestInfo({
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
-                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-background transition-colors"
                     />
                     {showError("firstName", firstName) && (
                         <p className="text-red-500 text-xs">First name is required</p>
@@ -147,7 +147,7 @@ export default function GuestInfo({
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
-                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-background transition-colors"
                     />
                     {showError("lastName", lastName) && (
                         <p className="text-red-500 text-xs">Last name is required</p>
@@ -166,7 +166,7 @@ export default function GuestInfo({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, email: true }))}
-                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-background transition-colors"
                     />
                     {showError("email", email) && (
                         <p className="text-red-500 text-xs">Email is required</p>
@@ -184,7 +184,7 @@ export default function GuestInfo({
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                        className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-background transition-colors"
                     />
                     {touched.phoneNumber && !phoneNumber && (
                         <p className="text-red-500 text-xs">Phone number is required</p>
@@ -204,7 +204,7 @@ export default function GuestInfo({
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     rows={3}
-                    className="w-full bg-transparent border border-primary/30 focus:border-primary py-3 px-4 text-primary text-sm outline-none hover:bg-foreground transition-colors resize-y"
+                    className="w-full bg-transparent border border-primary/30 focus:border-primary py-3 px-4 text-primary text-sm outline-none hover:bg-background transition-colors resize-y"
                 />
             </div>
 
@@ -212,7 +212,7 @@ export default function GuestInfo({
             <div className="flex justify-between pt-4">
                 <button
                     onClick={onBack}
-                    className="border border-primary text-primary hover:bg-foreground px-8 py-3 text-xs uppercase tracking-widest transition"
+                    className="border border-primary text-primary hover:bg-background px-8 py-3 text-xs uppercase tracking-widest transition"
                 >
                     Back
                 </button>
@@ -220,7 +220,7 @@ export default function GuestInfo({
                 <button
                     onClick={handleContinueClick}
                     disabled={isPending}
-                    className="bg-secondary text-accent hover:bg-primary/90 px-8 py-3 text-xs uppercase tracking-widest transition disabled:opacity-70"
+                    className="bg-secondary text-background hover:bg-primary/90 px-8 py-3 text-xs uppercase tracking-widest transition disabled:opacity-70"
                 >
                     {isPending ? "Saving..." : "Confirm Booking"}
                 </button>

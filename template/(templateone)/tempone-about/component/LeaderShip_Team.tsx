@@ -11,14 +11,14 @@ const LeaderShipTeam = () => {
 
     return (
         <div>
-            <section className="bg-accent py-16 md:py-20">
+            <section className="py-16 md:py-20">
                 <Container>
                     <div className="text-center mb-10">
                         <p className="text-sm font-bold text-secondary uppercase mb-2">
                             Our People
                         </p>
                         <h3
-                            className="relative text-2xl md:text-3xl font-bold text-primary mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary  after:mt-2 after:mx-auto"
+                            className="relative text-2xl md:text-3xl font-bold text-accent mb-3 after:content-[''] after:block after:w-14 after:h-0.5 after:bg-secondary  after:mt-2 after:mx-auto"
                             style={{ fontFamily: 'var(--font-cormorant)' }}
                         >
                             Leadership Team
@@ -36,7 +36,7 @@ const LeaderShipTeam = () => {
                                 teams?.slice(0, 3)?.map((member, index) => (
                                     <div
                                         key={index}
-                                        className="border border-secondary/20 bg-accent overflow-hidden"
+                                        className="border border-secondary/20 bg-background/20 overflow-hidden"
                                     >
                                         <div className="relative h-64">
                                             <Image
@@ -49,12 +49,12 @@ const LeaderShipTeam = () => {
                                         </div>
                                         <div className="p-6 text-center">
                                             <h4
-                                                className="text-xl font-bold text-primary mb-2"
+                                                className="text-xl font-bold text-accent mb-2"
                                                 style={{ fontFamily: 'var(--font-cormorant)' }}
                                             >
                                                 {member.name}
                                             </h4>
-                                            <p className="text-primary text-sm uppercase tracking-wide">
+                                            <p className="text-accent text-sm uppercase tracking-wide">
                                                 {member.position}
                                             </p>
                                         </div>

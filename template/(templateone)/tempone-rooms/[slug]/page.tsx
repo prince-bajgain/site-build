@@ -115,7 +115,7 @@ export default function RoomDetails({ slug }: RoomCardProps) {
     typeof room.room_type === "object" ? room.room_type?.name : "ROOM";
 
   return (
-    <div className="bg-foreground">
+    <div className="bg-background">
       {/* ── Gallery Section ── */}
       <section className="py-30 md:py-35 lg:py-40 -mb-20">
         <div className="container max-auto">
