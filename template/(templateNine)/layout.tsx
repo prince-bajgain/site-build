@@ -5,13 +5,6 @@ import Footer from "@/components/template-nine/Footer";
 import Navbar from "@/components/template-nine/Navbar";
 import React from "react";
 
-/**
- * Base layout for Template Four.
- * Note: Each page is responsible for rendering its own Navbar
- * because different pages need different navbar styles:
- * - About page: transparent navbar overlaid on the hero image (Figma design)
- * - Other pages: standard sticky white navbar
- */
 export default function TemplateNineLayout({
   children,
 }: {

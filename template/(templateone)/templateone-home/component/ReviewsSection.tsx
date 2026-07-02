@@ -53,7 +53,7 @@ export default function GuestReviewsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {reviews.length > 0 ? (
-            reviews.map((t: any) => (
+            reviews?.slice(0, 3).map((t: any) => (
               <div
                 key={t.id}
                 className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"

@@ -7,6 +7,36 @@ import { isAuthFrontendHost } from "@/lib/frontend-url";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchCommonHomePageData } from "@/store/features/website-content-slice";
+import TemplateOneLayout from "@/template/(templateone)/layout";
+import TemplateTwoLayout from "@/template/(templatetwo)/layout";
+import TemplateFiveLayout from "@/template/(templatefive)/layout";
+import TemplateFourLayout from "@/template/(templatefour)/layout";
+import TemplateNineLayout from "@/template/(templateNine)/layout";
+import TemplateEightLayout from "@/template/(templateeight)/layout";
+
+const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<
+  string,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  "template-5": TemplateFiveLayout,
+  "template-4": TemplateFourLayout,
+  "template-1": TemplateOneLayout,
+  "template-2": TemplateTwoLayout,
+  "template-9": TemplateNineLayout,
+  "template-8": TemplateEightLayout,
+};
+
+const TEMPLATE_LAYOUT_ID_MAP: Record<
+  number,
+  React.ComponentType<{ children: React.ReactNode }>
+> = {
+  32: TemplateFiveLayout,
+  31: TemplateFourLayout,
+  35: TemplateOneLayout,
+  33: TemplateTwoLayout,
+  37: TemplateNineLayout,
+  23: TemplateEightLayout,
+};
 
 export default function ClientBody({
   children,
@@ -17,6 +47,7 @@ export default function ClientBody({
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.authentication);
+  const currentOrganization = useAppSelector((state) => state.currentOrganization);
   const isAuthHost = isAuthFrontendHost();
   const websiteContentStatus = useAppSelector(
     (state) => state.websiteContent.status,
@@ -65,9 +96,40 @@ export default function ClientBody({
     }
   }, [dispatch, isAuthHost, websiteContentStatus]);
 
-  // if (!accessToken && !isPublic) {
-  //   return null;
-  // }
+  const LayoutComponent =
+    (currentOrganization.uniqueIdentifier &&
+      TEMPLATE_LAYOUT_IDENTIFIER_MAP[currentOrganization.uniqueIdentifier]) ||
+    (currentOrganization.templateId &&
+      TEMPLATE_LAYOUT_ID_MAP[currentOrganization.templateId]) ||
+    null;
 
-  return <div className="antialiased">{children}</div>;
+  const isPublicWebsiteRoute =
+    pathname !== "/" &&
+    !pathname.startsWith("/login") &&
+    !pathname.startsWith("/register") &&
+    !pathname.startsWith("/dashboard") &&
+    !pathname.startsWith("/superadmin") &&
+    !pathname.startsWith("/auth") &&
+    !pathname.startsWith("/api") &&
+    !pathname.startsWith("/client") &&
+    !pathname.startsWith("/settings") &&
+    !pathname.startsWith("/notification") &&
+    !pathname.startsWith("/plans") &&
+    !pathname.startsWith("/bookings") &&
+    !pathname.startsWith("/reservations") &&
+    !pathname.startsWith("/rooms") &&
+    !pathname.startsWith("/restaurant-menu") &&
+    !pathname.startsWith("/contact-messages") &&
+    !pathname.startsWith("/website-builder") &&
+    !pathname.startsWith("/analytics");
+
+  return (
+    <div className="antialiased">
+      {isPublicWebsiteRoute && LayoutComponent ? (
+        <LayoutComponent>{children}</LayoutComponent>
+      ) : (
+        children
+      )}
+    </div>
+  );
 }

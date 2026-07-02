@@ -13,7 +13,7 @@ export default function TermsAndConditionsPage() {
     <div className="bg-neutral-2 min-h-screen">
       <div className="mx-auto py-26">
          <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.terms_and_conditions_page) || "/placeholder.jpg"} title="Terms & Conditions"/>
-         <div className="space-y-10 text-[15px] leading-[1.85] text-neutral-9" dangerouslySetInnerHTML={{__html:termsData?.content || ""}}>
+         <div className="py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-neutral-9" dangerouslySetInnerHTML={{__html:termsData?.content || ""}}>
 
         </div>
       </div>

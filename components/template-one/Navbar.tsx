@@ -73,7 +73,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.path}
-                  className={`relative uppercase text-base transition-colors duration-300
+                  className={`relative text-base transition-colors duration-300
           ${isActive
                       ? "text-secondary"
                       : "text-accent hover:text-secondary"

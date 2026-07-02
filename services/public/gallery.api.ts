@@ -1,15 +1,21 @@
 import apiClient from "../axios-api-client";
-import { GalleryByCategoryResponseSchema, GalleryCategoryListSchema, GalleryCategorySchema, GalleryResponseSchema,resultschema } from "@/schema/public/gallery";
+import {
+  GalleryResponseSchema,
+  GalleryByCategoryResponseSchema,
+  GalleryCategoryListSchema,
+  GalleryCategorySchema,
+} from "@/schema/public/gallery";
 
-// GET all galleries
-export const getGalleries = async () => {
-  const res = await apiClient.get("/api/v1/public/gallery-image/");
-  const parsedData = resultschema.parse(res.data?.results);
-  return parsedData;
-  // return res.data
+// GET ALL GALLERIES
+export const getGalleries = async (page = 1) => {
+  const res = await apiClient.get(
+    `/api/v1/public/gallery-image/?page=${page}`
+  );
+
+  return GalleryResponseSchema.parse(res.data);
 };
 
-//Get Gallery Category
+// Gallery Categories
 export const getGalleryCategories = async () => {
   const res = await apiClient.get(
     "/api/v1/public/gallery-category/"
@@ -18,8 +24,10 @@ export const getGalleryCategories = async () => {
   return GalleryCategoryListSchema.parse(res.data);
 };
 
-// GET SPECIFIC BY SLUG
-export const getGalleryCategoryBySlug = async (slug: string) => {
+// Category by slug
+export const getGalleryCategoryBySlug = async (
+  slug: string
+) => {
   const res = await apiClient.get(
     `/api/v1/public/gallery-category/${slug}/`
   );
@@ -27,10 +35,13 @@ export const getGalleryCategoryBySlug = async (slug: string) => {
   return GalleryCategorySchema.parse(res.data);
 };
 
-// GET GALLERIES BY CATEGORY
-export const getGalleriesByCategory = async (slug: string) => {
+// Galleries By Category
+export const getGalleriesByCategory = async (
+  slug: string,
+  page = 1
+) => {
   const res = await apiClient.get(
-    `/api/v1/public/gallery-image/${slug}/from-category/`
+    `/api/v1/public/gallery-image/${slug}/from-category/?page=${page}`
   );
 
   return GalleryByCategoryResponseSchema.parse(res.data);

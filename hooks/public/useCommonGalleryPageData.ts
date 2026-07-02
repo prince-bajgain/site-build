@@ -15,7 +15,7 @@ export const useCommonGalleryPageData = () => {
 
   useEffect(() => {
     if (status === "idle") {
-      dispatch(fetchGalleries());
+      dispatch(fetchGalleries(1));
     }
     if (categoriesStatus === "idle") {
       dispatch(fetchGalleryCategories());

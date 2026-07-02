@@ -2,16 +2,24 @@ import { RoomDetailResponseSchema, RoomFacilityCategoryResponseSchema, RoomFacil
 import apiClient from "../axios-api-client";
 import { API_ENDPOINTS } from "../api.config";
 
-//Get All Room with optional filter and pagination
+const ROOMS_PAGE_SIZE = 10; 
+
 export const getRooms = async (roomTypeId?: number, page: number = 1) => {
   let url = API_ENDPOINTS.ROOM.GET_ALL_ROOMS(page);
   if (roomTypeId) {
     url += `&room_type=${roomTypeId}`;
   }
   const res = await apiClient.get(url);
-  
-  // Return the full data object with pagination info
-  return res.data.data.results;
+  const api = res.data.data;
+
+  return {
+    results: api.results ?? [],
+    count: api.count ?? 0,
+    totalPages: Math.ceil((api.count ?? 0) / ROOMS_PAGE_SIZE),
+    currentPage: page,
+    hasNext: !!api.next,
+    hasPrevious: !!api.previous,
+  };
 };
 
 //Get Single Room By Slug
@@ -56,4 +64,3 @@ export const getRoomFacilityItems = async () => {
 
   return RoomFacilityItemsResponseSchema.parse(res.data);
 };
-

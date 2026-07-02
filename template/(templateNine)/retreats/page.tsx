@@ -8,6 +8,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
 import ContactSection from "../landing/component/ContactSection";
+import Pagination from "@/components/common/pagination";
 
 
 function RoomCard({ room }: { room: Room }) {
@@ -72,7 +73,10 @@ const Retreats = () => {
     const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "ALL");
     const router = useRouter();
 
-    const { data: rooms, isLoading } = useRooms();
+    const [page, setPage] = useState(1)
+    const { data: roomResponse, isLoading, isFetching } = useRooms(undefined, page)
+    const roomList = roomResponse?.results ?? []
+    const totalPages = roomResponse?.totalPages ?? 0
     const { data: roomTypesData, isLoading: RoomTypesLoading } = useRoomTypes();
 
     useEffect(() => {
@@ -92,7 +96,7 @@ const Retreats = () => {
         }
     }, [searchParams]);
 
-    const roomList = (rooms as any)?.results ?? rooms ?? [];
+
 
     const mappedRooms = roomList.map((room: any) => {
         const image =
@@ -166,7 +170,10 @@ const Retreats = () => {
                         {categories.map((cat, index) => (
                             <button
                                 key={index}
-                                onClick={() => setActiveCategory(cat)}
+                                onClick={() => {
+                                    setActiveCategory(cat)
+                                    setPage(1)
+                                }}
                                 className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${activeCategory === cat
                                     ? "text-light-4 font-medium"
                                     : "text-neutral-8 hover:text-light-4"
@@ -190,16 +197,43 @@ const Retreats = () => {
                                 <RoomCard key={index} room={room} />
                             ))
                         ) : (
-                            <div
-                                className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
-                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                No Rooms Available
-                            </div>
+                            isFetching ? (
+                                Array.from({ length: 3 }).map((_, i) => (
+                                    <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
+                                        <div className="h-48 w-full bg-gray-200 animate-pulse" />
+                                        <div className="p-4 space-y-3">
+                                            <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
+                                            <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
+                                            <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div
+                                    className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                    No Rooms Available
+                                </div>
+                            )
                         )}
                     </div>
+
+                    {/* Pagination */}
+                    {totalPages > 1 && (
+                        <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+                            <Pagination
+                                currentPage={page}
+                                totalPages={totalPages}
+                                onPageChange={(p) => {
+                                    setPage(p)
+                                    window.scrollTo({ top: 0, behavior: "smooth" })
+                                }}
+                            />
+                        </div>
+                    )}
                 </div>
             </main>
-            <ContactSection/>
+            <ContactSection />
         </div>
     );
 };
