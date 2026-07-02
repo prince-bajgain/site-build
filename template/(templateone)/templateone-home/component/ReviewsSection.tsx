@@ -34,17 +34,17 @@ export default function GuestReviewsSection() {
       : [];
 
   return (
-    <section className="bg-primary py-16 md:py-20">
+    <section className="bg-foreground py-16 md:py-20">
       <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
-          <p className="text-[14px] font-bold tracking-[0.22em] uppercase  text-secondary">
+          <p className="text-[14px] font-bold tracking-[0.22em] uppercase text-secondary">
             Guest Review
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-accent leading-tight"
+            className="text-4xl md:text-5xl font-light text-background leading-tight"
           >
             What our Guests Say
           </h2>
@@ -59,7 +59,7 @@ export default function GuestReviewsSection() {
                 className="border border-accent/10 p-8 flex flex-col justify-between gap-10 hover:bg-background/15 transition-colors duration-300 cursor-pointer"
               >
                 <p
-                  className="text-accent text-[15px] leading-[1.85] font-light"
+                  className="text-background text-[15px] leading-[1.85] font-light"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   dangerouslySetInnerHTML={{
                     __html: cleanQuote(t.quote) || "",
@@ -78,7 +78,7 @@ export default function GuestReviewsSection() {
                       sizes="40px"
                     />
                   </div>
-                  <span className="text-accent text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
+                  <span className="text-background text-[13px] font-semibold tracking-wide" dangerouslySetInnerHTML={{
                     __html: t.name || "",
                   }}>
                     {/* {t.name} */}

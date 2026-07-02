@@ -43,7 +43,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-primary border-t border-accent/10">
+    <footer className="bg-foreground border-t border-background/10">
       <div className=" container py-14 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="flex flex-col gap-5">
           {header_and_hero?.logo && (
@@ -60,7 +60,7 @@ const Footer = () => {
             </Link>
           )}
           {header_and_hero?.sub_title && (
-            <p className="text-accent text-sm leading-relaxed">
+            <p className="text-background text-sm leading-relaxed">
               {header_and_hero.sub_title}
             </p>
           )}
@@ -71,7 +71,7 @@ const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:text-primary transition-colors duration-200 border border-primary/90 hover:border-primary p-2"
+                className="text-background hover:text-primary transition-colors duration-200 border border-primary/90 hover:border-primary p-2"
               >
                 {social.icon}
               </Link>
@@ -87,7 +87,7 @@ const Footer = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-accent text-sm hover:text-primary transition-colors duration-200"
+                  className="text-background text-sm hover:text-primary transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -103,7 +103,7 @@ const Footer = () => {
             {contactDetails.map((item, index) => (
               <li key={index} className="flex text-secondary items-start gap-3">
                 {item.icon}
-                <span className="text-accent text-sm leading-relaxed">
+                <span className="text-background text-sm leading-relaxed">
                   {item.text}
                 </span>
               </li>
@@ -113,19 +113,19 @@ const Footer = () => {
       </div>
       <div className="border-t border-primary/80 font-bold">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-accent text-xs tracking-wide">
+          <p className="text-background text-xs tracking-wide">
             © {new Date().getFullYear()} {header_and_hero?.title}. ALL RIGHTS RESERVED
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="text-accent text-xs hover:text-primary transition-colors duration-200"
+              className="text-background text-xs hover:text-primary transition-colors duration-200"
             >
               PRIVACY POLICY
             </Link>
             <Link
               href="/terms-conditions"
-              className="text-accent text-xs hover:text-primary transition-colors duration-200"
+              className="text-background text-xs hover:text-primary transition-colors duration-200"
             >
               TERMS & CONDITIONS
             </Link>

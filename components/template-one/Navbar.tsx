@@ -76,7 +76,7 @@ const Navbar = () => {
                   className={`relative text-base transition-colors duration-300
           ${isActive
                       ? "text-secondary"
-                      : "text-accent hover:text-secondary"
+                      : "text-background hover:text-secondary"
                     }`}
                 >
                   {link.name}
@@ -92,14 +92,14 @@ const Navbar = () => {
           </div>
           <div className="hidden md:block">
             <Link href="/booking">
-              <button className="bg-secondary text-accent uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
+              <button className="bg-secondary text-background uppercase px-4 py-2.5 text-base font-semibold hover:bg-secondary/90 transition cursor-pointer">
                 Book Now
               </button>
             </Link>
           </div>
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden text-3xl text-accent"
+            className="md:hidden text-3xl text-background"
           >
             <Menu className="w-7 h-7" />
           </button>
@@ -109,20 +109,20 @@ const Navbar = () => {
       {/* OVERLAY */}
       <div
         id="overlay"
-        className={`fixed inset-0 z-40 bg-foreground/50 transition-opacity duration-300
+        className={`fixed inset-0 z-40 bg-primary/50 transition-opacity duration-300
         ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
         onClick={handleOverlayClick}
       />
 
       {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-accent z-50 transform transition-transform duration-300 md:hidden
+        className={`fixed top-0 right-0 h-full w-72 bg-background z-50 transform transition-transform duration-300 md:hidden
         ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* HEADER */}
         <div className="flex justify-between items-center p-4 border-b border-primary/50">
-          <h2 className="text-lg font-semibold text-background">Menu</h2>
-          <button onClick={() => setMenuOpen(false)} className="text-2xl text-background">
+          <h2 className="text-lg font-semibold text-foreground">Menu</h2>
+          <button onClick={() => setMenuOpen(false)} className="text-2xl text-foreground">
             <X className="w-7 h-7" />
           </button>
         </div>
@@ -136,7 +136,7 @@ const Navbar = () => {
               onClick={() => setMenuOpen(false)}
               className={`text-base ${pathname === link.path
                 ? "text-secondary"
-                : "text-primary"
+                : "text-foreground"
                 }`}
             >
               {link.name}
@@ -144,7 +144,7 @@ const Navbar = () => {
           ))}
 
           <Link href="/bookings" onClick={() => setMenuOpen(false)}>
-            <button className="bg-secondary text-accent uppercase w-full py-2 mt-4 font-semibold">
+            <button className="bg-secondary text-background uppercase w-full py-2 mt-4 font-semibold">
               book now
             </button>
           </Link>

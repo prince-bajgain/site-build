@@ -173,8 +173,8 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-primary/70 tracking-widest uppercase">
+          <div className="w-8 h-8 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm text-accent/70 tracking-widest uppercase">
             Loading room details...
           </p>
         </div>
@@ -187,7 +187,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <h1
-            className="text-3xl font-bold text-primary mb-2"
+            className="text-3xl font-bold text-accent mb-2"
             style={{ fontFamily: "var(--font-cormorant)" }}
           >
             Room Not Found
@@ -220,19 +220,19 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                 <div
                   className={`w-10 h-10 border flex items-center justify-center text-sm
                   ${i <= currentStep
-                      ? "bg-primary text-background border-primary"
-                      : "border-primary text-primary"
+                      ? "bg-secondary text-background border-secondary"
+                      : "border-secondary text-accent"
                     }`}
                 >
                   {i + 1}
                 </div>
-                <span className="text-[10px] tracking-widest font-bold text-primary uppercase">
+                <span className="text-[10px] tracking-widest font-bold text-accent uppercase">
                   {label}
                 </span>
               </div>
 
               {i < steps.length - 1 && (
-                <div className="w-20 h-px bg-primary mb-5" />
+                <div className="w-20 h-px bg-secondary mb-5" />
               )}
             </div>
           ))}
@@ -240,14 +240,14 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
 
         {/* Main Content */}
         <Container>
-          <div className="max-w-2xl mx-auto bg-background border border-primary/5 p-10">
+          <div className="max-w-2xl mx-auto bg-background border border-secondary/5 p-10">
             {/* Left – Form Card */}
             <div className="bg-background w-full  ">
               {/* STEP 1 */}
               {currentStep === 0 && (
                 <>
                   <h2
-                    className="text-xl font-bold mb-7"
+                    className="text-xl text-secondary font-bold mb-7"
                     style={{ fontFamily: "var(--font-cormorant)" }}
                   >
                     Room Details
@@ -256,7 +256,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="grid grid-cols-2 gap-6 mb-6">
                     {/* Check-in */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className="text-[10px] uppercase text-accent font-bold">
                         Check-in Date{" "}
                         <span className="text-red-500">*</span>
                       </label>
@@ -289,7 +289,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
 
                     {/* Check-out */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className="text-[10px] uppercase text-accent font-bold">
                         Check-out Date{" "}
                         <span className="text-red-500">*</span>
                       </label>
@@ -323,13 +323,13 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="grid grid-cols-2 gap-6 mb-8">
                     {/* Room Type (read only info) */}
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className="text-[10px] uppercase text-accent font-bold">
                         Room Type
                       </label>
                       <div className="relative">
                         <select
                           required
-                          className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                          className="w-full bg-transparent border-b border-secondary py-2 text-sm appearance-none"
                         >
                           <option value="" disabled>
                             Select Room Type
@@ -347,7 +347,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                     </div>
 
                     <div>
-                      <label className="text-[10px] uppercase text-primary font-bold">
+                      <label className="text-[10px] uppercase text-accent font-bold">
                         No of Guests <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -357,7 +357,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                         min={1}
                         max={10}
                         placeholder="Enter number of guests"
-                        className={`w-full bg-transparent border-b py-2 text-sm outline-none ${step1Errors.guests ? "border-red-400" : "border-primary"}`}
+                        className={`w-full bg-transparent border-b py-2 text-sm outline-none ${step1Errors.guests ? "border-red-400" : "border-secondary"}`}
                       />
                       <FieldError message={step1Errors.guests} />
                     </div>
@@ -367,7 +367,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                   <div className="flex justify-end">
                     <button
                       onClick={handleContinue}
-                      className="bg-primary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer hover:bg-primary/90 transition-all duration-300"
+                      className="bg-secondary text-background px-7 py-2 text-xs uppercase tracking-widest cursor-pointer hover:bg-secondary/90 transition-all duration-300"
                     >
                       Continue
                     </button>

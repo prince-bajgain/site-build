@@ -22,7 +22,7 @@ export default function FacilitiesSection() {
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-neutral-1 mb-4 leading-tight"
+                        className="text-4xl md:text-5xl font-light text-background mb-4 leading-tight"
                     >
                         Facilities
                     </h2>
@@ -35,7 +35,7 @@ export default function FacilitiesSection() {
                         facilities_home_page?.slice(0, 4).map((faclities: any, index: number) => (
                             <div
                                 key={index}
-                                className="border border-accent/10 bg-primary flex flex-col items-center justify-center py-6 text-center">
+                                className="border border-background/10 bg-primary flex flex-col items-center justify-center py-6 text-center">
                                 {/* <Icon
                                 size={30}
                                 className="text-primary mb-3"
@@ -49,10 +49,10 @@ export default function FacilitiesSection() {
                                     unoptimized
                                     className="text-primary mb-2"
                                 />
-                                <span className="text-[16px] text-neutral-1 mb-4 font-light">
+                                <span className="text-[16px] text-background mb-4 font-light">
                                     {faclities.name}
                                 </span>
-                                <span className="text-[16px] text-neutral-1 mb-4 font-light" dangerouslySetInnerHTML={{
+                                <span className="text-[16px] text-background mb-4 font-light" dangerouslySetInnerHTML={{
                                     __html: faclities.discription || "",
                                 }}>
                                     {/* {faclities.discription} */}
@@ -61,7 +61,7 @@ export default function FacilitiesSection() {
                         ))
                     ) : (
                        <div className="col-span-full">
-                            <div className="col-span-full text-lg text-center text-neutral-1 font-light tracking-wide py-10">
+                            <div className="col-span-full text-lg text-center text-background font-light tracking-wide py-10">
                             No Facilities Available
                         </div>
                        </div>
