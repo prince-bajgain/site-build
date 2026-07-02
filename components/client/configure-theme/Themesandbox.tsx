@@ -119,7 +119,7 @@ export default function ThemeSandbox({ theme }: ThemeSandboxProps) {
               className="shadow-sm font-semibold transition-transform active:scale-95"
               style={{ 
                 backgroundColor: theme.primary_color,
-                color: theme.foreground_color
+                color: theme.background_color
               }}
             >
               Primary Action
