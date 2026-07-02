@@ -166,7 +166,7 @@ const Retreats = () => {
             <main className="bg-neutral-2 ">
                 {/* ─── Filter Tabs ─── */}
                 <div className="pt-12 pb-0">
-                    <div className="flex items-center justify-center gap-10 px-6 flex-wrap">
+                    <div className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap">
                         {categories.map((cat, index) => (
                             <button
                                 key={index}
@@ -190,7 +190,7 @@ const Retreats = () => {
                 </div>
 
                 {/* ─── Rooms Grid ─── */}
-                <div className="max-w-7xl mx-auto  py-10">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10  py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                         {filteredRooms.length > 0 ? (
                             filteredRooms.map((room: any, index: number) => (

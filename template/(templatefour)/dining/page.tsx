@@ -16,7 +16,7 @@ function MenuSection({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="mb-4">
+      <div className="mb-1">
         <h2 className="font-playfair text-2xl font-semibold text-foreground mb-2"
           dangerouslySetInnerHTML={{
             __html: title || "",
@@ -30,7 +30,7 @@ function MenuSection({
         {items.map((item, idx) => (
           <li
             key={idx}
-            className="flex items-center justify-between py-3 border-b border-background last:border-b-0"
+            className="flex items-center justify-between py-1 border-b border-background last:border-b-0"
           >
             <span className="text-lg text-foreground"
               dangerouslySetInnerHTML={{
@@ -97,7 +97,7 @@ export default function RestaurantPage() {
       </section>
 
       {/* MENU SECTION */}
-      <section className="bg-background mx-auto px-6 lg:px-16 py-16 md:py-20">
+      <section className="bg-background mx-auto px-6 lg:px-18 py-16 md:py-20">
         <div className="max-w-7xl ">
 
           {/* Grid */}
