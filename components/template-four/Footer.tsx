@@ -77,7 +77,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-primary text-neutral-1 w-full">
+    <footer className="bg-primary text-neutral-1 border-t border-gray-700 w-full">
       <div className="max-w-7xl mx-auto px-7  pt-16 pb-6">
 
         {/* Brand intro */}
