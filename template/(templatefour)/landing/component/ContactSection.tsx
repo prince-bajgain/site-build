@@ -75,7 +75,7 @@ const ContactSection = () => {
 
   return (
     <main className="min-h-screen bg-primary">
-      <div className="max-w-225 mx-auto px-6 lg:px-0 py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto px-6  lg:px-10 py-20 lg:py-24">
 
         {/* Heading */}
         <div className="text-center mb-14">
@@ -92,7 +92,7 @@ const ContactSection = () => {
         </div>
 
         {/* Form Card */}
-        <div className="bg-background rounded-2xl p-8 lg:p-10 shadow-lg mb-6">
+        <div className="bg-background rounded-2xl px-8 lg:px-10 py-4 border  shadow-lg mb-6">
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-3xl font-bold text-foreground mb-8"

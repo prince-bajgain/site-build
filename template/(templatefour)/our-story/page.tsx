@@ -78,7 +78,7 @@ export default function AboutContent() {
             </div>
 
             {/* Right — Body Text */}
-            <div className="flex flex-col justify-center space-y-6 text-[17px] leading-[1.85] text-neutral-9">
+            <div className="flex flex-col justify-center space-y-6 text-[15px] leading-[1.85] text-neutral-9">
               <p className={inter.className}
                 dangerouslySetInnerHTML={{
                   __html: safeAbout?.title1 || "",
