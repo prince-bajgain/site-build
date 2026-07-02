@@ -156,7 +156,7 @@ const roomContentSlice = createSlice({
       })
       .addCase(fetchRoomContent.fulfilled, (state, action) => {
         const payload = action.payload;
-        state.rooms = payload.data ?? [];
+        state.rooms = payload.results ?? [];
         state.currentPage = payload.currentPage ?? 1;
         state.totalPages = payload.totalPages ?? 1;
         state.totalCount = payload.count ?? 0;
