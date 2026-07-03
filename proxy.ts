@@ -20,6 +20,7 @@ const PROTECTED_PATHS = [
   '/domain',
   '/configure-theme',
   '/settings',
+  '/login'
 ]
 
 export function proxy(request: NextRequest) {
@@ -31,7 +32,7 @@ export function proxy(request: NextRequest) {
   )
 
   if (isProtectedPath && !ALLOWED_HOSTS.includes(host)) {
-    return NextResponse.rewrite(new URL('/404', request.url))
+    return NextResponse.rewrite(new URL('/', request.url))
   }
 
   return NextResponse.next()
@@ -54,5 +55,7 @@ export const config = {
     '/domain/:path*',
     '/configure-theme/:path*',
     '/settings/:path*',
+    '/login/:path*',
+    '/forgot-password/:path*'
   ],
 }
