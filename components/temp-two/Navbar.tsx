@@ -19,8 +19,8 @@ type NavLink = {
 }
 
 const Navbar = () => {
-   const { header_and_hero } = useAppSelector(
-      (state) => state.websiteContent,
+    const { header_and_hero } = useAppSelector(
+        (state) => state.websiteContent,
     );
 
     const [menuOpen, setMenuOpen] = useState(false)
@@ -64,10 +64,10 @@ const Navbar = () => {
                         <Image
                             src={getImageUrl(header_and_hero?.logo)}
                             alt="Hotel Logo"
-                            width={100}
-                            height={100}
+                            width={50}
+                            height={30}
                             unoptimized
-                            className="w-20 h-12 md:w-30 md:h-13 object-contain"
+                            className="w-24 max-w-30 h-16 object-contain"
                             priority
                         />
                     </Link>
@@ -79,8 +79,8 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`${inter.className} transition-colors  text-[14px] font-medium uppercase ${pathname === link.path
-                                        ? "text-background"
-                                        : "text-background hover:text-background/80"
+                                    ? "text-background"
+                                    : "text-background hover:text-background/80"
                                     }`}
                             >
                                 {link.name}
