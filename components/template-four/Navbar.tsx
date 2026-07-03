@@ -70,10 +70,10 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             <Image
               src={getImageUrl(header_and_hero.logo)}
               alt={header_and_hero.title ?? "Hotel Logo"}
-              width={120}
-              height={80}
+              width={50}
+              height={30}
               unoptimized
-              className="w-24 max-w-30 object-contain"
+              className="w-24 max-w-30 h-16 object-contain"
               priority
             />
           )}

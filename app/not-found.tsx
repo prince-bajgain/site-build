@@ -14,7 +14,6 @@ export default function NotFound() {
         >
           404
         </h1>
-
         <div className="mx-auto my-7 h-px w-8 bg-primary" />
 
         <p
