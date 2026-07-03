@@ -60,9 +60,6 @@ export default function RoomTypesTable({
                         Image
                     </TableHead>
                     <TableHead className="h-11 px-3 text-center text-sm font-medium text-muted-foreground">
-                        Visible On Site
-                    </TableHead>
-                    <TableHead className="h-11 px-3 text-center text-sm font-medium text-muted-foreground">
                         Actions
                     </TableHead>
                 </TableRow>
@@ -112,15 +109,6 @@ export default function RoomTypesTable({
                                             </AvatarFallback>
                                         </Avatar>
                                     )}
-                                </div>
-                            </TableCell>
-                            <TableCell className="px-3 py-4 text-center">
-                                <div className="flex justify-center">
-                                    <Switch
-                                        className="scale-110"
-                                        checked={room.visibleOnSite}
-                                        onCheckedChange={() => onToggleVisibility(room.id)}
-                                    />
                                 </div>
                             </TableCell>
                             <TableCell className="px-3 py-4 text-center">
