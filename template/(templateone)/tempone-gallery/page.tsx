@@ -105,7 +105,7 @@ const GalleryPage = () => {
       />
 
       {/* Gallery Section */}
-      <section className="bg-foreground py-16 md:py-20">
+      <section className="bg-background py-16 md:py-20">
         <Container>
 
           {/* Filter Tabs */}
@@ -118,8 +118,8 @@ const GalleryPage = () => {
                   setPage(1);
                 }}
                 className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
-                  ? "bg-secondary text-accent"
-                  : "bg-transparent text-secondary hover:text-background hover:bg-foreground/80"
+                  ? "bg-secondary text-background"
+                  : "bg-transparent text-secondary hover:text-accent hover:bg-background/80"
                   }`}
               >
                 {cat.name}
@@ -131,7 +131,7 @@ const GalleryPage = () => {
           {isLoading ? (
             <GallerySkeleton />
           ) : galleries.length === 0 ? (
-            <p className="text-center text-foreground/50 py-10">
+            <p className="text-center text-background/50 py-10">
               No images found.
             </p>
           ) : (

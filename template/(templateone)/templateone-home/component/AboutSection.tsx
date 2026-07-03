@@ -8,8 +8,8 @@ const AboutSection = () => {
   const { about_us } = useAppSelector((state) => state.websiteContent);
 
   return (
-    <section className="bg-accent py-16 md:py-20">
-      <div className="container mx-auto px-4">
+    <section className="bg-background py-16 md:py-20">
+      <div className="container mx-auto">
         <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
           <div className="flex-1 lg:max-w-[45%]">
             <p className="text-sm font-bold tracking-widest uppercase text-secondary">
@@ -18,13 +18,13 @@ const AboutSection = () => {
 
             <h2
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-4xl md:text-5xl font-light text-primary leading-tight"
+              className="text-4xl md:text-5xl font-light text-foreground leading-tight"
             >
               Our Story
             </h2>
             <span className="block w-16 h-0.5 bg-secondary mb-4" />
             <div
-              className="text-primary leading-[1.85] text-[15px] md:text-base text-justify"
+              className="text-foreground leading-[1.85] text-[15px] md:text-base text-justify"
               dangerouslySetInnerHTML={{
                 __html: about_us?.title1 || "",
               }}

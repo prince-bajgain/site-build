@@ -52,14 +52,14 @@ const FacilitiesPage = () => {
             />
 
             {/* Facilities Section */}
-            <section className="bg-foreground py-12 sm:py-16 md:py-20">
+            <section className="bg-background py-12 sm:py-16 md:py-20">
                 <Container>
                     {isLoading ? (
                         <FacilitySkeleton />
                     ) : (
                         <div className="flex flex-col gap-10 sm:gap-12 md:gap-16">
                             {data?.length === 0 ? (
-                                <div className="col-span-full text-base sm:text-lg text-center text-primary/80 font-light tracking-wide py-10">
+                                <div className="col-span-full text-base sm:text-lg text-center text-accent/80 font-light tracking-wide py-10">
                                     No Facilities Available
                                 </div>
                             ) : (
@@ -84,13 +84,13 @@ const FacilitiesPage = () => {
                                         {/* Text */}
                                         <div className="w-full md:w-3/5 lg:w-1/2 flex flex-col gap-3 sm:gap-4">
                                             <h3
-                                                className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-12 leading-snug
+                                                className="text-2xl sm:text-3xl md:text-4xl font-bold text-accent-12 leading-snug
                                                            after:content-[''] after:block after:w-12 sm:after:w-14 after:h-0.5 after:bg-secondary after:mt-3"
                                                 style={{ fontFamily: "var(--font-cormorant)" }}
                                                 dangerouslySetInnerHTML={{ __html: facility.name || "" }}
                                             />
                                             <p
-                                                className="text-[15px] sm:text-[16px] font-medium text-primary leading-relaxed mt-1"
+                                                className="text-[15px] sm:text-[16px] font-medium text-accent leading-relaxed mt-1"
                                                 dangerouslySetInnerHTML={{ __html: facility.description || "" }}
                                             />
                                         </div>

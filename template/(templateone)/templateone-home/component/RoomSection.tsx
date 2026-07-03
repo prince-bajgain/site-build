@@ -32,7 +32,7 @@ function RoomCard({ room }: { room: RoomType }) {
         </p>
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-accent text-3xl font-light leading-tight capitalize"
+          className="text-background text-3xl font-light leading-tight capitalize"
         >
           {room.name}
         </h3>
@@ -53,7 +53,7 @@ export default function LuxuryRoomsSection() {
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary leading-tight"
+            className="text-4xl md:text-5xl font-light text-accent leading-tight"
           >
             Luxury Rooms &amp; Suites
           </h2>

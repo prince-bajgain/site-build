@@ -77,7 +77,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-primary text-neutral-1 w-full">
+    <footer className="bg-primary text-neutral-1 border-t border-gray-700 w-full">
       <div className="max-w-7xl mx-auto px-7  pt-16 pb-6">
 
         {/* Brand intro */}
@@ -102,10 +102,9 @@ export default function Footer() {
         </div>
 
         {/* 4-column grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
           {/* Explore */}
-          <div>
+          <div className="w-full">
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Explore
             </p>
@@ -124,7 +123,7 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <div>
+          <div className="w-full">
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Legal
             </p>
@@ -143,38 +142,46 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="w-full">
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Contact
             </p>
+
             <ul className="space-y-4">
               {contactInfo.map(({ icon: Icon, text }, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <Icon className="w-4 h-4 mt-0.5 shrink-0 text-background/70" />
-                  <span className="text-sm text-foreground">{text}</span>
+                <li key={index} className="flex items-start gap-3">
+                  <div className="w-5 flex justify-center shrink-0">
+                    <Icon className="w-4 h-4 mt-0.5 text-background/70" />
+                  </div>
+
+                  <span className="text-sm text-foreground break-words">
+                    {text}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Social */}
-          <div>
+          <div className="w-full">
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
               Get In Touch With Us
             </p>
-            <ul className="space-y-3.5">
+
+            <ul className="space-y-4">
               {socialLinks.map((s) => (
                 <li key={s.label}>
                   <Link
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-sm text-foreground hover:text-background transition-colors duration-150 group"
+                    className="flex items-center gap-3 text-sm text-foreground hover:text-background transition-colors duration-150 group"
                   >
-                    <span className="w-5 h-5 flex items-center justify-center text-background/70 group-hover:text-background transition-colors">
+                    <span className="w-5 h-5 flex items-center justify-center shrink-0 text-background/70 group-hover:text-background transition-colors">
                       {s.icon}
                     </span>
-                    {s.label}
+
+                    <span>{s.label}</span>
                   </Link>
                 </li>
               ))}

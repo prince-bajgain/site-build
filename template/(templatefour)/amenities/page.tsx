@@ -119,10 +119,10 @@ export default function FacilitiesPage() {
       </section>
 
       {/* ─── Facilities Grid ─── */}
-      <section className="px-6 lg:px-16 py-16 md:py-20">
-        <div className="max-w-300 mx-auto">
+      <section className="px-6 lg:px-18 py-16 md:py-20">
+        <div className="max-w-7xl">
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
             style={{ gridAutoRows: "320px" }}
           >
             {

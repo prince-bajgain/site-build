@@ -64,13 +64,13 @@ export default function CoreValuesSection() {
         ) : coreValues.length === 0 ? (
           <CoreValuesNoContent />
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 px:6 lg:px-8 gap-y-10">
             {coreValues.map((value) => (
               <div
                 key={value.id}
-                className="flex gap-0 border-l-2 border-foreground pl-7 py-2"
+                className="flex flex-col items-center lg:items-start text-center lg:text-left border-l-0 lg:border-l-2 border-foreground pt-6 lg:pt-2 lg:pl-7 py-2"
               >
-                <div>
+                <div className="max-w-md">
                   <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-[22px] font-light text-foreground mb-3 leading-snug"

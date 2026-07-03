@@ -83,7 +83,7 @@ export default function GalleryPage() {
 
       {/* ─── Gallery Content ─── */}
       <main className=" bg-background ">
-        <Container>
+        <div className="px-7 lg-18 max-w-7xl mx-auto">
           <div className="pt-14">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
@@ -108,7 +108,7 @@ export default function GalleryPage() {
 
             {/* Loading / Image Grid */}
             {isLoading && galleries.length === 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
                     key={i}
@@ -118,7 +118,7 @@ export default function GalleryPage() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {filtered.map((img) => (
                     <div
                       key={img.id}
@@ -153,7 +153,7 @@ export default function GalleryPage() {
               </>
             )}
           </div>
-        </Container>
+        </div >
       </main>
 
       {/* ─── Lightbox ─── */}

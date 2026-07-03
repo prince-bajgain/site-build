@@ -86,7 +86,7 @@ const Photos = () => {
       {/* ─── Filter Tabs ─── */}
       <div className="pt-14 pb-0 bg-neutral-2">
         <div
-          className="flex items-center justify-center gap-10 px-6 flex-wrap"
+          className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           {displayCategories.map((cat) => (
@@ -117,7 +117,7 @@ const Photos = () => {
       </div>
 
       {/* ─── Image Grid ─── */}
-      <main className="bg-neutral-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="bg-neutral-1 max-w-7xl mx-auto px-6 lg:px-10 py-10">
         {status === "loading" && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p className="text-neutral-8 text-lg">

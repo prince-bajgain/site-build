@@ -30,8 +30,11 @@ export default function BenefitsSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12">
                     {benefits.length > 0 ? (
                         benefits.slice(0, 6).map((benefit: any) => (
-                            <div key={benefit.id} className="flex items-start gap-5">
-                                <div className="w-0.5 shrink-0 self-stretch bg-primary rounded-full" />
+                            <div
+                                key={benefit.id}
+                                className="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-5"
+                            >
+                                <div className="w-0.5 h-16 md:h-auto shrink-0 bg-primary rounded-full" />
 
                                 <div>
                                     <h3
@@ -39,16 +42,15 @@ export default function BenefitsSection() {
                                         className="text-[22px] font-light text-foreground mb-3 leading-snug"
                                         dangerouslySetInnerHTML={{
                                             __html: benefit?.name || "",
-                                        }}>
-                                        {/* {benefit.name} */}
-                                    </h3>
+                                        }}
+                                    />
 
-                                    <p className="text-[14px] leading-[1.85] text-foreground/60 max-w-120"
+                                    <p
+                                        className="text-[14px] leading-[1.85] text-foreground/60 max-w-[480px] mx-auto md:mx-0"
                                         dangerouslySetInnerHTML={{
                                             __html: benefit?.description || "",
-                                        }}>
-                                        {/* {benefit.description} */}
-                                    </p>
+                                        }}
+                                    />
                                 </div>
                             </div>
                         ))

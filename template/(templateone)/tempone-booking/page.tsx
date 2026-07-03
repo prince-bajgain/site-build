@@ -112,7 +112,7 @@ export default function BookingPage() {
                 name=""
             />
 
-            <div className="bg-foreground py-16 md:px-20 font-serif">
+            <div className="bg-background py-16 md:px-20 font-serif">
                 <div className="container mx-auto">
                     {/* Step Indicator */}
                     <div className="flex items-center justify-center mb-10">
@@ -141,7 +141,7 @@ export default function BookingPage() {
                     </div>
 
                     {/* Card */}
-                    <div className="max-w-3xl mx-auto bg-foreground border border-secondary/20 p-10">
+                    <div className="max-w-3xl mx-auto bg-background border border-secondary/20 p-10">
 
                         {/* STEP 1 - Room Details */}
                         {currentStep === 0 && (
@@ -159,7 +159,7 @@ export default function BookingPage() {
                                                 <Button
                                                     variant="ghost"
                                                     className={cn(
-                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-foreground hover:text-primary transition-all px-5",
+                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-background hover:text-primary transition-all px-5",
                                                         !checkIn && "text-primary/60"
                                                     )}
                                                 >
@@ -188,7 +188,7 @@ export default function BookingPage() {
                                                 <Button
                                                     variant="ghost"
                                                     className={cn(
-                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-foreground hover:text-primary transition-all px-5",
+                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-background hover:text-primary transition-all px-5",
                                                         !checkOut && "text-primary/60"
                                                     )}
                                                 >
@@ -218,13 +218,13 @@ export default function BookingPage() {
                                             <select
                                                 value={room}
                                                 onChange={(e) => setRoom(e.target.value)}
-                                                className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm focus:outline-none hover:bg-foreground transition-colors appearance-none"
+                                                className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm focus:outline-none hover:bg-background transition-colors appearance-none"
                                             >
-                                                <option value="" disabled className="bg-foreground text-secondary">
+                                                <option value="" disabled className="bg-background text-secondary">
                                                     Select Room Type
                                                 </option>
                                                 {room_types.map((type) => (
-                                                    <option key={type.id} value={type.id} className="bg-foreground text-secondary">
+                                                    <option key={type.id} value={type.id} className="bg-background text-secondary">
                                                         {type.name}
                                                     </option>
                                                 ))}
@@ -245,7 +245,7 @@ export default function BookingPage() {
                                             min={1}
                                             max={10}
                                             placeholder="Enter number of guests"
-                                            className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                                            className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-background transition-colors"
                                         />
                                     </div>
                                 </div>
@@ -253,7 +253,7 @@ export default function BookingPage() {
                                 <div className="flex justify-end">
                                     <button
                                         onClick={handleContinue}
-                                        className="bg-secondary text-accent px-8 py-3 text-xs uppercase tracking-widest hover:bg-primary/90 transition"
+                                        className="bg-secondary text-background px-8 py-3 text-xs uppercase tracking-widest hover:bg-primary/90 transition"
                                     >
                                         Continue
                                     </button>
