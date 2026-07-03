@@ -382,6 +382,9 @@ export function EditClientDialog({
                       setExpiryDate(date)
                       clearFieldError("expiryDate")
                     }}
+                    captionLayout="dropdown"
+                    startMonth={new Date(2020, 0)}
+                    endMonth={new Date(2050, 11)}
                     disabled={(date) =>
                       date < new Date(new Date().setHours(0, 0, 0, 0))
                     }
