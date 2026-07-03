@@ -32,7 +32,7 @@ export function proxy(request: NextRequest) {
   )
 
   if (isProtectedPath && !ALLOWED_HOSTS.includes(host)) {
-    return NextResponse.rewrite(new URL('/', request.url))
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
   return NextResponse.next()
