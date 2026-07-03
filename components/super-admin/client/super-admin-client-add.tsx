@@ -384,6 +384,7 @@ export default function SuperAdminClientAdd() {
               <Input
                 placeholder="+977 9800000000"
                 value={phone}
+                autoComplete="off"
                 onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
                 className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
@@ -400,6 +401,7 @@ export default function SuperAdminClientAdd() {
                 placeholder="Enter password"
                 type="password"
                 value={password}
+                autoComplete="new-password"
                 onChange={(e) => { setPassword(e.target.value); clearFieldError("password") }}
                 className={`pl-10 ${errors.password ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />

@@ -28,7 +28,7 @@ export default function FooterDarbar() {
     <footer className="bg-light-4">
 
       {/* ─── Brand Name ─── */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
+      <div className="container mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
         <h2
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           className="text-neutral-1 text-3xl md:text-4xl font-light tracking-wide"
@@ -41,7 +41,7 @@ export default function FooterDarbar() {
       <div className="border-t border-neutral-1" />
 
       {/* ─── Main Grid ─── */}
-      <div className="max-w-7xl mx-auto px-4  py-8">
+      <div className="container mx-auto px-4  py-8">
         <div className="grid grid-cols-1 grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-20">
 
           {/* Tagline */}
@@ -141,7 +141,7 @@ export default function FooterDarbar() {
       <div className="border-t border-neutral-1" />
 
       {/* ─── Bottom Bar ─── */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex  [17px]:flex-row items-center justify-center gap-4 [17px]:gap-8 text-center">
+      <div className="container mx-auto px-6 lg:px-10 py-5 flex  [17px]:flex-row items-center justify-center gap-4 [17px]:gap-8 text-center">
         <p className="text-neutral-1/60 text-[14px]"
           style={{ fontFamily: "'Cormorant Garamond'" }}>
           © {new Date().getFullYear()}.All rights reserved.

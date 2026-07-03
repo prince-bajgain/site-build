@@ -72,7 +72,7 @@ export default function RoomDetailPage({
     const mainImage = room.main_image ? getImageUrl(room.main_image) : (room.room_image?.[0]?.image ? getImageUrl(room.room_image[0].image) : "/placeholder.jpg");
 
     return (
-        <div className="min-h-screen bg-neutral-1 mx-auto max-w-7xl py-10 lg:pt-24">
+        <div className="min-h-screen bg-neutral-1 mx-auto container py-10 lg:pt-24">
             <div className="flex flex-col lg:flex-row">
 
                 {/* IMAGE */}

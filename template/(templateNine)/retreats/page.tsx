@@ -190,7 +190,7 @@ const Retreats = () => {
                 </div>
 
                 {/* ─── Rooms Grid ─── */}
-                <div className="max-w-7xl mx-auto px-6 lg:px-10  py-10">
+                <div className="container mx-auto py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                         {filteredRooms.length > 0 ? (
                             filteredRooms.map((room: any, index: number) => (

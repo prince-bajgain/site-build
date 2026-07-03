@@ -60,7 +60,7 @@ const Heritage = () => {
 
       {/* ─── About Section ─── */}
       <main className="bg-neutral-2 min-h-screen py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen container mx-auto">
           <div className="relative lg:sticky lg:top-0 lg:h-screen overflow-hidden">
             <Image
               src={getImageUrl(aboutData?.section_img) || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80"}

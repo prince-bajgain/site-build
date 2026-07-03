@@ -8,7 +8,7 @@ export default function CoreValuesSection() {
 
   return (
     <section className="bg-neutral-2 py-6 lg:py-10">
-      <div className="max-w-7xl mx-auto  ">
+      <div className="container mx-auto  ">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-8">

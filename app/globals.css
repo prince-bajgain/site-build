@@ -490,7 +490,15 @@
     padding-inline: 1.5rem;
     max-width: 95rem;
   }
-  
+
+  /* Scoped container utility for template-eight */
+.template-nine {
+  & .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 95rem;
+  }
+}
   a,
   button,
   [role="button"],
