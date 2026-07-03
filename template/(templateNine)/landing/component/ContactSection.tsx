@@ -115,7 +115,7 @@ export const ContactSection = () => {
 
       {/* ─── Contact Section ─── */}
       <main className="bg-neutral-1 min-h-screen py-20 px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto">
+        <div className="container mx-auto">
 
           {/* Header */}
           <div className="text-center mb-14">

@@ -122,7 +122,7 @@ const Flavors = () => {
                 </div>
 
                 {/* Menu Items */}
-                <div className="max-w-7xl mx-auto py-10 px-6 lg:px-10">
+                <div className="container mx-auto py-10 ">
                     {filteredItems.length === 0 ? (
                         <div
                             className="text-center text-gray-500"

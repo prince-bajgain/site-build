@@ -117,7 +117,7 @@ const Photos = () => {
       </div>
 
       {/* ─── Image Grid ─── */}
-      <main className="bg-neutral-1 max-w-7xl mx-auto px-6 lg:px-10 py-10">
+      <main className="bg-neutral-1 container mx-auto py-10">
         {status === "loading" && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p className="text-neutral-8 text-lg">
