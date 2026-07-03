@@ -12,7 +12,7 @@ type WebsiteBuilderEditorProps = {
   pageType: PageType;
 };
 
-export default function WebsiteBuilderEditor({
+export default function  WebsiteBuilderEditor({
   pageTitle,
   initialSections,
   pageType,
