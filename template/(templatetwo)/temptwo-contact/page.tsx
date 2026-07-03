@@ -1,10 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { MapPin, Phone, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
 import { Inter } from "next/font/google";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";

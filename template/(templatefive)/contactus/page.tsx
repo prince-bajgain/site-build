@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { MapPin, Phone, Mail } from "lucide-react";
-import { useCreateContactMessage, useGetContactInfo } from "@/hooks/public/contact";
+
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../home/components/Get-in-touch-section";
