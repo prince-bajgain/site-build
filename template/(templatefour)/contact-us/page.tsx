@@ -33,9 +33,7 @@ export default function ContactPage() {
                 </div>
             </section>
 
-            {/* Main Content */}
             <ContactSection />
-
         </div>
     );
 }

@@ -47,7 +47,7 @@ export default function Navbar({ }: NavbarProps) {
               width={50}
               height={30}
               unoptimized
-              className="w-24 max-w-30 h-16 object-contain"
+              className="w-24 max-w-30 h-17 object-contain"
               priority
             />
           )}

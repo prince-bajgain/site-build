@@ -39,8 +39,7 @@ const Contact = () => {
       </section>
 
       {/* ─── Contact Section ─── */}
-      <ContactSection />
-
+    <ContactSection />
     </div>
   );
 };
