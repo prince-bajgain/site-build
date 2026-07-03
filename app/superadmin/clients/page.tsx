@@ -37,7 +37,7 @@ export default function ClientsPage() {
   const { data: templates } = useGetTemplates()
 
   const { data: clientResponse } = useGetClient(page, {
-    name: debouncedSearch || undefined,
+    search: debouncedSearch || undefined,
     template: selectedTemplate !== "All" ? selectedTemplate : undefined,
     created_at: selectedDate,
     start_date: startDate,

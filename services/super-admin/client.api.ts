@@ -9,7 +9,7 @@ import {
 export const getClient = async (
   page = 1,
   filters?: {
-    name?: string
+    search?: string
     template?: string
     created_at?: string
     start_date?: string
@@ -17,7 +17,7 @@ export const getClient = async (
   }
 ) => {
   const params = new URLSearchParams({ page: String(page) })
-  if (filters?.name) params.append("name", filters.name)
+  if (filters?.search) params.append("search", filters.search)
   if (filters?.template && filters.template !== "All") params.append("template", filters.template)
   if (filters?.created_at) params.append("created_at", filters.created_at)
   if (filters?.start_date) params.append("start_date", filters.start_date)
