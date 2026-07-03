@@ -40,17 +40,7 @@ export default function Navbar({ }: NavbarProps) {
           className="text-neutral-1 text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          {header_and_hero?.logo && (
-            <Image
-              src={getImageUrl(header_and_hero.logo)}
-              alt={header_and_hero.title ?? "Hotel Logo"}
-              width={50}
-              height={30}
-              unoptimized
-              className="w-24 max-w-30 h-17 object-contain"
-              priority
-            />
-          )}
+          {header_and_hero?.title}
         </Link>
 
         {/* Desktop Nav Links */}
