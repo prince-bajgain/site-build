@@ -267,8 +267,12 @@ export default function SuperAdminClientAdd() {
                     setExpiryDate(date)
                     clearFieldError("expiryDate")
                   }}
-                  disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-
+                  captionLayout="dropdown"
+                  startMonth={new Date(2020, 0)}
+                  endMonth={new Date(2050, 11)}
+                  disabled={(date) =>
+                    date < new Date(new Date().setHours(0, 0, 0, 0))
+                  }
                 />
               </PopoverContent>
             </Popover>

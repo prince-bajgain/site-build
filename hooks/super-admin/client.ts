@@ -35,7 +35,7 @@ export type ClientListItem = {
 export const useGetClient = (
   page: number,
   filters?: {
-    name?: string
+    search?: string
     template?: string
     created_at?: string
     start_date?: string
