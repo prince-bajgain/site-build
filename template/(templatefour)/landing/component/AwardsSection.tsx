@@ -13,7 +13,7 @@ export default function AwardsSection() {
 
     return (
         <section className="w-full bg-background py-12 lg:py-24  text-center">
-            <div className="max-w-7xl mx-auto px-7">
+            <div className="mx-auto container ">
 
                 <p className="text-[12px] font-medium  uppercase text-primary mb-4 font-georgia">
                     AWARDS & RECOGNITION
@@ -25,7 +25,7 @@ export default function AwardsSection() {
                     Awards & Recognition
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 ">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 lg:px-11"> 
                     {awards_and_recognition?.length ? (
                         awards_and_recognition?.map((award: any) => (
                             <div

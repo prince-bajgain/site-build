@@ -465,13 +465,13 @@
   }
 }
 
-  a,
-  button,
-  [role="button"],
-  input[type="button"],
-  input[type="submit"] {
-    cursor: pointer;
-  }
+a,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"] {
+  cursor: pointer;
+}
 
 /* Scoped container utility for template-One */
 .template-one {
@@ -479,6 +479,16 @@
     margin-inline: auto;
     padding-inline: 1.5rem;
     max-width: 85rem;
+  }
+}
+
+/* Scoped container utility for template-four */
+.template-four {
+  & .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 85rem;
+    lg: px-11
   }
 }
 
@@ -492,13 +502,14 @@
   }
 
   /* Scoped container utility for template-eight */
-.template-nine {
-  & .container {
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-    max-width: 95rem;
+  .template-nine {
+    & .container {
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+      max-width: 95rem;
+    }
   }
-}
+
   a,
   button,
   [role="button"],

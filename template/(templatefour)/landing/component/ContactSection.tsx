@@ -89,15 +89,14 @@ const ContactSection = () => {
   };
 
   const inputClass = (field: keyof FormErrors) =>
-    `w-full h-11 px-4 rounded-xl border bg-background text-sm text-foreground placeholder:text-background outline-none focus:ring-1 transition-colors ${
-      errors[field]
-        ? "border-red-400 focus:border-red-400 focus:ring-red-300"
-        : "border-background focus:border-primary focus:ring-primary"
+    `w-full h-11 px-4 rounded-xl border bg-background text-sm text-foreground placeholder:text-background outline-none focus:ring-1 transition-colors ${errors[field]
+      ? "border-red-400 focus:border-red-400 focus:ring-red-300"
+      : "border-background focus:border-primary focus:ring-primary"
     }`;
 
   return (
     <main className="min-h-screen bg-primary">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto  px-4 lg:px-7  py-20 lg:py-24">
 
         {/* Heading */}
         <div className="text-center mb-14">
@@ -185,11 +184,10 @@ const ContactSection = () => {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-xl border bg-background text-sm text-foreground resize-none outline-none focus:ring-1 transition-colors ${
-                  errors.message
-                    ? "border-red-400 focus:border-red-400 focus:ring-red-300"
-                    : "border-background focus:border-primary focus:ring-primary"
-                }`}
+                className={`w-full px-4 py-3 rounded-xl border bg-background text-sm text-foreground resize-none outline-none focus:ring-1 transition-colors ${errors.message
+                  ? "border-red-400 focus:border-red-400 focus:ring-red-300"
+                  : "border-background focus:border-primary focus:ring-primary"
+                  }`}
               />
               <FieldError message={errors.message} />
             </div>

@@ -26,7 +26,7 @@ export default function BenefitsSection() {
                     What makes us different
                 </h2>
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12">
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12 lg:px-7 sm:px-11">
     {benefits.length > 0 ? (
         benefits.slice(0, 6).map((benefit: any) => (
             <div
