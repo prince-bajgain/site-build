@@ -3,11 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import Container from "@/components/ui/container";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../landing/component/ContactSection";
 import Pagination from "@/components/common/pagination";
 
 
@@ -83,7 +81,7 @@ export default function GalleryPage() {
 
       {/* ─── Gallery Content ─── */}
       <main className=" bg-background ">
-        <div className="px-7 lg-18 max-w-7xl mx-auto">
+        <div className="px-7 lg-18 max-w-7xl mx-auto mb-10">
           <div className="pt-14">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
@@ -191,7 +189,6 @@ export default function GalleryPage() {
           onPageChange={(val) => setPage(val)}
         />
       )}
-      <ContactSection />
     </div>
   );
 }

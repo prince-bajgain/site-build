@@ -10,7 +10,6 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
-import ContactSection from "../landing/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
 import Pagination from "@/components/common/pagination";
 
@@ -229,7 +228,6 @@ export default function RoomsPage() {
                 )}
 
             </section>
-            <ContactSection />
         </main>
     );
 }
