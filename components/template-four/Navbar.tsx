@@ -66,7 +66,10 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             transparent ? "text-background" : "text-neutral-1"
           )}
         >
-          {header_and_hero?.logo && (
+          {header_and_hero?.title ? (
+            <span className="font-bold">{header_and_hero.title}</span>
+          ) : null}
+          {/* {header_and_hero?.logo && (
             <Image
               src={getImageUrl(header_and_hero.logo)}
               alt={header_and_hero.title ?? "Hotel Logo"}
@@ -76,7 +79,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               className="w-24 max-w-30 h-16 object-contain"
               priority
             />
-          )}
+          )} */}
 
         </Link>
 
