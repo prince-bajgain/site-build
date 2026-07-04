@@ -5,7 +5,6 @@ import Container from "@/components/ui/container";
 import Image from "next/image";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
 import { useBanners } from "@/hooks/public/banner";
-import ContactSection from "../templateone-home/component/ContactSection";
 
 // Skeleton Loader
 const FacilitySkeleton = () => (
@@ -101,8 +100,6 @@ const FacilitiesPage = () => {
                     )}
                 </Container>
             </section>
-
-            <ContactSection />
         </div>
     );
 };

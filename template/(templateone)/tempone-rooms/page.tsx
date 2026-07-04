@@ -10,7 +10,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Room } from "@/schema/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../templateone-home/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
 import Pagination from "@/components/common/pagination";
 
@@ -182,7 +181,6 @@ const RoomsContent = () => {
                     </div>
                 )}
             </section>
-            <ContactSection />
         </div>
     );
 };

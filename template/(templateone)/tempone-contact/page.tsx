@@ -2,7 +2,6 @@
 
 import PageBanner from "@/components/(public)/PageBanner";
 import { useBanners } from "@/hooks/public/banner";
-import ContactSection from "../templateone-home/component/ContactSection";
 
 const ContactPage = () => {
     const { data: banner } = useBanners();
@@ -14,8 +13,6 @@ const ContactPage = () => {
                 title="Contact Us"
                 name=""
             />
-
-            <ContactSection />
         </div>
     );
 };
