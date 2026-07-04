@@ -32,7 +32,7 @@ export default function BenefitsSection() {
                         benefits.slice(0, 6).map((benefit: any) => (
                             <div
                                 key={benefit.id}
-                                className="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-5"
+                                className="flex flex-col items-center lg:items-start text-center lg:text-left border-l-0 lg:border-l-2 border-primary pt-6 lg:pt-2 lg:pl-7 py-2"
                             >
                                 <div className="w-0.5 h-16 md:h-auto shrink-0 bg-primary rounded-full" />
 
