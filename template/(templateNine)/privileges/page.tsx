@@ -4,7 +4,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
-import ContactSection from "../landing/component/ContactSection";
+
 
 
 function FacilityCard({
@@ -108,7 +108,6 @@ export default function AmenitiesPage() {
           </div>
         </div>
       </main>
-      <ContactSection/>
     </div>
   );
 }

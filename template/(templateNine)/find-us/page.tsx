@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../landing/component/ContactSection";
 
 const ContactContent = () => {
   const { data: banner } = useBanners();
@@ -29,8 +28,6 @@ const ContactContent = () => {
           </h1>
         </div>
       </section>
-
-      <ContactSection />
     </div>
   );
 };

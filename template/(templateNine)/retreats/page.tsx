@@ -7,7 +7,6 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
-import ContactSection from "../landing/component/ContactSection";
 import Pagination from "@/components/common/pagination";
 
 
@@ -233,7 +232,6 @@ const Retreats = () => {
                     )}
                 </div>
             </main>
-            <ContactSection />
         </div>
     );
 };

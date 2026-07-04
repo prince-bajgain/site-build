@@ -18,7 +18,7 @@ const TemplateOneHome = () => {
    <GuestReviewsSection/>
    <AwardsSection/>
    <BenefitsSection/>
-   <ContactSection/>
+   {/* <ContactSection/> */}
    </>
   )
 }

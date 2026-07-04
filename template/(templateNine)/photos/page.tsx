@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../landing/component/ContactSection";
 
 const Photos = () => {
   const {data: banner} = useBanners();
@@ -156,7 +155,6 @@ const Photos = () => {
           </div>
         )}
       </main>
-      <ContactSection/>
     </div>
   );
 };
