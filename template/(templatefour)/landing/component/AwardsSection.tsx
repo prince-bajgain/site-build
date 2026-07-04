@@ -13,7 +13,7 @@ export default function AwardsSection() {
 
     return (
         <section className="w-full bg-background py-12 lg:py-24  text-center">
-            <div className="max-w-7xl mx-auto ">
+            <div className="max-w-7xl mx-auto px-7">
 
                 <p className="text-[12px] font-medium  uppercase text-primary mb-4 font-georgia">
                     AWARDS & RECOGNITION
