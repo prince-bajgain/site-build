@@ -10,7 +10,6 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useBanners } from "@/hooks/public/banner";
 import { useSearchParams } from "next/navigation";
-import ContactSection from "../landing/component/ContactSection";
 import { RoomsSkeleton } from "@/components/(public)/loader/Room";
 import Pagination from "@/components/common/pagination";
 
@@ -163,7 +162,7 @@ export default function RoomsPage() {
             </section>
 
             {/* Content */}
-            <section className="bg-background mx-auto px-6 lg:px-18">
+            <section className="bg-background mx-auto px-4 lg:px-16">
                 <div className="max-w-7xl mx-auto py-10">
                     <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
                         {categories.map((tab) => (
@@ -229,7 +228,6 @@ export default function RoomsPage() {
                 )}
 
             </section>
-            <ContactSection />
         </main>
     );
 }

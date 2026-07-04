@@ -16,7 +16,6 @@ import { Gallery } from "@/schema/public/gallery";
 import { GallerySkeleton } from "@/components/(public)/loader/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../templateone-home/component/ContactSection";
 import Pagination from "@/components/common/pagination";
 
 
@@ -228,9 +227,6 @@ const GalleryPage = () => {
           onPageChange={setPage}
         />
       </div>
-
-
-      <ContactSection />
     </div>
   );
 };

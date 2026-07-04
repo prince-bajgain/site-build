@@ -2,51 +2,13 @@
 
 import { useBanners } from "@/hooks/public/banner";
 import { useFacilitiesPage } from "@/hooks/public/facilities";
+import { Facility } from "@/schema/public/facilities";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
-import ContactSection from "../landing/component/ContactSection";
 
-const facilities = [
-  {
-    id: 1,
-    name: "Spa & Wellness",
-    description:
-      "Our award-winning spa offers a sanctuary of calm with a 20m heated pool, vitality pool, sauna, steam room, and experience showers. Choose from over 50 treatments using products from La Prairie and Aromatherapy Associates.",
-    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=80",
-  },
-  {
-    id: 2,
-    name: "Fitness Center",
-    description: "State-of-the-art equipment with personal trainers available around the clock to help you meet your wellness goals.",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
-  },
-  {
-    id: 3,
-    name: "Grand Ballroom",
-    description: "Stunning venue for events, weddings, and galas accommodating up to 500 guests in timeless elegance.",
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80",
-  },
-  {
-    id: 4,
-    name: "Garden Courtyard",
-    description: "A tranquil open-air retreat surrounded by lush botanical gardens — the perfect place to unwind.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-  },
-  {
-    id: 5,
-    name: "Rooftop Pool",
-    description: "Infinity pool with panoramic city views, heated and open year-round for guests of all ages.",
-    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-  },
-  {
-    id: 6,
-    name: "Fine Dining",
-    description: "Michelin-starred restaurant serving contemporary European cuisine crafted from the finest seasonal ingredients.",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
-  },
-];
 
-function FacilityCard({ facility }: { facility: (typeof facilities)[number] }) {
+
+function FacilityCard({ facility }: { facility: Facility }) {
   return (
     <div className="relative overflow-hidden rounded-2xl group cursor-pointer h-full">
       {/* Background Image */}
@@ -143,7 +105,6 @@ export default function FacilitiesPage() {
           </div>
         </div>
       </section>
-      <ContactSection />
     </div>
   );
 }

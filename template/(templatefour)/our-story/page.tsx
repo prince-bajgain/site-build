@@ -5,8 +5,6 @@ import { Inter } from "next/font/google";
 import CoreValuesHimalaya from "./component/Core_value";
 import LeaderShipTeamHimalya from "./component/LeaderShip_Team";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
-import { useEffect } from "react";
-import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 
@@ -14,8 +12,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutContent() {
   const { data: banner } = useBanners();
-  const { aboutUs } = useTemplateAbout();
-  const safeAbout = aboutUs ?? null;
+  const { aboutData } = useAboutPageData();
+  const safeAbout = aboutData ?? null;
 
   const stats = safeAbout
     ? [

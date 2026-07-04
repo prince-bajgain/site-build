@@ -9,13 +9,14 @@ import { useTemplateAbout } from "@/hooks/public/use-template-about";
 import { useBanners } from "@/hooks/public/banner";
 import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutUsPage() {
   const { data: banner } = useBanners();
-  const { aboutUs } = useTemplateAbout();
-  const safeAbout = aboutUs ?? null;
+ const { aboutData } = useAboutPageData();
+  const safeAbout = aboutData ?? null;
 
   const stats = safeAbout
     ? [
@@ -45,7 +46,7 @@ export default function AboutUsPage() {
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
           src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
-          alt={aboutUs?.banner_title || "About Us - Hotel Darbar"}
+          alt={safeAbout?.banner_title || "About Us - Hotel Darbar"}
           fill
           priority
           className="object-cover object-center"
@@ -58,7 +59,7 @@ export default function AboutUsPage() {
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
           >
-            {aboutUs?.banner_title || "About Us"}
+            {safeAbout?.banner_title || "About Us"}
           </h1>
         </div>
       </section>
@@ -98,7 +99,7 @@ export default function AboutUsPage() {
                 {safeAbout?.section_img ? (
                   <Image
                     src={getImageUrl(safeAbout.section_img)}
-                    alt={aboutUs?.banner_title || "Hotel-Image"}
+                    alt={safeAbout?.banner_title || "Hotel-Image"}
                     fill
                     className="object-cover object-center"
                   />

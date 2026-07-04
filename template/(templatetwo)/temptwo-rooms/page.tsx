@@ -11,7 +11,6 @@ import { useEffect } from "react";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../temptwo-home/component/ContactSection";
 import { RoomsSkeleton } from "@/components/template-four/Skeleton/Room";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -198,10 +197,7 @@ export default function RoomsSuites() {
                         </div>
                     )}
                 </div>
-
-
             </main>
-            <ContactSection />
         </div>
     );
 }

@@ -5,7 +5,6 @@ import { useMenuCategories, useMenuItems } from "@/hooks/public/menu";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import ContactSection from "../landing/component/ContactSection";
 
 function MenuSection({
   title,
@@ -137,7 +136,6 @@ export default function RestaurantPage() {
           </div>
         </div>
       </section >
-      <ContactSection />
     </div >
   );
 }

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu&ResturantPage";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../landing/component/ContactSection";
 
 const Flavors = () => {
     const { data: banner } = useBanners();
@@ -164,7 +163,6 @@ const Flavors = () => {
                     )}
                 </div>
             </main>
-            <ContactSection/>
         </div>
     );
 };

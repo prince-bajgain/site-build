@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import Container from "@/components/ui/container";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../landing/component/ContactSection";
 import Pagination from "@/components/common/pagination";
-
 
 export default function GalleryPage() {
   const { data: banner } = useBanners();
@@ -19,15 +16,8 @@ export default function GalleryPage() {
 
   // galleries
   const isAll = activeCategory === "ALL";
-  const {
-    data: allData,
-    isLoading: isLoadingAll,
-  } = useGalleries(page);
-
-  const {
-    data: categoryData,
-    isLoading: isLoadingCategory,
-  } = useGalleriesByCategory(activeCategory, page);
+  const { data: allData, isLoading: isLoadingAll } = useGalleries(page);
+  const { data: categoryData, isLoading: isLoadingCategory } = useGalleriesByCategory(activeCategory, page);
 
   const galleries = isAll
     ? (allData?.results ?? allData?.data?.results ?? [])
@@ -35,32 +25,40 @@ export default function GalleryPage() {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-  // categories
-  const { data: galleryCategories = [] } =
-    useGetGalleryCategories();
+  const currentPage = isAll
+    ? (allData?.current_page ?? allData?.data?.current_page ?? 1)
+    : (categoryData?.data?.current_page ?? 1);
 
-  // dynamic categories
+  const totalPages = isAll
+    ? (allData?.total_pages ?? allData?.data?.total_pages ?? 1)
+    : (categoryData?.data?.total_pages ?? 1);
+
+  // ── Cache last successfully loaded data so the grid doesn't unmount/blink
+  // while a new category or page is fetching. We only replace what's on
+  // screen once fresh data actually arrives.
+  const [display, setDisplay] = useState({
+    galleries,
+    currentPage,
+    totalPages,
+  });
+
+  useEffect(() => {
+    if (!isLoading) {
+      setDisplay({ galleries, currentPage, totalPages });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, galleries, currentPage, totalPages]);
+
+  // categories
+  const { data: galleryCategories = [] } = useGetGalleryCategories();
+
   const categories = [
     { name: "ALL", slug: "ALL" },
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  const filtered = galleries;
-
-  const currentPage = isAll
-    ? (allData?.current_page ??
-      allData?.data?.current_page ??
-      1)
-    : (categoryData?.data?.current_page ?? 1);
-
-  const totalPages = isAll
-    ? (allData?.total_pages ??
-      allData?.data?.total_pages ??
-      1)
-    : (categoryData?.data?.total_pages ?? 1);
-
-  if (isLoading) return <div>Loading ...</div>
-
+  const filtered = display.galleries;
+  const isInitialLoad = isLoading && display.galleries.length === 0;
 
   return (
     <div>
@@ -82,8 +80,8 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main className=" bg-background ">
-        <div className="px-7 lg-18 max-w-7xl mx-auto">
+      <main className="bg-background">
+        <div className="px-4 lg:px-7 max-w-7xl mx-auto mb-10">
           <div className="pt-14">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
@@ -92,7 +90,7 @@ export default function GalleryPage() {
                   key={tab.slug}
                   onClick={() => {
                     setActiveCategory(tab.slug);
-                    setPage(1);  // Reset to page 1 on category change
+                    setPage(1);
                   }}
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
@@ -107,7 +105,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Loading / Image Grid */}
-            {isLoading && galleries.length === 0 ? (
+            {isInitialLoad ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
@@ -118,7 +116,12 @@ export default function GalleryPage() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div
+                  className={cn(
+                    "grid grid-cols-2 sm:grid-cols-3 gap-4 transition-opacity duration-200",
+                    isLoading ? "opacity-50" : "opacity-100"
+                  )}
+                >
                   {filtered.map((img) => (
                     <div
                       key={img.id}
@@ -132,8 +135,6 @@ export default function GalleryPage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 768px) 50vw, 33vw"
                       />
-
-                      {/* Hover overlay */}
                       <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300" />
                     </div>
                   ))}
@@ -153,7 +154,7 @@ export default function GalleryPage() {
               </>
             )}
           </div>
-        </div >
+        </div>
       </main>
 
       {/* ─── Lightbox ─── */}
@@ -183,15 +184,15 @@ export default function GalleryPage() {
           </button>
         </div>
       )}
+
       {/* Pagination */}
-      {totalPages > 9 && (
+      {display.totalPages > 9 && (
         <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
+          currentPage={display.currentPage}
+          totalPages={display.totalPages}
           onPageChange={(val) => setPage(val)}
         />
       )}
-      <ContactSection />
     </div>
   );
 }

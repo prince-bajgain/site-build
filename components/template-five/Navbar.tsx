@@ -24,6 +24,7 @@ export default function Navbar() {
 
   const currentPage = navLinks.find((link) => link.href === pathname);
 
+  
   return (
     <>
       <header className="bg-black border-b border-gray-800 fixed top-0 left-0 right-0 z-50">
