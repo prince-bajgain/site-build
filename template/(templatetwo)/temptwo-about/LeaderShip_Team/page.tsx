@@ -1,11 +1,8 @@
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useTeams } from "@/hooks/public/about";
-import ContactSection from "../../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] })
-
-
 
 export default function LeadershipTeamSection() {
   const { data: teamsData = [], isLoading } = useTeams();
@@ -80,7 +77,6 @@ export default function LeadershipTeamSection() {
           )}
         </div>
       </div>
-      <ContactSection />
     </section>
   );
 }
