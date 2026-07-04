@@ -81,7 +81,7 @@ export default function GalleryPage() {
 
       {/* ─── Gallery Content ─── */}
       <main className="bg-background">
-        <div className="px-7 lg-18 max-w-7xl mx-auto mb-10">
+        <div className="px-4 lg:px-7 max-w-7xl mx-auto mb-10">
           <div className="pt-14">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">

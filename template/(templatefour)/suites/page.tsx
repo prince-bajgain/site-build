@@ -162,7 +162,7 @@ export default function RoomsPage() {
             </section>
 
             {/* Content */}
-            <section className="bg-background mx-auto px-6 lg:px-18">
+            <section className="bg-background mx-auto px-4 lg:px-16">
                 <div className="max-w-7xl mx-auto py-10">
                     <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
                         {categories.map((tab) => (
