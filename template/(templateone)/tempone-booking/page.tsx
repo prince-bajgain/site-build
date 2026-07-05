@@ -87,7 +87,7 @@ export default function BookingPage() {
             onSuccess: () => {
                 toast.success("Booking Confirmed!!");
                 setCurrentStep(0);
-                setCheckIn(new Date()); 
+                setCheckIn(new Date());
                 setCheckOut(new Date());
                 setRoom("");
                 setGuests("");
@@ -111,6 +111,180 @@ export default function BookingPage() {
                 title="Book Your Stay"
                 name=""
             />
+
+            <div className="bg-foreground py-16 md:px-20 font-serif">
+                <div className="container mx-auto">
+                    {/* Step Indicator */}
+                    <div className="flex items-center justify-center mb-10">
+                        {steps.map((label, i) => (
+                            <div key={i} className="flex items-center">
+                                <div className="flex flex-col items-center gap-1.5">
+                                    <div
+                                        className={`w-10 h-10 border flex items-center justify-center text-sm
+                                    ${i === currentStep
+                                                ? "bg-secondary text-accent border-secondary"
+                                                : "border-secondary text-secondary"
+                                            }`}
+                                    >
+                                        {i + 1}
+                                    </div>
+                                    <span className="text-[10px] tracking-widest font-bold text-secondary uppercase">
+                                        {label}
+                                    </span>
+                                </div>
+
+                                {i < steps.length - 1 && (
+                                    <div className="w-20 h-px bg-secondary mb-5" />
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Card */}
+                    <div className="max-w-3xl mx-auto bg-foreground border border-secondary/20 p-10">
+
+                        {/* STEP 1 - Room Details */}
+                        {currentStep === 0 && (
+                            <>
+                                <h2 className="text-xl font-bold mb-7 text-primary">Room Details</h2>
+
+                                <div className="grid grid-cols-2 gap-6 mb-6">
+                                    {/* Check-in */}
+                                    <div>
+                                        <label className="text-[10px] uppercase text-secondary font-bold mb-2 block">
+                                            Check-in Date <span className="text-red-500">*</span>
+                                        </label>
+                                        <Popover>
+                                            <PopoverTrigger asChild>
+                                                <Button
+                                                    variant="ghost"
+                                                    className={cn(
+                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-foreground hover:text-primary transition-all px-5",
+                                                        !checkIn && "text-primary/60"
+                                                    )}
+                                                >
+                                                    <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span className="text-secondary">Check-in</span>}
+                                                </Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                                <Calendar
+                                                    mode="single"
+                                                    selected={checkIn}
+                                                    onSelect={setCheckIn}
+                                                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                                                />
+                                            </PopoverContent>
+                                        </Popover>
+                                    </div>
+
+                                    {/* Check-out */}
+                                    <div>
+                                        <label className="text-[10px] uppercase text-secondary font-bold mb-2 block">
+                                            Check-out Date <span className="text-red-500">*</span>
+                                        </label>
+                                        <Popover>
+                                            <PopoverTrigger asChild>
+                                                <Button
+                                                    variant="ghost"
+                                                    className={cn(
+                                                        "w-full h-12 justify-start text-left font-light border-primary/30 hover:bg-foreground hover:text-primary transition-all px-5",
+                                                        !checkOut && "text-primary/60"
+                                                    )}
+                                                >
+                                                    <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
+                                                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span className="text-secondary">Check-out</span>}
+                                                </Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                                                <Calendar
+                                                    mode="single"
+                                                    selected={checkOut}
+                                                    onSelect={setCheckOut}
+                                                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                                                />
+                                            </PopoverContent>
+                                        </Popover>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-6 mb-8">
+                                    {/* Room Type */}
+                                    <div>
+                                        <label className="text-[10px] uppercase text-secondary font-bold mb-2 block">
+                                            Room Type <span className="text-red-500">*</span>
+                                        </label>
+                                        <div className="relative">
+                                            <select
+                                                value={room}
+                                                onChange={(e) => setRoom(e.target.value)}
+                                                className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm focus:outline-none hover:bg-foreground transition-colors appearance-none"
+                                            >
+                                                <option value="" disabled className="bg-foreground text-secondary">
+                                                    Select Room Type
+                                                </option>
+                                                {room_types.map((type) => (
+                                                    <option key={type.id} value={type.id} className="bg-foreground text-secondary">
+                                                        {type.name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary pointer-events-none" />
+                                        </div>
+                                    </div>
+
+                                    {/* Guests */}
+                                    <div>
+                                        <label className="text-[10px] uppercase text-secondary font-bold mb-2 block">
+                                            No of Guests <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            value={guests}
+                                            onChange={(e) => setGuests(e.target.value)}
+                                            min={1}
+                                            max={10}
+                                            placeholder="Enter number of guests"
+                                            className="w-full bg-transparent border-b border-primary py-3 text-primary text-sm outline-none hover:bg-foreground transition-colors"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="flex justify-end">
+                                    <button
+                                        onClick={handleContinue}
+                                        className="bg-secondary text-accent px-8 py-3 text-xs uppercase tracking-widest hover:bg-primary/90 transition"
+                                    >
+                                        Continue
+                                    </button>
+                                </div>
+                            </>
+                        )}
+
+                        {/* STEP 2 */}
+                        {currentStep === 1 && (
+                            <GuestInfo
+                                firstName={firstName}
+                                lastName={lastName}
+                                email={email}
+                                phoneNumber={phoneNumber}
+                                specialRequests={specialRequests}
+                                setFirstName={setFirstName}
+                                setLastName={setLastName}
+                                setEmail={setEmail}
+                                setPhoneNumber={setPhoneNumber}
+                                setSpecialRequests={setSpecialRequests}
+                                onBack={handleBack}
+                                onContinue={handleContinue}
+                                room={room}
+                                checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
+                                checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
+                                guests={guests}
+                            />
+                        )}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }

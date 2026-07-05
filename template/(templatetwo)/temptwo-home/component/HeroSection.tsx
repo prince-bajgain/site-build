@@ -97,7 +97,7 @@ export default function TempTwoHeroSection() {
             </div>
 
             {/* Booking Bar */}
-            <div className="absolute bottom-10 left-1/2 z-20 w-[94%] max-w-7xl mx-auto -translate-x-1/2 bg-foreground p-4 lg:p-8 rounded-none">
+            <div className="absolute bottom-10 left-1/2 z-20 w-[90%] max-w-7xl mx-auto -translate-x-1/2 bg-foreground p-4 lg:p-6 rounded-none">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
 
                     {/* Check In */}

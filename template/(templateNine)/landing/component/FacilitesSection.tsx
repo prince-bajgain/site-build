@@ -11,7 +11,7 @@ export default function FacilitiesIconSection() {
 
   return (
     <section className="bg-neutral-2 py-20 lg:py-24">
-      <div className="max-w-7xl mx-auto">
+      <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">

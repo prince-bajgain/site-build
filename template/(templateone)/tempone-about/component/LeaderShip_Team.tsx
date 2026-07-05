@@ -2,7 +2,6 @@ import { TeamSkeleton } from '@/components/(public)/loader/about';
 import Container from '@/components/ui/container'
 import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
-import ContactSection from '../../templateone-home/component/ContactSection';
 
 const LeaderShipTeam = () => {
 
@@ -64,7 +63,6 @@ const LeaderShipTeam = () => {
                     )}
                 </Container>
             </section>
-            <ContactSection />
         </div>
     )
 }

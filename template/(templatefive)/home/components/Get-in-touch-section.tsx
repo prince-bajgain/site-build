@@ -5,6 +5,18 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { useCreateContactMessage } from "@/hooks/public/contact";
 import { useAppSelector } from "@/store/hooks";
 
+type FormErrors = {
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  message?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="text-red-500 text-xs mt-1">{message}</p>;
+}
+
 export default function ContactSection() {
   const [form, setForm] = useState({
     fullName: "",
@@ -12,10 +24,9 @@ export default function ContactSection() {
     message: "",
     phone: "",
   });
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const { contact_info } = useAppSelector(
-    (state) => state.websiteContent
-  );
+  const { contact_info } = useAppSelector((state) => state.websiteContent);
 
   const contactInfo = [
     { icon: MapPin, value: contact_info?.address1 },
@@ -24,23 +35,52 @@ export default function ContactSection() {
   ];
 
   const mapSrc = contact_info?.imap;
-
-  // Create contact message
   const contactMutation = useCreateContactMessage();
+
+  const clearFieldError = (field: keyof FormErrors) =>
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    clearFieldError(name as keyof FormErrors);
   };
 
-  const handleSubmit = async (
-    e: React.MouseEvent<HTMLButtonElement>
-  ) => {
+  const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!form.fullName.trim())
+      newErrors.fullName = "Full name is required.";
+
+    if (!form.phone.trim()) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!/^\+?\d+$/.test(form.phone)) {
+      newErrors.phone = "Only digits are allowed (optionally starting with +).";
+    } else {
+      const digits = form.phone.replace(/\D/g, "");
+      if (digits.length < 8)
+        newErrors.phone = "Phone number must be at least 8 digits.";
+      else if (digits.length > 15)
+        newErrors.phone = "Phone number must not exceed 15 digits.";
+    }
+
+    if (!form.email.trim())
+      newErrors.email = "Email address is required.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      newErrors.email = "Enter a valid email address.";
+
+    if (!form.message.trim())
+      newErrors.message = "Message is required.";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    if (!validate()) return;
 
     await contactMutation.mutateAsync({
       name: form.fullName,
@@ -49,13 +89,16 @@ export default function ContactSection() {
       phone_number: form.phone,
     });
 
-    setForm({
-      fullName: "",
-      email: "",
-      message: "",
-      phone: "",
-    });
+    setForm({ fullName: "", email: "", message: "", phone: "" });
+    setErrors({});
   };
+
+  const inputClass = (field: keyof FormErrors) =>
+    `pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none transition-colors duration-200 border-b ${
+      errors[field]
+        ? "border-red-400 focus:border-red-400"
+        : "border-gray-300 focus:border-gray-900"
+    }`;
 
   return (
     <section className="w-full bg-white py-10 sm:py-14 lg:py-18" id="contactus">
@@ -82,11 +125,12 @@ export default function ContactSection() {
             </h3>
 
             <div className="flex flex-col flex-1 gap-0">
+
               {/* Full name + Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs text-gray-600 font-medium">
-                    Full name
+                    Full name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -94,21 +138,24 @@ export default function ContactSection() {
                     value={form.fullName}
                     onChange={handleChange}
                     placeholder="John"
-                    className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
+                    className={inputClass("fullName")}
                   />
+                  <FieldError message={errors.fullName} />
                 </div>
+
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs text-gray-600 font-medium">
-                    Phone Number
+                    Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="9876543210"
+                    placeholder="+977 9800000000"
                     value={form.phone}
                     onChange={handleChange}
-                    className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
+                    className={inputClass("phone")}
                   />
+                  <FieldError message={errors.phone} />
                 </div>
               </div>
 
@@ -116,7 +163,7 @@ export default function ContactSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs text-gray-600 font-medium">
-                    Email Address
+                    Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -124,32 +171,35 @@ export default function ContactSection() {
                     placeholder="john@example.com"
                     value={form.email}
                     onChange={handleChange}
-                    className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none focus:border-gray-900 transition-colors duration-200"
+                    className={inputClass("email")}
                   />
+                  <FieldError message={errors.email} />
                 </div>
               </div>
 
               {/* Message */}
               <div className="flex flex-col gap-1.5 flex-1">
                 <label className="text-xs text-gray-600 font-medium">
-                  Message
+                  Message <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   name="message"
                   value={form.message}
                   onChange={handleChange}
                   rows={6}
-                  className="border-b border-gray-300 pb-2 text-sm text-gray-700 placeholder:text-gray-400 bg-transparent outline-none resize-none focus:border-gray-900 transition-colors duration-200 flex-1"
+                  className={`${inputClass("message")} resize-none flex-1`}
                 />
+                <FieldError message={errors.message} />
               </div>
             </div>
 
             {/* Submit */}
             <button
               onClick={handleSubmit}
-              className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-gray-900 transition-colors duration-200 cursor-pointer"
+              disabled={contactMutation.isPending}
+              className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-gray-900 transition-colors duration-200 cursor-pointer disabled:opacity-60"
             >
-              Send Message
+              {contactMutation.isPending ? "Sending..." : "Send Message"}
             </button>
           </div>
 

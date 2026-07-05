@@ -10,7 +10,6 @@ import {
 } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../temptwo-home/component/ContactSection";
 import Pagination from "@/components/common/pagination";
 
 
@@ -130,7 +129,7 @@ export default function Gallery() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {galleries.map((img) => (
                 <div
                   key={img.id}
@@ -157,7 +156,6 @@ export default function Gallery() {
           onPageChange={(val) => setPage(val)}
         />
       )}
-      {/* <ContactSection /> */}
     </div>
   );
 }

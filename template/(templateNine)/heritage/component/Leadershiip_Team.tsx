@@ -1,7 +1,6 @@
 import Container from '@/components/ui/container'
 import { useTeams } from '@/hooks/public/about';
 import Image from "next/image"
-import ContactSection from '../../landing/component/ContactSection';
 
 
 const LeaderShipTeam = () => {
@@ -72,7 +71,6 @@ const LeaderShipTeam = () => {
                     </div>
                 </Container>
             </section>
-            <ContactSection/>
         </div>
     )
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon, CalendarIcon } from "lucide-react"
+import { Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon, CalendarIcon, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -384,6 +384,7 @@ export default function SuperAdminClientAdd() {
               <Input
                 placeholder="+977 9800000000"
                 value={phone}
+                autoComplete="off"
                 onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
                 className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
@@ -398,11 +399,19 @@ export default function SuperAdminClientAdd() {
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 placeholder="Enter password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={password}
+                autoComplete="new-password"
                 onChange={(e) => { setPassword(e.target.value); clearFieldError("password") }}
-                className={`pl-10 ${errors.password ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+                className={`pl-10 pr-10 ${errors.password ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
             </div>
             <FieldError message={errors.password} />
           </div>

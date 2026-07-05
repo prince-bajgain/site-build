@@ -84,7 +84,7 @@ export default function Footer() {
         <div className="text-center mb-12">
           <h2 className="font-playfair text-2xl font-semibold tracking-wide mb-3">
             <Link href="/">
-              <Image
+              {/* <Image
                 src={getImageUrl(header_and_hero?.logo)}
                 alt={header_and_hero?.title || "Logo"}
                 width={100}
@@ -92,7 +92,10 @@ export default function Footer() {
                 unoptimized
                 className="w-24 max-w-30 object-contain cursor-pointer"
                 priority
-              />
+              /> */}
+              {header_and_hero?.title ? (
+                <span className="font-bold">{header_and_hero.title}</span>
+              ) : null}
             </Link>
           </h2>
 

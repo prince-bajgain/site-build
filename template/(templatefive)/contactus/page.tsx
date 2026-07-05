@@ -7,7 +7,7 @@ import { getImageUrl } from "@/utils/getImageUrl";
 import ContactSection from "../home/components/Get-in-touch-section";
 
 const ContactContent = () => {
-  const { data: banner } = useBanners();
+  const {data: banner} = useBanners();
 
   return (
     <div>
@@ -38,7 +38,8 @@ const ContactContent = () => {
         </div>
       </section>
 
-      <ContactSection />
+      {/* ─── Contact Section ─── */}
+    < ContactSection />
     </div>
   );
 };

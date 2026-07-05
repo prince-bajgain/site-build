@@ -28,9 +28,9 @@ export default function FacilitiesSection() {
                 </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {facilities_home_page?.length ? (
-                        facilities_home_page.map((faclities: any) => (
+                        facilities_home_page.slice(0, 8).map((faclities: any) => (
                             <div
                                 key={`${faclities.id}`}
                                 className="border border-background/10 bg-background/5 

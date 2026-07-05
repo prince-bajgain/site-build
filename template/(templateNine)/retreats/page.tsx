@@ -7,7 +7,6 @@ import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
-import ContactSection from "../landing/component/ContactSection";
 import Pagination from "@/components/common/pagination";
 
 
@@ -190,7 +189,7 @@ const Retreats = () => {
                 </div>
 
                 {/* ─── Rooms Grid ─── */}
-                <div className="max-w-7xl mx-auto px-6 lg:px-10  py-10">
+                <div className="container mx-auto py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                         {filteredRooms.length > 0 ? (
                             filteredRooms.map((room: any, index: number) => (
@@ -233,7 +232,6 @@ const Retreats = () => {
                     )}
                 </div>
             </main>
-            <ContactSection />
         </div>
     );
 };

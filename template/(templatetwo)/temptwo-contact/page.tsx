@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Inter } from "next/font/google";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import ContactSection from "../temptwo-home/component/ContactSection";
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -37,10 +36,6 @@ const Contact = () => {
           </h1>
         </div>
       </section>
-
-      {/* ─── Contact Section ─── */}
-      <ContactSection />
-
     </div>
   );
 };
