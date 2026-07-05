@@ -75,8 +75,8 @@ export default function HotelRoomsPage() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${activeCategory === cat
-                    ? "text-primary"
-                    : "text-zinc-400 hover:text-primary"
+                    ? "text-secondary"
+                    : "text-accent/70 hover:text-secondary"
                   }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
@@ -122,7 +122,7 @@ export default function HotelRoomsPage() {
                   </Link>
 
                   <h3
-                    className="text-base sm:text-lg font-bold tracking-wide uppercase text-[#0d0d0d] mb-1"
+                    className="text-base sm:text-lg font-bold tracking-wide uppercase text-accent mb-1"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {room.name}
@@ -130,7 +130,7 @@ export default function HotelRoomsPage() {
 
                   {room.facilities.length > 0 && (
                     <p
-                      className="text-xs text-zinc-500 mb-2 leading-relaxed"
+                      className="text-xs text-accent/60 mb-2 leading-relaxed"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                       {room.facilities
@@ -140,7 +140,7 @@ export default function HotelRoomsPage() {
                   )}
 
                   <p
-                    className="text-sm font-bold text-primary tracking-widest uppercase"
+                    className="text-sm font-bold text-secondary tracking-widest uppercase"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     ${room.price.toLocaleString()}/NIGHT

@@ -23,7 +23,7 @@ export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full border-b border-zinc-300 pb-2 pt-1 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-primary transition-colors placeholder:text-zinc-300 ${props.className ?? ""}`}
+      className={`w-full border-b border-zinc-300 pb-2 pt-1 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-secondary transition-colors placeholder:text-zinc-300 ${props.className ?? ""}`}
       style={fieldFont}
     />
   );

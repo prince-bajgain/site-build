@@ -82,7 +82,7 @@ export default function PaymentStep({
         <button
           onClick={onBack}
           disabled={isPending}
-          className="border border-zinc-300 text-zinc-600 text-xs font-bold tracking-[0.2em] uppercase px-8 py-3.5 cursor-pointer hover:border-primary hover:text-primary transition-colors disabled:opacity-50"
+          className="border border-zinc-300 text-zinc-600 text-xs font-bold tracking-[0.2em] uppercase px-8 py-3.5 cursor-pointer hover:border-secondary hover:text-secondary transition-colors disabled:opacity-50"
           style={fieldFont}
         >
           Back
@@ -90,7 +90,7 @@ export default function PaymentStep({
         <button
           onClick={onContinue}
           disabled={isPending}
-          className="bg-primary hover:bg-primary/90 text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-3.5 cursor-pointer transition-colors disabled:opacity-60"
+          className="bg-secondary hover:bg-secondary/90 text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-3.5 cursor-pointer transition-colors disabled:opacity-60"
           style={fieldFont}
         >
           {isPending ? "Booking..." : "Book Now"}

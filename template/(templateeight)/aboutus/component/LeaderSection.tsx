@@ -12,13 +12,13 @@ export default function LeaderSection() {
             <div className="container">
                 <div className="mb-12 flex flex-col items-center">
                     <span
-                        className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-primary block mb-3"
+                        className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-secondary block mb-3"
                         style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                         Our People
                     </span>
                     <h2
-                        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-[#0d0d0d]"
+                        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-accent"
                         style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                         Leadership Team
@@ -58,13 +58,13 @@ export default function LeaderSection() {
                                 </div>
 
                                 <h3
-                                    className="text-2xl sm:text-3xl font-bold tracking-wide uppercase text-[#0d0d0d] mb-1"
+                                    className="text-2xl sm:text-3xl font-bold tracking-wide uppercase text-accent mb-1"
                                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                                 >
                                     {member.name}
                                 </h3>
                                 <p
-                                    className="text-base font-bold tracking-widest uppercase text-primary"
+                                    className="text-base font-bold tracking-widest uppercase text-secondary"
                                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                                 >
                                     {member.position}

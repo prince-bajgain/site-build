@@ -169,7 +169,7 @@ export default function BookingPage({ slug }: { slug: string }) {
         <StepIndicator steps={STEPS} currentStep={step} />
 
         {/* Card */}
-        <div className="max-w-4xl mx-auto bg-zinc-50 border border-zinc-100 p-5 sm:p-8 lg:p-10">
+        <div className="max-w-4xl mx-auto bg-background border border-secondary/10 p-5 sm:p-8 lg:p-10">
           {step === 0 && (
             <RoomDetailsStep
               checkIn={checkIn}

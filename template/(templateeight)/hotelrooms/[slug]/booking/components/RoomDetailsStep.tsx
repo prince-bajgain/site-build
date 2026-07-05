@@ -105,7 +105,7 @@ export default function RoomDetailsStep({
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="w-full flex items-center justify-between border-0 border-b border-zinc-300 pb-2 pt-1 text-sm text-left bg-transparent outline-none focus:border-primary transition-colors"
+                className="w-full flex items-center justify-between border-0 border-b border-zinc-300 pb-2 pt-1 text-sm text-left bg-transparent outline-none focus:border-secondary transition-colors"
                 style={fieldFont}
               >
                 <span className={checkInDate ? "text-[#0d0d0d]" : "text-zinc-400"}>
@@ -133,7 +133,7 @@ export default function RoomDetailsStep({
               <button
                 type="button"
                 disabled={!checkInDate}
-                className="w-full flex items-center justify-between border-0 border-b border-zinc-300 pb-2 pt-1 text-sm text-left bg-transparent outline-none focus:border-primary transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full flex items-center justify-between border-0 border-b border-zinc-300 pb-2 pt-1 text-sm text-left bg-transparent outline-none focus:border-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 style={fieldFont}
               >
                 <span className={checkOutDate ? "text-[#0d0d0d]" : "text-zinc-400"}>
@@ -171,7 +171,7 @@ export default function RoomDetailsStep({
             onValueChange={(val) => setRoomId(Number(val))}
           >
             <SelectTrigger
-              className="w-full border-0 border-b border-zinc-300 rounded-none shadow-none pb-2 pt-1 px-0 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-primary focus-visible:ring-0 focus-visible:border-primary transition-colors [&_svg]:text-zinc-500 [&_svg]:size-4"
+              className="w-full border-0 border-b border-zinc-300 rounded-none shadow-none pb-2 pt-1 px-0 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-secondary focus-visible:ring-0 focus-visible:border-secondary transition-colors [&_svg]:text-zinc-500 [&_svg]:size-4"
               style={fieldFont}
             >
               <SelectValue placeholder="Select Room" />
@@ -196,7 +196,7 @@ export default function RoomDetailsStep({
             onValueChange={(val) => setGuests(Number(val))}
           >
             <SelectTrigger
-              className="w-full border-0 border-b border-zinc-300 rounded-none shadow-none pb-2 pt-1 px-0 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-primary focus-visible:ring-0 focus-visible:border-primary transition-colors [&_svg]:text-zinc-500 [&_svg]:size-4"
+              className="w-full border-0 border-b border-zinc-300 rounded-none shadow-none pb-2 pt-1 px-0 text-sm text-[#0d0d0d] bg-transparent outline-none focus:border-secondary focus-visible:ring-0 focus-visible:border-secondary transition-colors [&_svg]:text-zinc-500 [&_svg]:size-4"
               style={fieldFont}
             >
               <SelectValue placeholder="Select Guests" />
@@ -215,7 +215,7 @@ export default function RoomDetailsStep({
       <div className="flex">
         <button
           onClick={onContinue}
-          className="w-full bg-primary hover:bg-primary/90 text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-3.5 cursor-pointer transition-colors"
+          className="w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-3.5 cursor-pointer transition-colors"
           style={fieldFont}
         >
           Continue

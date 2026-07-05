@@ -30,7 +30,7 @@ export default function FacilitiesPage() {
           )}
 
           {!isLoading && facilities.length === 0 && (
-            <div className="py-24 text-center text-zinc-400 text-sm tracking-widest uppercase">
+            <div className="py-24 text-center text-accent/20 text-sm tracking-widest uppercase">
               No facilities available
             </div>
           )}
@@ -50,7 +50,7 @@ export default function FacilitiesPage() {
                   </div>
 
                   <h3
-                    className="text-base sm:text-lg font-bold tracking-wide uppercase text-[#0d0d0d] mb-2"
+                    className="text-base sm:text-lg font-bold tracking-wide uppercase text-secondary mb-2"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {item.name}
@@ -58,7 +58,7 @@ export default function FacilitiesPage() {
 
                   {item.description && (
                     <p
-                      className="text-sm text-zinc-500 leading-relaxed"
+                      className="text-sm text-accent/50 leading-relaxed"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                       {item.description}
