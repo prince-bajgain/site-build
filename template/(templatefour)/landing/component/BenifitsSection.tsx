@@ -15,53 +15,53 @@ export default function BenefitsSection() {
 
     return (
         <section className="w-full bg-background py-12 lg:py-24 ">
-            <div className="max-w-7xl mx-auto ">
-                <p className="text-[15px] text-center  uppercase text-primary font-medium mb-3">
+            <div className="max-w-7xl mx-auto px-6 sm:px-0">
+                <p className="text-[15px] text-left sm:text-center uppercase text-primary font-medium mb-3">
                     Benefits
                 </p>
                 <h2
-                    className="text-4xl sm:text-3xl lg:text-4xl text-foreground mb-6 font-bold text-center "
+                    className="text-4xl sm:text-3xl lg:text-4xl text-foreground mb-6 font-bold text-left sm:text-center "
                     style={{ fontFamily: 'var(--font-gill-sans)' }}
                 >
                     What makes us different
                 </h2>
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12 lg:px-7 sm:px-11">
-    {benefits.length > 0 ? (
-        benefits.slice(0, 6).map((benefit: any) => (
-            <div
-                key={benefit.id}
-                className="flex flex-col items-center sm:items-start text-center sm:text-left border-t-2 sm:border-t-0 sm:border-l-2 border-primary pt-6 sm:pt-2 sm:pl-7 py-2"
-            >
-                <div>
-                    <h3
-                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-lg md:text-[22px] font-light text-foreground mb-2 md:mb-3 leading-snug"
-                        dangerouslySetInnerHTML={{
-                            __html: benefit?.name || "",
-                        }}
-                    />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12 lg:px-7 sm:px-11">
+                    {benefits.length > 0 ? (
+                        benefits.slice(0, 6).map((benefit: any) => (
+                            <div
+                                key={benefit.id}
+                                className="flex flex-col items-start text-left border-l-2 border-primary pl-5 sm:pl-7 py-2"
+                            >
+                                <div>
+                                    <h3
+                                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                        className="text-lg md:text-[22px] font-light text-foreground mb-2 md:mb-3 leading-snug"
+                                        dangerouslySetInnerHTML={{
+                                            __html: benefit?.name || "",
+                                        }}
+                                    />
 
-                    <p
-                        className="text-[13px] md:text-[14px] leading-[1.7] md:leading-[1.85] text-foreground/60 max-w-[90%] sm:max-w-[480px] mx-auto sm:mx-0"
-                        dangerouslySetInnerHTML={{
-                            __html: benefit?.description || "",
-                        }}
-                    />
+                                    <p
+                                        className="text-[13px] md:text-[15px] leading-[1.7] md:leading-[1.85] text-foreground/60 max-w-[90%] sm:max-w-[480px]"
+                                        dangerouslySetInnerHTML={{
+                                            __html: benefit?.description || "",
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full flex items-center justify-center min-h-48 md:min-h-64 py-14 md:py-20">
+                            <p
+                                className="text-base md:text-lg font-light text-black"
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                            >
+                                No benefits available
+                            </p>
+                        </div>
+                    )}
                 </div>
-            </div>
-        ))
-    ) : (
-        <div className="col-span-full flex items-center justify-center min-h-48 md:min-h-64 py-14 md:py-20">
-            <p
-                className="text-base md:text-lg font-light text-black"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            >
-                No benefits available
-            </p>
-        </div>
-    )}
-</div>
 
             </div>
         </section>
