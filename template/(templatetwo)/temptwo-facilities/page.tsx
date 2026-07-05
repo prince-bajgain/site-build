@@ -19,9 +19,9 @@ function FacilityCard({
   };
 }) {
   return (
-    <div className="bg-accent p-6 flex flex-col group cursor-pointer border-r border-b border-primary/20 transition-all duration-300">
+    <div className="p-6 flex flex-col group cursor-pointer border border-secondary/20 transition-all duration-300">
       {/* Image */}
-      <div className="relative overflow-hidden aspect-video lg:aspect-auto h-100 lg:h-125">
+      <div className="relative overflow-hidden aspect-video lg:aspect-auto h-100 lg:h-125 mb-3">
         <Image
           src={getImageUrl(facility.image)}
           alt={facility.name}
@@ -35,13 +35,13 @@ function FacilityCard({
       <div className="flex-1 flex flex-col">
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-2xl md:text-3xl font-light text-primary mb-3 leading-snug"
+          className="text-2xl md:text-3xl font-light text-accent leading-snug"
           dangerouslySetInnerHTML={{
             __html: facility?.name || "",
           }}>
           {/* {facility.name} */}
         </h3>
-        <p className={`${inter.className} text-[14px] text-primary/70 leading-[1.85]`}
+        <p className={`${inter.className} text-[14px] text-accent/70 leading-[1.85]`}
           dangerouslySetInnerHTML={{
             __html: facility?.description || "",
           }}>
@@ -57,7 +57,7 @@ const Facility = () => {
   const { facilities = [] } = useCommonFacilitiesPageData();
 
   return (
-    <div className="bg-accent">
+    <>
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
@@ -72,10 +72,10 @@ const Facility = () => {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-4 lg:px-8 pt-40">
+        <div className="container absolute inset-0 flex items-center pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Facilities
           </h1>
@@ -83,9 +83,8 @@ const Facility = () => {
       </section>
 
       {/* ─── Facilities Section ─── */}
-      <main className="bg-accent">
-        <div className="max-w-7xl mx-auto py-16 px-4 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-primary/20 bg-accent">
+        <div className="container mx-auto py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-primary/20">
             {facilities && facilities.length > 0 ? (
               facilities.map((facility) => (
                 <FacilityCard key={facility.id} facility={facility} />
@@ -100,8 +99,7 @@ const Facility = () => {
             )}
           </div>
         </div>
-      </main>
-    </div>
+    </>
   );
 };
 

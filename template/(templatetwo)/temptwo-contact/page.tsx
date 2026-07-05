@@ -12,7 +12,7 @@ const Contact = () => {
   const { data: banner } = useBanners();
 
   return (
-    <div className="bg-background">
+    <>
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -27,16 +27,16 @@ const Contact = () => {
 
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center px-4 lg:px-8">
+        <div className="container absolute inset-0 flex items-center">
           <h1
             style={{ fontFamily: "var(--font-playfair)" }}
-            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Contact
           </h1>
         </div>
       </section>
-    </div>
+    </>
   );
 };
 

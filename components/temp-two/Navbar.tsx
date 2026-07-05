@@ -78,7 +78,7 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`${inter.className} transition-colors  text-[14px] font-medium uppercase ${pathname === link.path
-                                    ? "text-accent"
+                                    ? "text-white"
                                     : "text-accent hover:text-foreground/80"
                                     }`}
                             >

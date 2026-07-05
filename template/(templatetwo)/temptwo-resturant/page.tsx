@@ -17,11 +17,11 @@ function MenuItem({
   price: string;
 }) {
   return (
-    <div className="bg-accent px-5 py-4 flex items-center gap-3 hover:bg-accent transition-colors duration-200 cursor-pointer">
+    <div className="bg-white border border-secondary/20 px-5 py-4 flex items-center gap-3 transition-colors duration-200 cursor-pointer">
 
       {/* Name */}
       <span
-        className={`${inter.className} text-primary text-[16px]  whitespace-nowrap shrink-0`}
+        className={`${inter.className} text-accent text-[16px]  whitespace-nowrap shrink-0`}
         dangerouslySetInnerHTML={{
           __html: name || "",
         }}>
@@ -29,10 +29,10 @@ function MenuItem({
       </span>
 
       {/* Dotted Line */}
-      <span className="flex-1 border-b border-dotted border-primary/40 mb-0.5" />
+      <span className="flex-1 border-b border-dotted border-accent/40 mb-0.5" />
 
       {/* Price */}
-      <span className={` ${inter.className} text-primary text-[16px]   whitespace-nowrap shrink-0`}>
+      <span className={` ${inter.className} text-accent text-[16px]   whitespace-nowrap shrink-0`}>
         {price}
       </span>
     </div>
@@ -76,7 +76,7 @@ export default function Restaurant() {
   const rightCol = filtered.slice(half);
 
   return (
-    <div className="bg-accent">
+    <>
 
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
@@ -90,12 +90,12 @@ export default function Restaurant() {
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-primary/20" />
+        <div className="absolute inset-0 bg-accent/20" />
 
-        <div className="absolute inset-0 flex items-center px-4 lg:px-8 pt-40">
+        <div className="container absolute inset-0 flex items-center pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
           >
             Restaurant & Menu
           </h1>
@@ -103,8 +103,8 @@ export default function Restaurant() {
       </section>
 
       {/* ─── Menu Section ─── */}
-      <main className="bg-accent min-h-60">
-        <div className="max-w-7xl mx-auto py-12 px-4 lg:px-8">
+      <main className="min-h-60">
+        <div className="container mx-auto py-12">
 
           {/* Filter Tabs */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
@@ -113,8 +113,8 @@ export default function Restaurant() {
                 key={cat}
                 onClick={() =>{ setActive(cat)}}
                 className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
-                  ? "bg-primary text-accent border-primary"
-                  : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
+                  ? "bg-accent text-white border-accent"
+                  : "bg-transparent text-accent border-accent/20 hover:bg-accent hover:text-white hover:border-accent"
                   }`}
               >
                 {cat}
@@ -123,7 +123,7 @@ export default function Restaurant() {
           </div>
 
           {/* Menu Grid */}
-          <div className="bg-foreground border border-primary/20 p-7">
+          <div className="bg-background border border-accent/20 p-7">
             {filtered.length > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
@@ -152,7 +152,7 @@ export default function Restaurant() {
               </div>
             ) : (
               <div className="flex items-center justify-center py-20 min-h-32">
-                <p className="text-lg text-primary/60 font-light sm:text-lg"
+                <p className="text-lg text-accent/60 font-light sm:text-lg"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   No menu items available
                 </p>
@@ -162,6 +162,6 @@ export default function Restaurant() {
 
         </div>
       </main>
-    </div>
+    </>
   );
 }
