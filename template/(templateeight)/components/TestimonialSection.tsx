@@ -43,7 +43,7 @@ export default function TestimonialSection() {
   const review = reviews[current];
 
   return (
-    <section className="w-full bg-primary py-16 overflow-hidden">
+    <section className="w-full bg-secondary py-16 overflow-hidden">
       <div className="container">
         <p
           className="text-xs font-bold tracking-[0.25em] uppercase text-white mb-8"
@@ -90,14 +90,14 @@ export default function TestimonialSection() {
               <button
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="w-11 h-11 border border-white/40 bg-white text-black flex items-center justify-center hover:bg-white/10 active:scale-95 transition-all duration-200 cursor-pointer"
+                className="w-11 h-11 border border-white/40 bg-white text-accent flex items-center justify-center hover:bg-white/10 hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={next}
                 aria-label="Next testimonial"
-                className="w-11 h-11 border border-white/40 bg-white text-black flex items-center justify-center hover:bg-white/10 active:scale-95 transition-all duration-200 cursor-pointer"
+                className="w-11 h-11 border border-white/40 bg-white text-accent flex items-center justify-center hover:bg-white/10 hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

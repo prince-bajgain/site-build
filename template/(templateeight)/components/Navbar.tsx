@@ -45,7 +45,7 @@ export default function Navbar() {
   const isSpecialPage = pathname === "/terms-conditions" || pathname === "/privacy-policy";
 
   const headerBg = isSpecialPage
-    ? "bg-primary/90 backdrop-blur-md shadow-lg"
+    ? "bg-secondary/90 backdrop-blur-md shadow-lg"
     : (scrolled ? "bg-black/65 backdrop-blur-md shadow-lg" : "bg-transparent");
 
   return (
@@ -78,8 +78,8 @@ export default function Navbar() {
               href="/booking"
               className={`text-xs tracking-widest font-semibold uppercase px-8 py-3.5 transition-colors duration-200 ${
                 isSpecialPage
-                  ? "bg-white text-primary hover:bg-white/90"
-                  : "bg-primary text-white hover:bg-primary/95"
+                  ? "bg-white text-secondary hover:bg-white/90"
+                  : "bg-secondary text-white hover:bg-secondary/95"
               }`}
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
@@ -143,7 +143,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`text-xl font-light tracking-wide transition-colors duration-200 ${isActive ? "text-[#b41e1e]" : "text-white/80 hover:text-white"
+                className={`text-xl font-light tracking-wide transition-colors duration-200 ${isActive ? "text-secondary" : "text-white/80 hover:text-white"
                   }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
@@ -157,7 +157,7 @@ export default function Navbar() {
           <Link
             href="/booking"
             onClick={() => setIsOpen(false)}
-            className="block text-center bg-[#640d0d] text-white text-xs tracking-widest font-semibold uppercase py-4 hover:bg-[#520909] transition-colors duration-200"
+            className="block text-center bg-secondary text-white text-xs tracking-widest font-semibold uppercase py-4 hover:bg-secondary/90 transition-colors duration-200"
             style={{ fontFamily: "var(--font-inter), sans-serif" }}
           >
             Book Now

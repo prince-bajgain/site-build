@@ -33,7 +33,7 @@ export default function HeroSection() {
             <div className="w-full h-full bg-[#111625]" />
           )}
 
-          <div className="absolute inset-0 bg-black/45 md:bg-black/55" />
+          <div className="absolute inset-0 bg-accent/45 md:bg-accent/55" />
         </div>
 
         <div className="container relative z-10 min-h-[90vh] lg:min-h-screen flex items-center md:items-end">

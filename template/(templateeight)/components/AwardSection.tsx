@@ -14,13 +14,13 @@ export default function AwardsSection() {
             <div className="container mx-auto px-5 sm:px-8 lg:px-12">
                 <div className="flex flex-col text-center mb-14">
                     <span
-                        className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase mb-3"
+                        className="text-xs sm:text-sm font-bold tracking-widest text-secondary uppercase mb-3"
                         style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                         Awards
                     </span>
                     <h2
-                        className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-[#0d0d0d]"
+                        className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-accent"
                         style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                         Awards &amp; Recognition
@@ -42,12 +42,12 @@ export default function AwardsSection() {
                                     className="mb-6"
                                 />
 
-                                <p className="text-xl font-semibold text-black mb-4">
+                                <p className="text-xl font-semibold text-accent mb-4">
                                     {award.title}
                                 </p>
 
                                 <div
-                                    className="text-base text-zinc-600 font-semibold text-justify"
+                                    className="text-base text-accent/70 font-semibold text-justify"
                                     dangerouslySetInnerHTML={{
                                         __html: award.description || "",
                                     }}
@@ -55,7 +55,7 @@ export default function AwardsSection() {
                             </div>
                         ))
                     ) : (
-                        <div className="col-span-full text-lg text-gray-700 text-center font-light tracking-wide py-10">
+                        <div className="col-span-full text-lg text-accent/50 text-center font-light tracking-wide py-10">
                             No Awards and Recognition Available
                         </div>
                     )}

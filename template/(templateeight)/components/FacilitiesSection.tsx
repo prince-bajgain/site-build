@@ -14,13 +14,13 @@ export default function FacilitiesSection() {
                 <div className="flex flex-col text-center mb-14">
                     <div className="flex flex-col">
                         <span
-                            className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase mb-3"
+                            className="text-xs sm:text-sm font-bold tracking-widest text-secondary uppercase mb-3"
                             style={{ fontFamily: "var(--font-inter), sans-serif" }}
                         >
                             World Class
                         </span>
                         <h2
-                            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-[#0d0d0d]"
+                            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-accent"
                             style={{ fontFamily: "var(--font-inter), sans-serif" }}
                         >
                             Facilities
@@ -37,10 +37,10 @@ export default function FacilitiesSection() {
                                 alt={faclities.name}
                                 width={60}
                                 height={60}
-                                className="text-primary mb-6"
+                                className="text-secondary mb-6"
                             />
 
-                            <span className="text-base text-#F5F5F5 font-semibold">
+                            <span className="text-base text-accent font-semibold">
                                 {faclities.name}
                             </span>
                         </div>

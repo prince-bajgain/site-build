@@ -48,9 +48,9 @@ export default function PageHeroSection({
             className="object-cover object-center"
           />
         ) : (
-          <div className="w-full h-full bg-[#111625]" />
+          <div className="w-full h-full bg-accent" />
         )}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-accent/50" />
       </div>
 
       <div

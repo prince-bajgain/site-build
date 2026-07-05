@@ -73,7 +73,7 @@ export default function ContactSection() {
   const emailAddress = contact_info?.email1;
 
   return (
-    <section className="w-full bg-primary text-white py-16" id="contact">
+    <section className="w-full bg-secondary text-white py-16" id="contact">
       <div className="container">
 
         <div className="max-w-3xl mb-10">
@@ -178,7 +178,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={contactMutation.isPending}
-              className="w-full bg-white text-primary text-base font-semibold tracking-widest uppercase py-4 hover:bg-white/95 transition-all duration-200 text-center select-none cursor-pointer"
+              className="w-full bg-white text-secondary text-base font-semibold tracking-widest uppercase py-4 hover:bg-white/95 transition-all duration-200 text-center select-none cursor-pointer"
             >
               {contactMutation.isPending ? "Sending..." : "SEND MESSAGE"}
             </button>
@@ -189,21 +189,21 @@ export default function ContactSection() {
             <div className="flex flex-col gap-4">
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 bg-white text-primary flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-white text-secondary flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" strokeWidth={2} />
                 </div>
                 <span className="text-sm font-medium tracking-wide">{address}</span>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 bg-white text-primary flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-white text-secondary flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" strokeWidth={2} />
                 </div>
                 <span className="text-sm font-medium tracking-wide">{phoneNumber}</span>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 bg-white text-primary flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-white text-secondary flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" strokeWidth={2} />
                 </div>
                 <span className="text-sm font-medium tracking-wide">{emailAddress}</span>
@@ -226,7 +226,7 @@ export default function ContactSection() {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               ) : (
-                <div className="w-full h-full bg-primary flex items-center justify-center text-white/50 text-xs">
+                <div className="w-full h-full bg-secondary flex items-center justify-center text-white/50 text-xs">
                   Map coordinates not available
                 </div>
               )}

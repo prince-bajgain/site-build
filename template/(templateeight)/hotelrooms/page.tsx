@@ -19,10 +19,11 @@ export default function HotelRoomsPage() {
 
   // Build category tabs from available rooms
   useEffect(() => {
-    if (Array.isArray(rooms)) {
+    const roomsList = rooms?.results;
+    if (Array.isArray(roomsList)) {
       const uniqueCats = Array.from(
         new Set(
-          rooms
+          roomsList
             .map((r: any) => r.room_type?.name?.toUpperCase())
             .filter(Boolean)
         )
@@ -38,7 +39,7 @@ export default function HotelRoomsPage() {
   }, [searchParams]);
 
   // Map raw rooms to display shape
-  const mappedRooms = ((rooms as any) || []).map((room: any) => ({
+  const mappedRooms = (rooms?.results || []).map((room: any) => ({
     id: room.id,
     name: room.name || `Room ${room.room_number}`,
     slug: room.slug || `room-${room.id}`,
