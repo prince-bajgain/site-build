@@ -102,8 +102,8 @@ export default function ContactSection() {
 
   return (
     <section className="w-full bg-white py-10 sm:py-14 lg:py-18" id="contactus">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+        <div className="container mx-auto ">
+          <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
           <h2
             className="text-2xl sm:text-3xl lg:text-4xl font-light text-gray-900 tracking-tight mb-4"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}

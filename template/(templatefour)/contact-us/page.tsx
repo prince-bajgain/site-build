@@ -9,12 +9,12 @@ export default function ContactPage() {
     return (
         <div>
             {/* ─── Hero Section with Transparent Navbar overlaid ─── */}
-            <section className="relative h-85 md:h-100 lg:h-110 overflow-hidden">
+            <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
 
                 {/* Background Image */}
                 <Image
                     src={getImageUrl(banner?.contact_page) || "/goa_baech.jpg"}
-                    alt="Contact Us — Easy Stay Hotel"
+                    alt=""
                     fill
                     priority
                     unoptimized

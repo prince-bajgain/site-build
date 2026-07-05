@@ -14,10 +14,10 @@ export const AboutUsSchema = z.object({
 
     section_img: z.string().nullish(),
 
-    team_member_counts: z.number().nullish(),
-    year_of_establishment: z.number().nullish(),
-    happy_guests_count: z.number().nullish(),
-    awards_count: z.number().nullish(),
+    team_member_counts: z.string().nullish(),
+    year_of_establishment: z.string().nullish(),
+    happy_guests_count: z.string().nullish(),
+    awards_count: z.string().nullish(),
 });
 
 export type AboutUs = z.infer<typeof AboutUsSchema>;

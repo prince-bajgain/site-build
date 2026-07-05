@@ -63,8 +63,8 @@ export default function FacilitiesPage() {
 
       <section className="relative h-90 md:h-105 lg:h-122.5 overflow-hidden">
         <Image
-          src={getImageUrl(banner?.facilities_page) || "/goa_baech.jpg"}
-          alt="Facilities — Easy Stay Hotel"
+          src={getImageUrl(banner?.facilities_page)}
+          alt=""
           fill
           priority
           className="object-cover object-center"
@@ -72,7 +72,6 @@ export default function FacilitiesPage() {
         <div className="absolute inset-0 bg-foreground/38 z-10" />
         <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
           <h1
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background text-5xl md:text-6xl lg:text-7xl font-light"
           >
             Facilities

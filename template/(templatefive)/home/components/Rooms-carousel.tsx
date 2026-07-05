@@ -18,7 +18,7 @@ const FALLBACK_IMAGE =
 
 export default function RoomsCarouselSection() {
   const { room_types, status } = useAppSelector((state) => state.websiteContent);
-    const router = useRouter();
+  const router = useRouter();
 
   const rooms =
     room_types.length > 0
@@ -38,7 +38,7 @@ export default function RoomsCarouselSection() {
 
   return (
     <section className="w-full py-16 sm:py-20 lg:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="container mx-auto px-4 ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
           <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
@@ -106,7 +106,7 @@ export default function RoomsCarouselSection() {
                       >
                         {/* {room.name} */}
                       </h3>
-                      
+
                       {/* <div className="flex flex-wrap gap-x-3 gap-y-1">
                         {amenities.map(({ label }) => (
                           <span

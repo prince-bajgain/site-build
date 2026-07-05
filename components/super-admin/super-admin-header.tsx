@@ -5,7 +5,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
 import { Bell, User, Lock, LogOut } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { logout } from "@/store/features/authentication-slice";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal";
@@ -23,7 +23,6 @@ import { persistor } from "@/store/store";
 import { useMyProfile } from "@/hooks/super-admin/profile";
 
 export default function SuperAdminHeader() {
-  const pathname = usePathname();
   const router = useRouter();
   const dispatch = useAppDispatch();
 
@@ -31,9 +30,8 @@ export default function SuperAdminHeader() {
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
 
   const { data: profile } = useMyProfile();
-  
+
   const user = profile?.data?.user;
-  
 
   const initials = user?.full_name
     ? user.full_name
@@ -52,19 +50,12 @@ export default function SuperAdminHeader() {
     router.replace("/login");
   };
 
-  // const headerTitle =
-  //   pathname === "/superadmin/dashboard"
-  //     ? "Dashboard"
-  //     : pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
-
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-border bg-background px-4 sm:px-6">
-      {/* <div className="flex items-center gap-2">
-        <SidebarTrigger className="-ml-1 md:hidden" />
-        <h1 className="text-lg font-semibold text-primary-6 sm:text-xl">
-          {headerTitle}
-        </h1>
-      </div> */}
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:px-6">
+      {/* Mobile-only hamburger to open the sidebar sheet */}
+      <div className="flex items-center gap-2">
+        <SidebarTrigger className="md:hidden" />
+      </div>
 
       <div className="flex items-center gap-3">
         <Button size="icon-sm" variant="ghost" aria-label="Notifications">
@@ -111,10 +102,7 @@ export default function SuperAdminHeader() {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem
-              variant="destructive"
-              onSelect={handleLogout}
-            >
+            <DropdownMenuItem variant="destructive" onSelect={handleLogout}>
               <LogOut className="size-4" />
               Logout
             </DropdownMenuItem>
