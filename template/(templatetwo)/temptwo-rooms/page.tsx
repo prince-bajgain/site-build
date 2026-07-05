@@ -25,7 +25,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 
     return (
         <div
-            className="flex flex-col bg-foreground p-3 overflow-hidden group cursor-pointer"
+            className="flex flex-col bg-background/20 p-3 overflow-hidden group cursor-pointer"
             onClick={() => router.push(`/hotelrooms/${room.slug}`)}
         >
             {/* Image */}
@@ -43,17 +43,17 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
                 <div className="flex items-start justify-between gap-4 mb-1">
                     <h3
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-3xl font-light text-primary"
+                        className="text-3xl font-light text-accent"
                     >
                         {room.name}
                     </h3>
-                    <span className="text-sm md:text-lg font-light text-primary whitespace-nowrap mt-1">
+                    <span className="text-sm md:text-lg font-light text-accent whitespace-nowrap mt-1">
                         ${room.price}/night
                     </span>
                 </div>
 
                 <p
-                    className="text-sm md:text-[18px] font-light text-primary/80 mb-4"
+                    className="text-sm md:text-[18px] font-light text-accent/80 mb-4"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
                     {room.capacity} Guests <span className="mx-1.5">·</span> {room.slug}
@@ -62,7 +62,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
 
             <Link
                 href={`/hotelrooms/${room.slug}`}
-                className={`${inter.className} bg-primary hover:bg-primary/90 text-accent text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
+                className={`${inter.className} bg-secondary hover:bg-primary/90 text-white hover:text-secondary text-center text-xs tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer inline-flex items-center justify-center`}
             >
                 Book Now
             </Link>
@@ -121,7 +121,7 @@ export default function RoomsSuites() {
 
     return (
 
-        <div className="bg-accent">
+        <>
             {/* Hero */}
             <section className="relative w-full h-80 md:h-125 overflow-hidden">
                 <Image
@@ -133,10 +133,10 @@ export default function RoomsSuites() {
                     sizes="100vw"
                 />
                 <div className="absolute inset-0 bg-primary/20" />
-                <div className="absolute inset-0 flex items-center  pt-40">
+                <div className=" container absolute inset-0 flex items-center  pt-40">
                     <h1
                         style={{ fontFamily: "var(--font-playfair)" }}
-                        className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
+                        className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
                     >
                         Rooms & Suites
                     </h1>
@@ -144,8 +144,8 @@ export default function RoomsSuites() {
             </section>
 
             {/* Rooms Section */}
-            <main className="bg-accent min-h-screen px-4 lg:px-8 py-12">
-                <div className="max-w-7xl mx-auto px-4 lg:px-8">
+            <main className="min-h-screen py-12">
+                <div className="container mx-auto">
 
                     {/* Filter Buttons */}
                     <div className="flex items-center gap-3 flex-wrap mb-10">
@@ -154,8 +154,8 @@ export default function RoomsSuites() {
                                 key={category}
                                 onClick={() => setActiveCategory(category)}
                                 className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${activeCategory === category
-                                        ? "bg-primary text-accent border-primary"
-                                        : "bg-transparent text-primary border-primary/20 hover:bg-primary hover:text-accent hover:border-primary"
+                                        ? "bg-secondary text-white border-primary"
+                                        : "bg-transparent text-accent border-secondary/20 hover:bg-primary hover:text-accent hover:border-primary"
                                     }`}
                             >
                                 {category}
@@ -198,6 +198,6 @@ export default function RoomsSuites() {
                     )}
                 </div>
             </main>
-        </div>
+        </>
     );
 }
