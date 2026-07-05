@@ -330,7 +330,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
             <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
                     src={getImageUrl(bannerData?.booking_page) || "/goa_baech.jpg"}
-                    alt="Book Your Stay — Easy Stay Hotel"
+                    alt=""
                     fill
                     priority
                     className="object-cover object-center"
