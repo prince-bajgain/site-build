@@ -69,7 +69,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-50 flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
@@ -77,9 +77,12 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
 
   if (!room) {
     return (
-      <div className="min-h-screen pt-20">
-        <p className="text-2xl text-neutral-500">
-          Room not found.
+      <div className="col-span-full flex items-center justify-center min-h-50">
+        <p
+          className="text-lg font-light text-black"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        >
+          No rooms available
         </p>
       </div>
     );
@@ -114,14 +117,15 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
     setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
-    <main className="min-h-screen bg-[#FBF0E7] py-8 px-8">
-      <section className="relative w-full h-[85%] md:h-95 lg:h-120  ">
+    <main className=" bg-[#FBF0E7] py-6 px-4 sm:px-6 md:py-8 md:px-8">
+      <section className="relative w-full h-64 sm:h-80 md:h-95 lg:h-120 rounded-md overflow-hidden">
         <Image
           src={images[current] || "/placeholder.jpg"}
           alt={room.name}
           unoptimized
           fill
           priority
+          sizes="(max-width: 768px) 100vw, 80vw"
           className="object-cover object-center transition-all duration-500"
         />
       </section>
@@ -130,52 +134,52 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
         <div className="w-full">
 
           {/* Navigation Arrows */}
-          <div className="flex items-center justify-center gap-4 pb-8">
+          <div className="flex items-center justify-center gap-4 pb-6 md:pb-8">
             <button
               onClick={goToPrev}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
               aria-label="Previous image"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             <button
               onClick={goToNext}
-              className="w-10 h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-1/30 flex items-center justify-center text-neutral-11 bg-neutral-1 hover:bg-[#D4680A] hover:text-white transition-all duration-200 cursor-pointer"
               aria-label="Next image"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
       </section>
 
       {/*  Room Info + Price Section  */}
-      <section className="bg-[#FBF0E7] px-4 md:px-8 lg:px-16 pb-16">
+      <section className="bg-[#FBF0E7] px-0 sm:px-4 md:px-8 lg:px-16 pb-10 md:pb-16">
         <div className="max-w-300 mx-auto">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+          <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12">
             {/* Left — Room Details */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               {/* Title */}
-              <h1 className="text-neutral-11 text-2xl md:text-3xl font-bold mb-2">
+              <h1 className="text-neutral-11 text-xl sm:text-2xl md:text-3xl font-bold mb-2">
                 Room {room.name}
               </h1>
-              <p className="text-neutral-11  text-[16px] mb-8">
+              <p className="text-neutral-11 text-sm sm:text-[16px] mb-4 sm:mb-6">
                 {room.capacity} Guest · {room.room_type?.name}
               </p>
 
               {/* Facilities */}
               <div>
-                <h2 className="text-neutral-11 text-lg font-semibold mb-5">
+                <h2 className="text-neutral-11 text-base sm:text-lg font-semibold mb-2 sm:mb-3">
                   Facilities
                 </h2>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-8 gap-y-3 sm:gap-y-4">
                   {room.facilities.map((f, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-3 text-neutra/-11/80"
+                      className="flex items-center gap-2 sm:gap-3 text-neutral-11/80 min-w-0"
                     >
 
-                      <span className="text-sm">{f.name}</span>
+                      <span className="text-sm truncate">{f.name}</span>
                     </div>
                   ))}
                 </div>
@@ -184,13 +188,13 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
 
             {/* Right — Price Card */}
             <div className="w-full lg:w-[320px] shrink-0">
-              <div className="bg-neutral-1 border border-neutral-1 rounded-lg p-6 space-y-5">
+              <div className="bg-neutral-1 border border-neutral-1 rounded-lg p-5 sm:p-6 space-y-4 sm:space-y-5 sticky lg:top-6">
                 {/* Total Price */}
                 <div>
                   <p className="text-neutral-11 text-xs uppercase tracking-widest mb-1">
                     Total Price
                   </p>
-                  <p className="text-neutral-11 text-2xl md:text-3xl font-bold">
+                  <p className="text-neutral-11 text-xl sm:text-2xl md:text-3xl font-bold">
                     Rs {room.price}
                     <span className="text-neutral-11 text-sm font-normal ml-1">
                       /night
@@ -200,7 +204,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
 
                 {/* Book Now */}
                 <Button
-                  className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1  py-6 rounded-md text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
+                  className="w-full bg-[#D4680A] hover:bg-[#b85a08] text-neutral-1 py-5 sm:py-6 rounded-md text-sm sm:text-base transition-all duration-200 hover:shadow-lg hover:shadow-[#D4680A]/20 cursor-pointer"
                   asChild
                 >
                   <Link href={`/hotelrooms/${room.slug}/booking`}>Book Now</Link>
@@ -209,7 +213,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
                 {/* Contact Us */}
                 <Button
                   variant="outline"
-                  className="w-full border-[#D4680A]/40 text-[#D4680A] hover:bg-[#D4680A]/10 hover:text-[#D4680A] py-6 rounded-md text-base transition-all duration-200 cursor-pointer"
+                  className="w-full border-[#D4680A]/40 text-[#D4680A] hover:bg-[#D4680A]/10 hover:text-[#D4680A] py-5 sm:py-6 rounded-md text-sm sm:text-base transition-all duration-200 cursor-pointer"
                   asChild
                 >
                   <Link href="/contact">Contact Us</Link>

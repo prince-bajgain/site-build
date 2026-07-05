@@ -38,6 +38,7 @@ export default function AboutContent() {
 
   return (
     <div>
+      
       {/* Hero Banner */}
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         {banner?.our_story_page && (

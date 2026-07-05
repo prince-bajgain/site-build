@@ -173,7 +173,7 @@ function RoomDetails({
               <option value="" disabled>Select Room</option>
               {rooms_Type.map((r) => (
                 <option key={r.id} value={r.id}>
-                  Room {r.name}
+                   {r.name}
                 </option>
               ))}
             </select>
@@ -224,11 +224,11 @@ export default function BookingPage() {
   // Step 1
   const [checkIn, setCheckIn] = useState<Date | undefined>(() => {
     const param = searchParams.get("checkIn");
-    return param ? new Date(param) : new Date();
+    return param ? new Date(param) : undefined;
   });
   const [checkOut, setCheckOut] = useState<Date | undefined>(() => {
     const param = searchParams.get("checkOut");
-    return param ? new Date(param) : new Date();
+    return param ? new Date(param) : undefined;
   });
   const [room, setRoom] = useState(() => searchParams.get("room") || "");
   const [guests, setGuests] = useState("");
@@ -318,7 +318,7 @@ export default function BookingPage() {
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         <Image
           src={getImageUrl(bannerData?.booking_page) || "/goa_baech.jpg"}
-          alt="Book Your Stay — Easy Stay Hotel"
+          alt=""
           fill
           priority
           className="object-cover object-center"

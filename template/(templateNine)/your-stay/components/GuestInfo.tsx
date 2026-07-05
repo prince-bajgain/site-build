@@ -61,6 +61,7 @@ export default function GuestInfo({
 
   const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const roomTypeId = Number(room);
 
   const handleContinueClick = () => {
     // validation
@@ -74,9 +75,14 @@ export default function GuestInfo({
       return;
     }
 
+    if (!Number.isFinite(roomTypeId) || roomTypeId <= 0) {
+      toast.error("Room details are still loading. Please try again.");
+      return;
+    }
+
     //  CREATE PARTIAL BOOKING IN API
     const payload = {
-      room_type: Number(room),
+      room_type: roomTypeId,
       full_name: `${firstName} ${lastName}`,
       email: email,
       phone: phoneNumber,

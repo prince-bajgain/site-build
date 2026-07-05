@@ -209,6 +209,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     const [room, setRoom] = useState<RoomDetail | null>();
     const [roomLoading, setRoomLoading] = useState(true);
     const [currentStep, setCurrentStep] = useState(0);
+    const roomTypeId = room?.room_type?.id ?? room?.id;
 
     // Step 1
     const [checkIn, setCheckIn] = useState<Date | undefined>();
@@ -263,7 +264,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
         else if (checkIn && checkOut <= checkIn)
             errors.checkOut = "Check-out must be after check-in.";
         // room & guests are auto-filled — only validate they loaded
-        if (!room) errors.room = "Room details are still loading. Please wait.";
+        if (!roomTypeId) errors.room = "Room details are still loading. Please wait.";
         if (!guests) errors.guests = "Guest count unavailable.";
         setStep1Errors(errors);
         return Object.keys(errors).length === 0;
@@ -291,39 +292,37 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     };
 
     const handleSubmit = () => {
-        if (!validateStep2()) return;
-        if (!room) return;
-        mutate(
-            {
-                room: Number(room),
-                full_name: `${firstName} ${lastName}`,
-                email: email,
-                phone: phoneNumber,
-                check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
-                check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
-                guests: Number(guests),
-            },
-            {
-                onSuccess: () => {
-                    toast.success("Booking Confirmed!");
-                    setCurrentStep(0);
-                    setCheckIn(undefined);
-                    setCheckOut(undefined);
-                    setGuests(room ? String(room.capacity) : "");
-                    setFirstName("");
-                    setLastName("");
-                    setPhoneNumber("");
-                    setEmail("");
-                    setSpecialRequests("");
-                    setStep1Errors({});
-                    setStep2Errors({});
-                },
-                onError: () => {
-                    toast.error("Booking failed. Please try again.");
-                },
-            }
-        );
-    };
+    if (!roomTypeId) {
+      toast.error("Room details are still loading. Please try again.");
+      return;
+    }
+
+    mutate(
+      {
+        room_type: Number(roomTypeId),
+        full_name: `${firstName} ${lastName}`,
+        email: email,
+        phone: phoneNumber,
+        check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+        check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
+        guests: Number(guests),
+        special_request: specialRequests,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Booking Confirmed!");
+          setCurrentStep(0);
+          setCheckIn(new Date()); setCheckOut(new Date());
+           setGuests("");
+          setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
+          setStep1Errors({}); setStep2Errors({});
+        },
+        onError: () => {
+          toast.error("Booking failed. Please try again.");
+        },
+      }
+    );
+  };
 
     return (
         <div className="bg-[#FBF0E7]">
@@ -331,7 +330,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
             <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
                     src={getImageUrl(bannerData?.booking_page) || "/goa_baech.jpg"}
-                    alt="Book Your Stay — Easy Stay Hotel"
+                    alt=""
                     fill
                     priority
                     className="object-cover object-center"
@@ -406,7 +405,7 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                             setSpecialRequests={setSpecialRequests}
                             onBack={handleBack}
                             onContinue={handleContinue}
-                            room={String(room?.id)}
+                            room={String(roomTypeId ?? "")}
                             checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
                             checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                             guests={guests}

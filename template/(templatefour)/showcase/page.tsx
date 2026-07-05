@@ -66,7 +66,7 @@ export default function GalleryPage() {
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
           src={getImageUrl(banner?.gallery_page) || "/goa_baech.jpg"}
-          alt="Gallery — Easy Stay Hotel"
+          alt=""
           fill
           priority
           className="object-cover object-center"

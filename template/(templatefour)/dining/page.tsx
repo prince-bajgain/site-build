@@ -80,7 +80,7 @@ export default function RestaurantPage() {
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
         <Image
           src={getImageUrl(banner?.resturant_and_menu_page) || "/goa_beach.jpg"}
-          alt="Restaurant — Easy Stay Hotel"
+          alt=""
           fill
           priority
           className="object-cover object-center"

@@ -25,7 +25,7 @@ export default function  HotelFacilitiesSection() {
 
   return (
     <section className="w-full bg-white px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto container ">
         <div className="flex flex-col divide-y divide-[#e8e5e0]">
 
           {facilities && facilities.length > 0 ? (
