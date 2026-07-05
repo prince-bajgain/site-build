@@ -42,13 +42,13 @@ export default function TemplateEightTermsPage() {
       <div className="mx-auto">
         <h1
           style={fieldFont}
-          className="text-3xl md:text-5xl font-extrabold text-[#0d0d0d] tracking-tight mb-12 text-center"
+          className="text-3xl md:text-5xl font-extrabold text-accent tracking-tight mb-12 text-center"
         >
           Terms & Conditions
         </h1>
 
         <div
-          className="terms-content text-sm md:text-base"
+          className="terms-content text-accent/70 text-sm md:text-base"
           dangerouslySetInnerHTML={{ __html: termsData?.content || "" }}
         />
       </div>

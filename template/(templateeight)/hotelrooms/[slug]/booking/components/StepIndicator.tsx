@@ -18,8 +18,8 @@ export default function StepIndicator({ steps, currentStep }: StepIndicatorProps
             <div
               className={`w-9 h-9 border-2 flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                 i <= currentStep
-                  ? "bg-primary border-primary text-white"
-                  : "border-zinc-300 text-zinc-400 bg-white"
+                  ? "bg-secondary border-secondary text-white"
+                  : "border-accent/30 text-accent/20 bg-white"
               }`}
               style={fieldFont}
             >
@@ -27,7 +27,7 @@ export default function StepIndicator({ steps, currentStep }: StepIndicatorProps
             </div>
             <span
               className={`text-[8px] sm:text-[12px] tracking-[0.1em] sm:tracking-[0.18em] uppercase font-bold shrink-0 ${
-                i <= currentStep ? "text-primary" : "text-zinc-400"
+                i <= currentStep ? "text-secondary" : "text-accent/20"
               }`}
               style={fieldFont}
             >
@@ -40,7 +40,7 @@ export default function StepIndicator({ steps, currentStep }: StepIndicatorProps
             <div className="flex-1 h-px mx-2 -mt-5 min-w-[30px] sm:min-w-[60px]">
               <div
                 className={`h-full w-full transition-colors duration-300 ${
-                  i < currentStep ? "bg-primary" : "bg-zinc-200"
+                  i < currentStep ? "bg-secondary" : "bg-accent/20"
                 }`}
               />
             </div>

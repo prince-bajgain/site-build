@@ -42,13 +42,13 @@ export default function TemplateEightPrivacyPage() {
       <div className="mx-auto">
         <h1
           style={fieldFont}
-          className="text-3xl md:text-5xl font-bold text-[#0d0d0d] tracking-tight mb-12 text-center"
+          className="text-3xl md:text-5xl font-bold text-accent tracking-tight mb-12 text-center"
         >
           Privacy Policy
         </h1>
 
         <div
-          className="privacy-content text-sm md:text-base"
+          className="privacy-content text-accent/70 text-sm md:text-base"
           dangerouslySetInnerHTML={{ __html: privacyData?.content || "" }}
         />
       </div>

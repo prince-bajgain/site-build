@@ -58,7 +58,7 @@ export default function GalleryPage() {
                 key={f.value}
                 onClick={() => setActive(f.value)}
                 className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
-                  active === f.value ? "text-primary" : "text-zinc-400 hover:text-primary"
+                  active === f.value ? "text-secondary" : "text-accent/50 hover:text-secondary"
                 }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
@@ -72,14 +72,14 @@ export default function GalleryPage() {
               {[...Array(9)].map((_, i) => (
                 <div
                   key={i}
-                  className="w-full aspect-square bg-zinc-200 animate-pulse"
+                  className="w-full aspect-square bg-accent/20 animate-pulse"
                 />
               ))}
             </div>
           )}
 
           {!isLoading && filtered.length === 0 && (
-            <div className="py-24 text-center text-zinc-400 text-sm tracking-widest uppercase">
+            <div className="py-24 text-center text-accent/20 text-sm tracking-widest uppercase">
               No images available
             </div>
           )}

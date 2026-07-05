@@ -37,13 +37,13 @@ export default function AccomodationSection() {
         <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-12">
           <div className="flex flex-col">
             <span
-              className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase mb-3"
+              className="text-xs sm:text-sm font-bold tracking-widest text-secondary uppercase mb-3"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Accommodation
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-[#0d0d0d]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-accent"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Rooms &amp; Suites
@@ -54,15 +54,15 @@ export default function AccomodationSection() {
           <div className="hidden md:flex gap-3">
             <Button
               onClick={() => scroll("left")}
-              className="bg-white hover:bg-zinc-50 text-black w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 active:scale-95 transition-all duration-200"
+              className="bg-white hover:bg-secondary hover:text-white text-accent w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 active:scale-95 transition-all duration-200"
             >
-              <ChevronLeft className="h-5 w-5 text-black" />
+              <ChevronLeft className="h-5 w-5 transition-colors duration-200" />
             </Button>
             <Button
               onClick={() => scroll("right")}
-              className="bg-white hover:bg-zinc-50 text-black w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 active:scale-95 transition-all duration-200"
+              className="bg-white hover:bg-secondary hover:text-white text-accent w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 active:scale-95 transition-all duration-200"
             >
-              <ChevronRight className="h-5 w-5 text-black" />
+              <ChevronRight className="h-5 w-5 transition-colors duration-200" />
             </Button>
           </div>
         </div>
@@ -120,19 +120,19 @@ export default function AccomodationSection() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* Overlay on hover */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-colors duration-300" />
                 </div>
 
                 {/* Info */}
                 <div className="pt-5">
                   <h3
-                    className="text-4xl font-semibold tracking-tight uppercase text-black group-hover:text-primary transition-colors duration-200 mb-4"
+                    className="text-4xl font-semibold tracking-tight uppercase text-accent group-hover:text-secondary transition-colors duration-200 mb-4"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {room.name}
                   </h3>
                   <p
-                    className="mt-1 text-base font-semibold tracking-widest text-primary uppercase"
+                    className="mt-1 text-base font-semibold tracking-widest text-secondary uppercase"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     From ${room.starting_price} / night
@@ -148,15 +148,15 @@ export default function AccomodationSection() {
           <div className="flex md:hidden justify-start gap-4 mt-8">
             <Button
               onClick={() => scroll("left")}
-              className="bg-white hover:bg-zinc-50 text-black w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 shadow-sm active:scale-95 transition-all duration-200"
+              className="bg-white hover:bg-secondary hover:text-white text-accent w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 shadow-sm active:scale-95 transition-all duration-200"
             >
-              <ChevronLeft className="h-5 w-5 text-black" />
+              <ChevronLeft className="h-5 w-5 transition-colors duration-200" />
             </Button>
             <Button
               onClick={() => scroll("right")}
-              className="bg-white hover:bg-zinc-50 text-black w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 shadow-sm active:scale-95 transition-all duration-200"
+              className="bg-white hover:bg-secondary hover:text-white text-accent w-12 h-12 border border-zinc-300 rounded-none flex items-center justify-center p-0 shadow-sm active:scale-95 transition-all duration-200"
             >
-              <ChevronRight className="h-5 w-5 text-black" />
+              <ChevronRight className="h-5 w-5 transition-colors duration-200" />
             </Button>
           </div>
         )}

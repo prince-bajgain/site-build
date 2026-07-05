@@ -110,14 +110,14 @@ export default function RoomDetailPage({ slug }: Props) {
             <button
               onClick={prev}
               aria-label="Previous"
-              className="w-10 h-10 bg-white/90 hover:bg-white text-zinc-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 bg-white/90 hover:bg-white text-accent/50 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft size={18} strokeWidth={1.5} />
             </button>
             <button
               onClick={next}
               aria-label="Next"
-              className="w-10 h-10 bg-white/90 hover:bg-white text-zinc-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 bg-white/90 hover:bg-white text-accent/50 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight size={18} strokeWidth={1.5} />
             </button>
@@ -132,13 +132,13 @@ export default function RoomDetailPage({ slug }: Props) {
 
             <div>
               <h1
-                className="text-3xl sm:text-4xl font-bold tracking-tight uppercase text-[#0d0d0d] mb-2"
+                className="text-3xl sm:text-4xl font-bold tracking-tight uppercase text-accent mb-2"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 {room.name || `Room ${room.room_number}`}
               </h1>
               <p
-                className="text-sm text-zinc-500 flex items-center gap-2"
+                className="text-sm text-accent/60 flex items-center gap-2"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 <span>{room.capacity} Guest{room.capacity !== 1 ? "s" : ""}</span>
@@ -150,7 +150,7 @@ export default function RoomDetailPage({ slug }: Props) {
             {facilities.length > 0 && (
               <div>
                 <h2
-                  className="text-base font-bold tracking-widest uppercase text-[#0d0d0d] mb-5"
+                  className="text-base font-bold tracking-widest uppercase text-accent mb-5"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   Facilities
@@ -162,7 +162,7 @@ export default function RoomDetailPage({ slug }: Props) {
                       className="flex items-center gap-3 text-zinc-600"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
-                      <span className="text-primary shrink-0">
+                      <span className="text-secondary shrink-0">
                         <FacilityIcon name={f.name || f} />
                       </span>
                       <span className="text-sm font-medium">{f.name || f}</span>
@@ -173,26 +173,26 @@ export default function RoomDetailPage({ slug }: Props) {
             )}
           </div>
 
-          <div className="flex flex-col gap-4 border border-zinc-200 p-7 bg-zinc-50">
+          <div className="flex flex-col gap-4 border border-zinc-200 p-7 bg-background">
             <div>
               <p
-                className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-2"
+                className="text-[10px] font-bold tracking-[0.25em] uppercase text-accent/50 mb-2"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Total Price
               </p>
               <p
-                className="text-3xl font-bold text-[#0d0d0d]"
+                className="text-3xl font-bold text-accent"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Rs {Number(room.price).toLocaleString()}
-                <span className="text-base font-normal text-zinc-500">/Night</span>
+                <span className="text-base font-normal text-accent/60">/Night</span>
               </p>
             </div>
 
             <button
               onClick={() => router.push(`/hotelrooms/${room.slug}/booking`)}
-              className="w-full bg-primary hover:bg-primary/90 text-white text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
+              className="w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Book Now
@@ -200,7 +200,7 @@ export default function RoomDetailPage({ slug }: Props) {
 
             <Link
               href="/contact"
-              className="w-full border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase py-4 text-center transition-colors duration-200 hover:bg-primary hover:text-white"
+              className="w-full border border-secondary text-secondary text-xs font-bold tracking-[0.2em] uppercase py-4 text-center transition-colors duration-200 hover:bg-secondary hover:text-white"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Contact Us

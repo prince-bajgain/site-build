@@ -51,8 +51,8 @@ export default function MenuPage() {
                 key={cat}
                 onClick={() => setActive(cat)}
                 className={`text-sm font-semibold tracking-widest uppercase whitespace-nowrap shrink-0 pb-1 transition-all duration-200 cursor-pointer ${active === cat
-                    ? "text-primary"
-                    : "text-zinc-400 hover:text-primary"
+                    ? "text-secondary"
+                    : "text-accent/70 hover:text-secondary"
                   }`}
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
@@ -66,17 +66,17 @@ export default function MenuPage() {
               {[...Array(12)].map((_, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between py-4 border-b border-zinc-100 animate-pulse"
+                  className="flex items-center justify-between py-4 border-b border-accent/10 animate-pulse"
                 >
-                  <div className="h-4 bg-zinc-200 rounded w-2/5" />
-                  <div className="h-4 bg-zinc-200 rounded w-1/5" />
+                  <div className="h-4 bg-accent/20 rounded w-2/5" />
+                  <div className="h-4 bg-accent/20 rounded w-1/5" />
                 </div>
               ))}
             </div>
           )}
 
           {!isLoading && filtered.length === 0 && (
-            <div className="py-24 text-center text-zinc-400 text-sm tracking-widest uppercase">
+            <div className="py-24 text-center text-accent/20 text-sm tracking-widest uppercase">
               No menu items available
             </div>
           )}
@@ -87,7 +87,7 @@ export default function MenuPage() {
                 {leftCol.map((item: any) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between py-4 border-b border-zinc-100"
+                    className="flex items-center justify-between py-4 border-b border-accent/10"
                   >
                     <span
                       className="text-sm font-semibold uppercase tracking-wide text-[#0d0d0d]"
@@ -96,7 +96,7 @@ export default function MenuPage() {
                       {item.name}
                     </span>
                     <span
-                      className="text-sm font-bold text-primary tracking-widest ml-4 shrink-0"
+                      className="text-sm font-bold text-secondary tracking-widest ml-4 shrink-0"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                       Rs. {item.price}/-
@@ -109,19 +109,19 @@ export default function MenuPage() {
                 {rightCol.map((item: any) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between py-4 border-b border-zinc-100"
+                    className="flex items-center justify-between py-4 border-b border-accent/10"
                   >
                     <span
-                      className="text-sm font-semibold uppercase tracking-wide text-[#0d0d0d]"
+                      className="text-sm font-semibold uppercase tracking-wide text-accept"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
                       {item.name}
                     </span>
                     <span
-                      className="text-sm font-bold text-primary tracking-widest ml-4 shrink-0"
+                      className="text-sm font-bold text-secondary tracking-widest ml-4 shrink-0"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
-                      ${item.price}/NIGHT
+                      ${item.price}/-
                     </span>
                   </div>
                 ))}

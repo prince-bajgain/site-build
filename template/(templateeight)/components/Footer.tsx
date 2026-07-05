@@ -16,7 +16,7 @@ export default function Footer() {
   const emailAddress = contact_info?.email1 || "himalaya@company.com";
 
   return (
-    <footer className="bg-primary text-white pt-16 sm:pt-20 pb-4 overflow-hidden border-t border-white/5">
+    <footer className="bg-secondary text-white pt-16 sm:pt-20 pb-4 overflow-hidden border-t border-white/5">
       <div className="container">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-16">

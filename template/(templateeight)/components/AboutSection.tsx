@@ -23,20 +23,20 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-20 items-start mb-10">
           <div className="flex flex-col">
             <span
-              className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase mb-3"
+              className="text-xs sm:text-sm font-bold tracking-widest text-secondary uppercase mb-3"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               {bannerTitle}
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-[#0d0d0d]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight uppercase leading-tight text-accent"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Our Story
             </h2>
           </div>
 
-          <div className="flex flex-col gap-6 text-sm sm:text-base leading-relaxed text-gray-700 font-light">
+          <div className="flex flex-col gap-6 text-sm sm:text-base leading-relaxed text-accent/70 font-light">
             <p style={{ fontFamily: "var(--font-inter), sans-serif" }}
               dangerouslySetInnerHTML={{
                 __html: mainTitle || "",
