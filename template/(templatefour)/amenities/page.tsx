@@ -80,7 +80,7 @@ export default function FacilitiesPage() {
       </section>
 
       {/* ─── Facilities Grid ─── */}
-      <section className="px-4 lg:px-16 py-16 md:py-20">
+      <section className="px-4 lg:px-16 py-16 md:py-16">
         <div className="max-w-7xl mx-0 lg:mx-auto">
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
