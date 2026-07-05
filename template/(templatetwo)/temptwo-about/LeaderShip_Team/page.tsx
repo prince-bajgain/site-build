@@ -8,17 +8,16 @@ export default function LeadershipTeamSection() {
   const { data: teamsData = [], isLoading } = useTeams();
 
   return (
-    <section className="bg-accent">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 bg-accent py-14 lg:py-16 w-full">
-
+    <>
+      <div className="container mx-auto py-14 lg:py-16 w-full">
         {/* Header */}
         <div className="mb-10">
-          <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-primary mb-4 `}>
-            What We Believe
+          <p className={` ${inter.className}  text-[12px] font-semibold tracking-[0.22em] uppercase text-accent mb-4 `}>
+            Our People
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary leading-tight  "
+            className="text-4xl md:text-5xl font-light text-accent leading-tight  "
           >
             Leadership Team
           </h2>
@@ -48,7 +47,7 @@ export default function LeadershipTeamSection() {
                 <div>
                   <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    className="text-2xl font-light text-primary mb-1"
+                    className="text-2xl font-light text-accent mb-1"
                     dangerouslySetInnerHTML={{
                       __html: member?.name || "",
                     }}>
@@ -56,7 +55,7 @@ export default function LeadershipTeamSection() {
                   </h3>
 
                   <p
-                    className={`${inter.className} text-[11px] font-semibold tracking-[0.18em] uppercase text-primary/80`}
+                    className={`${inter.className} text-[11px] font-semibold tracking-[0.18em] uppercase text-accent/80`}
                     dangerouslySetInnerHTML={{
                       __html: member?.position || "",
                     }}>
@@ -68,7 +67,7 @@ export default function LeadershipTeamSection() {
           ) : (
             <div className="col-span-full flex items-center justify-center min-h-56 py-20">
               <p
-                className="text-lg font-light text-primary"
+                className="text-lg font-light text-accent"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 No team members available
@@ -77,6 +76,6 @@ export default function LeadershipTeamSection() {
           )}
         </div>
       </div>
-    </section>
+    </>
   );
 }

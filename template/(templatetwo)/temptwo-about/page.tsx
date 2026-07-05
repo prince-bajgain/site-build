@@ -15,7 +15,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function AboutUsPage() {
   const { data: banner } = useBanners();
- const { aboutData } = useAboutPageData();
+  const { aboutData } = useAboutPageData();
   const safeAbout = aboutData ?? null;
 
   const stats = safeAbout
@@ -40,8 +40,7 @@ export default function AboutUsPage() {
     : [];
 
   return (
-    <main className="bg-background">
-
+    <>
       {/* ─── Hero Banner ─── */}
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
@@ -54,10 +53,10 @@ export default function AboutUsPage() {
         />
         <div className="absolute inset-0 bg-primary/20" />
 
-        <div className="absolute inset-0 flex items-center  pt-40">
+        <div className="container absolute inset-0 flex items-center pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-accent text-4xl md:text-7xl px-4 lg:px-8 font-semibold tracking-wide"
+            className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
           >
             {safeAbout?.banner_title || "About Us"}
           </h1>
@@ -65,27 +64,27 @@ export default function AboutUsPage() {
       </section>
 
       {/* ─── Main Content ─── */}
-      <section className="bg-accent py-16 w-full">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <section className="py-16 w-full">
+        <div className="container mx-auto">
           <div className="grid grid-cols-1 gap-10">
 
             <div>
               {/* Label */}
-              <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-primary mb-3 ">
+              <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-accent mb-3 ">
                 About Us
               </p>
 
               {/* Heading */}
               <h2
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-3xl md:text-7xl font-light text-primary mb-6 leading-tight "
+                className="text-3xl md:text-7xl font-light text-accent mb-6 leading-tight "
               >
                 Our Story
               </h2>
 
               {/* Body */}
-              <div className="space-y-4 text-[16px] text-primary leading-[1.9] mb-10 max-w-7xl ">
-                <p className={` ${inter.className} text-[15px] text-primary/80 leading-relaxed max-w-7xl `}
+              <div className="space-y-4 text-[16px] text-accent leading-[1.9] mb-10 ">
+                <p className={` ${inter.className} text-[15px] text-accent leading-relaxed`}
                   dangerouslySetInnerHTML={{
                     __html: safeAbout?.title1 || "",
                   }}>
@@ -138,6 +137,7 @@ export default function AboutUsPage() {
 
       <CoreValuesHimalaya />
       <LeaderShipTeamHimalya />
-    </main>
+    </>
+
   );
 }
