@@ -30,14 +30,14 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
           sizes={wide ? "100vw" : "50vw"}
           className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-primary/10" />
+        <div className="absolute inset-0 bg-accent/10" />
       </div>
 
-      <div className="bg-foreground px-6 py-5">
+      <div className="bg-background/10 px-6 py-5">
         {/* Room  */}
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-primary text-3xl md:text-4xl font-light mb-3 leading-snug"
+          className="text-accent text-3xl md:text-4xl font-light mb-3 leading-snug"
           dangerouslySetInnerHTML={{
             __html: room?.name || "",
           }}>
@@ -46,7 +46,7 @@ function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
 
         {/* Price */}
         <p
-          className={`${inter.className} text-primary text-[12px] font-semibold tracking-[0.14em] uppercase`}
+          className={`${inter.className} text-accent text-[12px] font-semibold tracking-[0.14em] uppercase`}
         >
           {priceLabel}
         </p>
@@ -60,17 +60,17 @@ function RoomCardSkeleton({ wide = false }: { wide?: boolean }) {
   return (
     <div className="animate-pulse">
       <div
-        className="bg-primary/10"
+        className="bg-accent/10"
         style={{ height: wide ? "490px" : "410px" }}
       />
       <div className="bg-foreground px-6 py-5 space-y-3">
-        <div className="h-8 w-2/3 bg-primary/10 rounded" />
+        <div className="h-8 w-2/3 bg-accent/10 rounded" />
         <div className="flex gap-3">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-3 w-14 bg-primary/10 rounded" />
+            <div key={i} className="h-3 w-14 bg-accent/10 rounded" />
           ))}
         </div>
-        <div className="h-3 w-32 bg-primary/10 rounded" />
+        <div className="h-3 w-32 bg-accent/10 rounded" />
       </div>
     </div>
   );
@@ -86,18 +86,18 @@ const RoomSection = () => {
   const halfRooms = room_types.slice(1);
 
   return (
-    <section className="bg-foreground py-10 lg:py-12">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="py-10 lg:py-12">
+      <div className="container mx-auto">
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
           <p
-            className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-primary mb-3`}
+            className={`${inter.className} text-[13px] font-medium tracking-[0.22em] uppercase text-accent mb-3`}
           >
             Accommodations
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary leading-tight"
+            className="text-4xl md:text-5xl font-light text-accent leading-tight"
           >
             Rooms &amp; Suites
           </h2>
@@ -116,7 +116,7 @@ const RoomSection = () => {
 
         {/* Error state */}
         {status === "failed" && (
-          <p className="text-center text-primary/60 py-16">
+          <p className="text-center text-accent/60 py-16">
             Failed to load rooms. Please try again later.
           </p>
         )}
@@ -125,7 +125,7 @@ const RoomSection = () => {
         {status === "succeeded" && room_types.length === 0 && (
           <div className="col-span-full flex items-center justify-center min-h-32">
             <p
-              className="text-lg font-light text-primary"
+              className="text-lg font-light text-accent"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               No Rooms available

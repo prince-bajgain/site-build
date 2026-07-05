@@ -77,32 +77,32 @@ export default function TempTwoHeroSection() {
     };
 
     return (
-        <section className="relative min-h-screen w-full overflow-hidden text-background">
+        <section className="relative min-h-screen w-full overflow-hidden">
             <div
                 className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url('${heroImageFinalUrl}')` }}
             />
 
-            <div className="absolute inset-0 bg-primary/20" />
+            <div className="absolute inset-0 bg-secondary/50" />
 
-            <div className="max-w-7xl mx-auto px-4 lg:px-8 pb-10 relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
-                <h1 className="font-serif text-5xl font-light tracking-wide text-accent md:text-6xl lg:text-8xl"
+            <div className="container mx-auto pb-10 relative z-10 flex min-h-screen flex-col items-start justify-center text-start">
+                <h1 className="font-serif text-5xl font-light tracking-wide text-white md:text-6xl lg:text-8xl"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     {heroTitle}
                 </h1>
 
-                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-accent md:text-[18px] font-light`}>
+                <p className={`${inter.className} max-w-2xl mt-4 text-base leading-7 text-white md:text-[18px] font-light`}>
                     {heroSubtitle}
                 </p>
             </div>
 
             {/* Booking Bar */}
-            <div className="absolute bottom-10 left-1/2 z-20 w-[90%] max-w-7xl mx-auto -translate-x-1/2 bg-foreground p-4 lg:p-6 rounded-none">
+            <div className="absolute bottom-10 left-1/2 z-20 w-[90%] mx-auto -translate-x-1/2 bg-background p-4 lg:p-6 rounded-none">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
 
                     {/* Check In */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-primary/20">
-                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary/80">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-secondary/20">
+                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">
                             Check-In
                         </label>
                         <Popover>
@@ -110,12 +110,12 @@ export default function TempTwoHeroSection() {
                                 <Button
                                     variant="ghost"
                                     className={cn(
-                                        "w-full h-14 justify-start text-primary bg-transparent text-left font-medium border-none rounded-none shadow-none hover:bg-transparent px-0 focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none",
-                                        !checkIn && "text-primary/50 font-normal",
+                                        "w-full h-14 justify-start text-secondary bg-transparent text-left font-medium border-none rounded-none shadow-none hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-0 focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none",
+                                        !checkIn && "text-secondary font-normal",
                                         errors.checkIn && "border-b border-red-500"
                                     )}
                                 >
-                                    {checkIn ? format(checkIn, "MM/dd/yyyy") : <span className="text-primary/50">mm/dd/yyyy</span>}
+                                    {checkIn ? format(checkIn, "MM/dd/yyyy") : <span className="text-secondary">mm/dd/yyyy</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0 rounded-none shadow-2xl border-none overflow-hidden" align="start">
@@ -131,8 +131,8 @@ export default function TempTwoHeroSection() {
                     </div>
 
                     {/* Check Out */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-primary/20">
-                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary/80">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-secondary/20">
+                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary/80">
                             Check-Out
                         </label>
                         <Popover>
@@ -140,12 +140,12 @@ export default function TempTwoHeroSection() {
                                 <Button
                                     variant="ghost"
                                     className={cn(
-                                        "w-full h-14 justify-start text-primary bg-transparent text-left font-medium border-none rounded-none shadow-none hover:bg-transparent px-0 focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none",
-                                        !checkOut && "text-primary/50 font-normal",
+                                        "w-full h-14 justify-start text-secondary bg-transparent text-left font-medium border-none rounded-none shadow-none hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-0 focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none",
+                                        !checkOut && "text-secondary/50 font-normal",
                                         errors.checkOut && "border-b border-red-500"
                                     )}
                                 >
-                                    {checkOut ? format(checkOut, "MM/dd/yyyy") : <span className="text-primary/20">mm/dd/yyyy</span>}
+                                    {checkOut ? format(checkOut, "MM/dd/yyyy") : <span className="text-secondary">mm/dd/yyyy</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0 rounded-none shadow-2xl border-none overflow-hidden" align="start">
@@ -161,8 +161,8 @@ export default function TempTwoHeroSection() {
                     </div>
 
                     {/* Room Category */}
-                    <div className="flex flex-col justify-center px-4 lg:border-r border-primary/20">
-                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary/80">
+                    <div className="flex flex-col justify-center px-4 lg:border-r border-secondary/20">
+                        <label className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary/80">
                             Room Category
                         </label>
                         <Select
@@ -192,7 +192,7 @@ export default function TempTwoHeroSection() {
                     <div className="flex items-center justify-center px-4 lg:pl-6">
                         <Button
                             onClick={handleCheckAvailability}
-                            className="h-14 cursor-pointer w-full rounded-none bg-primary text-sm font-semibold uppercase tracking-wide text-accent hover:bg-primary/90"
+                            className="h-14 cursor-pointer w-full rounded-none bg-secondary text-sm font-semibold uppercase tracking-wide text-white hover:bg-secondary/90"
                         >
                             Check Availability
                         </Button>

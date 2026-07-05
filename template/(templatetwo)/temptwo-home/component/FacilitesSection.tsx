@@ -10,17 +10,17 @@ export default function FacilitiesSection() {
     const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
 
     return (
-        <section className="w-full bg-background py-14 lg:py-16">
-            <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        <section className="w-full bg-foreground py-14 lg:py-16">
+            <div className="container mx-auto">
 
                 {/* Header */}
                 <div className="flex flex-col items-start text-start">
-                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-accent ">
+                    <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-white ">
                         World Class
                     </p>
                     <h2
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        className="text-4xl md:text-5xl font-light text-accent mb-4 leading-tight"
+                        className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
                     >
                         Facilities
                     </h2>
@@ -33,17 +33,17 @@ export default function FacilitiesSection() {
                         facilities_home_page.map((faclities: any) => (
                             <div
                                 key={`${faclities.name}`}
-                                className="border border-accent/10 bg-background/5 flex flex-col items-center justify-center py-6 px-6 text-center"
+                                className="border border-white/10 bg-background/5 flex flex-col items-center justify-center py-6 px-6 text-center"
                             >
                                 <Image
                                     src={getImageUrl(faclities.image)}
                                     alt={faclities.name}
                                     width={60}
                                     height={60}
-                                    className="text-accent mb-2 brightness-0 invert"
+                                    className="text-white mb-2 brightness-0 invert"
                                 />
 
-                                <span className="text-[14px] text-accent"
+                                <span className="text-[14px] text-white"
                                     dangerouslySetInnerHTML={{
                                         __html: faclities.name || "",
                                     }}

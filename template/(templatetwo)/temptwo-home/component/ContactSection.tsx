@@ -91,27 +91,27 @@ const ContactSection = () => {
 
   const contactInfo = [
     {
-      icon: <MapPin size={18} className="text-accent mt-0.5 shrink-0" />,
+      icon: <MapPin size={18} className="text-white mt-0.5 shrink-0" />,
       text: contact_info?.address1,
     },
     {
-      icon: <Phone size={18} className="text-accent shrink-0" />,
+      icon: <Phone size={18} className="text-white shrink-0" />,
       text: contact_info?.phone_number1,
     },
     {
-      icon: <Mail size={18} className="text-accent shrink-0" />,
+      icon: <Mail size={18} className="text-white shrink-0" />,
       text: contact_info?.email1,
     },
   ];
 
   const inputClass = (field: keyof FormErrors) =>
-    `bg-transparent border-0 border-b text-primary text-sm py-2 outline-none transition-all duration-300 ${
-      errors[field] ? "border-red-400" : "border-primary focus:border-primary"
+    `bg-transparent border-0 border-b text-accent text-sm py-2 outline-none transition-all duration-300 ${
+      errors[field] ? "border-red-400" : "border-accent focus:border-accent"
     }`;
 
   return (
-    <div className="bg-background">
-      <section className="bg-background">
+    <div className="bg-foreground">
+      <section className="bg-foreground">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 py-14 md:py-16">
           <div className="flex flex-col md:flex-row gap-8">
 
@@ -120,11 +120,11 @@ const ContactSection = () => {
               <div>
                 <h2
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  className="text-4xl md:text-5xl font-light text-accent mb-4 leading-tight"
+                  className="text-4xl md:text-5xl font-light text-white mb-4 leading-tight"
                 >
                   Get in Touch
                 </h2>
-                <p className={`${inter.className} text-accent/80 text-sm leading-relaxed mb-10 max-w-sm`}>
+                <p className={`${inter.className} text-white/80 text-sm leading-relaxed mb-10 max-w-sm`}>
                   {contact_info?.short_info}
                 </p>
               </div>
@@ -133,8 +133,8 @@ const ContactSection = () => {
               <ul className="flex flex-col gap-4">
                 {contactInfo.map((item, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <span className="bg-accent/20 p-2 rounded-sm">{item.icon}</span>
-                    <span className={`${inter.className} text-accent text-sm leading-relaxed mt-1`}>
+                    <span className="bg-white/20 p-2 rounded-sm">{item.icon}</span>
+                    <span className={`${inter.className} text-white text-sm leading-relaxed mt-1`}>
                       {item.text}
                     </span>
                   </li>
@@ -162,10 +162,10 @@ const ContactSection = () => {
             </div>
 
             {/* Right Side */}
-            <div className="md:w-1/2 bg-accent p-6 flex flex-col gap-6">
+            <div className="md:w-1/2 bg-white p-6 flex flex-col gap-6">
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-3xl md:text-4xl font-light text-primary mb-10"
+                className="text-3xl md:text-4xl font-light text-accent mb-10"
               >
                 Send a Message
               </h3>
@@ -176,7 +176,7 @@ const ContactSection = () => {
                 <div className="flex flex-col md:flex-row gap-4">
 
                   <div className="flex-1 flex flex-col gap-1">
-                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-primary mb-3`}>
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-accent mb-3`}>
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -190,7 +190,7 @@ const ContactSection = () => {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1">
-                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-primary mb-3`}>
+                    <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-accent mb-3`}>
                       Email Address <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -206,7 +206,7 @@ const ContactSection = () => {
 
                 {/* Phone */}
                 <div className="flex flex-col gap-1">
-                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-primary mb-3`}>
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-accent mb-3`}>
                     Phone Number <span className="text-red-400">*</span>
                   </label>
                   <input
@@ -222,7 +222,7 @@ const ContactSection = () => {
 
                 {/* Message */}
                 <div className="flex flex-col gap-1">
-                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-primary mb-3`}>
+                  <label className={`${inter.className} block text-[12px] font-medium tracking-[0.18em] uppercase text-accent mb-3`}>
                     Your Message <span className="text-red-400">*</span>
                   </label>
                   <textarea
@@ -240,7 +240,7 @@ const ContactSection = () => {
                   onClick={handleSubmit}
                   disabled={contactMutation.isPending}
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  className="w-full rounded-none bg-primary hover:bg-primary/90 text-accent text-[11px] font-medium tracking-[0.22em] uppercase py-6 cursor-pointer"
+                  className="w-full rounded-none bg-accent hover:bg-accent/90 text-white text-[11px] font-medium tracking-[0.22em] uppercase py-6 cursor-pointer"
                 >
                   {contactMutation.isPending ? "Sending..." : "Send Message"}
                 </Button>

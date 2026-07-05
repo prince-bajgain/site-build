@@ -17,17 +17,17 @@ export default function BenefitsSection() {
       : [];
 
   return (
-    <section className="bg-accent py-14 lg:py-16">
-      <div className="max-w-7xl px-4 lg:px-8 mx-auto">
+    <section className="py-14 lg:py-16">
+      <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-start text-start mb-14">
-          <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-primary mb-3 ">
+          <p className="text-[13px] font-medium tracking-[0.22em] uppercase text-accent mb-3 ">
             Benifits
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-4xl md:text-5xl font-light text-primary mb-4 leading-tight"
+            className="text-4xl md:text-5xl font-light text-accent mb-4 leading-tight"
           >
             What make us diffrent
           </h2>
@@ -39,18 +39,18 @@ export default function BenefitsSection() {
             benefits.slice(0, 6).map((benefit: any) => (
               <div
                 key={benefit.id}
-                className="border border-primary/20 bg-accent p-7"
+                className="border border-accent/20 bg-white p-7"
               >
                 <h3
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  className="text-xl md:text-2xl font-medium text-primary mb-5 leading-snug"
+                  className="text-xl md:text-2xl font-medium text-accent mb-5 leading-snug"
                   dangerouslySetInnerHTML={{
                     __html: benefit?.name || "",
                   }}>
                   {/* {benefit.name} */}
                 </h3>
 
-                <p className={`${inter.className} text-[15px] leading-[1.85] text-primary/80`}
+                <p className={`${inter.className} text-[15px] leading-[1.85] text-accent/80`}
                   dangerouslySetInnerHTML={{
                     __html: benefit?.description || "",
                   }} >
@@ -61,7 +61,7 @@ export default function BenefitsSection() {
           ) : (
             <div className="col-span-full flex items-center justify-center min-h-42">
               <p
-                className="text-lg font-light text-primary"
+                className="text-lg font-light text-accent"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 No Benefits available

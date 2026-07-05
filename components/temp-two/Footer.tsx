@@ -27,15 +27,15 @@ const Footer = () => {
 
   const contactDetails = [
     {
-      icon: <MapPin size={16} className="text-accent/80 mt-0.5 shrink-0" />,
+      icon: <MapPin size={16} className="text-white/80 mt-0.5 shrink-0" />,
       text: contact_info?.address1,
     },
     {
-      icon: <Phone size={16} className="text-accent/80 shrink-0" />,
+      icon: <Phone size={16} className="text-white/80 shrink-0" />,
       text: contact_info?.phone_number1,
     },
     {
-      icon: <Mail size={16} className="text-accent/80 shrink-0" />,
+      icon: <Mail size={16} className="text-white/80 shrink-0" />,
       text: contact_info?.email1,
     },
   ];
@@ -48,11 +48,11 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-background">
-      <div className="border-t border-accent/20">
+    <footer className="bg-foreground">
+      <div className="border-t border-white/20">
 
         {/* MAIN FOOTER */}
-        <div className="py-14 max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="container py-14 mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
 
 
           {/* BRAND */}
@@ -68,7 +68,7 @@ const Footer = () => {
               />
             </Link>
 
-            <p className={`${inter.className} text-accent/60 text-sm leading-relaxed`}>
+            <p className={`${inter.className} text-white/60 text-sm leading-relaxed`}>
               {contact_info?.short_info || ""}
             </p>
 
@@ -80,20 +80,20 @@ const Footer = () => {
                     key={index}
                     href={social.href}
                     target="_blank"
-                    className="text-accent/80 hover:text-accent transition-colors duration-200 border border-accent/20 hover:border-accent p-2"
+                    className="text-white/80 hover:text-white transition-colors duration-200 border border-white/20 hover:border-white p-2"
                   >
                     {social.icon}
                   </Link>
                 ))
               ) : (
-                <span className="text-xs text-accent">No social links</span>
+                <span className="text-xs text-white">No social links</span>
               )}
             </div>
           </div>
 
           {/* EXPLORE */}
           <div className="flex flex-col gap-5">
-            <h5 className={` ${inter.className} text-accent text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={` ${inter.className} text-white text-xs font-semibold tracking-widest uppercase`}>
               Explore
             </h5>
 
@@ -102,7 +102,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className={`${inter.className} text-accent/80 text-[14px] hover:text-accent transition-colors duration-200`}
+                    className={`${inter.className} text-white/80 text-[14px] hover:text-white transition-colors duration-200`}
                   >
                     {link.label}
                   </Link>
@@ -113,22 +113,22 @@ const Footer = () => {
 
           {/* CONTACT */}
           <div className="flex flex-col gap-5">
-            <h5 className={`${inter.className} text-accent text-xs font-semibold tracking-widest uppercase`}>
+            <h5 className={`${inter.className} text-white text-xs font-semibold tracking-widest uppercase`}>
               Contact
             </h5>
 
             <ul className="flex flex-col gap-4">
               {contactDetails.length > 0 ? (
                 contactDetails.map((item: any, index) => (
-                  <li key={index} className="flex text-accent items-start gap-3">
+                  <li key={index} className="flex text-white items-start gap-3">
                     {item.icon}
-                    <span className={` ${inter.className} text-accent/80 text-[14px] leading-relaxed`}>
+                    <span className={` ${inter.className} text-white/80 text-[14px] leading-relaxed`}>
                       {item.text}
                     </span>
                   </li>
                 ))
               ) : (
-                <span className="text-xs text-accent">No contact info</span>
+                <span className="text-xs text-white">No contact info</span>
               )}
             </ul>
           </div>
@@ -136,24 +136,24 @@ const Footer = () => {
         </div>
       </div>
       {/* BOTTOM BAR */}
-      <div className="border-t border-accent/20">
+      <div className="border-t border-white/20">
         <Container extraClasses="py-4 flex flex-col md:flex-row items-center justify-between gap-3">
 
-          <p className={`${inter.className} text-accent/60 text-xs tracking-wide`}>
+          <p className={`${inter.className} text-white/60 text-xs tracking-wide`}>
             © {new Date().getFullYear()} {header_and_hero?.title}. ALL RIGHT RESERVED
           </p>
 
           <div className="flex items-center gap-6">
             <Link
               href="privacy-policy"
-              className={` ${inter.className} text-accent/80 text-xs hover:text-accent transition-colors duration-200`}
+              className={` ${inter.className} text-white/80 text-xs hover:text-white transition-colors duration-200`}
             >
               PRIVACY POLICY
             </Link>
 
             <Link
               href="terms-conditions"
-              className={` ${inter.className} text-accent/80 text-xs hover:text-accent transition-colors duration-200`}
+              className={` ${inter.className} text-white/80 text-xs hover:text-white transition-colors duration-200`}
             >
               TERMS & CONDITIONS
             </Link>

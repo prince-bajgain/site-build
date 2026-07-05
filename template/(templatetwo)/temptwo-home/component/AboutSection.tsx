@@ -13,26 +13,26 @@ const AboutSection = () => {
     
     return (
         <div>
-            <section className="max-w-7xl mx-auto px-4 lg:px-8  py-16">
+            <section className="container mx-auto px-4 lg:px-8  py-16">
                 <div className="grid grid-cols-1 gap-10">
 
                     <div>
                         {/* Label */}
-                        <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-primary mb-3 ">
+                        <p className="text-[13px] font-bold tracking-[0.22em] uppercase text-accent mb-3 ">
                             {about_us?.banner_title}
                         </p>
 
                         {/* Heading */}
                         <h2
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            className="text-3xl md:text-7xl font-light text-primary mb-6 leading-tight "
+                            className="text-3xl md:text-7xl font-light text-accent mb-6 leading-tight "
                         >
                            Our Story
                         </h2>
 
                         {/* Body */}
-                        <div className="space-y-4 text-[16px] text-primary leading-[1.9] mb-10 max-w-7xl ">
-                            <p className={` ${inter.className} text-[15px] text-primary leading-relaxed max-w-7xl `}
+                        <div className="space-y-4 text-[16px] text-accent leading-[1.9] mb-10 ">
+                            <p className={` ${inter.className} text-[15px] text-accent leading-relaxed `}
                              dangerouslySetInnerHTML={{
                                  __html: about_us?.title1 || "",
                              }}

@@ -51,14 +51,13 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="h-14 md:h-18 max-w-7xl mx-auto px-4 lg:px-8 " />
+            <div className="h-14 md:h-18 container mx-auto " />
 
             {/* NAVBAR */}
             <nav
-                className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${scrolled ? "bg-foreground backdrop-blur-md shadow-md" : "bg-foreground"}`}
+                className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-primary`}
             >
-                <div className="flex items-center justify-between h-14 md:h-18 max-w-7xl mx-auto px-4 lg:px-8 ">
+                <div className="flex items-center justify-between h-14 md:h-18 container mx-auto ">
 
                     <Link href="/" className="flex items-center">
                         <Image
@@ -79,8 +78,8 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`${inter.className} transition-colors  text-[14px] font-medium uppercase ${pathname === link.path
-                                    ? "text-background"
-                                    : "text-background hover:text-background/80"
+                                    ? "text-accent"
+                                    : "text-accent hover:text-foreground/80"
                                     }`}
                             >
                                 {link.name}
@@ -91,7 +90,7 @@ const Navbar = () => {
                     {/* BOOK BUTTON */}
                     <div className="hidden md:block">
                         <Link href="/booking">
-                            <button className={`${inter.className} bg-background text-foreground px-4 py-2 ml-2 text-sm font-light text-[15px] cursor-pointer `}>
+                            <button className={`${inter.className} bg-secondary text-white px-4 py-2 ml-2 text-sm font-light text-[15px] cursor-pointer `}>
                                 BOOK NOW
                             </button>
                         </Link>
