@@ -44,8 +44,8 @@ export default function RoomDetails({
   }, [slug]);
 
   return (
-    <section className="w-full bg-white  py-10   lg:py-14">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
+    <section className="w-full bg-white  py-10 px-4  lg:py-14">
+      <div className="mx-auto flex container flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
         <div className="flex flex-1 flex-col gap-8">
           <div className="flex flex-col gap-1">
             <h1

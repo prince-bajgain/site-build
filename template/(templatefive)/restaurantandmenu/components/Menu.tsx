@@ -44,7 +44,7 @@ export default function MenuSection() {
         Menu
       </h1>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto container ">
         <div className="grid grid-cols-1 gap-x-16 gap-y-12 sm:grid-cols-2">
 
           {groupedCategories && groupedCategories.length > 0 ? (

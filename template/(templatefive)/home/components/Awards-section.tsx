@@ -13,7 +13,7 @@ export default function AwardsSection() {
 
   return (
     <section className="w-full bg-[#f9f9f7] py-16 sm:py-20 lg:py-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="container mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
           <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
