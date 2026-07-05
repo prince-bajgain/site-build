@@ -114,109 +114,94 @@ export const RoomsSection = () => {
 
               {/* ─── Tablet & up: 3D layered carousel ─── */}
               <div
-                className="hidden sm:flex relative items-center justify-center"
+                className="hidden sm:flex relative items-center justify-center gap-6 overflow-hidden"
                 style={{ minHeight: 480 }}
               >
-                <div className="flex items-center justify-center w-full" style={{ perspective: "1200px" }}>
-                  {rooms?.slice(0, 6).map((room, index) => {
-                    const cardStyle = getCardStyle(index);
-                    if (cardStyle === "hidden") return null;
+                {rooms?.slice(0, 6).map((room, index) => {
+                  const cardStyle = getCardStyle(index);
+                  if (cardStyle === "hidden") return null;
 
-                    const isFeatured = cardStyle === "featured";
-                    const diff = index - activeIndex;
+                  const isFeatured = cardStyle === "featured";
 
-                    const imageSrc =
-                      room.image && room.image.startsWith("http")
-                        ? room.image
-                        : room.image ?? "/goa_baech.jpg";
+                  const imageSrc =
+                    room.image && room.image.startsWith("http")
+                      ? room.image
+                      : room.image ?? "/goa_baech.jpg";
 
-                    return (
+                  return (
+                    <div
+                      key={room.id}
+                      onClick={() => !isFeatured && setActiveIndex(index)}
+                      className={`
+          flex-shrink-0 transition-all duration-500 ease-in-out
+          ${isFeatured
+                          ? "z-20 cursor-default"
+                          : "z-10 cursor-pointer opacity-80 hover:opacity-90 scale-[0.88]"
+                        }
+        `}
+                      style={{
+                        width: isFeatured ? "min(960px, 80vw)" : "min(220px, 18vw)",
+                      }}
+                    >
                       <div
-                        key={room.id}
-                        onClick={() => !isFeatured && setActiveIndex(index)}
-                        className={`
-                        absolute transition-all duration-500 ease-in-out
-                        ${isFeatured
-                            ? "z-20 cursor-default"
-                            : "z-10 cursor-pointer opacity-80 hover:opacity-90"
-                          }
-                      `}
-                        style={{
-                          width: isFeatured ? "min(960px, 80vw)" : "min(220px, 18vw)",
-                          transform: isFeatured
-                            ? "translateX(0) scale(1)"
-                            : `translateX(${diff < 0 ? "calc(-50vw + 30px)" : "calc(50vw - 30px)"}) scale(0.88)`,
-                          left: "50%",
-                          marginLeft: isFeatured
-                            ? "calc(min(-860px, -80vw) / 2)"
-                            : "calc(min(-220px, -18vw) / 2)",
-                        }}
+                        className="bg-background rounded-2xl overflow-hidden shadow-xl cursor-pointer"
+                        onClick={() =>
+                          router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)
+                        }
                       >
                         <div
-                          className="bg-background rounded-2xl overflow-hidden shadow-xl cursor-pointer"
-                          onClick={() =>
-                            router.push(`/hotelrooms?category=${encodeURIComponent(room.name.toUpperCase())}`)
-                          }
+                          className="relative w-full overflow-hidden"
+                          style={{ height: isFeatured ? 360 : 260 }}
                         >
-                          {/* Image */}
-                          <div
-                            className="relative w-full overflow-hidden"
-                            style={{ height: isFeatured ? 360 : 260 }}
-                          >
-                            <Image
-                              src={getImageUrl(imageSrc)}
-                              alt={room.name}
-                              fill
-                              className="object-cover object-center"
-                            />
-                            {!isFeatured && (
-                              <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
-                                <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
-                                  From
-                                </p>
-                                <p className="text-sm font-semibold text-primary">
-                                  {formatPrice(room.starting_price)}
-                                </p>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Featured card info */}
-                          {isFeatured && (
-                            <div className="flex items-start justify-between px-8 py-6">
-                              <div>
-                                <h3
-                                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                  className="text-2xl font-light text-foreground mb-3"
-                                  dangerouslySetInnerHTML={{
-                                    __html: room.name || "",
-                                  }}>
-                                </h3>
-                              </div>
-                              <div className="text-right shrink-0">
-                                <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
-                                  From
-                                </p>
-                                <p className="text-lg font-medium text-primary">
-                                  {formatPrice(room.starting_price)}
-                                </p>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Side card name */}
+                          <Image
+                            src={getImageUrl(imageSrc)}
+                            alt={room.name}
+                            fill
+                            className="object-cover object-center"
+                          />
                           {!isFeatured && (
-                            <div className="px-4 pt-3 pb-4">
-                              <h3 className="text-sm font-medium text-foreground truncate">
-                                {room.name}
-                              </h3>
+                            <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
+                              <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
+                                From
+                              </p>
+                              <p className="text-sm font-semibold text-primary">
+                                {formatPrice(room.starting_price)}
+                              </p>
                             </div>
                           )}
                         </div>
+
+                        {isFeatured && (
+                          <div className="flex items-start justify-between px-8 py-6">
+                            <div>
+                              <h3
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                className="text-2xl font-light text-foreground mb-3"
+                                dangerouslySetInnerHTML={{ __html: room.name || "" }}
+                              />
+                            </div>
+                            <div className="text-right shrink-0">
+                              <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
+                                From
+                              </p>
+                              <p className="text-lg font-medium text-primary">
+                                {formatPrice(room.starting_price)}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+
+                        {!isFeatured && (
+                          <div className="px-4 pt-3 pb-4">
+                            <h3 className="text-sm font-medium text-foreground truncate">
+                              {room.name}
+                            </h3>
+                          </div>
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
+                    </div>
+                  );
+                })}
               </div>
             </>
           ) : (
