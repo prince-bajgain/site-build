@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/popover";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import PageBanner from "@/components/(public)/PageBanner";
 import { Inter } from "next/font/google";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -140,75 +140,55 @@ const BookingPage = () => {
     };
 
   return (
-    <div className="bg-accent min-h-screen">
+    <div>
       {/* Hero Banner */}
-      <section className="relative w-full h-80 md:h-125 overflow-hidden">
-        <Image
-          src={
-            getImageUrl(bannerData?.booking_page) ||
-            "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80"
-          }
-          alt="Booking Banner"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-
-        <div className="absolute inset-0 bg-primary/20" />
-
-        <div className="absolute inset-0 flex items-center px-5 lg:px-10">
-          <h1
-            style={{ fontFamily: "var(--font-playfair)" }}
-            className="text-accent text-4xl md:text-7xl font-semibold tracking-wide"
-          >
-            Book Your Stay
-          </h1>
-        </div>
-      </section>
+      <PageBanner
+        image={
+          getImageUrl(bannerData?.booking_page) || "/public/about-banner.png"
+        }
+        title="Book Your Stay"
+        name=""
+      />
 
       {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-5 py-16">
+      <div className="max-w-5xl mx-auto px-5 py-16 font-serif">
         {/* Step Indicator */}
         <div className="flex items-center justify-center mb-14 flex-wrap gap-y-4 gap-x-2">
           {steps.map((label, i) => (
             <div key={i} className="flex items-center">
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className={`w-10 h-10 border flex items-center justify-center text-sm transition-all duration-300
+                  className={` ${inter.className} w-10 h-10 border flex items-center justify-center text-xs transition-all duration-300
                                         ${
                                           i <= currentStep
-                                            ? "bg-primary text-accent border-primary"
-                                            : "bg-transparent text-primary border-primary/30"
+                                            ? "bg-secondary text-white border-accent"
+                                            : "border-accent text-accent"
                                         }`}
                 >
                   {i + 1}
                 </div>
 
                 <span
-                  className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary uppercase text-center`}
+                  className={`${inter.className} text-[10px] tracking-widest font-bold text-accent uppercase text-center`}
                 >
                   {label}
                 </span>
               </div>
 
               {i < steps.length - 1 && (
-                <div className="w-16 md:w-28 h-px bg-primary/30 mx-4 mb-5" />
+                <div className="w-16 md:w-28 h-px bg-accent mx-4 mb-5" />
               )}
             </div>
           ))}
         </div>
 
         {/* Booking Card */}
-        <div className="max-w-2xl mx-auto bg-foreground border border-primary/20 p-6 md:p-10">
+        <div className="max-w-2xl mx-auto bg-background/20 border border-accent/5 p-6 md:p-10">
           {/* STEP 1 */}
           {currentStep === 0 && (
             <>
               <h2
-                className="text-2xl md:text-3xl font-light text-primary mb-7"
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                }}
+                className={`${inter.className} text-xl font-bold mb-7`}
               >
                 Room Details
               </h2>
@@ -217,7 +197,7 @@ const BookingPage = () => {
                 {/* Check-in */}
                 <div className="flex flex-col gap-1">
                   <label
-                    className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}
+                    className={`${inter.className} text-[12px] uppercase text-accent font-bold`}
                   >
                     Check-in Date <span className="text-red-500">*</span>
                   </label>
@@ -225,21 +205,22 @@ const BookingPage = () => {
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
-                        variant="ghost"
+                        variant="outline"
                         className={cn(
-                          "w-full h-12 cursor-pointer justify-start text-primary text-left font-light border-b border-primary/30 rounded-none hover:bg-transparent hover:text-primary transition-all px-4",
-                          !checkIn && "text-primary/50 font-medium"
+                          ` ${inter.className} w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5`,
+                          !checkIn && "text-slate-400 font-medium"
                         )}
                       >
+                        <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
                         {checkIn ? (
-                          format(checkIn, "MM/dd/yyyy")
+                          format(checkIn, "MMM d, yyyy")
                         ) : (
-                          <span>Select Date</span>
+                          <span>Check-in</span>
                         )}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent
-                      className="w-auto p-0 rounded-none shadow-2xl border-none overflow-hidden"
+                      className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden"
                       align="start"
                     >
                       <Calendar
@@ -258,7 +239,7 @@ const BookingPage = () => {
                 {/* Check-out */}
                 <div className="flex flex-col gap-1">
                   <label
-                    className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}
+                    className={`${inter.className} text-[12px] uppercase text-accent font-bold`}
                   >
                     Check-out Date <span className="text-red-500">*</span>
                   </label>
@@ -266,21 +247,22 @@ const BookingPage = () => {
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
-                        variant="ghost"
+                        variant="outline"
                         className={cn(
-                          "w-full h-12 cursor-pointer justify-start text-primary text-left font-light border-b border-primary/30 rounded-none hover:bg-transparent hover:text-primary transition-all px-4",
-                          !checkOut && "text-primary/50 font-medium"
+                          ` ${inter.className} w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5`,
+                          !checkOut && "text-slate-400 font-medium"
                         )}
                       >
+                        <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
                         {checkOut ? (
-                          format(checkOut, "MM/dd/yyyy")
+                          format(checkOut, "MMM d, yyyy")
                         ) : (
-                          <span>Select Date</span>
+                          <span>Check-out</span>
                         )}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent
-                      className="w-auto p-0 rounded-none shadow-2xl border-none overflow-hidden"
+                      className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden"
                       align="start"
                     >
                       <Calendar
@@ -302,7 +284,7 @@ const BookingPage = () => {
                 {/* Room  Type*/}
                 <div className="flex flex-col gap-1">
                   <label
-                    className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}
+                    className={`${inter.className} text-[12px] uppercase text-accent font-bold`}
                   >
                     Room <span className="text-red-500">*</span>
                   </label>
@@ -312,7 +294,7 @@ const BookingPage = () => {
                       value={room}
                       onChange={(e) => setRoom(e.target.value)}
                       required
-                      className="w-full bg-transparent border-b border-primary/30 py-3 text-sm appearance-none outline-none text-primary"
+                      className={`${inter.className} w-full bg-transparent border-b border-accent py-2 text-sm appearance-none outline-none text-accent`}
                     >
                       <option
                         value=""
@@ -330,14 +312,14 @@ const BookingPage = () => {
                         ))}
                     </select>
 
-                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                    <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
                   </div>
                 </div>
 
                 {/* Guests */}
                 <div className="flex flex-col gap-1">
                   <label
-                    className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}
+                    className={`${inter.className} text-[12px] uppercase text-accent font-bold`}
                   >
                     No of Guests <span className="text-red-500">*</span>
                   </label>
@@ -351,7 +333,7 @@ const BookingPage = () => {
                       max={10}
                       required
                       placeholder="Enter number of guests"
-                      className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40"
+                      className={`${inter.className} w-full bg-transparent border-b border-accent py-2 text-sm outline-none text-accent placeholder:text-accent/40`}
                     />
                   </div>
                 </div>
@@ -360,7 +342,7 @@ const BookingPage = () => {
               <div className="flex justify-end">
                 <button
                   onClick={handleContinue}
-                  className={`${inter.className} bg-primary hover:bg-primary/90 text-accent px-7 py-3 text-xs uppercase tracking-widest cursor-pointer rounded-none`}
+                  className={`${inter.className} text-[12px] bg-secondary text-white px-7 py-2 uppercase tracking-widest cursor-pointer hover:bg-secondary/90 transition-all duration-300`}
                 >
                   Continue
                 </button>
