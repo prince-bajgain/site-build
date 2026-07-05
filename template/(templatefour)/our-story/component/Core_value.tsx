@@ -44,16 +44,16 @@ export default function CoreValuesSection() {
 
   return (
     <section className="bg-background ">
-      <div className="max-w-7xl mx-auto py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto px-6 lg:px-0 py-20 lg:py-24">
 
         {/* Header */}
-        <div className="flex flex-col items-center mb-16 text-center">
-          <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-foreground mb-5">
+        <div className="flex flex-col items-start lg:items-center mb-16 text-left lg:text-center">
+          <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-primary lg:text-foreground mb-5">
             What We Believe
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-[42px] lg:text-[54px] font-light text-foreground leading-tight"
+            className="text-[32px] sm:text-[42px] lg:text-[54px] font-light text-foreground leading-tight"
           >
             Our Core Values
           </h2>
@@ -64,11 +64,11 @@ export default function CoreValuesSection() {
         ) : coreValues.length === 0 ? (
           <CoreValuesNoContent />
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 px:6 lg:px-8 gap-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:px-6 lg:px-8 gap-y-10">
             {coreValues.map((value) => (
               <div
                 key={value.id}
-                className="flex flex-col items-center lg:items-start text-center lg:text-left border-l-0 lg:border-l-2 border-foreground pt-6 lg:pt-2 lg:pl-7 py-2"
+                className="flex flex-col items-start text-left border-l-2 border-foreground pl-5 lg:pl-7 py-2"
               >
                 <div className="max-w-md">
                   <h3
