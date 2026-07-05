@@ -45,9 +45,6 @@ export default function TestimonialsTable({
                         Guest Photo
                     </TableHead>
                     <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
-                        Visible On Site
-                    </TableHead>
-                    <TableHead className="h-11 px-2 text-center text-sm font-medium text-muted-foreground">
                         Actions
                     </TableHead>
                 </TableRow>
@@ -80,15 +77,6 @@ export default function TestimonialsTable({
                                         {getGuestInitials(testimonial.guestName)}
                                     </AvatarFallback>
                                 </Avatar>
-                            </div>
-                        </TableCell>
-                        <TableCell className="px-2 py-4 text-center">
-                            <div className="flex justify-center">
-                                <Switch
-                                    className="scale-110"
-                                    checked={testimonial.visibleOnSite}
-                                    onCheckedChange={() => onToggleVisibility(testimonial.id)}
-                                />
                             </div>
                         </TableCell>
                         <TableCell className="px-2 py-4 text-center">
