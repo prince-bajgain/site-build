@@ -14,10 +14,10 @@ export type UpdateAboutUsPayload = {
   section_img?: File | null;
   banner_img?: File | null;
   banner_title?: string;
-  team_member_counts?: number;
-  year_of_establishment?: number;
-  happy_guests_count?: number;
-  awards_count?: number;
+  team_member_counts?: string | undefined | null;
+  year_of_establishment?: string | undefined | null;
+  happy_guests_count?: string | undefined | null;
+  awards_count?: string | undefined | null;
 };
 
 const parseAboutUsResponse = (raw: unknown): AboutUs => {

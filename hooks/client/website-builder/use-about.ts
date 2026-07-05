@@ -35,22 +35,15 @@ const resolveImageUrl = (value: string | null, fallback?: string | null) => {
   return new URL(path, `${origin}/`).toString();
 };
 
-const toInputValue = (value?: number | null) => (value ?? 0).toString();
-
-const toNumberValue = (value: string) => {
-  const parsed = Number.parseInt(value, 10);
-  return Number.isNaN(parsed) ? 0 : parsed;
-};
-
 export const useAboutSection = (enabled: boolean) => {
   const [data, setData] = useState<AboutUs | null>(null);
   const [title1, setTitle1] = useState("");
   const [sectionImageFile, setSectionImageFile] = useState<File | null>(null);
   const [sectionImagePreviewUrl, setSectionImagePreviewUrl] = useState<string | null>(null);
-  const [teamMemberCounts, setTeamMemberCounts] = useState("0");
-  const [yearOfEstablishment, setYearOfEstablishment] = useState("0");
-  const [happyGuestsCount, setHappyGuestsCount] = useState("0");
-  const [awardsCount, setAwardsCount] = useState("0");
+  const [teamMemberCounts, setTeamMemberCounts] = useState<string | null | undefined>(null);
+  const [yearOfEstablishment, setYearOfEstablishment] = useState<string | null | undefined>(null);
+  const [happyGuestsCount, setHappyGuestsCount] = useState<string | null | undefined>(null);
+  const [awardsCount, setAwardsCount] = useState<string | null | undefined>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -63,10 +56,10 @@ export const useAboutSection = (enabled: boolean) => {
     if (cachedAboutSection) {
       setData(cachedAboutSection);
       setTitle1(cachedAboutSection.title1 ?? "");
-      setTeamMemberCounts(toInputValue(cachedAboutSection.team_member_counts));
-      setYearOfEstablishment(toInputValue(cachedAboutSection.year_of_establishment));
-      setHappyGuestsCount(toInputValue(cachedAboutSection.happy_guests_count));
-      setAwardsCount(toInputValue(cachedAboutSection.awards_count));
+      setTeamMemberCounts(cachedAboutSection.team_member_counts);
+      setYearOfEstablishment(cachedAboutSection.year_of_establishment);
+      setHappyGuestsCount(cachedAboutSection.happy_guests_count);
+      setAwardsCount(cachedAboutSection.awards_count);
       setSectionImageFile(null);
       setIsLoading(false);
       return;
@@ -83,10 +76,10 @@ export const useAboutSection = (enabled: boolean) => {
       cachedAboutSectionPromise = null;
       setData(aboutUs);
       setTitle1(aboutUs.title1 ?? "");
-      setTeamMemberCounts(toInputValue(aboutUs.team_member_counts));
-      setYearOfEstablishment(toInputValue(aboutUs.year_of_establishment));
-      setHappyGuestsCount(toInputValue(aboutUs.happy_guests_count));
-      setAwardsCount(toInputValue(aboutUs.awards_count));
+      setTeamMemberCounts(aboutUs.team_member_counts);
+      setYearOfEstablishment(aboutUs.year_of_establishment);
+      setHappyGuestsCount(aboutUs.happy_guests_count);
+      setAwardsCount(aboutUs.awards_count);
       setSectionImageFile(null);
     } catch (error) {
       cachedAboutSectionPromise = null;
@@ -127,10 +120,10 @@ export const useAboutSection = (enabled: boolean) => {
     return (
       title1 !== initialTitle1 ||
       sectionImageFile !== null ||
-      teamMemberCounts !== toInputValue(data?.team_member_counts) ||
-      yearOfEstablishment !== toInputValue(data?.year_of_establishment) ||
-      happyGuestsCount !== toInputValue(data?.happy_guests_count) ||
-      awardsCount !== toInputValue(data?.awards_count)
+      teamMemberCounts !== data?.team_member_counts ||
+      yearOfEstablishment !== data?.year_of_establishment ||
+      happyGuestsCount !== data?.happy_guests_count ||
+      awardsCount !== data?.awards_count
     );
   }, [
     awardsCount,
@@ -156,20 +149,20 @@ export const useAboutSection = (enabled: boolean) => {
       const updated = await updateAboutUs({
         title1,
         section_img: sectionImageFile,
-        team_member_counts: toNumberValue(teamMemberCounts),
-        year_of_establishment: toNumberValue(yearOfEstablishment),
-        happy_guests_count: toNumberValue(happyGuestsCount),
-        awards_count: toNumberValue(awardsCount),
+        team_member_counts: teamMemberCounts,
+        year_of_establishment: yearOfEstablishment,
+        happy_guests_count: happyGuestsCount,
+        awards_count: awardsCount,
       });
 
       cachedAboutSection = updated;
       cachedAboutSectionPromise = null;
       setData(updated);
       setTitle1(updated.title1 ?? "");
-      setTeamMemberCounts(toInputValue(updated.team_member_counts));
-      setYearOfEstablishment(toInputValue(updated.year_of_establishment));
-      setHappyGuestsCount(toInputValue(updated.happy_guests_count));
-      setAwardsCount(toInputValue(updated.awards_count));
+      setTeamMemberCounts(updated.team_member_counts);
+      setYearOfEstablishment(updated.year_of_establishment);
+      setHappyGuestsCount(updated.happy_guests_count);
+      setAwardsCount(updated.awards_count);
       setSectionImageFile(null);
       toast.success("About section updated successfully");
     } catch (error) {

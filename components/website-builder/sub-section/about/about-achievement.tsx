@@ -2,10 +2,10 @@
 
 import { Input } from "@/components/ui/input"
 type AboutAchievementSectionProps = {
-  teamMemberCounts: string;
-  yearOfEstablishment: string;
-  happyGuestsCount: string;
-  awardsCount: string;
+  teamMemberCounts: string | null | undefined;
+  yearOfEstablishment: string | null | undefined;
+  happyGuestsCount: string | null | undefined;
+  awardsCount: string | null | undefined;
   onTeamMemberCountsChange: (value: string) => void;
   onYearOfEstablishmentChange: (value: string) => void;
   onHappyGuestsCountChange: (value: string) => void;
@@ -29,9 +29,9 @@ export default function AboutAchievementSection({
           How many members do you have?
         </label>
         <Input
-          type="number"
+          type="text"
           placeholder="Enter number of members"
-          value={teamMemberCounts}
+          value={teamMemberCounts || ""}
           onChange={(event) => onTeamMemberCountsChange(event.target.value)}
         />
       </div>
@@ -40,9 +40,9 @@ export default function AboutAchievementSection({
           When was your hotel established?
         </label>
         <Input
-          type="number"
+          type="text"
           placeholder="Enter year of establishment"
-          value={yearOfEstablishment}
+          value={yearOfEstablishment || ""}
           onChange={(event) => onYearOfEstablishmentChange(event.target.value)}
         />
       </div>
@@ -51,9 +51,9 @@ export default function AboutAchievementSection({
           How many happy guests have you served?
         </label>
         <Input
-          type="number"
+          type="text"
           placeholder="Enter number of happy guests"
-          value={happyGuestsCount}
+          value={happyGuestsCount || ""}
           onChange={(event) => onHappyGuestsCountChange(event.target.value)}
         />
       </div>
@@ -62,9 +62,9 @@ export default function AboutAchievementSection({
           How many awards have you won?
         </label>
         <Input
-          type="number"
+          type="text"
           placeholder="Enter number of awards won"
-          value={awardsCount}
+          value={awardsCount || ""}
           onChange={(event) => onAwardsCountChange(event.target.value)}
         />
       </div>
