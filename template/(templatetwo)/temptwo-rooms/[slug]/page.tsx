@@ -145,29 +145,29 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
             <div>
               <h1
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-3xl font-light text-[#1A1A2E] mb-1"
+                className="text-3xl font-light text-accent mb-1"
               >
                 {room.name}
               </h1>
-              <p className="text-[14px] text-[#6F6357] flex items-center gap-2 font-semibold">
+              <p className="text-[14px] text-accent flex items-center gap-2 font-semibold">
                 <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.capacity} Guest</span>
-                <span className="text-[#6F6357]">·</span>
+                <span className="text-accent">·</span>
                 <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{room.room_type.name}</span>
               </p>
             </div>
 
             {/* Facilities Card */}
-            <div className="border border-neutral-200 bg-[#D4CDC6] p-6 h-full">
+            <div className="border border-secondary/20 bg-background p-6 h-full">
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-4xl font-light text-[#1A1A2E] mb-5"
+                className="text-4xl font-light text-accent mb-5"
               >
                 Facilities
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4">
                 {roomFacilities.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-neutral-600">
-                    <span className="shrink-0 text-neutral-500"></span>
+                  <div key={i} className="flex items-center gap-2.5">
+                    <span className="shrink-0 text-accent"></span>
                     <span className="text-[17px]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{f}</span>
                   </div>
                 ))}
@@ -177,25 +177,25 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
           </div>
 
           {/* ─── Right: Price + Booking ─── */}
-          <div className="flex flex-col border border-neutral-200 bg-[#D4CDC6] p-7 h-fit gap-5">
+          <div className="flex flex-col border border-secondary/20 bg-background p-7 h-fit gap-5">
             <div>
-              <p className="text-[13px] font-light tracking-[0.18em] uppercase text-[#6F6357] mb-2">
+              <p className="text-[13px] font-light tracking-[0.18em] uppercase text-accent mb-2">
                 Total Price
               </p>
               <p
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-4xl font-light text-[#1A1A2E] leading-tight"
+                className="text-4xl font-light text-accent leading-tight"
               >
                 Rs {room.price.toLocaleString()}/night
               </p>
             </div>
 
-            <button className="w-full bg-[#3D3028] hover:bg-[#2a201a] text-white text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
+            <button className="w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
               onClick={() => router.push(`/hotelrooms/${room.slug}/booking`)}>
               Book Now
             </button>
 
-            <button className="w-full border border-[#463F37] text-[#463F37] text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
+            <button className="w-full border border-secondary/20 text-accent text-xs font-bold tracking-[0.2em] uppercase py-4 transition-colors duration-200 cursor-pointer"
               onClick={() => router.push(`/contact`)}>
               Contact Us
             </button>

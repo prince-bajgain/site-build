@@ -74,7 +74,7 @@ export default function GuestInfo({
 
     return (
         <>
-            <h2 className="text-2xl md:text-3xl font-light text-primary mb-7"
+            <h2 className="text-2xl md:text-3xl font-light text-accent mb-7"
                 style={{
                     fontFamily: "'Cormorant Garamond', serif"
                 }}>
@@ -84,7 +84,7 @@ export default function GuestInfo({
             {/* NAME */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1">
-                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}>
+                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                         First Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -92,7 +92,7 @@ export default function GuestInfo({
                         onChange={(e) => setFirstName(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
                         placeholder="Enter first name"
-                        className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40 rounded-none"
+                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
                     />
 
                     {showError("firstName", firstName) && (
@@ -101,7 +101,7 @@ export default function GuestInfo({
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}>
+                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                         Last Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -109,7 +109,7 @@ export default function GuestInfo({
                         onChange={(e) => setLastName(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
                         placeholder="Enter last name"
-                        className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40 rounded-none"
+                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
                     />
 
                     {showError("lastName", lastName) && (
@@ -121,7 +121,7 @@ export default function GuestInfo({
             {/* PHONE & EMAIL */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1">
-                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}>
+                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                         Phone Number <span className="text-red-500">*</span>
                     </label>
 
@@ -130,7 +130,7 @@ export default function GuestInfo({
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
                         placeholder="Enter phone number"
-                        className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40 rounded-none"
+                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
                     />
 
                     {touched.phoneNumber && !phoneNumber && (
@@ -143,7 +143,7 @@ export default function GuestInfo({
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}>
+                    <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                         Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -152,7 +152,7 @@ export default function GuestInfo({
                         onChange={(e) => setEmail(e.target.value)}
                         onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                         placeholder="Enter email address"
-                        className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40 rounded-none"
+                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
                     />
 
                     {showError("email", email) && (
@@ -167,7 +167,7 @@ export default function GuestInfo({
 
             {/* SPECIAL REQUESTS */}
             <div className="flex flex-col gap-1 mb-8">
-                <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-primary/70 uppercase`}>
+                <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                     Special Requests (Optional)
                 </label>
                 <textarea
@@ -175,7 +175,7 @@ export default function GuestInfo({
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     placeholder="Write your requests..."
                     rows={3}
-                    className="w-full bg-transparent border-b border-primary/30 py-3 text-sm outline-none text-primary placeholder:text-primary/40 rounded-none"
+                    className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
                 />
             </div>
 
@@ -183,14 +183,14 @@ export default function GuestInfo({
             <div className="flex justify-end gap-3">
                 <button
                     onClick={onBack}
-                    className={`${inter.className} bg-transparent border border-primary/30 text-primary px-7 py-3 text-xs uppercase tracking-widest cursor-pointer hover:bg-primary/10 rounded-none`}
+                    className={`${inter.className} bg-transparent border border-accent/30 text-accent px-7 py-3 text-xs uppercase tracking-widest cursor-pointer hover:bg-accent/10 rounded-none`}
                 >
                     Back
                 </button>
 
                 <button
                     onClick={handleContinueClick}
-                    className={`${inter.className} bg-primary hover:bg-primary/90 text-accent px-7 py-3 text-xs uppercase tracking-widest cursor-pointer rounded-none`}
+                    className={`${inter.className} bg-secondary hover:bg-secondary/90 text-white px-7 py-3 text-xs uppercase tracking-widest cursor-pointer rounded-none`}
                 >
                     Continue
                 </button>
