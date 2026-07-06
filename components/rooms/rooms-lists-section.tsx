@@ -316,7 +316,6 @@ function RoomFormDialog({
       toast.error("Please fill in all required room fields");
       return;
     }
-
     await onSubmit({
       name: nextName,
       roomNumber: nextRoomNumber,
@@ -822,6 +821,7 @@ export default function RoomsListsSection({ showAddButton = true, showHeader = t
           facilities: values.facilityIds,
           menu_items: values.menuItemIds,
         });
+
 
         // Delete selected images
         await Promise.all(

@@ -275,8 +275,6 @@ export default async function Page() {
       }
     }
   } catch (error) {
-    // ✅ On network/unexpected error, redirect to app.sajilows.com
-    console.error("Error fetching current organization:", error);
     redirect(getAppRootUrl());
   }
 
