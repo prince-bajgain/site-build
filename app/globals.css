@@ -482,6 +482,15 @@ input[type="submit"] {
   }
 }
 
+
+.template-two {
+  & .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 85rem;
+  }
+}
+
 /* Scoped container utility for template-four */
 .template-four {
   & .container {
