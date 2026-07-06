@@ -8,6 +8,7 @@ import {
   UserCheck,
   UserX,
   DollarSign,
+  IndianRupee
 } from "lucide-react";
 
 type Stat = {
@@ -36,7 +37,7 @@ export function StatCards({ stats }: StatCardsProps) {
             label: "Revenue",
             value: `Rs ${apiData.total_revenue.total.toLocaleString()}`,
             change: `${apiData.total_revenue.change_pct}%`,
-            icon: DollarSign,
+            icon: IndianRupee,
             iconBg: "bg-purple-100",
             iconColor: "text-purple-600",
           },
