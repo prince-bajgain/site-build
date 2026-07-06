@@ -131,7 +131,7 @@ const RoomsContent = () => {
                                         />
                                         <div className="absolute bottom-3 left-3 z-50">
                                             <span className="text-[15px] text-secondary font-semibold ">
-                                                $ {room.price}/Night
+                                                RS {room.price.toLocaleString()}/Night
                                             </span>
                                         </div>
                                         <div className="absolute inset-0 bg-primary/10" />

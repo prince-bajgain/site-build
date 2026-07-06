@@ -195,7 +195,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
                     Total Price
                   </p>
                   <p className="text-neutral-11 text-xl sm:text-2xl md:text-3xl font-bold">
-                    Rs {room.price}
+                    Rs {room.price.toLocaleString()}
                     <span className="text-neutral-11 text-sm font-normal ml-1">
                       /night
                     </span>

@@ -101,11 +101,16 @@ export function BarChartSection() {
                 onDateRangeChange={setDateRange}
             />
             <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={chartData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }} barSize={18}>
+                <BarChart data={chartData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} barSize={18}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
                     <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false}
-                        tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                    <YAxis
+                        width={60}
+                        tick={{ fontSize: 11, fill: "#9CA3AF" }}
+                        axisLine={false}
+                        tickLine={false}
+                        tickFormatter={(v) => v === 0 ? "0" : `Rs ${(v / 1000).toFixed(0)}k`}
+                    />
                     <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(73, 26, 83, 0.08)", radius: 6 }} />
                     <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                         {chartData.map((_, index) => (

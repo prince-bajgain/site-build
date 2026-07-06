@@ -105,7 +105,7 @@ export default function RoomDetails({
               letterSpacing: "-0.01em",
             }}
           >
-            $ {room?.price.toLocaleString()}/night
+            Rs {room?.price.toLocaleString()}/night
           </p>
 
 

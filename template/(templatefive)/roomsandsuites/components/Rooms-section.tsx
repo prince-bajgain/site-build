@@ -149,7 +149,7 @@ export default function RoomsGridSection() {
 
                 <div className="flex items-center justify-between border-t border-[#e5e2dc] pt-3">
                   <p className="text-[18px] font-light text-[#1a1a1a]">
-                    $ {room.price.toLocaleString()}
+                    RS {room.price.toLocaleString()}
                     <span className="ml-0.5 text-[0.65rem] font-medium tracking-[0.06em]">
                       /Night
                     </span>
