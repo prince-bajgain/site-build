@@ -69,11 +69,10 @@ function RoomCard({ room }: { room: MappedRoom }) {
                 <div className="flex items-center justify-between mt-auto pt-3">
                     <div>
                         <span className="text-primary font-semibold text-xl">
-                            {room.price}
+                            Rs {room.price.toLocaleString()}
                         </span>
                         <span className="text-primary text-xl ml-1">/ NIGHT</span>
                     </div>
-
                     <Button
                         className="bg-primary hover:bg-primary text-background rounded-full px-8 py-6 text-sm"
                         asChild
