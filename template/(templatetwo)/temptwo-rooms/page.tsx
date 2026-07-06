@@ -48,7 +48,7 @@ function RoomCard({ room, facilityItems = [] }: RoomCardProps) {
                         {room.name}
                     </h3>
                     <span className="text-sm md:text-lg font-light text-accent whitespace-nowrap mt-1">
-                        ${room.price}/night
+                        RS {room.price.toLocaleString()}/night
                     </span>
                 </div>
 

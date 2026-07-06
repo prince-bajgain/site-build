@@ -221,7 +221,7 @@ export default function RoomDetails({ slug }: RoomCardProps) {
                     className="text-3xl font-bold text-primary italic"
                     style={{ fontFamily: "var(--font-cormorant)" }}
                   >
-                    Rs {room.price}/night
+                    Rs {room.price.toLocaleString()}/night
                   </span>
                 </div>
 
