@@ -96,7 +96,7 @@ export default function HeroSection() {
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             className="text-background text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-light leading-[1.1] sm:leading-[1.05] max-w-2xl mb-3 sm:mb-5 tracking-tight"
           >
-            {heroTitle}
+            Welcome To The {heroTitle}
           </h1>
           <p className="text-background/85 text-sm sm:text-base lg:text-lg font-light max-w-md leading-relaxed">
             {heroSubtitle}
