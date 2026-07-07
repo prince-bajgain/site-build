@@ -20,15 +20,15 @@ export default function FacilitiesSection() {
 
   const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
   return (
-    <section className="w-full bg-[#f9f9f7] py-16 sm:py-20 lg:py-24">
+    <section className="w-full bg-background py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-accent/50 font-medium mb-3">
             World Class
           </p>
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-light text-accent tracking-tight"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
             Facilities
@@ -61,7 +61,7 @@ export default function FacilitiesSection() {
                     unoptimized
                     className="text-primary mb-2"
                   />
-                  <span className="text-[20px] text-gray-700 font-light tracking-wide text-center"
+                  <span className="text-[20px] text-accent/50 font-light tracking-wide text-center"
                     dangerouslySetInnerHTML={{
                       __html: faclities.name || "",
                     }}>
@@ -71,7 +71,7 @@ export default function FacilitiesSection() {
               )
             })
           ) : (
-            <div className="col-span-full text-lg text-black text-center  font-light tracking-wide py-10">
+            <div className="col-span-full text-lg text-accent/50 text-center  font-light tracking-wide py-10">
               No Facilities Available
             </div>
           )}

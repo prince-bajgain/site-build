@@ -37,15 +37,15 @@ export default function RoomsCarouselSection() {
         ];
 
   return (
-    <section className="w-full py-16 sm:py-20 lg:py-24 bg-white">
+    <section className="w-full py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-accent/50 font-medium mb-3">
             Accommodations
           </p>
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-light text-accent tracking-tight"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
             Rooms & Suites
@@ -87,7 +87,7 @@ export default function RoomsCarouselSection() {
                       />
                       {/* Price badge */}
                       <div className="absolute bottom-4 left-4 bg-white px-3 py-1.5">
-                        <span className="text-xs font-medium text-gray-900 tracking-wide">
+                        <span className="text-xs font-medium text-accent/50 tracking-wide">
                           From ${room.starting_price.toLocaleString()}/Night
                         </span>
                       </div>
@@ -96,7 +96,7 @@ export default function RoomsCarouselSection() {
                     {/* Info */}
                     <div className="flex flex-col gap-2">
                       <h3
-                        className="text-xl font-light text-gray-900"
+                        className="text-xl font-light text-accent"
                         style={{
                           fontFamily: "Georgia, 'Times New Roman', serif",
                         }}
@@ -125,8 +125,8 @@ export default function RoomsCarouselSection() {
 
             {/* Navigation */}
             <div className="flex justify-center gap-3 mt-10">
-              <CarouselPrevious className="static translate-y-0 w-11 h-11 rounded-none border border-gray-300 hover:bg-black hover:text-white hover:border-black transition-colors duration-200" />
-              <CarouselNext className="static translate-y-0 w-11 h-11 rounded-none border border-gray-300 hover:bg-black hover:text-white hover:border-black transition-colors duration-200" />
+              <CarouselPrevious className="static translate-y-0 w-11 h-11 rounded-none border border-gray-300 hover:bg-primary hover:text-white hover:border-primary transition-colors duration-200" />
+              <CarouselNext className="static translate-y-0 w-11 h-11 rounded-none border border-gray-300 hover:bg-primary hover:text-white hover:border-primary transition-colors duration-200" />
             </div>
           </Carousel>
         )}

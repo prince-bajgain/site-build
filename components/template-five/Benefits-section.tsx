@@ -29,10 +29,10 @@ export default function BenefitsSection({
       : [];
 
   return (
-    <section className="w-full min-h-125 bg-black py-8 sm:py-10 lg:py-16">
+    <section className="w-full min-h-125 bg-foreground py-8 sm:py-10 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <div className="mb-16 flex flex-col items-center text-center sm:mb-20">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-gray-500">
+          <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-white">
             {eyebrow}
           </p>
           <h2
@@ -52,7 +52,7 @@ export default function BenefitsSection({
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="italic text-xl text-gray-500"
+                    className="italic text-xl text-white"
                     style={{ fontFamily: "var(--font-cormorant)" }}
                   >
                     {benefit.id}
@@ -69,7 +69,7 @@ export default function BenefitsSection({
                   </h3>
                 </div>
 
-                <p className="text-sm leading-relaxed text-gray-400 sm:text-base"
+                <p className="text-sm leading-relaxed text-white sm:text-base"
                   dangerouslySetInnerHTML={{
                     __html: benefit.description || "",
                   }}
@@ -77,12 +77,12 @@ export default function BenefitsSection({
                   {/* {benefit.description} */}
                 </p>
 
-                <div className="mt-2 h-px bg-gray-800" />
+                <div className="mt-2 h-px bg-accent/30" />
               </div>
             ))
           ) : (
             <div className="col-span-full flex min-h-50 items-center justify-center">
-              <p className="text-lg text-gray-400 sm:text-lg"
+              <p className="text-lg text-white sm:text-lg"
                 style={{ fontFamily: "var(--font-cormorant)" }}>
                 No core values available
               </p>

@@ -46,7 +46,7 @@ export default function Footer() {
       content: (
         <a
           href={`tel:${contact_info?.phone_number1 || ""}`}
-          className="text-sm text-white hover:text-gray-300 transition-colors duration-200"
+          className="text-sm text-white transition-colors duration-200"
         >
           {contact_info?.phone_number1}
         </a>
@@ -57,7 +57,7 @@ export default function Footer() {
       content: (
         <a
           href={`mailto:${contact_info?.email1 || ""}`}
-          className="text-sm text-white hover:text-gray-300 transition-colors duration-200 break-all sm:break-normal"
+          className="text-sm text-white transition-colors duration-200 break-all sm:break-normal"
         >
           {contact_info?.email1}
         </a>
@@ -65,11 +65,11 @@ export default function Footer() {
     },
   ];
   return (
-    <footer className="bg-[#0a0a0a] text-white">
+    <footer className="bg-foreground text-white">
       {/* Top accent line */}
-      <div className="h-px bg-linear-to-r from-transparent via-gray-600 to-transparent" />
+      <div className="h-px bg-linear-to-r from-transparent via-accent/30 to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div className="container mx-auto py-14 sm:py-16 lg:py-20">
         {/* Main grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 lg:gap-16 mb-12 sm:mb-16">
           {/* Brand column */}

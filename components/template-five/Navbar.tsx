@@ -27,8 +27,8 @@ export default function Navbar() {
   
   return (
     <>
-      <header className="bg-black border-b border-gray-800 fixed top-0 left-0 right-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+      <header className="bg-primary fixed top-0 left-0 right-0 z-50">
+        <div className="container mx-auto py-4">
           <div className="hidden md:flex flex-col items-center gap-4">
             <Link
               href={"/"}
@@ -44,7 +44,7 @@ export default function Navbar() {
                   href={href}
                   className={`transition-colors ${pathname === href
                       ? "text-white border-b border-white pb-0.5"
-                      : "text-gray-400 hover:text-white"
+                      : "text-white hover:text-gray-300"
                     }`}
                 >
                   {label}

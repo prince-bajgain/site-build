@@ -11,11 +11,11 @@ export default function OurStorySection() {
     <section className="w-full container mx-auto px-4 py-12 sm:py-20 lg:py-20">
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-10">
-        <p className="text-base tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
+        <p className="text-base tracking-[0.25em] uppercase text-accent/50 font-medium mb-3">
           {about_us?.banner_title}
         </p>
         <h2
-          className="text-3xl sm:text-4xl lg:text-5xl font-light text-gray-900 tracking-tight"
+          className="text-3xl sm:text-4xl lg:text-5xl font-light text-accent tracking-tight"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
         >
           Our Story
@@ -31,12 +31,12 @@ export default function OurStorySection() {
           alt={about_us?.title1 || ""}
           className="object-cover grayscale"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-primary/20" />
       </div>
 
       {/* Body text */}
       <div className="flex flex-col gap-5">
-        <p className="text-sm sm:text-base text-gray-700 leading-relaxed text-center"
+        <p className="text-sm sm:text-base text-accent/50 leading-relaxed text-center"
           dangerouslySetInnerHTML={{
             __html: about_us?.title2 || "",
           }}>

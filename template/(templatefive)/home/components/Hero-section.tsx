@@ -86,7 +86,7 @@ export default function HeroSection() {
           className="w-full h-full object-cover grayscale"
         />
         {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-primary/40" />
       </div>
 
       {/* Hero text — centered */}
@@ -97,112 +97,145 @@ export default function HeroSection() {
         >
           {heroTitle}
         </h1>
-        <p className="text-sm sm:text-base text-gray-300 max-w-md leading-relaxed font-light">
+        <p className="text-sm sm:text-base text-white leading-relaxed font-light">
           {heroSubtitle}
         </p>
       </div>
 
-      <div className="absolute bottom-16 left-0 right-0 z-20 px-4 sm:px-8 lg:px-12">
-        <div className="max-w-7xl mx-auto bg-white rounded-xs">
+      <div className="container absolute bottom-16 left-0 right-0 z-20">
+        <div className="mx-auto bg-white shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
 
             {/* Check-in */}
-            <div className="flex flex-col justify-center px-6 sm:px-8 py-5 border-b sm:border-b-0 sm:border-r border-gray-200">
-              <label className="text-sm tracking-[0.15em] uppercase font-semibold text-gray-900 mb-1.5">
+            <div className="flex flex-col justify-center border-b border-gray-200 px-6 py-5 sm:border-b-0 sm:border-r">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
                 Check-In
               </label>
+
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkIn && "text-slate-400 font-medium",
-                      errors.checkIn && "border-red-400 hover:border-red-400"
+                      "h-12 w-full justify-start  border border-slate-200 bg-white px-4 text-left font-semibold text-amber-500 shadow-none hover:bg-white hover:border-slate-200 focus:ring-0",
+                      !checkIn && "text-slate-400",
+                      errors.checkIn && "border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
-                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
+                    {checkIn ? (
+                      format(checkIn, "MMM d, yyyy")
+                    ) : (
+                      <span>Arrival Date</span>
+                    )}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+
+                <PopoverContent
+                  className="w-auto overflow-hidden -lg border-none p-0 shadow-xl"
+                  align="start"
+                >
                   <Calendar
                     mode="single"
                     selected={checkIn}
-                    onSelect={(date) => { setCheckIn(date); clearFieldError("checkIn"); }}
-                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                    onSelect={(date) => {
+                      setCheckIn(date);
+                      clearFieldError("checkIn");
+                    }}
+                    disabled={(date) =>
+                      date < new Date(new Date().setHours(0, 0, 0, 0))
+                    }
                   />
                 </PopoverContent>
               </Popover>
+
               <FieldError message={errors.checkIn} />
             </div>
 
             {/* Check-out */}
-            <div className="flex flex-col justify-center px-6 sm:px-8 py-5 border-b sm:border-b-0 lg:border-r border-gray-200">
-              <label className="text-sm tracking-[0.15em] uppercase font-semibold text-gray-900 mb-1.5">
+            <div className="flex flex-col justify-center border-b border-gray-200 px-6 py-5 sm:border-b-0 lg:border-r">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
                 Check-Out
               </label>
+
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkOut && "text-slate-400 font-medium",
-                      errors.checkOut && "border-red-400 hover:border-red-400"
+                      "h-12 w-full justify-start  border border-slate-200 bg-white px-4 text-left font-semibold text-amber-500 shadow-none hover:bg-white hover:border-slate-200 focus:ring-0",
+                      !checkOut && "text-slate-400",
+                      errors.checkOut && "border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
-                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
+                    {checkOut ? (
+                      format(checkOut, "MMM d, yyyy")
+                    ) : (
+                      <span>Departure Date</span>
+                    )}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+
+                <PopoverContent
+                  className="w-auto overflow-hidden -lg border-none p-0 shadow-xl"
+                  align="start"
+                >
                   <Calendar
                     mode="single"
                     selected={checkOut}
-                    onSelect={(date) => { setCheckOut(date); clearFieldError("checkOut"); }}
-                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                    onSelect={(date) => {
+                      setCheckOut(date);
+                      clearFieldError("checkOut");
+                    }}
+                    disabled={(date) =>
+                      date <
+                      (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))
+                    }
                   />
                 </PopoverContent>
               </Popover>
+
               <FieldError message={errors.checkOut} />
             </div>
 
-            {/* Room category */}
-            <div className="relative flex flex-col justify-center px-6 sm:px-8 py-5 border-b lg:border-b-0 lg:border-r border-gray-200">
-              <label className="text-sm tracking-[0.15em] uppercase font-semibold text-gray-900 mb-1.5">
+            {/* Room Category */}
+            <div className="flex flex-col justify-center border-b border-gray-200 px-6 py-5 lg:border-b-0 lg:border-r">
+              <label className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-accent">
                 Room Category
               </label>
-              <div className="flex items-center justify-between">
-                <Select
-                  value={room}
-                  onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
+
+              <Select
+                value={room}
+                onValueChange={(val) => {
+                  setRoom(val);
+                  clearFieldError("room");
+                }}
+              >
+                <SelectTrigger
+                  className={cn(
+                    "h-12 w-full  border border-slate-200 bg-white px-4 font-semibold text-amber-500 shadow-none hover:bg-white hover:border-slate-200 focus:ring-0",
+                    errors.room && "border-red-400"
+                  )}
                 >
-                  <SelectTrigger
-                    className={cn(
-                      "h-12 border-slate-100 rounded-2xl font-bold px-5 bg-white text-amber-500 hover:bg-slate-50 hover:border-slate-200 transition-all",
-                      errors.room && "border-red-400 hover:border-red-400"
-                    )}
-                  >
-                    <SelectValue placeholder="Select a room" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {room_types.length > 0 &&
-                      room_types.map((r) => (
-                        <SelectItem key={r.id} value={String(r.id)}>
-                          {r.name}
-                        </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
-              </div>
+                  <SelectValue placeholder="Select a room" />
+                </SelectTrigger>
+
+                <SelectContent>
+                  {room_types.length > 0 &&
+                    room_types.map((r) => (
+                      <SelectItem key={r.id} value={String(r.id)}>
+                        {r.name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+
               <FieldError message={errors.room} />
             </div>
 
             {/* CTA */}
             <button
               onClick={handleCheckAvailability}
-              className="bg-black text-white text-base font-medium tracking-wide cursor-pointer px-10 py-6 hover:bg-gray-900 transition-colors duration-200 whitespace-nowrap w-full lg:w-auto"
+              className="h-full min-h-22 w-full cursor-pointer bg-secondary px-8 text-base font-medium tracking-wide text-white transition-colors duration-200 hover:bg-accent hover:text-black lg:min-h-0 lg:h-auto lg:w-auto"
             >
               Check Availability
             </button>

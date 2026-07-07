@@ -101,16 +101,16 @@ export default function ContactSection() {
     }`;
 
   return (
-    <section className="w-full bg-white py-10 sm:py-14 lg:py-18" id="contactus">
+    <section className="w-full py-10 sm:py-14 lg:py-18" id="contactus">
         <div className="container mx-auto ">
           <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
           <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-light text-gray-900 tracking-tight mb-4"
+            className="text-2xl sm:text-3xl lg:text-4xl font-light text-accent tracking-tight mb-4"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
             Get in Touch
           </h2>
-          <p className="text-sm sm:text-base text-gray-500 max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-accent/70 max-w-md leading-relaxed">
             {contact_info?.short_info}
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_480px] border border-gray-200">
           <div className="p-8 sm:p-10 flex flex-col">
             <h3
-              className="text-2xl sm:text-3xl font-light text-gray-900 mb-8"
+              className="text-2xl sm:text-3xl font-light text-accent mb-8"
               style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
             >
               Send a Message
@@ -129,7 +129,7 @@ export default function ContactSection() {
               {/* Full name + Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-gray-600 font-medium">
+                  <label className="text-xs text-accent/70 font-medium">
                     Full name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -144,7 +144,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-gray-600 font-medium">
+                  <label className="text-xs text-accent/70 font-medium">
                     Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -162,7 +162,7 @@ export default function ContactSection() {
               {/* Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-gray-600 font-medium">
+                  <label className="text-xs text-accent/70 font-medium">
                     Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -179,7 +179,7 @@ export default function ContactSection() {
 
               {/* Message */}
               <div className="flex flex-col gap-1.5 flex-1">
-                <label className="text-xs text-gray-600 font-medium">
+                <label className="text-xs text-accent/70 font-medium">
                   Message <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -197,7 +197,7 @@ export default function ContactSection() {
             <button
               onClick={handleSubmit}
               disabled={contactMutation.isPending}
-              className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-gray-900 transition-colors duration-200 cursor-pointer disabled:opacity-60"
+              className="w-full mt-4 bg-black text-white text-sm font-medium tracking-widest uppercase py-3 hover:bg-primary/90 transition-colors duration-200 cursor-pointer disabled:opacity-60"
             >
               {contactMutation.isPending ? "Sending..." : "Send Message"}
             </button>
@@ -225,10 +225,10 @@ export default function ContactSection() {
             <div className="flex flex-col p-8 sm:p-10 gap-5">
               {contactInfo.map(({ icon: Icon, value }, index) => (
                 <div key={index} className="flex items-center gap-4">
-                  <div className="w-9 h-9 bg-black flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 bg-primary flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-white" strokeWidth={1.5} />
                   </div>
-                  <span className="text-sm text-gray-700">{value}</span>
+                  <span className="text-sm text-accent/70">{value}</span>
                 </div>
               ))}
             </div>

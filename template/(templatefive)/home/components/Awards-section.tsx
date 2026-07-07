@@ -12,15 +12,15 @@ export default function AwardsSection() {
       );
 
   return (
-    <section className="w-full bg-[#f9f9f7] py-16 sm:py-20 lg:py-24">
+    <section className="w-full bg-background py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto ">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 font-medium mb-3">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-accent/50 font-medium mb-3">
             AWARDS
           </p>
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-light text-accent tracking-tight"
             style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
             Awards and Recognition
@@ -52,7 +52,7 @@ export default function AwardsSection() {
                     height={28}
                     className="object-cover transition-transform duration-300 hover:scale-110"
                   />
-                <span className="text-base text-gray-700 font-light tracking-wide text-center"
+                <span className="text-base text-accent/70 font-light tracking-wide text-center"
                 dangerouslySetInnerHTML={{
                 __html: award.title || "",
               }}>
@@ -62,7 +62,7 @@ export default function AwardsSection() {
             );
           })
         : (
-            <div className="col-span-full text-lg text-gray-700 text-center  font-light tracking-wide py-10">
+            <div className="col-span-full text-lg text-accent/70 text-center  font-light tracking-wide py-10">
               No Awards and Recognition Available
             </div>
           )
