@@ -87,7 +87,11 @@ export function EditClientDialog({
       setPlanning(client.planning ?? "")
       setSelectedTemplate(String(client.template?.id ?? ""))
 
-      setPhone(client.phone_number ?? "")
+      setPhone(
+        client.phone_number
+          ? client.phone_number.replace(/\D/g, "").replace(/^977/, "")
+          : ""
+      )
       setEmail(client.email ?? "")
       setAddress(client.location ?? "")
       setPassword("")
@@ -100,12 +104,20 @@ export function EditClientDialog({
     setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
+  const isValidNepalPhone = (value: string) => {
+    return /^98\d{8}$/.test(value)
+  }
+
   const validate = (): boolean => {
     const newErrors: FieldErrors = {}
 
     if (!name.trim()) newErrors.name = "Client name is required."
     if (!fullName.trim()) newErrors.fullName = "Full name is required."
-    if (!phone.trim()) newErrors.phone = "Phone number is required."
+    if (!phone.trim()) {
+      newErrors.phone = "Phone number is required."
+    } else if (!isValidNepalPhone(phone)) {
+      newErrors.phone = "Enter a valid phone number starting with 98 and followed by 8 digits."
+    }
     if (password && password.length < 8)
       newErrors.password = "Password must be at least 8 characters."
     if (!frontendDomain.trim()) newErrors.frontendDomain = "Frontend domain is required."
@@ -276,8 +288,12 @@ export function EditClientDialog({
               </Label>
               <Input
                 value={phone}
-                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
-                placeholder="Enter phone number"
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "")
+                  setPhone(digits)
+                  clearFieldError("phone")
+                }}
+                placeholder="9800000000"
                 className={inputClass("phone")}
               />
               <FieldError message={errors.phone} />
