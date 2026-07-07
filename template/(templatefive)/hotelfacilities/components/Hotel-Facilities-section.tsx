@@ -24,9 +24,9 @@ export default function  HotelFacilitiesSection() {
   );
 
   return (
-    <section className="w-full bg-white px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
+    <section className="w-full px-6 py-12 lg:py-16">
       <div className="mx-auto container ">
-        <div className="flex flex-col divide-y divide-[#e8e5e0]">
+        <div className="flex flex-col divide-y divide-accent/30">
 
           {facilities && facilities.length > 0 ? (
             facilities.map((facility, index) => (
@@ -47,14 +47,14 @@ export default function  HotelFacilitiesSection() {
 
                 <div className="flex flex-col justify-center gap-3">
                   <span
-                    className="text-3xl italic text-[#aaa]"
+                    className="text-3xl italic text-accent/60"
                     style={{ fontFamily: "var(--font-cormorant)" }}
                   >
                     {facility.number}
                   </span>
 
                   <h3
-                    className="text-2xl lg:text-3xl font-medium text-[#1a1a1a]"
+                    className="text-2xl lg:text-3xl font-medium text-accent"
                     style={{
                       fontFamily: "var(--font-cormorant)",
                       letterSpacing: "-0.01em",
@@ -67,7 +67,7 @@ export default function  HotelFacilitiesSection() {
                   </h3>
 
                   <p
-                    className="text-sm lg:text-base font-light leading-relaxed text-[#888]"
+                    className="text-sm lg:text-base font-light leading-relaxed text-accent/60"
                     style={{ fontFamily: "var(--font-manrope)" }}
                     dangerouslySetInnerHTML={{
                       __html: facility.description || "",
@@ -80,7 +80,7 @@ export default function  HotelFacilitiesSection() {
             ))
           ) : (
             <div className="flex items-center justify-center py-20">
-              <p className="text-lg text-[#888] font-light"
+              <p className="text-lg text-accent/60 font-light"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 No facilities available.

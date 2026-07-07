@@ -68,17 +68,17 @@ export default function GallerySection() {
   };
 
   return (
-    <section className="w-full">
+    <section className="container w-full">
       {/* Filters */}
-      <div className="flex flex-wrap justify-center gap-0.5 px-4 py-10 lg:py-14">
+      <div className="flex flex-wrap justify-center gap-0.5 py-10 lg:py-14">
         {filters.map((filter) => (
           <button
             key={filter.value}
             onClick={() => setActive(filter.value)}
             className={`border px-5 py-2 text-xs md:text-sm font-medium cursor-pointer uppercase tracking-[0.14em] transition-all duration-200
               ${active === filter.value
-                ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
-                : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
+                ? "border-primary bg-primary text-white"
+                : "border-primary/20 bg-transparent text-[#888] hover:border-primary hover:bg-primary hover:text-white"
               }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
@@ -90,13 +90,13 @@ export default function GallerySection() {
       {/* Loading */}
       {galleryStatus === "loading" && galleryList.length === 0 ? (
         <div className="flex items-center justify-center py-20">
-          <p className="text-[#888] text-lg">Loading gallery...</p>
+          <p className="text-accent/60 text-lg">Loading gallery...</p>
         </div>
       ) : (
         <>
           {/* Masonry Grid */}
           <div
-            className="px-3 pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2 lg:px-8"
+            className=" pb-3 gap-x-1.25 md:gap-x-2 *:mb-1.25 md:*:mb-2"
             style={{ columns: "3 180px" }}
           >
             {filtered.map((img, i) => (
@@ -116,7 +116,7 @@ export default function GallerySection() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/20" />
+                  <div className="absolute inset-0 bg-primary/0 transition-all duration-300 group-hover:bg-primary/20" />
                 </div>
               </div>
             ))}
@@ -125,7 +125,7 @@ export default function GallerySection() {
           {/* Empty State */}
           {filtered.length === 0 && (
             <p
-              className="py-20 text-center text-xl font-light italic text-[#aaa]"
+              className="py-20 text-center text-xl font-light italic text-accent/60"
               style={{ fontFamily: "var(--font-cormorant)" }}
             >
               No images available.
@@ -137,12 +137,12 @@ export default function GallerySection() {
       {/* Lightbox */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-primary/90 backdrop-blur-sm"
           onClick={closeLightbox}
         >
           <button
             onClick={closeLightbox}
-            className="absolute right-5 top-5 flex h-10 w-10 items-center cursor-pointer justify-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white/10"
+            className="absolute right-5 top-5 flex h-10 w-10 items-center cursor-pointer justify-center border border-primary/30 text-white transition-colors hover:border-white hover:bg-primary/10"
             aria-label="Close"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

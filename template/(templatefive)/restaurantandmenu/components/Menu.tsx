@@ -36,7 +36,7 @@ export default function MenuSection() {
   });
 
   return (
-    <section className="w-full bg-[#f9f8f6] py-2 pb-10 px-8 ">
+    <section className="w-full py-2 pb-10 ">
       <h1
         className=" py-10 text-center text-4xl underline font-medium "
         style={{ fontFamily: "var(--font-dancing-script, cursive)" }}
@@ -51,7 +51,7 @@ export default function MenuSection() {
             groupedCategories.map((category) => (
               <div key={category.title} className="flex flex-col">
                 <h2
-                  className="mb-5 text-[1.5rem] font-normal leading-none text-[#1a1a1a]"
+                  className="mb-5 text-[1.5rem] font-normal leading-none text-accent"
                   style={{ fontFamily: "var(--font-dancing-script, cursive)" }}
                   dangerouslySetInnerHTML={{
                     __html: category.title || "",
@@ -70,7 +70,7 @@ export default function MenuSection() {
             `}
                     >
                       <span
-                        className="text-sm font-light tracking-[0.02em] text-[#2a2a2a]"
+                        className="text-sm font-light tracking-[0.02em] text-accent/70"
                         style={{ fontFamily: "var(--font-manrope)" }}
                         dangerouslySetInnerHTML={{
                           __html: item.name || "",
@@ -80,7 +80,7 @@ export default function MenuSection() {
                       </span>
 
                       <span
-                        className="shrink-0 text-sm font-light text-[#666]"
+                        className="shrink-0 text-sm font-light text-accent/60"
                         style={{ fontFamily: "var(--font-manrope)" }}
                       >
                         {item.price}
@@ -93,7 +93,7 @@ export default function MenuSection() {
           ) : (
             <div className="flex items-center justify-center py-16 min-h-56">
               <p
-                className="text-lg text-[#666]"
+                className="text-lg text-accent/60"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 No items available.
