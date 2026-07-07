@@ -44,12 +44,12 @@ export default function RoomDetails({
   }, [slug]);
 
   return (
-    <section className="w-full bg-white  py-10 px-4  lg:py-14">
+    <section className="w-full bg-white  py-10 lg:py-14">
       <div className="mx-auto flex container flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
         <div className="flex flex-1 flex-col gap-8">
           <div className="flex flex-col gap-1">
             <h1
-              className="text-3xl font-light text-[#1a1a1a] sm:text-4xl"
+              className="text-3xl font-light text-accent sm:text-4xl"
               style={{
                 fontFamily: "var(--font-cormorant)",
                 letterSpacing: "-0.01em",
@@ -58,18 +58,18 @@ export default function RoomDetails({
               {room?.name}
             </h1>
             <p
-              className="text-sm font-light text-[#888]"
+              className="text-sm font-light text-accent/60"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               {room?.capacity} Guest
-              <span className="mx-2 text-[#ccc]">·</span>
+              <span className="mx-2 text-accent/40">·</span>
               {room?.room_type.name}
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
             <h2
-              className="text-base font-normal text-[#1a1a1a]"
+              className="text-base font-normal text-accent"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Facilities
@@ -93,13 +93,13 @@ export default function RoomDetails({
         </div>
         <div className="w-full rounded-none border border-[#e8e5e0] p-6 lg:w-95 lg:shrink-0">
           <p
-            className="mb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#999]"
+            className="mb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-accent/60"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             Total Price
           </p>
           <p
-            className="mb-6 text-3xl font-light text-[#1a1a1a] sm:text-4xl"
+            className="mb-6 text-3xl font-light text-accent sm:text-4xl"
             style={{
               fontFamily: "var(--font-cormorant)",
               letterSpacing: "-0.01em",
@@ -112,13 +112,13 @@ export default function RoomDetails({
           <div className="flex flex-col gap-3">
             <button
               onClick={() => router.push(`/hotelrooms/${room?.slug}/booking`)}
-              className="w-full bg-[#1a1a1a] py-3.5 text-[11px] font-medium uppercase cursor-pointer tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#C9960C]"
+              className="w-full bg-secondary py-3.5 text-[11px] font-medium uppercase cursor-pointer tracking-[0.18em] text-white transition-colors duration-200 hover:bg-secondary/90"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Book Now
             </button>
             <button
-              className="w-full border border-[#e8e5e0] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#555] transition-colors duration-200 hover:border-[#1a1a1a] hover:text-[#1a1a1a]"
+              className="w-full border border-[#e8e5e0] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-accent/60 transition-colors duration-200 hover:border-primary hover:text-accent"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Contact Us

@@ -58,11 +58,11 @@ export default function TeamCarouselSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="mb-12 flex flex-col items-center text-center sm:mb-16">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-gray-400">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-accent/50">
             {eyebrow}
           </p>
           <h2
-            className="text-3xl font-light tracking-tight text-gray-900 sm:text-4xl lg:text-5xl"
+            className="text-3xl font-light tracking-tight text-accent sm:text-4xl lg:text-5xl"
             style={{ fontFamily: "var(--font-cormorant)" }}
           >
             {heading}
@@ -87,7 +87,7 @@ export default function TeamCarouselSection({
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                     <div className="absolute bottom-0 left-0 right-0 translate-y-4 p-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       <p className="mb-2 text-sm leading-relaxed text-white">
@@ -108,13 +108,13 @@ export default function TeamCarouselSection({
 
             {/* Navigation */}
             <div className="mt-10 flex justify-center gap-3">
-              <CarouselPrevious className="static h-11 w-11 translate-y-0 rounded-none border border-gray-300 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white" />
-              <CarouselNext className="static h-11 w-11 translate-y-0 rounded-none border border-gray-300 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white" />
+              <CarouselPrevious className="static h-11 w-11 translate-y-0 rounded-none border border-gray-300 transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white" />
+              <CarouselNext className="static h-11 w-11 translate-y-0 rounded-none border border-gray-300 transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white" />
             </div>
           </Carousel>
         ) : (
           <div className="flex items-center justify-center py-20">
-            <p className="text-lg text-gray-400 sm:text-lg" style={{ fontFamily: "var(--font-cormorant)" }}>
+            <p className="text-lg text-accent/50 sm:text-lg" style={{ fontFamily: "var(--font-cormorant)" }}>
               No team members available
             </p>
           </div>

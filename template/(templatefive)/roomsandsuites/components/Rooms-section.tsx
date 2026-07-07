@@ -90,8 +90,8 @@ export default function RoomsGridSection() {
             }}
             className={`border cursor-pointer px-5 py-2.5 text-xs lg:text-sm font-medium uppercase tracking-[0.16em] transition-all duration-200
               ${activeCategory === category
-                ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
-                : "border-[#ccc] bg-transparent text-[#888] hover:border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"
+                ? "border-primary bg-primary text-white"
+                : "border-accent/40 bg-transparent text-accent/40 hover:border-primary hover:bg-primary hover:text-white"
               }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
@@ -101,7 +101,7 @@ export default function RoomsGridSection() {
       </div>
 
       {filteredRooms.length === 0 ? (
-        <p className="py-20 text-center text-xl font-light text-[#aaa]">
+        <p className="py-20 text-center text-xl font-light text-accent/40">
           No rooms found in this category.
         </p>
       ) : (
@@ -122,11 +122,11 @@ export default function RoomsGridSection() {
                   alt={room.name}
                   className="object-cover transition-transform cursor-pointer duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/10" />
+                <div className="absolute inset-0 bg-primary/10 transition-all duration-300 group-hover:bg-primary/10" />
               </div>
 
               <div className="flex flex-col gap-3 p-4">
-                <p className="text-xl font-semibold text-[#1a1a1a]"
+                <p className="text-xl font-semibold text-primary"
                   dangerouslySetInnerHTML={{
                     __html: room.name || "",
                   }}>
@@ -137,9 +137,9 @@ export default function RoomsGridSection() {
                   {room.amenities.map((a: any, index: number) => (
                     <span
                       key={index}
-                      className="text-[15px] font-light tracking-[0.04em] text-[#1a1a1a] before:mr-0.5 before:text-[#C9960C] before:content-['•']"
+                      className="text-[15px] font-light tracking-[0.04em] text-primary before:mr-0.5 before:text-primary before:content-['•']"
                       dangerouslySetInnerHTML={{
-                        __html: a.name || "",
+                        __html: a.name || "dddddd",
                       }}
                     >
                       {/* {a.name} */}
@@ -147,14 +147,14 @@ export default function RoomsGridSection() {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#e5e2dc] pt-3">
-                  <p className="text-[18px] font-light text-[#1a1a1a]">
+                <div className="flex items-center justify-between border-t border-primary/40 pt-3">
+                  <p className="text-[18px] font-light text-primary">
                     RS {room.price.toLocaleString()}
                     <span className="ml-0.5 text-[0.65rem] font-medium tracking-[0.06em]">
                       /Night
                     </span>
                   </p>
-                  <Link href={`/hotelrooms/${room.slug}`} className="bg-[#1a1a1a] px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-[#C9960C]">
+                  <Link href={`/hotelrooms/${room.slug}`} className="bg-secondary px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] cursor-pointer text-white transition-colors duration-200 hover:bg-secondary/90">
                     Book Now
                   </Link>
                 </div>

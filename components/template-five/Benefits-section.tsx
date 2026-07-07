@@ -30,7 +30,7 @@ export default function BenefitsSection({
 
   return (
     <section className="w-full min-h-125 bg-foreground py-8 sm:py-10 lg:py-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+      <div className="mx-auto container">
         <div className="mb-16 flex flex-col items-center text-center sm:mb-20">
           <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-white">
             {eyebrow}

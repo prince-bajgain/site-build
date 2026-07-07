@@ -8,7 +8,7 @@ export default function OurStorySection() {
   const { about_us } = useAppSelector((state) => state.websiteContent);
 
   return (
-    <section className="w-full container mx-auto px-4 py-12 sm:py-20 lg:py-20">
+    <section className="w-full container mx-auto py-12 sm:py-20 lg:py-20">
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-10">
         <p className="text-base tracking-[0.25em] uppercase text-accent/50 font-medium mb-3">
