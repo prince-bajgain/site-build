@@ -43,7 +43,7 @@ export default function BenefitsSection() {
                                     />
 
                                     <p
-                                        className="text-[13px] md:text-[15px] leading-[1.7] md:leading-[1.85] text-foreground/60 max-w-[90%] sm:max-w-[480px]"
+                                        className="text-[13px] md:text-[15px] leading-[1.7] md:leading-[1.85] text-foreground/60 max-w-[90%] sm:max-w-120"
                                         dangerouslySetInnerHTML={{
                                             __html: benefit?.description || "",
                                         }}
