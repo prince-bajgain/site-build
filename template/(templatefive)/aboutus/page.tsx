@@ -7,8 +7,7 @@ import TeamCarouselSection from "@/components/template-five/Teams-carousel";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-
-
+import GuestCarouselSection from "@/components/template-five/Guest-carousel";
 
 
 export default function AboutUS() {
@@ -100,7 +99,7 @@ export default function AboutUS() {
         eyebrow="WHAT WE BELIEVE"
         heading="Our Core Values"
       />
-      <TeamCarouselSection
+      <GuestCarouselSection
         eyebrow="OUR PEOPLE"
         heading="Leadership Team"
       />
