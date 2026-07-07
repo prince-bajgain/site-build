@@ -33,7 +33,7 @@ export default function TeamCarouselSection({
 
   const { testemonials } = useAppSelector((state) => state.websiteContent);
 
-    const reviews =
+  const reviews =
     testemonials?.length > 0
       ? testemonials.map((t: any) => ({
         id: t.id,
@@ -90,9 +90,13 @@ export default function TeamCarouselSection({
                     <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                     <div className="absolute bottom-0 left-0 right-0 translate-y-4 p-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <p className="mb-2 text-sm leading-relaxed text-white">
-                        &ldquo;{review.quote}&rdquo;
+                      <p className="mb-2 text-sm leading-relaxed text-white"
+                        dangerouslySetInnerHTML={{
+                          __html: review?.quote || "",
+                        }}>
+                        {/* &ldquo;{review.quote}&rdquo; */}
                       </p>
+
 
                       <p
                         className="text-base font-light text-white"
