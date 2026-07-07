@@ -72,6 +72,11 @@ export default function SuperAdminClientAdd() {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
+  const isValidNepalPhone = (value: string) => {
+    const normalized = value.replace(/\D/g, "")
+    return /^98\d{8}$/.test(normalized)
+  }
+
   const validate = (): boolean => {
     const newErrors: FieldErrors = {}
 
@@ -104,7 +109,11 @@ export default function SuperAdminClientAdd() {
       newErrors.email = "Enter a valid email address."
     }
 
-    if (!phone.trim()) newErrors.phone = "Phone number is required."
+    if (!phone.trim()) {
+      newErrors.phone = "Phone number is required."
+    } else if (!isValidNepalPhone(phone)) {
+      newErrors.phone = "Enter a valid number starting with 98 and followed by 8 digits."
+    }
 
     if (!password) {
       newErrors.password = "Password is required."
@@ -382,10 +391,14 @@ export default function SuperAdminClientAdd() {
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
-                placeholder="+977 9800000000"
+                placeholder="9800000000"
                 value={phone}
                 autoComplete="off"
-                onChange={(e) => { setPhone(e.target.value); clearFieldError("phone") }}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "")
+                  setPhone(digits)
+                  clearFieldError("phone")
+                }}
                 className={`pl-10 ${errors.phone ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
             </div>
