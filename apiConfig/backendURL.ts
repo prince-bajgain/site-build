@@ -5,14 +5,14 @@ export const BACKEND_URL = backendDomain;
 
 export const FRONTEND_URLS = [
   "http://localhost:3000",
-  "https://sajilows.com",
+  "https://hiaa.templates.hamroyouthit.com",
 ];
 
 // Base frontend URL
 export const BASE_URL =
   process.env.NEXT_PUBLIC_FRONTEND_URL ||
   (process.env.NODE_ENV === "production"
-    ? "https://sajilows.com"
+    ? "https://hiaa.templates.hamroyouthit.com"
     : "http://localhost:3000");
   
 
