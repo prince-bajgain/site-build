@@ -53,7 +53,7 @@ jobs:
       with:
         host: ${{ secrets.DEPLOY_IP }}
         username: ${{ secrets.DEPLOY_USR }}
-        password: ${{ secrets.PASSWORD }}
+        password: ${{ secrets.DEPLOY_PSD }}
         source: "deployment.tar.gz"
         target: "/tmp/"
 
@@ -67,7 +67,7 @@ jobs:
       with:
         host: ${{ secrets.DEPLOY_IP }}
         username: ${{ secrets.DEPLOY_USR }}
-        password: ${{ secrets.PASSWORD }}
+        password: ${{ secrets.DEPLOY_PSD }}
         script: |
           set -e
 
