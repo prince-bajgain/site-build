@@ -101,8 +101,11 @@ export default function TeamCarouselSection({
                       <p
                         className="text-base font-light text-white"
                         style={{ fontFamily: "var(--font-cormorant)" }}
+                        dangerouslySetInnerHTML={{
+                          __html: review?.name || "",
+                        }}
                       >
-                        {review.name}
+                        {/* {review.name} */}
                       </p>
                     </div>
                   </div>
