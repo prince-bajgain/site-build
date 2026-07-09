@@ -6,59 +6,54 @@ import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageDat
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { X } from "lucide-react";
+import Pagination from "@/components/common/pagination";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { Gallery } from "@/schema/public/gallery";
 
 const Photos = () => {
   const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");
+  const [page, setPage] = useState(1);
+
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
     alt: string;
   } | null>(null);
 
+  // galleries
+  const isAll = active === "ALL";
   const {
-    galleryList,
-    galleryCategoriesList,
-    galleryStatus,
-  } = useCommonGalleryPageData();
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
 
-  const galleries = galleryList ?? [];
-  const categoriesList = galleryCategoriesList ?? [];
-  const status = galleryStatus;
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(active, page);
 
-  const categoryMap: Record<number, string> = {};
+  const galleries: Gallery[] = isAll
+    ? (allData?.results ?? allData?.data?.results ?? [])
+    : (categoryData?.data?.data ?? []);
 
-  categoriesList.forEach((cat) => {
-    categoryMap[cat.id] = cat.name?.trim().toUpperCase();
-  });
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-  const displayCategories = [
-    "ALL",
-    ...Array.from(
-      new Set(
-        categoriesList
-          .map((cat) => cat.name?.trim().toUpperCase())
-          .filter(Boolean)
-      )
-    ),
+  const PAGE_SIZE = 10;
+
+  const totalPages = isAll
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
+
+
+  // categories
+  const { data: galleryCategories = [] } = useGetGalleryCategories();
+
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  const displayImages = galleries.map((gallery) => ({
-    id: gallery.id,
-    src: gallery.image,
-    category:
-      categoryMap[gallery.category]?.trim().toUpperCase() ??
-      "UNCATEGORIZED",
-    alt: gallery.name,
-  }));
 
-  const filtered =
-    active === "ALL"
-      ? displayImages
-      : displayImages.filter(
-        (img) =>
-          img.category.trim().toUpperCase() ===
-          active.trim().toUpperCase()
-      );
 
   return (
     <div>
@@ -93,16 +88,19 @@ const Photos = () => {
           className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          {displayCategories.map((cat) => (
+          {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat
+              key={cat.slug}
+              onClick={() => {
+                setActive(cat.slug);
+                setPage(1);
+              }}
+              className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
                 ? "text-light-4 font-medium"
                 : "text-neutral-8 hover:text-light-4"
                 }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -127,7 +125,7 @@ const Photos = () => {
               Loading gallery...
             </p>
           </div>
-        ) : filtered.length === 0 ? (
+        ) : galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p
               className="text-neutral-8 text-lg"
@@ -138,22 +136,22 @@ const Photos = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((img) => (
+            {galleries.map((img) => (
               <div
                 key={img.id}
                 className="relative overflow-hidden group cursor-pointer"
                 style={{ height: "430px" }}
                 onClick={() =>
                   setSelectedImage({
-                    src: img.src,
-                    alt: img.alt || "Gallery Image",
+                    src: img.image,
+                    alt: img.name || "Gallery Image",
                   })
                 }
               >
 
                 <Image
-                  src={img.src}
-                  alt={img.alt || "Gallery Image"}
+                  src={getImageUrl(img.image)}
+                  alt={img.name || "Gallery Image"}
                   fill
                   unoptimized
                   className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
@@ -197,6 +195,15 @@ const Photos = () => {
           </div>
         </div>
       )}
+
+      {/* Pagination */}
+      <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
+      </div>
     </div>
   );
 };
