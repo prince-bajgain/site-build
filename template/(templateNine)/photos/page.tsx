@@ -62,7 +62,7 @@ const Photos = () => {
             active.trim().toUpperCase()
         );
 
-  const PAGE_SIZE = 9;
+  const PAGE_SIZE = 10;
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const safePage = Math.min(currentPage, totalPages || 1);
   const paginatedImages = filtered.slice(
@@ -75,8 +75,8 @@ const Photos = () => {
       {/* ─── Hero Section ─── */}
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
-          src={getImageUrl(banner?.gallery_page) || "/public/hotel-image.jpg"}
-          alt="About Us - Hotel Darbar"
+          src={getImageUrl(banner?.gallery_page)}
+          alt="Gallery"
           unoptimized
           fill
           priority
