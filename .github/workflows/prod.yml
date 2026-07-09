@@ -59,7 +59,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-laPASSWORDtest
+    runs-on: ubuntu-latest
 
     steps:
     - name: Deploy to server
