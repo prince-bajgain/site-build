@@ -140,6 +140,7 @@ const APP_HOSTNAMES = new Set([
   "app.sajilows.com",
   "localhost",
   "127.0.0.1",
+  'sajilows-app.hamroyouthit.com',
 ]);
 
 const getFrontendLoginUrl = (origin: string, hostname: string) =>
