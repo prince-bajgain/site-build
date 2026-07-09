@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { X } from "lucide-react";
@@ -14,6 +13,8 @@ const Photos = () => {
   const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");
   const [page, setPage] = useState(1);
+
+  const galleryRef = useRef<HTMLElement>(null);
 
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
@@ -53,7 +54,14 @@ const Photos = () => {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-
+  useEffect(() => {
+    if (!isLoading && galleries.length > 0) {
+      galleryRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [page, active, isLoading]);
 
   return (
     <div>
@@ -94,6 +102,11 @@ const Photos = () => {
               onClick={() => {
                 setActive(cat.slug);
                 setPage(1);
+
+                galleryRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
               }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
                 ? "text-light-4 font-medium"
@@ -118,8 +131,11 @@ const Photos = () => {
       </div>
 
       {/* ─── Image Grid ─── */}
-      <main className="bg-neutral-1 container mx-auto py-10">
-        {status === "loading" && galleries.length === 0 ? (
+      <main
+        ref={galleryRef}
+        className="bg-neutral-1 container mx-auto py-10"
+      >
+        {isLoading && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p className="text-neutral-8 text-lg">
               Loading gallery...
@@ -201,7 +217,9 @@ const Photos = () => {
         <Pagination
           currentPage={page}
           totalPages={totalPages}
-          onPageChange={setPage}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+          }}
         />
       </div>
     </div>
