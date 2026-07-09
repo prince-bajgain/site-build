@@ -59,6 +59,7 @@ export default function GalleryPage() {
 
   const filtered = display.galleries;
   const isInitialLoad = isLoading && display.galleries.length === 0;
+  const showPagination = (display.totalPages ?? 1) > 1;
 
   return (
     <div>
@@ -186,12 +187,14 @@ export default function GalleryPage() {
       )}
 
       {/* Pagination */}
-      {display.totalPages > 9 && (
-        <Pagination
-          currentPage={display.currentPage}
-          totalPages={display.totalPages}
-          onPageChange={(val) => setPage(val)}
-        />
+      {showPagination && (
+        <div className="flex items-center justify-center px-4 pb-10">
+          <Pagination
+            currentPage={display.currentPage}
+            totalPages={display.totalPages}
+            onPageChange={(val) => setPage(val)}
+          />
+        </div>
       )}
     </div>
   );
