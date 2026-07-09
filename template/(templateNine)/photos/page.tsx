@@ -6,10 +6,12 @@ import { X } from "lucide-react";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import Pagination from "@/components/common/pagination";
 
 const Photos = () => {
   const {data: banner} = useBanners();
   const [active, setActive] = useState("ALL");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
     alt: string;
@@ -60,6 +62,14 @@ const Photos = () => {
             active.trim().toUpperCase()
         );
 
+  const PAGE_SIZE = 9;
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const safePage = Math.min(currentPage, totalPages || 1);
+  const paginatedImages = filtered.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
+
   return (
     <div>
       {/* ─── Hero Section ─── */}
@@ -96,7 +106,11 @@ const Photos = () => {
           {displayCategories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActive(cat)}
+              onClick={() => {
+                setActive(cat);
+                setCurrentPage(1);
+                setSelectedImage(null);
+              }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${
                 active === cat
                   ? "text-light-4 font-medium"
@@ -139,7 +153,7 @@ const Photos = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-5">
-            {filtered.map((img) => (
+            {paginatedImages.map((img) => (
               <div
                 key={img.id}
                 className="relative overflow-hidden group cursor-pointer"
@@ -163,6 +177,19 @@ const Photos = () => {
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-400" />
               </div>
             ))}
+          </div>
+        )}
+
+        {filtered.length > PAGE_SIZE && (
+          <div className="mt-10 flex items-center justify-center">
+            <Pagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={(page) => {
+                setCurrentPage(page);
+                setSelectedImage(null);
+              }}
+            />
           </div>
         )}
       </main>

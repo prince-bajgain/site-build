@@ -61,6 +61,8 @@ export default function Gallery() {
       1)
     : (categoryData?.data?.total_pages ?? 1);
 
+  const showPagination = (totalPages ?? 1) > 1;
+
   return (
     <>
       {/* HERO */}
@@ -149,12 +151,14 @@ export default function Gallery() {
           )}
         </div>
       </section>
-      {totalPages > 9 && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={(val) => setPage(val)}
-        />
+      {showPagination && (
+        <div className="flex items-center justify-center px-4 pb-12">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={(val) => setPage(val)}
+          />
+        </div>
       )}
     </>
   );
