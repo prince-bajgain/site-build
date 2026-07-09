@@ -2,13 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { X } from "lucide-react";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import Pagination from "@/components/common/pagination";
 
 const Photos = () => {
   const {data: banner} = useBanners();
   const [active, setActive] = useState("ALL");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
 
   const {
     galleryList,
@@ -55,6 +62,14 @@ const Photos = () => {
             active.trim().toUpperCase()
         );
 
+  const PAGE_SIZE = 9;
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const safePage = Math.min(currentPage, totalPages || 1);
+  const paginatedImages = filtered.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
+
   return (
     <div>
       {/* ─── Hero Section ─── */}
@@ -91,7 +106,11 @@ const Photos = () => {
           {displayCategories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActive(cat)}
+              onClick={() => {
+                setActive(cat);
+                setCurrentPage(1);
+                setSelectedImage(null);
+              }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${
                 active === cat
                   ? "text-light-4 font-medium"
@@ -133,12 +152,18 @@ const Photos = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((img) => (
+          <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-5">
+            {paginatedImages.map((img) => (
               <div
                 key={img.id}
                 className="relative overflow-hidden group cursor-pointer"
                 style={{ height: "430px" }}
+                onClick={() =>
+                  setSelectedImage({
+                    src: img.src,
+                    alt: img.alt || "Gallery Image",
+                  })
+                }
               >
                 <Image
                   src={img.src}
@@ -154,7 +179,51 @@ const Photos = () => {
             ))}
           </div>
         )}
+
+        {filtered.length > PAGE_SIZE && (
+          <div className="mt-10 flex items-center justify-center">
+            <Pagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={(page) => {
+                setCurrentPage(page);
+                setSelectedImage(null);
+              }}
+            />
+          </div>
+        )}
       </main>
+
+      {/* ─── Image Popover / Lightbox ─── */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-6 text-white hover:text-light-4 transition-colors cursor-pointer"
+            aria-label="Close"
+          >
+            <X size={32} />
+          </button>
+
+          {/* Image container - stop propagation so clicking image itself doesn't close */}
+          <div
+            className="relative w-full max-w-4xl h-[80vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
