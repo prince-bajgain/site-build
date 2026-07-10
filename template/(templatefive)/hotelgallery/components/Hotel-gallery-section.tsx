@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { Gallery } from "@/schema/public/gallery";
 
 type GalleryImage = {
   src: string;
@@ -18,25 +20,49 @@ const aspectMap = {
 };
 
 export default function GallerySection() {
-  const {
-    galleryList = [],
-    galleryCategoriesList = [],
-    galleryStatus,
-  } = useCommonGalleryPageData();
 
   const [active, setActive] = useState("all");
+  const [page, setPage] = useState(1);
   const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
 
+  const galleryRef = useRef<HTMLElement>(null);
 
-  const filters = [
-    { label: "All", value: "all" },
-    ...galleryCategoriesList.map((category: any) => ({
-      label: category.name,
-      value: category.id.toString(),
-    })),
+  // galleries
+  const isAll = active === "ALL";
+  const {
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
+
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(active, page);
+
+  const galleries: Gallery[] = isAll
+    ? (allData?.results ?? allData?.data?.results ?? [])
+    : (categoryData?.data?.data ?? []);
+
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+
+  const PAGE_SIZE = 10;
+
+  const totalPages = isAll
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
+
+
+  // categories
+  const { data: galleryCategories = [] } = useGetGalleryCategories();
+
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
+  
 
-  const transformedImages: GalleryImage[] = galleryList.map(
+
+  const transformedImages: GalleryImage[] = galleries.map(
     (gallery: any, index: number) => {
       const aspectRatios: ("wide" | "tall" | "square")[] = [
         "wide",
@@ -71,24 +97,24 @@ export default function GallerySection() {
     <section className="container w-full">
       {/* Filters */}
       <div className="flex flex-wrap justify-center gap-0.5 py-10 lg:py-14">
-        {filters.map((filter) => (
+        {categories.map((cat) => (
           <button
-            key={filter.value}
-            onClick={() => setActive(filter.value)}
+            key={cat.slug}
+            onClick={() => setActive(cat.slug)}
             className={`border px-5 py-2 text-xs md:text-sm font-medium cursor-pointer uppercase tracking-[0.14em] transition-all duration-200
-              ${active === filter.value
+              ${active === cat.slug
                 ? "border-primary bg-primary text-white"
                 : "border-primary/20 bg-transparent text-[#888] hover:border-primary hover:bg-primary hover:text-white"
               }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            {filter.label}
+            {cat.name}
           </button>
         ))}
       </div>
 
       {/* Loading */}
-      {galleryStatus === "loading" && galleryList.length === 0 ? (
+      {active === "loading" && filtered.length === 0 ? (
         <div className="flex items-center justify-center py-20">
           <p className="text-accent/60 text-lg">Loading gallery...</p>
         </div>
