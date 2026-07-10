@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { Gallery } from "@/schema/public/gallery";
+import Pagination from "@/components/common/pagination";
 
 type GalleryImage = {
   src: string;
@@ -203,6 +203,22 @@ export default function GallerySection() {
           </div>
         </div>
       )}
+
+        {/* Pagination */}
+            <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+              <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                onPageChange={(newPage) => {
+                  setPage(newPage);
+      
+                  galleryRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+              />
+            </div>
     </section>
   );
 }
