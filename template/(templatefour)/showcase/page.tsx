@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Pagination from "@/components/common/pagination";
+import { X } from "lucide-react";
 
 export default function GalleryPage() {
   const { data: banner } = useBanners();
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [page, setPage] = useState(1);
+
+  const galleryRef = useRef<HTMLElement>(null);
 
   // galleries
   const isAll = activeCategory === "ALL";
@@ -25,29 +28,12 @@ export default function GalleryPage() {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-  const currentPage = isAll
-    ? (allData?.current_page ?? allData?.data?.current_page ?? 1)
-    : (categoryData?.data?.current_page ?? 1);
+
+  const PAGE_SIZE = 10;
 
   const totalPages = isAll
-    ? (allData?.total_pages ?? allData?.data?.total_pages ?? 1)
-    : (categoryData?.data?.total_pages ?? 1);
-
-  // ── Cache last successfully loaded data so the grid doesn't unmount/blink
-  // while a new category or page is fetching. We only replace what's on
-  // screen once fresh data actually arrives.
-  const [display, setDisplay] = useState({
-    galleries,
-    currentPage,
-    totalPages,
-  });
-
-  useEffect(() => {
-    if (!isLoading) {
-      setDisplay({ galleries, currentPage, totalPages });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading, galleries, currentPage, totalPages]);
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
 
   // categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
@@ -57,9 +43,15 @@ export default function GalleryPage() {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  const filtered = display.galleries;
-  const isInitialLoad = isLoading && display.galleries.length === 0;
-  const showPagination = (display.totalPages ?? 1) > 1;
+  useEffect(() => {
+    if (!isLoading && galleries.length > 0) {
+      galleryRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [page, activeCategory, isLoading]);
+
 
   return (
     <div>
@@ -81,7 +73,9 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main className="bg-background">
+      <main
+        ref={galleryRef}
+        className="bg-background">
         <div className="px-4 lg:px-7 max-w-7xl mx-auto mb-3 ">
           <div className="pt-6">
             {/* Filter Tabs */}
@@ -106,7 +100,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Loading / Image Grid */}
-            {isInitialLoad ? (
+            {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
@@ -119,11 +113,11 @@ export default function GalleryPage() {
               <>
                 <div
                   className={cn(
-                    "grid grid-cols-2 sm:grid-cols-3 gap-4 transition-opacity duration-200",
+                    "grid grid-cols-1 sm:grid-cols-3 gap-4 transition-opacity duration-200",
                     isLoading ? "opacity-50" : "opacity-100"
                   )}
                 >
-                  {filtered.map((img) => (
+                  {galleries.map((img) => (
                     <div
                       key={img.id}
                       onClick={() => setLightbox(img.image)}
@@ -142,7 +136,7 @@ export default function GalleryPage() {
                 </div>
 
                 {/* Empty state */}
-                {filtered.length === 0 && (
+                {galleries.length === 0 && (
                   <div className="col-span-full flex items-center justify-center min-h-62">
                     <p
                       className="text-lg font-light text-black"
@@ -176,26 +170,32 @@ export default function GalleryPage() {
               className="object-contain w-full h-full"
             />
           </div>
+
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-5 right-6 text-background text-3xl font-light hover:opacity-70 transition-opacity"
+            className="absolute top-5 right-6 text-background hover:opacity-70 transition-opacity"
             aria-label="Close lightbox"
           >
-            ✕
+            <X className="w-8 h-8" />
           </button>
         </div>
       )}
 
       {/* Pagination */}
-      {showPagination && (
-        <div className="flex items-center justify-center px-4 pb-10">
-          <Pagination
-            currentPage={display.currentPage}
-            totalPages={display.totalPages}
-            onPageChange={(val) => setPage(val)}
-          />
-        </div>
-      )}
+      <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+
+            galleryRef.current?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }}
+        />
+      </div>
     </div>
   );
 }
