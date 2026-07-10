@@ -97,6 +97,10 @@ export default function Gallery() {
               onClick={() => {
                 setActiveCategory(cat.slug);
                 setPage(1);  // Reset to page 1 on category change
+                galleryRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
               }}
               className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${activeCategory === cat.slug
                 ? "bg-secondary text-white"
