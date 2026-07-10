@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import {
@@ -21,6 +21,8 @@ export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [page, setPage] = useState(1);
 
+  const galleryRef = useRef<HTMLElement>(null);
+
   const isAll = activeCategory === "ALL";
 
   // Gallery data
@@ -35,33 +37,30 @@ export default function Gallery() {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
+  const PAGE_SIZE = 10;
+
+  const totalPages = isAll
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
+
+
   // Categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
 
-  const categories = useMemo(
-    () => [
-      { name: "ALL", slug: "ALL" },
-      ...galleryCategories.map((cat) => ({
-        name: cat.name,
-        slug: cat.slug,
-      })),
-    ],
-    [galleryCategories]
-  );
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
+  ];
 
-  const currentPage = isAll
-    ? (allData?.current_page ??
-      allData?.data?.current_page ??
-      1)
-    : (categoryData?.data?.current_page ?? 1);
+  useEffect(() => {
+    if (!isLoading && galleries.length > 0) {
+      galleryRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [page, activeCategory, isLoading]);
 
-  const totalPages = isAll
-    ? (allData?.total_pages ??
-      allData?.data?.total_pages ??
-      1)
-    : (categoryData?.data?.total_pages ?? 1);
-
-  const showPagination = (totalPages ?? 1) > 1;
 
   return (
     <>
@@ -98,6 +97,10 @@ export default function Gallery() {
               onClick={() => {
                 setActiveCategory(cat.slug);
                 setPage(1);  // Reset to page 1 on category change
+                galleryRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
               }}
               className={`${inter.className} px-5 py-2.5 cursor-pointer text-sm tracking-[0.15em] uppercase border transition-all duration-300 ${activeCategory === cat.slug
                 ? "bg-secondary text-white"
@@ -111,7 +114,9 @@ export default function Gallery() {
       </section>
 
       {/* GALLERY GRID */}
-      <section className="container mx-auto pb-16">
+      <section
+        ref={galleryRef}
+        className="container mx-auto pb-16">
         <div className="relative min-h-56">
           {/* Loading Overlay */}
           {isLoading && (
@@ -149,17 +154,24 @@ export default function Gallery() {
               ))}
             </div>
           )}
+
+          {/* Pagination */}
+          <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={(newPage) => {
+                setPage(newPage);
+
+                galleryRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }}
+            />
+          </div>
         </div>
       </section>
-      {showPagination && (
-        <div className="flex items-center justify-center px-4 pb-12">
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={(val) => setPage(val)}
-          />
-        </div>
-      )}
     </>
   );
 }
