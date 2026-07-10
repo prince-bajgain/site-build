@@ -67,7 +67,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           )}
         >
           {header_and_hero?.title ? (
-            <span className="font-bold">{header_and_hero.title}</span>
+            <span className="font-bold text-[20px] ">{header_and_hero.title}</span>
           ) : null}
           {/* {header_and_hero?.logo && (
             <Image
@@ -96,7 +96,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                     className={cn(
                       navigationMenuTriggerStyle(),
                       "bg-transparent hover:bg-transparent focus:bg-transparent",
-                      "font-normal text-[0.875rem] tracking-wide",
+                      "font-light text-[16px]  tracking-wide",
                       "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[1.5px]",
                       "after:bg-primary after:transition-transform after:duration-250 after:origin-left",
                       "transition-colors duration-200 px-3",
@@ -109,7 +109,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                           : "text-background ring-background/70 hover:text-background/70 hover:ring-background/70 after:scale-x-0 hover:after:scale-x-100"
                     )}
                   >
-                    <Link href={link.href}>{link.label}</Link>
+                    <Link
+                    className="texl-lg font-light"
+                     href={link.href}>{link.label}</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               );
@@ -119,7 +121,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
         {/* Book Now Button — Desktop */}
         <Button
-          className="hidden lg:inline-flex rounded-full bg-primary px-8 py-6 text-sm"
+          className="hidden lg:inline-flex rounded-full bg-primary px-7 py-6 text-lg"
         >
           <Link href="/booking">Book Now</Link>
         </Button>
