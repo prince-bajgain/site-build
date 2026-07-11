@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import PageBanner from "@/components/(public)/PageBanner";
 import Container from "@/components/ui/container";
 import Image from "next/image";
@@ -25,6 +25,8 @@ const GalleryPage = () => {
   const [page, setPage] = useState(1);
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const galleryRef = useRef<HTMLElement>(null);
 
   // galleries
   const isAll = activeCategory === "ALL";
@@ -94,6 +96,15 @@ const GalleryPage = () => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [selectedIndex, goPrev, goNext]);
 
+  useEffect(() => {
+    if (!isLoading && galleries.length > 0) {
+      galleryRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [page, activeCategory, isLoading]);
+
   return (
     <div>
       {/* Hero Banner */}
@@ -104,7 +115,9 @@ const GalleryPage = () => {
       />
 
       {/* Gallery Section */}
-      <section className="bg-background py-16 md:py-20">
+      <section
+        ref={galleryRef}
+        className="bg-background py-16 md:py-20">
         <Container>
 
           {/* Filter Tabs */}
@@ -115,6 +128,10 @@ const GalleryPage = () => {
                 onClick={() => {
                   setActiveCategory(cat.slug);
                   setPage(1);
+                  galleryRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
                 }}
                 className={`px-5 py-2 border border-secondary/20 text-xs font-semibold uppercase tracking-widest transition-colors duration-200 cursor-pointer ${activeCategory === cat.slug
                   ? "bg-secondary text-background"
@@ -224,7 +241,14 @@ const GalleryPage = () => {
         <Pagination
           currentPage={page}
           totalPages={totalPages}
-          onPageChange={setPage}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+
+            galleryRef.current?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }}
         />
       </div>
     </div>

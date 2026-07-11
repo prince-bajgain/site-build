@@ -1,74 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
-import { useCommonGalleryPageData } from "@/hooks/public/useCommonGalleryPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { X } from "lucide-react";
 import Pagination from "@/components/common/pagination";
+import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
+import { Gallery } from "@/schema/public/gallery";
 
 const Photos = () => {
-  const {data: banner} = useBanners();
+  const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [page, setPage] = useState(1);
+
+  const galleryRef = useRef<HTMLElement>(null);
+
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
     alt: string;
   } | null>(null);
 
+  // galleries
+  const isAll = active === "ALL";
   const {
-    galleryList,
-    galleryCategoriesList,
-    galleryStatus,
-  } = useCommonGalleryPageData();
+    data: allData,
+    isLoading: isLoadingAll,
+  } = useGalleries(page);
 
-  const galleries = galleryList ?? [];
-  const categoriesList = galleryCategoriesList ?? [];
-  const status = galleryStatus;
+  const {
+    data: categoryData,
+    isLoading: isLoadingCategory,
+  } = useGalleriesByCategory(active, page);
 
-  const categoryMap: Record<number, string> = {};
+  const galleries: Gallery[] = isAll
+    ? (allData?.results ?? allData?.data?.results ?? [])
+    : (categoryData?.data?.data ?? []);
 
-  categoriesList.forEach((cat) => {
-    categoryMap[cat.id] = cat.name?.trim().toUpperCase();
-  });
+  const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-  const displayCategories = [
-    "ALL",
-    ...Array.from(
-      new Set(
-        categoriesList
-          .map((cat) => cat.name?.trim().toUpperCase())
-          .filter(Boolean)
-      )
-    ),
+  const PAGE_SIZE = 10;
+
+  const totalPages = isAll
+    ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
+    : (categoryData?.data?.total_pages ?? 0);
+
+
+  // categories
+  const { data: galleryCategories = [] } = useGetGalleryCategories();
+
+  const categories = [
+    { name: "ALL", slug: "ALL" },
+    ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  const displayImages = galleries.map((gallery) => ({
-    id: gallery.id,
-    src: gallery.image,
-    category:
-      categoryMap[gallery.category]?.trim().toUpperCase() ??
-      "UNCATEGORIZED",
-    alt: gallery.name,
-  }));
-
-  const filtered =
-    active === "ALL"
-      ? displayImages
-      : displayImages.filter(
-          (img) =>
-            img.category.trim().toUpperCase() ===
-            active.trim().toUpperCase()
-        );
-
-  const PAGE_SIZE = 9;
-  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
-  const safePage = Math.min(currentPage, totalPages || 1);
-  const paginatedImages = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
-  );
+  useEffect(() => {
+    if (!isLoading && galleries.length > 0) {
+      galleryRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [page, active, isLoading]);
 
   return (
     <div>
@@ -103,21 +96,24 @@ const Photos = () => {
           className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          {displayCategories.map((cat) => (
+          {categories.map((cat) => (
             <button
-              key={cat}
+              key={cat.slug}
               onClick={() => {
-                setActive(cat);
-                setCurrentPage(1);
-                setSelectedImage(null);
+                setActive(cat.slug);
+                setPage(1);
+
+                galleryRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
               }}
-              className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${
-                active === cat
-                  ? "text-light-4 font-medium"
-                  : "text-neutral-8 hover:text-light-4"
-              }`}
+              className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
+                ? "text-light-4 font-medium"
+                : "text-neutral-8 hover:text-light-4"
+                }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -135,14 +131,17 @@ const Photos = () => {
       </div>
 
       {/* ─── Image Grid ─── */}
-      <main className="bg-neutral-1 container mx-auto py-10">
-        {status === "loading" && galleries.length === 0 ? (
+      <main
+        ref={galleryRef}
+        className="bg-neutral-1 container mx-auto py-10"
+      >
+        {isLoading && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p className="text-neutral-8 text-lg">
               Loading gallery...
             </p>
           </div>
-        ) : filtered.length === 0 ? (
+        ) : galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p
               className="text-neutral-8 text-lg"
@@ -152,22 +151,23 @@ const Photos = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-5">
-            {paginatedImages.map((img) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {galleries.map((img) => (
               <div
                 key={img.id}
                 className="relative overflow-hidden group cursor-pointer"
                 style={{ height: "430px" }}
                 onClick={() =>
                   setSelectedImage({
-                    src: img.src,
-                    alt: img.alt || "Gallery Image",
+                    src: img.image,
+                    alt: img.name || "Gallery Image",
                   })
                 }
               >
+
                 <Image
-                  src={img.src}
-                  alt={img.alt || "Gallery Image"}
+                  src={getImageUrl(img.image)}
+                  alt={img.name || "Gallery Image"}
                   fill
                   unoptimized
                   className="object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
@@ -179,51 +179,49 @@ const Photos = () => {
             ))}
           </div>
         )}
-
-        {filtered.length > PAGE_SIZE && (
-          <div className="mt-10 flex items-center justify-center">
-            <Pagination
-              currentPage={safePage}
-              totalPages={totalPages}
-              onPageChange={(page) => {
-                setCurrentPage(page);
-                setSelectedImage(null);
-              }}
-            />
-          </div>
-        )}
       </main>
 
-      {/* ─── Image Popover / Lightbox ─── */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setSelectedImage(null)}
         >
-          {/* Close button */}
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-6 right-6 text-white hover:text-light-4 transition-colors cursor-pointer"
-            aria-label="Close"
-          >
-            <X size={32} />
-          </button>
-
-          {/* Image container - stop propagation so clicking image itself doesn't close */}
           <div
-            className="relative w-full max-w-4xl h-[80vh]"
+            className="relative max-w-6xl w-full max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              src={selectedImage.src}
-              alt={selectedImage.alt}
-              fill
-              unoptimized
-              className="object-contain"
-            />
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition hover:bg-white/20"
+              aria-label="Close image"
+            >
+              <X size={25} strokeWidth={2} />
+            </button>
+
+            <div className="relative w-full h-[80vh]">
+              <Image
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                fill
+                unoptimized
+                className="object-contain rounded-lg"
+              />
+            </div>
           </div>
         </div>
       )}
+
+      {/* Pagination */}
+      <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={(newPage) => {
+            setPage(newPage);
+          }}
+        />
+      </div>
     </div>
   );
 };
