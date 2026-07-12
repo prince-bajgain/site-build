@@ -16,7 +16,7 @@ type FormErrors = {
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="text-red-500 text-xs mt-1">{message}</p>;
+  return <p className="text-secondary text-xs mt-1">{message}</p>;
 }
 
 export const ContactSection = () => {
@@ -106,7 +106,7 @@ export const ContactSection = () => {
 
   const inputClass = (field: keyof FormErrors) =>
     `w-full border-b pb-3 text-sm bg-transparent outline-none transition-colors placeholder:text-neutral-300 ${errors[field]
-      ? "border-red-400 focus:border-red-400"
+      ? "border-secondary/40 focus:border-secondary/40"
       : "border-neutral-300 focus:border-light-4"
     }`;
 
@@ -114,14 +114,14 @@ export const ContactSection = () => {
     <div>
 
       {/* ─── Contact Section ─── */}
-      <main className="bg-neutral-1 min-h-screen py-20 px-6 lg:px-10">
+      <main className="bg-white min-h-screen py-20">
         <div className="container mx-auto">
 
           {/* Header */}
           <div className="text-center mb-14">
             <h1
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-5xl md:text-6xl font-light text-neutral-11 mb-2 leading-tight"
+              className="text-5xl md:text-6xl font-light text-accent mb-2 leading-tight"
             >
               Get In Touch
             </h1>
@@ -129,7 +129,7 @@ export const ContactSection = () => {
               <Image src="/Line(2).png" alt="line" unoptimized width={324} height={24} />
             </div>
             <p
-              className="text-neutral-9 text-[15px] leading-relaxed max-w-md mx-auto"
+              className="text-accent/70 text-[15px] leading-relaxed max-w-md mx-auto"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               Whether you have a question about our suites or wish to make a
@@ -144,7 +144,7 @@ export const ContactSection = () => {
             <div className="border border-neutral-2 shadow-sm p-8 lg:p-10">
               <h2
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-3xl font-light text-neutral-11 mb-8"
+                className="text-3xl font-light text-accent mb-8"
               >
                 Send a Message
               </h2>
@@ -157,10 +157,10 @@ export const ContactSection = () => {
                   {/* Full Name */}
                   <div>
                     <label
-                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      className="block text-[14px] text-accent mb-3 tracking-wide"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
-                      First name <span className="text-red-500">*</span>
+                      First name <span className="text-secondary">*</span>
                     </label>
                     <input
                       type="text"
@@ -176,10 +176,10 @@ export const ContactSection = () => {
                   {/* Email */}
                   <div>
                     <label
-                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      className="block text-[14px] text-accent mb-3 tracking-wide"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
-                      Email <span className="text-red-500">*</span>
+                      Email <span className="text-secondary">*</span>
                     </label>
                     <input
                       type="email"
@@ -187,7 +187,7 @@ export const ContactSection = () => {
                       value={formData.email}
                       onChange={handleChange}
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                      className={`${inputClass("email")} text-neutral-800`}
+                      className={`${inputClass("email")} text-accent`}
                     />
                     <FieldError message={errors.email} />
                   </div>
@@ -195,10 +195,10 @@ export const ContactSection = () => {
                   {/* Phone */}
                   <div>
                     <label
-                      className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                      className="block text-[14px] text-accent mb-3 tracking-wide"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
-                      Phone <span className="text-red-500">*</span>
+                      Phone <span className="text-secondary">*</span>
                     </label>
                     <input
                       type="text"
@@ -207,7 +207,7 @@ export const ContactSection = () => {
                       onChange={handleChange}
                       placeholder="+977 9800000000"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                      className={`${inputClass("phone_number")} text-neutral-800`}
+                      className={`${inputClass("phone_number")} text-accent`}
                     />
                     <FieldError message={errors.phone_number} />
                   </div>
@@ -216,10 +216,10 @@ export const ContactSection = () => {
                 {/* Message */}
                 <div>
                   <label
-                    className="block text-[14px] text-neutral-9 mb-3 tracking-wide"
+                    className="block text-[14px] text-accent mb-3 tracking-wide"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   >
-                    Message <span className="text-red-500">*</span>
+                    Message <span className="text-secondary">*</span>
                   </label>
                   <textarea
                     rows={6}
@@ -227,7 +227,7 @@ export const ContactSection = () => {
                     value={formData.message}
                     onChange={handleChange}
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    className={`${inputClass("message")} text-neutral-800 resize-none`}
+                    className={`${inputClass("message")} text-accent resize-none`}
                   />
                   <FieldError message={errors.message} />
                 </div>
@@ -237,7 +237,7 @@ export const ContactSection = () => {
                   onClick={handleSubmit}
                   type="submit"
                   disabled={contactMutation.isPending}
-                  className="w-full bg-light-4 hover:bg-red-800 text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer disabled:opacity-60"
+                  className="w-full bg-light-4 hover:bg-secondary text-neutral-1 text-xs font-bold tracking-[0.22em] uppercase py-4 transition-colors duration-200 cursor-pointer disabled:opacity-60"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
                   {contactMutation.isPending ? "Sending..." : "Send Message"}
@@ -252,7 +252,7 @@ export const ContactSection = () => {
               <div className="flex flex-col gap-6 pb-4">
                 {contactInfo.map((item, index) => (
                   <div key={index} className="flex items-center gap-4">
-                    <div className="w-10 h-10 border border-red-200 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 border flex items-center justify-center shrink-0">
                       {item.icon}
                     </div>
                     <span

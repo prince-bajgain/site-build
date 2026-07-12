@@ -7,7 +7,7 @@ import Image from "next/image";
 
 function ReviewCard({ review }: { review: any }) {
   return (
-    <div className="flex flex-col items-center text-center  py-10 bg-neutral-1 shadow-xl">
+    <div className="flex flex-col items-center text-center py-10 bg-white shadow-xl">
       {/* Avatar */}
       <div className="relative w-16 h-16 rounded-full overflow-hidden mb-5 shrink-0">
         <Image
@@ -23,7 +23,7 @@ function ReviewCard({ review }: { review: any }) {
       {/* Name */}
       <h3
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-2xl font-light text-neutral-11 mb-0"
+        className="text-2xl font-light text-accent mb-0"
         dangerouslySetInnerHTML={{
           __html: review.name || "",
         }}>
@@ -41,7 +41,7 @@ function ReviewCard({ review }: { review: any }) {
       </div>
 
       {/* Quote */}
-      <p className="text-sm text-neutral-9 leading-normal font-light"
+      <p className="text-sm text-accent/70 leading-normal font-light"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         dangerouslySetInnerHTML={{
           __html: review.quote || "",
@@ -75,13 +75,13 @@ const GuestSection = () => {
       : [];
 
   return (
-    <section className="bg-neutral-2 py-16 lg:py-20">
+    <section className="bg-background py-16 lg:py-20">
       <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
           <p
-            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            className="text-[12px] font-light tracking-[0.25em] text-secondary uppercase mb-2 flex items-center justify-center"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Guest Review
@@ -89,7 +89,7 @@ const GuestSection = () => {
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
+            className="text-5xl md:text-6xl font-light text-accent mb-0 leading-tight flex items-center justify-center"
           >
             What our customer says
           </h2>

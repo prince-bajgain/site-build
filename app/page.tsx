@@ -189,7 +189,10 @@ const resolveCurrentOrganization = (
 
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
+
+  console.log("Inside Metadata")
   const data = await getCommonHomePageData();
+  console.log("MEtadata Response:",data)
 
   return {
     title: data?.header_and_hero?.title ?? "",
@@ -213,6 +216,9 @@ export default async function Page() {
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
+
+  console.log("frontendOrigin",frontendOrigin)
+  console.log("frotnendLoginUrl",frontendLoginUrl)
 
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (APP_HOSTNAMES.has(hostname)) {

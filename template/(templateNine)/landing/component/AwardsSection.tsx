@@ -10,7 +10,7 @@ import { getImageUrl } from "@/utils/getImageUrl";
 
 function AwardCard({ award }: { award: any }) {
   return (
-    <div className="flex flex-col items-center text-center px-8 py-12 bg-neutral-1 shadow-lg hover:shadow-xl transition-all duration-300">
+    <div className="flex flex-col items-center text-center py-6 bg-white px-4 shadow-lg hover:shadow-xl transition-all duration-300">
       <Image
         src={getImageUrl(award.image)}
         alt={award.title}
@@ -23,7 +23,7 @@ function AwardCard({ award }: { award: any }) {
       {/* Title */}
       <h3
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-xl font-light text-[#1A1A2E] mb-1 leading-snug"
+        className="text-xl font-light text-accent mb-1 leading-snug"
         dangerouslySetInnerHTML={{
           __html: award.title || "",
         }}>
@@ -31,7 +31,7 @@ function AwardCard({ award }: { award: any }) {
       </h3>
 
       {/* Description */}
-      <p className="text-sm text-neutral-500 leading-[1.45] font-light"
+      <p className="text-sm text-accent/70 leading-[1.45] font-light text-justify"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
         dangerouslySetInnerHTML={{
           __html: award.description || "",
@@ -50,13 +50,13 @@ const AwardsSection = () => {
   );
 
   return (
-    <section className="bg-neutral-2 py-16 lg:py-20">
+    <section className="bg-background py-16 lg:py-20">
       <div className="container mx-auto   ">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
           <p
-            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            className="text-[12px] font-light tracking-[0.25em] text-secondary uppercase mb-2 flex items-center justify-center"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Awards
@@ -64,7 +64,7 @@ const AwardsSection = () => {
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
+            className="text-5xl md:text-6xl font-light text-accent mb-0 leading-tight flex items-center justify-center"
           >
             Award & Recognition
           </h2>
@@ -89,7 +89,7 @@ const AwardsSection = () => {
                 <AwardCard key={award.id} award={award} />
               )) : (
                 <div
-                  className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide'
+                  className='col-span-full text-lg text-center text-accent font-light tracking-wide'
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   No Awards Available
                 </div>

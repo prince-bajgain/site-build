@@ -72,17 +72,21 @@ const Navbar = () => {
                     </Link>
 
                     {/* DESKTOP MENU */}
-                    <div className="hidden md:flex items-center gap-6 lg:gap-8 ">
+                    <div className="hidden md:flex items-center gap-6 lg:gap-8">
                         {links.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.path}
-                                className={`${inter.className} transition-colors  text-[14px] font-medium uppercase ${pathname === link.path
-                                    ? "text-white"
-                                    : "text-accent hover:text-foreground/80"
+                                className={`${inter.className} group relative inline-block transition-colors text-[14px] font-medium  ${pathname === link.path
+                                        ? "text-white"
+                                        : "text-accent hover:text-foreground/80"
                                     }`}
                             >
                                 {link.name}
+                                <span
+                                    className={`absolute left-0 -bottom-1 h-[1.5px] w-full bg-current origin-left transition-transform duration-300 ease-out
+                    ${pathname === link.path ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                                />
                             </Link>
                         ))}
                     </div>

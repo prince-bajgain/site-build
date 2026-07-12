@@ -10,13 +10,13 @@ const RoomSection = () => {
   const { room_types, status } = useAppSelector((state) => state.websiteContent);
 
   return (
-    <section className="bg-neutral-2 py-16 lg:py-20">
+    <section className="bg-background py-16 lg:py-20">
       <div className="container mx-auto">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-14">
           <p
-            className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2 flex items-center justify-center"
+            className="text-[12px] font-light tracking-[0.25em] text-secondary uppercase mb-2 flex items-center justify-center"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Accommodations
@@ -24,7 +24,7 @@ const RoomSection = () => {
 
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-5xl md:text-6xl font-light text-neutral-11 mb-0 leading-tight flex items-center justify-center"
+            className="text-5xl md:text-6xl font-light text-accent mb-0 leading-tight flex items-center justify-center"
           >
             Rooms & Suites
           </h2>
@@ -58,7 +58,7 @@ const RoomSection = () => {
               room_types.map((room) => (
                 <div
                   key={room.id}
-                  className="shadow-sm hover:shadow-lg transition overflow-hidden bg-neutral-1"
+                  className="shadow-sm hover:shadow-lg transition overflow-hidden bg-white"
                 >
                 {/* Image */}
                 <div className="relative h-80 w-full cursor-pointer"
@@ -75,7 +75,7 @@ const RoomSection = () => {
                 {/* Content */}
                 <div className="p-6">
                   <h3
-                    className="text-2xl md:text-3xl font-light mb-3"
+                    className="text-2xl md:text-3xl font-light mb-3 text-accent"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   >
                     {room.name}
@@ -89,7 +89,7 @@ const RoomSection = () => {
                   </p> */}
 
                   <p
-                    className="text-light-4 font-light tracking-wide"
+                    className="text-secondary font-light tracking-wide"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   >
                     FROM ${room?.starting_price}/NIGHT
@@ -99,7 +99,7 @@ const RoomSection = () => {
             ))
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
-              <p className="text-center text-neutral-9">No room types available</p>
+              <p className="text-center text-accent">No room types available</p>
             </div>
           )
           }
