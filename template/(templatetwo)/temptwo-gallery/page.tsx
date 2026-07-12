@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Inter } from "next/font/google";
 import {
@@ -20,9 +20,12 @@ export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [page, setPage] = useState(1);
 
-  // This ref now wraps BOTH the filter buttons and the grid,
-  // so scrolling to it keeps the category name visible instead
-  // of jumping straight to the images.
+  // NEW: which image (if any) is currently open in the popup
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+
   const galleryRef = useRef<HTMLDivElement>(null);
 
   const isAll = activeCategory === "ALL";
@@ -61,6 +64,23 @@ export default function Gallery() {
     });
   };
 
+  // NEW: close the popup on Escape, and lock body scroll while it's open
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedImage]);
 
   return (
     <>
@@ -134,21 +154,26 @@ export default function Gallery() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
-                {galleries.map((img) => (
-                  <div
-                    key={img.id}
-                    className="relative w-full h-72 overflow-hidden group cursor-pointer"
-                  >
-                    <Image
-                      src={getImageUrl(img.image) || "/placeholder.jpg"}
-                      alt={img.name || "Gallery image"}
-                      fill
-                      unoptimized
-                      sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                ))}
+                {galleries.map((img) => {
+                  const src = getImageUrl(img.image) || "/placeholder.jpg";
+                  const alt = img.name || "Gallery image";
+                  return (
+                    <div
+                      key={img.id}
+                      onClick={() => setSelectedImage({ src, alt })}
+                      className="relative w-full h-72 overflow-hidden group cursor-pointer"
+                    >
+                      <Image
+                        src={src}
+                        alt={alt}
+                        fill
+                        unoptimized
+                        sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  );
+                })}
               </div>
             )}
 
@@ -166,6 +191,49 @@ export default function Gallery() {
           </div>
         </section>
       </div>
+
+      {/* IMAGE POPUP / LIGHTBOX */}
+      {selectedImage && (
+        <div
+          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close"
+            className="absolute top-5 right-5 sm:top-8 sm:right-8 text-white/80 hover:text-white transition-colors cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+
+          {/* Image itself — stop propagation so clicking the image doesn't close it */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl h-[80vh]"
+          >
+            <Image
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              fill
+              unoptimized
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }
