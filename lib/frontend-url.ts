@@ -1,11 +1,12 @@
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
 
 export const APP_FRONTEND_HOST =
-  process.env.NEXT_PUBLIC_APP_FRONTEND_HOST || "app.sajilows.com";
+  process.env.NEXT_PUBLIC_APP_FRONTEND_HOST || "app.sajilows.com" || "sajilows-app.hamroyouthit.com";
 
 const APP_FRONTEND_HOST_ALIASES = new Set([
   "app.sajilows.com",
   "app.sajillows.com",
+  "sajilows-app.hamroyouthit.com"
 ]);
 
 const extractHostLikeValue = (value: string) => {
