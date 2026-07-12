@@ -32,6 +32,9 @@ export default function AwardsTable({
     onEditDetails,
     onMoveToTrash,
 }: AwardsTableProps) {
+    useEffect(()=>{
+        console.log(awards[1].description)
+    },[awards])
     return (
         <Table className="table-fixed">
             <TableHeader className="bg-muted/30">
@@ -60,9 +63,9 @@ export default function AwardsTable({
                         <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
                             {award.title}
                         </TableCell>
-                        <TableCell className="px-2 py-4 text-center text-sm font-medium text-foreground">
+                        <TableCell className="px-2 py-4 overflow-hidden line-clamp-2 text-center text-sm font-medium text-foreground">
                              <div
-                                className="line-clamp-2 block text-balance"
+                                className="line-clamp-2 block h-5 text-balance text-center"
                                 dangerouslySetInnerHTML={{ __html: award.description ?? "" }}
                             />
                         </TableCell>
