@@ -34,7 +34,7 @@ function RoomCard({ room }: { room: Room }) {
             <div className="pt-5 pb-6  px-4">
                 <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    className="text-neutral-11 text-3xl font-light mb-3"
+                    className="text-accent text-3xl font-light mb-3"
                 >
                     {room.name}
                 </h3>
@@ -43,20 +43,20 @@ function RoomCard({ room }: { room: Room }) {
                     {room.facilities?.map((facility: any, index) => (
                         <span
                             key={index}
-                            className="flex items-center text-sm text-neutral-500"
+                            className="flex items-center text-sm text-accent/70"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
                             {facility.name}
 
                             {index < room.facilities.length - 1 && (
-                                <span className="mx-2 text-neutral-300">|</span>
+                                <span className="mx-2 text-accent">|</span>
                             )}
                         </span>
                     ))}
                 </div>
 
                 {/* Price */}
-                <p className="mt-6 text-light-4 text-[18px] tracking-wide font-medium"
+                <p className="mt-6 text-secondary text-[18px] tracking-wide font-medium"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     Rs {room.price.toLocaleString()}/Night
                 </p>
@@ -149,12 +149,12 @@ const Retreats = () => {
                 />
 
                 {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-black/35 z-10" />
+                <div className="absolute inset-0 bg-accent/35 z-10" />
 
                 {/* Heading */}
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
+                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
                     <h1
-                        className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
+                        className="text-4xl font-bold text-white md:text-5xl lg:text-7xl"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
                         Rooms & Suites
@@ -162,10 +162,10 @@ const Retreats = () => {
                 </div>
             </section>
 
-            <main className="bg-neutral-2 ">
+            <main className="bg-background">
                 {/* ─── Filter Tabs ─── */}
                 <div className="pt-12 pb-0">
-                    <div className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap">
+                    <div className="flex items-center justify-center gap-10 container flex-wrap">
                         {categories.map((cat, index) => (
                             <button
                                 key={index}
@@ -174,8 +174,8 @@ const Retreats = () => {
                                     setPage(1)
                                 }}
                                 className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${activeCategory === cat
-                                    ? "text-light-4 font-medium"
-                                    : "text-neutral-8 hover:text-light-4"
+                                    ? "text-secondary font-medium"
+                                    : "text-accent hover:text-secondary"
                                     }`}
                             >
                                 {cat}
@@ -209,7 +209,7 @@ const Retreats = () => {
                                 ))
                             ) : (
                                 <div
-                                    className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+                                    className='col-span-full text-lg text-center text-accent font-light tracking-wide py-10'
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     No Rooms Available
                                 </div>

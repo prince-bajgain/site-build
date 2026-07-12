@@ -9,13 +9,13 @@ export default function PrivacyPolicyPage() {
   const {data: privacyData} = usePrivacy();
   const {data: bannerData} = useBanners();
   return (
-    <div className="bg-neutral-2 min-h-screen ">
-      <div className="mx-auto py-18 md:py-26">
+    <div className="bg-background min-h-screen ">
+      <div className="mx-auto">
 
         <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/>
         
 
-        <div className="py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-neutral-9  " dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
+        <div className="py-20 container text-[15px] leading-[1.85] text-accent/70" dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
 
         </div>
       </div>

@@ -62,7 +62,7 @@ export default function RoomDetailPage({
     if (!room) {
         return (
             <div className="min-h-screen pt-20">
-                <p className="text-2xl text-neutral-500">
+                <p className="text-2xl text-accent">
                     Room not found.
                 </p>
             </div>
@@ -72,12 +72,12 @@ export default function RoomDetailPage({
     const mainImage = room.main_image ? getImageUrl(room.main_image) : (room.room_image?.[0]?.image ? getImageUrl(room.room_image[0].image) : "/placeholder.jpg");
 
     return (
-        <div className="min-h-screen bg-neutral-1 mx-auto container py-10 lg:pt-24">
+        <div className="min-h-screen bg-background mx-auto container py-10 lg:pt-24">
             <div className="flex flex-col lg:flex-row">
 
                 {/* IMAGE */}
                 <div className="relative w-full lg:w-1/2 h-100 sm:h-125 lg:h-screen lg:sticky lg:top-0">
-                    <div className="absolute inset-0 bg-black/30"></div>
+                    <div className="absolute inset-0 bg-accent/30"></div>
 
                     <Image
                         src={mainImage}
@@ -93,18 +93,18 @@ export default function RoomDetailPage({
                 {/* DETAILS */}
                 <div className="w-full lg:w-1/2 px-8 md:px-14 lg:px-16 py-10 lg:py-16 flex flex-col justify-center">
 
-                    <h1 className="text-4xl md:text-5xl font-light text-neutral-900 mb-2"
+                    <h1 className="text-4xl md:text-5xl font-light text-accent mb-2"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         {room.name}
                     </h1>
 
-                    <p className="text-base text-neutral-500 mb-8"
+                    <p className="text-base text-accent/70 mb-8"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         {room.capacity} Guest · {room.room_type.name}
                     </p>
 
 
-                    <h2 className="text-2xl font-light text-neutral-800 mb-6"
+                    <h2 className="text-2xl font-light text-accent mb-6"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         Facilities
                     </h2>
@@ -113,7 +113,7 @@ export default function RoomDetailPage({
                         {room.facilities?.map((facility, index) => (
                             <div
                                 key={index}
-                                className="flex  gap-3 text-neutral-600"
+                                className="flex  gap-3 text-accent/70"
                             >
                                 <span
                                     className="text-sm"
@@ -127,22 +127,22 @@ export default function RoomDetailPage({
                         ))}
                     </div>
 
-                    <hr className="border-neutral-200 mb-8" />
+                    <hr className="border-accent/30 mb-8" />
 
                     {/* PRICE */}
-                    <p className="text-xs tracking-[0.15em] uppercase text-neutral-400 mb-2"
+                    <p className="text-xs tracking-[0.15em] uppercase text-accent/70 mb-2"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         Total Price
                     </p>
 
-                    <p className="text-3xl md:text-4xl font-light text-neutral-900 mb-8"
+                    <p className="text-3xl md:text-4xl font-light text-accent mb-8"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                         Rs {room.price.toLocaleString()}/Night
                     </p>
 
                     {/* BUTTONS */}
                     <button
-                        className="w-full py-4 bg-light-4 hover:bg-red-800 text-neutral-1 text-[12px] tracking-[0.2em] uppercase font-light transition-colors mb-4 cursor-pointer"
+                        className="w-full py-4 bg-secondary hover:bg-secondary text-white text-[12px] tracking-[0.2em] uppercase font-light transition-colors mb-4 cursor-pointer"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         onClick={() => router.push(`/hotelrooms/${room.slug}/booking`)}
                     >
@@ -150,7 +150,7 @@ export default function RoomDetailPage({
                     </button>
 
                     <button
-                        className="w-full py-4 border border-light-4 text-light-4 hover:bg-red-50 text-[12px] tracking-[0.2em] uppercase font-light transition-colors"
+                        className="w-full py-4 border border-secondary text-secondary hover:bg-secondary text-[12px] tracking-[0.2em] uppercase font-light transition-colors"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
                         Contact Us
