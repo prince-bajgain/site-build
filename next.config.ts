@@ -6,28 +6,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-      {
         protocol: "http",
-        hostname: "templates-api.hamroyouthit.com",
+        hostname: "**",
         pathname: "/**",
       },
       {
         protocol: "https",
-        hostname: "templates-api.hamroyouthit.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "http",
-        hostname: "api.sajilows.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "api.sajilows.com",
+        hostname: "**",
         pathname: "/**",
       },
     ],
