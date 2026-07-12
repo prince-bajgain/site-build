@@ -22,12 +22,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "http",
-        hostname: "**.templates-api.hamroyouthit.com",
+        hostname: "api.sajilows.com",
         pathname: "/**",
       },
       {
         protocol: "https",
-        hostname: "**.templates-api.hamroyouthit.com",
+        hostname: "api.sajilows.com",
         pathname: "/**",
       },
     ],
