@@ -83,10 +83,10 @@ export default function HotelDarbarHero() {
             />
 
             {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/45" />
+            <div className="absolute inset-0 bg-accent/45" />
 
             {/* Hero Text */}
-            <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center pt-68">
+            <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center pt-68">
                 <h1
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-5xl md:text-6xl lg:text-7xl font-light text-neutral-1 leading-tight mb-3 max-w-4xl"
@@ -101,11 +101,11 @@ export default function HotelDarbarHero() {
             </div>
 
             {/* Booking Bar */}
-            <div className="absolute bottom-15 left-1/2 z-20 w-[96%] max-w-7xl -translate-x-1/2 bg-neutral-1 p-3 shadow-2xl md:p-2">
+            <div className="container absolute bottom-15 left-1/2 z-20 w-[96%] -translate-x-1/2 bg-neutral-1 p-3 shadow-2xl md:p-2">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
 
                     {/* Check In */}
-                    <div className="flex flex-col justify-center px-4">
+                    <div className="flex flex-col justify-center">
                         <label className="text-[11px] font-light tracking-[0.2em] uppercase text-neutral-11 mb-2"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             Check-In
@@ -115,12 +115,12 @@ export default function HotelDarbarHero() {
                                 <Button
                                     variant="outline"
                                     className={cn(
-                                        "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                        "w-full h-12 justify-start text-secondary text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all",
                                         !checkIn && "text-slate-400 font-medium",
-                                        errors.checkIn && "border-red-400 hover:border-red-400"
+                                        errors.checkIn && "secondary/60 hover:secondary/60"
                                     )}
                                 >
-                                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                                     {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
                                 </Button>
                             </PopoverTrigger>
@@ -147,12 +147,12 @@ export default function HotelDarbarHero() {
                                 <Button
                                     variant="outline"
                                     className={cn(
-                                        "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                                        "w-full h-12 justify-start text-secondary text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
                                         !checkOut && "text-slate-400 font-medium",
-                                        errors.checkOut && "border-red-400 hover:border-red-400"
+                                        errors.checkOut && "secondary/60 hover:secondary/60"
                                     )}
                                 >
-                                    <CalendarIcon className="mr-3 h-4 w-4 text-yellow-500" strokeWidth={2.5} />
+                                    <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
                                     {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
                                 </Button>
                             </PopoverTrigger>
@@ -181,8 +181,8 @@ export default function HotelDarbarHero() {
                             >
                                 <SelectTrigger
                                     className={cn(
-                                        "h-12 w-50 border-slate-100 rounded-2xl font-bold px-5 bg-white text-amber-500 hover:bg-slate-50 hover:border-slate-200 transition-all",
-                                        errors.room && "border-red-400 hover:border-red-400"
+                                        "h-12 w-50 border-slate-100 rounded-2xl font-bold px-5 bg-white text-accent hover:bg-slate-50 hover:border-slate-200 transition-all",
+                                        errors.room && "secondary/60 hover:secondary/60"
                                     )}
                                 >
                                     <SelectValue placeholder="Select a room category" />
@@ -204,7 +204,7 @@ export default function HotelDarbarHero() {
                     <div className="flex items-center justify-center px-2">
                         <Button
                             onClick={handleCheckAvailability}
-                            className="w-50 rounded-none bg-light-4 hover:bg-red-800 text-neutral-1 text-[11px] font-light tracking-[0.18em] uppercase px-2 py-2 lg:py-0 transition-colors duration-200 cursor-pointer whitespace-nowrap h-13"
+                            className="w-50 rounded-none bg-light-4 hover:bg-secondary text-neutral-1 text-[11px] font-light tracking-[0.18em] uppercase px-2 py-2 lg:py-0 transition-colors duration-200 cursor-pointer whitespace-nowrap h-13"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
                             Check Availability
