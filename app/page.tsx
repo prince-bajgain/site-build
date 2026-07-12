@@ -189,18 +189,28 @@ const resolveCurrentOrganization = (
 
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
+  try {
+    console.log("1. generateMetadata started");
 
-  console.log("Inside Metadata")
-  const data = await getCommonHomePageData();
-  console.log("MEtadata Response:",data)
+    const data = await getCommonHomePageData();
 
-  return {
-    title: data?.header_and_hero?.title ?? "",
-    description: data?.header_and_hero?.sub_title ?? "",
-    icons: {
-      icon: data?.header_and_hero?.logo || "",
-    },
-  };
+    console.log("2. getCommonHomePageData succeeded", data);
+
+    return {
+      title: data?.header_and_hero?.title ?? "",
+      description: data?.header_and_hero?.sub_title ?? "",
+      icons: {
+        icon: data?.header_and_hero?.logo || "",
+      },
+    };
+  } catch (error) {
+    console.error("generateMetadata failed:", error);
+
+    return {
+      title: "Sajilows",
+      description: "",
+    };
+  }
 }
 
 
