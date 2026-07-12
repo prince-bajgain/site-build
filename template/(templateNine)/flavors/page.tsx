@@ -61,11 +61,11 @@ const Flavors = () => {
                     className="object-cover object-center"
                 />
 
-                <div className="absolute inset-0 bg-black/35 z-10" />
+                <div className="absolute inset-0 bg-accent/35 z-10" />
 
                 <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
                     <h1
-                        className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
+                        className="text-4xl font-bold text-white md:text-5xl lg:text-7xl"
                         style={{
                             fontFamily: "'Cormorant Garamond', serif",
                         }}
@@ -76,11 +76,11 @@ const Flavors = () => {
             </section>
 
             {/* Menu Section */}
-            <main className="bg-neutral-2">
+            <main className="bg-background">
                 {/* Category Tabs */}
                 <div className="pt-14 pb-0">
                     <div
-                        className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
+                        className="flex items-center justify-center gap-10 flex-wrap"
                         style={{
                             fontFamily: "'Cormorant Garamond', serif",
                         }}
@@ -88,8 +88,8 @@ const Flavors = () => {
                         <button
                             onClick={() => setActive("All")}
                             className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === "All"
-                                ? "text-light-4 font-medium"
-                                : "text-neutral-8 hover:text-light-4"
+                                ? "text-secondary font-medium"
+                                : "text-accent hover:text-secondary"
                                 }`}
                         >
                             All
@@ -100,8 +100,8 @@ const Flavors = () => {
                                 key={category.id}
                                 onClick={() => setActive(category.name)}
                                 className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === category.name
-                                    ? "text-light-4 font-medium"
-                                    : "text-neutral-8 hover:text-light-4"
+                                    ? "text-secondary font-medium"
+                                    : "text-accent hover:text-secondary"
                                     }`}
                             >
                                 {category.name}
@@ -124,7 +124,7 @@ const Flavors = () => {
                 <div className="container mx-auto py-10 ">
                     {filteredItems.length === 0 ? (
                         <div
-                            className="text-center text-gray-500"
+                            className="text-center text-accent/70"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
                             No menu items found.
@@ -134,14 +134,14 @@ const Flavors = () => {
                             {filteredItems.map((item) => (
                                 <div
                                     key={item.id}
-                                    className="flex items-center justify-between border border-neutral-1 px-4 py-4 hover:bg-neutral-3 shadow-md transition-colors duration-200 cursor-pointer"
+                                    className="flex items-center justify-between border border-accent/35 px-4 py-4 hover:bg-accent/10 shadow-md transition-colors duration-200 cursor-pointer"
                                 >
                                     <span
                                         style={{
                                             fontFamily:
                                                 "'Cormorant Garamond', serif",
                                         }}
-                                        className="text-neutral-11 text-[18px] font-medium"
+                                        className="text-accent text-[18px] font-medium"
                                         dangerouslySetInnerHTML={{
                                             __html: item.name || "",
                                         }}>
@@ -149,7 +149,7 @@ const Flavors = () => {
                                     </span>
 
                                     <span
-                                        className="text-light-4 text-[18px] font-medium tracking-wide whitespace-nowrap ml-4"
+                                        className="text-secondary text-[18px] font-medium tracking-wide whitespace-nowrap ml-4"
                                         style={{
                                             fontFamily:
                                                 "'Cormorant Garamond', serif",

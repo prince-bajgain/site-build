@@ -136,7 +136,7 @@ export default function GuestInfo({
 
   return (
     <>
-      <h2 className="text-xl font-bold text-[#2a2218] mb-7 font-serif">
+      <h2 className="text-xl font-bold text-accent mb-7 font-serif">
         Guest Information
       </h2>
 
@@ -144,7 +144,7 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-6">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-neutral-9">
+          <label className="text-[10px] uppercase font-bold text-accent">
             First Name
           </label>
           <input
@@ -154,12 +154,12 @@ export default function GuestInfo({
             className="border-b border-neutral-9 py-2 text-sm outline-none"
           />
           {showError("firstName", firstName) && (
-            <p className="text-red-500 text-xs">Required</p>
+            <p className="text-secondary text-xs">Required</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-neutral-9">
+          <label className="text-[10px] uppercase font-bold text-accent">
             Last Name
           </label>
           <input
@@ -169,7 +169,7 @@ export default function GuestInfo({
             className="border-b border-neutral-9 py-2 text-sm outline-none"
           />
           {showError("lastName", lastName) && (
-            <p className="text-red-500 text-xs">Required</p>
+            <p className="text-secondary text-xs">Required</p>
           )}
         </div>
       </div>
@@ -178,7 +178,7 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-6">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-neutral-9">
+          <label className="text-[10px] uppercase font-bold text-accent">
             Phone Number
           </label>
 
@@ -190,16 +190,16 @@ export default function GuestInfo({
           />
 
           {touched.phoneNumber && !phoneNumber && (
-            <p className="text-red-500 text-xs">Required</p>
+            <p className="text-secondary text-xs">Required</p>
           )}
 
           {touched.phoneNumber && phoneNumber && !isPhoneValid && (
-            <p className="text-red-500 text-xs">Invalid phone</p>
+            <p className="text-secondary text-xs">Invalid phone</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-neutral-9">
+          <label className="text-[10px] uppercase font-bold text-accent">
             Email
           </label>
           <input
@@ -209,12 +209,12 @@ export default function GuestInfo({
             className="border-b border-neutral-9 py-2 text-sm outline-none"
           />
           {showError("email", email) && (
-            <p className="text-red-500 text-xs">Required</p>
+            <p className="text-secondary text-xs">Required</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase font-bold text-neutral-9">
+          <label className="text-[10px] uppercase font-bold text-accent">
             Special Requests
           </label>
           <textarea
@@ -231,7 +231,7 @@ export default function GuestInfo({
 
         <button
           onClick={onBack}
-          className="border cursor-pointer border-[#000000] text-neutral-11 px-7 py-2 text-[16px] font-serif"
+          className="border cursor-pointer border-accent text-accent px-7 py-2 text-[16px] font-serif"
         >
           Back
         </button>

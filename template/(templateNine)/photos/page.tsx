@@ -77,12 +77,12 @@ const Photos = () => {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/35 z-10" />
+        <div className="absolute inset-0 bg-accent/35 z-10" />
 
         {/* Heading */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
           <h1
-            className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
+            className="text-4xl font-bold text-white md:text-5xl lg:text-7xl"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Gallery
@@ -91,7 +91,7 @@ const Photos = () => {
       </section>
 
       {/* ─── Filter Tabs ─── */}
-      <div className="pt-14 pb-0 bg-neutral-2">
+      <div className="pt-14 pb-0 bg-background">
         <div
           className="flex items-center justify-center gap-10 px-6 lg:px-10 flex-wrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -109,8 +109,8 @@ const Photos = () => {
                 });
               }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
-                ? "text-light-4 font-medium"
-                : "text-neutral-8 hover:text-light-4"
+                ? "text-secondary font-medium"
+                : "text-accent hover:text-secondary"
                 }`}
             >
               {cat.name}
@@ -137,14 +137,14 @@ const Photos = () => {
       >
         {isLoading && galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
-            <p className="text-neutral-8 text-lg">
+            <p className="text-accent/70 text-lg">
               Loading gallery...
             </p>
           </div>
         ) : galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p
-              className="text-neutral-8 text-lg"
+              className="text-accent/70 text-lg"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               No gallery images found.
@@ -174,7 +174,7 @@ const Photos = () => {
                 />
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-400" />
+                <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/25 transition-colors duration-400" />
               </div>
             ))}
           </div>
@@ -183,7 +183,7 @@ const Photos = () => {
 
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-accent/80 p-4"
           onClick={() => setSelectedImage(null)}
         >
           <div
@@ -193,7 +193,7 @@ const Photos = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition hover:bg-white/20"
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-white backdrop-blur-sm transition hover:bg-accent/20"
               aria-label="Close image"
             >
               <X size={25} strokeWidth={2} />
@@ -213,7 +213,7 @@ const Photos = () => {
       )}
 
       {/* Pagination */}
-      <div className="mt-4 p-2 border-t border-gray-200 flex items-center justify-center">
+      <div className="mt-4 p-2 border-t border-accent/35 flex items-center justify-center">
         <Pagination
           currentPage={page}
           totalPages={totalPages}

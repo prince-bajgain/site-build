@@ -37,7 +37,7 @@ type Step2Errors = {
 
 function FieldError({ message }: { message?: string }) {
     if (!message) return null;
-    return <p className="text-xs text-red-500 mt-1">{message}</p>;
+    return <p className="text-xs text-secondary mt-1">{message}</p>;
 }
 
 interface RetreatBookingPageProps {
@@ -160,7 +160,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
         );
     };
     const inputBorder = (hasError: boolean) =>
-        `w-full bg-transparent border-b py-2 text-sm outline-none ${hasError ? "border-red-400" : "border-neutral-9"}`;
+        `w-full bg-transparent border-b py-2 text-sm outline-none ${hasError ? "border-secondary" : "border-accent/70"}`;
 
     return (
         <div>
@@ -173,7 +173,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                     priority
                     className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-black/35 z-10" />
+                <div className="absolute inset-0 bg-accent/35 z-10" />
                 <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
                     <h1
                         className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
@@ -194,8 +194,8 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                             <div className="flex flex-col items-center gap-1.5">
                                 <div
                                     className={`w-10 h-10 border flex items-center justify-center text-sm ${i === currentStep
-                                        ? "bg-light-4 text-neutral-1 border-light-4"
-                                        : "border-neutral-9 text-neutral-9 bg-neutral-1"
+                                        ? "bg-secondary text-white border-secondary"
+                                        : "border-accent/70 text-accent/70 bg-neutral-1"
                                         }`}
                                 >
                                     {i + 1}
@@ -208,7 +208,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 </span>
                             </div>
                             {i < steps.length - 1 && (
-                                <div className="w-20 h-px bg-neutral-9 mb-5 hidden sm:block" />
+                                <div className="w-20 h-px bg-accent/70 mb-5 hidden sm:block" />
                             )}
                         </div>
                     ))}
@@ -227,7 +227,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Check-in */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        Check-in Date <span className="text-red-500">*</span>
+                                        Check-in Date <span className="text-secondary">*</span>
                                     </label>
                                     <Popover>
                                         <PopoverTrigger asChild>
@@ -258,7 +258,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Check-out */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        Check-out Date <span className="text-red-500">*</span>
+                                        Check-out Date <span className="text-secondary">*</span>
                                     </label>
                                     <Popover>
                                         <PopoverTrigger asChild>
@@ -291,7 +291,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Room */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        Room Type <span className="text-red-500">*</span>
+                                        Room Type <span className="text-secondary">*</span>
                                     </label>
                                     <div className="relative">
 
@@ -320,7 +320,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                 {/* Guests */}
                                 <div>
                                     <label className="text-[10px] uppercase text-neutral-9 font-bold">
-                                        No of Guests <span className="text-red-500">*</span>
+                                        No of Guests <span className="text-secondary">*</span>
                                     </label>
 
                                     <div className="relative">
@@ -343,7 +343,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                             <div className="flex justify-end">
                                 <button
                                     onClick={handleContinue}
-                                    className="bg-light-4 text-neutral-1 px-7 cursor-pointer py-2 text-[16px] font-serif"
+                                    className="bg-secondary text-white px-7 cursor-pointer py-2 text-[16px] font-serif"
                                 >
                                     Continue
                                 </button>
