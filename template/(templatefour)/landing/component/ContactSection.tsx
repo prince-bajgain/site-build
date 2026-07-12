@@ -219,7 +219,7 @@ const ContactSection = () => {
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4 text-background" />
               </div>
-              <span className="text-sm text-foreground">{contact_info?.phone_number2}</span>
+              <span className="text-sm text-foreground">{contact_info?.phone_number1}</span>
             </div>
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
