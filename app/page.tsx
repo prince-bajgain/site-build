@@ -217,6 +217,9 @@ export default async function Page() {
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
 
+  console.log("frontendOrigin",frontendOrigin)
+  console.log("frotnendLoginUrl",frontendLoginUrl)
+
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (APP_HOSTNAMES.has(hostname)) {
     redirect(frontendLoginUrl);
