@@ -342,10 +342,6 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
                 data?.detail ||
                 "Failed to create room";
 
-
-            console.log("Room Number:",roomNumberError)
-            console.log("capacity:",capacityError)
-
             // Highlight the room number field if the server flagged it
             // (e.g. duplicate room number), in addition to the toast.
             if (roomNumberError) {
