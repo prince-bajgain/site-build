@@ -69,7 +69,7 @@ const Photos = () => {
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
           src={getImageUrl(banner?.gallery_page) || "/public/hotel-image.jpg"}
-          alt="About Us - Hotel Darbar"
+          alt="Gallery"
           unoptimized
           fill
           priority

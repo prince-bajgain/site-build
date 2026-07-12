@@ -54,7 +54,7 @@ const Flavors = () => {
             <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
                 <Image
                     src={getImageUrl(banner?.resturant_and_menu_page) || "/public/hotel-image.jpg"}
-                    alt="Restaurant & Menu - Hotel Darbar"
+                    alt="Restaurant & Menu"
                     unoptimized
                     fill
                     priority

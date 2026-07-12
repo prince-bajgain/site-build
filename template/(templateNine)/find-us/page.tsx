@@ -12,7 +12,7 @@ const ContactContent = () => {
       <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
         <Image
           src={getImageUrl(banner?.contact_page) || "/public/hotel-image.jpg"}
-          alt="About Us - Hotel Darbar"
+          alt="Contact"
           fill
           unoptimized
           priority

@@ -37,7 +37,7 @@ const Heritage = () => {
         {/* Background Image */}
         <Image
           src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
-          alt={aboutData?.banner_title || "About Us - Hotel Darbar"}
+          alt={aboutData?.banner_title || "About Us"}
           unoptimized
           fill
           priority
