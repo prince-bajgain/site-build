@@ -138,7 +138,9 @@ const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
 
 const APP_HOSTNAMES = new Set([
   "app.sajilows.com",
-  "sajilows-app.hamroyouthit.com",
+  "localhost",
+  "127.0.0.1",
+  'sajilows-app.hamroyouthit.com',
 ]);
 
 const getFrontendLoginUrl = (origin: string, hostname: string) =>
@@ -187,21 +189,10 @@ const resolveCurrentOrganization = (
 
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
 
-  const rawHost =
-    getHeaderValue(requestHeaders.get("x-forwarded-host")) ||
-    getHeaderValue(requestHeaders.get("host"));
-
-  const hostname = normalizeHostname(rawHost.split(":")[0]);
-
-  console.log("Metadata hostname:", hostname);
-
-  if (APP_HOSTNAMES.has(hostname)) {
-    return {};
-  }
-
+  console.log("Inside Metadata")
   const data = await getCommonHomePageData();
+  console.log("MEtadata Response:",data)
 
   return {
     title: data?.header_and_hero?.title ?? "",
@@ -225,8 +216,6 @@ export default async function Page() {
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
-
-  console.log("Page hostname:",hostname)
 
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (APP_HOSTNAMES.has(hostname)) {
