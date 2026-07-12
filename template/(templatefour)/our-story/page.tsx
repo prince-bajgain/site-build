@@ -65,7 +65,7 @@ export default function AboutContent() {
 
       {/* ─── About Story Section ─── */}
       <section className="bg-background py-16 md:py-20 lg:py-24 px-6 lg:px-16">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl lg:px-2 sm:px-0">
           <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
             <div className="flex flex-col justify-start">
               <p className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
