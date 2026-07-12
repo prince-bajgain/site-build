@@ -72,9 +72,10 @@ export default function SuperAdminClientAdd() {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
-  const isValidNepalPhone = (value: string) => {
-    const normalized = value.replace(/\D/g, "")
-    return /^98\d{8}$/.test(normalized)
+  const isValidPhone = (value: string) => {
+    const digits = value.replace(/\D/g, "")
+    // E.164-ish rule: international numbers are 7–15 digits total
+    return /^\d{7,15}$/.test(digits)
   }
 
   const validate = (): boolean => {
@@ -111,8 +112,8 @@ export default function SuperAdminClientAdd() {
 
     if (!phone.trim()) {
       newErrors.phone = "Phone number is required."
-    } else if (!isValidNepalPhone(phone)) {
-      newErrors.phone = "Enter a valid number starting with 98 and followed by 8 digits."
+    } else if (!isValidPhone(phone)) {
+      newErrors.phone = "Enter a valid phone number (7 to 15 digits)."
     }
 
     if (!password) {
@@ -386,14 +387,16 @@ export default function SuperAdminClientAdd() {
           </div>
 
           {/* Phone */}
+          {/* Phone */}
           <div className="space-y-1.5">
             <Label>Phone <span className="text-red-500">*</span></Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
-                placeholder="9800000000"
+                placeholder="e.g., 9800000000"
                 value={phone}
                 autoComplete="off"
+                inputMode="numeric"
                 onChange={(e) => {
                   const digits = e.target.value.replace(/\D/g, "")
                   setPhone(digits)
