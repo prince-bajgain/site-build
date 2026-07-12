@@ -49,7 +49,7 @@ export default function Navbar({ }: NavbarProps) {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-secondary hover:secondary underline-offset-4 ${pathname === link.href ? "text-secondary" : "text-white"
+                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-secondary underline-offset-4 ${pathname === link.href ? "text-secondary/70 underline" : "text-white"
                   }`}
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
@@ -80,7 +80,7 @@ export default function Navbar({ }: NavbarProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-black/90 backdrop-blur-sm px-6 py-6 flex flex-col gap-5">
+        <div className="lg:hidden bg-accent backdrop-blur-sm px-6 py-6 flex flex-col gap-5">
           {navLinks.map((link) => (
             <Link
               key={link.label}

@@ -7,19 +7,19 @@ export default function CoreValuesSection() {
   const { data: coreValues = [], isLoading } = useCoreValues();
 
   return (
-    <section className="bg-neutral-2 py-6 lg:py-10">
+    <section className="bg-background py-6 lg:py-10">
       <div className="container mx-auto  ">
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-8">
-          <p className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2"
+          <p className="text-[12px] font-light tracking-[0.25em] text-secondary uppercase mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             What We Believe
           </p>
           <h3
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-[42px] lg:text-[62px] font-light text-neutral-11 leading-tight"
+            className="text-[42px] lg:text-[62px] font-light text-accent leading-tight"
           >
             Our Core Values
           </h3>
@@ -46,14 +46,14 @@ export default function CoreValuesSection() {
 
               {/* Content — sits above the number */}
               <div className="relative z-10 mt-16">
-                <h3 className="text-xl font-bold text-neutral-11 mb-4"
+                <h3 className="text-xl font-bold text-accent mb-4"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   dangerouslySetInnerHTML={{
                     __html: value.name || "",
                   }}>
                   {/* {value.name} */}
                 </h3>
-                <p className="text-sm text-neutral-9 leading-[1.85]"
+                <p className="text-sm text-accent/70 leading-[1.85]"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                   dangerouslySetInnerHTML={{
                     __html: value.description || "",
@@ -65,9 +65,9 @@ export default function CoreValuesSection() {
           )) 
            ) : (
             <div
-              className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+              className='col-span-full text-lg text-center text-accent font-light tracking-wide py-10'
               style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-              No Benefits Available
+              No Core Values Available
             </div>
           )}
         </div>

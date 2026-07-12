@@ -8,18 +8,18 @@ const LeaderShipTeam = () => {
     return (
         <div>
             {/* Leadership Team Section */}
-            <section className="bg-neutral-2 py-6 lg:py-10">
+            <section className="bg-background py-6 lg:py-10">
                 <Container>
                     {/* Section Heading */}
                     <div className="text-center mb-12">
-                        <p className="text-[12px] font-light tracking-[0.25em] text-light-4 uppercase mb-2"
+                        <p className="text-[12px] font-light tracking-[0.25em] text-secondary uppercase mb-2"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                         >
                             Our People
                         </p>
                         <h3
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                            className="text-[42px] lg:text-[62px] font-light text-neutral-11 leading-tight"
+                            className="text-[42px] lg:text-[62px] font-light text-accent leading-tight"
                         >
                             Leadership Team
                         </h3>
@@ -49,12 +49,12 @@ const LeaderShipTeam = () => {
                                     </div>
                                     <div className="p-6 text-center">
                                         <h4
-                                            className="text-xl font-bold text-neutral-11 mb-2 "
+                                            className="text-xl font-bold text-accent mb-2 "
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                                         >
                                             {member.name}
                                         </h4>
-                                        <p className="text-light-4 text-sm tracking-wide "
+                                        <p className="text-secondary text-sm tracking-wide "
                                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                             {member.position}
                                         </p>
@@ -63,7 +63,7 @@ const LeaderShipTeam = () => {
                             ))
                         ) : (
                             <div
-                                className='col-span-full text-lg text-center text-neutral-11 font-light tracking-wide py-10'
+                                className='col-span-full text-lg text-center text-accent/70 font-light tracking-wide py-10'
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 No Team Members Available
                             </div>
