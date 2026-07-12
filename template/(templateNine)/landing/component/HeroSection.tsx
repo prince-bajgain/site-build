@@ -91,7 +91,7 @@ export default function HotelDarbarHero() {
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-5xl md:text-6xl lg:text-7xl font-light text-neutral-1 leading-tight mb-3 max-w-4xl"
                 >
-                    {heroTitle}
+                    Welcome to {heroTitle}
                 </h1>
 
                 <p className="text-neutral-4 text-[12px] md:text-[14px] lg:text-[17px] font-light leading-relaxed max-w-3xl"
