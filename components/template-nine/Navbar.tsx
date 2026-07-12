@@ -32,7 +32,7 @@ export default function Navbar({ }: NavbarProps) {
 
   return (
     <header className="absolute top-0 left-0 right-0 z-50">
-      <nav className="flex items-center justify-between px-6 lg:px-10 h-18">
+      <nav className="container flex items-center justify-between h-18">
 
         {/* Logo */}
         <Link
@@ -49,7 +49,7 @@ export default function Navbar({ }: NavbarProps) {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${pathname === link.href ? "text-red-500" : "text-white/90"
+                className={`text-sm font-light tracking-wide transition-colors duration-200 hover:text-secondary underline-offset-4 ${pathname === link.href ? "text-secondary/70 underline" : "text-white"
                   }`}
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
@@ -62,7 +62,7 @@ export default function Navbar({ }: NavbarProps) {
         {/* Book Now CTA */}
         <Link
           href="/booking"
-          className="hidden lg:flex items-center justify-center bg-light-4 text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
+          className="hidden lg:flex items-center justify-center bg-secondary text-neutral-1 text-xs tracking-[0.15em] uppercase p-4 transition-colors duration-200 whitespace-nowrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Book Now
@@ -80,13 +80,13 @@ export default function Navbar({ }: NavbarProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-black/90 backdrop-blur-sm px-6 py-6 flex flex-col gap-5">
+        <div className="lg:hidden bg-accent backdrop-blur-sm px-6 py-6 flex flex-col gap-5">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className={`text-sm font-light tracking-wide transition-colors hover:text-red-500 hover:underline hover:decoration-red-500 underline-offset-4 ${pathname === link.href ? "text-red-500" : "text-white/85"
+              className={`text-sm font-light tracking-wide transition-colors hover:text-secondary hover:underline hover:decoration-secondary underline-offset-4 ${pathname === link.href ? "text-secondary" : "text-white"
                 }`}
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
@@ -96,7 +96,7 @@ export default function Navbar({ }: NavbarProps) {
           <Link
             href="/booking"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 bg-light-4 text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
+            className="mt-2 bg-secondary text-neutral-1  text-xs font-bold tracking-[0.15em] uppercase text-center py-4 transition-colors"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Book Now
