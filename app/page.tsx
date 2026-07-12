@@ -148,8 +148,10 @@ const getFrontendLoginUrl = (origin: string, hostname: string) =>
     "/login",
     LOCAL_HOSTNAMES.has(hostname)
       ? origin
-      : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000" || "https://sajilows-app.hamroyouthit.com",
+      : hostname === "sajilows-app.hamroyouthit.com" ?  "https://sajilows-app.hamroyouthit.com" : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
   ).toString();
+
+// may be needed conditioning here
 
 const getAppRootUrl = () =>
   process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 // Hosts allowed to access the protected paths
-const ALLOWED_HOSTS = ['app.sajilows.com', 'localhost:3000']
+const ALLOWED_HOSTS = ['app.sajilows.com',"sajilows-app.hamroyouthit.com", 'localhost:3000']
 
 // Paths that should only be reachable from ALLOWED_HOSTS
 const PROTECTED_PATHS = [
