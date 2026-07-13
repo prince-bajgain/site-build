@@ -2,6 +2,7 @@
 
 import { Invoice } from "@/schema/client/reservation/invoice.schema";
 import { Reservation } from "@/schema/client/reservation/reservation.schema";
+import { useAppSelector } from "@/store/hooks";
 
 type ReservationPrintLayoutProps = {
     reservation: Reservation;
@@ -21,6 +22,7 @@ export default function ReservationPrintLayout({
     reservation,
     invoices,
 }: ReservationPrintLayoutProps) {
+    const user = useAppSelector((state) => state.authentication.user);
     const remaining = reservation.total_amount - reservation.paid_amount;
 
     return (
@@ -35,6 +37,7 @@ export default function ReservationPrintLayout({
                     <h1 className="text-base font-semibold">Reservation Data</h1>
                 </div>
                 <div className="text-right text-[10px] text-gray-600">
+                    <div>Printed by: {user?.full_name || "N/A"}</div>
                     <div>Printed on: {new Date().toLocaleString()}</div>
                 </div>
             </header>
@@ -77,13 +80,15 @@ export default function ReservationPrintLayout({
             {/* INVOICE HISTORY SECTION */}
             <section className="mb-4 rounded border border-gray-200 p-3 text-[11px]">
                 <h2 className="mb-2 text-[12px] font-semibold text-gray-800">Ledger Statement History</h2>
-                
+
                 <table className="w-full text-left border-collapse text-[11px]">
                     <thead>
                         <tr className="border-b border-gray-200 text-gray-600 font-medium">
                             <th className="pb-1 pr-2">Invoice ID</th>
                             <th className="pb-1 px-2">Type</th>
-                            <th className="pb-1 px-2">Date</th>
+                            <th className="pb-1 px-2">Message</th>
+                            <th className="pb-1 px-2">Created</th>
+                            <th className="pb-1 px-2">Updated</th>
                             <th className="pb-1 pl-2 text-right">Amount</th>
                         </tr>
                     </thead>
@@ -93,8 +98,16 @@ export default function ReservationPrintLayout({
                                 <tr key={invoice.id}>
                                     <td className="py-1.5 pr-2 font-mono">#{invoice.id}</td>
                                     <td className="py-1.5 px-2 capitalize">{invoice.invoice_type}</td>
+                                    <td className="py-1.5 px-2 text-gray-700">
+                                        {invoice.message || "—"}
+                                    </td>
                                     <td className="py-1.5 px-2 text-gray-600">
                                         {new Date(invoice.created_at).toLocaleDateString(undefined, {
+                                            dateStyle: "medium"
+                                        })}
+                                    </td>
+                                    <td className="py-1.5 px-2 text-gray-600">
+                                        {new Date(invoice.updated_at).toLocaleDateString(undefined, {
                                             dateStyle: "medium"
                                         })}
                                     </td>
@@ -103,7 +116,7 @@ export default function ReservationPrintLayout({
                             ))
                         ) : (
                             <tr>
-                                <td colSpan={4} className="py-3 text-center text-gray-500 italic">
+                                <td colSpan={6} className="py-3 text-center text-gray-500 italic">
                                     No itemized ledger transactions located for this balance sheet.
                                 </td>
                             </tr>

@@ -25,14 +25,18 @@ export function AddIncomeExpenseModal({
   const queryClient = useQueryClient();
 
   const [incomeAmount, setIncomeAmount] = useState("");
+  const [incomeMessage, setIncomeMessage] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");
+  const [expenseMessage, setExpenseMessage] = useState("");
 
   const mutation = useMutation({
     mutationFn: () =>
       addIncomeAndExpense(
         {
           income_amount: Number(incomeAmount || 0),
+          income_message: incomeMessage,
           expense_amount: Number(expenseAmount || 0),
+          expense_message: expenseMessage,
         },
         reservationId
       ),
@@ -45,7 +49,9 @@ export function AddIncomeExpenseModal({
       });
 
       setIncomeAmount("");
+      setIncomeMessage("");
       setExpenseAmount("");
+      setExpenseMessage("");
 
       onOpenChange(false);
     },
@@ -83,10 +89,24 @@ export function AddIncomeExpenseModal({
         />
 
         <Input
+          type="text"
+          placeholder="Income Message"
+          value={incomeMessage}
+          onChange={(e) => setIncomeMessage(e.target.value)}
+        />
+
+        <Input
           type="number"
           placeholder="Expense Amount"
           value={expenseAmount}
           onChange={(e) => setExpenseAmount(e.target.value)}
+        />
+
+        <Input
+          type="text"
+          placeholder="Expense Message"
+          value={expenseMessage}
+          onChange={(e) => setExpenseMessage(e.target.value)}
         />
 
         <Button

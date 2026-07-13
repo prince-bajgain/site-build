@@ -11,6 +11,8 @@ type AddExpenseIncomePayload = {
 type BothIncomeExpensePayload = {
     income_amount: number,
     expense_amount: number,
+    income_message: string,
+    expense_message: string,
 }
 
 
