@@ -102,6 +102,11 @@ const bookingStatusConfig: Record<BookingStatus, StatusConfig> = {
 		icon: Check,
 		className: "border-success-3 bg-success-1 text-success-9",
 	},
+	confirmed: {
+		label: "Confirmed",
+		icon: Check,
+		className: "border-success-3 bg-success-1 text-success-9",
+	},
 }
 
 export function AppStatusBadge({ label, className, icon: Icon, rounded = "sm" }: AppStatusBadgeProps) {
