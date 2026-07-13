@@ -89,13 +89,13 @@ const ContactSection = () => {
   };
 
   const inputClass = (field: keyof FormErrors) =>
-    `w-full h-11 px-4 rounded-xl border bg-background text-sm text-foreground placeholder:text-background outline-none focus:ring-1 transition-colors ${errors[field]
-      ? "border-red-400 focus:border-red-400 focus:ring-red-300"
-      : "border-background focus:border-primary focus:ring-primary"
+    `w-full h-11 px-4 rounded-xl border bg-background text-sm text-accent placeholder:text-accent/30 outline-none focus:ring-1 transition-colors ${errors[field]
+      ? "border-accent/30 focus:border-accent/30 focus:ring-accent/30"
+      : "border-accent/30 focus:border-accent/30 focus:ring-accent/30"
     }`;
 
   return (
-    <main className="min-h-screen bg-primary">
+    <main className="min-h-screen bg-foreground">
       <div className="max-w-7xl mx-auto  px-4 lg:px-7  py-20 lg:py-24">
 
         {/* Heading */}
@@ -116,7 +116,7 @@ const ContactSection = () => {
         <div className="bg-background rounded-2xl px-8 lg:px-10 py-4 border shadow-lg mb-6">
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-3xl font-bold text-foreground mb-8"
+            className="text-3xl font-bold text-accent mb-8"
           >
             Send a Message
           </h2>
@@ -128,7 +128,7 @@ const ContactSection = () => {
 
               {/* Full Name */}
               <div className="space-y-2">
-                <label className="text-sm text-foreground tracking-wide">
+                <label className="text-sm text-accent tracking-wide">
                   Full name <span className="text-red-500">*</span>
                 </label>
                 <Input
@@ -143,8 +143,8 @@ const ContactSection = () => {
               </div>
 
               {/* Email */}
-              <div className="space-y-2">
-                <label className="block text-sm text-foreground tracking-wide">
+              <div className="space-y-1">
+                <label className="block text-sm text-accent tracking-wide">
                   Email address <span className="text-red-500">*</span>
                 </label>
                 <Input
@@ -160,7 +160,7 @@ const ContactSection = () => {
 
               {/* Phone */}
               <div className="space-y-2">
-                <label className="block text-sm text-foreground tracking-wide">
+                <label className="block text-sm text-accent tracking-wide">
                   Phone number <span className="text-red-500">*</span>
                 </label>
                 <Input
@@ -177,17 +177,14 @@ const ContactSection = () => {
 
             {/* Message */}
             <div className="space-y-2">
-              <label className="block text-sm text-foreground tracking-wide">
+              <label className="block text-sm text-accent tracking-wide">
                 Message <span className="text-red-500">*</span>
               </label>
               <Textarea
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-xl border bg-background text-sm text-foreground resize-none outline-none focus:ring-1 transition-colors ${errors.message
-                  ? "border-red-400 focus:border-red-400 focus:ring-red-300"
-                  : "border-background focus:border-primary focus:ring-primary"
-                  }`}
+                className={inputClass("message")}
               />
               <FieldError message={errors.message} />
             </div>
@@ -197,7 +194,7 @@ const ContactSection = () => {
               onClick={handleSubmit}
               type="submit"
               disabled={contactMutation.isPending}
-              className="w-full h-12 bg-primary hover:bg-primary text-foreground rounded-xl text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer disabled:opacity-60"
+              className="w-full h-12 bg-secondary hover:bg-secondary text-background rounded-xl text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer disabled:opacity-60"
             >
               {contactMutation.isPending ? "Sending..." : "Send Message"}
             </button>
@@ -210,22 +207,22 @@ const ContactSection = () => {
           {/* Contact Info */}
           <div className="bg-background rounded-2xl p-7 flex flex-col justify-center gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4 text-background" />
               </div>
-              <span className="text-sm text-foreground">{contact_info?.address1}</span>
+              <span className="text-sm text-accent">{contact_info?.address1}</span>
             </div>
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4 text-background" />
               </div>
-              <span className="text-sm text-foreground">{contact_info?.phone_number1}</span>
+              <span className="text-sm text-accent">{contact_info?.phone_number1}</span>
             </div>
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
                 <Mail className="w-4 h-4 text-background" />
               </div>
-              <span className="text-sm text-foreground">{contact_info?.email1}</span>
+              <span className="text-sm text-accent">{contact_info?.email1}</span>
             </div>
           </div>
 

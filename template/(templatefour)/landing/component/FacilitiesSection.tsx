@@ -14,12 +14,12 @@ export default function FacilitiesSection() {
 
                 {/* Heading */}
                 <div className="text-center mb-10">
-                    <p className="text-[15px] font-medium tracking-[.2em] text-primary uppercase mb-4 font-georgia">
+                    <p className="text-[15px] font-medium tracking-[.2em] text-secondary uppercase mb-4 font-georgia">
                         World Class
                     </p>
 
                     <h3
-                        className="text-3xl sm:text-3xl lg:text-5xl font-bold text-neutral-11 mb-3 
+                        className="text-3xl sm:text-3xl lg:text-5xl font-bold text-accent mb-3 
                      "
 
                     >

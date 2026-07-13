@@ -13,19 +13,19 @@ export const AboutSection = () => {
         <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start">
             <p
-              className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-primary font-georgia">
+              className="mb-4 text-xs font-semibold font-georgia uppercase tracking-[0.2em] text-secondary font-georgia">
               {about_us?.banner_title}
             </p>
             <h2
               // style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-foreground font-gill-sans "
+              className="text-[42px] md:text-[52px] font-light leading-[1.1] text-accent font-gill-sans "
             >
               Our Story
             </h2>
           </div>
 
           {/* Right — Body Text */}
-          <div className="flex flex-col justify-center space-y-6 text-[15px] leading-normal text-foreground"
+          <div className="flex flex-col justify-center space-y-6 text-[15px] leading-normal text-accent/70"
             dangerouslySetInnerHTML={{
               __html: about_us?.title1 || "",
             }}>

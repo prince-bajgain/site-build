@@ -6,7 +6,6 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useCreateBooking } from "@/hooks/public/booking";
 // import { showAppToast } from "@/components/common/toaster";
-import GuestInfo from "@/template/(templateNine)/your-stay/components/GuestInfo";
 import { RoomDetail } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { toast } from "sonner";
@@ -17,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { useCommonHomePageData } from "@/hooks/public/useCommonHomePageData";
+import GuestInfo from "@/template/(templatefour)/reservations/component/Guest_Info";
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -40,7 +40,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 function inputClass(hasError: boolean) {
-    return `w-full bg-background border rounded-xl px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-foreground/60 ${hasError ? "border-red-400" : "border-neutral-200"
+    return `w-full bg-background border rounded-xl px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-1 focus:ring-secondary placeholder:text-foreground/60 ${hasError ? "border-red-400" : "border-neutral-200"
         }`;
 }
 
@@ -74,7 +74,7 @@ function RoomDetails({
         <>
             <h2
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-3xl font-light text-foreground mb-8"
+                className="text-3xl font-light text-accent mb-8"
             >
                 Room Details
             </h2>
@@ -89,7 +89,7 @@ function RoomDetails({
                                 variant="outline"
                                 className={cn(
                                     "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                                    !checkIn && "text-slate-400 font-medium"
+                                    !checkIn && " font-medium"
                                 )}
                             >
                                 <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
@@ -120,7 +120,7 @@ function RoomDetails({
                                 variant="outline"
                                 className={cn(
                                     "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                                    !checkOut && "text-slate-400 font-medium"
+                                    !checkOut && " font-medium"
                                 )}
                             >
                                 <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
@@ -151,7 +151,7 @@ function RoomDetails({
 
                         <select
                             required
-                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                            className="w-full bg-transparent border-b border-secondary py-2 text-sm appearance-none"
                         >
                             <option value="" disabled>
                                 Select Room Type
@@ -181,7 +181,7 @@ function RoomDetails({
                             max={10}
                             required
                             placeholder="Enter number of guests"
-                            className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+                            className="w-full bg-transparent border-b border-secondary py-2 text-sm outline-none"
                         />
                     </div>
                     <FieldError message={errors.guests} />
@@ -192,7 +192,7 @@ function RoomDetails({
                 <button
                     onClick={onContinue}
                     disabled={!room_types}
-                    className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-secondary hover:bg-secondary/90 text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
                 >
                     Continue
                 </button>
@@ -292,40 +292,40 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
     };
 
     const handleSubmit = () => {
-    if (!roomTypeId) {
-      toast.error("Room details are still loading. Please try again.");
-      return;
-    }
+        if (!roomTypeId) {
+            toast.error("Room details are still loading. Please try again.");
+            return;
+        }
 
-    mutate(
-      {
-        room_type: Number(roomTypeId),
-        full_name: `${firstName} ${lastName}`,
-        email: email,
-        phone: phoneNumber,
-        check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
-        check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
-        guests: Number(guests),
-        special_request: specialRequests,
-      },
-      {
-        onSuccess: () => {
-          toast.success("Booking Confirmed!");
-          setCurrentStep(0);
-          setCheckIn(new Date()); setCheckOut(new Date());
-           setGuests("");
-          setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
-          setStep1Errors({}); setStep2Errors({});
-        },
-        onError: () => {
-          toast.error("Booking failed. Please try again.");
-        },
-      }
-    );
-  };
+        mutate(
+            {
+                room_type: Number(roomTypeId),
+                full_name: `${firstName} ${lastName}`,
+                email: email,
+                phone: phoneNumber,
+                check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
+                check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
+                guests: Number(guests),
+                special_request: specialRequests,
+            },
+            {
+                onSuccess: () => {
+                    toast.success("Booking Confirmed!");
+                    setCurrentStep(0);
+                    setCheckIn(new Date()); setCheckOut(new Date());
+                    setGuests("");
+                    setFirstName(""); setLastName(""); setPhoneNumber(""); setEmail(""); setSpecialRequests("");
+                    setStep1Errors({}); setStep2Errors({});
+                },
+                onError: () => {
+                    toast.error("Booking failed. Please try again.");
+                },
+            }
+        );
+    };
 
     return (
-        <div className="bg-[#FBF0E7]">
+        <div className="bg-background">
             {/* Hero Section */}
             <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
                 <Image
@@ -353,22 +353,25 @@ export default function TempFourRoomBookingPage({ slug }: { slug: string }) {
                         <div key={i} className="flex items-center">
                             <div className="flex flex-col items-center gap-2">
                                 <div
-                                    className={`w-12 h-12 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all duration-300
-                    ${i === currentStep
-                                            ? "bg-primary text-background border-primary"
+                                    className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-medium transition-all duration-300
+            ${i === currentStep
+                                            ? "bg-secondary text-white border border-secondary"
                                             : i < currentStep
-                                                ? "bg-primary/20 text-primary border-primary"
-                                                : "border-background text-foreground/60 bg-background"
+                                                ? " text-accent border border-accent"
+                                                : "border border-accent text-accent "
                                         }`}
                                 >
                                     {i + 1}
                                 </div>
-                                <span className="text-[10px] tracking-[0.18em] uppercase font-medium text-foreground/60">
+                                <span
+                                    className={`text-[12px] tracking-[0.18em] uppercase font-medium
+            ${i === currentStep ? "text-accent" : "text-accent"}`}
+                                >
                                     {label}
                                 </span>
                             </div>
                             {i < steps.length - 1 && (
-                                <div className="w-24 md:w-36 h-px bg-background mb-6 mx-1" />
+                                <div className="w-24 md:w-36 h-px bg-accent mb-6 mx-1" />
                             )}
                         </div>
                     ))}

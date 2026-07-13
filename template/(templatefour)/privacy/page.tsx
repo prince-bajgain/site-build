@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 
        <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/>
 
-        <div className="py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-foreground/70  " dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
+        <div className="py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-accent  " dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
 
         </div>
       </div>

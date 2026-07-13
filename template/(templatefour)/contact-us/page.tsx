@@ -21,8 +21,7 @@ export default function ContactPage() {
                     className="object-cover object-center"
                 />
 
-                {/* Dark overlay */}
-                <div className="absolute inset-0 bg-foreground/35 z-10" />
+                <div className="absolute inset-0 bg-black/38 z-10" />
 
                 {/* Heading */}
                 <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-15">

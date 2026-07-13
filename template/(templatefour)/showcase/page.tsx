@@ -64,7 +64,7 @@ export default function GalleryPage() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-foreground/35 z-10" />
+         <div className="absolute inset-0 bg-black/38 z-10" />
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Gallery
@@ -90,8 +90,8 @@ export default function GalleryPage() {
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                     activeCategory === tab.slug
-                      ? "bg-primary text-neutral-1 border-primary"
-                      : "bg-background text-neutral-7 border-background hover:border-primary hover:text-primary"
+                      ? "bg-secondary text-accent border-accent/10"
+                      : "bg-background text-neutral-7 border-accent/10 hover:border-secondary hover:text-secondary"
                   )}
                 >
                   {tab.name}
@@ -130,7 +130,7 @@ export default function GalleryPage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 768px) 50vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-300" />
+                      <div className="absolute inset-0 transition-colors duration-300" />
                     </div>
                   ))}
                 </div>
@@ -155,7 +155,7 @@ export default function GalleryPage() {
       {/* ─── Lightbox ─── */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-foreground/85 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50  flex items-center justify-center p-4"
           onClick={() => setLightbox(null)}
         >
           <div

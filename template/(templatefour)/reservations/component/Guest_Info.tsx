@@ -128,7 +128,7 @@ export default function GuestInfo({
 
   return (
     <>
-      <h2 className="text-xl font-bold text-foreground mb-7 font-serif">
+      <h2 className="text-xl font-bold text-accent mb-7 font-serif">
         Guest Information
       </h2>
 
@@ -136,7 +136,7 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-6">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[9px] uppercase font-bold tracking-widest text-neutral-11">
+          <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
             First Name
           </label>
           <input
@@ -152,7 +152,7 @@ export default function GuestInfo({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[9px] uppercase font-bold tracking-widest text-neutral-11">
+          <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
             Last Name
           </label>
           <input
@@ -172,7 +172,7 @@ export default function GuestInfo({
       <div className="grid grid-cols-2 gap-6 mb-8">
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[9px] uppercase font-bold tracking-widest text-neutral-11">
+          <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
             Phone Number
           </label>
           <input
@@ -193,7 +193,7 @@ export default function GuestInfo({
         {/* Email */}
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[9px] uppercase font-bold tracking-widest text-neutral-11">
+          <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
             Email
           </label>
           <input
@@ -209,7 +209,7 @@ export default function GuestInfo({
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <label className="text-[9px] uppercase font-bold tracking-widest text-neutral-11">
+        <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
           Special Requests
         </label>
         <textarea
@@ -225,7 +225,7 @@ export default function GuestInfo({
       <div className="flex justify-end mt-5 gap-5">
         <button
           onClick={onBack}
-          className="border border-primary cursor-pointer text-primary px-8 py-2 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 hover:text-background transition-colors"
+          className="border border-secondary cursor-pointer text-secondary px-8 py-2 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-secondary/90 hover:text-background transition-colors"
         >
           Back
         </button>
@@ -233,7 +233,7 @@ export default function GuestInfo({
         <button
           onClick={handleContinueClick}
           disabled={isPending}
-          className="bg-primary cursor-pointer text-neutral-1 px-8 py-3 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 disabled:opacity-60 transition-colors"
+          className="bg-secondary cursor-pointer text-neutral-1 px-8 py-3 text-xs rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-secondary/90 disabled:opacity-60 transition-colors"
         >
           {isPending ? "Saving..." : "Continue"}
         </button>

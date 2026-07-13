@@ -36,12 +36,12 @@ export const RoomsSection = () => {
     <section className="bg-background py-14 sm:py-20 overflow-hidden">
       {/* Header */}
       <div className="text-center mb-10 sm:mb-14 px-6">
-        <p className="text-[13px] sm:text-[15px] font-medium uppercase text-primary mb-3 sm:mb-4 font-georgia">
+        <p className="text-[13px] sm:text-[15px] font-medium uppercase text-secondary mb-3 sm:mb-4 font-georgia">
           Accommodations
         </p>
         <h2
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-3xl sm:text-3xl lg:text-5xl text-foreground mb-3 font-bold leading-tight"
+          className="text-3xl sm:text-3xl lg:text-5xl text-accent mb-3 font-bold leading-tight"
         >
           Rooms & Suites
         </h2>
@@ -221,16 +221,16 @@ export const RoomsSection = () => {
               <button
                 onClick={prev}
                 disabled={activeIndex === 0}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-primary flex items-center cursor-pointer justify-center text-primary hover:bg-primary hover:text-background transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30  flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 hover:text-background transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
               >
-                <ChevronLeft size={18} strokeWidth={1.5} />
+                 <ChevronLeft className="w-5 h-5 text-accent" />
               </button>
               <button
                 onClick={next}
                 disabled={activeIndex === rooms.length - 1}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-primary bg-primary flex items-center cursor-pointer justify-center text-background hover:bg-primary transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30 flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
               >
-                <ChevronRight size={18} strokeWidth={1.5} />
+                 <ChevronRight className="w-5 h-5 text-accent" />
               </button>
             </div>
           )}
