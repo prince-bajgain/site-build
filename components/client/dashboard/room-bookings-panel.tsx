@@ -127,7 +127,7 @@ export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterCha
       <CardHeader className="border-b border-border/40 py-3">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-2">
-            <CardTitle className="text-xl font-semibold text-foreground">Ruhu Bookings</CardTitle>
+            <CardTitle className="text-xl font-semibold text-foreground">Room Bookings</CardTitle>
             <Badge className="h-6 rounded-none bg-primary-6 px-2 text-xs font-medium text-white">
               {rows.length} {rows.length === 1 ? "Booking" : "Bookings"}
             </Badge>
