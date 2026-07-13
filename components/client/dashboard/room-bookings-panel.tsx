@@ -199,7 +199,8 @@ export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterCha
                   <TableCell className="w-42.5 px-4 py-2">
                     <ClientBookingStatusBadge status={row.status} />
                   </TableCell>
-                  <TableCell className="px-4 py-2">
+                  {row.status === "confirmed" && <TableCell className="px-4 py-2">
+                
                     <Button
                       size="sm"
                       className="h-8 rounded-none cursor-pointer bg-primary hover:primary/80"
@@ -213,7 +214,8 @@ export function RoomBookingsPanel({ rooms, rows, allRows, isLoading, onFilterCha
                       <LogIn className="mr-1 h-4 w-4" />
                       Check In
                     </Button>
-                  </TableCell>
+                  </TableCell>}
+                  
                 </TableRow>
               )
             })}
