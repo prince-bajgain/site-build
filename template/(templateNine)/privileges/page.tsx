@@ -18,7 +18,7 @@ function FacilityCard({
   };
 }) {
   return (
-    <div className="flex flex-col border border-neutral-100 overflow-hidden">
+    <div className="flex flex-col border border-background overflow-hidden">
       {/* Image */}
       <div
         className="relative w-full overflow-hidden cursor-pointer"
@@ -34,10 +34,10 @@ function FacilityCard({
       </div>
 
       {/* Content */}
-      <div className="p-6 bg-neutral-1 flex flex-col gap-3">
+      <div className="p-6 bg-background flex flex-col gap-3">
         <h3
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          className="text-lg font-semibold tracking-widest text-neutral-11"
+          className="text-lg font-semibold tracking-widest text-accent"
           dangerouslySetInnerHTML={{
             __html: facility.name || "",
           }}>
@@ -45,7 +45,7 @@ function FacilityCard({
         </h3>
 
         <p
-          className="text-sm text-neutral-9 leading-[1.85]"
+          className="text-sm text-accent/70 leading-[1.85]"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
           dangerouslySetInnerHTML={{
             __html: facility.description || "",
@@ -76,7 +76,7 @@ export default function AmenitiesPage() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/35 z-10" />
+        <div className="absolute inset-0 bg-accent/35 z-10" />
 
         {/* Heading */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 lg:px-16">
@@ -91,7 +91,7 @@ export default function AmenitiesPage() {
 
       {/* ─── Facilities Grid ─── */}
       <main className="bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+        <div className="container mx-auto py-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {facilities.length > 0 ? (
               facilities.map((facility) => (
@@ -99,7 +99,7 @@ export default function AmenitiesPage() {
               ))
             ) : (
               <div
-                className="col-span-full text-center text-neutral-500 py-10"
+                className="col-span-full text-center text-accent/70 py-10"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 No facilities available.

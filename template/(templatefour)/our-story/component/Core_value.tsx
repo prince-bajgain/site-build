@@ -48,12 +48,12 @@ export default function CoreValuesSection() {
 
         {/* Header */}
         <div className="flex flex-col items-start lg:items-center mb-16 text-left lg:text-center">
-          <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-primary lg:text-foreground mb-5">
+          <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-secondary  mb-5">
             What We Believe
           </p>
           <h2
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-[32px] sm:text-[42px] lg:text-[54px] font-light text-foreground leading-tight"
+            className="text-[32px] sm:text-[42px] lg:text-[54px] font-light text-accent leading-tight"
           >
             Our Core Values
           </h2>
@@ -68,18 +68,18 @@ export default function CoreValuesSection() {
             {coreValues.map((value) => (
               <div
                 key={value.id}
-                className="flex flex-col items-start text-left border-l-2 border-foreground pl-5 lg:pl-7 py-2"
+                className="flex flex-col items-start text-left border-l-2 border-secondary pl-5 lg:pl-7 py-2"
               >
                 <div className="max-w-md">
                   <h3
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    className="text-[22px] font-light text-foreground mb-3 leading-snug"
+                    className="text-[22px] font-light text-accent mb-3 leading-snug"
                     dangerouslySetInnerHTML={{
                       __html: value.name || "",
                     }}>
                     {/* {value.name} */}
                   </h3>
-                  <p className="text-[14px] leading-[1.85] text-foreground/25 max-w-120"
+                  <p className="text-[14px] leading-[1.85] text-accent/70 max-w-120"
                     dangerouslySetInnerHTML={{
                       __html: value.description || "",
                     }}>

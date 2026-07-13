@@ -10,7 +10,7 @@ import { useCreateBooking } from "@/hooks/public/booking";
 import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ChevronDown } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -86,7 +86,7 @@ function RoomDetails({
     <>
       <h2
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        className="text-3xl font-light text-foreground mb-8"
+        className="text-3xl font-light text-accent mb-8"
       >
         Room Details
       </h2>
@@ -100,8 +100,8 @@ function RoomDetails({
               <Button
                 variant="outline"
                 className={cn(
-                  "w-full h-12 cursor-pointer justify-start text-neutral-11  text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                  !checkIn && "text-slate-400 font-medium"
+                  "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkIn && "font-medium"
                 )}
               >
                 <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
@@ -131,8 +131,8 @@ function RoomDetails({
               <Button
                 variant="outline"
                 className={cn(
-                  "w-full h-12 cursor-pointer justify-start text-neutral-11 text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                  !checkOut && "text-slate-400 font-medium"
+                  "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                  !checkOut && "font-medium"
                 )}
               >
                 <CalendarIcon className="mr-3 h-4 w-4" strokeWidth={2.5} />
@@ -168,12 +168,12 @@ function RoomDetails({
                 setGuests(""); // reset guests when room changes
                 clearError("room");
               }}
-              className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+              className="w-full bg-transparent border-b border-secondary py-2 text-sm appearance-none"
             >
               <option value="" disabled>Select Room</option>
               {rooms_Type.map((r) => (
                 <option key={r.id} value={r.id}>
-                   {r.name}
+                  {r.name}
                 </option>
               ))}
             </select>
@@ -194,7 +194,7 @@ function RoomDetails({
               max={10}
               required
               placeholder="Enter number of guests"
-              className="w-full bg-transparent border-b border-primary py-2 text-sm outline-none"
+              className="w-full bg-transparent border-b border-secondary py-2 text-sm outline-none"
             />
           </div>
           <FieldError message={errors.guests} />
@@ -204,7 +204,7 @@ function RoomDetails({
       <div className="flex justify-end">
         <button
           onClick={onContinue}
-          className="bg-primary hover:bg-primary text-background px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
+          className="bg-secondary hover:bg-secondary/90 text-white px-10 py-3 text-sm font-medium rounded-full tracking-wide transition-colors cursor-pointer"
         >
           Continue
         </button>
@@ -313,7 +313,7 @@ export default function BookingPage() {
   };
 
   return (
-    <div className="bg-[#FBF0E7]">
+    <div className="bg-background">
       {/* Hero Section */}
       <section className="relative h-95 md:h-107.5 lg:h-122.5 overflow-hidden">
         <Image
@@ -341,22 +341,25 @@ export default function BookingPage() {
             <div key={i} className="flex items-center">
               <div className="flex flex-col items-center gap-2">
                 <div
-                  className={`w-12 h-12 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all duration-300
-                    ${i === currentStep
-                      ? "bg-primary text-background border-primary"
+                  className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-medium transition-all duration-300
+            ${i === currentStep
+                      ? "bg-secondary text-white border border-secondary"
                       : i < currentStep
-                        ? "bg-primary/20 text-primary border-primary"
-                        : "border-background text-foreground/60 bg-background"
+                        ? " text-accent border border-accent"
+                        : "border border-accent text-accent "
                     }`}
                 >
                   {i + 1}
                 </div>
-                <span className="text-[10px] tracking-[0.18em] uppercase font-medium text-foreground/60">
+                <span
+                  className={`text-[12px] tracking-[0.18em] uppercase font-medium
+            ${i === currentStep ? "text-accent" : "text-accent"}`}
+                >
                   {label}
                 </span>
               </div>
               {i < steps.length - 1 && (
-                <div className="w-24 md:w-36 h-px bg-background mb-6 mx-1" />
+                <div className="w-24 md:w-36 h-px bg-accent mb-6 mx-1" />
               )}
             </div>
           ))}

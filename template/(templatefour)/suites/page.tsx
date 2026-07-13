@@ -48,7 +48,7 @@ function RoomCard({ room }: { room: MappedRoom }) {
             {/* Content */}
             <div className="p-4 flex flex-col gap-3 flex-1">
                 <Link href={`/hotelrooms/${room.slug}`}>
-                    <h3 className="text-lg font-semibold text-foreground hover:text-primary transition-colors">
+                    <h3 className="text-lg font-semibold text-accent transition-colors">
                         {room.name}
                     </h3>
                 </Link>
@@ -57,9 +57,9 @@ function RoomCard({ room }: { room: MappedRoom }) {
                     {room.facilities?.map((facility) => (
                         <li
                             key={facility.id}
-                            className="flex items-center gap-2 text-sm text-foreground/70"
+                            className="flex items-center gap-2 text-sm text-accent"
                         >
-                            <span className="w-1.5 h-1.5 text-sm rounded-full bg-primary/80" />
+                            <span className="w-1.5 h-1.5 text-sm rounded-full bg-secondary" />
                             {facility.name}
                         </li>
                     ))}
@@ -68,13 +68,13 @@ function RoomCard({ room }: { room: MappedRoom }) {
                 {/* Price + Button */}
                 <div className="flex items-center justify-between mt-auto pt-3">
                     <div>
-                        <span className="text-primary font-semibold text-xl">
+                        <span className="text-secondary font-semibold text-xl">
                             Rs {room.price.toLocaleString()}
                         </span>
-                        <span className="text-primary text-xl ml-1">/ NIGHT</span>
+                        <span className="text-secondary text-xl ml-1">/ NIGHT</span>
                     </div>
                     <Button
-                        className="bg-primary hover:bg-primary text-background rounded-full px-8 py-6 text-sm"
+                        className="bg-setext-secondary hover:bg-setext-secondary text-background rounded-full px-8 py-6 text-sm"
                         asChild
                     >
                         <Link href={`/hotelrooms/${room.slug}`}>Book Now</Link>
@@ -152,7 +152,7 @@ export default function RoomsPage() {
                     priority
                     className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-foreground/40 z-10" />
+                <div className="absolute inset-0 bg-black/38 z-10" />
                 <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
                     <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
                         Rooms & Suites
@@ -171,8 +171,8 @@ export default function RoomsPage() {
                                 className={cn(
                                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                     activeCategory === tab
-                                        ? "bg-primary text-neutral-1 border-black"
-                                        : "bg-background text-neutral-7 border-black hover:border-primary hover:text-primary"
+                                        ? "bg-secondary text-accent border-accent/10"
+                                        : "bg-background text-neutral-7 border-accent/10 hover:border-secondary hover:text-secondary"
                                 )}
                             >
                                 {tab}

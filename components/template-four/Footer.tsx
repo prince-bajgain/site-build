@@ -4,8 +4,6 @@ import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useAppSelector } from "@/store/hooks";
-import { getImageUrl } from "@/utils/getImageUrl";
-import Image from "next/image";
 
 const exploreLinks = [
   { label: "About Us", href: "/aboutus" },
@@ -77,7 +75,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-primary text-neutral-1 border-t border-gray-700 w-full">
+    <footer className="bg-foreground/30 text-white w-full">
       <div className="max-w-7xl mx-auto px-7  pt-16 pb-6">
 
         {/* Brand intro */}
@@ -99,7 +97,7 @@ export default function Footer() {
             </Link>
           </h2>
 
-          <p className="text-neutral-1 text-sm leading-relaxed max-w-sm mx-auto">
+          <p className="text-white text-sm leading-relaxed max-w-sm mx-auto">
             {header_and_hero?.sub_title}
           </p>
         </div>
@@ -108,7 +106,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
           {/* Explore */}
           <div className="w-full">
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
+            <p className="text-[0.9rem] font-semibold tracking-[0.18em] uppercase text-white mb-5">
               Explore
             </p>
             <ul className="space-y-3">
@@ -116,7 +114,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-foreground hover:text-background transition-colors duration-150"
+                    className="text-sm text-white hover:text-background transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -127,7 +125,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div className="w-full">
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
+            <p className="text-[0.9rem] font-semibold tracking-[0.18em] uppercase text-white mb-5">
               Legal
             </p>
             <ul className="space-y-3">
@@ -135,7 +133,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-foreground hover:text-background transition-colors duration-150"
+                    className="text-[15px] text-white hover:text-background transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -146,18 +144,18 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="w-full">
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
+            <p className="text-[0.9rem] font-semibold tracking-[0.18em] uppercase text-white mb-5">
               Contact
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {contactInfo.map(({ icon: Icon, text }, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <div className="w-5 flex justify-center shrink-0">
                     <Icon className="w-4 h-4 mt-0.5 text-background/70" />
                   </div>
 
-                  <span className="text-sm text-foreground break-words">
+                  <span className="text-sm text-white break-words">
                     {text}
                   </span>
                 </li>
@@ -167,18 +165,18 @@ export default function Footer() {
 
           {/* Social */}
           <div className="w-full">
-            <p className="text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-neutral-1 mb-5">
+            <p className="text-[0.9rem] font-semibold tracking-[0.18em] uppercase text-white mb-5">
               Get In Touch With Us
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {socialLinks.map((s) => (
                 <li key={s.label}>
                   <Link
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-foreground hover:text-background transition-colors duration-150 group"
+                    className="flex items-center gap-3 text-sm text-white hover:text-background transition-colors duration-150 group"
                   >
                     <span className="w-5 h-5 flex items-center justify-center shrink-0 text-background/70 group-hover:text-background transition-colors">
                       {s.icon}
@@ -196,7 +194,7 @@ export default function Footer() {
         <Separator className="bg-background mb-6" />
 
         {/* Bottom bar */}
-        <p className="text-center text-sm text-neutral-1 tracking-wide">
+        <p className="text-center text-sm text-white tracking-wide">
           {new Date().getFullYear()} {header_and_hero?.title}. All rights reserved.
         </p>
       </div>

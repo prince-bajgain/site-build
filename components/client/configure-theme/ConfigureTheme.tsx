@@ -13,6 +13,7 @@ import {
 
 import { useThemeSettings } from "@/hooks/client/configure-theme/useTheme";
 import { toast } from "sonner";
+import { useDefaultThemeSettings } from "@/hooks/client/configure-theme/useDefault";
 
 export default function ConfigureTheme() {
   const {
@@ -21,6 +22,11 @@ export default function ConfigureTheme() {
     updateThemeSettings,
     isUpdating,
   } = useThemeSettings();
+
+  const {
+    setDefaultThemeSettings,
+    isUpdating: isResetting,
+  } = useDefaultThemeSettings();
 
   const [theme, setTheme] =
     useState<Exclude<ApiThemeConfig, null>>(DEFAULT_THEME);
@@ -92,8 +98,17 @@ export default function ConfigureTheme() {
     }
   };
 
-  const resetToDefault = () => {
-    setTheme(DEFAULT_THEME);
+  const resetToDefault = async () => {
+    try {
+      const defaultTheme = await setDefaultThemeSettings();
+
+      // If mutation returns the theme
+      // setTheme(defaultTheme);
+
+      toast.success("Theme reset to default successfully.");
+    } catch (error) {
+      toast.error("Failed to reset theme.");
+    }
   };
 
   if (isLoading) {

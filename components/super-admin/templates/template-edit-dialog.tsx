@@ -94,7 +94,7 @@ export function TemplateEditDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px] rounded-sm h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
+      <DialogContent className="sm:max-w-130 rounded-sm h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
 
         {/* Header */}
         <DialogHeader className="px-6 pt-5 pb-4 border-b">

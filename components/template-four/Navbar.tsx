@@ -51,9 +51,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     <header
       className={cn(
         "w-full z-50",
-        transparent
-          ? "absolute top-0 left-0 right-0 bg-transparent"
-          : "sticky top-0 bg-foreground/90 backdrop-blur-sm shadow-sm"
+       transparent
+  ? "absolute top-0 left-0 right-0"
+  : "sticky top-0 bg-background shadow-sm"
       )}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-7 flex items-center justify-between h-17">
@@ -96,22 +96,21 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                     className={cn(
                       navigationMenuTriggerStyle(),
                       "bg-transparent hover:bg-transparent focus:bg-transparent",
-                      "font-light text-[16px]  tracking-wide",
-                      "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[1.5px]",
-                      "after:bg-primary after:transition-transform after:duration-250 after:origin-left",
+                      "font-light text-[16px] tracking-wide",
                       "transition-colors duration-200 px-3",
 
-                      // Active state
+                      // Active / hover state
                       isActive
-                        ? "text-background/70 after:scale-x-100"
-                        : transparent
-                          ? "text-background hover:text-primary after:scale-x-0 hover:after:scale-x-100"
-                          : "text-background ring-background/70 hover:text-background/70 hover:ring-background/70 after:scale-x-0 hover:after:scale-x-100"
+                        ? "text-secondary"
+                        : "text-white hover:text-secondary"
                     )}
                   >
                     <Link
-                    className="texl-lg font-light"
-                     href={link.href}>{link.label}</Link>
+                      className="texl-lg font-light"
+                      href={link.href}
+                    >
+                      {link.label}
+                    </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               );
@@ -120,11 +119,11 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         </NavigationMenu>
 
         {/* Book Now Button — Desktop */}
-        <Button
-          className="hidden lg:inline-flex rounded-full bg-primary px-7 py-6 text-lg"
+        <button
+          className="hidden lg:inline-flex rounded-full bg-secondary hover:bg-secondary/90  text-white  px-7 py-3 text-lg"
         >
           <Link href="/booking">Book Now</Link>
-        </Button>
+        </button>
 
         {/* Mobile Hamburger */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -178,16 +177,15 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
               <div className="mt-6 px-3">
                 <SheetClose asChild>
-                  <Button
-                    asChild
+                  <button
                     className={cn(
-                      "w-full bg-primary hover:bg-primary/90 text-background",
+                      "w-full bg-secondary hover:bg-secondary/90 text-white",
                       "rounded-full text-[0.875rem] font-medium tracking-wide p-4",
                       "shadow-[0_4px_14px_rgba(224,123,42,0.35)]"
                     )}
                   >
                     <Link href="/booking">Book Now</Link>
-                  </Button>
+                  </button>
                 </SheetClose>
               </div>
             </nav>

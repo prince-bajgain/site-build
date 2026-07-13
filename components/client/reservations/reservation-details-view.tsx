@@ -1,14 +1,16 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import {
     PlusCircle,
     MinusCircle,
     Layers,
     Download,
     ReceiptText,
-    LogOut
+    LogOut,
+    ArrowLeft
 } from "lucide-react";
 import { checkOutReservation } from "@/services/client/dashboard/reservation.api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +25,16 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 import { getInvoices } from "@/services/client/dashboard/invoice.api";
 import { getReservationDetails } from "@/services/client/dashboard/reservation.api";
@@ -54,7 +66,9 @@ export function ReservationDetailsView({ reservationId }: Props) {
     const [incomeOpen, setIncomeOpen] = useState(false);
     const [expenseOpen, setExpenseOpen] = useState(false);
     const [bothOpen, setBothOpen] = useState(false);
+    const [checkoutConfirmOpen, setCheckoutConfirmOpen] = useState(false);
     const printRef = useRef<HTMLDivElement | null>(null);
+    const router = useRouter();
 
     const queryClient = useQueryClient();
 
@@ -72,6 +86,8 @@ export function ReservationDetailsView({ reservationId }: Props) {
                     queryKey: ["reservations"],
                 }),
             ]);
+
+            setCheckoutConfirmOpen(false);
         },
 
         onError: (error: any) => {
@@ -105,7 +121,6 @@ export function ReservationDetailsView({ reservationId }: Props) {
     if (isLoading || invoicesLoading) {
         return <ReservationDetailsSkeleton />;
     }
-
     if (!reservation) {
         return (
             <div className="flex h-[50vh] items-center justify-center p-6 text-muted-foreground">
@@ -119,6 +134,15 @@ export function ReservationDetailsView({ reservationId }: Props) {
             {/* HEADER */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 gap-1.5 px-2 text-xs text-muted-foreground mb-2"
+                        onClick={() => router.push("/reservations/reservations")}
+                    >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Back to Reservations
+                    </Button>
                     <div className="flex items-center gap-3">
                         <h1 className="text-2xl font-bold tracking-tight text-foreground">
                             Reservation #{reservation.id}
@@ -138,15 +162,7 @@ export function ReservationDetailsView({ reservationId }: Props) {
                             size="sm"
                             className="h-8 gap-1.5 text-xs"
                             disabled={checkoutMutation.isPending}
-                            onClick={() => {
-                                if (
-                                    window.confirm(
-                                        `Check out ${reservation.full_name}?`
-                                    )
-                                ) {
-                                    checkoutMutation.mutate();
-                                }
-                            }}
+                            onClick={() => setCheckoutConfirmOpen(true)}
                         >
                             <LogOut className="h-3.5 w-3.5" />
                             {checkoutMutation.isPending
@@ -302,6 +318,32 @@ export function ReservationDetailsView({ reservationId }: Props) {
                 </CardContent>
             </Card>
 
+            {/* CHECKOUT CONFIRMATION DIALOG */}
+            <AlertDialog open={checkoutConfirmOpen} onOpenChange={setCheckoutConfirmOpen}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Check out {reservation.full_name}?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This will mark the reservation as checked out and update the room's availability. This action cannot be undone.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel disabled={checkoutMutation.isPending}>
+                            Cancel
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            disabled={checkoutMutation.isPending}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                checkoutMutation.mutate();
+                            }}
+                        >
+                            {checkoutMutation.isPending ? "Checking Out..." : "Check Out"}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+
             {/* MODALS */}
             <AddIncomeModal
                 open={incomeOpen}
@@ -323,4 +365,3 @@ export function ReservationDetailsView({ reservationId }: Props) {
         </div>
     );
 }
-

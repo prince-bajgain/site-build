@@ -168,7 +168,7 @@ export function AddTemplateDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[520px] h-[90vh] flex flex-col p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-130 h-[90vh] flex flex-col p-0 gap-0 rounded-sm overflow-hidden [&>button:last-child]:hidden">
 
         {/* Header */}
         <DialogHeader className="flex flex-row items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
@@ -225,7 +225,7 @@ export function AddTemplateDialog({
               placeholder="Enter Description"
               value={content}
               onChange={(e) => { setContent(e.target.value); clearFieldError("content"); }}
-              className={`min-h-[72px] resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors.content ? " border-red-400 focus-visible:ring-red-300" : ""}`}
+              className={`min-h-18 resize-none text-sm border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500${errors.content ? " border-red-400 focus-visible:ring-red-300" : ""}`}
             />
             <FieldError message={errors.content} />
           </div>

@@ -48,12 +48,12 @@ const LeaderShipTeam = () => {
           <Container>
             {/* Section Heading */}
             <div className="text-center mb-10">
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase mb-2 font-gill-sans">
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-secondary uppercase mb-2 font-gill-sans">
                 Our People
               </p>
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-[42px] lg:text-[54px] font-light text-foreground leading-tight"
+                className="text-[42px] lg:text-[54px] font-light text-accent leading-tight"
               >
                 Leadership Team
               </h3>
@@ -81,13 +81,13 @@ const LeaderShipTeam = () => {
                       />
                     </div>
                     <div className="p-6 text-center">
-                      <h4 className="text-xl font-bold text-neutral-11 mb-2 font-gill-sans"
+                      <h4 className="text-xl font-bold text-accent mb-2 font-gill-sans"
                         dangerouslySetInnerHTML={{
                           __html: member.name || "",
                         }}>
                         {/* {member.name} */}
                       </h4>
-                      <p className="text-neutral-11 text-sm tracking-wide font-gill-sans"
+                      <p className="text-accent/70 text-sm tracking-wide font-gill-sans"
                         dangerouslySetInnerHTML={{
                           __html: member.position || "",
                         }}>

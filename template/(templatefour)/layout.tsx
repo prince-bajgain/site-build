@@ -12,9 +12,9 @@ export default function TemplateFourLayout({
 }) {
   return (
     <div className="template-four flex flex-col min-h-screen">
-      <Navbar />
+      <Navbar transparent />
       <main className="flex-1 w-full">{children}</main>
-       <ContactSection />
+      <ContactSection />
       <Footer />
     </div>
   );

@@ -39,7 +39,7 @@ export default function GuestNoteSection() {
 
     if (reviews.length === 0) {
         return (
-            <section className="w-full bg-primary py-20 lg:py-24 overflow-hidden">
+            <section className="w-full bg-foreground py-20 lg:py-24 overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
                     <p className="text-[15px] font-medium uppercase text-neutral-1 mb-8 font-georgia">
                         A Guest&apos;s Note
@@ -99,13 +99,13 @@ export default function GuestNoteSection() {
                 <div className="flex items-center gap-4 mt-14">
 
                     {/* Prev */}
-                    <button onClick={prev} className="w-12 h-12 rounded-full bg-background hover:bg-background transition-all duration-200 flex items-center justify-center cursor-pointer">
-                        <ChevronLeft className="w-5 h-5 text-foreground" />
+                    <button onClick={prev} className="w-12 h-12 rounded-full bg-secondary hover:bg-secondary transition-all duration-200 flex items-center justify-center cursor-pointer">
+                        <ChevronLeft className="w-5 h-5 text-accent" />
                     </button>
 
                     {/* Next */}
-                    <button onClick={next} className="w-12 h-12 rounded-full bg-background/30 hover:bg-background transition-all duration-200 flex items-center justify-center cursor-pointer">
-                        <ChevronRight className="w-5 h-5 text-foreground" />
+                    <button onClick={next} className="w-12 h-12 rounded-full bg-secondary/30 hover:bg-background transition-all duration-200 flex items-center justify-center cursor-pointer">
+                        <ChevronRight className="w-5 h-5 text-accent" />
                     </button>
                 </div>
             </div>

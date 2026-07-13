@@ -40,6 +40,8 @@ export const useUpdateHomeFacility = () => {
       id: number | string;
       payload: {
         name: string;
+        is_visible: boolean,
+        image?: File | undefined,
       };
     }) => updateHomeFacility(id, payload),
 
