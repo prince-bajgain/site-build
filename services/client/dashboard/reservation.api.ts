@@ -45,8 +45,9 @@ export const getReservations = async (
     const result = ReservationListSchema.safeParse(response.data.data.data);
 
     if (!result.success) {
-        throw result.error;
-    }
+    console.error("Reservation schema validation failed:", result.error.format());
+    throw result.error;
+}
 
     return result.data;
 };
