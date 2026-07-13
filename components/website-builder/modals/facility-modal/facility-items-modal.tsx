@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState} from "react";
 import { toast } from "sonner";
+import { ImageIcon, UploadCloud } from "lucide-react"; // Nice visual indicators
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox"; // Upgraded standard checkbox
 import {
   Dialog,
   DialogContent,
@@ -51,7 +53,22 @@ export default function FacilityItemAddModal({
   });
 
   const [image, setImage] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // Handle local image preview generation/cleanup
+  useEffect(() => {
+    if (!image) {
+      setPreviewUrl(null);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(image);
+    setPreviewUrl(objectUrl);
+
+    // Free memory when component unmounts or image changes
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [image]);
 
   useEffect(() => {
     if (open) {
@@ -59,7 +76,6 @@ export default function FacilityItemAddModal({
         name: value?.name ?? "",
         is_visible: value?.is_visible ?? true,
       });
-
       setImage(null);
     }
   }, [open, value]);
@@ -67,15 +83,15 @@ export default function FacilityItemAddModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (mode === "add" && !image) {
+      toast.error("Please select an image");
+      return; // Safe guard before setting loader
+    }
+
     setIsLoading(true);
 
     try {
-      if (mode === "add" && onAdd) {
-        if (!image) {
-          toast.error("Please select an image");
-          return;
-        }
-
+      if (mode === "add" && onAdd && image) {
         await onAdd({
           name: formData.name,
           image,
@@ -84,7 +100,6 @@ export default function FacilityItemAddModal({
       }
 
       if (mode === "edit" && onUpdate && value) {
-        console.log("Submitted updated image",image)
         await onUpdate(String(value.id), {
           name: formData.name,
           is_visible: formData.is_visible,
@@ -92,14 +107,10 @@ export default function FacilityItemAddModal({
         });
       }
 
-      onOpenChange(false);
-
-      setFormData({
-        name: "",
-        is_visible: true,
-      });
-
-      setImage(null);
+      handleOpenChange(false);
+    } catch (error) {
+      console.error(error);
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -107,14 +118,9 @@ export default function FacilityItemAddModal({
 
   const handleOpenChange = (newOpen: boolean) => {
     if (!newOpen) {
-      setFormData({
-        name: "",
-        is_visible: true,
-      });
-
+      setFormData({ name: "", is_visible: true });
       setImage(null);
     }
-
     onOpenChange(newOpen);
   };
 
@@ -125,125 +131,148 @@ export default function FacilityItemAddModal({
       ? "Add Home Facility"
       : mode === "edit"
       ? "Edit Home Facility"
-      : "View Home Facility";
+      : "Facility Details";
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         onOpenAutoFocus={(e) => e.preventDefault()}
-        className="max-w-md"
+        className="max-w-md gap-6 rounded-xl"
       >
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle className="text-xl font-semibold tracking-tight">
+            {title}
+          </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="name">Facility Name</Label>
-
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Facility Name */}
+          <div className="space-y-1.5">
+            <Label htmlFor="name" className="text-sm font-medium">
+              Facility Name
+            </Label>
             <Input
               id="name"
               name="name"
               value={formData.name}
               disabled={isViewMode || isLoading}
-              placeholder="Enter facility name"
-              className="mt-1"
+              placeholder="e.g. Swimming Pool, High-Speed Wi-Fi"
+              className="h-10 transition-colors focus-visible:ring-primary"
               onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  name: e.target.value,
-                }))
+                setFormData((prev) => ({ ...prev, name: e.target.value }))
               }
+              required
             />
           </div>
 
-          {(mode === "edit" || mode === "view") && value?.image && (
-            <div>
-              <Label>Current Image</Label>
+          {/* Image Upload / Preview Management */}
+          <div className="space-y-2">
+            <Label className="text-sm font-medium">
+              {isViewMode ? "Facility Image" : "Image Media"}
+            </Label>
 
-              <img
-                src={value.image}
-                alt={value.name}
-                className="mt-2 h-32 w-full rounded-md border object-cover"
-              />
-            </div>
-          )}
+            <div className="grid grid-cols-2 gap-3">
+              {/* Left Column: Existing Image Reference */}
+              {(mode === "edit" || mode === "view") && value?.image && (
+                <div className="flex flex-col space-y-1">
+                  <span className="text-xs text-muted-foreground">Current Image</span>
+                  <div className="relative h-28 w-full overflow-hidden rounded-lg border bg-muted">
+                    <img
+                      src={value.image}
+                      alt={value.name}
+                      className="h-full w-full object-cover transition-transform hover:scale-105"
+                    />
+                  </div>
+                </div>
+              )}
 
-          {!isViewMode && (
-            <div>
-              <Label htmlFor="image">
-                {mode === "add" ? "Image" : "Replace Image (Optional)"}
-              </Label>
-
-              <Input
-                id="image"
-                type="file"
-                accept="image/*"
-                disabled={isLoading}
-                className="mt-1"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-
-                  if (file) {
-                    setImage(file);
-                  }
-                }}
-              />
-
-              {image && (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Selected: {image.name}
-                </p>
+              {/* Right Column: Live uploaded preview */}
+              {previewUrl && !isViewMode && (
+                <div className="flex flex-col space-y-1">
+                  <span className="text-xs text-emerald-600 font-medium">New Preview</span>
+                  <div className="relative h-28 w-full overflow-hidden rounded-lg border border-emerald-200 bg-emerald-50/20">
+                    <img
+                      src={previewUrl}
+                      alt="Preview"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
               )}
             </div>
-          )}
 
-          <div className="flex items-center gap-2">
-            <input
-              id="is_visible"
-              type="checkbox"
-              checked={formData.is_visible}
-              disabled={isViewMode || isLoading}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  is_visible: e.target.checked,
-                }))
-              }
-            />
-
-            <Label htmlFor="is_visible">Visible</Label>
+            {/* Upload Area Action */}
+            {!isViewMode && (
+              <div className="relative mt-2">
+                <label
+                  htmlFor="image"
+                  className={`flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-muted-foreground/30 bg-muted/30 px-4 text-center transition-all hover:bg-muted/60 ${
+                    isLoading ? "pointer-events-none opacity-50" : ""
+                  }`}
+                >
+                  <div className="flex flex-col items-center justify-center space-y-1 text-muted-foreground">
+                    <UploadCloud className="h-5 w-5 stroke-[1.5]" />
+                    <p className="text-xs font-medium">
+                      {mode === "add" ? "Click to upload image" : "Change display image"}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground/70">PNG, JPG, or WEBP</p>
+                  </div>
+                </label>
+                <Input
+                  id="image"
+                  type="file"
+                  accept="image/*"
+                  disabled={isLoading}
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) setImage(file);
+                  }}
+                />
+              </div>
+            )}
           </div>
 
+          {/* Visibility Checkbox */}
+          <div className="flex items-center space-x-2 rounded-lg border bg-muted/20 p-3">
+            <Checkbox
+              id="is_visible"
+              checked={formData.is_visible}
+              disabled={isViewMode || isLoading}
+              onCheckedChange={(checked) =>
+                setFormData((prev) => ({ ...prev, is_visible: !!checked }))
+              }
+            />
+            <div className="grid gap-1.5 leading-none">
+              <label
+                htmlFor="is_visible"
+                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                Visible on Live Website
+              </label>
+              <p className="text-xs text-muted-foreground">
+                Toggle whether users can view this facility asset on the front page.
+              </p>
+            </div>
+          </div>
+
+          {/* View Mode Technical Metadata */}
           {mode === "view" && value && (
-            <div className="space-y-2 rounded-md border p-3 text-sm">
-              <p>
-                <strong>ID:</strong> {value.id}
-              </p>
-
-              <p>
-                <strong>Created:</strong> {value.created_at}
-              </p>
-
-              <p>
-                <strong>Updated:</strong> {value.updated_at}
-              </p>
-
-              <p>
-                <strong>Visible:</strong>{" "}
-                {value.is_visible ? "Yes" : "No"}
-              </p>
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted/40 p-3 text-xs text-muted-foreground border">
+              <div><strong>Created:</strong> {new Date(value.created_at).toLocaleDateString()}</div>
+              <div><strong>Updated:</strong> {new Date(value.updated_at).toLocaleDateString()}</div>
             </div>
           )}
 
-          <div className="flex gap-2 pt-4">
+          {/* Actions */}
+          <div className="flex gap-3 pt-2">
             <Button
               type="button"
               variant="outline"
               className="flex-1"
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              {isViewMode ? "Close" : "Cancel"}
             </Button>
 
             {!isViewMode && (
@@ -256,11 +285,7 @@ export default function FacilityItemAddModal({
                   (mode === "add" && !image)
                 }
               >
-                {isLoading
-                  ? "Saving..."
-                  : mode === "add"
-                  ? "Add"
-                  : "Update"}
+                {isLoading ? "Saving..." : mode === "add" ? "Add Facility" : "Save Changes"}
               </Button>
             )}
           </div>
