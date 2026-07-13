@@ -27,7 +27,7 @@ interface AwardAddModalProps {
 	open: boolean
 	onOpenChange: (open: boolean) => void
 	mode?: ModalMode
-	award?: { id: string; title: string; description: string; image?: string | null }
+	award?: { id: string; title: string; description?: string; image?: string | null }
 	onAdd?: (values: AwardFormValues) => void
 	onUpdate?: (id: string, values: AwardFormValues) => void | Promise<void>
 	isSaving?: boolean

@@ -3,9 +3,16 @@
 import { CalendarDays } from "lucide-react"
 import { useState } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { format } from "date-fns"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 import type { CheckInRoomDetails } from "./check-in-room-summary"
 
@@ -162,26 +169,41 @@ export function CheckInGuestForm({
             placeholder="guest@example.com"
           />
         </div>
+
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">
             Check In Date
           </label>
 
-          <div className="relative">
-            <Input
-              type="date"
-              value={formData.check_in}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  check_in: e.target.value,
-                }))
-              }
-              className="h-10 rounded-none pr-8"
-            />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 w-full justify-start rounded-none font-normal"
+              >
+                <CalendarDays className="mr-2 size-4 text-muted-foreground" />
+                {formData.check_in
+                  ? format(new Date(formData.check_in), "PPP")
+                  : "Select date"}
+              </Button>
+            </PopoverTrigger>
 
-            <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={
+                  formData.check_in ? new Date(formData.check_in) : undefined
+                }
+                onSelect={(date) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    check_in: date ? format(date, "yyyy-MM-dd") : "",
+                  }))
+                }
+              />
+            </PopoverContent>
+          </Popover>
         </div>
 
         <div className="space-y-1">
@@ -189,21 +211,38 @@ export function CheckInGuestForm({
             Check Out Date
           </label>
 
-          <div className="relative">
-            <Input
-              type="date"
-              value={formData.check_out}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  check_out: e.target.value,
-                }))
-              }
-              className="h-10 rounded-none pr-8"
-            />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 w-full justify-start rounded-none font-normal"
+              >
+                <CalendarDays className="mr-2 size-4 text-muted-foreground" />
+                {formData.check_out
+                  ? format(new Date(formData.check_out), "PPP")
+                  : "Select date"}
+              </Button>
+            </PopoverTrigger>
 
-            <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={
+                  formData.check_out ? new Date(formData.check_out) : undefined
+                }
+                onSelect={(date) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    check_out: date ? format(date, "yyyy-MM-dd") : "",
+                  }))
+                }
+                disabled={(date) =>
+                  formData.check_in ? date < new Date(formData.check_in) : false
+                }
+              />
+            </PopoverContent>
+          </Popover>
         </div>
 
         <div className="space-y-1">

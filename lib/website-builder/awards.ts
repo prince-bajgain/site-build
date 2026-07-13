@@ -1,7 +1,7 @@
 export type Award = {
     id: string
     title: string
-    description: string
+    description?: string
     visibleOnSite: boolean
     image?: string | null
 }

@@ -81,6 +81,7 @@ export const API_ENDPOINTS = {
   THEME: {
     GET_THEME_SETTINGS: `/api/v1/setting/theme/get/`,
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
+    SET_DEFAULT_THEME: `/api/v1/setting/theme/update-default-theme/`,
   },
   ANALYTICS: {
     DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,

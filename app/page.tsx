@@ -148,8 +148,10 @@ const getFrontendLoginUrl = (origin: string, hostname: string) =>
     "/login",
     LOCAL_HOSTNAMES.has(hostname)
       ? origin
-      : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
+      : hostname === "sajilows-app.hamroyouthit.com" ?  "https://sajilows-app.hamroyouthit.com" : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
   ).toString();
+
+// may be needed conditioning here
 
 const getAppRootUrl = () =>
   process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
@@ -189,18 +191,28 @@ const resolveCurrentOrganization = (
 
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
+  try {
+    console.log("1. generateMetadata started");
 
-  console.log("Inside Metadata")
-  const data = await getCommonHomePageData();
-  console.log("MEtadata Response:",data)
+    const data = await getCommonHomePageData();
 
-  return {
-    title: data?.header_and_hero?.title ?? "",
-    description: data?.header_and_hero?.sub_title ?? "",
-    icons: {
-      icon: data?.header_and_hero?.logo || "",
-    },
-  };
+    console.log("2. getCommonHomePageData succeeded", data);
+
+    return {
+      title: data?.header_and_hero?.title ?? "",
+      description: data?.header_and_hero?.sub_title ?? "",
+      icons: {
+        icon: data?.header_and_hero?.logo || "",
+      },
+    };
+  } catch (error) {
+    console.error("generateMetadata failed:", error);
+
+    return {
+      title: "Sajilows",
+      description: "",
+    };
+  }
 }
 
 
@@ -224,6 +236,9 @@ export default async function Page() {
   if (APP_HOSTNAMES.has(hostname)) {
     redirect(frontendLoginUrl);
   }
+
+
+  console.log("Hello I am going to templates side.")
 
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;

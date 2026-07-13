@@ -22,3 +22,12 @@ export const updateThemeSettings = async (settings: ApiThemeConfig) => {
         throw error;
     }
 };
+
+export const setDefaultTheme = async () => {
+    try {
+        const response = await apiClient.post(`${API_ENDPOINTS.THEME.SET_DEFAULT_THEME}`);
+    } catch (error) {
+        console.error("Error setting the theme to default.", error);
+        throw error;
+    }
+}
