@@ -5,13 +5,13 @@ import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 
 
-
 const BenifitsSection = () => {
   const { benefits: reduxBenefits } = useAppSelector((state) => state.websiteContent);
 
   const benefits =
     reduxBenefits?.length > 0
-      ? (reduxBenefits as Array<{ title: string; description: string }>)
+      ? ([...reduxBenefits] as Array<{ id: number; title: string; description: string }>)
+        .sort((a, b) => a.id - b.id)
       : [];
   return (
     <section className="bg-background py-16 lg:py-20">
@@ -48,16 +48,17 @@ const BenifitsSection = () => {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5  ">
           {benefits?.length > 0 ? (
-            benefits.slice(0, 6).map((value: any) => (
+            benefits.slice(0, 6).map((value: any, index: number) => (
               <div
-                key={value.id}
+                key={value.id ?? index}
                 className="relative bg-white px-8 py-16 flex flex-col shadow-xl hover:shadow-2xl"
               >
                 {/* Large faded number */}
-                <span className="absolute text-[54px] font-light text-accent/30 leading-none select-none"
+                <span
+                  className="absolute text-[54px] font-light text-accent/30 leading-none select-none"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
-                  {value.id}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <div className="relative z-10 mt-16">

@@ -4,7 +4,9 @@ import Image from 'next/image'
 
 export default function CoreValuesSection() {
 
-  const { data: coreValues = [], isLoading } = useCoreValues();
+  const { data: rawCoreValues = [], isLoading } = useCoreValues();
+
+  const coreValues = [...rawCoreValues].sort((a, b) => a.id - b.id);
 
   return (
     <section className="bg-background py-6 lg:py-10">
@@ -23,7 +25,6 @@ export default function CoreValuesSection() {
           >
             Our Core Values
           </h3>
-          {/* Decorative red SVG underline */}
           <div className="mt-2 w-full overflow-hidden flex items-center justify-center">
             <Image src="/Line(2).png" alt="line" width={324} height={24} />
           </div>
@@ -32,34 +33,28 @@ export default function CoreValuesSection() {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 shadow-2xl shadow-black/10">
         {coreValues.length > 0 ? ( 
-          coreValues.map((value) => (
+          coreValues.map((value, index) => (
             <div
-              key={value.id}
+              key={value.id ?? index}
               className="relative bg-neutral-1 px-10 py-12 flex flex-col border-r border-neutral-500/10 shadow-lg last:border-r-0"
             >
               {/* Large faded number */}
               <span className="absolute top-2 left-8 text-[80px] font-light text-neutral-5 leading-none select-none"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
-                {value.id}
+                {String(index + 1).padStart(2, "0")}
               </span>
 
               {/* Content — sits above the number */}
               <div className="relative z-10 mt-16">
                 <h3 className="text-xl font-bold text-accent mb-4"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  dangerouslySetInnerHTML={{
-                    __html: value.name || "",
-                  }}>
-                  {/* {value.name} */}
-                </h3>
+                  dangerouslySetInnerHTML={{ __html: value.name || "" }}
+                />
                 <p className="text-sm text-accent/70 leading-[1.85]"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  dangerouslySetInnerHTML={{
-                    __html: value.description || "",
-                  }}>
-                  {/* {value.description} */}
-                </p>
+                  dangerouslySetInnerHTML={{ __html: value.description || "" }}
+                />
               </div>
             </div>
           )) 
