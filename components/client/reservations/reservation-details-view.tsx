@@ -2,13 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import {
     PlusCircle,
     MinusCircle,
     Layers,
     Download,
     ReceiptText,
-    LogOut
+    LogOut,
+    ArrowLeft
 } from "lucide-react";
 import { checkOutReservation } from "@/services/client/dashboard/reservation.api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -66,6 +68,7 @@ export function ReservationDetailsView({ reservationId }: Props) {
     const [bothOpen, setBothOpen] = useState(false);
     const [checkoutConfirmOpen, setCheckoutConfirmOpen] = useState(false);
     const printRef = useRef<HTMLDivElement | null>(null);
+    const router = useRouter();
 
     const queryClient = useQueryClient();
 
@@ -131,6 +134,15 @@ export function ReservationDetailsView({ reservationId }: Props) {
             {/* HEADER */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 gap-1.5 px-2 text-xs text-muted-foreground mb-2"
+                        onClick={() => router.push("/reservations/reservations")}
+                    >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Back to Reservations
+                    </Button>
                     <div className="flex items-center gap-3">
                         <h1 className="text-2xl font-bold tracking-tight text-foreground">
                             Reservation #{reservation.id}
