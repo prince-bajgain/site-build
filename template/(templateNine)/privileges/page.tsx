@@ -84,7 +84,7 @@ export default function AmenitiesPage() {
             className="text-4xl font-bold text-neutral-1 md:text-5xl lg:text-7xl"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            Amenities
+           Facilities
           </h1>
         </div>
       </section>
