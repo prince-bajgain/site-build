@@ -27,7 +27,7 @@ let cachedAwards: Award[] | null = null
 const mapAward = (item: AwardApiItem): Award => ({
     id: String(item.id),
     title: item.title,
-    description: item.description,
+    description: item.description || "",
     visibleOnSite: item.is_visible,
     image: item.image ?? null,
 })
@@ -218,7 +218,7 @@ export default function AwardsRecognitionSection({ openAddModalSignal }: AwardsR
                     </div>
                 ) : (
                     <AwardsTable
-                        awards={paginatedAwards}
+                        awards={paginatedAwards || []}
                         onToggleVisibility={toggleVisibility}
                         onViewDetails={handleViewDetails}
                         onEditDetails={handleEditDetails}
