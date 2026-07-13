@@ -15,7 +15,6 @@ import {
 import type { Award } from "@/lib/website-builder/awards"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import getGuestInitials from "@/utils/guest-initials"
-import { useEffect } from "react"
 
 type AwardsTableProps = {
     awards: Award[]
@@ -32,9 +31,6 @@ export default function AwardsTable({
     onEditDetails,
     onMoveToTrash,
 }: AwardsTableProps) {
-    useEffect(()=>{
-        console.log("Awards",awards)
-    },[awards])
     return (
         <Table className="table-fixed">
             <TableHeader className="bg-muted/30">
