@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     PlusCircle,
@@ -105,7 +105,6 @@ export function ReservationDetailsView({ reservationId }: Props) {
     if (isLoading || invoicesLoading) {
         return <ReservationDetailsSkeleton />;
     }
-
     if (!reservation) {
         return (
             <div className="flex h-[50vh] items-center justify-center p-6 text-muted-foreground">
