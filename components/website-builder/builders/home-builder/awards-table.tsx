@@ -33,7 +33,7 @@ export default function AwardsTable({
     onMoveToTrash,
 }: AwardsTableProps) {
     useEffect(()=>{
-        console.log(awards[1].description)
+        console.log("Awards",awards)
     },[awards])
     return (
         <Table className="table-fixed">
