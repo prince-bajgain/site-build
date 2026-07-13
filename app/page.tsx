@@ -237,6 +237,9 @@ export default async function Page() {
     redirect(frontendLoginUrl);
   }
 
+
+  console.log("Hello I am going to templates side.")
+
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =
