@@ -31,6 +31,8 @@ interface FacilityItemAddModalProps {
     id: string,
     values: {
       name: string;
+      is_visible: boolean;
+      image?: File | undefined;
     }
   ) => Promise<void>;
 }
@@ -82,8 +84,11 @@ export default function FacilityItemAddModal({
       }
 
       if (mode === "edit" && onUpdate && value) {
+        console.log("Submitted updated image",image)
         await onUpdate(String(value.id), {
           name: formData.name,
+          is_visible: formData.is_visible,
+          image: image ?? undefined,
         });
       }
 
@@ -119,8 +124,8 @@ export default function FacilityItemAddModal({
     mode === "add"
       ? "Add Home Facility"
       : mode === "edit"
-        ? "Edit Home Facility"
-        : "View Home Facility";
+      ? "Edit Home Facility"
+      : "View Home Facility";
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -152,21 +157,23 @@ export default function FacilityItemAddModal({
             />
           </div>
 
-          {value?.image && (
+          {(mode === "edit" || mode === "view") && value?.image && (
             <div>
               <Label>Current Image</Label>
 
               <img
                 src={value.image}
                 alt={value.name}
-                className="mt-2 h-32 w-full rounded-md object-cover border"
+                className="mt-2 h-32 w-full rounded-md border object-cover"
               />
             </div>
           )}
 
-          {mode === "add" && (
+          {!isViewMode && (
             <div>
-              <Label htmlFor="image">Image</Label>
+              <Label htmlFor="image">
+                {mode === "add" ? "Image" : "Replace Image (Optional)"}
+              </Label>
 
               <Input
                 id="image"
@@ -182,6 +189,12 @@ export default function FacilityItemAddModal({
                   }
                 }}
               />
+
+              {image && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Selected: {image.name}
+                </p>
+              )}
             </div>
           )}
 
@@ -246,8 +259,8 @@ export default function FacilityItemAddModal({
                 {isLoading
                   ? "Saving..."
                   : mode === "add"
-                    ? "Add"
-                    : "Update"}
+                  ? "Add"
+                  : "Update"}
               </Button>
             )}
           </div>

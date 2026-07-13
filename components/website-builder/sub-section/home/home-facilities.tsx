@@ -134,6 +134,8 @@ export default function FacilityItemSection({
     id: string,
     values: {
       name: string;
+      is_visible: boolean,
+      image?: File | undefined,
     },
   ) => {
     try {
