@@ -30,31 +30,31 @@ export default function TempNineBookingConfirmedPage() {
     });
 
     return (
-        <main className="bg-[#FDFDFD] min-h-screen py-12 px-6">
+        <main className="bg-background min-h-screen py-12 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center">
 
                 {/* ─── Success Icon ─── */}
-                <div className="w-20 h-20 rounded-full bg-[#F5E9C8] flex items-center justify-center mb-7">
-                    <CheckCircle className="w-9 h-9 text-foreground" strokeWidth={1.5} />
+                <div className="w-20 h-20 rounded-full bg-secondary/30 flex items-center justify-center mb-7">
+                    <CheckCircle className="w-9 h-9 text-secondary" strokeWidth={1.5} />
                 </div>
 
                 {/* ─── Heading ─── */}
                 <h1
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    className="text-4xl md:text-5xl font-light text-[#0D243A] mb-3 text-center"
+                    className="text-4xl md:text-5xl font-light text-accent mb-3 text-center"
                 >
                     Booking Confirmed
                 </h1>
-                <p className="text-[16px] font-light text-[#0D243A] mb-10 text-center"
+                <p className="text-[16px] font-light text-accent/90 mb-10 text-center"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                     Thank you {booking.guestName.split(" ")[0]} ! Your reservation is confirmed
                 </p>
 
                 {/* ─── Booking Details Card ─── */}
-                <div className="w-max-7xl border border-foreground/30 overflow-hidden">
+                <div className="w-max-7xl border border-secondary/30 overflow-hidden">
 
                     {/* Card Header */}
-                    <div className="bg-foreground px-12 py-4">
+                    <div className="bg-secondary/90 px-12 py-4">
                         <h2
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             className="text-[#FDFDFD] text-[20px] font-light tracking-wide text-center"
@@ -64,55 +64,55 @@ export default function TempNineBookingConfirmedPage() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="bg-[#FBF5E8] px-7 py-8 ">
+                    <div className="bg-white px-7 py-8 ">
 
                         {/* Guest Name + Phone */}
                         <div className="mb-7">
                             <h3
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                className="text-2xl font-light text-[#0D243A] mb-1"
+                                className="text-2xl font-light text-accent mb-1"
                             >
                                 {booking.guestName}
                             </h3>
                             <p style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                className="text-[14px] font-light text-foreground">{booking.phone}
+                                className="text-[14px] font-light text-accent/90">{booking.phone}
                             </p>
                         </div>
 
                         {/* Details Grid Row 1 */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-7">
                             <div>
-                                <p className="text-[14px] font-bold  uppercase text-[#0D243A] mb-0"
+                                <p className="text-[14px] font-bold  uppercase text-accent/70 mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Room
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[16px] font-light text-foreground"
+                                    className="text-[16px] font-light text-accent"
                                 >
                                     {booking.room}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-[13px] font-bold  uppercase text-[#0D243A] mb-0"
+                                <p className="text-[13px] font-bold  uppercase text-accent/70 mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Check-In Date
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[14px] font-light text-foreground"
+                                    className="text-[14px] font-light text-accent"
                                 >
                                     {booking.checkIn}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-[13px] font-bold uppercase text-[#0D243A] mb-0"
+                                <p className="text-[13px] font-bold uppercase text-accent/70 mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Check-Out Date
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[14px] font-light text-foreground"
+                                    className="text-[14px] font-light text-accent"
                                 >
                                     {booking.checkOut}
                                 </p>
@@ -122,13 +122,13 @@ export default function TempNineBookingConfirmedPage() {
                         {/* Details Grid Row 2 */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-10">
                             <div>
-                                <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
+                                <p className="text-[14px] font-bold uppercase text-accent/30 mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Nights
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[14px] font-light text-foreground"
+                                    className="text-[14px] font-light text-accent"
                                 >
                                     {booking.nights}
                                 </p>
@@ -140,19 +140,19 @@ export default function TempNineBookingConfirmedPage() {
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[14px] font-light text-foreground"
+                                    className="text-[14px] font-light text-secondary"
                                 >
                                     Rs. {booking.roomPrice}
                                 </p>
                             </div> */}
                             <div>
-                                <p className="text-[14px] font-bold uppercase text-[#0D243A] mb-0"
+                                <p className="text-[14px] font-bold uppercase text-accent/30 mb-0"
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                     Special Requests
                                 </p>
                                 <p
                                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                    className="text-[14px] font-light text-foreground"
+                                    className="text-[14px] font-light text-accent"
                                 >
                                     {booking.specialRequests}
                                 </p>
@@ -163,13 +163,13 @@ export default function TempNineBookingConfirmedPage() {
                         <div className="flex items-center justify-end gap-4 flex-wrap">
                             <button
                                 onClick={handleDownloadReceipt}
-                                className="border border-foreground text-foreground hover:bg-foreground hover:text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200 cursor-pointer"
+                                className="border border-secondary text-secondary hover:bg-secondary hover:text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200 cursor-pointer"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                                 Download Receipt
                             </button>
                             <Link
                                 href="/"
-                                className="bg-foreground hover:bg-[#9a7c24] text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200"
+                                className="bg-secondary hover:bg-secondary/90 text-white text-[11px] font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-200"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 Back to Home

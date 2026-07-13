@@ -350,7 +350,7 @@
 
 /* ─── Template Four — Gill Sans font scope ─── */
 .template-four {
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-family: "Gill Sans", "Gill primarySans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 /* Tailwind utility: font-gill-sans */

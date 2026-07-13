@@ -88,7 +88,7 @@ export default function HeroSection() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/50 z-10" />
+        <div className="absolute inset-0 z-10" />
 
         {/* Hero Text */}
         <div className="relative z-20 px-5 sm:px-10 md:px-15 lg:px-16 -mt-24 sm:-mt-10 md:-mt-15">
@@ -206,7 +206,7 @@ export default function HeroSection() {
             <div className="flex items-center px-3 py-3">
               <button
                 onClick={handleCheckAvailability}
-                className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer hover:bg-primary transition-colors duration-200 whitespace-nowrap py-5"
+                className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer  transition-colors duration-200 whitespace-nowrap py-5"
               >
                 Check Availability
               </button>
@@ -315,7 +315,7 @@ export default function HeroSection() {
             {/* CTA */}
             <button
               onClick={handleCheckAvailability}
-              className="bg-primary text-background text-sm font-medium tracking-wide rounded-full px-5 py-4 cursor-pointer hover:bg-primary transition-colors duration-200 w-full mt-1"
+              className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 py-4 cursor-pointer  transition-colors duration-200 w-full mt-1"
             >
               Check Availability
             </button>

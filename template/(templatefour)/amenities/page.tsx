@@ -19,9 +19,7 @@ function FacilityCard({ facility }: { facility: Facility }) {
         className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
         sizes="(max-width: 768px) 23vw, 33vw"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/10 to-transparent transition-opacity duration-400 group-hover:opacity-0" />
 
-      <div className="absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/50 to-foreground/10 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
 
       <div className="absolute inset-0 flex flex-col justify-end p-6 transition-opacity duration-300 group-hover:opacity-0">
         <h3
@@ -69,7 +67,7 @@ export default function FacilitiesPage() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-foreground/38 z-10" />
+        <div className="absolute inset-0 bg-black/38 z-10" />
         <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
           <h1
             className="text-background text-5xl md:text-6xl lg:text-7xl font-light"

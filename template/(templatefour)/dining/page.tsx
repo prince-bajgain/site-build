@@ -16,7 +16,7 @@ function MenuSection({
   return (
     <div className="flex flex-col">
       <div className="mb-1">
-        <h2 className="font-playfair text-2xl font-semibold text-foreground mb-2"
+        <h2 className="font-playfair text-2xl font-semibold text-accent mb-2"
           dangerouslySetInnerHTML={{
             __html: title || "",
           }}>
@@ -29,15 +29,15 @@ function MenuSection({
         {items.map((item, idx) => (
           <li
             key={idx}
-            className="flex items-center justify-between py-1 border-b border-background last:border-b-0"
+            className="flex items-center justify-between py-1 border-b border-secondary last:border-b-0"
           >
-            <span className="text-lg text-foreground"
+            <span className="text-lg text-accent"
               dangerouslySetInnerHTML={{
                 __html: item.name || "",
               }}>
               {/* {item.name} */}
             </span>
-            <span className="text-lg text-foreground/60 ml-4 shrink-0">
+            <span className="text-lg text-accent/70 ml-4 shrink-0">
               {item.price}
             </span>
           </li>
@@ -86,7 +86,7 @@ export default function RestaurantPage() {
           className="object-cover object-center"
         />
 
-        <div className="absolute inset-0 bg-foreground/35 z-10" />
+        <div className="absolute inset-0 bg-black/38 z-10" />
 
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
