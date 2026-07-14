@@ -181,7 +181,7 @@ export default function HotelDarbarHero() {
                             >
                                 <SelectTrigger
                                     className={cn(
-                                        "h-12 w-50 border-slate-100 rounded-2xl font-bold px-5 bg-white text-accent hover:bg-slate-50 hover:border-slate-200 transition-all",
+                                        "h-12 w-50 border-slate-100 rounded-2xl font-light px-5 bg-white text-accent hover:bg-slate-50 hover:border-slate-200 transition-all",
                                         errors.room && "secondary/60 hover:secondary/60"
                                     )}
                                 >
