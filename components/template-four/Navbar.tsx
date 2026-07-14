@@ -46,6 +46,13 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
   // Current pathname
   const pathname = usePathname();
+  const hideNavbarOnSuiteDetail = pathname
+    ? /^\/(?:hotelrooms|suites)\/[^\/]+$/.test(pathname)
+    : false;
+
+  if (hideNavbarOnSuiteDetail) {
+    return null;
+  }
 
   return (
     <header
