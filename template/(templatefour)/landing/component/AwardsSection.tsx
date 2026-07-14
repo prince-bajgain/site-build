@@ -30,7 +30,7 @@ export default function AwardsSection() {
                         awards_and_recognition?.map((award: any) => (
                             <div
                                 key={award.id}
-                                className="flex flex-col items-center justify-center border bg-background border-primary rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
+                                className="flex flex-col items-center justify-center border bg-secondary/10 border-secondary/40 rounded-4xl  mt-3 p-8 lg:p-12 gap-none"
                             >
                                 <Image
                                     src={getImageUrl(award.image)}
@@ -40,13 +40,13 @@ export default function AwardsSection() {
                                     className="mb-4 object-contain transition-transform duration-300"
                                 />
                                 {/* <Award className="w-12 h-12 text-primary mb-6" strokeWidth={1} /> */}
-                                <h3 className="text-md md:text-lg font-bold text-foreground mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}
+                                <h3 className="text-md md:text-lg font-bold text-accent mb-2" style={{ fontFamily: 'var(--font-cormorant)' }}
                                     dangerouslySetInnerHTML={{
                                         __html: award?.title || "",
                                     }}>
                                     {/* {award.title} */}
                                 </h3>
-                                <p className="text-md md:text-[14px]  text-foreground/80 "
+                                <p className="text-md md:text-[14px]  text-accent/80 "
                                     dangerouslySetInnerHTML={{
                                         __html: award?.description || "",
                                     }}>
