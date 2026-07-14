@@ -69,7 +69,7 @@ const LeaderShipTeam = () => {
                 {teams.map((member, index) => (
                   <div
                     key={index}
-                    className="border border-foreground/30 bg-background rounded-2xl overflow-hidden"
+                    className="border border-secondary/30 bg-background rounded-2xl overflow-hidden"
                   >
                     <div className="relative h-64">
                       <Image

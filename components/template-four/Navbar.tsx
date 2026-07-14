@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,7 +38,7 @@ const navLinks = [
 
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-
+  const [scrolled, setScrolled] = useState(false);
 
   const { header_and_hero } = useAppSelector(
     (state) => state.websiteContent,
@@ -50,17 +50,35 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     ? /^\/(?:hotelrooms|suites)\/[^\/]+$/.test(pathname)
     : false;
 
+  // Track scroll position to toggle background/fixed state
+  useEffect(() => {
+    if (!transparent) return; // sticky/solid navbars don't need this
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    handleScroll(); // set initial state on mount
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [transparent]);
+
   if (hideNavbarOnSuiteDetail) {
     return null;
   }
 
+  // Determine whether the navbar should currently look "solid"
+  const isSolid = !transparent || scrolled;
+
   return (
     <header
       className={cn(
-        "w-full z-50",
-       transparent
-  ? "absolute top-0 left-0 right-0"
-  : "sticky top-0 bg-background shadow-sm"
+        "w-full z-50 transition-all duration-300",
+        transparent
+          ? scrolled
+            ? "fixed top-0 left-0 right-0 bg-black shadow-sm"
+            : "absolute top-0 left-0 right-0 bg-transparent"
+          : "sticky top-0 bg-black shadow-sm"
       )}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-7 flex items-center justify-between h-17">
@@ -70,24 +88,12 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           href="/"
           className={cn(
             "font-gill-sans text-lg font-semibold tracking-tight shrink-0 hover:opacity-80 transition-opacity",
-            transparent ? "text-background" : "text-neutral-1"
+            isSolid ? "text-neutral-1" : "text-background"
           )}
         >
           {header_and_hero?.title ? (
             <span className="font-bold text-[20px] ">{header_and_hero.title}</span>
           ) : null}
-          {/* {header_and_hero?.logo && (
-            <Image
-              src={getImageUrl(header_and_hero.logo)}
-              alt={header_and_hero.title ?? "Hotel Logo"}
-              width={50}
-              height={30}
-              unoptimized
-              className="w-24 max-w-30 h-16 object-contain"
-              priority
-            />
-          )} */}
-
         </Link>
 
         {/* Desktop Nav */}
@@ -109,6 +115,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                       // Active / hover state
                       isActive
                         ? "text-secondary"
+                        : isSolid
+                        ? "text-neutral-1 hover:text-secondary"
                         : "text-white hover:text-secondary"
                     )}
                   >
@@ -140,7 +148,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               size="icon"
               className={cn(
                 "hover:text-primary",
-                transparent ? "text-background" : "text-foreground/80"
+                isSolid ? "text-foreground/80" : "text-background"
               )}
               aria-label="Open menu"
             >
