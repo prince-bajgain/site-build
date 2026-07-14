@@ -82,7 +82,10 @@ function RoomDetails({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 {/* Check-In */}
                 <div>
-                    <Label>Check-In Date <span className="text-red-500">*</span></Label>
+                    <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+                        Check-In
+                        <span className="text-red-500">*</span>
+                    </label>
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
@@ -113,7 +116,10 @@ function RoomDetails({
 
                 {/* Check-Out */}
                 <div>
-                    <Label>Check-Out Date <span className="text-red-500">*</span></Label>
+                    <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+                        Check-Out
+                        <span className="text-red-500">*</span>
+                    </label>
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
@@ -146,7 +152,10 @@ function RoomDetails({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
 
                 <div>
-                    <Label>Room Type</Label>
+                    <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+                        Room Type
+                        <span className="text-red-500">*</span>
+                    </label>
                     <div className="relative">
 
                         <select
@@ -171,7 +180,10 @@ function RoomDetails({
 
 
                 <div>
-                    <Label>No of Guests</Label>
+                    <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+                        No of guest
+                        <span className="text-red-500">*</span>
+                    </label>
                     <div className="relative">
                         <input
                             type="number"

@@ -47,13 +47,13 @@ function FieldError({ message }: { message?: string }) {
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full bg-background border rounded-xl px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-foreground/60 ${hasError ? "border-red-400" : "border-neutral-200"
+  return `w-full bg-background border rounded-xl px-4 py-3 text-sm text-secondary outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-secondary/60 ${hasError ? "border-red-400" : "border-neutral-200"
     }`;
 }
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <label className="block text-xs font-medium text-foreground/60 tracking-wide mb-2">
+    <label className="block text-xs font-medium text-secondary/60 tracking-wide mb-2">
       {children}
     </label>
   );
@@ -94,7 +94,10 @@ function RoomDetails({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         {/* Check-In */}
         <div>
-          <Label>Check-In Date <span className="text-red-500">*</span></Label>
+          <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+            Check-In
+            <span className="text-red-500">*</span>
+          </label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -125,7 +128,10 @@ function RoomDetails({
 
         {/* Check-Out */}
         <div>
-          <Label>Check-Out Date <span className="text-red-500">*</span></Label>
+          <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+            Check-Out
+            <span className="text-red-500">*</span>
+          </label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -159,7 +165,10 @@ function RoomDetails({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
         {/* Room */}
         <div>
-          <Label>Room Type<span className="text-red-500">*</span></Label>
+          <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+            Room Type
+            <span className="text-red-500">*</span>
+          </label>
           <div className="relative">
             <select
               value={room}
@@ -184,7 +193,10 @@ function RoomDetails({
 
         {/* Guests */}
         <div>
-          <Label>No of Guests <span className="text-red-500">*</span></Label>
+          <label className="text-[13px] tracking-[0.18em]  text-secondary font-medium mb-1.5">
+            No of guest
+            <span className="text-red-500">*</span>
+          </label>
           <div className="relative">
             <input
               type="number"
@@ -352,7 +364,7 @@ export default function BookingPage() {
                   {i + 1}
                 </div>
                 <span
-                  className={`text-[12px] tracking-[0.18em] uppercase font-medium
+                  className={`text-[12px] tracking-[0.18em]  font-medium
             ${i === currentStep ? "text-accent" : "text-accent"}`}
                 >
                   {label}
