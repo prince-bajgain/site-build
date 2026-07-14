@@ -62,11 +62,11 @@ export default function GuestNoteSection() {
         <section className="w-full bg-secondary py-20 lg:py-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
 
-                <p className="text-[15px] font-medium  uppercase text-accent mb-8 font-georgia">
+                <p className="text-[15px] font-medium  uppercase text-white mb-8 font-georgia">
                     A Guest&apos;s Note
                 </p>
 
-                <h2 className="text-neutral-1 font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold"
+                <h2 className="text-white font-gill-sans text-[15px] md:text-[18px] lg:text-[24px] leading-[1.45] font-bold"
                     dangerouslySetInnerHTML={{
                         __html: review?.quote || "",
                     }}>
@@ -88,7 +88,7 @@ export default function GuestNoteSection() {
                     </div>
 
                     {/* Name */}
-                    <p className="text-[13px] tracking-[0.12em] uppercase text-accent"
+                    <p className="text-[13px] tracking-[0.12em] uppercase text-white"
                         dangerouslySetInnerHTML={{
                             __html: review?.name || "",
                         }}>
