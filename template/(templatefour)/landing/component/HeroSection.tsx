@@ -94,22 +94,22 @@ export default function HeroSection() {
         <div className="relative z-20 px-5 sm:px-10 md:px-15 lg:px-16 -mt-24 sm:-mt-10 md:-mt-15">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-background text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-light leading-[1.1] sm:leading-[1.05] max-w-2xl mb-3 sm:mb-5 tracking-tight"
+            className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-light leading-[1.1] sm:leading-[1.05] max-w-2xl mb-3 sm:mb-5 tracking-tight"
           >
             Welcome To The {heroTitle}
           </h1>
-          <p className="text-background/85 text-sm sm:text-base lg:text-lg font-light max-w-md leading-relaxed">
+          <p className="text-white text-sm sm:text-base lg:text-lg font-light max-w-md leading-relaxed">
             {heroSubtitle}
           </p>
         </div>
 
         {/* ─── Booking Bar (desktop / tablet pill) ─── */}
         <div className="hidden md:block absolute bottom-10 left-8 right-8 lg:left-17 lg:right-17 z-20">
-          <div className="bg-background rounded-full shadow-2xl overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
+          <div className="bg-white rounded-full shadow-2xl overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
 
             {/* Check-In */}
-            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
+            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
                 Check-In
               </label>
               <Popover>
@@ -117,7 +117,7 @@ export default function HeroSection() {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
                       !checkIn && "font-medium",
                       errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
@@ -141,8 +141,8 @@ export default function HeroSection() {
             </div>
 
             {/* Check-Out */}
-            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
+            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
                 Check-Out
               </label>
               <Popover>
@@ -150,9 +150,9 @@ export default function HeroSection() {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl border-0 shadow-none hover:bg-slate-50 transition-all px-5 focus-visible:ring-0",
                       !checkOut && "font-medium",
-                      errors.checkOut && "border-red-400 hover:border-red-400"
+                      errors.checkOut && "ring-1 ring-red-400"
                     )}
                   >
                     <CalendarIcon className="mr-3 h-4 w-4 shrink-0 " strokeWidth={2.5} />
@@ -174,8 +174,8 @@ export default function HeroSection() {
             </div>
 
             {/* Room Category */}
-            <div className="relative flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-secondary font-medium mb-1.5">
+            <div className="relative flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
                 Room Category
               </label>
               <Select
@@ -184,8 +184,8 @@ export default function HeroSection() {
               >
                 <SelectTrigger
                   className={cn(
-                    "h-12 w-60 rounded-xl border border-border bg-background text-accent font-light px-4 text-base shadow-none focus:ring-0",
-                    errors.room && "border-red-400"
+                    "h-12 w-60 rounded-xl border-0 bg-background text-accent font-light px-4 text-base shadow-none focus:ring-0",
+                    errors.room && "ring-1 ring-red-400"
                   )}
                 >
                   <SelectValue placeholder="Select room category" />
@@ -216,7 +216,7 @@ export default function HeroSection() {
 
         {/* ─── Booking Card (mobile, overlaid on hero image) ─── */}
         <div className="md:hidden absolute bottom-6 left-5 right-5 z-20">
-          <div className="bg-background rounded-2xl shadow-2xl px-5 py-5 flex flex-col gap-4">
+          <div className="bg-white rounded-2xl shadow-2xl px-5 py-5 flex flex-col gap-4">
 
             {/* Check-In */}
             <Popover>
@@ -226,12 +226,12 @@ export default function HeroSection() {
                   onClick={() => clearFieldError("checkIn")}
                   className="flex flex-col items-start text-left"
                 >
-                  <span className="text-[11px] tracking-[0.18em] uppercase text-foreground/60 font-medium mb-1">
+                  <span className="text-[11px] tracking-[0.18em] uppercase text-accent font-medium mb-1">
                     Check-In
                   </span>
                   <span className={cn(
                     "text-base font-semibold text-foreground",
-                    !checkIn && "text-foreground/40 font-normal"
+                    !checkIn && " font-normal"
                   )}>
                     {checkIn ? format(checkIn, "MM/dd/yyyy") : "mm/dd/yyyy"}
                   </span>
@@ -258,7 +258,7 @@ export default function HeroSection() {
                   onClick={() => clearFieldError("checkOut")}
                   className="flex flex-col items-start text-left"
                 >
-                  <span className="text-[11px] tracking-[0.18em] uppercase text-foreground/60 font-medium mb-1">
+                  <span className="text-[11px] tracking-[0.18em] uppercase text-accent font-medium mb-1">
                     Check-Out
                   </span>
                   <span className={cn(
@@ -284,7 +284,7 @@ export default function HeroSection() {
 
             {/* Room Category */}
             <div className="flex flex-col items-start">
-              <label className="text-[11px] tracking-[0.18em] uppercase text-foreground/60 font-medium mb-1">
+              <label className="text-[11px] tracking-[0.18em] uppercase text-accent font-medium mb-1">
                 Room Category
               </label>
               <Select
