@@ -33,7 +33,7 @@ export default function FacilitiesSection() {
                         facilities_home_page.slice(0, 8).map((faclities: any) => (
                             <div
                                 key={`${faclities.id}`}
-                                className="border border-background/10 bg-background/5 
+                                className="
       flex flex-col items-center justify-center 
       py-6 px-6 text-center"
                             >
@@ -45,7 +45,7 @@ export default function FacilitiesSection() {
                                     className="text-primary mb-2"
                                 />
 
-                                <span className="text-[16px] text-neutral-11 mt-2"
+                                <span className="text-[16px] text-accent mt-2"
                                     dangerouslySetInnerHTML={{
                                         __html: faclities?.name || "",
                                     }}>
