@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon, CalendarIcon, Eye, EyeOff, Rocket, FlaskConical, Terminal } from "lucide-react"
+import { Mail, User, Globe, Shield, Layout, Phone, Lock, MapPin, DollarSignIcon, CalendarIcon, Eye, EyeOff, Rocket, FlaskConical, Terminal, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -74,6 +74,9 @@ function extractDomainBaseName(value: string): string {
   return firstDotIndex === -1 ? v : v.slice(0, firstDotIndex)
 }
 
+// Plan options — the field still accepts free text, these are just quick picks
+const PLAN_OPTIONS = ["Basic", "Standard", "Premium"]
+
 export default function SuperAdminClientAdd() {
   const router = useRouter()
   const { data: templates } = useGetTemplates()
@@ -99,6 +102,7 @@ export default function SuperAdminClientAdd() {
   const [address, setAddress] = useState("")
   const [amount, setAmount] = useState("")
   const [plan, setPlan] = useState("")
+  const [showPlanSuggestions, setShowPlanSuggestions] = useState(false)
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -113,6 +117,10 @@ export default function SuperAdminClientAdd() {
   }
 
   const domainBaseName = extractDomainBaseName(frontendDomain)
+
+  const filteredPlanOptions = PLAN_OPTIONS.filter((option) =>
+    option.toLowerCase().includes(plan.trim().toLowerCase())
+  )
 
   const validate = (): boolean => {
     const newErrors: FieldErrors = {}
@@ -413,20 +421,61 @@ export default function SuperAdminClientAdd() {
             <FieldError message={errors.amount} />
           </div>
 
-          {/* Plan */}
-          <div className="space-y-1.5">
+          {/* Plan — dropdown with quick picks, but still a free-text field */}
+          <div className="space-y-1.5 relative">
             <Label>Plan <span className="text-red-500">*</span></Label>
             <div className="relative">
               <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
               <Input
                 type="text"
                 value={plan}
-                onChange={(e) => { setPlan(e.target.value); clearFieldError("plan") }}
-                placeholder="Enter plan"
-                className={`pl-10 h-11 bg-gray-50/30 border-gray-200 ${errors.plan ? "border-red-400 focus-visible:ring-red-300" : ""}`}
+                onChange={(e) => {
+                  setPlan(e.target.value)
+                  clearFieldError("plan")
+                  setShowPlanSuggestions(true)
+                }}
+                onFocus={() => setShowPlanSuggestions(true)}
+                onBlur={() => {
+                  setTimeout(() => setShowPlanSuggestions(false), 150)
+                }}
+                placeholder="Select or type a plan (e.g., Basic)"
+                autoComplete="off"
+                className={`pl-10 pr-9 h-11 bg-gray-50/30 border-gray-200 ${errors.plan ? "border-red-400 focus-visible:ring-red-300" : ""}`}
               />
+              <button
+                type="button"
+                tabIndex={-1}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowPlanSuggestions((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <ChevronDown className="size-4" />
+              </button>
             </div>
             <FieldError message={errors.plan} />
+
+            {showPlanSuggestions && (
+              <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden">
+                {
+                  filteredPlanOptions.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      // prevent the input's onBlur from firing before the click is registered
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setPlan(option)
+                        clearFieldError("plan")
+                        setShowPlanSuggestions(false)
+                      }}
+                      className="w-full flex items-center px-3 py-2 text-left text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                      {option}
+                    </button>
+                  ))
+                }
+              </div>
+            )}
           </div>
         </div>
 
