@@ -11,10 +11,18 @@ export default function TestimonialSection() {
   const [current, setCurrent] = useState(0);
 
   const cleanQuote = (html = "") => {
-    return html
-      .replace(/<p[^>]*>/g, "")
-      .replace(/<\/p>/g, "")
-      .replace(/<br\s*\/?>/g, " ")
+    if (!html) return "";
+
+    return String(html)
+      .replace(/<!--([\s\S]*?)-->/g, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ")
       .trim();
   };
 
