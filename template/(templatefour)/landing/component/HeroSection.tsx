@@ -117,14 +117,14 @@ export default function HeroSection() {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkIn && "text-slate-400 font-medium",
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkIn && "font-medium",
                       errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0 " strokeWidth={2.5} />
                     <span className="truncate">
-                      {checkIn ? format(checkIn, "MMM d, yyyy") : "Arrival Date"}
+                      {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
                     </span>
                   </Button>
                 </PopoverTrigger>
@@ -150,14 +150,14 @@ export default function HeroSection() {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 justify-start text-amber-500 text-left font-bold border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                      !checkOut && "text-slate-400 font-medium",
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light border-slate-100 rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkOut && "font-medium",
                       errors.checkOut && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0 text-yellow-500" strokeWidth={2.5} />
+                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0 " strokeWidth={2.5} />
                     <span className="truncate">
-                      {checkOut ? format(checkOut, "MMM d, yyyy") : "Departure Date"}
+                      {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
                     </span>
                   </Button>
                 </PopoverTrigger>
@@ -175,7 +175,7 @@ export default function HeroSection() {
 
             {/* Room Category */}
             <div className="relative flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5 border-r border-background">
-              <label className="text-[13px] tracking-[0.18em] uppercase text-foreground font-medium mb-1.5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-secondary font-medium mb-1.5">
                 Room Category
               </label>
               <Select
@@ -184,7 +184,7 @@ export default function HeroSection() {
               >
                 <SelectTrigger
                   className={cn(
-                    "h-12 w-60 rounded-xl border border-border bg-background text-amber-500 font-semibold px-4 text-base shadow-none focus:ring-0",
+                    "h-12 w-60 rounded-xl border border-border bg-background text-accent font-light px-4 text-base shadow-none focus:ring-0",
                     errors.room && "border-red-400"
                   )}
                 >
@@ -193,7 +193,7 @@ export default function HeroSection() {
                 <SelectContent className="rounded-xl">
                   {room_types.length > 0 &&
                     room_types.map((r: any) => (
-                      <SelectItem className="text-amber-500" key={r.id} value={String(r.slug)}>
+                      <SelectItem className="bg-accent cursor-pointer" key={r.id} value={String(r.slug)}>
                         {r.name}
                       </SelectItem>
                     ))}
