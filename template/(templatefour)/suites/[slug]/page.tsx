@@ -108,7 +108,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
       </section>
 
       {/* Thumbnail Strip */}
-      <section className="mt-4 px-4 sm:px-6  md:px-8">
+      <section className="mt-4 px-2 sm:px-4  md:px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {images?.slice(0, 3).map((img, idx) => (
             <button

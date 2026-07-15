@@ -76,7 +76,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           : "sticky top-0 bg-black shadow-sm"
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-7 flex items-center justify-between h-17">
+      <div className="px-2 sm:px-4  md:px-6 max-w-7xl mx-auto flex items-center justify-between h-17">
 
         {/* Logo */}
         <Link
