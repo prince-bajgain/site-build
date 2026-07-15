@@ -15,6 +15,8 @@ import TemplateNineLayout from "@/template/(templateNine)/layout";
 import TempNineHome from "@/template/(templateNine)/heritage/page";
 import TemplateEightLayout from "@/template/(templateeight)/layout";
 import TempEightHome from "@/template/(templateeight)/home/page";
+import TempSevenHome from "@/template/(templateseven)/home/page";
+import TemplateSevenLayout from "@/template/(templateseven)/layout";
 
 type RawOrganizationResponse = {
   status?: string;
@@ -99,6 +101,7 @@ const TEMPLATE_LAYOUT_IDENTIFIER_MAP: Record<string, TemplateLayoutComponent> = 
   "template-2": TemplateTwoLayout,
   "template-9": TemplateNineLayout,
   "template-8": TemplateEightLayout,
+  "template-7": TemplateSevenLayout,
 };
 
 const TEMPLATE_LAYOUT_ID_MAP: Record<number, TemplateLayoutComponent> = {
@@ -108,6 +111,7 @@ const TEMPLATE_LAYOUT_ID_MAP: Record<number, TemplateLayoutComponent> = {
   5: TemplateFourLayout,
   22: TemplateNineLayout,
   23: TemplateEightLayout,
+  24: TemplateSevenLayout,
 };
 
 const TEMPLATE_ABOUT_IDENTIFIER_MAP: Record<string, TemplatePageComponent> = {
@@ -117,6 +121,7 @@ const TEMPLATE_ABOUT_IDENTIFIER_MAP: Record<string, TemplatePageComponent> = {
   "template-2": TempTwoHome,
   "template-9": TempNineHome,
   "template-8": TempEightHome,
+  "template-7": TempSevenHome,
 };
 
 const TEMPLATE_ABOUT_ID_MAP: Record<number, TemplatePageComponent> = {
@@ -126,6 +131,7 @@ const TEMPLATE_ABOUT_ID_MAP: Record<number, TemplatePageComponent> = {
   5: TempFourHome,
   22: TempNineHome,
   23: TempEightHome,
+  24: TempSevenHome,
 };
 
 export const    getPublicTemplateContext = async () => {
