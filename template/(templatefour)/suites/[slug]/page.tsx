@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import {ChevronLeft,ChevronRight,} from "lucide-react";
+import { ChevronLeft, ChevronRight, } from "lucide-react";
 import { RoomDetailSchema } from "@/schema/public/room";
 import type { z } from "zod"
 import { getRoomBySlug } from "@/services/public/room.api";
@@ -70,7 +70,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
     return (
       <main className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h1 className="text-2xl font-semibold text-neutral-800">
+          <h1 className="text-2xl font-semibold text-accent/90">
             Room not found
           </h1>
           <Link
@@ -94,8 +94,8 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
     setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
   return (
-    <main className=" bg-background py-6 px-4 sm:px-6 md:py-8 md:px-8">
-      <section className="relative w-full h-64 sm:h-80 md:h-95 lg:h-120 rounded-md overflow-hidden">
+    <main className=" bg-background">
+      <section className="relative w-full h-64 sm:h-80 md:h-95 lg:h-120 overflow-hidden">
         <Image
           src={images[current] || "/placeholder.jpg"}
           alt={room.name}
@@ -107,7 +107,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
         />
       </section>
 
-      <section className="bg-background lg:px-16 mt-4 mx-auto">
+      <section className="container bg-background mt-4 mx-auto">
         <div className="w-full">
 
           {/* Navigation Arrows */}
@@ -131,8 +131,8 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
       </section>
 
       {/*  Room Info + Price Section  */}
-      <section className="bg-backgrond px-0 sm:px-4 md:px-8 lg:px-16 pb-10 md:pb-16">
-        <div className="max-w-300 mx-auto">
+      <section className="bg-background pb-10 md:pb-16">
+        <div className="container mx-auto">
           <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12">
             {/* Left — Room Details */}
             <div className="flex-1 min-w-0">
