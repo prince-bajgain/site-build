@@ -40,6 +40,9 @@ export function DomainTable() {
               Client Name
             </TableHead>
             <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
+              Email
+            </TableHead>
+            <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
               Frontend Domain
             </TableHead>
             <TableHead className="text-[13px] p-3 font-semibold text-neutral-8">
@@ -66,6 +69,9 @@ export function DomainTable() {
                 </TableCell>
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   {domain.full_name}
+                </TableCell>
+                <TableCell className="p-3 text-[14px] text-neutral-11">
+                  {domain.email}
                 </TableCell>
                 <TableCell className="p-3 text-[14px] text-neutral-11">
                   <a
