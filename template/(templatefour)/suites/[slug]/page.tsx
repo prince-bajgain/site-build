@@ -107,6 +107,29 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
         />
       </section>
 
+      {/* Thumbnail Strip */}
+      <section className="mt-4 px-2 sm:px-4  md:px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {images?.slice(0, 3).map((img, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrent(idx)}
+              className={`relative w-full h-42 sm:h-52 md:h-62 rounded-md overflow-hidden border-2 transition-all duration-200 cursor-pointer ${current === idx ? "border-secondary" : "border-transparent"
+                }`}
+            >
+              <Image
+                src={img || "/placeholder.jpg"}
+                alt={`${room.name} - image ${idx + 1}`}
+                unoptimized
+                fill
+                sizes="200px"
+                className="object-cover object-center"
+              />
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="container bg-background mt-4 mx-auto">
         <div className="w-full">
 
@@ -138,7 +161,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
             <div className="flex-1 min-w-0">
               {/* Title */}
               <h1 className="text-accent/90 text-xl sm:text-2xl md:text-3xl font-bold mb-2">
-                Room {room.room_number}
+                {room.name}
               </h1>
               <p className="text-accent/90 text-sm sm:text-[16px] mb-4 sm:mb-6">
                 {room.capacity} Guest · {room.room_type?.name}

@@ -37,9 +37,6 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
   // Current pathname
   const pathname = usePathname();
-  const hideNavbarOnSuiteDetail = pathname
-    ? /^\/(?:hotelrooms|suites)\/[^\/]+$/.test(pathname)
-    : false;
 
   useEffect(() => {
     if (!transparent) return;
@@ -56,9 +53,11 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     setMobileOpen(false);
   }, [pathname]);
 
-  if (hideNavbarOnSuiteDetail) {
-    return null;
-  }
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+ 
 
   const hotelName = header_and_hero?.title || "Hotel";
   const isSolid = !transparent || scrolled;

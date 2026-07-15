@@ -7,8 +7,6 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useRouter } from "next/navigation";
 
-const formatPrice = (price: number) =>
-  `$${price.toLocaleString()}/NIGHT`;
 
 const DEFAULT_AMENITIES = ["Wifi", "Air Conditioning", "Wardrobe"];
 
@@ -104,7 +102,7 @@ export const RoomsSection = () => {
                           From
                         </p>
                         <p className="text-base font-medium text-primary">
-                          {formatPrice(activeRoom.starting_price)}
+                          Rs.{(activeRoom.starting_price.toLocaleString())}
                         </p>
                       </div>
                     </div>
@@ -132,7 +130,7 @@ export const RoomsSection = () => {
                       key={room.id}
                       onClick={() => !isFeatured && setActiveIndex(index)}
                       className={`
-          flex-shrink-0 transition-all duration-500 ease-in-out
+          shrink-0 transition-all duration-500 ease-in-out
           ${isFeatured
                           ? "z-20 cursor-default"
                           : "z-10 cursor-pointer opacity-80 hover:opacity-90 scale-[0.88]"
@@ -164,7 +162,7 @@ export const RoomsSection = () => {
                                 From
                               </p>
                               <p className="text-sm font-semibold text-primary">
-                                {formatPrice(room.starting_price)}
+                                Rs.{(room.starting_price)}
                               </p>
                             </div>
                           )}
@@ -184,7 +182,7 @@ export const RoomsSection = () => {
                                 From
                               </p>
                               <p className="text-lg font-medium text-primary">
-                                {formatPrice(room.starting_price)}
+                                Rs.{(room.starting_price)}
                               </p>
                             </div>
                           </div>
