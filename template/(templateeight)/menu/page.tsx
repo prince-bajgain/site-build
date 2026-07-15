@@ -121,7 +121,7 @@ export default function MenuPage() {
                       className="text-sm font-bold text-secondary tracking-widest ml-4 shrink-0"
                       style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     >
-                      ${item.price}/-
+                      Rs.{item.price}/-
                     </span>
                   </div>
                 ))}
