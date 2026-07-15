@@ -35,7 +35,7 @@ export const RoomsSection = () => {
   return (
     <section className="bg-background py-14 sm:py-20 overflow-hidden">
       {/* Header */}
-      <div className="text-center mb-10 sm:mb-14 px-6">
+      <div className="text-center mb-10 sm:mb-14">
         <p className="text-[13px] sm:text-[15px] font-medium uppercase text-secondary mb-3 sm:mb-4 font-georgia">
           Accommodations
         </p>
@@ -112,9 +112,8 @@ export const RoomsSection = () => {
                 )}
               </div>
 
-              {/* ─── Tablet & up: 3D layered carousel ─── */}
               <div
-                className="hidden sm:flex relative items-center justify-center gap-6 overflow-hidden"
+                className="hidden sm:flex relative items-center justify-center gap-6"
                 style={{ minHeight: 480 }}
               >
                 {rooms?.slice(0, 6).map((room, index) => {

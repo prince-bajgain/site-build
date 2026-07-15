@@ -8,8 +8,8 @@ export const AboutSection = () => {
   const { about_us } = useAppSelector((state) => state.websiteContent);
 
   return (
-    <section className="bg-background py-16 md:py-20 lg:py-24 px-6 lg:px-16">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-background py-16 md:py-20 lg:py-24">
+      <div className="container mx-auto">
         <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start">
             <p
