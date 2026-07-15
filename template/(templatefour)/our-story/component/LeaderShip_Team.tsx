@@ -44,7 +44,7 @@ const LeaderShipTeam = () => {
   return (
     <div>
       <section className="bg-background ">
-        <div className="max-w-7xl mx-auto py-20 lg:py-24">
+        <div className="mx-auto py-20 lg:py-24">
           <Container>
             {/* Section Heading */}
             <div className="text-center mb-10">

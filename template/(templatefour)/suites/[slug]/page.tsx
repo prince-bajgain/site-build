@@ -70,7 +70,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
     return (
       <main className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h1 className="text-2xl font-semibold text-neutral-800">
+          <h1 className="text-2xl font-semibold text-accent/90">
             Room not found
           </h1>
           <Link
@@ -130,7 +130,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
         </div>
       </section>
 
-      <section className="bg-background lg:px-16 mt-4 mx-auto">
+      <section className="container bg-background mt-4 mx-auto">
         <div className="w-full">
 
           {/* Navigation Arrows */}
@@ -154,8 +154,8 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
       </section>
 
       {/*  Room Info + Price Section  */}
-      <section className="bg-backgrond px-0 sm:px-4 md:px-8 lg:px-16 pb-10 md:pb-16">
-        <div className="max-w-300 mx-auto">
+      <section className="bg-background pb-10 md:pb-16">
+        <div className="container mx-auto">
           <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12">
             {/* Left — Room Details */}
             <div className="flex-1 min-w-0">

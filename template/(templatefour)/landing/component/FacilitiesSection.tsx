@@ -10,7 +10,7 @@ export default function FacilitiesSection() {
 
     return (
         <section className="w-full bg-neutral-1 py-20 lg:py-24">
-            <div className="max-w-295 mx-auto ">
+            <div className="container mx-auto">
 
                 {/* Heading */}
                 <div className="text-center mb-10">
@@ -33,9 +33,7 @@ export default function FacilitiesSection() {
                         facilities_home_page.slice(0, 8).map((faclities: any) => (
                             <div
                                 key={`${faclities.id}`}
-                                className="
-      flex flex-col items-center justify-center 
-      py-6 px-6 text-center"
+                                className="flex flex-col items-center justify-center py-6 px-6 text-center"
                             >
                                 <Image
                                     src={getImageUrl(faclities.image)}

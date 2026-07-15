@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
@@ -75,10 +75,8 @@ export default function HeroSection() {
   };
 
   return (
-    <main className="w-full bg-background">
-      {/* ─── Hero Section ─── */}
+    <main className="w-full">
       <section className="relative w-full min-h-screen flex items-center overflow-hidden">
-        {/* Background Image */}
         <Image
           src={getImageUrl(heroImageFinalUrl)}
           alt={heroTitle}
@@ -86,141 +84,131 @@ export default function HeroSection() {
           priority
           className="object-cover object-center"
         />
+        <div className="absolute bg-secondary/20 inset-0 z-10" />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/38 z-10" />
-
-        {/* Hero Text */}
-        <div className="container mx-auto">
-          <div className="relative z-20 px-12 -mt-24 sm:-mt-10 md:-mt-15">
-            <h1
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              className="text-white  text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-light leading-[1.1] sm:leading-[1.05]  mb-3 sm:mb-5 tracking-tight"
-            >
-              Welcome To The {heroTitle}
-            </h1>
-            <p className="text-white text-sm sm:text-base lg:text-lg font-light max-w-2xl leading-relaxed">
-              {heroSubtitle}
-            </p>
-          </div>
+        <div className="container relative z-20 -mt-24 sm:-mt-10 md:-mt-15">
+          <h1
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-light leading-[1.1] sm:leading-[1.05] mb-3 sm:mb-5 tracking-tight"
+          >
+            Welcome To The {heroTitle}
+          </h1>
+          <p className="text-white text-sm sm:text-base lg:text-lg font-light max-w-2xl leading-relaxed">
+            {heroSubtitle}
+          </p>
         </div>
 
-        <div className="container mx-auto">
-          {/* ─── Booking Bar (desktop / tablet pill) ─── */}
-          <div className="hidden md:block absolute bottom-10 left-8 right-8 lg:left-17 lg:right-17 z-20">
-            <div className="bg-white rounded-full shadow-2xl overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
-
-              {/* Check-In */}
-              <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
-                <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
-                  Check-In
-                </label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
-                        !checkIn && "font-medium",
-                        errors.checkIn && "border-red-400 hover:border-red-400"
-                      )}
-                    >
-                      <CalendarIcon className="mr-3 h-4 w-4 shrink-0 " strokeWidth={2.5} />
-                      <span className="truncate">
-                        {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
-                      </span>
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={checkIn}
-                      onSelect={(date) => { setCheckIn(date); clearFieldError("checkIn"); }}
-                      disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                    />
-                  </PopoverContent>
-                </Popover>
-                <FieldError message={errors.checkIn} />
-              </div>
-
-              {/* Check-Out */}
-              <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
-                <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
-                  Check-Out
-                </label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl border-0 shadow-none hover:bg-slate-50 transition-all px-5 focus-visible:ring-0",
-                        !checkOut && "font-medium",
-                        errors.checkOut && "ring-1 ring-red-400"
-                      )}
-                    >
-                      <CalendarIcon className="mr-3 h-4 w-4 shrink-0 " strokeWidth={2.5} />
-                      <span className="truncate">
-                        {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
-                      </span>
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={checkOut}
-                      onSelect={(date) => { setCheckOut(date); clearFieldError("checkOut"); }}
-                      disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
-                    />
-                  </PopoverContent>
-                </Popover>
-                <FieldError message={errors.checkOut} />
-              </div>
-
-              {/* Room Category */}
-              <div className="relative flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
-                <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
-                  Room Category
-                </label>
-                <Select
-                  value={room}
-                  onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
-                >
-                  <SelectTrigger
+        <div className="container absolute bottom-16 left-0 right-0 z-20">
+          <div className="bg-white rounded-full overflow-visible grid grid-cols-[1fr_1fr_1.3fr_auto]">
+            {/* Check-In */}
+            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
+                Check-In
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
                     className={cn(
-                      "h-12 w-60 rounded-xl border-0 bg-background text-accent font-light px-4 text-base shadow-none focus:ring-0",
-                      errors.room && "ring-1 ring-red-400"
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl hover:bg-slate-50 hover:border-slate-200 transition-all px-5",
+                      !checkIn && "font-medium",
+                      errors.checkIn && "border-red-400 hover:border-red-400"
                     )}
                   >
-                    <SelectValue placeholder="Select room category" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-xl">
-                    {room_types.length > 0 &&
-                      room_types.map((r: any) => (
-                        <SelectItem className="bg-accent cursor-pointer" key={r.id} value={String(r.slug)}>
-                          {r.name}
-                        </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
-                <FieldError message={errors.room} />
-              </div>
+                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0" strokeWidth={2.5} />
+                    <span className="truncate">
+                      {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Check-in</span>}
+                    </span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkIn}
+                    onSelect={(date) => { setCheckIn(date); clearFieldError("checkIn"); }}
+                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                  />
+                </PopoverContent>
+              </Popover>
+              <FieldError message={errors.checkIn} />
+            </div>
 
-              {/* CTA */}
-              <div className="flex items-center px-3 py-3">
-                <button
-                  onClick={handleCheckAvailability}
-                  className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer  transition-colors duration-200 whitespace-nowrap py-5"
+            {/* Check-Out */}
+            <div className="flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
+                Check-Out
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full h-12 cursor-pointer justify-start text-accent text-left font-light rounded-2xl border-0 shadow-none hover:bg-slate-50 transition-all px-5 focus-visible:ring-0",
+                      !checkOut && "font-medium",
+                      errors.checkOut && "ring-1 ring-red-400"
+                    )}
+                  >
+                    <CalendarIcon className="mr-3 h-4 w-4 shrink-0" strokeWidth={2.5} />
+                    <span className="truncate">
+                      {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Check-out</span>}
+                    </span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkOut}
+                    onSelect={(date) => { setCheckOut(date); clearFieldError("checkOut"); }}
+                    disabled={(date) => date < (checkIn || new Date(new Date().setHours(0, 0, 0, 0)))}
+                  />
+                </PopoverContent>
+              </Popover>
+              <FieldError message={errors.checkOut} />
+            </div>
+
+            {/* Room Category */}
+            <div className="relative flex flex-col justify-center px-7 py-4 lg:px-9 lg:py-5">
+              <label className="text-[13px] tracking-[0.18em] uppercase text-accent font-medium mb-1.5">
+                Room Category
+              </label>
+              <Select
+                value={room}
+                onValueChange={(val) => { setRoom(val); clearFieldError("room"); }}
+              >
+                <SelectTrigger
+                  className={cn(
+                    "h-12 w-full rounded-xl border-0 bg-background text-accent font-light px-4 text-base shadow-none focus:ring-0",
+                    errors.room && "ring-1 ring-red-400"
+                  )}
                 >
-                  Check Availability
-                </button>
-              </div>
+                  <SelectValue placeholder="Select room category" />
+                </SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  {room_types.length > 0 &&
+                    room_types.map((r: any) => (
+                      <SelectItem className="bg-accent cursor-pointer" key={r.id} value={String(r.slug)}>
+                        {r.name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+              <FieldError message={errors.room} />
+            </div>
+
+            {/* CTA */}
+            <div className="flex items-center px-3 py-3">
+              <button
+                onClick={handleCheckAvailability}
+                className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 cursor-pointer transition-colors duration-200 whitespace-nowrap py-5"
+              >
+                Check Availability
+              </button>
             </div>
           </div>
-
         </div>
 
         {/* ─── Booking Card (mobile, overlaid on hero image) ─── */}
-        <div className="md:hidden absolute bottom-6 left-5 right-5 z-20">
+        <div className="md:hidden container absolute bottom-6 z-20">
           <div className="bg-white rounded-2xl shadow-2xl px-5 py-5 flex flex-col gap-4">
 
             {/* Check-In */}
@@ -236,7 +224,7 @@ export default function HeroSection() {
                   </span>
                   <span className={cn(
                     "text-base font-semibold text-foreground",
-                    !checkIn && " font-normal"
+                    !checkIn && "font-normal"
                   )}>
                     {checkIn ? format(checkIn, "MM/dd/yyyy") : "mm/dd/yyyy"}
                   </span>
@@ -320,7 +308,7 @@ export default function HeroSection() {
             {/* CTA */}
             <button
               onClick={handleCheckAvailability}
-              className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 py-4 cursor-pointer  transition-colors duration-200 w-full mt-1"
+              className="bg-secondary text-white text-sm font-medium tracking-wide rounded-full px-5 py-4 cursor-pointer transition-colors duration-200 w-full mt-1"
             >
               Check Availability
             </button>

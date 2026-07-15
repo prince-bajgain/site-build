@@ -68,7 +68,7 @@ export default function FacilitiesPage() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/38 z-10" />
-        <div className="absolute inset-0 z-20 flex items-center px-6 lg:px-16">
+        <div className="container absolute inset-0 z-20 flex items-center">
           <h1
             className="text-background text-5xl md:text-6xl lg:text-7xl font-light"
           >
@@ -78,8 +78,8 @@ export default function FacilitiesPage() {
       </section>
 
       {/* ─── Facilities Grid ─── */}
-      <section className="px-4 lg:px-16 py-16 md:py-16">
-        <div className="max-w-7xl mx-0 lg:mx-auto">
+      <section className="py-16 md:py-16">
+        <div className="container mx-auto">
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
             style={{ gridAutoRows: "320px" }}
