@@ -20,7 +20,7 @@ export default function PageBanner({ name, image, title }: PageBannerProps) {
       />
 
       {/* Gradient overlay — stronger at bottom for legibility on mobile */}
-      <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-primary/30 to-primary/20 z-10" />
+      <div className="absolute inset-0 bg-secondary/10 z-10" />
 
       {/* Content */}
       <div className="absolute inset-0 z-20 flex flex-col justify-end items-center pb-8 sm:pb-10 md:justify-center md:pb-0">
