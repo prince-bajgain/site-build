@@ -46,9 +46,6 @@ export default function Navbar({ transparent = false }: NavbarProps) {
 
   // Current pathname
   const pathname = usePathname();
-  const hideNavbarOnSuiteDetail = pathname
-    ? /^\/(?:hotelrooms|suites)\/[^\/]+$/.test(pathname)
-    : false;
 
   // Track scroll position to toggle background/fixed state
   useEffect(() => {
@@ -63,9 +60,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [transparent]);
 
-  if (hideNavbarOnSuiteDetail) {
-    return null;
-  }
+ 
 
   // Determine whether the navbar should currently look "solid"
   const isSolid = !transparent || scrolled;
