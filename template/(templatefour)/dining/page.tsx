@@ -88,7 +88,7 @@ export default function RestaurantPage() {
 
         <div className="absolute inset-0 bg-black/38 z-10" />
 
-        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+        <div className=" container absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Restaurant & Menu
           </h1>
@@ -96,8 +96,8 @@ export default function RestaurantPage() {
       </section>
 
       {/* MENU SECTION */}
-      <section className="bg-background mx-auto px-6 lg:px-18 py-16 md:py-20">
-        <div className="max-w-7xl ">
+      <section className="bg-background mx-auto py-16 md:py-20">
+        <div className="container mx-auto">
 
           {/* Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
@@ -111,28 +111,26 @@ export default function RestaurantPage() {
                 />
               ))}
             </div>
-
-            <div className="flex flex-col gap-14">
-              {right.length === 0 ? (
-                <div className="col-span-full flex items-center justify-center min-h-32">
-                  <p
-                    className="text-lg font-light text-black"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    No menu available
-                  </p>
-                </div>
-              ) : (
-                right.map((section, index) => (
-                  <MenuSection
-                    key={index}
-                    title={section.label}
-                    items={section.items}
-                  />
-                ))
-              )}
-            </div>
-
+          </div>
+          <div className="flex flex-col gap-14">
+            {right.length === 0 ? (
+              <div className="col-span-full flex items-center justify-center min-h-32">
+                <p
+                  className="text-lg font-light text-black"
+                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  No menu available
+                </p>
+              </div>
+            ) : (
+              right.map((section, index) => (
+                <MenuSection
+                  key={index}
+                  title={section.label}
+                  items={section.items}
+                />
+              ))
+            )}
           </div>
         </div>
       </section >

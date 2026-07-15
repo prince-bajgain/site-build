@@ -44,7 +44,7 @@ export default function CoreValuesSection() {
 
   return (
     <section className="bg-background ">
-      <div className="max-w-7xl mx-auto px-6 lg:px-0 py-20 lg:py-24">
+      <div className="container mx-auto py-20 lg:py-24">
 
         {/* Header */}
         <div className="flex flex-col items-start lg:items-center mb-16 text-left lg:text-center">

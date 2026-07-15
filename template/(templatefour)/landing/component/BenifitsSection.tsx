@@ -15,7 +15,7 @@ export default function BenefitsSection() {
 
     return (
         <section className="w-full bg-background py-12 lg:py-24 ">
-            <div className="max-w-7xl mx-auto px-6 sm:px-0">
+            <div className="container mx-auto">
                 <p className="text-[15px] text-left sm:text-center uppercase text-secondary font-medium mb-3">
                     Benefits
                 </p>
@@ -26,7 +26,7 @@ export default function BenefitsSection() {
                     What makes us different
                 </h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12 lg:px-7 sm:px-11">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 md:gap-x-20 gap-y-10 md:gap-y-12">
                     {benefits.length > 0 ? (
                         benefits.slice(0, 6).map((benefit: any) => (
                             <div
