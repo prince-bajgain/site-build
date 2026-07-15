@@ -95,7 +95,7 @@ const ContactSection = () => {
     }`;
 
   return (
-    <main className="min-h-screen bg-foreground">
+    <main className="min-h-screen bg-foreground/90">
       <div className="max-w-7xl mx-auto  px-4 lg:px-7  py-20 lg:py-24">
 
         {/* Heading */}

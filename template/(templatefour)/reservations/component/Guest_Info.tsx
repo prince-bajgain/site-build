@@ -5,11 +5,6 @@ import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { format } from "date-fns";
 
 type GuestInfoProps = {
   firstName: string;
@@ -24,7 +19,6 @@ type GuestInfoProps = {
   setEmail: (val: string) => void;
   setSpecialRequests: (val: string) => void;
 
-
   room: string;
   checkIn: string;
   checkOut: string;
@@ -33,6 +27,18 @@ type GuestInfoProps = {
   onBack: () => void;
   onContinue: () => void;
 };
+
+type FieldErrors = {
+  firstName?: string;
+  lastName?: string;
+  phoneNumber?: string;
+  email?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="text-red-500 text-xs mt-0.5">{message}</p>;
+}
 
 export default function GuestInfo({
   firstName,
@@ -52,39 +58,47 @@ export default function GuestInfo({
   onBack,
   onContinue,
 }: GuestInfoProps) {
-
   const router = useRouter();
-
   const { mutate, isPending } = useCreateBooking();
   const { roomData: rooms = [] } = useCommonRoomPageData();
 
-  const [touched, setTouched] = useState({
-    firstName: false,
-    lastName: false,
-    phoneNumber: false,
-    email: false,
-  });
+  const [errors, setErrors] = useState<FieldErrors>({});
 
-  const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const clearFieldError = (field: keyof FieldErrors) =>
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
 
-  const handleContinueClick = () => {
-    // validation
-    if (!firstName || !lastName || !phoneNumber || !isPhoneValid || !email || !isEmailValid) {
-      setTouched({
-        firstName: true,
-        lastName: true,
-        phoneNumber: true,
-        email: true,
-      });
-      return;
+  const validate = (): boolean => {
+    const newErrors: FieldErrors = {};
+
+    if (!firstName.trim())
+      newErrors.firstName = "First name is required.";
+
+    if (!lastName.trim())
+      newErrors.lastName = "Last name is required.";
+
+    if (!phoneNumber.trim()) {
+      newErrors.phoneNumber = "Phone number is required.";
+    } else if (!/^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber)) {
+      newErrors.phoneNumber = "Enter a valid Nepali phone number (e.g. 9801234567).";
     }
 
-    //  CREATE PARTIAL BOOKING IN API
+    if (!email.trim()) {
+      newErrors.email = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = "Enter a valid email address (e.g. name@example.com).";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleContinueClick = () => {
+    if (!validate()) return;
+
     const payload = {
       room_type: Number(room),
       full_name: `${firstName} ${lastName}`,
-      email: email,
+      email,
       phone: phoneNumber,
       check_in: checkIn,
       check_out: checkOut,
@@ -109,12 +123,13 @@ export default function GuestInfo({
           guestName: `${firstName} ${lastName}`,
           phone: phoneNumber,
           room: roomName,
-          checkIn: checkIn,
-          checkOut: checkOut,
+          checkIn,
+          checkOut,
           nights: `${nights} night${nights > 1 ? "s" : ""}`,
           roomPrice: data.data.total_price ?? "",
-          specialRequests: specialRequests,
+          specialRequests,
         });
+
         router.push(`/booking/BookingConformation?${params.toString()}`);
       },
       onError: () => {
@@ -123,8 +138,10 @@ export default function GuestInfo({
     });
   };
 
-  const showError = (field: keyof typeof touched, value: string) =>
-    touched[field] && !value;
+  const inputClass = (field: keyof FieldErrors) =>
+    `border px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors ${
+      errors[field] ? "border-red-400" : "border-neutral-4"
+    }`;
 
   return (
     <>
@@ -137,77 +154,62 @@ export default function GuestInfo({
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
-            First Name
+            First Name <span className="text-red-500">*</span>
           </label>
           <input
             value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
+            onChange={(e) => { setFirstName(e.target.value); clearFieldError("firstName"); }}
             placeholder="John"
-            className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
+            className={inputClass("firstName")}
           />
-          {showError("firstName", firstName) && (
-            <p className="text-red-500 text-xs">Required</p>
-          )}
+          <FieldError message={errors.firstName} />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
-            Last Name
+            Last Name <span className="text-red-500">*</span>
           </label>
           <input
             value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
+            onChange={(e) => { setLastName(e.target.value); clearFieldError("lastName"); }}
             placeholder="Doe"
-            className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
+            className={inputClass("lastName")}
           />
-          {showError("lastName", lastName) && (
-            <p className="text-red-500 text-xs">Required</p>
-          )}
+          <FieldError message={errors.lastName} />
         </div>
       </div>
 
-      {/* PHONE + SPECIAL REQUESTS ROW */}
+      {/* PHONE + EMAIL ROW */}
       <div className="grid grid-cols-2 gap-6 mb-8">
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
-            Phone Number
+            Phone Number <span className="text-red-500">*</span>
           </label>
           <input
             value={phoneNumber}
-            onChange={(e) => setPhoneNumber(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-            placeholder="9XXXXXXXXX"
-            className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
+            onChange={(e) => { setPhoneNumber(e.target.value); clearFieldError("phoneNumber"); }}
+            placeholder="9801234567"
+            className={inputClass("phoneNumber")}
           />
-          {touched.phoneNumber && !phoneNumber && (
-            <p className="text-red-500 text-xs">Required</p>
-          )}
-          {touched.phoneNumber && phoneNumber && !isPhoneValid && (
-            <p className="text-red-500 text-xs">Invalid phone number</p>
-          )}
+          <FieldError message={errors.phoneNumber} />
         </div>
-
-        {/* Email */}
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
-            Email
+            Email <span className="text-red-500">*</span>
           </label>
           <input
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, email: true }))}
-            placeholder="[EMAIL_ADDRESS]"
-            className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 focus:border-primary transition-colors"
+            onChange={(e) => { setEmail(e.target.value); clearFieldError("email"); }}
+            placeholder="name@example.com"
+            className={inputClass("email")}
           />
-          {showError("email", email) && (
-            <p className="text-red-500 text-xs">Required</p>
-          )}
+          <FieldError message={errors.email} />
         </div>
       </div>
+
+      {/* SPECIAL REQUESTS */}
       <div className="flex flex-col gap-1.5">
         <label className="text-[9px] uppercase font-bold tracking-widest text-accent">
           Special Requests
@@ -217,7 +219,7 @@ export default function GuestInfo({
           onChange={(e) => setSpecialRequests(e.target.value)}
           placeholder="Write special requests...."
           rows={2}
-          className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 resize-none  transition-colors"
+          className="border border-neutral-4 px-4 py-2 text-sm outline-none bg-transparent placeholder:text-foreground/5 resize-none transition-colors"
         />
       </div>
 
@@ -229,7 +231,6 @@ export default function GuestInfo({
         >
           Back
         </button>
-
         <button
           onClick={handleContinueClick}
           disabled={isPending}

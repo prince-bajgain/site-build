@@ -88,7 +88,7 @@ export default function RoomsCarouselSection() {
                       {/* Price badge */}
                       <div className="absolute bottom-4 left-4 bg-white px-3 py-1.5">
                         <span className="text-xs font-medium text-accent/50 tracking-wide">
-                          From ${room.starting_price.toLocaleString()}/Night
+                          From Rs.{room.starting_price.toLocaleString()}/Night
                         </span>
                       </div>
                     </div>
