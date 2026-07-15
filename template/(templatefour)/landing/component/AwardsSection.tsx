@@ -25,7 +25,7 @@ export default function AwardsSection() {
                     Awards & Recognition
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 lg:px-11"> 
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-3"> 
                     {awards_and_recognition?.length ? (
                         awards_and_recognition?.map((award: any) => (
                             <div

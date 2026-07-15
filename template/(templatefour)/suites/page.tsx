@@ -153,7 +153,7 @@ export default function RoomsPage() {
                     className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-black/38 z-10" />
-                <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+                <div className="container absolute inset-0 z-20 flex flex-col items-start justify-center ">
                     <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
                         Rooms & Suites
                     </h1>
@@ -161,8 +161,8 @@ export default function RoomsPage() {
             </section>
 
             {/* Content */}
-            <section className="bg-background mx-auto px-4 lg:px-16">
-                <div className="max-w-7xl mx-auto py-6">
+            <section className="bg-background mx-auto lg:px-16">
+                <div className="mx-auto py-6">
                     <div className="flex items-center justify-center gap-3 mb-1 flex-wrap">
                         {categories.map((tab) => (
                             <button
@@ -171,8 +171,8 @@ export default function RoomsPage() {
                                 className={cn(
                                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                                     activeCategory === tab
-                                        ? "bg-secondary text-accent border-accent/10"
-                                        : "bg-background text-neutral-7 border-accent/10 hover:border-secondary hover:text-secondary"
+                                        ? "bg-secondary text-white border-accent/10"
+                                        : "bg-background text-accent border-accent/10 hover:border-secondary hover:text-secondary"
                                 )}
                             >
                                 {tab}
@@ -182,7 +182,7 @@ export default function RoomsPage() {
                 </div>
 
                 {/* Room Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
+                <div className="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
                     {isFetching && filteredRooms.length > 0 ? (
                         Array.from({ length: 3 }).map((_, i) => (
                             <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">

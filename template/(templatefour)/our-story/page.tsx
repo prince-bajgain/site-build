@@ -7,6 +7,7 @@ import LeaderShipTeamHimalya from "./component/LeaderShip_Team";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
+import { AboutSection } from "../landing/component/AboutSection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -54,7 +55,7 @@ export default function AboutContent() {
 
         <div className="absolute inset-0 bg-black/38 z-10" />
         {/* Heading */}
-        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+        <div className="container absolute inset-0 z-20 flex flex-col items-start justify-center">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             {safeAbout?.banner_title || "About Us"}
           </h1>
