@@ -135,7 +135,7 @@ export default function AccomodationSection() {
                     className="mt-1 text-base font-semibold tracking-widest text-secondary uppercase"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    From ${room.starting_price} / night
+                    From Rs.{room.starting_price} / night
                   </p>
                 </div>
               </div>

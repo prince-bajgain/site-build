@@ -49,7 +49,7 @@ export default function AboutSection({
                   <Image
                     src={imagePreviewUrl}
                     alt="About section preview"
-                    className="h-52 w-full object-cover"
+                    className="h-100 w-full object-cover"
                     width={800}
                     height={208}
                   />

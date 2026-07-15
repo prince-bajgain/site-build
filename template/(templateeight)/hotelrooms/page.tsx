@@ -143,7 +143,7 @@ export default function HotelRoomsPage() {
                     className="text-sm font-bold text-secondary tracking-widest uppercase"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    ${room.price.toLocaleString()}/NIGHT
+                    Rs.{room.price.toLocaleString()}/NIGHT
                   </p>
                 </div>
               ))}

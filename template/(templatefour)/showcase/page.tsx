@@ -28,14 +28,12 @@ export default function GalleryPage() {
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
 
-
   const PAGE_SIZE = 10;
 
   const totalPages = isAll
     ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
     : (categoryData?.data?.total_pages ?? 0);
 
-  // categories
   const { data: galleryCategories = [] } = useGetGalleryCategories();
 
   const categories = [
@@ -43,17 +41,23 @@ export default function GalleryPage() {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  useEffect(() => {
-    if (!isLoading && galleries.length > 0) {
-      galleryRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }, [page, activeCategory, isLoading]);
+  const scrollToGallery = () => {
+    galleryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
+  const handleCategoryChange = (slug: string) => {
+    setActiveCategory(slug);
+    setPage(1);
+    scrollToGallery(); // only scrolls because the user clicked
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    scrollToGallery();
+  };
 
   return (
+
     <div>
       {/* ─── Hero Section ─── */}
       <section className="relative h-[380px] md:h-[430px] lg:h-[490px] overflow-hidden">
@@ -64,7 +68,7 @@ export default function GalleryPage() {
           priority
           className="object-cover object-center"
         />
-         <div className="absolute inset-0 bg-black/38 z-10" />
+        <div className="absolute inset-0 bg-black/38 z-10" />
         <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Gallery
@@ -73,9 +77,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Gallery Content ─── */}
-      <main
-        ref={galleryRef}
-        className="bg-background">
+      <main ref={galleryRef} className="bg-background">
         <div className="px-4 lg:px-7 max-w-7xl mx-auto mb-3 ">
           <div className="pt-6">
             {/* Filter Tabs */}
@@ -83,10 +85,7 @@ export default function GalleryPage() {
               {categories.map((tab) => (
                 <button
                   key={tab.slug}
-                  onClick={() => {
-                    setActiveCategory(tab.slug);
-                    setPage(1);
-                  }}
+                  onClick={() => handleCategoryChange(tab.slug)}
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                     activeCategory === tab.slug
@@ -186,14 +185,7 @@ export default function GalleryPage() {
         <Pagination
           currentPage={page}
           totalPages={totalPages}
-          onPageChange={(newPage) => {
-            setPage(newPage);
-
-            galleryRef.current?.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }}
+          onPageChange={handlePageChange}
         />
       </div>
     </div>
