@@ -13,7 +13,7 @@ export default function AboutSection() {
         <div className="relative lg:sticky lg:top-0 lg:h-auto overflow-hidden">
           <Image
             src={getImageUrl(about_us?.section_img ?? "")}
-            alt="Hotel Darbar — Our Story"
+            alt={"Our Story"}
             fill
             priority
             className="object-cover object-center"

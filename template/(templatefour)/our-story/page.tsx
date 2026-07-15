@@ -89,7 +89,7 @@ export default function AboutContent() {
           <div className="relative w-full h-65 md:h-90 lg:h-115 overflow-hidden rounded-xl">
             <Image
               src={getImageUrl(safeAbout?.section_img ?? "")}
-              alt={safeAbout?.title2 || "Easy Stay Hotel — interior"}
+              alt={"Our story"}
               fill
               unoptimized
               priority

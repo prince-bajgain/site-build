@@ -45,7 +45,7 @@ export default function AboutUsPage() {
       <section className="relative w-full h-80 md:h-125 overflow-hidden">
         <Image
           src={getImageUrl(banner?.our_story_page) || "/public/hotel-image.jpg"}
-          alt={safeAbout?.banner_title || "About Us - Hotel Darbar"}
+          alt={"Our story"}
           fill
           priority
           className="object-cover object-center"

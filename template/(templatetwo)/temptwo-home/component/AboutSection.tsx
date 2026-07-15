@@ -45,7 +45,7 @@ const AboutSection = () => {
                         <div className="relative w-full overflow-hidden  " style={{ height: "420px" }}>
                             <Image
                                 src={getImageUrl(about_us?.section_img ?? "")}
-                                alt="Hotel Interior"
+                                alt={"Our story"}
                                 fill
                                 unoptimized
                                 className="object-cover object-center"
