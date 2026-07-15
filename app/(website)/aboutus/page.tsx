@@ -8,20 +8,35 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteAboutDataLoader from "@/components/common/public/PublicWebsiteAboutDataLoader";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    
     const data = await getCommonHomePageData();
+    // console.log("dara", data);
+
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
-  
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
+      
+    console.log("logoUrl resolved to:", logoUrl);
+
     return {
       title: `About Us | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
-  } catch(err:any) {
-    return { title: "About Us" };
+  } catch (err: any) {
+    return {
+      title: "About Us",
+      icons: {
+        icon: "/favicon.ico",
+      },
+    };
   }
 }
 
