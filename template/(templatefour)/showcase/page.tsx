@@ -69,7 +69,7 @@ export default function GalleryPage() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/38 z-10" />
-        <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-6 lg:px-16">
+        <div className="container absolute inset-0 z-20 flex flex-col items-start justify-center">
           <h1 className="font-gill-sans text-3xl font-bold text-background md:text-4xl lg:text-5xl">
             Gallery
           </h1>
@@ -78,7 +78,7 @@ export default function GalleryPage() {
 
       {/* ─── Gallery Content ─── */}
       <main ref={galleryRef} className="bg-background">
-        <div className="px-4 lg:px-7 max-w-7xl mx-auto mb-3 ">
+        <div className="container mx-auto mb-3 ">
           <div className="pt-6">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
@@ -89,8 +89,8 @@ export default function GalleryPage() {
                   className={cn(
                     "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
                     activeCategory === tab.slug
-                      ? "bg-secondary text-accent border-accent/10"
-                      : "bg-background text-neutral-7 border-accent/10 hover:border-secondary hover:text-secondary"
+                      ? "bg-secondary text-white border-accent/10"
+                      : "bg-background text-accent border-accent/10 hover:border-secondary hover:text-secondary"
                   )}
                 >
                   {tab.name}

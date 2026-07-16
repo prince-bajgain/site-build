@@ -34,18 +34,21 @@ interface RoomDetailsStepProps {
   clearError: (field: string) => void;
   onContinue: () => void;
 }
-
-// Helpers to bridge between the string dates this component is fed/returns
-// and the Date objects the Calendar component works with.
 function toDate(value: string): Date | undefined {
   if (!value) return undefined;
+  const parts = value.split("-");
+  if (parts.length === 3) {
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    return new Date(year, month, day);
+  }
   const d = new Date(value);
   return isNaN(d.getTime()) ? undefined : d;
 }
 
 function toDateString(date: Date | undefined): string {
   if (!date) return "";
-  // yyyy-MM-dd, matching what the old <input type="date"> produced
   return format(date, "yyyy-MM-dd");
 }
 
@@ -65,19 +68,21 @@ export default function RoomDetailsStep({
   clearError,
   onContinue,
 }: RoomDetailsStepProps) {
-  // Generate options for guests based on room capacity (at least 1 option)
   const guestOptions = Array.from({ length: Math.max(1, roomCapacity) }, (_, i) => i + 1);
 
   const checkInDate = toDate(checkIn);
   const checkOutDate = toDate(checkOut);
   const todayDate = toDate(today) ?? new Date(new Date().setHours(0, 0, 0, 0));
 
+  const checkInTomorrow = checkInDate ? new Date(checkInDate) : undefined;
+  if (checkInTomorrow) {
+    checkInTomorrow.setDate(checkInTomorrow.getDate() + 1);
+  }
+
   const handleCheckInSelect = (date: Date | undefined) => {
     setCheckIn(toDateString(date));
     clearError("checkIn");
 
-    // If the chosen check-out is now before the new check-in, clear it
-    // so the user isn't left with an invalid range.
     if (date && checkOutDate && checkOutDate <= date) {
       setCheckOut("");
     }
@@ -151,9 +156,8 @@ export default function RoomDetailsStep({
                 mode="single"
                 selected={checkOutDate}
                 onSelect={handleCheckOutSelect}
-                // Check-out must be strictly after check-in (or today, if no check-in yet)
                 disabled={(date) =>
-                  date < (checkInDate ? new Date(checkInDate.getTime() + 86400000) : todayDate)
+                  date < (checkInTomorrow ?? todayDate)
                 }
               />
             </PopoverContent>
@@ -162,7 +166,6 @@ export default function RoomDetailsStep({
         </Field>
       </div>
 
-      {/* Room & Guests Custom Select Dropdowns */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">
         <Field>
           <Label>Room</Label>

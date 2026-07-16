@@ -52,7 +52,7 @@ export default function GuestInfoStep({
           <Label>First Name</Label>
           <Input
             value={firstName}
-            placeholder="John"
+            placeholder="Ram"
             onChange={(e) => {
               setFirstName(e.target.value);
               clearError("firstName");
@@ -64,7 +64,7 @@ export default function GuestInfoStep({
           <Label>Last Name</Label>
           <Input
             value={lastName}
-            placeholder="Doe"
+            placeholder="Sharma"
             onChange={(e) => {
               setLastName(e.target.value);
               clearError("lastName");
@@ -92,7 +92,7 @@ export default function GuestInfoStep({
           <Input
             type="email"
             value={email}
-            placeholder="john.doe@example.com"
+            placeholder="ram.sharma@example.com"
             onChange={(e) => {
               setEmail(e.target.value);
               clearError("email");
@@ -128,7 +128,7 @@ export default function GuestInfoStep({
           className="bg-secondary hover:bg-secondary/90 text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-3.5 cursor-pointer transition-colors disabled:opacity-60"
           style={fieldFont}
         >
-          {isPending ? "Booking..." : "Continue"}
+          {isPending ? "Booking..." : "Confirm Booking"}
         </button>
       </div>
     </div>
