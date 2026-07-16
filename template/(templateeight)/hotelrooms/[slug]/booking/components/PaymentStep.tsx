@@ -44,7 +44,7 @@ export default function PaymentStep({
           <Label>Cardholder Name</Label>
           <Input
             value={cardName}
-            placeholder="John Doe"
+            placeholder="Ram Sharma"
             onChange={(e) => setCardName(e.target.value)}
           />
         </Field>
