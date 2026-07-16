@@ -23,7 +23,7 @@ export default function AboutSection() {
       <div className="container mx-auto">
         <div className="relative w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-start">
           
-          <div className="relative w-full lg:w-[750px] h-[330px] sm:h-[400px] lg:h-[426px] shrink-0 z-0 px-2 pb-2 lg:px-0 lg:pb-0">
+          <div className="relative w-full lg:w-187.5 h-82.5 sm:h-100 lg:h-106.5 shrink-0 z-0 px-2 pb-2 lg:px-0 lg:pb-0">
             <div className="absolute inset-y-0 inset-x-2 -translate-x-2 translate-y-2 rounded-md bg-secondary -z-10" />
             
             <div className="relative w-full h-full rounded-md overflow-hidden shadow-lg border border-slate-100 bg-slate-50">
@@ -42,7 +42,7 @@ export default function AboutSection() {
             </div>
           </div>
           <div 
-            className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-[750px] min-h-[340px] bg-secondary text-white rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0"
+            className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-187.5 min-h-85 bg-secondary text-white rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0"
             style={fontStyle}
           >
             <span className="text-xs font-bold uppercase tracking-wider text-white/80" style={fontStyle}>
