@@ -67,7 +67,7 @@ export default function HeroSection() {
               <div 
                 className="absolute inset-0 translate-x-2 translate-y-2 md:translate-x-3 md:translate-y-3 rounded-[16px] md:rounded-[24px] z-0 bg-secondary -mt-2 right-1" 
               />              
-              <div className="relative z-10 w-full h-full rounded-[16px] md:rounded-[24px] overflow-hidden shadow-lg border border-accent/10 bg-white">
+              <div className="relative z-10 w-full h-full rounded-[16px] md:rounded-[24px] overflow-hidden shadow-lg border border-background/50 bg-white">
                 {backgroundImage ? (
                   <Image
                     src={imageUrl}
