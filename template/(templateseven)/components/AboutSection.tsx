@@ -1,0 +1,68 @@
+"use client";
+
+import React from "react";
+import { useAppSelector } from "@/store/hooks";
+import { getImageUrl } from "@/utils/getImageUrl";
+import Image from "next/image";
+
+export default function AboutSection() {
+  const { about_us } = useAppSelector((state) => state.websiteContent);
+
+  const bannerTitle = about_us?.banner_title || "ABOUT US";
+    const mainTitle = about_us?.title1 || "";
+  const mainImageUrl = getImageUrl(about_us?.section_img);
+
+  const fontStyle = {
+    fontFamily: "Arial, sans-serif",
+    fontWeight: 400,
+    fontStyle: "normal",
+  };
+
+  return (
+    <section className="w-full bg-white py-16" style={fontStyle}>
+      <div className="container mx-auto">
+        <div className="relative w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-start">
+          
+          <div className="relative w-full lg:w-[750px] h-[330px] sm:h-[400px] lg:h-[426px] shrink-0 z-0 pr-4 lg:pr-0">
+            <div className="absolute inset-0 -translate-x-2 translate-y-2 rounded-md bg-secondary -z-10" />
+            
+            <div className="relative w-full h-full rounded-md overflow-hidden shadow-lg border border-slate-100 bg-slate-50">
+              {mainImageUrl ? (
+                <Image
+                  src={mainImageUrl}
+                  alt="Our Story"
+                  fill
+                  className="object-cover"
+                  priority
+                  unoptimized
+                />
+              ) : (
+                <div className="w-full h-full bg-slate-200" />
+              )}
+            </div>
+          </div>
+          <div 
+            className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[92%] lg:w-[750px] min-h-[340px] bg-secondary text-white rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0"
+            style={fontStyle}
+          >
+            <span className="text-xs font-bold uppercase tracking-wider text-white/80" style={fontStyle}>
+              {bannerTitle}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight" style={fontStyle}>
+              Our Story
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-white/90 font-light leading-relaxed [&_p]:mb-4 last:[&_p]:mb-0" style={fontStyle}>
+              {mainTitle && (
+                <div 
+                  dangerouslySetInnerHTML={{ __html: mainTitle }}
+                  style={fontStyle}
+                />
+              )}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
