@@ -1,10 +1,15 @@
+"use client";
+
+import HeroSection from "../components/Herosection";
+import BookingBar from "../components/BookingBar";
 
 const TempSevenHome = () => {
   return (
     <>
-     <div>this is a pages</div>
+      <HeroSection />
+      <BookingBar />
     </>
-  )
-}
+  );
+};
 
-export default TempSevenHome
+export default TempSevenHome;
