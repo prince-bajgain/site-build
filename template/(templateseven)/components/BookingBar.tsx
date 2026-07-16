@@ -79,7 +79,7 @@ export default function BookingBar() {
   };
 
   return (
-    <div className="w-full bg-white relative z-20 mt-8 md:-mt-12 lg:-mt-16" style={fontStyle}>
+    <div className="w-full bg-white relative z-20" style={fontStyle}>
       <div className="container mx-auto p-6 lg:p-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-6 items-end">
           

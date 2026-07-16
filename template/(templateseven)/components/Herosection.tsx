@@ -23,7 +23,7 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative w-full bg-secondary/5 overflow-hidden pb-20 pt-36 lg:pb-28"
+      className="relative w-full min-h-screen bg-secondary/5 overflow-hidden pb-20 pt-36 lg:pt-52 lg:pb-28"
       style={fontStyle}
     >
       <div className="container mx-auto">
@@ -62,10 +62,10 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative pr-4 pb-4">
-            <div className="relative w-full aspect-4/4 lg:aspect-4/3 max-w-lg mx-auto lg:ml-auto">
+          <div className="lg:col-span-5 relative pr-2">
+            <div className="relative w-full aspect-4/4 lg:aspect-4/3 max-w-xl mx-auto lg:ml-auto">
               <div 
-                className="absolute inset-0 translate-x-2 translate-y-2 md:translate-x-3 md:translate-y-3 rounded-[16px] md:rounded-[24px] z-0 bg-secondary" 
+                className="absolute inset-0 translate-x-2 translate-y-2 md:translate-x-3 md:translate-y-3 rounded-[16px] md:rounded-[24px] z-0 bg-secondary -mt-2 right-1" 
               />              
               <div className="relative z-10 w-full h-full rounded-[16px] md:rounded-[24px] overflow-hidden shadow-lg border border-accent/10 bg-white">
                 {backgroundImage ? (
