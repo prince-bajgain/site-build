@@ -111,9 +111,11 @@ export default function BookingPage({ slug }: { slug: string }) {
     }
     if (!room) return;
 
+    const roomTypeId = typeof room.room_type === "object" ? room.room_type?.id : room.room_type;
+
     mutate(
       {
-        room: room.id,
+        room_type: Number(roomTypeId),
         full_name: `${firstName} ${lastName}`,
         email: email,
         phone: phone,

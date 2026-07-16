@@ -34,9 +34,6 @@ interface RoomDetailsStepProps {
   clearError: (field: string) => void;
   onContinue: () => void;
 }
-
-// Helpers to bridge between the string dates this component is fed/returns
-// and the Date objects the Calendar component works with.
 function toDate(value: string): Date | undefined {
   if (!value) return undefined;
   const d = new Date(value);
@@ -45,7 +42,6 @@ function toDate(value: string): Date | undefined {
 
 function toDateString(date: Date | undefined): string {
   if (!date) return "";
-  // yyyy-MM-dd, matching what the old <input type="date"> produced
   return format(date, "yyyy-MM-dd");
 }
 
@@ -65,7 +61,6 @@ export default function RoomDetailsStep({
   clearError,
   onContinue,
 }: RoomDetailsStepProps) {
-  // Generate options for guests based on room capacity (at least 1 option)
   const guestOptions = Array.from({ length: Math.max(1, roomCapacity) }, (_, i) => i + 1);
 
   const checkInDate = toDate(checkIn);
@@ -76,8 +71,6 @@ export default function RoomDetailsStep({
     setCheckIn(toDateString(date));
     clearError("checkIn");
 
-    // If the chosen check-out is now before the new check-in, clear it
-    // so the user isn't left with an invalid range.
     if (date && checkOutDate && checkOutDate <= date) {
       setCheckOut("");
     }
@@ -151,7 +144,6 @@ export default function RoomDetailsStep({
                 mode="single"
                 selected={checkOutDate}
                 onSelect={handleCheckOutSelect}
-                // Check-out must be strictly after check-in (or today, if no check-in yet)
                 disabled={(date) =>
                   date < (checkInDate ? new Date(checkInDate.getTime() + 86400000) : todayDate)
                 }
@@ -162,7 +154,6 @@ export default function RoomDetailsStep({
         </Field>
       </div>
 
-      {/* Room & Guests Custom Select Dropdowns */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">
         <Field>
           <Label>Room</Label>
