@@ -3,6 +3,7 @@
 import HeroSection from "../components/Herosection";
 import BookingBar from "../components/BookingBar";
 import AboutSection from "../components/AboutSection";
+import AccomodationSection from "../components/AccomodationSection";
 import FacilitiesSection from "../components/Facility"
 
 const TempSevenHome = () => {
@@ -12,6 +13,8 @@ const TempSevenHome = () => {
       <BookingBar />
       <AboutSection />
       <FacilitiesSection />
+      <AccomodationSection />
+
     </>
   );
 };
