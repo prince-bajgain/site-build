@@ -1,17 +1,17 @@
 "use client";
 
-import Footer from "@/template/(templateeight)/components/Footer";
-import Navbar from "@/template/(templateeight)/components/Navbar";
 import React from "react";
-import  ContactSection from "./components/ContactSection";
+import ContactSection from "./components/ContactSection";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-export default function TemplateEightLayout({
+export default function TemplateSevenLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="template-eight flex flex-col min-h-screen">
+    <div className="template-seven flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-1 w-full">{children}</main>
       <ContactSection />

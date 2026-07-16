@@ -510,28 +510,41 @@ input[type="submit"] {
   }
 }
 
-  /* Scoped container utility for template-eight */
-  .template-nine {
-    & .container {
-      margin-inline: auto;
-      padding-inline: 1.5rem;
-      max-width: 95rem;
-    }
+/* Scoped container utility for template-eight */
+.template-nine {
+  & .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 95rem;
   }
+}
 
-  /* Scoped container utility for template-five */
+/* Scoped container utility for template-eight */
+.template-seven {
+  & .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 90rem;
+  }
+}
+
+/* Scoped container utility for template-five */
 .template-five {
   & .container {
     margin-inline: auto;
-    padding-inline: 1.25rem; /* px-5 */
-    max-width: 80rem; /* max-w-7xl */
+    padding-inline: 1.25rem;
+    /* px-5 */
+    max-width: 80rem;
+    /* max-w-7xl */
 
     @media (min-width: 640px) {
-      padding-inline: 2rem; /* sm:px-8 */
+      padding-inline: 2rem;
+      /* sm:px-8 */
     }
 
     @media (min-width: 1024px) {
-      padding-inline: 3rem; /* lg:px-12 */
+      padding-inline: 3rem;
+      /* lg:px-12 */
     }
   }
 }

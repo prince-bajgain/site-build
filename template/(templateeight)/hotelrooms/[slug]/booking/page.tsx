@@ -14,10 +14,9 @@ import { fieldFont } from "./components/FormFields";
 import StepIndicator from "./components/StepIndicator";
 import RoomDetailsStep from "./components/RoomDetailsStep";
 import GuestInfoStep from "./components/GuestInfoStep";
-import PaymentStep from "./components/PaymentStep";
 import PageHeroSection from "@/template/(templateeight)/components/PageHeroSection";
 
-const STEPS = ["ROOM DETAILS", "GUEST INFO", "PAYMENT"];
+const STEPS = ["ROOM DETAILS", "GUEST INFO"];
 
 export default function BookingPage({ slug }: { slug: string }) {
   const router = useRouter();
@@ -26,7 +25,7 @@ export default function BookingPage({ slug }: { slug: string }) {
   const [guestsCount, setGuestsCount] = useState<number>(1);
 
   // Step 1
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toLocaleDateString("en-CA");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [s1Err, setS1Err] = useState<Record<string, string>>({});
@@ -39,11 +38,7 @@ export default function BookingPage({ slug }: { slug: string }) {
   const [special, setSpecial] = useState("");
   const [s2Err, setS2Err] = useState<Record<string, string>>({});
 
-  // Step 3
-  const [cardName, setCardName] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvc, setCardCvc] = useState("");
+
 
   const { data: bannerData } = useBanners();
   const { roomData: rooms = [] } = useCommonRoomPageData();
@@ -69,7 +64,6 @@ export default function BookingPage({ slug }: { slug: string }) {
     }
   }, [slug, rooms, room]);
 
-  // Adjust guests count if room changes and exceeds capacity
   useEffect(() => {
     if (room && guestsCount > room.capacity) {
       setGuestsCount(room.capacity);
@@ -110,15 +104,17 @@ export default function BookingPage({ slug }: { slug: string }) {
     if (step === 0 && !validate1()) return;
     if (step === 1 && !validate2()) return;
 
-    if (step < 2) {
+    if (step < 1) {
       setStep(step + 1);
       return;
     }
     if (!room) return;
 
+    const roomTypeId = typeof room.room_type === "object" ? room.room_type?.id : room.room_type;
+
     mutate(
       {
-        room: room.id,
+        room_type: Number(roomTypeId),
         full_name: `${firstName} ${lastName}`,
         email: email,
         phone: phone,
@@ -209,21 +205,7 @@ export default function BookingPage({ slug }: { slug: string }) {
             />
           )}
 
-          {step === 2 && (
-            <PaymentStep
-              cardName={cardName}
-              cardNumber={cardNumber}
-              cardExpiry={cardExpiry}
-              cardCvc={cardCvc}
-              isPending={isPending}
-              setCardName={setCardName}
-              setCardNumber={setCardNumber}
-              setCardExpiry={setCardExpiry}
-              setCardCvc={setCardCvc}
-              onBack={() => setStep(1)}
-              onContinue={handleContinue}
-            />
-          )}
+
         </div>
       </div>
     </div>
