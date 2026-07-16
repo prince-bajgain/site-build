@@ -26,7 +26,7 @@ export default function AboutSection() {
           <div className="relative w-full lg:w-187.5 h-82.5 sm:h-100 lg:h-106.5 shrink-0 z-0 px-2 pb-2 lg:px-0 lg:pb-0">
             <div className="absolute inset-y-0 inset-x-2 -translate-x-2 translate-y-2 rounded-md bg-secondary -z-10" />
             
-            <div className="relative w-full h-full rounded-md overflow-hidden shadow-lg border border-slate-100 bg-slate-50">
+            <div className="relative w-full h-full left-2 rounded-md overflow-hidden shadow-lg border border-background/50 bg-white">
               {mainImageUrl ? (
                 <Image
                   src={mainImageUrl}
