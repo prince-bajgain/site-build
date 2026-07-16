@@ -36,6 +36,13 @@ interface RoomDetailsStepProps {
 }
 function toDate(value: string): Date | undefined {
   if (!value) return undefined;
+  const parts = value.split("-");
+  if (parts.length === 3) {
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    return new Date(year, month, day);
+  }
   const d = new Date(value);
   return isNaN(d.getTime()) ? undefined : d;
 }
@@ -66,6 +73,11 @@ export default function RoomDetailsStep({
   const checkInDate = toDate(checkIn);
   const checkOutDate = toDate(checkOut);
   const todayDate = toDate(today) ?? new Date(new Date().setHours(0, 0, 0, 0));
+
+  const checkInTomorrow = checkInDate ? new Date(checkInDate) : undefined;
+  if (checkInTomorrow) {
+    checkInTomorrow.setDate(checkInTomorrow.getDate() + 1);
+  }
 
   const handleCheckInSelect = (date: Date | undefined) => {
     setCheckIn(toDateString(date));
@@ -145,7 +157,7 @@ export default function RoomDetailsStep({
                 selected={checkOutDate}
                 onSelect={handleCheckOutSelect}
                 disabled={(date) =>
-                  date < (checkInDate ? new Date(checkInDate.getTime() + 86400000) : todayDate)
+                  date < (checkInTomorrow ?? todayDate)
                 }
               />
             </PopoverContent>

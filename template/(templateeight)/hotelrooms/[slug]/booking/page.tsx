@@ -25,7 +25,7 @@ export default function BookingPage({ slug }: { slug: string }) {
   const [guestsCount, setGuestsCount] = useState<number>(1);
 
   // Step 1
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toLocaleDateString("en-CA");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [s1Err, setS1Err] = useState<Record<string, string>>({});
@@ -64,7 +64,6 @@ export default function BookingPage({ slug }: { slug: string }) {
     }
   }, [slug, rooms, room]);
 
-  // Adjust guests count if room changes and exceeds capacity
   useEffect(() => {
     if (room && guestsCount > room.capacity) {
       setGuestsCount(room.capacity);
