@@ -4,6 +4,7 @@ import TemplateNinePrivacyPage from "@/template/(templateNine)/confidential/page
 import TemplateTwoPrivacyPage from "@/template/(templatetwo)/temptwo-privacy/page";
 import TemplateOnePrivacyPage from "@/template/(templateone)/tempone-privacy/page";
 import TemplateEightPrivacyPage from "@/template/(templateeight)/privacy-policy/page";
+import TemplateSevenPrivacyPage from "@/template/(templateseven)/privacy-policy/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsitePrivacyPolicyDataLoader } from "@/components/common/public/PublicWebsitePrivacyPolicyDataLoader";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
@@ -33,6 +34,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PrivacyPolicyRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-7"
+  ) {
+    return (
+      <>
+        <PublicWebsitePrivacyPolicyDataLoader />
+        <TemplateSevenPrivacyPage />
+      </>
+    );
+  }
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"
