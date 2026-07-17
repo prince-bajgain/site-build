@@ -4,6 +4,7 @@ import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
 import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
 import TempEightContactPage from "@/template/(templateeight)/contact/page";
+import TempSevenContactPage from "@/template/(templateseven)/contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteContactDataLoader from "@/components/common/public/PublicWebsiteContactDataLoader";
 import { Metadata } from "next";
@@ -37,6 +38,11 @@ export default async function ContactPageRoute() {
   if (currentOrganization.uniqueIdentifier === "template-8") {
     return <TempEightContactPage />;
   }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return <TempSevenContactPage />;
+  }
+
 
   if (currentOrganization.uniqueIdentifier === "template-5") {
     return (
