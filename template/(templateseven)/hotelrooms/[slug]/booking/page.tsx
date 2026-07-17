@@ -171,6 +171,67 @@ export default function BookingPage({ slug }: { slug: string }) {
     );
   };
 
+  const roomLoading = slug ? !room : (rooms.length === 0);
+
+  if (roomLoading) {
+    return (
+      <div className="bg-[#FAFAFA] min-h-screen animate-pulse" style={fontStyle}>
+        <PageHeroSection
+          title="Book Your Stay"
+          bannerKey="booking_page"
+          align="center"
+        />
+
+        <div className="container mx-auto py-16">
+          {/* Step Indicator Skeleton */}
+          <div className="flex items-center justify-center mb-10 w-full max-w-2xl mx-auto px-2">
+            <div className="flex items-center flex-1">
+              <div className="flex flex-col items-center gap-2 shrink-0">
+                <div className="w-9 h-9 rounded-full bg-slate-200 border-2 border-slate-300" />
+                <div className="h-3 bg-slate-200 rounded w-16" />
+              </div>
+              <div className="flex-1 h-px mx-2 -mt-5 min-w-[30px] sm:min-w-[60px] bg-slate-200" />
+            </div>
+            <div className="flex items-center">
+              <div className="flex flex-col items-center gap-2 shrink-0">
+                <div className="w-9 h-9 rounded-full bg-slate-100 border-2 border-slate-200" />
+                <div className="h-3 bg-slate-100 rounded w-16" />
+              </div>
+            </div>
+          </div>
+
+          {/* Form Card Skeleton */}
+          <div className="max-w-4xl mx-auto bg-white rounded-xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-slate-100/50">
+            <div className="h-6 bg-slate-200 rounded w-1/4 mb-8" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-xl w-full" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-xl w-full" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-xl w-full" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-xl w-full" />
+              </div>
+            </div>
+            <div className="flex justify-end pt-4">
+              <div className="h-12 bg-slate-200 rounded-lg w-32" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#FAFAFA] min-h-screen" style={fontStyle}>
       <PageHeroSection
