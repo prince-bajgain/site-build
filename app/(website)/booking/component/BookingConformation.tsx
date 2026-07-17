@@ -4,6 +4,7 @@ import TempFourBookingConfirmedPage from "@/template/(templatefour)/reservations
 import TempNineBookingConfirmedPage from "@/template/(templateNine)/your-stay/components/BookingConformation";
 import TempOneBookingConfirmedPage from "@/template/(templateone)/tempone-booking/component/BookingConformation";
 import TempEightBookingConfirmedPage from "@/template/(templateeight)/booking/components/BookingConformation";
+import TempSevenBookingConfirmedPage from "@/template/(templateseven)/booking/components/BookingConformation";
 import { Suspense } from "react";
 import TempTwoBookingConfirmedPage from "@/template/(templatetwo)/temptwo-booking/component/BookingConformation";
 import TempFiveBookingConfirmedPage from "@/template/(templatefive)/booking/component/BookingConformation";
@@ -33,6 +34,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function BookingConfirmedRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <Suspense fallback={<div>Loading...</div>}>
+        <TempSevenBookingConfirmedPage />
+      </Suspense>
+    );
+  }
 
   if (currentOrganization.uniqueIdentifier === "template-1") {
     return (

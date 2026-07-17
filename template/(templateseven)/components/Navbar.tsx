@@ -68,7 +68,7 @@ export default function Navbar() {
 
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.href === "/hotelrooms" && pathname.startsWith("/hotelrooms/"));
               return (
                 <Link
                   key={link.label}
@@ -144,7 +144,7 @@ export default function Navbar() {
 
         <nav className="flex flex-col gap-5">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = pathname === link.href || (link.href === "/hotelrooms" && pathname.startsWith("/hotelrooms/"));
             return (
               <Link
                 key={link.label}

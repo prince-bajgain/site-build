@@ -4,6 +4,7 @@ import TempTwoRoomBookingPage from "@/template/(templatetwo)/temptwo-rooms/[slug
 import TempNineRoomBookingPage from "@/template/(templateNine)/retreats/[slug]/booking/page";
 import TempFourRoomBookingPage from "@/template/(templatefour)/suites/[slug]/booking/page";
 import TempEightBookingPage from "@/template/(templateeight)/hotelrooms/[slug]/booking/page";
+import TempSevenBookingPage from "@/template/(templateseven)/hotelrooms/[slug]/booking/page";
 import TempFiveBooking from "@/template/(templatefive)/roomsandsuites/[slug]/booking/page";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
@@ -33,6 +34,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RoomBookingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { currentOrganization } = await getPublicTemplateContext();
   const { slug } = await params;
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return <TempSevenBookingPage slug={slug} />;
+  }
 
   if (currentOrganization.uniqueIdentifier === "template-8") {
     return <TempEightBookingPage slug={slug} />;

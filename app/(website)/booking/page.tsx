@@ -5,6 +5,7 @@ import TemplateFourBookingPage from "@/template/(templatefour)/reservations/page
 import TemplateFiveBookingPage from "@/template/(templatefive)/booking/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TemplateEightBookingPage from "@/template/(templateeight)/booking/page";
+import TemplateSevenBookingPage from "@/template/(templateseven)/booking/page";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import { getImageUrl } from "@/utils/getImageUrl";
@@ -31,6 +32,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-7"
+  ) {
+    return <TemplateSevenBookingPage />;
+  }
 
   if (
     currentOrganization.uniqueIdentifier === "template-9"
