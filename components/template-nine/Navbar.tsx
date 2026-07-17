@@ -101,7 +101,7 @@ export default function Navbar({ }: NavbarProps) {
       {/* Backdrop */}
       <div
         onClick={() => setMobileOpen(false)}
-        className={`lg:hidden fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`lg:hidden fixed inset-0 z-40 bg-black/30  transition-opacity duration-300 ${mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
         aria-hidden="true"
       />
@@ -144,7 +144,7 @@ export default function Navbar({ }: NavbarProps) {
                 <Link
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-3 py-3 text-base tracking-wide border-b border-white/5 transition-colors ${pathname === link.href ? "text-secondary" : "text-white/90 hover:text-secondary"
+                  className={`flex items-center gap-3 py-3 text-base tracking-wide border-b border-white/5 transition-colors ${pathname === link.href ? "text-accent" : "text-white/90 hover:text-accent"
                     }`}
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >

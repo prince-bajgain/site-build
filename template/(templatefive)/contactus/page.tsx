@@ -12,7 +12,7 @@ const ContactContent = () => {
   return (
 
     <>
-      <div className="relative min-h-screen w-full h-85 sm:h-105 lg:h-150 mb-10 overflow-hidden">
+      <div className="relative w-full h-85 sm:h-105 lg:h-163 mb-10 overflow-hidden">
         <HeroSection title="Contact Us" />
         <Image
           src={getImageUrl(banner?.contact_page) || ""}
