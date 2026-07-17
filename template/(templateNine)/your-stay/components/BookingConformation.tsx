@@ -30,7 +30,7 @@ export default function TempNineBookingConfirmedPage() {
     });
 
     return (
-        <main className="bg-background min-h-screen py-12 px-6">
+        <main className="bg-background min-h-screen py-32 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center">
 
                 {/* ─── Success Icon ─── */}

@@ -29,13 +29,18 @@ export default function Navbar({ }: NavbarProps) {
     (state) => state.websiteContent,
   );
 
+  // Room single page e.g. /hotelrooms/deluxe-suite
   const isRoomSinglePage = /^\/hotelrooms\/[^/]+$/.test(pathname);
+
+  // Booking confirmation page
+  const isBookingConfirmationPage = pathname === "/booking/BookingConformation";
+
+  const isRedNavbar = isRoomSinglePage || isBookingConfirmationPage;
 
   return (
     <header
-      className={`absolute top-0 left-0 right-0 z-50 ${
-        isRoomSinglePage ? "bg-secondary" : ""
-      }`}
+      className={`absolute top-0 left-0 right-0 z-50 ${isRedNavbar ? "bg-secondary" : ""
+        }`}
     >
       <nav className="container flex items-center justify-between h-18">
 
@@ -85,9 +90,8 @@ export default function Navbar({ }: NavbarProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className={`lg:hidden backdrop-blur-sm px-6 py-6 flex flex-col gap-5 ${
-          isRoomSinglePage ? "bg-red-600" : "bg-accent"
-        }`}>
+        <div className={`lg:hidden backdrop-blur-sm px-6 py-6 flex flex-col gap-5 ${isRoomSinglePage ? "bg-red-600" : "bg-accent"
+          }`}>
           {navLinks.map((link) => (
             <Link
               key={link.label}
