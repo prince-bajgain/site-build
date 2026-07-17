@@ -15,6 +15,8 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+const mobileNavLinks = [{ href: "/", label: "Home" }, ...navLinks];
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { header_and_hero } = useAppSelector(
@@ -24,7 +26,7 @@ export default function Navbar() {
 
   const currentPage = navLinks.find((link) => link.href === pathname);
 
-  
+
   return (
     <>
       <header className="bg-primary fixed top-0 left-0 right-0 z-50">
@@ -43,8 +45,8 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   className={`transition-colors ${pathname === href
-                      ? "text-white border-b border-white pb-0.5"
-                      : "text-white hover:text-gray-300"
+                    ? "text-white border-b border-white pb-0.5"
+                    : "text-white hover:text-gray-300"
                     }`}
                 >
                   {label}
@@ -86,14 +88,14 @@ export default function Navbar() {
         {open && (
           <div className="md:hidden border-t border-gray-800">
             <nav className="flex flex-col px-6 py-4 gap-0">
-              {navLinks.map(({ href, label }) => (
+              {mobileNavLinks.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
                   className={`py-3.5 text-sm tracking-wide border-b border-gray-800 transition-colors ${pathname === href
-                      ? "text-white"
-                      : "text-gray-400 hover:text-white"
+                    ? "text-white"
+                    : "text-gray-400 hover:text-white"
                     }`}
                 >
                   {label}
