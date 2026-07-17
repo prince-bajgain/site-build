@@ -4,6 +4,7 @@ import TemplateOneGalleryPage from "@/template/(templateone)/tempone-gallery/pag
 import TemplateNineGalleryPage from "@/template/(templateNine)/photos/page";
 import TemplateTwoGalleryPage from "@/template/(templatetwo)/temptwo-gallery/page";
 import TempEightGalleryPage from "@/template/(templateeight)/gallery/page";
+import TemplateSevenGalleryPage from "@/template/(templateseven)/gallery/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
@@ -39,6 +40,15 @@ export default async function GalleryRoutePage() {
       <>
         <PublicWebsiteGalleryDataLoader />
         <TempEightGalleryPage />
+      </>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <>
+        <PublicWebsiteGalleryDataLoader />
+        <TemplateSevenGalleryPage />
       </>
     );
   }
