@@ -8,6 +8,7 @@ import { X } from "lucide-react";
 import Pagination from "@/components/common/pagination";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { Gallery } from "@/schema/public/gallery";
+import PhotoSkeleton from "@/components/template-nine/skeleton/Photos";
 
 const Photos = () => {
   const { data: banner } = useBanners();
@@ -26,11 +27,13 @@ const Photos = () => {
   const {
     data: allData,
     isLoading: isLoadingAll,
+    isFetching: isFetchingAll,
   } = useGalleries(page);
 
   const {
     data: categoryData,
     isLoading: isLoadingCategory,
+    isFetching: isFetchingCategory,
   } = useGalleriesByCategory(active, page);
 
   const galleries: Gallery[] = isAll
@@ -38,6 +41,7 @@ const Photos = () => {
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+  const isFetching = isAll ? isFetchingAll : isFetchingCategory;
 
   const PAGE_SIZE = 10;
 
@@ -54,16 +58,14 @@ const Photos = () => {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  // NEW: scroll only ever runs as a direct result of a user action (category
-  // click or pagination click) — never as a side effect of data loading.
-  // The old useEffect fired on initial mount too (isLoading: true -> false),
-  // which caused the page to auto-scroll down right when it first loaded.
   const scrollToGallery = () => {
     galleryRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
   };
+
+  const showSkeleton = isLoading || isFetching;
 
   return (
     <div>
@@ -133,12 +135,8 @@ const Photos = () => {
         ref={galleryRef}
         className="bg-neutral-1 container mx-auto py-10"
       >
-        {isLoading && galleries.length === 0 ? (
-          <div className="flex items-center justify-center py-20">
-            <p className="text-accent/70 text-lg">
-              Loading gallery...
-            </p>
-          </div>
+        {showSkeleton ? (
+          <PhotoSkeleton />
         ) : galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p

@@ -6,6 +6,15 @@ import { useCommonMenuAndRestaurantPageData } from "@/hooks/public/useCommonMenu
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 
+function MenuItemSkeleton() {
+    return (
+        <div className="flex items-center justify-between border border-accent/35 px-4 py-4 shadow-md">
+            <div className="h-4 w-2/3 bg-gray-200 rounded animate-pulse" />
+            <div className="h-4 w-14 bg-gray-200 rounded animate-pulse ml-4" />
+        </div>
+    );
+}
+
 const Flavors = () => {
     const { data: banner } = useBanners();
     const {
@@ -39,14 +48,6 @@ const Flavors = () => {
             (item) => item.category === selectedCategory.id
         );
     }, [active, categories, menuItems]);
-
-    if (isLoading) {
-        return (
-            <div className="flex justify-center items-center min-h-screen">
-                Loading...
-            </div>
-        );
-    }
 
     return (
         <div>
@@ -122,7 +123,13 @@ const Flavors = () => {
 
                 {/* Menu Items */}
                 <div className="container mx-auto py-10 ">
-                    {filteredItems.length === 0 ? (
+                    {isLoading ? (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {Array.from({ length: 9 }).map((_, i) => (
+                                <MenuItemSkeleton key={i} />
+                            ))}
+                        </div>
+                    ) : filteredItems.length === 0 ? (
                         <div
                             className="text-center text-accent/70"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}

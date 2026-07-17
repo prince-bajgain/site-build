@@ -141,7 +141,7 @@ export default function BookingPage() {
                     </div>
 
                     {/* Card */}
-                    <div className="max-w-3xl mx-auto bg-foreground border border-secondary/20 p-10">
+                    <div className="max-w-3xl mx-auto bg-foreground border border-secondary/20 sm:p-0 lg:p-10">
 
                         {/* STEP 1 - Room Details */}
                         {currentStep === 0 && (

@@ -181,11 +181,12 @@ export default function HotelDarbarHero() {
                             >
                                 <SelectTrigger
                                     className={cn(
-                                        "h-12 w-50 border-slate-100 rounded-2xl font-light px-5 bg-white text-black hover:bg-slate-50 hover:border-slate-200 transition-all",
+                                        "w-full h-12 justify-start text-secondary text-left font-bold border-slate-100 rounded-2xl px-5 bg-white hover:bg-slate-50 hover:border-slate-200 transition-all",
+                                        !room && "text-slate-400 font-medium",
                                         errors.room && "secondary/60 hover:secondary/60"
                                     )}
                                 >
-                                    <SelectValue className="text-black" placeholder="Select a room category" />
+                                    <SelectValue placeholder={<span className="text-black">Select a room category</span>} />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {room_types.length > 0 &&
