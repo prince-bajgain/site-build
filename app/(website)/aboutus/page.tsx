@@ -1,5 +1,6 @@
 import AboutUsPage from "@/template/(templatefive)/aboutus/page";
 import TemplateEightAboutPage from "@/template/(templateeight)/aboutus/page";
+import TemplateSevenAboutPage from "@/template/(templateseven)/aboutus/page";
 import TemplateFourAboutPage from "@/template/(templatefour)/our-story/page";
 import TemplateOneAboutPage from "@/template/(templateone)/tempone-about/page";
 import TemplateTwoAboutPage from "../../../template/(templatetwo)/temptwo-about/page";
@@ -48,6 +49,15 @@ export default async function AboutUsPageRoute() {
       <>
         <PublicWebsiteAboutDataLoader />
         <AboutUsPage />
+      </>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <>
+        <PublicWebsiteAboutDataLoader />
+        <TemplateSevenAboutPage />
       </>
     );
   }

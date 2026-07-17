@@ -4,6 +4,7 @@ import TempNineRoomsPage from "@/template/(templateNine)/retreats/page";
 import TempOneRoomsPage from "@/template/(templateone)/tempone-rooms/page";
 import TemplateTwoRoomsPage from "@/template/(templatetwo)/temptwo-rooms/page";
 import TempEightRoomsPage from "@/template/(templateeight)/hotelrooms/page";
+import TemplateSevenRoomsPage from "@/template/(templateseven)/hotelrooms/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import { Metadata } from "next";
@@ -35,6 +36,10 @@ export default async function RoomsPage() {
 
   if (currentOrganization.uniqueIdentifier === "template-8") {
     return <TempEightRoomsPage />;
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return <TemplateSevenRoomsPage />;
   }
 
   if (currentOrganization.uniqueIdentifier === "template-5") {

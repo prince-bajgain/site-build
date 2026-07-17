@@ -34,17 +34,27 @@ export default function FacilitiesSection() {
                     </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-                    {facilities_home_page.map((faclities: any) => (
+                    {facilities_home_page.map((faclities: any, index: number) => (
                         <div
-                            key={`${faclities.name}`}
+                            key={faclities.id ? `facility-${faclities.id}` : `facility-${index}-${faclities.name}`}
                             className="bg-background shadow rounded-2xl flex flex-col items-center justify-center py-5 px-6 text-center">
-                            <Image
-                                src={getImageUrl(faclities.image)}
-                                alt={faclities.name}
-                                width={60}
-                                height={60}
-                                className="text-secondary mb-6"
-                            />
+                            {faclities.image ? (
+                                <div 
+                                    style={{
+                                        maskImage: `url(${getImageUrl(faclities.image)})`,
+                                        WebkitMaskImage: `url(${getImageUrl(faclities.image)})`,
+                                        maskSize: "contain",
+                                        WebkitMaskSize: "contain",
+                                        maskRepeat: "no-repeat",
+                                        WebkitMaskRepeat: "no-repeat",
+                                        maskPosition: "center",
+                                        WebkitMaskPosition: "center",
+                                    }}
+                                    className="w-[60px] h-[60px] bg-secondary mb-6 shrink-0"
+                                />
+                            ) : (
+                                <div className="w-[60px] h-[60px] bg-secondary/10 rounded-full flex items-center justify-center mb-6 shrink-0" />
+                            )}
 
                             <span className="text-base text-accent font-semibold">
                                 {faclities.name}

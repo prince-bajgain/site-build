@@ -198,12 +198,7 @@ const resolveCurrentOrganization = (
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    console.log("1. generateMetadata started");
-
     const data = await getCommonHomePageData();
-
-    console.log("2. getCommonHomePageData succeeded", data);
-
     return {
       title: data?.header_and_hero?.title ?? "",
       description: data?.header_and_hero?.sub_title ?? "",
@@ -242,9 +237,6 @@ export default async function Page() {
   if (APP_HOSTNAMES.has(hostname)) {
     redirect(frontendLoginUrl);
   }
-
-
-  console.log("Hello I am going to templates side.")
 
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
