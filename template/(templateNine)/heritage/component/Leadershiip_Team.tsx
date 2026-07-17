@@ -4,7 +4,7 @@ import Image from "next/image"
 
 
 const LeaderShipTeam = () => {
-    const { data: teams = [] } = useTeams();
+    const { data: teams = [], isLoading } = useTeams();
     return (
         <div>
             {/* Leadership Team Section */}
@@ -32,7 +32,20 @@ const LeaderShipTeam = () => {
 
                     {/* Team Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {teams.length > 0 ? (
+                        {isLoading ? (
+                            Array.from({ length: 3 }).map((_, index) => (
+                                <div
+                                    key={index}
+                                    className="border border-neutral-1 shadow-sm overflow-hidden"
+                                >
+                                    <div className="relative h-74 bg-gray-200 animate-pulse" />
+                                    <div className="p-6 text-center space-y-3 flex flex-col items-center">
+                                        <div className="h-5 w-2/3 bg-gray-200 rounded animate-pulse" />
+                                        <div className="h-3 w-1/2 bg-gray-200 rounded animate-pulse" />
+                                    </div>
+                                </div>
+                            ))
+                        ) : teams.length > 0 ? (
                             teams.map((member, index) => (
                                 <div
                                     key={index}

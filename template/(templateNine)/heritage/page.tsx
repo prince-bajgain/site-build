@@ -12,24 +12,6 @@ const Heritage = () => {
   const {data: banner} = useBanners();
   const { aboutData } = useAboutPageData();
 
-  const aboutStats = [
-    {
-      value: `${aboutData?.team_member_counts || 0}`,
-      label: "Team Members",
-    },
-    {
-      value: `${aboutData?.year_of_establishment || 0}`,
-      label: "Years of Establishment",
-    },
-    {
-      value: `${aboutData?.happy_guests_count || 0}`,
-      label: "Happy Guests",
-    },
-    {
-      value: `${aboutData?.awards_count || 0}`,
-      label: "Awards & Recognition",
-    },
-  ];
 
   return (
     <div>
