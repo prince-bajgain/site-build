@@ -82,9 +82,9 @@ export default function ContactSection() {
           >
             Contact Us
           </h2>
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed font-light" style={fontStyle}>
+          {/* <p className="text-sm sm:text-base text-white/80 leading-relaxed font-light" style={fontStyle}>
             {shortInfo}
-          </p>
+          </p> */}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center mb-16" style={fontStyle}>
@@ -192,7 +192,7 @@ export default function ContactSection() {
           </form>
         </div>
 
-        <div className="w-full mx-auto h-[280px] sm:h-[350px] rounded-xl border border-white/10 overflow-hidden relative bg-background" style={fontStyle}>
+        <div className="w-full mx-auto h-[280px] sm:h-[350px] rounded-xl border border-white/10 overflow-hidden relative bg-background/50" style={fontStyle}>
           {mapSrc ? (
             <iframe
               src={
