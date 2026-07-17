@@ -12,7 +12,6 @@ type NavbarProps = {
   transparent?: boolean;
 };
 
-
 const navLinks = [
   { label: "About Us", href: "/aboutus" },
   { label: "Rooms & Suites", href: "/hotelrooms" },
@@ -30,14 +29,20 @@ export default function Navbar({ }: NavbarProps) {
     (state) => state.websiteContent,
   );
 
+  const isRoomSinglePage = /^\/hotelrooms\/[^/]+$/.test(pathname);
+
   return (
-    <header className="absolute top-0 left-0 right-0 z-50">
+    <header
+      className={`absolute top-0 left-0 right-0 z-50 ${
+        isRoomSinglePage ? "bg-secondary" : ""
+      }`}
+    >
       <nav className="container flex items-center justify-between h-18">
 
         {/* Logo */}
         <Link
           href="/"
-          className="text-neutral-1 text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
+          className="text-white text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           {header_and_hero?.title}
@@ -80,7 +85,9 @@ export default function Navbar({ }: NavbarProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-accent backdrop-blur-sm px-6 py-6 flex flex-col gap-5">
+        <div className={`lg:hidden backdrop-blur-sm px-6 py-6 flex flex-col gap-5 ${
+          isRoomSinglePage ? "bg-red-600" : "bg-accent"
+        }`}>
           {navLinks.map((link) => (
             <Link
               key={link.label}
