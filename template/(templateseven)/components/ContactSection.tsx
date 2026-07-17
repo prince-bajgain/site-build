@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useCreateContactMessage } from "@/hooks/public/contact";
 import { useAppSelector } from "@/store/hooks";
+import { usePathname } from "next/navigation";
 
 export default function ContactSection() {
+  const pathname = usePathname();
   const [form, setForm] = useState({
     fullName: "",
     email: "",
@@ -77,17 +79,16 @@ export default function ContactSection() {
     <section className="w-full bg-secondary text-white py-16" id="contact" style={fontStyle}>
       <div className="container mx-auto">
 
-        <div className="text-center mx-auto mb-16" style={fontStyle}>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-tight text-white"
-            style={fontStyle}
-          >
-            Contact Us
-          </h2>
-          {/* <p className="text-sm sm:text-base text-white/80 leading-relaxed font-light" style={fontStyle}>
-            {shortInfo}
-          </p> */}
-        </div>
+        {pathname !== "/contact" && (
+          <div className="text-center mx-auto mb-16" style={fontStyle}>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-tight text-white"
+              style={fontStyle}
+            >
+              Contact Us
+            </h2>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center mb-16" style={fontStyle}>
           <div className="flex flex-col items-center gap-1" style={fontStyle}>
