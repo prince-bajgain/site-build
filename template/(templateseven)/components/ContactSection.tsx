@@ -21,52 +21,6 @@ export default function ContactSection() {
     fontStyle: "normal",
   };
 
-  if (status === "loading") {
-    return (
-      <section className="w-full bg-secondary text-white py-16 animate-pulse" id="contact" style={fontStyle}>
-        <div className="container mx-auto">
-          {/* Title Skeleton */}
-          <div className="flex flex-col items-center mb-16">
-            <div className="h-10 bg-slate-100/20 rounded w-48" />
-          </div>
-
-          {/* Three Info Columns Skeleton */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center mb-16">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex flex-col items-center gap-2">
-                <div className="w-12 h-12 bg-slate-100/20 rounded-xl flex items-center justify-center mb-3 shrink-0" />
-                <div className="h-5 bg-slate-100/20 rounded w-20" />
-                <div className="h-4 bg-slate-100/10 rounded w-32" />
-              </div>
-            ))}
-          </div>
-
-          {/* Form Card Skeleton */}
-          <div className="bg-white rounded-xl p-8 shadow-xl border border-slate-100 mx-auto mb-10 max-w-4xl">
-            <div className="h-6 bg-slate-200 rounded w-1/4 mb-8" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-              <div className="space-y-2">
-                <div className="h-3 bg-slate-100 rounded w-1/3" />
-                <div className="h-12 bg-slate-200 rounded-md w-full" />
-              </div>
-              <div className="space-y-2">
-                <div className="h-3 bg-slate-100 rounded w-1/3" />
-                <div className="h-12 bg-slate-200 rounded-md w-full" />
-              </div>
-            </div>
-            <div className="space-y-2 mb-6">
-              <div className="h-3 bg-slate-100 rounded w-1/4" />
-              <div className="h-24 bg-slate-200 rounded-md w-full" />
-            </div>
-            <div className="h-14 bg-slate-200 rounded-md w-full" />
-          </div>
-
-          {/* Map Skeleton */}
-          <div className="w-full mx-auto h-[280px] sm:h-[350px] rounded-xl bg-slate-100/20" />
-        </div>
-      </section>
-    );
-  }
 
 
   const handleChange = (
@@ -143,9 +97,13 @@ export default function ContactSection() {
             <h3 className="text-lg font-bold tracking-wide" style={fontStyle}>
               Address
             </h3>
-            <p className="text-sm text-white/80 font-light" style={fontStyle}>
-              {address}
-            </p>
+            {status === "loading" ? (
+              <span className="inline-block h-4 bg-white/20 rounded w-32 animate-pulse mt-1" />
+            ) : (
+              <p className="text-sm text-white/80 font-light" style={fontStyle}>
+                {address}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col items-center gap-1" style={fontStyle}>
@@ -155,9 +113,13 @@ export default function ContactSection() {
             <h3 className="text-lg font-bold tracking-wide" style={fontStyle}>
               Phone
             </h3>
-            <p className="text-sm text-white/80 font-light" style={fontStyle}>
-              {phoneNumber}
-            </p>
+            {status === "loading" ? (
+              <span className="inline-block h-4 bg-white/20 rounded w-28 animate-pulse mt-1" />
+            ) : (
+              <p className="text-sm text-white/80 font-light" style={fontStyle}>
+                {phoneNumber}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col items-center gap-1" style={fontStyle}>
@@ -167,9 +129,13 @@ export default function ContactSection() {
             <h3 className="text-lg font-bold tracking-wide" style={fontStyle}>
               Email
             </h3>
-            <p className="text-sm text-white/80 font-light" style={fontStyle}>
-              {emailAddress}
-            </p>
+            {status === "loading" ? (
+              <span className="inline-block h-4 bg-white/20 rounded w-36 animate-pulse mt-1" />
+            ) : (
+              <p className="text-sm text-white/80 font-light" style={fontStyle}>
+                {emailAddress}
+              </p>
+            )}
           </div>
         </div>
 
@@ -241,7 +207,9 @@ export default function ContactSection() {
         </div>
 
         <div className="w-full mx-auto h-[280px] sm:h-[350px] rounded-xl border border-white/10 overflow-hidden relative bg-background/50" style={fontStyle}>
-          {mapSrc ? (
+          {status === "loading" ? (
+            <div className="w-full h-full bg-white/10 animate-pulse" />
+          ) : mapSrc ? (
             <iframe
               src={
                 mapSrc.match(/src="([^"]+)"/)?.[1] ||
@@ -260,12 +228,18 @@ export default function ContactSection() {
             </div>
           )}
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] bg-white/95 backdrop-blur-md text-gray-900 rounded-xl shadow-xl z-10 p-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-sm">
-              <MapPin className="w-7 h-7 text-secondary" />
-              <span className="font-medium text-slate-800">{address}</span>
-            </div>
-          </div>
+          {status === "loading" ? (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] bg-white/90 backdrop-blur-md rounded-xl shadow-xl z-10 p-4 h-14 animate-pulse" />
+          ) : (
+            address && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] bg-white/95 backdrop-blur-md text-gray-900 rounded-xl shadow-xl z-10 p-4 text-center">
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <MapPin className="w-7 h-7 text-secondary" />
+                  <span className="font-medium text-slate-800">{address}</span>
+                </div>
+              </div>
+            )
+          )}
         </div>
 
       </div>
