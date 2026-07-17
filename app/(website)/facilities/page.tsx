@@ -4,6 +4,7 @@ import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/temptwo-facilitie
 import TemplateOneFacilitiesPage from "@/template/(templateone)/tempone-facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
 import TempEightFacilitiesPage from "@/template/(templateeight)/facilities/page";
+import TempSevenFacilitiesPage from "@/template/(templateseven)/facilities/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteFacilitiesDataLoader from "@/components/common/public/PublicWebsiteFacilitiesDataLoader";
 import { Metadata } from "next";
@@ -39,6 +40,15 @@ export default async function FacilitiesRoutePage() {
       <>
         <PublicWebsiteFacilitiesDataLoader />
         <TempEightFacilitiesPage />
+      </>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TempSevenFacilitiesPage />
       </>
     );
   }
