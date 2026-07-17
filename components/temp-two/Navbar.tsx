@@ -10,6 +10,7 @@ import { Inter } from "next/font/google";
 import { link } from "fs"
 import { useAppSelector } from "@/store/hooks"
 import { getImageUrl } from "@/utils/getImageUrl"
+import { Menu, X } from "lucide-react"
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -51,13 +52,13 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="h-14 md:h-18 container mx-auto " />
+            <div className="sm:17 lg:20 container mx-auto " />
 
             {/* NAVBAR */}
             <nav
                 className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-primary`}
             >
-                <div className="flex items-center justify-between h-14 md:h-18 container mx-auto ">
+                <div className="flex items-center justify-between sm:17 lg:20 container mx-auto ">
 
                     <Link href="/" className="flex items-center">
                         <Image
@@ -78,8 +79,8 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.path}
                                 className={`${inter.className} group relative inline-block transition-colors text-[14px] font-medium  ${pathname === link.path
-                                        ? "text-white"
-                                        : "text-accent hover:text-foreground/80"
+                                    ? "text-white"
+                                    : "text-accent hover:text-foreground/80"
                                     }`}
                             >
                                 {link.name}
@@ -103,9 +104,9 @@ const Navbar = () => {
                     {/* MOBILE BUTTON */}
                     <button
                         onClick={() => setMenuOpen(true)}
-                        className="md:hidden text-3xl text-background cursor-pointer"
+                        className="md:hidden text-background cursor-pointer"
                     >
-                        ☰
+                        <Menu size={28} />
                     </button>
                 </div>
             </nav>
@@ -126,13 +127,24 @@ const Navbar = () => {
                 {/* HEADER */}
                 <div className="flex justify-between items-center p-4 border-b border-foreground">
                     <h2 className="text-lg font-semibold text-foreground">Menu</h2>
-                    <button onClick={() => setMenuOpen(false)} className="text-2xl text-foreground/80 cursor-pointer">
-                        ✕
+                    <button onClick={() => setMenuOpen(false)} className="text-foreground/80 cursor-pointer">
+                        <X size={24} />
                     </button>
                 </div>
 
                 {/* LINKS */}
                 <div className="flex flex-col p-4 gap-4">
+                    <Link
+                        href="/"
+                        onClick={() => setMenuOpen(false)}
+                        className={`${inter.className} text-lg font-light text-[15px] uppercase ${pathname === "/"
+                            ? "text-foreground"
+                            : "text-foreground/80 hover:text-foreground/80/90"
+                            }`}
+                    >
+                        Home
+                    </Link>
+
                     {links.map((link) => (
                         <Link
                             key={link.name}
