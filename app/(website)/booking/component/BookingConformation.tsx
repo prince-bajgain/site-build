@@ -9,16 +9,23 @@ import TempTwoBookingConfirmedPage from "@/template/(templatetwo)/temptwo-bookin
 import TempFiveBookingConfirmedPage from "@/template/(templatefive)/booking/component/BookingConformation";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Booking Confirmation | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Booking Confirmation" };

@@ -7,16 +7,23 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import TemplateEightBookingPage from "@/template/(templateeight)/booking/page";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Bookings | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Bookings" };
@@ -26,39 +33,39 @@ export default async function MenuRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
 
   if (
-    currentOrganization.uniqueIdentifier === "template-9" 
+    currentOrganization.uniqueIdentifier === "template-9"
   ) {
     return <TemplateNineBookingPage />;
   }
 
   if (
-      currentOrganization.uniqueIdentifier === "template-2" 
+    currentOrganization.uniqueIdentifier === "template-2"
   ) {
     return <TemplateTwoBookingPage />;
   }
 
 
   if (
-    currentOrganization.uniqueIdentifier === "template-5" 
+    currentOrganization.uniqueIdentifier === "template-5"
   ) {
     return <TemplateFiveBookingPage />;
   }
 
-  
+
   if (
-    currentOrganization.uniqueIdentifier === "template-4" 
+    currentOrganization.uniqueIdentifier === "template-4"
   ) {
     return <TemplateFourBookingPage />;
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-1" 
+    currentOrganization.uniqueIdentifier === "template-1"
   ) {
     return <TemplateOneBookingPage />;
   }
 
   if (
-    currentOrganization.uniqueIdentifier === "template-8" 
+    currentOrganization.uniqueIdentifier === "template-8"
   ) {
     return <TemplateEightBookingPage />;
   }
