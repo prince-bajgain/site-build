@@ -124,8 +124,11 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const protocol = proto === "https" ? "https" : isLocalHostname(hostname) ? "http" : "https";
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
-  const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
+  throw new Error(
+  `frontendOrigin: ${frontendOrigin}\nrawHost: ${rawHost}\nprotocol: ${protocol}`
+);
 
+  const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
