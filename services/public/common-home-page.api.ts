@@ -125,33 +125,7 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-
-  throw new Error(`
-===== DEBUG =====
-
-frontendOrigin: ${frontendOrigin}
-rawHost: ${rawHost}
-hostname: ${hostname}
-protocol: ${protocol}
-
-DEFAULT_BACKEND: ${DEFAULT_BACKEND}
-defaultOrigin: ${normalizeOrigin(DEFAULT_BACKEND)}
-
-host: ${requestHeaders.get("host")}
-origin: ${requestHeaders.get("origin")}
-referer: ${requestHeaders.get("referer")}
-x-forwarded-host: ${requestHeaders.get("x-forwarded-host")}
-x-forwarded-proto: ${requestHeaders.get("x-forwarded-proto")}
-x-forwarded-for: ${requestHeaders.get("x-forwarded-for")}
-x-real-ip: ${requestHeaders.get("x-real-ip")}
-user-agent: ${requestHeaders.get("user-agent")}
-
-ALL HEADERS:
-${JSON.stringify(Object.fromEntries(requestHeaders.entries()), null, 2)}
-
-=================
-`);
-
+  
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
