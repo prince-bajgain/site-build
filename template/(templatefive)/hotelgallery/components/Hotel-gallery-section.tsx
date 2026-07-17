@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { Gallery } from "@/schema/public/gallery";
 import Pagination from "@/components/common/pagination";
@@ -76,14 +76,15 @@ export default function GallerySection() {
     document.body.style.overflow = "";
   };
 
-  useEffect(() => {
-    if (!isLoading && galleries.length > 0) {
-      galleryRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }, [page, active, isLoading, galleries.length]);
+  // NEW: scroll only ever happens because of a direct user action (category
+  // click or pagination click) below - never as a side effect of data loading.
+  // That's what was causing the page to jump on initial load / category switch.
+  const scrollToGallery = () => {
+    galleryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
     <section ref={galleryRef} className="container w-full">
@@ -208,11 +209,7 @@ export default function GallerySection() {
           totalPages={totalPages}
           onPageChange={(newPage) => {
             setPage(newPage);
-
-            galleryRef.current?.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
+            scrollToGallery();
           }}
         />
       </div>
