@@ -72,77 +72,39 @@ export default function TestimonialSection() {
             No guest reviews available yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start mx-auto">
-            <div className="flex flex-col gap-6 w-full">
-              {leftCol.map((review, idx) => (
-                <div
-                  key={review.id ? `testimonial-left-${review.id}` : `left-${idx}`}
-                  className="bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between"
-                  style={fontStyle}
-                >
-                  <blockquote className="text-base sm:text-lg text-slate-600 leading-relaxed font-light mb-6" style={fontStyle}>
-                    &quot;{cleanQuote(review.quote)}&quot;
-                  </blockquote>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch mx-auto">
+            {reviews.map((review, idx) => (
+              <div
+                key={review.id ? `testimonial-${review.id}` : `testimonial-${idx}`}
+                className="bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+                style={fontStyle}
+              >
+                <blockquote className="text-base sm:text-lg text-slate-600 leading-relaxed font-light mb-6" style={fontStyle}>
+                  &quot;{cleanQuote(review.quote)}&quot;
+                </blockquote>
 
-                  <div className="flex items-center gap-3 mt-auto" style={fontStyle}>
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
-                      {review.avatar ? (
-                        <Image
-                          src={getImageUrl(review.avatar)}
-                          alt={review.name}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-secondary/10 flex items-center capitalize justify-center text-secondary font-bold text-sm">
-                          {review.name.charAt(0)}
-                        </div>
-                      )}
-                    </div>
-                    <span className="text-sm sm:text-base font-semibold capitalize text-slate-800" style={fontStyle}>
-                      {review.name}
-                    </span>
+                <div className="flex items-center gap-3 mt-auto" style={fontStyle}>
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
+                    {review.avatar ? (
+                      <Image
+                        src={getImageUrl(review.avatar)}
+                        alt={review.name}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-secondary/10 flex items-center capitalize justify-center text-secondary font-bold text-sm">
+                        {review.name.charAt(0)}
+                      </div>
+                    )}
                   </div>
+                  <span className="text-sm sm:text-base font-semibold capitalize text-slate-800" style={fontStyle}>
+                    {review.name}
+                  </span>
                 </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-6 w-full">
-              {rightCol.map((review, idx) => (
-                <div
-                  key={review.id ? `testimonial-right-${review.id}` : `right-${idx}`}
-                  className="bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between"
-                  style={fontStyle}
-                >
-                  <blockquote className="text-base sm:text-lg text-slate-600 leading-relaxed font-light mb-6" style={fontStyle}>
-                    &quot;{cleanQuote(review.quote)}&quot;
-                  </blockquote>
-
-                  <div className="flex items-center gap-3 mt-auto" style={fontStyle}>
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
-                      {review.avatar ? (
-                        <Image
-                          src={getImageUrl(review.avatar)}
-                          alt={review.name}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-secondary/10 flex items-center capitalize justify-center text-secondary font-bold text-sm">
-                          {review.name.charAt(0)}
-                        </div>
-                      )}
-                    </div>
-                    <span className="text-sm sm:text-base font-semibold text-slate-800 capitalize" style={fontStyle}>
-                      {review.name}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
+              </div>
+            ))}
           </div>
         )}
 
