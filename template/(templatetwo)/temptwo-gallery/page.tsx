@@ -31,9 +31,9 @@ export default function Gallery() {
   const isAll = activeCategory === "ALL";
 
   // Gallery data
-  const { data: allData, isLoading: isLoadingAll } = useGalleries(page);
+  const { data: allData, isLoading: isLoadingAll, isFetching: isFetchingAll } = useGalleries(page);
 
-  const { data: categoryData, isLoading: isLoadingCategory } =
+  const { data: categoryData, isLoading: isLoadingCategory, isFetching: isFetchingCategory } =
     useGalleriesByCategory(activeCategory, page);
 
   const galleries = isAll
@@ -41,6 +41,8 @@ export default function Gallery() {
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+  const isFetching = isAll ? isFetchingAll : isFetchingCategory;
+  const showSkeleton = isLoading || isFetching;
 
   const PAGE_SIZE = 10;
 
@@ -135,15 +137,18 @@ export default function Gallery() {
         {/* GALLERY GRID */}
         <section className="container mx-auto pb-16">
           <div className="relative min-h-56">
-            {/* Loading Overlay */}
-            {isLoading && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center bg-accent/70 backdrop-blur-sm">
-                <p className="text-accent text-lg">Loading gallery...</p>
+            {/* Skeleton / Loading State */}
+            {showSkeleton ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="relative w-full h-72 overflow-hidden bg-gray-200 animate-pulse"
+                  />
+                ))}
               </div>
-            )}
-
-            {/* Empty State */}
-            {!isLoading && galleries.length === 0 ? (
+            ) : galleries.length === 0 ? (
+              /* Empty State */
               <div className="flex items-center justify-center min-h-72">
                 <p
                   className="text-lg sm:text-xl text-accent font-light"
