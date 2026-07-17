@@ -139,7 +139,7 @@ export default function ContactSection() {
                 <input
                   type="text"
                   name="fullName"
-                  placeholder="John Doe"
+                  placeholder="Ram Sharma"
                   value={form.fullName}
                   onChange={handleChange}
                   required
@@ -155,7 +155,7 @@ export default function ContactSection() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="john@example.com"
+                  placeholder="ram@example.com"
                   value={form.email}
                   onChange={handleChange}
                   required

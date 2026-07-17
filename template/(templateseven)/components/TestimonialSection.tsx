@@ -6,7 +6,7 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 
 export default function TestimonialSection() {
-  const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const { testemonials, status } = useAppSelector((state) => state.websiteContent);
 
   const cleanQuote = (html = "") => {
     if (!html) return "";
@@ -47,6 +47,40 @@ export default function TestimonialSection() {
 
   const leftCol = reviews.filter((_, idx) => idx % 2 === 0);
   const rightCol = reviews.filter((_, idx) => idx % 2 !== 0);
+
+  if (status === "loading") {
+    return (
+      <section className="w-full py-16 animate-pulse" style={fontStyle}>
+        <div className="container mx-auto">
+          <div className="flex flex-col text-center mb-14">
+            <div className="flex flex-col items-center">
+              <div className="h-4 bg-slate-200 rounded w-24 mb-3" />
+              <div className="h-8 bg-slate-200 rounded w-64" />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch mx-auto">
+            {[1, 2].map((i) => (
+              <div
+                key={i}
+                className="bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between min-h-[220px]"
+              >
+                <div className="space-y-2 mb-6">
+                  <div className="h-4 bg-slate-200 rounded w-full" />
+                  <div className="h-4 bg-slate-200 rounded w-11/12" />
+                  <div className="h-4 bg-slate-200 rounded w-5/6" />
+                </div>
+                <div className="flex items-center gap-3 mt-auto">
+                  <div className="w-12 h-12 rounded-full bg-slate-200 shrink-0" />
+                  <div className="h-4 bg-slate-200 rounded w-1/3" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
 
   return (
     <section className="w-full py-16" style={fontStyle}>
