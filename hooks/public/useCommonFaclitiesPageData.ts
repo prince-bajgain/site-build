@@ -7,7 +7,7 @@ import { fetchFacilities } from "@/store/features/template/facilities-slice";
 export const useCommonFacilitiesPageData = () => {
   const dispatch = useAppDispatch();
 
-  const { facilities, status, error } = useAppSelector(
+  const { facilities, status, error, } = useAppSelector(
     (state) => state.facilities
   );
 
