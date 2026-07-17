@@ -33,8 +33,8 @@ export default function FacilitiesPage() {
                                 <div className="relative w-full lg:w-187.5 h-82.5 sm:h-100 lg:h-106.5 shrink-0 z-0 px-2 pb-2 lg:px-0 lg:pb-0">
                                     <div
                                         className={`absolute inset-y-0 inset-x-2 translate-y-2 rounded-md bg-secondary -z-10 ${isReverse
-                                                ? "translate-x-2"
-                                                : "-translate-x-2"
+                                            ? "translate-x-2"
+                                            : "-translate-x-2"
                                             }`}
                                     />
 
@@ -55,8 +55,8 @@ export default function FacilitiesPage() {
 
                                 <div
                                     className={`relative lg:absolute top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-187.5 bg-secondary text-white rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto ${isReverse
-                                            ? "lg:left-0"
-                                            : "lg:right-0"
+                                        ? "lg:left-0"
+                                        : "lg:right-0"
                                         }`}
                                     style={fontStyle}
                                 >
