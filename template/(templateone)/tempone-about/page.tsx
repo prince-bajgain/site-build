@@ -22,8 +22,8 @@ const AboutContent = () => {
   return (
     <div>
       <PageBanner
-        image={banner?.our_story_page || "/public/about-banner.png"}
-        title={aboutUs?.banner_title || "About Us"}
+        image={banner?.our_story_page || ""}
+        title={"Our story"}
         name="AboutUsTitle"
       />
 

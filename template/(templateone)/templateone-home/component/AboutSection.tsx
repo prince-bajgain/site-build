@@ -34,7 +34,7 @@ const AboutSection = () => {
             <div className="relative w-full md:w-140 h-75 md:h-95 lg:h-100 overflow-hidden">
               <Image
                 src={getImageUrl(about_us?.section_img ?? "")}
-                alt={about_us?.title1 || ""}
+                alt={"Our story"}
                 fill
                 unoptimized
                 className="object-cover object-center"

@@ -45,9 +45,10 @@ export default function BenefitsSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {benefits && benefits.length > 0 ? (
-            benefits.map((benefit: any) => (
+
+            benefits.map((benefit: any, index: number) => (
               <div
-                key={benefit.id}
+                key={benefit.id ?? index}
                 className="flex flex-col gap-4 py-3 last:border-b-0 sm:py-6 lg:pr-24"
               >
                 <div className="flex items-center gap-3">
@@ -55,27 +56,20 @@ export default function BenefitsSection({
                     className="italic text-xl text-white"
                     style={{ fontFamily: "var(--font-cormorant)" }}
                   >
-                    {benefit.id}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <h3
                     className="text-xl font-light text-white sm:text-2xl"
                     style={{ fontFamily: "var(--font-cormorant)" }}
-                    dangerouslySetInnerHTML={{
-                      __html: benefit.name || "",
-                    }}
-                  >
-                    {/* {benefit.name} */}
-                  </h3>
+                    dangerouslySetInnerHTML={{ __html: benefit.name || "" }}
+                  />
                 </div>
 
-                <p className="text-sm leading-relaxed text-white sm:text-base"
-                  dangerouslySetInnerHTML={{
-                    __html: benefit.description || "",
-                  }}
-                >
-                  {/* {benefit.description} */}
-                </p>
+                <p
+                  className="text-sm leading-relaxed text-white sm:text-base"
+                  dangerouslySetInnerHTML={{ __html: benefit.description || "" }}
+                />
 
                 <div className="mt-2 h-px bg-accent/30" />
               </div>

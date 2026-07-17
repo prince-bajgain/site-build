@@ -33,7 +33,7 @@ export default function FacilitiesSection() {
                         facilities_home_page.slice(0, 8).map((faclities: any) => (
                             <div
                                 key={`${faclities.id}`}
-                                className="flex flex-col items-center justify-center py-6 px-6 text-center"
+                                className="flex flex-col items-center justify-center py-6 px-6 text-center border border-secondary/20"
                             >
                                 <Image
                                     src={getImageUrl(faclities.image)}

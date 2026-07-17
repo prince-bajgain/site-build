@@ -8,16 +8,23 @@ import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteGalleryDataLoader from "@/components/common/public/PublicWebsiteGalleryDataLoader";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import { Metadata } from "next";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Gallery | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Gallery" };
@@ -42,7 +49,7 @@ export default async function GalleryRoutePage() {
     currentOrganization.uniqueIdentifier === "template-5"
   ) {
     return <>
-    <PublicWebsiteGalleryDataLoader />
+      <PublicWebsiteGalleryDataLoader />
       <GalleryPage />
     </>
   }
@@ -50,8 +57,8 @@ export default async function GalleryRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-4"
   ) {
-    return <>  
-    <PublicWebsiteGalleryDataLoader />
+    return <>
+      <PublicWebsiteGalleryDataLoader />
       <TemplateFourGalleryPage />
     </>
   }
@@ -59,8 +66,8 @@ export default async function GalleryRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-9"
   ) {
-    return <>  
-    <PublicWebsiteGalleryDataLoader />
+    return <>
+      <PublicWebsiteGalleryDataLoader />
       <TemplateNineGalleryPage />
     </>
   }
@@ -68,8 +75,8 @@ export default async function GalleryRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-1"
   ) {
-    return <>  
-    <PublicWebsiteGalleryDataLoader />
+    return <>
+      <PublicWebsiteGalleryDataLoader />
       <TemplateOneGalleryPage />
     </>
   }
@@ -77,8 +84,8 @@ export default async function GalleryRoutePage() {
   if (
     currentOrganization.uniqueIdentifier === "template-2"
   ) {
-    return <>  
-    <PublicWebsiteGalleryDataLoader />
+    return <>
+      <PublicWebsiteGalleryDataLoader />
       <TemplateTwoGalleryPage />
     </>
   }

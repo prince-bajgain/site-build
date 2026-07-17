@@ -121,7 +121,7 @@ export default function HotelDarbarHero() {
                                     )}
                                 >
                                     <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
-                                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span>Arrival Date</span>}
+                                    {checkIn ? format(checkIn, "MMM d, yyyy") : <span className="text-black">Arrival Date</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
@@ -153,7 +153,7 @@ export default function HotelDarbarHero() {
                                     )}
                                 >
                                     <CalendarIcon className="mr-3 h-4 w-4 text-secondary" strokeWidth={2.5} />
-                                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span>Departure Date</span>}
+                                    {checkOut ? format(checkOut, "MMM d, yyyy") : <span className="text-black">Departure Date</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border-none overflow-hidden" align="start">
@@ -181,11 +181,11 @@ export default function HotelDarbarHero() {
                             >
                                 <SelectTrigger
                                     className={cn(
-                                        "h-12 w-50 border-slate-100 rounded-2xl font-light px-5 bg-white text-accent hover:bg-slate-50 hover:border-slate-200 transition-all",
+                                        "h-12 w-50 border-slate-100 rounded-2xl font-light px-5 bg-white text-black hover:bg-slate-50 hover:border-slate-200 transition-all",
                                         errors.room && "secondary/60 hover:secondary/60"
                                     )}
                                 >
-                                    <SelectValue placeholder="Select a room category" />
+                                    <SelectValue className="text-black" placeholder="Select a room category" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {room_types.length > 0 &&

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
@@ -54,14 +54,16 @@ const Photos = () => {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  useEffect(() => {
-    if (!isLoading && galleries.length > 0) {
-      galleryRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }, [page, active, isLoading]);
+  // NEW: scroll only ever runs as a direct result of a user action (category
+  // click or pagination click) — never as a side effect of data loading.
+  // The old useEffect fired on initial mount too (isLoading: true -> false),
+  // which caused the page to auto-scroll down right when it first loaded.
+  const scrollToGallery = () => {
+    galleryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
     <div>
@@ -102,11 +104,7 @@ const Photos = () => {
               onClick={() => {
                 setActive(cat.slug);
                 setPage(1);
-
-                galleryRef.current?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "start",
-                });
+                scrollToGallery();
               }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
                 ? "text-secondary font-medium"
@@ -219,6 +217,7 @@ const Photos = () => {
           totalPages={totalPages}
           onPageChange={(newPage) => {
             setPage(newPage);
+            scrollToGallery();
           }}
         />
       </div>
