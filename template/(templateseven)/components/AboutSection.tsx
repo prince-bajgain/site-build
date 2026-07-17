@@ -6,7 +6,7 @@ import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
 export default function AboutSection() {
-    const { about_us } = useAppSelector((state) => state.websiteContent);
+    const { about_us, status } = useAppSelector((state) => state.websiteContent);
 
     const bannerTitle = about_us?.banner_title || "ABOUT US";
     const mainTitle = about_us?.title1 || "";
@@ -17,6 +17,31 @@ export default function AboutSection() {
         fontWeight: 400,
         fontStyle: "normal",
     };
+
+    if (status === "loading") {
+        return (
+            <section className="w-full bg-white py-16 animate-pulse" style={fontStyle}>
+                <div className="container mx-auto">
+                    <div className="relative w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-start">
+                        {/* Image skeleton */}
+                        <div className="relative w-full lg:w-[600px] h-[350px] lg:h-[420px] shrink-0 bg-slate-200 rounded-md" />
+                        
+                        {/* Text box skeleton */}
+                        <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-[600px] min-h-[300px] bg-slate-100 rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0 border border-slate-200 shadow-sm">
+                            <div className="h-4 bg-slate-200 rounded w-1/4" />
+                            <div className="h-8 bg-slate-200 rounded w-1/2" />
+                            <div className="space-y-2 pt-2">
+                                <div className="h-4 bg-slate-200 rounded w-5/6" />
+                                <div className="h-4 bg-slate-200 rounded w-4/5" />
+                                <div className="h-4 bg-slate-200 rounded w-3/4" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
 
     return (
         <section className="w-full bg-white py-16" style={fontStyle}>

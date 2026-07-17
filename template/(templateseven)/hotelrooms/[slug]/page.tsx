@@ -57,15 +57,52 @@ export default function RoomDetailPage({ slug }: Props) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white" style={fontStyle}>
-        <div className="w-full h-[75vh] bg-zinc-200 animate-pulse" />
-        <div className="container mx-auto py-10 px-6">
-          <div className="h-8 bg-zinc-200 rounded w-1/3 mb-3 animate-pulse" />
-          <div className="h-4 bg-zinc-100 rounded w-1/4 animate-pulse" />
+      <div className="bg-white min-h-screen animate-pulse" style={fontStyle}>
+        {/* Banner image skeleton */}
+        <div className="w-full h-[65vh] lg:h-[90vh] bg-slate-200" />
+        
+        {/* Content grid skeleton */}
+        <div className="container mx-auto py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-12 lg:gap-16 items-start">
+            
+            {/* Left col */}
+            <div className="flex flex-col gap-8">
+              <div>
+                <div className="h-10 bg-slate-200 rounded w-2/3 mb-3" />
+                <div className="h-4 bg-slate-100 rounded w-1/4" />
+              </div>
+
+              <div className="border-t border-slate-100 pt-8 space-y-6">
+                <div className="h-6 bg-slate-200 rounded w-1/4" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-6">
+                  {[1, 2, 3, 4, 5, 6].map((i) => (
+                    <div key={i} className="flex items-center gap-3">
+                      <div className="w-4 h-4 bg-slate-200 rounded" />
+                      <div className="h-4 bg-slate-100 rounded w-2/3" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right col card */}
+            <div className="bg-white rounded-xl shadow-md border border-slate-100 p-6 sm:p-8 flex flex-col gap-6">
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-200 rounded w-1/4" />
+                <div className="h-8 bg-slate-200 rounded w-1/2" />
+              </div>
+              <div className="flex flex-col gap-3 w-full">
+                <div className="h-12 bg-slate-200 rounded-lg w-full" />
+                <div className="h-12 bg-slate-100 rounded-lg w-full border border-slate-200" />
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     );
   }
+
 
   if (!room) {
     return (

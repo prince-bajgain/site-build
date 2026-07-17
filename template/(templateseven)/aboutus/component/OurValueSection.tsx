@@ -37,8 +37,20 @@ export default function OurValueSection() {
         </div>
 
         {isLoading ? (
-          <div className="text-center py-12 text-slate-400 text-sm uppercase tracking-widest animate-pulse" style={fontStyle}>
-            Loading core values...
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-6 lg:gap-y-6 mx-auto items-stretch animate-pulse">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="relative bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-center min-h-[140px]"
+              >
+                <div className="absolute -top-3.5 -left-3.5 z-10 w-9 h-9 rounded-lg bg-slate-200" />
+                <div className="h-5 bg-slate-200 rounded w-1/3 mb-3" />
+                <div className="space-y-2">
+                  <div className="h-4 bg-slate-100 rounded w-5/6" />
+                  <div className="h-4 bg-slate-100 rounded w-2/3" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : !hasValues ? (
           <div className="text-center py-12 text-slate-400 text-sm uppercase tracking-widest" style={fontStyle}>

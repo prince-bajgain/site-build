@@ -12,7 +12,7 @@ export default function ContactSection() {
     message: "",
   });
 
-  const { contact_info } = useAppSelector((state) => state.websiteContent);
+  const { contact_info, status } = useAppSelector((state) => state.websiteContent);
   const contactMutation = useCreateContactMessage();
 
   const fontStyle = {
@@ -20,6 +20,54 @@ export default function ContactSection() {
     fontWeight: 400,
     fontStyle: "normal",
   };
+
+  if (status === "loading") {
+    return (
+      <section className="w-full bg-secondary text-white py-16 animate-pulse" id="contact" style={fontStyle}>
+        <div className="container mx-auto">
+          {/* Title Skeleton */}
+          <div className="flex flex-col items-center mb-16">
+            <div className="h-10 bg-slate-100/20 rounded w-48" />
+          </div>
+
+          {/* Three Info Columns Skeleton */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center mb-16">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <div className="w-12 h-12 bg-slate-100/20 rounded-xl flex items-center justify-center mb-3 shrink-0" />
+                <div className="h-5 bg-slate-100/20 rounded w-20" />
+                <div className="h-4 bg-slate-100/10 rounded w-32" />
+              </div>
+            ))}
+          </div>
+
+          {/* Form Card Skeleton */}
+          <div className="bg-white rounded-xl p-8 shadow-xl border border-slate-100 mx-auto mb-10 max-w-4xl">
+            <div className="h-6 bg-slate-200 rounded w-1/4 mb-8" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-md w-full" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-3 bg-slate-100 rounded w-1/3" />
+                <div className="h-12 bg-slate-200 rounded-md w-full" />
+              </div>
+            </div>
+            <div className="space-y-2 mb-6">
+              <div className="h-3 bg-slate-100 rounded w-1/4" />
+              <div className="h-24 bg-slate-200 rounded-md w-full" />
+            </div>
+            <div className="h-14 bg-slate-200 rounded-md w-full" />
+          </div>
+
+          {/* Map Skeleton */}
+          <div className="w-full mx-auto h-[280px] sm:h-[350px] rounded-xl bg-slate-100/20" />
+        </div>
+      </section>
+    );
+  }
+
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -139,7 +187,7 @@ export default function ContactSection() {
                 <input
                   type="text"
                   name="fullName"
-                  placeholder="John Doe"
+                  placeholder="Ram Sharma"
                   value={form.fullName}
                   onChange={handleChange}
                   required
@@ -155,7 +203,7 @@ export default function ContactSection() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="john@example.com"
+                  placeholder="ram@example.com"
                   value={form.email}
                   onChange={handleChange}
                   required

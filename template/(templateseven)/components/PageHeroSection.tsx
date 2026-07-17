@@ -25,7 +25,7 @@ export default function PageHeroSection({
   bannerKey = "our_story_page",
   align = "left",
 }: PageHeroSectionProps) {
-  const { data: banner } = useBanners();
+  const { data: banner, isLoading } = useBanners();
 
   const imageSrc = getImageUrl(banner?.[bannerKey] ?? null);
 
@@ -40,6 +40,21 @@ export default function PageHeroSection({
     fontWeight: 400,
     fontStyle: "normal",
   };
+
+  if (isLoading) {
+    return (
+      <section className="relative w-full h-[45vh] min-h-70 md:h-[60vh] overflow-hidden bg-slate-200 animate-pulse">
+        <div
+          className={`container relative z-10 h-full flex ${alignmentClasses[align]} items-end`}
+        >
+          <div className="pb-8 md:pb-30">
+            <div className="h-12 bg-slate-300 rounded-md w-48 md:w-80" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
 
   return (
     <section className="relative w-full h-[45vh] min-h-70 md:h-[60vh] overflow-hidden">
