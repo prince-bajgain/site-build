@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function HeroSection({ title }: { title?: string }) {
   const {data: banner} = useBanners();
   return (
-    <section className="relative w-full h-screen min-h-150">
+    <section className="relative w-full h-85 sm:h-105 lg:h-163 mb-10 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src={getImageUrl(title === "Rooms & Suites" ? banner?.rooms_page : title === "Facilities" ? banner?.facilities_page : title === "Gallery" ? banner?.gallery_page : title === "Restaurant & Menu" ? banner?.resturant_and_menu_page : title === "About Us" ? banner?.our_story_page : "/placeholder.jpg") || "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&auto=format&fit=crop&q=80"}
