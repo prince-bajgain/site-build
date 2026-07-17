@@ -4,6 +4,7 @@ import TemplateNineMenuPage from "@/template/(templateNine)/flavors/page";
 import TemplateTwoMenuPage from "@/template/(templatetwo)/temptwo-resturant/page";
 import TemplateOneMenuPage from "@/template/(templateone)/tempone-menu/page";
 import TempEightMenuPage from "@/template/(templateeight)/menu/page";
+import TempSevenMenuPage from "@/template/(templateseven)/menu/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteMenuAndResturantPageDataLoader from "@/components/common/public/publicWebsiteMenu&ResturantLoader";
 import { Metadata } from "next";
@@ -39,6 +40,15 @@ export default async function MenuRoutePage() {
       <>
         <PublicWebsiteMenuAndResturantPageDataLoader />
         <TempEightMenuPage />
+      </>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <>
+        <PublicWebsiteMenuAndResturantPageDataLoader />
+        <TempSevenMenuPage />
       </>
     );
   }

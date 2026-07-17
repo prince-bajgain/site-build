@@ -75,14 +75,17 @@ export default function HotelRoomsPage() {
       <main className="w-full bg-white py-16" style={fontStyle}>
         <div className="container mx-auto">
           <div 
-            className="flex items-center justify-center gap-3 flex-wrap mb-12"
-            style={fontStyle}
+            className="flex items-center gap-3 overflow-x-auto pb-3 mb-12 md:justify-center"
+            style={{ 
+              scrollbarWidth: "none", 
+              msOverflowStyle: "none",
+            }}
           >
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg ${
+                className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg shrink-0 ${
                   activeCategory === category
                     ? "bg-secondary text-white shadow-sm"
                     : "text-accent/60 hover:text-slate-600 hover:bg-accent/5"
