@@ -137,7 +137,7 @@ export default function Navbar() {
 
         <nav className="flex flex-col gap-6">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = pathname === link.href || (link.href === "/hotelrooms" && pathname.startsWith("/hotelrooms/"));
             return (
               <Link
                 key={link.label}

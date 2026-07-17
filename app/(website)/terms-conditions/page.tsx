@@ -4,6 +4,7 @@ import TemplateNineTermsPage from "@/template/(templateNine)/our-promise/page";
 import TemplateTwoTermsPage from "@/template/(templatetwo)/temptwo-terms/page";
 import TemplateOneTermsPage from "@/template/(templateone)/tempone-terms&conditions/page";
 import TemplateEightTermsPage from "@/template/(templateeight)/terms-conditions/page";
+import TemplateSevenTermsPage from "@/template/(templateseven)/terms-conditions/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { PublicWebsiteTermsConditionsDataLoader } from "@/components/common/public/PublicWebsiteTermsConditionsLoader";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
@@ -33,6 +34,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TermsRoutePage() {
   const { currentOrganization } = await getPublicTemplateContext();
+
+  if (
+    currentOrganization.uniqueIdentifier === "template-7"
+  ) {
+    return (
+      <>
+        <PublicWebsiteTermsConditionsDataLoader />
+        <TemplateSevenTermsPage />
+      </>
+    );
+  }
 
   if (
     currentOrganization.uniqueIdentifier === "template-5"
