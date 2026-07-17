@@ -4,20 +4,28 @@ import TemplateTwoFaciltiesPage from "@/template/(templatetwo)/temptwo-facilitie
 import TemplateOneFacilitiesPage from "@/template/(templateone)/tempone-facilities/page";
 import TemplateNineFacilitiesPaage from "@/template/(templateNine)/privileges/page";
 import TempEightFacilitiesPage from "@/template/(templateeight)/facilities/page";
+import TempSevenFacilitiesPage from "@/template/(templateseven)/facilities/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteFacilitiesDataLoader from "@/components/common/public/PublicWebsiteFacilitiesDataLoader";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Facilities | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Facilities" };
@@ -32,6 +40,15 @@ export default async function FacilitiesRoutePage() {
       <>
         <PublicWebsiteFacilitiesDataLoader />
         <TempEightFacilitiesPage />
+      </>
+    );
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return (
+      <>
+        <PublicWebsiteFacilitiesDataLoader />
+        <TempSevenFacilitiesPage />
       </>
     );
   }

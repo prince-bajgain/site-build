@@ -4,20 +4,28 @@ import TemplateNineContactPage from "@/template/(templateNine)/find-us/page";
 import TemplateFiveContactPage from "@/template/(templatefive)/contactus/page";
 import TemplateTwoContactPage from "@/template/(templatetwo)/temptwo-contact/page";
 import TempEightContactPage from "@/template/(templateeight)/contact/page";
+import TempSevenContactPage from "@/template/(templateseven)/contact/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import PublicWebsiteContactDataLoader from "@/components/common/public/PublicWebsiteContactDataLoader";
 import { Metadata } from "next";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Contact Us | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Contact Us" };
@@ -30,6 +38,11 @@ export default async function ContactPageRoute() {
   if (currentOrganization.uniqueIdentifier === "template-8") {
     return <TempEightContactPage />;
   }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return <TempSevenContactPage />;
+  }
+
 
   if (currentOrganization.uniqueIdentifier === "template-5") {
     return (

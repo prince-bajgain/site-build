@@ -136,13 +136,14 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
     const handleSubmit = () => {
         mutate(
             {
-                room: Number(room),
+                room_type: Number(room),
                 full_name: `${firstName} ${lastName}`,
                 email: email,
                 phone: phoneNumber,
                 check_in: checkIn ? format(checkIn, "yyyy-MM-dd") : "",
                 check_out: checkOut ? format(checkOut, "yyyy-MM-dd") : "",
                 guests: Number(guests),
+                special_request: specialRequests,
             },
             {
                 onSuccess: () => {
@@ -312,7 +313,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                             )}
                                         </select>
 
-                                        <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                                        {/* <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" /> */}
                                     </div>
                                     <FieldError message={step1Errors.room} />
                                 </div>

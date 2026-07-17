@@ -125,7 +125,7 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-
+  
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
@@ -151,6 +151,8 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
     if (!candidateDomain) return defaultOrigin;
 
     return normalizeOrigin(candidateDomain);
+
+    
   } catch {
     return defaultOrigin;
   }

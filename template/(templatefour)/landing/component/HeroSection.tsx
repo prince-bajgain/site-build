@@ -84,7 +84,7 @@ export default function HeroSection() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute bg-secondary/20 inset-0 z-10" />
+        <div className="absolute bg-black/30 inset-0 z-10" />
 
         <div className="container relative z-20 -mt-24 sm:-mt-10 md:-mt-15">
           <h1

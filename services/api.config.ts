@@ -83,6 +83,10 @@ export const API_ENDPOINTS = {
     UPDATE_THEME_SETTINGS: `/api/v1/setting/theme/update/`,
     SET_DEFAULT_THEME: `/api/v1/setting/theme/update-default-theme/`,
   },
+  SEO: {
+   GET_SEO_SETTINGS: `/api/v1/setting/seo-setting/get/`,
+   UPDATE_SEO_SETTINGS: `/api/v1/setting/seo-setting/update/`,
+  },
   ANALYTICS: {
     DASHBOARD_STATS: `/api/v1/customer/dashboard/dashboard-data/`,
   },

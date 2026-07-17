@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X, Layout, CalendarIcon, Eye, EyeOff } from "lucide-react"
+import { X, Layout, CalendarIcon, Eye, EyeOff, Globe, Rocket, FlaskConical, Terminal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -53,6 +53,38 @@ function FieldError({ message }: { message?: string }) {
   return <p className="text-xs text-red-500 mt-1">{message}</p>
 }
 
+// Domain suggestion config (same as create-client form)
+type DomainEnvKey = "production" | "staging" | "localhost"
+
+const DOMAIN_ENVIRONMENTS: {
+  key: DomainEnvKey
+  label: string
+  protocol: "https://" | "http://"
+  suffix: string
+  icon: typeof Rocket
+}[] = [
+    { key: "production", label: "Production", protocol: "https://", suffix: ".sajilows.com", icon: Rocket },
+    { key: "staging", label: "Staging", protocol: "https://", suffix: ".sajilows-app.hamroyouthit.com", icon: FlaskConical },
+    { key: "localhost", label: "Localhost", protocol: "http://", suffix: ".localhost:3000", icon: Terminal },
+  ]
+
+function extractDomainBaseName(value: string): string {
+  let v = value.trim()
+  if (!v) return ""
+
+  v = v.replace(/^https?:\/\//i, "")
+
+  for (const env of DOMAIN_ENVIRONMENTS) {
+    if (v.toLowerCase().endsWith(env.suffix.toLowerCase())) {
+      return v.slice(0, v.length - env.suffix.length)
+    }
+  }
+
+  // Fallback: whatever precedes the first dot (or the whole string if no dot yet)
+  const firstDotIndex = v.indexOf(".")
+  return firstDotIndex === -1 ? v : v.slice(0, firstDotIndex)
+}
+
 export function EditClientDialog({
   open,
   client,
@@ -72,6 +104,7 @@ export function EditClientDialog({
   const [planning, setPlanning] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [selectedTemplate, setSelectedTemplate] = useState("")
+  const [showDomainSuggestions, setShowDomainSuggestions] = useState(false)
   const [errors, setErrors] = useState<FieldErrors>({})
 
   const { mutate: updateClient } = useUpdateClient()
@@ -107,6 +140,8 @@ export function EditClientDialog({
   const isValidNepalPhone = (value: string) => {
     return /^98\d{8}$/.test(value)
   }
+
+  const domainBaseName = extractDomainBaseName(frontendDomain)
 
   const validate = (): boolean => {
     const newErrors: FieldErrors = {}
@@ -340,18 +375,71 @@ export function EditClientDialog({
             </div>
 
             {/* Frontend Domain */}
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 relative">
               <Label className="text-sm font-medium text-gray-700">
                 Frontend Domain <span className="text-red-500">*</span>
               </Label>
-              <Input
-                type="text"
-                value={frontendDomain}
-                onChange={(e) => { setFrontendDomain(e.target.value); clearFieldError("frontendDomain") }}
-                placeholder="Enter frontend domain"
-                className={inputClass("frontendDomain")}
-              />
+              <div className="relative">
+                <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+                <Input
+                  type="text"
+                  value={frontendDomain}
+                  onChange={(e) => {
+                    setFrontendDomain(e.target.value.toLowerCase().replace(/\s+/g, ""))
+                    clearFieldError("frontendDomain")
+                    setShowDomainSuggestions(true)
+                  }}
+                  onFocus={() => setShowDomainSuggestions(true)}
+                  onBlur={() => {
+                    // slight delay so a click on a suggestion registers before we hide the list
+                    setTimeout(() => setShowDomainSuggestions(false), 150)
+                  }}
+                  placeholder="e.g., myhotel or https://myhotel.com"
+                  autoComplete="off"
+                  className={`${inputClass("frontendDomain")} pl-10`}
+                />
+              </div>
               <FieldError message={errors.frontendDomain} />
+
+              {showDomainSuggestions && (
+                <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden">
+                  {domainBaseName ? (
+                    <>
+                      <div className="px-3 py-1.5 text-[11px] text-gray-400 tracking-wide border-b border-gray-50">
+                        Suggestions for &quot;{domainBaseName}&quot;
+                      </div>
+                      {DOMAIN_ENVIRONMENTS.map((env) => {
+                        const Icon = env.icon
+                        const url = `${env.protocol}${domainBaseName}${env.suffix}`
+                        return (
+                          <button
+                            key={env.key}
+                            type="button"
+                            // prevent the input's onBlur from firing before the click is registered
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => {
+                              setFrontendDomain(url)
+                              clearFieldError("frontendDomain")
+                              setShowDomainSuggestions(false)
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-gray-50 transition-colors"
+                          >
+                            <Icon className="size-3.5 text-primary-6 shrink-0" />
+                            <div className="min-w-0">
+                              <div className="text-xs font-medium text-gray-700">{env.label}</div>
+                              <div className="text-xs text-gray-400 truncate">{url}</div>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </>
+                  ) : (
+                    <div className="px-3 py-2.5 text-xs text-gray-400">
+                      Start typing a name (e.g. &quot;myhotel&quot;) to see suggested domains.
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Address */}

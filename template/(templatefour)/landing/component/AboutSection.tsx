@@ -37,7 +37,7 @@ export const AboutSection = () => {
         <div className="relative w-full h-65 md:h-90 lg:h-115 overflow-hidden rounded-xl">
           <Image
             src={getImageUrl(about_us?.section_img ?? "")}
-            alt="Easy Stay Hotel — interior"
+            alt={"Our story"}
             fill
             priority
             className="object-cover object-center"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
@@ -8,6 +8,7 @@ import { X } from "lucide-react";
 import Pagination from "@/components/common/pagination";
 import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@/hooks/public/gallery";
 import { Gallery } from "@/schema/public/gallery";
+import PhotoSkeleton from "@/components/template-nine/skeleton/Photos";
 
 const Photos = () => {
   const { data: banner } = useBanners();
@@ -26,11 +27,13 @@ const Photos = () => {
   const {
     data: allData,
     isLoading: isLoadingAll,
+    isFetching: isFetchingAll,
   } = useGalleries(page);
 
   const {
     data: categoryData,
     isLoading: isLoadingCategory,
+    isFetching: isFetchingCategory,
   } = useGalleriesByCategory(active, page);
 
   const galleries: Gallery[] = isAll
@@ -38,6 +41,7 @@ const Photos = () => {
     : (categoryData?.data?.data ?? []);
 
   const isLoading = isAll ? isLoadingAll : isLoadingCategory;
+  const isFetching = isAll ? isFetchingAll : isFetchingCategory;
 
   const PAGE_SIZE = 10;
 
@@ -54,14 +58,14 @@ const Photos = () => {
     ...galleryCategories.map((cat) => ({ name: cat.name, slug: cat.slug })),
   ];
 
-  useEffect(() => {
-    if (!isLoading && galleries.length > 0) {
-      galleryRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }, [page, active, isLoading]);
+  const scrollToGallery = () => {
+    galleryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const showSkeleton = isLoading || isFetching;
 
   return (
     <div>
@@ -102,11 +106,7 @@ const Photos = () => {
               onClick={() => {
                 setActive(cat.slug);
                 setPage(1);
-
-                galleryRef.current?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "start",
-                });
+                scrollToGallery();
               }}
               className={`text-[18px] tracking-wide pb-1 transition-colors duration-200 cursor-pointer ${active === cat.slug
                 ? "text-secondary font-medium"
@@ -135,12 +135,8 @@ const Photos = () => {
         ref={galleryRef}
         className="bg-neutral-1 container mx-auto py-10"
       >
-        {isLoading && galleries.length === 0 ? (
-          <div className="flex items-center justify-center py-20">
-            <p className="text-accent/70 text-lg">
-              Loading gallery...
-            </p>
-          </div>
+        {showSkeleton ? (
+          <PhotoSkeleton />
         ) : galleries.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <p
@@ -219,6 +215,7 @@ const Photos = () => {
           totalPages={totalPages}
           onPageChange={(newPage) => {
             setPage(newPage);
+            scrollToGallery();
           }}
         />
       </div>

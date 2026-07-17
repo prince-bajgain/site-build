@@ -93,7 +93,7 @@ export default function BookingBar() {
                 <Button
                   variant="outline"
                   className={cn(
-                    "w-full h-12 justify-between text-left font-medium bg-transparent border-0 rounded-none shadow-none px-0 transition-colors focus:ring-0 hover:bg-transparent text-slate-800 aria-expanded:bg-transparent hover:bg-transparent",
+                    "w-full h-12 justify-between text-left font-medium bg-transparent border-0 rounded-none shadow-none px-0 transition-colors focus:ring-0 hover:bg-transparent text-slate-800 aria-expanded:bg-transparent",
                     !checkIn && "text-accent/50"
                   )}
                   style={fontStyle}
@@ -129,7 +129,7 @@ export default function BookingBar() {
                 <Button
                   variant="outline"
                   className={cn(
-                    "w-full h-12 justify-between text-left font-medium bg-transparent border-0 rounded-none shadow-none px-0 transition-colors focus:ring-0 hover:bg-transparent text-slate-800 aria-expanded:bg-transparent hover:bg-transparent",
+                    "w-full h-12 justify-between text-left font-medium bg-transparent border-0 rounded-none shadow-none px-0 transition-colors focus:ring-0 hover:bg-transparent text-slate-800 aria-expanded:bg-transparent",
                     !checkOut && "text-accent/50"
                   )}
                   style={fontStyle}

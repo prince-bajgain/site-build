@@ -26,7 +26,7 @@ const inter = Inter({
     subsets: ["latin"],
 });
 
-const steps = ["Room Details", "Guest Info", "Payment & Confirmation"];
+const steps = ["Room Details", "Guest Info"];
 
 const BookingPage = () => {
     const router = useRouter();
@@ -375,13 +375,13 @@ const BookingPage = () => {
           )}
 
           {/* STEP 3 */}
-          {currentStep === 2 && (
+          {/* {currentStep === 2 && (
             <PaymentInfo
               data={{}}
               onBack={handleBack}
               onSubmit={handleSubmit}
             />
-          )}
+          )} */}
         </div>
       </div>
     </div>

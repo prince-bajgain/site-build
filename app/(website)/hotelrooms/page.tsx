@@ -4,19 +4,27 @@ import TempNineRoomsPage from "@/template/(templateNine)/retreats/page";
 import TempOneRoomsPage from "@/template/(templateone)/tempone-rooms/page";
 import TemplateTwoRoomsPage from "@/template/(templatetwo)/temptwo-rooms/page";
 import TempEightRoomsPage from "@/template/(templateeight)/hotelrooms/page";
+import TemplateSevenRoomsPage from "@/template/(templateseven)/hotelrooms/page";
 import { getPublicTemplateContext } from "@/lib/public-template-resolver";
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import { Metadata } from "next";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
     const hotelName = data?.header_and_hero?.title || "";
     const description = data?.header_and_hero?.sub_title || "";
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "";
 
     return {
       title: `Rooms | ${hotelName}`,
       description,
+      icons: {
+        icon: logoUrl,
+      },
     };
   } catch {
     return { title: "Rooms" };
@@ -28,6 +36,10 @@ export default async function RoomsPage() {
 
   if (currentOrganization.uniqueIdentifier === "template-8") {
     return <TempEightRoomsPage />;
+  }
+
+  if (currentOrganization.uniqueIdentifier === "template-7") {
+    return <TemplateSevenRoomsPage />;
   }
 
   if (currentOrganization.uniqueIdentifier === "template-5") {

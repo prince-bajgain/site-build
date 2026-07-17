@@ -111,7 +111,7 @@ export const RoomsSection = () => {
               </div>
 
               <div
-                className="hidden sm:flex relative items-center justify-center gap-6"
+                className=" max-w-7xl mx-auto hidden sm:flex relative items-center justify-center gap-6"
                 style={{ minHeight: 480 }}
               >
                 {rooms?.slice(0, 6).map((room, index) => {
