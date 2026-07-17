@@ -107,8 +107,8 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
       errors.checkOut = "Check-out must be on or after check-in.";
 
     if (!guests) errors.guests = "Please enter number of guests.";
-    else if (isNaN(Number(guests)) || Number(guests) < 1 || Number(guests) > 10)
-      errors.guests = "Guests must be between 1 and 10.";
+    else if (isNaN(Number(guests)) || Number(guests) < 1 || Number(guests) > 50)
+      errors.guests = "Guests must be between 1 and 50.";
 
     setStep1Errors(errors);
     return Object.keys(errors).length === 0;
