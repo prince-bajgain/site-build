@@ -8,6 +8,7 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Room } from "@/schema/public/room";
 import Pagination from "@/components/common/pagination";
+import RoomSkeleton from "@/components/template-nine/skeleton/Rooms";
 
 
 function RoomCard({ room }: { room: Room }) {
@@ -64,6 +65,8 @@ function RoomCard({ room }: { room: Room }) {
         </div>
     );
 }
+
+
 
 const Retreats = () => {
     const { data: banner } = useBanners();
@@ -122,31 +125,24 @@ const Retreats = () => {
             ? mappedRooms
             : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
 
-    if (isLoading || RoomTypesLoading) {
-        return (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                {/* Spinner */}
-                <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
+    const showSkeleton = isLoading || RoomTypesLoading || isFetching;
 
-                {/* Text */}
-                <p className="text-foreground/80 text-lg font-medium">
-                    Loading rooms...
-                </p>
-            </div>
-        );
-    }
     return (
         <div>
             {/* ─── Hero Section ─── */}
             <section className="relative h-107.5 md:h-107.5 lg:h-135 overflow-hidden">
                 {/* Background Image */}
-                <Image
-                    src={getImageUrl(banner?.rooms_page) || "/public/hotel-image.jpg"}
-                    alt="Rooms & Suites - Hotel Darbar"
-                    fill
-                    priority
-                    className="object-cover object-center"
-                />
+                {banner?.rooms_page ? (
+                    <Image
+                        src={getImageUrl(banner.rooms_page)}
+                        alt="Rooms & Suites - Hotel Darbar"
+                        fill
+                        priority
+                        className="object-cover object-center"
+                    />
+                ) : (
+                    <div className="absolute inset-0 bg-gray-200 animate-pulse" />
+                )}
 
                 {/* Dark Overlay */}
                 <div className="absolute inset-0 bg-accent/35 z-10" />
@@ -191,29 +187,20 @@ const Retreats = () => {
                 {/* ─── Rooms Grid ─── */}
                 <div className="container mx-auto py-10">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                        {filteredRooms.length > 0 ? (
+                        {showSkeleton ? (
+                            Array.from({ length: 6 }).map((_, i) => (
+                                <RoomSkeleton key={i} />
+                            ))
+                        ) : filteredRooms.length > 0 ? (
                             filteredRooms.map((room: any, index: number) => (
                                 <RoomCard key={index} room={room} />
                             ))
                         ) : (
-                            isFetching ? (
-                                Array.from({ length: 3 }).map((_, i) => (
-                                    <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
-                                        <div className="h-48 w-full bg-gray-200 animate-pulse" />
-                                        <div className="p-4 space-y-3">
-                                            <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
-                                            <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
-                                            <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
-                                        </div>
-                                    </div>
-                                ))
-                            ) : (
-                                <div
-                                    className='col-span-full text-lg text-center text-accent font-light tracking-wide py-10'
-                                    style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                                    No Rooms Available
-                                </div>
-                            )
+                            <div
+                                className='col-span-full text-lg text-center text-accent font-light tracking-wide py-10'
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                                No Rooms Available
+                            </div>
                         )}
                     </div>
 

@@ -12,11 +12,38 @@ type MenuCategory = {
   items: MenuItem[];
 };
 
+function MenuCategorySkeleton() {
+  return (
+    <div className="flex flex-col">
+      <div className="mb-5 h-6 w-32 bg-gray-200 rounded animate-pulse" />
+
+      <div className="flex flex-col">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            key={i}
+            className={`flex items-baseline justify-between gap-4 py-2.5
+              border-b border-[#e8e5e0]
+              ${i === 0 ? "border-t border-[#e8e5e0]" : ""}
+            `}
+          >
+            <div className="h-3.5 w-2/3 bg-gray-200 rounded animate-pulse" />
+            <div className="h-3.5 w-12 shrink-0 bg-gray-200 rounded animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function MenuSection() {
   const {
     restaurantMenuData,
     resturantMenuCategoryList,
   } = useCommonMenuAndRestaurantPageData();
+
+  const isLoading =
+    restaurantMenuData.menuStatus === "loading" ||
+    restaurantMenuData.categoryStatus === "loading";
 
   const menuItems = restaurantMenuData.menu_items ?? [];
   const categories = resturantMenuCategoryList ?? [];
@@ -47,7 +74,11 @@ export default function MenuSection() {
       <div className="mx-auto container ">
         <div className="grid grid-cols-1 gap-x-16 gap-y-12 sm:grid-cols-2">
 
-          {groupedCategories && groupedCategories.length > 0 ? (
+          {isLoading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <MenuCategorySkeleton key={i} />
+            ))
+          ) : groupedCategories && groupedCategories.length > 0 ? (
             groupedCategories.map((category) => (
               <div key={category.title} className="flex flex-col">
                 <h2
