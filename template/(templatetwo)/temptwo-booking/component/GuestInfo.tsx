@@ -116,6 +116,7 @@ export default function GuestInfo({
                 router.push(`/booking/BookingConformation?${params.toString()}`);
             },
             onError: () => {
+                
                 toast.error("Failed to save guest info");
             },
         });
