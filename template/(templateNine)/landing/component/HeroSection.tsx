@@ -101,7 +101,7 @@ export default function HotelDarbarHero() {
             </div>
 
             {/* Booking Bar */}
-            <div className="container absolute bottom-15 left-1/2 z-20 w-[96%] -translate-x-1/2 bg-neutral-1 p-3 shadow-2xl md:p-2">
+            <div className="absolute bottom-6 lg:bottom-15 left-1/2 z-20 w-[92%] max-w-6xl -translate-x-1/2 bg-neutral-1 p-3 shadow-2xl md:p-2">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
 
                     {/* Check In */}
@@ -137,7 +137,7 @@ export default function HotelDarbarHero() {
                     </div>
 
                     {/* Check-Out */}
-                    <div className="flex flex-col justify-center px-8 py-5">
+                    <div className="flex flex-col justify-center lg:px-8 lg:py-5">
                         <label className="text-[11px] font-light tracking-[0.2em] uppercase text-neutral-11 mb-2"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             Check-Out
@@ -169,7 +169,7 @@ export default function HotelDarbarHero() {
                     </div>
 
                     {/* Room Category */}
-                    <div className="relative flex flex-col justify-center px-8 py-5">
+                    <div className="relative flex flex-col justify-center lg:px-8 lg:py-5">
                         <label className="text-[11px] font-light tracking-[0.2em] uppercase text-neutral-11 mb-2"
                             style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                             Room Category

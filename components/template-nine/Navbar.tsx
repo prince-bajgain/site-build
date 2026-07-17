@@ -144,7 +144,7 @@ export default function Navbar({ }: NavbarProps) {
                 <Link
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-3 py-3 text-base tracking-wide border-b border-white/5 transition-colors ${pathname === link.href ? "text-secondary" : "text-white/90 hover:text-secondary"
+                  className={`flex items-center gap-3 py-3 text-base tracking-wide border-b border-white/5 transition-colors ${pathname === link.href ? "text-accent" : "text-white/90 hover:text-accent"
                     }`}
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
