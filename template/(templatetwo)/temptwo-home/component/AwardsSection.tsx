@@ -32,7 +32,7 @@ export default function AwardsSection() {
                     {
                         awards_and_recognition?.length > 0 ?
 
-                            (awards_and_recognition?.slice(0, 3).map((award: any) => (
+                            (awards_and_recognition?.slice(0, 4).map((award: any) => (
                                 <div
                                     key={award.id}
                                     className="flex flex-col items-center justify-center border border-white/10 bg-background/5 rounded-sm  mb-8 p-8 lg:p-12 gap-none"
