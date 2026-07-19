@@ -161,7 +161,10 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
+    
     const backendOrigin = await resolveServerBackendOrigin();
+
+    console.log("Backend Origin:",backendOrigin)
 
     const res = await axios.get(
       `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
