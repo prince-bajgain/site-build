@@ -68,12 +68,12 @@ export const createRoom = async (payload: CreateRoomPayload) => {
   await appendCompressedImage(formData, "main_image", payload.main_image);
 
   payload.facilities.forEach((facility) => {
-    formData.append("facilities[]", String(facility));
+    formData.append("facilities", String(facility));
   });
 
   if (payload.menu_items) {
     payload.menu_items.forEach((item) => {
-      formData.append("menu_items[]", String(item));
+      formData.append("menu_items", String(item));
     });
   }
   const response = await apiClient.post(API_ENDPOINTS.WEBSITE_BUILDER.ROOM_BASE, formData, {
