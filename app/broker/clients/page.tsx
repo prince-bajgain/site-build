@@ -123,7 +123,7 @@ export default function ClientsPage() {
             <h1 className="text-lg font-semibold text-[#101828] shrink-0">Clients</h1>
 
             <Button
-              onClick={() => router.push("/superadmin/clients/new")}
+              onClick={() => router.push("/broker/clients/new")}
               size="sm"
               className="h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 lg:hidden"
             >

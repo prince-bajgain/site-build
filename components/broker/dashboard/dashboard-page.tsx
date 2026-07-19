@@ -33,7 +33,7 @@ export default function BrokerDashboardPage() {
   if (!mounted) return null;
 
   const exportDashboard = () => {
-    
+
     if (!data) return;
 
     exportToXlsx("broker-dashboard", [

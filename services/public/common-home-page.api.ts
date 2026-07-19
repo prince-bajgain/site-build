@@ -125,8 +125,6 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-
-  console.log("Default Origin:",defaultOrigin)
   
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -138,11 +136,10 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
       },
     });
 
-    console.log("Response Status of Current org:",response.ok)
-
     if (!response.ok) return defaultOrigin;
 
     const payload = await response.json();
+
 
     if (
       payload?.status === "error" &&
