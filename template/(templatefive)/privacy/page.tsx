@@ -6,20 +6,24 @@ import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
 
 const PrivacyPolicy = () => {
-    const {data: privacyData} = usePrivacy();
-    const {data: bannerData} = useBanners();
+    const { data: privacyData } = usePrivacy();
+    const { data: bannerData } = useBanners();
     return (
-        <div className="bg-himalyan-2 min-h-screen ">
-            <div className="mx-auto  py-18 md:py-27">
+        <>
+            <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy" />
 
-                <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/>
-                
+            <div className="bg-himalyan-2 min-h-screen ">
+                <div className="mx-auto  py-18 md:py-27">
 
-                <div className="container py-20 text-[15px] leading-[1.85] text-accent  " dangerouslySetInnerHTML={{__html: privacyData?.content || ""}}>
+                    {/* <PageBanner name="privacyBanner" image={getImageUrl(bannerData?.privacy_and_policy_page) || "/placeholder.jpg"} title="Privacy Policy"/> */}
 
+
+                    <div className="container py-20 text-[15px] leading-[1.85] text-accent  " dangerouslySetInnerHTML={{ __html: privacyData?.content || "" }}>
+
+                    </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 }
 export default PrivacyPolicy
