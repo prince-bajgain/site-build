@@ -17,6 +17,7 @@ import {
   LayoutTemplate,
   LayoutDashboard,
   BriefcaseBusiness,
+  Handshake,
 } from "lucide-react";
 
 import {
@@ -37,6 +38,7 @@ const topNavigation = [
   { title: "Dashboard", href: "/superadmin/dashboard", icon: LayoutDashboard },
   { title: "Templates", href: "/superadmin/templates", icon: LayoutTemplate },
   { title: "Clients", href: "/superadmin/clients", icon: Users },
+  { title: "Brokers", href: "/superadmin/brokers", icon: Handshake },
   { title: "Plans", href: "/superadmin/plan", icon: BriefcaseBusiness },
   { title: "Staff", href: "/superadmin/staff", icon: Users },
   { title: "SEO", href: "/superadmin/seo", icon: ShieldCheck },
