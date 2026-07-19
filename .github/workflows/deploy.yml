@@ -49,11 +49,11 @@ jobs:
         tar -czf deployment.tar.gz -C deployment-package .
 
     - name: Upload deployment package
-      uses: appleboy/scp-action@v0.1.3
+      uses: appleboy/scp-action@v1.0.4
       with:
         host: 134.209.153.176
         username: root
-        password: youth@16Zqxmva
+        password: ${{ secrets.PASSWORD }}
         source: "deployment.tar.gz"
         target: "/tmp/"
 
