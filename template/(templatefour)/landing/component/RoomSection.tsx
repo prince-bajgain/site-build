@@ -7,9 +7,6 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useRouter } from "next/navigation";
 
-
-const DEFAULT_AMENITIES = ["Wifi", "Air Conditioning", "Wardrobe"];
-
 export const RoomsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const router = useRouter();
