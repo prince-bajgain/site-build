@@ -4,13 +4,44 @@ import React from "react";
 import { useAppSelector } from "@/store/hooks";
 
 export default function BenefitSection() {
-    const benefits = useAppSelector((state) => state.websiteContent.benefits);
+    const { benefits, status } = useAppSelector((state) => state.websiteContent);
 
     const fontStyle = {
         fontFamily: "Arial, sans-serif",
         fontWeight: 400,
         fontStyle: "normal",
     };
+
+    if (status === "loading") {
+        return (
+            <section className="w-full bg-white py-16 animate-pulse" style={fontStyle}>
+                <div className="container mx-auto">
+                    <div className="flex flex-col text-center mb-14">
+                        <div className="flex flex-col items-center">
+                            <div className="h-4 bg-slate-200 rounded w-20 mb-3" />
+                            <div className="h-8 bg-slate-200 rounded w-64" />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-6 lg:gap-y-6 mx-auto items-stretch">
+                        {[1, 2, 3, 4].map((i) => (
+                            <div
+                                key={i}
+                                className="relative bg-white rounded-xl p-8 border border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-center min-h-[140px]"
+                            >
+                                <div className="absolute -top-3.5 -left-3.5 z-10 w-9 h-9 rounded-lg bg-slate-200" />
+                                <div className="h-5 bg-slate-200 rounded w-1/3 mb-3" />
+                                <div className="space-y-2">
+                                    <div className="h-4 bg-slate-100 rounded w-5/6" />
+                                    <div className="h-4 bg-slate-100 rounded w-2/3" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
 
     const hasBenefits = benefits && benefits.length > 0;
 

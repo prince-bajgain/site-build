@@ -125,6 +125,8 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
+
+  console.log("Default Origin:",defaultOrigin)
   
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -135,6 +137,8 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
         Origin: frontendOrigin,
       },
     });
+
+    console.log("Response Status of Current org:",response.ok)
 
     if (!response.ok) return defaultOrigin;
 
@@ -161,7 +165,10 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
+
     const backendOrigin = await resolveServerBackendOrigin();
+
+    console.log("Backend Origin:",backendOrigin)
 
     const res = await axios.get(
       `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,

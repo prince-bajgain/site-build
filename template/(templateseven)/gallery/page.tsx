@@ -58,20 +58,26 @@ export default function GalleryPage() {
             className="flex items-center gap-3 overflow-x-auto pb-3 mb-8 md:justify-center"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {filters.map((f) => (
-              <button
-                key={f.value}
-                onClick={() => setActive(f.value)}
-                className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg shrink-0 ${
-                  active === f.value
-                    ? "bg-secondary text-white shadow-sm"
-                    : "text-accent/60 hover:text-slate-600 hover:bg-accent/5"
-                }`}
-                style={fontStyle}
-              >
-                {f.label}
-              </button>
-            ))}
+            {isLoading ? (
+              [1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-10 bg-slate-200 rounded-lg w-24 shrink-0 animate-pulse" />
+              ))
+            ) : (
+              filters.map((f) => (
+                <button
+                  key={f.value}
+                  onClick={() => setActive(f.value)}
+                  className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg shrink-0 ${
+                    active === f.value
+                      ? "bg-secondary text-white shadow-sm"
+                      : "text-accent/60 hover:text-slate-600 hover:bg-accent/5"
+                  }`}
+                  style={fontStyle}
+                >
+                  {f.label}
+                </button>
+              ))
+            )}
           </div>
 
           {isLoading && (

@@ -21,7 +21,35 @@ export default function FacilitiesPage() {
 
             <section className="w-full bg-white py-16" style={fontStyle}>
                 <div className="container mx-auto space-y-15">
-                    {facilities.map((item: any, index: number) => {
+                    {isLoading ? (
+                        <div className="space-y-16 animate-pulse">
+                            {/* Card 1: Normal */}
+                            <div className="relative flex flex-col lg:flex-row items-center lg:items-stretch">
+                                <div className="relative w-full lg:w-[600px] h-[350px] lg:h-[420px] shrink-0 bg-slate-200 rounded-md" />
+                                <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-[600px] min-h-[300px] bg-slate-100 rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0 border border-slate-200 shadow-sm">
+                                    <div className="h-8 bg-slate-200 rounded w-1/2" />
+                                    <div className="space-y-2 pt-2">
+                                        <div className="h-4 bg-slate-200 rounded w-5/6" />
+                                        <div className="h-4 bg-slate-200 rounded w-4/5" />
+                                        <div className="h-4 bg-slate-200 rounded w-2/3" />
+                                    </div>
+                                </div>
+                            </div>
+                            {/* Card 2: Reverse */}
+                            <div className="relative flex flex-col lg:flex-row-reverse items-center lg:items-stretch">
+                                <div className="relative w-full lg:w-[600px] h-[350px] lg:h-[420px] shrink-0 bg-slate-200 rounded-md" />
+                                <div className="relative lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 z-10 w-[89%] lg:w-[600px] min-h-[300px] bg-slate-100 rounded-md p-8 flex flex-col justify-center gap-4 -mt-16 lg:mt-0 mx-auto lg:mx-0 border border-slate-200 shadow-sm">
+                                    <div className="h-8 bg-slate-200 rounded w-1/2" />
+                                    <div className="space-y-2 pt-2">
+                                        <div className="h-4 bg-slate-200 rounded w-5/6" />
+                                        <div className="h-4 bg-slate-200 rounded w-4/5" />
+                                        <div className="h-4 bg-slate-200 rounded w-2/3" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        facilities.map((item: any, index: number) => {
                         const isReverse = index % 2 !== 0;
 
                         return (
@@ -79,7 +107,8 @@ export default function FacilitiesPage() {
                                 </div>
                             </div>
                         );
-                    })}
+                    })
+                    )}
                 </div>
             </section>
         </>

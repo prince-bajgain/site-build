@@ -57,20 +57,26 @@ export default function MenuPage() {
               msOverflowStyle: "none",
             }}
           >
-            {categories.map((cat: any) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg shrink-0 ${
-                  active === cat
-                    ? "bg-secondary text-white shadow-sm"
-                    : "text-accent/60 hover:text-slate-600 hover:bg-accent/5"
-                }`}
-                style={fontStyle}
-              >
-                {cat}
-              </button>
-            ))}
+            {isLoading ? (
+              [1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="h-10 bg-slate-200 rounded-lg w-24 shrink-0 animate-pulse" />
+              ))
+            ) : (
+              categories.map((cat: any) => (
+                <button
+                  key={cat}
+                  onClick={() => setActive(cat)}
+                  className={`px-5 py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer rounded-lg shrink-0 ${
+                    active === cat
+                      ? "bg-secondary text-white shadow-sm"
+                      : "text-accent/60 hover:text-slate-600 hover:bg-accent/5"
+                  }`}
+                  style={fontStyle}
+                >
+                  {cat}
+                </button>
+              ))
+            )}
           </div>
           {isLoading && (
             <div className="bg-white rounded-xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-slate-100/50 animate-pulse">

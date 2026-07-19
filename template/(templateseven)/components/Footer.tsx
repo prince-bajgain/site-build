@@ -7,7 +7,7 @@ import { FaFacebookF, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa6"
 import { useAppSelector } from "@/store/hooks";
 
 export default function Footer() {
-  const { header_and_hero, contact_info } = useAppSelector(
+  const { header_and_hero, contact_info, status } = useAppSelector(
     (state) => state.websiteContent
   );
 
@@ -21,6 +21,70 @@ export default function Footer() {
     fontWeight: 400,
     fontStyle: "normal",
   };
+
+  if (status === "loading") {
+    return (
+      <footer 
+        className="text-white pt-16 pb-8 border-t border-white/5 animate-pulse" 
+        style={{
+          ...fontStyle,
+          backgroundColor: "color-mix(in srgb, var(--secondary) 73%, black)"
+        }}
+      >
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+            {/* Col 1 */}
+            <div className="flex flex-col gap-4">
+              <div className="h-6 bg-white/20 rounded w-1/2" />
+              <div className="space-y-2 pt-2">
+                <div className="h-4 bg-white/10 rounded w-5/6" />
+                <div className="h-4 bg-white/10 rounded w-2/3" />
+              </div>
+            </div>
+
+            {/* Col 2 */}
+            <div className="flex flex-col gap-5">
+              <div className="h-4 bg-white/20 rounded w-1/3" />
+              <div className="space-y-3">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="h-4 bg-white/10 rounded w-1/2" />
+                ))}
+              </div>
+            </div>
+
+            {/* Col 3 */}
+            <div className="flex flex-col gap-5">
+              <div className="h-4 bg-white/20 rounded w-1/3" />
+              <div className="space-y-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-5 h-5 bg-white/20 rounded-full shrink-0" />
+                    <div className="h-4 bg-white/10 rounded w-2/3" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Col 4 */}
+            <div className="flex flex-col gap-5">
+              <div className="h-4 bg-white/20 rounded w-1/3" />
+              <div className="flex gap-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-9 h-9 bg-white/20 rounded-full shrink-0" />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="h-4 bg-white/10 rounded w-1/3" />
+            <div className="h-4 bg-white/10 rounded w-1/4" />
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
 
   const hasSocials = !!(
     contact_info?.facebook_link ||
