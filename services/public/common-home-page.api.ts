@@ -125,8 +125,6 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-
-  console.log("Default Origin:",defaultOrigin)
   
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
@@ -138,13 +136,10 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
       },
     });
 
-    console.log("Response of Current org:",response)
-
     if (!response.ok) return defaultOrigin;
 
     const payload = await response.json();
 
-    console.log("response payload: ",payload)
 
     if (
       payload?.status === "error" &&
@@ -155,8 +150,6 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 
     const candidateDomain = extractBackendDomain(payload, hostname);
     if (!candidateDomain) return defaultOrigin;
-
-    console.log("Candidate Domain:",candidateDomain)
 
     return normalizeOrigin(candidateDomain);
 
@@ -180,8 +173,6 @@ export const getCommonHomePageData = async () => {
         headers: { Accept: "application/json" },
       }
     );
-
-    console.log("Parsed Home Page Response Data:",CommonHomePageDataSchema.parse(res.data?.data ?? res.data))
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
