@@ -23,11 +23,13 @@ export default function BrokersPage() {
 
     const debouncedSearch = useDebounce(searchQuery, 400);
 
-    const { data, isLoading } = useBrokers();
+    const { data, isLoading } = useBrokers({
+        page,
+        search: debouncedSearch,
+    });
 
     const brokers = data?.data ?? [];
     const totalPages = data?.total_pages ?? 1;
-    const currentPage = data?.current_page ?? 1;
     const totalCount = data?.count ?? 0;
 
     const handleEditSave = () => {
@@ -186,7 +188,7 @@ export default function BrokersPage() {
                             brokers={brokers}
                             onEdit={handleEditSave}
                             onDelete={handleDelete}
-                            page={currentPage}
+                            page={page}
                             setPage={setPage}
                             totalPages={totalPages}
                         />

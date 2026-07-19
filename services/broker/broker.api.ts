@@ -20,21 +20,39 @@ export const createBroker = async (
   return CreateBrokerResponseSchema.parse(res.data).data;
 };
 
-export const getBrokers = async () => {
+export interface GetBrokersParams {
+  page?: number;
+  search?: string;
+  is_active?: boolean;
+}
+
+export const getBrokers = async (
+  params?: GetBrokersParams
+) => {
+  const searchParams = new URLSearchParams();
+
+  if (params?.page) {
+    searchParams.set("page", params.page.toString());
+  }
+
+  if (params?.search) {
+    searchParams.set("search", params.search);
+  }
+
+  if (params?.is_active !== undefined) {
+    searchParams.set(
+      "is_active",
+      String(params.is_active)
+    );
+  }
+
+  const query = searchParams.toString();
+
   const res = await apiClient.get(
-    "/api/v1/user/user/get-all-broker"
+    `/api/v1/user/user/get-all-broker${
+      query ? `?${query}` : ""
+    }`
   );
 
-  const parsed = BrokerListResponseSchema.parse(res.data);
-
-  // Returns:
-  // {
-  //   count,
-  //   total_pages,
-  //   current_page,
-  //   next_page,
-  //   previous_page,
-  //   data: Broker[]
-  // }
-  return parsed.data;
+  return BrokerListResponseSchema.parse(res.data).data;
 };
