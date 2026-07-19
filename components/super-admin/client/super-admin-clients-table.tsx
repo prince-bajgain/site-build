@@ -60,6 +60,7 @@ export default function SuperAdminClientsTable({
               <TableHead className="text-center">Client ID</TableHead>
               <TableHead className="text-left">Client Name</TableHead>
               <TableHead className="text-center">Email</TableHead>
+              <TableHead className="text-center">Template</TableHead>
               <TableHead className="text-center">Purchase Date</TableHead>
               <TableHead className="text-center">Expiry Date</TableHead>
               <TableHead className="text-right">Amount</TableHead>
