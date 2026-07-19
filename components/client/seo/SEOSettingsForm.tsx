@@ -103,7 +103,7 @@ export default function SEOSettingsForm() {
             <Button
               onClick={handleSubmit}
               disabled={isPending}
-              className="shadow-sm font-medium min-w-[140px]"
+              className="shadow-sm font-medium min-w-35"
             >
               {isPending ? (
                 <>
@@ -223,7 +223,7 @@ export default function SEOSettingsForm() {
                 {/* Google Snippet Card */}
                 <div className="p-4 rounded-xl border border-border bg-muted/20 dark:bg-muted/5 shadow-inner space-y-1.5 font-sans overflow-hidden max-w-full">
                   <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 truncate">
-                    <div className="h-4 w-4 rounded-full bg-muted border flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <div className="h-4 w-4 rounded-full bg-muted border flex items-center justify-center overflow-hidden shrink-0">
                       {faviconPreview ? (
                         <img src={faviconPreview} alt="Favicon" className="h-2.5 w-2.5 object-contain" />
                       ) : (
@@ -236,7 +236,7 @@ export default function SEOSettingsForm() {
                   <h4 className="text-[#1a0dab] dark:text-[#8ab4f8] text-[19px] hover:underline cursor-pointer font-medium leading-tight truncate">
                     {form.meta_title || form.name || "Please enter a meta title..."}
                   </h4>
-                  <p className="text-[#4d5156] dark:text-[#bdc1c6] text-[14px] leading-relaxed break-words line-clamp-2">
+                  <p className="text-[#4d5156] dark:text-[#bdc1c6] text-[14px] leading-relaxed wrap-break-word line-clamp-2">
                     {form.meta_description || "Provide an engaging description layout here to capture user CTR details directly from search engine crawlers."}
                   </p>
                 </div>
@@ -249,7 +249,7 @@ export default function SEOSettingsForm() {
                   <div className="space-y-1.5">
                     <Label className="text-[11px] font-medium text-muted-foreground">Logo Asset</Label>
                     <div className="relative group flex items-center gap-3 p-3 rounded-lg border border-dashed border-border hover:border-primary/50 bg-background/40 transition-all">
-                      <div className="h-12 w-12 rounded-md border border-border bg-background flex-shrink-0 flex items-center justify-center overflow-hidden">
+                      <div className="h-12 w-12 rounded-md border border-border bg-background shrink-0 flex items-center justify-center overflow-hidden">
                         {logoPreview ? (
                           <img src={logoPreview} alt="Logo" className="h-full w-full object-contain p-0.5" />
                         ) : (
@@ -279,7 +279,7 @@ export default function SEOSettingsForm() {
                   <div className="space-y-1.5">
                     <Label className="text-[11px] font-medium text-muted-foreground">Tab Favicon</Label>
                     <div className="relative group flex items-center gap-3 p-3 rounded-lg border border-dashed border-border hover:border-primary/50 bg-background/40 transition-all">
-                      <div className="h-12 w-12 rounded-md border border-border bg-background flex-shrink-0 flex items-center justify-center overflow-hidden">
+                      <div className="h-12 w-12 rounded-md border border-border bg-background shrink-0 flex items-center justify-center overflow-hidden">
                         {faviconPreview ? (
                           <img src={faviconPreview} alt="Favicon" className="h-6 w-6 object-contain" />
                         ) : (
