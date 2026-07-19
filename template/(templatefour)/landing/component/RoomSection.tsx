@@ -88,17 +88,17 @@ export const RoomsSection = () => {
                       <div>
                         <h3
                           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                          className="text-xl font-light text-foreground"
+                          className="text-xl font-light text-accent"
                           dangerouslySetInnerHTML={{
                             __html: activeRoom.name || "",
                           }}
                         />
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[11px] font-medium uppercase tracking-widest text-foreground mb-1">
+                        <p className="text-[11px] font-medium uppercase tracking-widest text-accent mb-1">
                           From
                         </p>
-                        <p className="text-base font-medium text-primary">
+                        <p className="text-base font-medium text-secondary">
                           Rs.{(activeRoom.starting_price.toLocaleString())}
                         </p>
                       </div>
@@ -155,10 +155,10 @@ export const RoomsSection = () => {
                           />
                           {!isFeatured && (
                             <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/95">
-                              <p className="text-[10px] font-medium uppercase tracking-widest text-foreground/30 mb-0.5">
+                              <p className="text-[10px] font-medium uppercase tracking-widest text-accent mb-0.5">
                                 From
                               </p>
-                              <p className="text-sm font-semibold text-primary">
+                              <p className="text-sm font-semibold text-secondary">
                                 Rs.{(room.starting_price)}
                               </p>
                             </div>
@@ -170,15 +170,15 @@ export const RoomsSection = () => {
                             <div>
                               <h3
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                className="text-2xl font-light text-foreground mb-3"
+                                className="text-2xl font-light text-accent mb-3"
                                 dangerouslySetInnerHTML={{ __html: room.name || "" }}
                               />
                             </div>
                             <div className="text-right shrink-0">
-                              <p className="text-[14px] font-medium uppercase tracking-widest text-foreground mb-1">
+                              <p className="text-[14px] font-medium uppercase tracking-widest text-accent mb-1">
                                 From
                               </p>
-                              <p className="text-lg font-medium text-primary">
+                              <p className="text-lg font-medium text-secondary">
                                 Rs.{(room.starting_price)}
                               </p>
                             </div>
@@ -187,7 +187,7 @@ export const RoomsSection = () => {
 
                         {!isFeatured && (
                           <div className="px-4 pt-3 pb-4">
-                            <h3 className="text-sm font-medium text-foreground truncate">
+                            <h3 className="text-sm font-medium text-accent truncate">
                               {room.name}
                             </h3>
                           </div>
@@ -215,14 +215,14 @@ export const RoomsSection = () => {
               <button
                 onClick={prev}
                 disabled={activeIndex === 0}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30  flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 hover:text-background transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30  flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 hover:text-background transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                  <ChevronLeft className="w-5 h-5 text-accent" />
               </button>
               <button
                 onClick={next}
                 disabled={activeIndex === rooms.length - 1}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30 flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-secondary bg-secondary/30 flex items-center cursor-pointer justify-center text-accent hover:bg-secondary-1 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                  <ChevronRight className="w-5 h-5 text-accent" />
               </button>
