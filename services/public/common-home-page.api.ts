@@ -181,6 +181,8 @@ export const getCommonHomePageData = async () => {
       }
     );
 
+    console.log("Home Page Response Data:",res)
+
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
 
