@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
 import { Bell, User, Lock, LogOut } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useRouter } from "next/navigation";
 import { logout } from "@/store/features/authentication-slice";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ProfileSettingModal } from "@/components/super-admin/profile-setting-modal";
-import { ForgotPasswordModal } from "@/components/super-admin/forget-password/forgot-password-modal";
 
 import {
   DropdownMenu,
@@ -20,18 +18,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { persistor } from "@/store/store";
-import { useMyProfile } from "@/hooks/super-admin/profile";
+import { useBrokerProfile } from "@/hooks/broker/profile";
+import { ForgotPasswordModal } from "./forget-password/forgot-password-modal";
+import { ProfileSettingModal } from "./profile-settings-modal";
 
 export default function BrokerHeader() {
+  const user = useAppSelector((state) => state.authentication.user);
   const router = useRouter();
   const dispatch = useAppDispatch();
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
-
-  const { data: profile } = useMyProfile();
-
-  const user = profile?.data?.user;
 
   const initials = user?.full_name
     ? user.full_name

@@ -42,10 +42,10 @@ export const useGoogleLogin = () => {
       if (role === UserRole.ORG || role === UserRole.STAFF) {
         router.push("/dashboard");
         return;
-      }
-
-      if (role === UserRole.ADMIN) {
+      } else if (role === UserRole.ADMIN) {
         router.push("/superadmin/dashboard");
+      } else if (role === UserRole.BROKER) {
+        router.push("/broker/dashboard");
       } else {
         router.push("/");
       }

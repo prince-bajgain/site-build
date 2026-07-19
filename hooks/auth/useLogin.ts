@@ -43,6 +43,8 @@ export const useLogin = () => {
         router.push("/dashboard");
       } else if (role === UserRole.ADMIN) {
         router.push("/superadmin/dashboard");
+      }  else if (role === UserRole.BROKER) {
+        router.push("/broker/dashboard");
       } else {
         router.push("/");
       }

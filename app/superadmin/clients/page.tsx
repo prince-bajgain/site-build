@@ -18,6 +18,7 @@ import { useDeleteClient, useGetClient } from "@/hooks/super-admin/client"
 import { useGetTemplates } from "@/hooks/super-admin/template"
 import { useDebounce } from "@/hooks/useDebounce"
 import { toast } from "sonner"
+import BrokersTable from "@/components/super-admin/broker/broker-table"
 
 type DateRangeValue = "week" | "month" | "year"
 
