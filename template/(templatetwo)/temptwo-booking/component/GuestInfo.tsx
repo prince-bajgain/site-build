@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useRouter } from "next/navigation";
 import { useCreateBooking } from "@/hooks/public/booking";
 import { useState } from "react";
@@ -8,10 +7,7 @@ import { toast } from "sonner";
 import { useCommonRoomPageData } from "@/hooks/public/useCommonRoomPageData";
 import { Inter } from "next/font/google";
 
-const inter = Inter({
-    subsets: ["latin"],
-});
-
+const inter = Inter({ subsets: ["latin"] });
 
 type GuestInfoProps = {
     firstName: string;
@@ -35,6 +31,18 @@ type GuestInfoProps = {
     onContinue: () => void;
 };
 
+type FieldErrors = {
+    firstName?: string;
+    lastName?: string;
+    phoneNumber?: string;
+    email?: string;
+};
+
+function FieldError({ message }: { message?: string }) {
+    if (!message) return null;
+    return <p className="text-red-500 text-xs mt-1">{message}</p>;
+}
+
 export default function GuestInfo({
     firstName,
     lastName,
@@ -57,31 +65,43 @@ export default function GuestInfo({
     const { mutate, isPending } = useCreateBooking();
     const { roomData: rooms = [] } = useCommonRoomPageData();
 
-    const [touched, setTouched] = useState({
-        firstName: false,
-        lastName: false,
-        phoneNumber: false,
-        email: false,
-    });
+    const [errors, setErrors] = useState<FieldErrors>({});
 
-    const isPhoneValid = /^(\+977)?[9][6-9]\d{8}$/.test(phoneNumber);
-    const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const clearFieldError = (field: keyof FieldErrors) =>
+        setErrors((prev) => ({ ...prev, [field]: undefined }));
+
+    const validate = (): boolean => {
+        const newErrors: FieldErrors = {};
+
+        if (!firstName.trim())
+            newErrors.firstName = "First name is required.";
+
+        if (!lastName.trim())
+            newErrors.lastName = "Last name is required.";
+
+        if (!phoneNumber.trim()) {
+            newErrors.phoneNumber = "Phone number is required.";
+        } else if (!/^\+?[1-9]\d{7,14}$/.test(phoneNumber.replace(/[\s-]/g, ""))) {
+            newErrors.phoneNumber = "Enter a valid phone number, with country code for international numbers (e.g. +14155552671).";
+        }
+
+        if (!email.trim()) {
+            newErrors.email = "Email address is required.";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            newErrors.email = "Enter a valid email address (e.g. name@example.com).";
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
 
     const handleContinueClick = () => {
-        if (!firstName || !lastName || !phoneNumber || !isPhoneValid || !email || !isEmailValid) {
-            setTouched({
-                firstName: true,
-                lastName: true,
-                phoneNumber: true,
-                email: true,
-            });
-            return;
-        }
+        if (!validate()) return;
 
         const payload = {
             room_type: Number(room),
             full_name: `${firstName} ${lastName}`,
-            email: email,
+            email,
             phone: phoneNumber,
             check_in: checkIn,
             check_out: checkOut,
@@ -102,35 +122,51 @@ export default function GuestInfo({
                     (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
                 );
 
-
                 const params = new URLSearchParams({
                     guestName: `${firstName} ${lastName}`,
                     phone: phoneNumber,
                     room: roomName,
-                    checkIn: checkIn,
-                    checkOut: checkOut,
+                    checkIn,
+                    checkOut,
                     nights: `${nights} night${nights > 1 ? "s" : ""}`,
                     roomPrice: data.data.total_price ?? "",
                     specialRequests: specialRequests || "None",
                 });
+
                 router.push(`/booking/BookingConformation?${params.toString()}`);
             },
-            onError: () => {
-                
-                toast.error("Failed to save guest info");
+            onError: (error: any) => {
+                const data = error?.response?.data;
+
+                if (data && typeof data === "object") {
+                    const serverErrors: FieldErrors = {};
+                    if (data.email) serverErrors.email = "Enter a valid email address (e.g. name@example.com).";
+                    if (data.phone) serverErrors.phoneNumber = "Enter a valid phone number.";
+                    if (data.full_name) serverErrors.firstName = "Full name is invalid.";
+
+                    if (Object.keys(serverErrors).length > 0) {
+                        setErrors((prev) => ({ ...prev, ...serverErrors }));
+                    } else {
+                        toast.error(error?.response?.data?.message || error?.message || "Failed to save guest info. Please try again.");
+                    }
+                } else {
+                    toast.error(error?.message || "Failed to save guest info. Please try again.");
+                }
             },
         });
     };
 
-    const showError = (field: keyof typeof touched, value: string) =>
-        touched[field] && !value;
+    const inputClass = (field: keyof FieldErrors) =>
+        `w-full bg-transparent border-b py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none ${
+            errors[field] ? "border-red-400" : "border-accent/30"
+        }`;
 
     return (
         <>
-            <h2 className="text-2xl md:text-3xl font-light text-accent mb-7"
-                style={{
-                    fontFamily: "'Cormorant Garamond', serif"
-                }}>
+            <h2
+                className="text-2xl md:text-3xl font-light text-accent mb-7"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
                 Guest Information
             </h2>
 
@@ -142,15 +178,11 @@ export default function GuestInfo({
                     </label>
                     <input
                         value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
+                        onChange={(e) => { setFirstName(e.target.value); clearFieldError("firstName"); }}
                         placeholder="Enter first name"
-                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
+                        className={inputClass("firstName")}
                     />
-
-                    {showError("firstName", firstName) && (
-                        <p className="text-red-500 text-xs mt-1">Required</p>
-                    )}
+                    <FieldError message={errors.firstName} />
                 </div>
 
                 <div className="flex flex-col gap-1">
@@ -159,15 +191,11 @@ export default function GuestInfo({
                     </label>
                     <input
                         value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                        onBlur={() => setTouched((t) => ({ ...t, lastName: true }))}
+                        onChange={(e) => { setLastName(e.target.value); clearFieldError("lastName"); }}
                         placeholder="Enter last name"
-                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
+                        className={inputClass("lastName")}
                     />
-
-                    {showError("lastName", lastName) && (
-                        <p className="text-red-500 text-xs mt-1">Required</p>
-                    )}
+                    <FieldError message={errors.lastName} />
                 </div>
             </div>
 
@@ -177,22 +205,13 @@ export default function GuestInfo({
                     <label className={`${inter.className} text-[11px] tracking-[0.18em] font-medium text-accent uppercase`}>
                         Phone Number <span className="text-red-500">*</span>
                     </label>
-
                     <input
                         value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
-                        onBlur={() => setTouched((t) => ({ ...t, phoneNumber: true }))}
-                        placeholder="Enter phone number"
-                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
+                        onChange={(e) => { setPhoneNumber(e.target.value); clearFieldError("phoneNumber"); }}
+                        placeholder="e.g. +977 9812345678 or +1 4155552671"
+                        className={inputClass("phoneNumber")}
                     />
-
-                    {touched.phoneNumber && !phoneNumber && (
-                        <p className="text-red-500 text-xs mt-1">Required</p>
-                    )}
-
-                    {touched.phoneNumber && phoneNumber && !isPhoneValid && (
-                        <p className="text-red-500 text-xs mt-1">Invalid phone format</p>
-                    )}
+                    <FieldError message={errors.phoneNumber} />
                 </div>
 
                 <div className="flex flex-col gap-1">
@@ -202,19 +221,11 @@ export default function GuestInfo({
                     <input
                         type="email"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+                        onChange={(e) => { setEmail(e.target.value); clearFieldError("email"); }}
                         placeholder="Enter email address"
-                        className="w-full bg-transparent border-b border-accent/30 py-3 text-sm outline-none text-accent placeholder:text-accent/40 rounded-none"
+                        className={inputClass("email")}
                     />
-
-                    {showError("email", email) && (
-                        <p className="text-red-500 text-xs mt-1">Required</p>
-                    )}
-
-                    {touched.email && email && !isEmailValid && (
-                        <p className="text-red-500 text-xs mt-1">Invalid email format</p>
-                    )}
+                    <FieldError message={errors.email} />
                 </div>
             </div>
 
@@ -240,12 +251,12 @@ export default function GuestInfo({
                 >
                     Back
                 </button>
-
                 <button
                     onClick={handleContinueClick}
-                    className={`${inter.className} bg-secondary hover:bg-secondary/90 text-white px-7 py-3 text-xs uppercase tracking-widest cursor-pointer rounded-none`}
+                    disabled={isPending}
+                    className={`${inter.className} bg-secondary hover:bg-secondary/90 text-white px-7 py-3 text-xs uppercase tracking-widest cursor-pointer rounded-none disabled:opacity-60 disabled:cursor-not-allowed`}
                 >
-                    Continue
+                    {isPending ? "Booking..." : "Continue"}
                 </button>
             </div>
         </>

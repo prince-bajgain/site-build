@@ -8,8 +8,8 @@ import { useRouter, useParams } from "next/navigation";
 import type { z } from "zod";
 import type { Room, RoomDetailSchema, RoomFacilityItem } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
-import { BACKEND_URL } from "@/apiConfig/backendURL";
 import { getImageUrl } from "@/utils/getImageUrl";
+import RoomDetailSkeleton from "@/components/template-nine/skeleton/RoomDetails";
 
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
@@ -17,6 +17,7 @@ type RoomDetail = z.infer<typeof RoomDetailSchema>;
 interface RoomCardProps {
     slug: string;
 }
+
 
 
 export default function RoomDetailPage({
@@ -52,11 +53,7 @@ export default function RoomDetailPage({
     }, [slug]);
 
     if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center">
-                <p>Loading...</p>
-            </div>
-        );
+        return <RoomDetailSkeleton />;
     }
 
     if (!room) {

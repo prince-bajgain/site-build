@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ["latin"] });
 function RoomCard({ room, wide = false }: { room: RoomType; wide?: boolean }) {
   const router = useRouter();
   const imageUrl = room.image ?? '';
-  const priceLabel = `FROM: $${room.starting_price.toLocaleString()}/NIGHT`;
+  const priceLabel = `FROM: Rs${room.starting_price.toLocaleString()}/NIGHT`;
 
   return (
     <div className="group cursor-pointer"

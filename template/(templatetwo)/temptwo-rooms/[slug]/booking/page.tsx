@@ -134,14 +134,18 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
     return Object.keys(errors).length === 0;
   };
 
-  const handleContinue = () => {
-    if (currentStep === 0 && !validateStep1()) return;
-    if (currentStep === 1 && !validateStep2()) return;
+const handleContinue = () => {
+  if (currentStep === 0) {
+    if (!validateStep1()) return;
+    setCurrentStep(1);
+    return;
+  }
 
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
-    }
-  };
+  if (currentStep === 1) {
+    if (!validateStep2()) return;
+    handleSubmit(); // actually submit on the final step
+  }
+};
 
   const handleBack = () => {
     if (currentStep > 0) setCurrentStep(currentStep - 1);
