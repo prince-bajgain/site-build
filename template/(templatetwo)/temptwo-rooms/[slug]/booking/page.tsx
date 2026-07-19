@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import GuestInfo from "@/template/(templatetwo)/temptwo-booking/component/GuestInfo";
 import { Inter } from "next/font/google";
+import RoomBookingSkeleton from "@/components/temp-two/skeleton/Booking";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -176,16 +177,7 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
   };
 
   if (roomLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-secondary">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-accent/70 tracking-widest uppercase">
-            Loading room details...
-          </p>
-        </div>
-      </div>
-    );
+    return <RoomBookingSkeleton />;
   }
 
   if (!room) {
