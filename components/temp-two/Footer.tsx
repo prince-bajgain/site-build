@@ -61,9 +61,10 @@ const Footer = () => {
               <Image
                 src={getImageUrl(header_and_hero?.logo)}
                 alt="Hotel Logo"
-                width={100}
-                height={100}
-                className="w-24 max-w-30 object-contain brightness-0 invert"
+                width={50}
+                height={30}
+                unoptimized
+                className="w-24 max-w-30 h-16 object-contain"
                 priority
               />
             </Link>
