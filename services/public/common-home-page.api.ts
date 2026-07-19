@@ -138,11 +138,13 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
       },
     });
 
-    console.log("Response Status of Current org:",response.ok)
+    console.log("Response of Current org:",response)
 
     if (!response.ok) return defaultOrigin;
 
     const payload = await response.json();
+
+    console.log("response payload: ",payload)
 
     if (
       payload?.status === "error" &&
@@ -153,6 +155,8 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 
     const candidateDomain = extractBackendDomain(payload, hostname);
     if (!candidateDomain) return defaultOrigin;
+
+    console.log("Candidate Domain:",candidateDomain)
 
     return normalizeOrigin(candidateDomain);
 
