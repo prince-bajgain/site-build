@@ -1,5 +1,5 @@
-import React from 'react'
-import SuperAdminClientAdd from '@/components/super-admin/client/super-admin-client-add'
+
+import BrokerClientAdd from '@/components/super-admin/broker/broker-client-add'
 
 export default function NewClientPage() {
     return (

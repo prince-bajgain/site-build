@@ -1,9 +1,10 @@
-import BrokerClientAdd from '@/components/super-admin/broker/broker-client-add'
+import React from 'react'
+import SuperAdminClientAdd from '@/components/super-admin/client/super-admin-client-add'
 
 export default function NewClientPage() {
     return (
         <div className="py-3 space-y-3">
-            <BrokerClientAdd />
+            <SuperAdminClientAdd />
         </div>
     )
 }
