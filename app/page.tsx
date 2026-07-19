@@ -199,6 +199,8 @@ const resolveCurrentOrganization = (
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
+
+    console.log("Genearted Meta Homepage Data:",data)
     return {
       title: data?.header_and_hero?.title ?? "",
       description: data?.header_and_hero?.sub_title ?? "",
@@ -238,6 +240,8 @@ export default async function Page() {
     redirect(frontendLoginUrl);
   }
 
+
+  console.log(" I have reached template sidde")
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =
