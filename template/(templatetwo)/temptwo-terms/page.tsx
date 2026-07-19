@@ -59,17 +59,17 @@ export default function TermsAndConditionsPage() {
         <div className="container absolute inset-0 flex items-center pt-40">
           <h1
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            className="text-white text-4xl md:text-7xl font-semibold tracking-wide"
+            className="text-white px-4 text-4xl md:text-7xl font-semibold tracking-wide"
           >
             {bannerData?.terms_and_conditions_page || " Terms and Condition"}
           </h1>
         </div>
       </section>
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto ">
         {/* <PageBanner name="termsBanner" image={getImageUrl(bannerData?.terms_and_conditions_page) || "/placeholder.jpg"} title="Terms & Conditions"/> */}
 
         <div
-          className={`terms-content py-20 px-4 md:px-10 text-[15px] leading-[1.85] text-neutal-9 ${inter.className}`}
+          className={`terms-content py-20  text-[15px] leading-[1.85] text-neutal-9 ${inter.className}`}
           dangerouslySetInnerHTML={{ __html: termsData?.content || "" }}
         >
         </div>
