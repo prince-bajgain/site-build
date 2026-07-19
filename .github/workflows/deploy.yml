@@ -48,8 +48,13 @@ jobs:
 
         tar -czf deployment.tar.gz -C deployment-package .
 
+    - name: Test network connectivity
+      run: |
+        echo "Testing SSH port..."
+        nc -vz 134.209.153.176 22
+
     - name: Upload deployment package
-      uses: appleboy/scp-action@v0.1.3
+      uses: appleboy/scp-action@v1.0.0
       with:
         host: 134.209.153.176
         username: root

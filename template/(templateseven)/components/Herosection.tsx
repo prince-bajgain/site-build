@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function HeroSection() {
-  const { header_and_hero } = useAppSelector(
+  const { header_and_hero, status } = useAppSelector(
     (state) => state.websiteContent
   );
 
@@ -20,6 +20,7 @@ export default function HeroSection() {
     fontWeight: 400,
     fontStyle: "normal",
   };
+
 
   return (
     <section 
