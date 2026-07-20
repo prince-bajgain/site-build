@@ -54,9 +54,9 @@ function ReviewCard({ review }: { review: any }) {
 }
 
 const GuestSection = () => {
-  const { testemonials, status: loading } = useAppSelector((state) => state.websiteContent);
+  const { testemonials, status } = useAppSelector((state) => state.websiteContent);
 
-  if (loading) {
+  if (status === 'loading') {
     return <GuestSectionSkeleton />;
   }
 
