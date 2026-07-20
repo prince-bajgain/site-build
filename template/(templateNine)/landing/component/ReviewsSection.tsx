@@ -1,6 +1,7 @@
 
 "use client";
 
+import GuestSectionSkeleton from "@/components/template-nine/skeleton/GuestReview";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
@@ -53,7 +54,12 @@ function ReviewCard({ review }: { review: any }) {
 }
 
 const GuestSection = () => {
-  const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const { testemonials, status: loading } = useAppSelector((state) => state.websiteContent);
+
+  if (loading) {
+    return <GuestSectionSkeleton />;
+  }
+
 
   const testimonials =
     testemonials?.length > 0
