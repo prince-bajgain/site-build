@@ -1,12 +1,17 @@
 
 "use client";
 
+import BenifitsSectionSkeleton from "@/components/template-nine/skeleton/Benifits";
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 
 
 const BenifitsSection = () => {
-  const { benefits: reduxBenefits } = useAppSelector((state) => state.websiteContent);
+  const { benefits: reduxBenefits, status: loading } = useAppSelector((state) => state.websiteContent);
+
+  if (loading) {
+    return <BenifitsSectionSkeleton />;
+  }
 
   const benefits =
     reduxBenefits?.length > 0
