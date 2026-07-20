@@ -7,9 +7,9 @@ import Image from "next/image";
 
 
 const BenifitsSection = () => {
-  const { benefits: reduxBenefits, status: loading } = useAppSelector((state) => state.websiteContent);
+  const { benefits: reduxBenefits, status } = useAppSelector((state) => state.websiteContent);
 
-  if (loading) {
+  if (status === 'loading') {
     return <BenifitsSectionSkeleton />;
   }
 

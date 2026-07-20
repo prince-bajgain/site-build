@@ -44,10 +44,10 @@ function AwardCard({ award }: { award: any }) {
 }
 
 const AwardsSection = () => {
-  
-  const { awards_and_recognition, status: loading } = useAppSelector((state) => state.websiteContent);
 
-  if (loading) {
+  const { awards_and_recognition, status } = useAppSelector((state) => state.websiteContent);
+
+  if (status === 'loading') {
     return <AwardsSectionSkeleton />;
   }
 
