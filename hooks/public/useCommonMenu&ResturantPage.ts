@@ -14,7 +14,10 @@ export const useCommonMenuAndRestaurantPageData = () => {
     (state) => state.restaurantMenuSlice
   );
 
-  const { error } = restaurantMenuData;
+  const { error, menuStatus, categoryStatus } = restaurantMenuData;
+
+  const isLoading =
+    menuStatus === "loading" || categoryStatus === "loading";
 
   useEffect(() => {
     if (
@@ -42,5 +45,6 @@ export const useCommonMenuAndRestaurantPageData = () => {
     restaurantMenuData,
     resturantMenuCategoryList: restaurantMenuData?.menu_categories,
     error,
+    isLoading,
   };
 };

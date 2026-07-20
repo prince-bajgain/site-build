@@ -1,5 +1,6 @@
 "use client"
 
+import BenefitsSectionSkeleton from "@/components/temp-two/skeleton/Benifits";
 import { useAppSelector } from "@/store/hooks";
 import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] })
@@ -7,9 +8,13 @@ const inter = Inter({ subsets: ["latin"] })
 
 
 export default function BenefitsSection() {
-  const { benefits: reduxBenefits } = useAppSelector(
+  const { benefits: reduxBenefits, status } = useAppSelector(
     (state) => state.websiteContent,
   );
+
+  if (status === 'loading') {
+    return <BenefitsSectionSkeleton />;
+  }
 
   const benefits =
     reduxBenefits.length > 0

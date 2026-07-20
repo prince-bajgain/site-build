@@ -25,7 +25,23 @@ export default function LeadershipTeamSection() {
 
         {/* Team Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
-          {teamsData?.length ? (
+          {isLoading ? (
+            Array.from({ length: 6 }).map((_, index) => (
+              <div key={index} className="flex flex-col animate-pulse">
+                {/* Photo */}
+                <div
+                  className="relative w-full overflow-hidden mb-5 bg-accent/10"
+                  style={{ height: "420px" }}
+                />
+
+                {/* Info */}
+                <div className="flex flex-col gap-2">
+                  <div className="h-6 w-2/3 rounded bg-accent/10" />
+                  <div className="h-3 w-1/3 rounded bg-accent/10" />
+                </div>
+              </div>
+            ))
+          ) : teamsData?.length ? (
             teamsData.map((member) => (
               <div key={member.id} className="flex flex-col group cursor-pointer">
                 {/* Photo */}

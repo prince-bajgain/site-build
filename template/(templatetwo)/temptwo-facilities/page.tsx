@@ -52,9 +52,27 @@ function FacilityCard({
   );
 }
 
+function FacilityCardSkeleton() {
+  return (
+    <div className="p-6 flex flex-col border border-secondary/20 animate-pulse">
+      {/* Image */}
+      <div className="relative overflow-hidden aspect-video lg:aspect-auto h-100 lg:h-125 mb-3 bg-accent/10" />
+
+      <div className="flex-1 flex flex-col gap-3">
+        <div className="h-8 w-2/3 rounded bg-accent/10" />
+        <div className="flex flex-col gap-2">
+          <div className="h-3 w-full rounded bg-accent/10" />
+          <div className="h-3 w-full rounded bg-accent/10" />
+          <div className="h-3 w-4/5 rounded bg-accent/10" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const Facility = () => {
   const { data: banner } = useBanners();
-  const { facilities = [] } = useCommonFacilitiesPageData();
+  const { facilities = [], status } = useCommonFacilitiesPageData();
 
   return (
     <>
@@ -85,7 +103,11 @@ const Facility = () => {
       {/* ─── Facilities Section ─── */}
         <div className="container mx-auto py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-primary/20">
-            {facilities && facilities.length > 0 ? (
+            {status === 'loading' ? (
+              Array.from({ length: 4 }).map((_, index) => (
+                <FacilityCardSkeleton key={index} />
+              ))
+            ) : facilities && facilities.length > 0 ? (
               facilities.map((facility) => (
                 <FacilityCard key={facility.id} facility={facility} />
               ))

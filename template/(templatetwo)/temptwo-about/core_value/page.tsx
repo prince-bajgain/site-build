@@ -27,7 +27,25 @@ export default function CoreValuesHimalaya() {
                 {/* Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 border border-accent/20">
 
-                    {coreValuesData?.length ? (
+                    {isLoading ? (
+                        Array.from({ length: 3 }).map((_, index) => (
+                            <div
+                                key={index}
+                                className={`p-10 lg:p-12 flex flex-col gap-5 bg-white animate-pulse ${index < 2
+                                    ? "border-b md:border-b-0 md:border-r border-accent/20"
+                                    : ""
+                                    }`}
+                            >
+                                <div className="h-7 w-3/5 rounded bg-accent/10" />
+                                <div className="flex flex-col gap-3">
+                                    <div className="h-3 w-full rounded bg-accent/10" />
+                                    <div className="h-3 w-full rounded bg-accent/10" />
+                                    <div className="h-3 w-4/5 rounded bg-accent/10" />
+                                    <div className="h-3 w-2/3 rounded bg-accent/10" />
+                                </div>
+                            </div>
+                        ))
+                    ) : coreValuesData?.length ? (
                         coreValuesData.map((value, index) => (
                             <div
                                 key={value.id}
