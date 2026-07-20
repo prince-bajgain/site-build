@@ -39,12 +39,23 @@ function MenuItem({
   );
 }
 
+function MenuItemSkeleton() {
+  return (
+    <div className="bg-white border border-secondary/20 px-5 py-4 flex items-center gap-3 animate-pulse">
+      <div className="h-4 w-24 rounded bg-accent/10 shrink-0" />
+      <span className="flex-1 border-b border-dotted border-accent/20 mb-0.5" />
+      <div className="h-4 w-14 rounded bg-accent/10 shrink-0" />
+    </div>
+  );
+}
+
 export default function Restaurant() {
   const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");
   const {
     restaurantMenuData,
     resturantMenuCategoryList,
+    isLoading,
   } = useCommonMenuAndRestaurantPageData();
 
   const menuItems = restaurantMenuData.menu_items ?? [];
@@ -68,7 +79,7 @@ export default function Restaurant() {
         (item) => {
           return categories[item.category].toLowerCase().trim() === active.toLowerCase().trim()
         }
-          
+
       );
 
   const half = Math.ceil(filtered.length / 2);
@@ -108,23 +119,45 @@ export default function Restaurant() {
 
           {/* Filter Tabs */}
           <div className="flex items-center gap-3 flex-wrap mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() =>{ setActive(cat)}}
-                className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
-                  ? "bg-accent text-white border-accent"
-                  : "bg-transparent text-accent border-accent/20 hover:bg-accent hover:text-white hover:border-accent"
-                  }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {isLoading ? (
+              Array.from({ length: 5 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="h-10.5 w-24 rounded bg-accent/10 animate-pulse"
+                />
+              ))
+            ) : (
+              categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => { setActive(cat) }}
+                  className={`${inter.className} px-5 py-2.5 text-[14px] tracking-[0.15em] uppercase border transition-all duration-200 cursor-pointer ${active === cat
+                    ? "bg-accent text-white border-accent"
+                    : "bg-transparent text-accent border-accent/20 hover:bg-accent hover:text-white hover:border-accent"
+                    }`}
+                >
+                  {cat}
+                </button>
+              ))
+            )}
           </div>
 
           {/* Menu Grid */}
           <div className="bg-background border border-accent/20 p-7">
-            {filtered.length > 0 ? (
+            {isLoading ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-3">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <MenuItemSkeleton key={index} />
+                  ))}
+                </div>
+                <div className="flex flex-col gap-3">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <MenuItemSkeleton key={index} />
+                  ))}
+                </div>
+              </div>
+            ) : filtered.length > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
                 {/* LEFT */}

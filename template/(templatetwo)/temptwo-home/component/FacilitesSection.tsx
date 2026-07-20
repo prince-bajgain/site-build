@@ -3,11 +3,17 @@
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 import { getImageUrl } from "@/utils/getImageUrl";
+import FacilitiesSectionSkeleton from "@/components/temp-two/skeleton/Facilities";
 
 
 export default function FacilitiesSection() {
 
-    const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+    const { facilities_home_page, status } = useAppSelector((state) => state.websiteContent);
+
+    if (status === 'loading') {
+        return <FacilitiesSectionSkeleton />;
+    }
+
 
     return (
         <section className="w-full bg-foreground py-14 lg:py-16">
@@ -52,15 +58,15 @@ export default function FacilitiesSection() {
                                 </span>
                             </div>
                         ))
-                    :
-                    <div className="col-span-full flex items-center justify-center min-h-32">
-                        <p
-                            className="text-lg font-light text-primary"
-                            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                        >
-                            No Facilities available
-                        </p>
-                    </div>
+                        :
+                        <div className="col-span-full flex items-center justify-center min-h-32">
+                            <p
+                                className="text-lg font-light text-primary"
+                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                            >
+                                No Facilities available
+                            </p>
+                        </div>
                     }
                 </div>
             </div>
