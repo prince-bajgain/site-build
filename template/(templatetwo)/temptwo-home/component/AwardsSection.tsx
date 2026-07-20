@@ -1,4 +1,5 @@
 "use client"
+import AwardsSectionSkeleton from "@/components/temp-two/skeleton/Awards";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { Inter } from "next/font/google";
@@ -7,9 +8,11 @@ import Image from "next/image";
 const inter = Inter({ subsets: ["latin"] })
 
 export default function AwardsSection() {
-    const awards_and_recognition = useAppSelector(
-        (state) => state.websiteContent.awards_and_recognition,
-    );
+    const { awards_and_recognition, status } = useAppSelector((state) => state.websiteContent);
+
+    if (status === 'loading') {
+        return <AwardsSectionSkeleton />;
+    }
 
     return (
         <section className="w-full bg-foreground py-14 lg:py-16">
@@ -70,7 +73,7 @@ export default function AwardsSection() {
                                     No awards and recognition available
                                 </p>
                             </div>
-                    }   
+                    }
                 </div>
             </div>
 
