@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Inter } from "next/font/google";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
+import GuestSectionSkeleton from "@/components/temp-two/skeleton/GuestReview";
 const inter = Inter({ subsets: ["latin"] })
 
 const cleanQuote = (html = "") => {
@@ -18,8 +19,12 @@ const cleanQuote = (html = "") => {
 
 const GuestSection = () => {
 
-  const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const { testemonials, status } = useAppSelector((state) => state.websiteContent);
   const [current, setCurrent] = useState(0);
+
+    if (status === 'loading') {
+    return <GuestSectionSkeleton />;
+  }
 
   const reviews =
     testemonials.length > 0
