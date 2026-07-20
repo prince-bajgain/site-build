@@ -6,6 +6,7 @@ import React from "react";
 import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
+import AwardsSectionSkeleton from "@/components/template-nine/skeleton/Award";
 
 
 function AwardCard({ award }: { award: any }) {
@@ -43,11 +44,12 @@ function AwardCard({ award }: { award: any }) {
 }
 
 const AwardsSection = () => {
+  
+  const { awards_and_recognition, status: loading } = useAppSelector((state) => state.websiteContent);
 
-
-  const awards_and_recognition = useAppSelector(
-    (state) => state.websiteContent.awards_and_recognition,
-  );
+  if (loading) {
+    return <AwardsSectionSkeleton />;
+  }
 
   return (
     <section className="bg-background py-16 lg:py-20">
