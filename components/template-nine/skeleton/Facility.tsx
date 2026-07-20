@@ -1,25 +1,31 @@
-import React from 'react'
+import { Skeleton } from "@/components/ui/skeleton";
 
-const FacilityCardSkeleton = () => {
-   return (
-        <div className="flex flex-col border border-background overflow-hidden">
-            {/* Image skeleton */}
-            <div
-                className="relative w-full overflow-hidden bg-gray-200 animate-pulse"
-                style={{ height: "300px" }}
-            />
+export default function FacilitiesIconSectionSkeleton() {
+  return (
+    <section className="bg-background py-20 lg:py-24">
+      <div className="container mx-auto">
 
-            {/* Content skeleton */}
-            <div className="p-6 bg-background flex flex-col gap-3">
-                <div className="h-5 w-1/2 bg-gray-200 rounded animate-pulse" />
-                <div className="space-y-2">
-                    <div className="h-3 w-full bg-gray-200 rounded animate-pulse" />
-                    <div className="h-3 w-full bg-gray-200 rounded animate-pulse" />
-                    <div className="h-3 w-2/3 bg-gray-200 rounded animate-pulse" />
-                </div>
-            </div>
+        {/* Header skeleton */}
+        <div className="flex flex-col items-center text-center mb-14">
+          <Skeleton className="h-3 w-24 mb-2 bg-accent/10" />
+          <Skeleton className="h-12 md:h-14 w-48 mb-2 bg-accent/10" />
+          <Skeleton className="h-6 w-70 mt-2 bg-accent/10" />
         </div>
-    );
-}
 
-export default FacilityCardSkeleton
+        {/* Facilities Cards skeleton */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-10">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center justify-center gap-5 py-12 px-6 text-center shadow-xl bg-white"
+            >
+              <Skeleton className="h-[50px] w-[50px] rounded-full bg-accent/10" />
+              <Skeleton className="h-4 w-20 bg-accent/10" />
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
