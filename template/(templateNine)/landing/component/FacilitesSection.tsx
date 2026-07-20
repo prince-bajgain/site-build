@@ -8,9 +8,9 @@ import Image from 'next/image';
 
 export default function FacilitiesIconSection() {
 
-  const { facilities_home_page, status: loading } = useAppSelector((state) => state.websiteContent);
+  const { facilities_home_page, status } = useAppSelector((state) => state.websiteContent);
 
-  if (loading) {
+  if (status === 'loading') {
     return <FacilitiesIconSectionSkeleton />;
   }
 
