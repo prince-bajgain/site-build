@@ -1,5 +1,6 @@
 "use client"
 
+import FacilitiesIconSectionSkeleton from '@/components/template-nine/skeleton/Facility';
 import { useAppSelector } from '@/store/hooks';
 import { getImageUrl } from '@/utils/getImageUrl';
 import Image from 'next/image';
@@ -7,7 +8,12 @@ import Image from 'next/image';
 
 export default function FacilitiesIconSection() {
 
-  const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+  const { facilities_home_page, status: loading } = useAppSelector((state) => state.websiteContent);
+
+  if (loading) {
+    return <FacilitiesIconSectionSkeleton />;
+  }
+
 
   return (
     <section className="bg-background py-20 lg:py-24">
@@ -56,9 +62,9 @@ export default function FacilitiesIconSection() {
                   <p
                     className="text-[16px] text-accent font-light tracking-wide"
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  dangerouslySetInnerHTML={{
-                    __html: facility.name || "",
-                  }} >
+                    dangerouslySetInnerHTML={{
+                      __html: facility.name || "",
+                    }} >
                     {/*  */}
                   </p>
                 </div>
