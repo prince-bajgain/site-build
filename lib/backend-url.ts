@@ -10,6 +10,10 @@ const DEFAULT_BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   "https://templates-api.hamroyouthit.com";
 
+const APP_HOSTNAME = new URL(
+  process.env.NEXT_PUBLIC_FRONTEND_URL!
+).hostname;
+
 const isLocalHostname = (hostname: string) =>
   hostname === "localhost" ||
   hostname === "127.0.0.1" ||
@@ -17,14 +21,14 @@ const isLocalHostname = (hostname: string) =>
   hostname.endsWith(".localhost");
 
 const isTenantFrontendHostname = (hostname: string) =>
-  (hostname.endsWith(".sajilows.com") && hostname !== "app.sajilows.com") ||
-  hostname.endsWith(".localhost");
+  hostname !== APP_HOSTNAME &&
+  hostname.endsWith(`.${APP_HOSTNAME}`);
 
 const isDefaultAppFrontendHostname = (hostname: string) =>
   hostname === "localhost" ||
   hostname === "127.0.0.1" ||
   hostname === "[::1]" ||
-  hostname === "app.sajilows.com";
+  hostname === APP_HOSTNAME;
 
 const normalizeOrigin = (
   value: string,
@@ -189,11 +193,11 @@ export const getResolvedBackendOrigin = async () => {
   const frontendHostname = frontendUrl.hostname;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
-  
-  console.log("Frontend Origin Axios:",frontendOrigin)
-  console.log("Frontend URL Axios:",frontendUrl)
-  console.log("Frontend Hostname Axios:",frontendHostname)
-  console.log("Default Origin Axios:",defaultOrigin)
+
+  console.log("Frontend Origin Axios:", frontendOrigin)
+  console.log("Frontend URL Axios:", frontendUrl)
+  console.log("Frontend Hostname Axios:", frontendHostname)
+  console.log("Default Origin Axios:", defaultOrigin)
 
   if (typeof window === "undefined") {
     console.log("Inside server")
@@ -208,12 +212,12 @@ export const getResolvedBackendOrigin = async () => {
 
   const storedBackendDomain = getBackendDomain();
 
-  console.log("Stored Backned domain:",storedBackendDomain)
+  console.log("Stored Backned domain:", storedBackendDomain)
   if (storedBackendDomain) {
     console.log("Inside storebackend domain")
     const storedOrigin = normalizeOrigin(storedBackendDomain, "https:");
 
-    console.log("Stored origin:",storedOrigin)
+    console.log("Stored origin:", storedOrigin)
     cacheOrigin(frontendHost, storedOrigin);
     return storedOrigin;
   }
@@ -221,7 +225,7 @@ export const getResolvedBackendOrigin = async () => {
   if (isTenantFrontendHostname(frontendHostname)) {
     console.log("Inside tenant")
     const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
-    console.log("Resolved frontend origin :",resolvedTenantOrigin)
+    console.log("Resolved frontend origin :", resolvedTenantOrigin)
     if (resolvedTenantOrigin) return resolvedTenantOrigin;
 
     return resolveTenantBackendOrigin(
