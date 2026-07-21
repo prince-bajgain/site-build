@@ -1,6 +1,7 @@
 "use client";
 
 import { useAppSelector } from "@/store/hooks";
+import BenefitsSectionSkeleton from "../../../../components/template-five/skeleton/Benifits";
 
 type Benefit = {
   id: string;
@@ -19,9 +20,13 @@ export default function BenefitsSection({
   heading = "What makes us different",
 }: BenefitsSectionProps) {
 
-  const { benefits: reduxBenefits } = useAppSelector(
+  const { benefits: reduxBenefits, status } = useAppSelector(
     (state) => state.websiteContent,
   );
+
+  if (status === 'loading') {
+   return <BenefitsSectionSkeleton />
+  }
 
   const benefits =
     reduxBenefits?.length > 0
@@ -78,7 +83,7 @@ export default function BenefitsSection({
             <div className="col-span-full flex min-h-50 items-center justify-center">
               <p className="text-lg text-white sm:text-lg"
                 style={{ fontFamily: "var(--font-cormorant)" }}>
-                No core values available
+               No Benifis available
               </p>
             </div>
           )}

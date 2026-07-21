@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
+import AwardsSectionSkeleton from "@/components/template-one/skeleton/Awards";
 
 export default function AwardsSection() {
-  const awards_and_recognition = useAppSelector(
-    (state) => state.websiteContent.awards_and_recognition
+  const {awards_and_recognition,status} = useAppSelector(
+    (state) => state.websiteContent
   );
+
+  if (status === 'loading') {
+   return <AwardsSectionSkeleton />
+  }
 
   return (
     <section className="w-full bg-background py-20 lg:py-24">

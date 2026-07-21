@@ -1,14 +1,11 @@
 "use client";
 
+import RoomDetailsSkeleton from "@/components/template-five/skeleton/RoomDetails";
 import { RoomDetailSchema } from "@/schema/public/room";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { z } from "zod";
-
-
-
-
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
 interface RoomDetailProps {
@@ -22,7 +19,7 @@ export default function RoomDetails({
   rooms
 }: RoomDetailProps) {
   const router = useRouter();
-  const pathname = usePathname();
+
   const [room, setRoom] = useState<RoomDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
@@ -42,6 +39,10 @@ export default function RoomDetails({
 
     if (slug) fetchRoom();
   }, [slug]);
+
+  if (loading) {
+    return <RoomDetailsSkeleton />;
+  }
 
   return (
     <section className="w-full bg-white  py-10 lg:py-14">

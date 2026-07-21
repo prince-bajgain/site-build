@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { showAppToast } from "@/components/common/toaster";
+import TempOneRoomBookingPageSkeleton from "./Booking";
 
 const steps = ["Room Details", "Guest Info"];
 
@@ -170,16 +171,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
   };
 
   if (roomLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-accent/70 tracking-widest uppercase">
-            Loading room details...
-          </p>
-        </div>
-      </div>
-    );
+    return <TempOneRoomBookingPageSkeleton />;
   }
 
   if (!room) {

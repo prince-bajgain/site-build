@@ -37,6 +37,7 @@ apiClient.interceptors.request.use(async (config) => {
   }
 
   config.baseURL = await getResolvedBackendOrigin();
+  
   return config;
 });
 

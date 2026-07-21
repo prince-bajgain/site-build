@@ -5,6 +5,7 @@ import { useAppSelector } from "@/store/hooks";
 import type { RoomType } from "@/store/features/website-content-slice";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { useRouter } from "next/navigation";
+import LuxuryRoomsSectionSkeleton from "@/components/template-one/skeleton/Room";
 
 function RoomCard({ room }: { room: RoomType }) {
   const router = useRouter();
@@ -60,13 +61,8 @@ export default function LuxuryRoomsSection() {
           <span className="block w-16 h-0.5 bg-secondary mt-3" />
         </div>
 
-        {status === "loading" && (
-          <div className="flex justify-center items-center h-115">
-            <p className="text-primary/50 tracking-widest uppercase text-sm animate-pulse">
-              Loading rooms…
-            </p>
-          </div>
-        )}
+        {status === "loading" && <LuxuryRoomsSectionSkeleton />}
+
 
         {status === "succeeded" && room_types.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5" >

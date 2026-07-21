@@ -21,7 +21,7 @@ import TemplateTwoLayout from "@/template/(templatetwo)/layout";
 import TemplateNineLayout from "@/template/(templateNine)/layout";
 import ThemeWrapper from "@/components/client/ThemeWrapper";
 import TemplateEightLayout from "@/template/(templateeight)/layout";
-import TemplateSevenLayout from "@/template/(templateseven)/layout";  
+import TemplateSevenLayout from "@/template/(templateseven)/layout";
 
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import type { Metadata } from "next";
@@ -140,21 +140,14 @@ const getProtocol = (value: string | null) => {
   return raw === "https" ? "https" : "http";
 };
 
-const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
+const APP_HOSTNAME = new URL(
+  process.env.NEXT_PUBLIC_FRONTEND_URL!
+).hostname;
 
-const APP_HOSTNAMES = new Set([
-  "app.sajilows.com",
-  "localhost",
-  "127.0.0.1",
-  'sajilows-app.hamroyouthit.com',
-]);
-
-const getFrontendLoginUrl = (origin: string, hostname: string) =>
+const getFrontendLoginUrl = () =>
   new URL(
     "/login",
-    LOCAL_HOSTNAMES.has(hostname)
-      ? origin
-      : hostname === "sajilows-app.hamroyouthit.com" ?  "https://sajilows-app.hamroyouthit.com" : process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000",
+    process.env.NEXT_PUBLIC_FRONTEND_URL
   ).toString();
 
 // may be needed conditioning here
@@ -200,7 +193,7 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     const data = await getCommonHomePageData();
 
-    console.log("Genearted Meta Homepage Data:",data)
+    console.log("Genearted Meta Homepage Data:", data)
     return {
       title: data?.header_and_hero?.title ?? "",
       description: data?.header_and_hero?.sub_title ?? "",
@@ -230,18 +223,18 @@ export default async function Page() {
   const protocol = getProtocol(requestHeaders.get("x-forwarded-proto"));
   const originHeader = getHeaderValue(requestHeaders.get("origin"));
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
-  const frontendLoginUrl = getFrontendLoginUrl(frontendOrigin, hostname);
+  const frontendLoginUrl = getFrontendLoginUrl();
 
-  console.log("frontendOrigin",frontendOrigin)
-  console.log("frotnendLoginUrl",frontendLoginUrl)
+  const isSubdomain =
+    hostname !== APP_HOSTNAME &&
+    hostname.endsWith(`.${APP_HOSTNAME}`);
 
   // ✅ app.sajilows.com — redirect immediately, no API call
-  if (APP_HOSTNAMES.has(hostname)) {
+  if (!isSubdomain) {
     redirect(frontendLoginUrl);
   }
 
 
-  console.log(" I have reached template sidde")
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =

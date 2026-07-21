@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import { getRoomBySlug } from "@/services/public/room.api";
 import { getImageUrl } from "@/utils/getImageUrl";
+import RoomDetailsSkeleton from "@/components/template-one/skeleton/RoomDetails";
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
@@ -80,11 +81,7 @@ export default function RoomDetails({ slug }: RoomCardProps) {
   }, [lightboxOpen, room, goPrev, goNext]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
+    return <RoomDetailsSkeleton />;
   }
 
   if (!room) {
@@ -319,8 +316,8 @@ export default function RoomDetails({ slug }: RoomCardProps) {
                     setLightboxIndex(idx);
                   }}
                   className={`relative w-14 h-10 overflow-hidden border-2 transition-all duration-200 ${idx === lightboxIndex
-                      ? "border-[#D3A938] opacity-100"
-                      : "border-white/30 opacity-50 hover:opacity-80"
+                    ? "border-[#D3A938] opacity-100"
+                    : "border-white/30 opacity-50 hover:opacity-80"
                     }`}
                 >
                   <Image src={img} alt="" unoptimized fill className="object-cover" />

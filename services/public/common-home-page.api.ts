@@ -46,7 +46,6 @@
 // // };
 
 
-
 import axios from "axios";
 import apiClient from "../axios-api-client";
 export type { CommonHomePageData } from "@/schema/public/common-home-page-data";
@@ -124,8 +123,9 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const protocol = proto === "https" ? "https" : isLocalHostname(hostname) ? "http" : "https";
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
+
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-  
+
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
@@ -153,7 +153,7 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 
     return normalizeOrigin(candidateDomain);
 
-    
+
   } catch {
     return defaultOrigin;
   }
@@ -162,10 +162,10 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
-
+    console.log("SERVER REQUEST");
     const backendOrigin = await resolveServerBackendOrigin();
 
-    console.log("Backend Origin:",backendOrigin)
+    console.log("Backend Origin:", backendOrigin)
 
     const res = await axios.get(
       `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
@@ -175,12 +175,19 @@ export const getCommonHomePageData = async () => {
     );
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+
+  }
+   else {
+    console.log("CLIENT REQUEST");
+
+    console.log("API Client",apiClient);
+    const res = await apiClient.get(
+      "/api/v1/public/common/get-all-home-page-data/",
+    );
+    console.log("Client Response:",res)
+
+    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
 
-  // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
-  const res = await apiClient.get(
-    "/api/v1/public/common/get-all-home-page-data/",
-  );
 
-  return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 };

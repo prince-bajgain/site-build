@@ -3,9 +3,14 @@
 import Image from "next/image";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
+import GuestReviewsSectionSkeleton from "@/components/template-one/skeleton/Testimonial";
 
 export default function GuestReviewsSection() {
-  const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const { testemonials, status } = useAppSelector((state) => state.websiteContent);
+
+  if (status === 'loading') {
+    return <GuestReviewsSectionSkeleton />
+  }
   const cleanQuote = (html = "") => {
     return html
       .replace(/<p[^>]*>/g, "")
@@ -34,7 +39,7 @@ export default function GuestReviewsSection() {
       : [];
 
   return (
-    <section className="bg-foreground py-16 md:py-20">
+    <section className="bg-foreground py-20 md:py-24">
       <div className="container mx-auto">
 
         {/* Header */}

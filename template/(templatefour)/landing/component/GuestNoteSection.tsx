@@ -5,9 +5,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useAppSelector } from "@/store/hooks";
 import { useState } from "react";
 import { getImageUrl } from "@/utils/getImageUrl";
+import GuestNoteSectionSkeleton from "@/components/template-four/Skeleton/Guest";
 export default function GuestNoteSection() {
 
-    const { testemonials } = useAppSelector((state) => state.websiteContent);
+    const { testemonials, status } = useAppSelector((state) => state.websiteContent);
+
+    if (status === 'loading') {
+        <GuestNoteSectionSkeleton />
+    }
     const [current, setCurrent] = useState(0);
 
     const reviews =

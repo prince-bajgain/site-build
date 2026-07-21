@@ -8,15 +8,10 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { useTeams } from "@/hooks/public/about";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
+import TeamCarouselSectionSkeleton from "../../../../components/template-five/skeleton/Teams";
 
-type Review = {
-  name: string;
-  saying: string;
-  image: string;
-};
 
 type ReviewCarouselSectionProps = {
   eyebrow?: string;
@@ -24,14 +19,16 @@ type ReviewCarouselSectionProps = {
 
 };
 
-
-
 export default function TeamCarouselSection({
   eyebrow = "Guests Review",
   heading = "What Our Guests Say",
 }: ReviewCarouselSectionProps) {
 
-  const { testemonials } = useAppSelector((state) => state.websiteContent);
+  const { testemonials,status } = useAppSelector((state) => state.websiteContent);
+
+if (status === 'loading') {
+  return <TeamCarouselSectionSkeleton />;
+}
 
   const reviews =
     testemonials?.length > 0
