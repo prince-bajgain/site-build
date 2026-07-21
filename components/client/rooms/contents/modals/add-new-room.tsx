@@ -288,7 +288,7 @@ export function AddNewRoomModal({ open, onOpenChange, onSuccess }: AddNewRoomMod
             resetForm()
         }
         onOpenChange(nextOpen)
-    }
+    } 
 
     const handleSubmit = async () => {
         const isValid = validateForm()
