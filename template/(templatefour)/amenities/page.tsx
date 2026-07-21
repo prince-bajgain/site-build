@@ -52,9 +52,19 @@ function FacilityCard({ facility }: { facility: Facility }) {
   );
 }
 
+function FacilityCardSkeleton() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl h-full bg-black/5 animate-pulse">
+      <div className="absolute inset-0 flex flex-col justify-end p-6">
+        <div className="h-6 w-3/5 rounded bg-black/10" />
+      </div>
+    </div>
+  );
+}
+
 export default function FacilitiesPage() {
   const { data: banner } = useBanners();
-  const { data: facilities = [] } = useFacilitiesPage();
+  const { data: facilities = [], isLoading } = useFacilitiesPage();
 
   return (
     <div className="bg-background">
@@ -85,7 +95,11 @@ export default function FacilitiesPage() {
             style={{ gridAutoRows: "320px" }}
           >
             {
-              facilities.length === 0 ? (
+              isLoading ? (
+                Array.from({ length: 6 }).map((_, index) => (
+                  <FacilityCardSkeleton key={index} />
+                ))
+              ) : facilities.length === 0 ? (
                 <div className="col-span-full flex items-center justify-center min-h-32">
                   <p
                     className="text-lg font-light text-black"

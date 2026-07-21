@@ -34,7 +34,7 @@ export default function GalleryPage() {
     ? Math.ceil((allData?.count ?? 0) / PAGE_SIZE)
     : (categoryData?.data?.total_pages ?? 0);
 
-  const { data: galleryCategories = [] } = useGetGalleryCategories();
+  const { data: galleryCategories = [], isLoading: isLoadingCategories } = useGetGalleryCategories();
 
   const categories = [
     { name: "ALL", slug: "ALL" },
@@ -82,29 +82,38 @@ export default function GalleryPage() {
           <div className="pt-6">
             {/* Filter Tabs */}
             <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
-              {categories.map((tab) => (
-                <button
-                  key={tab.slug}
-                  onClick={() => handleCategoryChange(tab.slug)}
-                  className={cn(
-                    "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
-                    activeCategory === tab.slug
-                      ? "bg-secondary text-white border-accent/10"
-                      : "bg-background text-accent border-accent/10 hover:border-secondary hover:text-secondary"
-                  )}
-                >
-                  {tab.name}
-                </button>
-              ))}
+              {isLoadingCategories ? (
+                Array.from({ length: 5 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-[44px] w-20 rounded-full bg-accent/10 animate-pulse"
+                  />
+                ))
+              ) : (
+                categories.map((tab) => (
+                  <button
+                    key={tab.slug}
+                    onClick={() => handleCategoryChange(tab.slug)}
+                    className={cn(
+                      "px-6 py-4 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 border cursor-pointer",
+                      activeCategory === tab.slug
+                        ? "bg-secondary text-white border-accent/10"
+                        : "bg-background text-accent border-accent/10 hover:border-secondary hover:text-secondary"
+                    )}
+                  >
+                    {tab.name}
+                  </button>
+                ))
+              )}
             </div>
 
             {/* Loading / Image Grid */}
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
+                {Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
-                    className="animate-pulse rounded-lg bg-background h-52 sm:h-76 md:h-106"
+                    className="animate-pulse rounded-lg bg-accent/10 h-52 sm:h-76 md:h-106"
                   />
                 ))}
               </div>

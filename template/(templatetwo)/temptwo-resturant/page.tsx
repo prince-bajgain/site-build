@@ -49,6 +49,7 @@ function MenuItemSkeleton() {
   );
 }
 
+
 export default function Restaurant() {
   const { data: banner } = useBanners();
   const [active, setActive] = useState("ALL");

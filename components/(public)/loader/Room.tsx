@@ -45,8 +45,9 @@ export const RoomCardSkeleton = () => (
 export const RoomsSkeleton = () => (
     <div>
         <ShimmerStyle />
-        {/* Banner skeleton */}
-        <div className="shimmer w-full h-60 md:h-80" />
+
+        {/* Banner placeholder — static, no shimmer/loading animation */}
+        <div className="w-full h-60 md:h-80 bg-gray-200" />
 
         <section className="bg-background py-14">
             <Container>
