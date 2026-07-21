@@ -229,8 +229,6 @@ export default async function Page() {
     hostname !== APP_HOSTNAME &&
     hostname.endsWith(`.${APP_HOSTNAME}`);
 
-  console.log("isSubdomain:",isSubdomain)
-
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (!isSubdomain) {
     redirect(frontendLoginUrl);
