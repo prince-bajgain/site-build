@@ -124,9 +124,9 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const protocol = proto === "https" ? "https" : isLocalHostname(hostname) ? "http" : "https";
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
-  
+
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
-  
+
   try {
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
@@ -154,7 +154,7 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 
     return normalizeOrigin(candidateDomain);
 
-    
+
   } catch {
     return defaultOrigin;
   }
@@ -164,27 +164,24 @@ export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
 
-    try{
-          const backendOrigin = await resolveServerBackendOrigin();
+    try {
+      const backendOrigin = await resolveServerBackendOrigin();
 
-    console.log("Backend Origin:",backendOrigin)
+      console.log("Backend Origin:", backendOrigin)
 
-    const res = await axios.get(
-      `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
-      {
-        headers: { Accept: "application/json" },
-      }
-    );
+      const res = await axios.get(
+        `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
+        {
+          headers: { Accept: "application/json" },
+        }
+      );
 
-    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+      return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
     } catch (error) {
-      console.log("Error while calling home page data or resolving:",error)
+      console.log("Error while calling home page data or resolving:", error)
     }
 
   }
-
-
-  console.log("I have gone to the homepage side.")
 
   // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
   const res = await apiClient.get(
