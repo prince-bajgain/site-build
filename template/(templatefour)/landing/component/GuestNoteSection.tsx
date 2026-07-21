@@ -10,10 +10,11 @@ export default function GuestNoteSection() {
 
     const { testemonials, status } = useAppSelector((state) => state.websiteContent);
 
-    if (status === 'loading') {
-        <GuestNoteSectionSkeleton />
-    }
     const [current, setCurrent] = useState(0);
+
+    if (status === "loading") {
+        return <GuestNoteSectionSkeleton />;
+    }
 
     const reviews =
         testemonials?.length > 0
