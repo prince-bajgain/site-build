@@ -163,30 +163,29 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
+    console.log("SERVER REQUEST");
+    const backendOrigin = await resolveServerBackendOrigin();
 
-    try {
-      const backendOrigin = await resolveServerBackendOrigin();
+    console.log("Backend Origin:", backendOrigin)
 
-      console.log("Backend Origin:", backendOrigin)
+    const res = await axios.get(
+      `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
+      {
+        headers: { Accept: "application/json" },
+      }
+    );
 
-      const res = await axios.get(
-        `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
-        {
-          headers: { Accept: "application/json" },
-        }
-      );
+    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 
-      return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
-    } catch (error) {
-      console.log("Error while calling home page data or resolving:", error)
-    }
+  } else {
+    console.log("CLIENT REQUEST");
+    // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
+    const res = await apiClient.get(
+      "/api/v1/public/common/get-all-home-page-data/",
+    );
 
+    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
 
-  // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
-  const res = await apiClient.get(
-    "/api/v1/public/common/get-all-home-page-data/",
-  );
 
-  return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 };
