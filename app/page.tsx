@@ -194,6 +194,7 @@ const resolveCurrentOrganization = (
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
   try {
+    console.log("Generating Meta Data:")
     const data = await getCommonHomePageData();
 
     console.log("Genearted Meta Homepage Data:", data)
@@ -255,6 +256,8 @@ export default async function Page() {
   };
 
   try {
+  
+    console.log("Responsing")
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
       cache: "no-store",
@@ -264,9 +267,12 @@ export default async function Page() {
       },
     });
 
+      console.log("Response Page:",response)
+
     const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.status === 400 || response.status === 403) {
+
       // ✅ Redirect to app.sajilows.com if domain not recognized
       redirect(getAppRootUrl());
     }

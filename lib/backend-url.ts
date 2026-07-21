@@ -134,11 +134,8 @@ const resolveTenantBackendOrigin = async (
   const existingPending = pendingTenantOrigins.get(frontendHost);
   if (existingPending) return existingPending;
 
-  console.log("endpoint",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
-
   const requestPromise = (async () => {
-    console.log("endpoint1",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
-    const response = await fetch(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
+    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
       cache: "no-store",
       headers: {
@@ -179,13 +176,11 @@ const resolveTenantBackendOrigin = async (
     }
 
     const resolvedOrigin = normalizeOrigin(candidateDomain, "https:");
-    console.log("REsoolved origin:",resolvedOrigin)
     resolvedTenantOrigins.set(frontendHost, resolvedOrigin);
     cacheOrigin(frontendHost, resolvedOrigin);
     return resolvedOrigin;
   })()
-    .catch((error) => {
-      console.log("Inside catch:",error)
+    .catch(() => {
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
