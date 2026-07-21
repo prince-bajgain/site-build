@@ -124,6 +124,7 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
   const protocol = proto === "https" ? "https" : isLocalHostname(hostname) ? "http" : "https";
   const frontendOrigin = (requestHeaders.get("origin") || "").split(",")[0]?.trim() || `${protocol}://${rawHost}`;
 
+  
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND);
   
   try {
@@ -163,7 +164,8 @@ export const getCommonHomePageData = async () => {
   // Server-side (generateMetadata, SSR): resolve tenant backend dynamically
   if (typeof window === "undefined") {
 
-    const backendOrigin = await resolveServerBackendOrigin();
+    try{
+          const backendOrigin = await resolveServerBackendOrigin();
 
     console.log("Backend Origin:",backendOrigin)
 
@@ -175,6 +177,10 @@ export const getCommonHomePageData = async () => {
     );
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+    } catch (error) {
+      console.log("Error while calling home page data or resolving:",error)
+    }
+
   }
 
   // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)

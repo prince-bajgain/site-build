@@ -241,7 +241,6 @@ export default async function Page() {
   }
 
 
-  console.log(" I have reached template sidde")
   // ✅ Only subdomain sites reach below this line
   let ResolvedTemplateComponent: ComponentType<any> = TempOneHome;
   let ResolvedTemplateLayout: ComponentType<{ children: ReactNode }> =
