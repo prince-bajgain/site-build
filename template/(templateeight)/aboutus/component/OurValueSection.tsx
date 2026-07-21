@@ -1,6 +1,22 @@
 "use client";
 import { useCoreValues } from "@/hooks/public/about";
 
+function ValueCardSkeleton() {
+    return (
+        <div className="bg-background flex flex-col-2 py-14 gap-6 px-6 animate-pulse">
+            <div className="h-16 w-10 rounded bg-accent/10 shrink-0" />
+            <div className="flex flex-col w-full gap-3">
+                <div className="h-6 w-2/3 rounded bg-accent/10" />
+                <div className="flex flex-col gap-2">
+                    <div className="h-4 w-full rounded bg-accent/10" />
+                    <div className="h-4 w-full rounded bg-accent/10" />
+                    <div className="h-4 w-4/5 rounded bg-accent/10" />
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export default function OurValueSection() {
     const { data: coreValuesData = [], isLoading } = useCoreValues();
 
@@ -24,7 +40,11 @@ export default function OurValueSection() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {coreValuesData && coreValuesData.length > 0 ? (
+                    {isLoading ? (
+                        Array.from({ length: 6 }).map((_, i) => (
+                            <ValueCardSkeleton key={i} />
+                        ))
+                    ) : coreValuesData && coreValuesData.length > 0 ? (
                         coreValuesData.slice(0, 8).map((value: any, i) => (
                             <div
                                 key={value.id || value.name || i}
