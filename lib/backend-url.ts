@@ -181,8 +181,8 @@ const resolveTenantBackendOrigin = async (
     cacheOrigin(frontendHost, resolvedOrigin);
     return resolvedOrigin;
   })()
-    .catch(() => {
-      console.log("Inside catch")
+    .catch((error) => {
+      console.log("Inside catch:",error)
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
