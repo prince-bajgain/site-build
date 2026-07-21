@@ -24,7 +24,19 @@ type ReviewCarouselSectionProps = {
 
 };
 
-
+function TeamCarouselSkeleton() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 pb-10 animate-pulse">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div
+          key={i}
+          className={`relative aspect-4/5 w-full overflow-hidden bg-gray-200 ${i % 2 !== 0 ? "lg:-mt-12" : "lg:mt-12"
+            }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function GuestCarouselSection({
   eyebrow = "Our People",
@@ -51,7 +63,9 @@ export default function GuestCarouselSection({
         </div>
 
         {/* Carousel */}
-        {teams && teams.length > 0 ? (
+        {isLoading ? (
+          <TeamCarouselSkeleton />
+        ) : teams && teams.length > 0 ? (
           <Carousel opts={{ align: "start" }} className="w-full pb-10">
             <CarouselContent className="-ml-4 items-center sm:-ml-6">
               {teams.map((teamMember, i) => (
