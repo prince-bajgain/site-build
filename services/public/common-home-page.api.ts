@@ -46,7 +46,6 @@
 // // };
 
 
-
 import axios from "axios";
 import apiClient from "../axios-api-client";
 export type { CommonHomePageData } from "@/schema/public/common-home-page-data";
@@ -177,15 +176,16 @@ export const getCommonHomePageData = async () => {
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 
-  } else {
-    console.log("CLIENT REQUEST");
-    // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
-    const res = await apiClient.get(
-      "/api/v1/public/common/get-all-home-page-data/",
-    );
-
-    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
+  //  else {
+  //   console.log("CLIENT REQUEST");
+  //   // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
+  //   const res = await apiClient.get(
+  //     "/api/v1/public/common/get-all-home-page-data/",
+  //   );
+
+  //   return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+  // }
 
 
 };
