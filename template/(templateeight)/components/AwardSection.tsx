@@ -4,9 +4,27 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
+function AwardCardSkeleton() {
+    return (
+        <div className="bg-background flex flex-col py-10 px-6 animate-pulse">
+            <div className="w-[60px] h-[60px] rounded bg-accent/10 mb-6" />
+            <div className="h-6 w-2/3 rounded bg-accent/10 mb-4" />
+            <div className="flex flex-col gap-2">
+                <div className="h-4 w-full rounded bg-accent/10" />
+                <div className="h-4 w-full rounded bg-accent/10" />
+                <div className="h-4 w-4/5 rounded bg-accent/10" />
+            </div>
+        </div>
+    );
+}
+
 export default function AwardsSection() {
     const awards_and_recognition = useAppSelector(
         (state) => state.websiteContent.awards_and_recognition,
+    );
+
+    const isLoading = useAppSelector(
+        (state) => state.websiteContent.status === "loading",
     );
 
     return (
@@ -28,7 +46,11 @@ export default function AwardsSection() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {awards_and_recognition && awards_and_recognition.length > 0 ? (
+                    {isLoading ? (
+                        Array.from({ length: 6 }).map((_, i) => (
+                            <AwardCardSkeleton key={i} />
+                        ))
+                    ) : awards_and_recognition && awards_and_recognition.length > 0 ? (
                         awards_and_recognition.slice(0, 8).map((award: any, i) => (
                             <div
                                 key={award.id || award.title || i}

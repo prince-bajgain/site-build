@@ -1,11 +1,16 @@
 "use client";
 
+import BenefitSectionSkeleton from "@/components/template-8/skeleton/Benifits";
 import { useAppSelector } from "@/store/hooks";
 
 export default function BenefitSection() {
-    const benefits = useAppSelector(
-        (state) => state.websiteContent.benefits,
+    const {benefits, status} = useAppSelector(
+        (state) => state.websiteContent
     );
+
+    if (status === 'loading') {
+        <BenefitSectionSkeleton />
+    }
 
     return (
         <section className="w-full py-16">
