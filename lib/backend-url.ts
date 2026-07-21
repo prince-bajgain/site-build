@@ -139,7 +139,7 @@ const resolveTenantBackendOrigin = async (
   const requestPromise = (async () => {
     const response = await axios.get(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
       headers: {
-        Accept: "application/json",
+        "Content-Type": "application/json",
         Origin: frontendOrigin,
       },
     });
