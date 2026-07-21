@@ -231,6 +231,8 @@ export const getResolvedBackendOrigin = async () => {
     return storedOrigin;
   }
 
+  console.log("yes its tenant:",isTenantFrontendHostname)
+
   if (isTenantFrontendHostname(frontendHostname)) {
     console.log("Inside tenant")
     const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
