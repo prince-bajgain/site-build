@@ -179,13 +179,8 @@ export const getCommonHomePageData = async () => {
   }
    else {
     console.log("CLIENT REQUEST");
-     const backendOrigin = await resolveServerBackendOrigin();
-
-    const res = await axios.get(
-      `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
-      {
-        headers: { Accept: "application/json" },
-      }
+    const res = await apiClient.get(
+      "/api/v1/public/common/get-all-home-page-data/",
     );
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
