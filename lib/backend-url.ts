@@ -14,15 +14,23 @@ const APP_HOSTNAME = new URL(
   process.env.NEXT_PUBLIC_FRONTEND_URL!
 ).hostname;
 
+const ROOT_DOMAIN =
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "sajilows.com";
+
 const isLocalHostname = (hostname: string) =>
   hostname === "localhost" ||
   hostname === "127.0.0.1" ||
   hostname === "[::1]" ||
   hostname.endsWith(".localhost");
 
+
+
 const isTenantFrontendHostname = (hostname: string) =>
   hostname !== APP_HOSTNAME &&
-  hostname.endsWith(`.${APP_HOSTNAME}`);
+  (
+    hostname.endsWith(`.${ROOT_DOMAIN}`) ||
+    hostname.endsWith(`.${APP_HOSTNAME}`)
+  );
 
 const isDefaultAppFrontendHostname = (hostname: string) =>
   hostname === "localhost" ||
@@ -148,15 +156,15 @@ const resolveTenantBackendOrigin = async (
       throw new Error("Failed to resolve current organization backend domain");
     }
 
-    console.log("Response while resolving tenant backend origin:",response.ok)
+    console.log("Response while resolving tenant backend origin:", response.ok)
 
     const payload = await response.json();
 
-    console.log("Response payload:",payload)
+    console.log("Response payload:", payload)
     if (isNoOrganizationFoundResponse(payload)) {
       console.log("Inside not organization response found")
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
-      console.log("Falback origin :",fallbackOrigin)
+      console.log("Falback origin :", fallbackOrigin)
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
       return fallbackOrigin;
@@ -167,7 +175,7 @@ const resolveTenantBackendOrigin = async (
       frontendHost.split(":")[0],
     );
 
-    console.log("Candidate Domain:",candidateDomain)
+    console.log("Candidate Domain:", candidateDomain)
     if (!candidateDomain) {
       console.log("No candidate domain")
       throw new Error(
@@ -231,7 +239,7 @@ export const getResolvedBackendOrigin = async () => {
     return storedOrigin;
   }
 
-  console.log("yes its tenant:",isTenantFrontendHostname)
+  console.log("yes its tenant:", isTenantFrontendHostname)
 
   if (isTenantFrontendHostname(frontendHostname)) {
     console.log("Inside tenant")
