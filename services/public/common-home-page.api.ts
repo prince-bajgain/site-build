@@ -179,9 +179,12 @@ export const getCommonHomePageData = async () => {
   }
    else {
     console.log("CLIENT REQUEST");
+
+    console.log("API Client",apiClient);
     const res = await apiClient.get(
       "/api/v1/public/common/get-all-home-page-data/",
     );
+    console.log("Client Response:",res)
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
   }
