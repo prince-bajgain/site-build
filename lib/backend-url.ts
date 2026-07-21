@@ -134,8 +134,11 @@ const resolveTenantBackendOrigin = async (
   const existingPending = pendingTenantOrigins.get(frontendHost);
   if (existingPending) return existingPending;
 
+  console.log("endpoint",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
+
   const requestPromise = (async () => {
-    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+    console.log("endpoint1",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
+    const response = await fetch(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
       method: "GET",
       cache: "no-store",
       headers: {
