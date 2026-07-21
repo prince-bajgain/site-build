@@ -183,6 +183,9 @@ export const getCommonHomePageData = async () => {
 
   }
 
+
+  console.log("I have gone to the homepage side.")
+
   // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
   const res = await apiClient.get(
     "/api/v1/public/common/get-all-home-page-data/",
