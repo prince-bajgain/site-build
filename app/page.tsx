@@ -144,6 +144,9 @@ const APP_HOSTNAME = new URL(
   process.env.NEXT_PUBLIC_FRONTEND_URL!
 ).hostname;
 
+const ROOT_DOMAIN =
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "sajilows.com";
+
 const getFrontendLoginUrl = () =>
   new URL(
     "/login",
@@ -225,9 +228,9 @@ export default async function Page() {
   const frontendOrigin = originHeader || `${protocol}://${rawHost}`;
   const frontendLoginUrl = getFrontendLoginUrl();
 
-  const isSubdomain =
-    hostname !== APP_HOSTNAME &&
-    hostname.endsWith(`.${APP_HOSTNAME}`);
+ const isSubdomain =
+  (hostname !== APP_HOSTNAME &&
+  hostname.endsWith(`.${ROOT_DOMAIN}) || hostname.endsWith(`.${APP_HOSTNAME})`);
 
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (!isSubdomain) {
