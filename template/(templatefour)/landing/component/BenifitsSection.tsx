@@ -1,11 +1,17 @@
 "use client"
 
+import BenefitsSectionSkeleton from "@/components/template-four/Skeleton/Benifits";
 import { useAppSelector } from "@/store/hooks";
 
 export default function BenefitsSection() {
-    const { benefits: reduxBenefits } = useAppSelector(
+    const { benefits: reduxBenefits, status } = useAppSelector(
         (state) => state.websiteContent,
     );
+
+
+    if (status === 'loading') {
+        return <BenefitsSectionSkeleton />;
+    }
 
     const benefits =
         reduxBenefits.length > 0

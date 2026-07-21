@@ -47,6 +47,29 @@ function MenuSection({
   );
 }
 
+function MenuSectionSkeleton() {
+  return (
+    <div className="flex flex-col animate-pulse">
+      <div className="mb-1">
+        <div className="h-7 w-1/3 rounded bg-accent/10 mb-2" />
+        <div className="h-px bg-primary w-full opacity-40" />
+      </div>
+
+      <ul>
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <li
+            key={idx}
+            className="flex items-center justify-between py-2 border-b border-secondary last:border-b-0"
+          >
+            <div className="h-4 w-2/5 rounded bg-accent/10" />
+            <div className="h-4 w-10 rounded bg-accent/10 ml-4 shrink-0" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function RestaurantPage() {
   const { data: banner } = useBanners();
   const { data: categories = [], isLoading: categoriesLoading } = useMenuCategories();
@@ -99,39 +122,56 @@ export default function RestaurantPage() {
       <section className="bg-background mx-auto py-16 md:py-20">
         <div className="container mx-auto">
 
-          {/* Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
-
-            <div className="flex flex-col gap-14">
-              {left.map((section, index) => (
-                <MenuSection
-                  key={index}
-                  title={section.label}
-                  items={section.items}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col gap-14">
-            {right.length === 0 ? (
-              <div className="col-span-full flex items-center justify-center min-h-32">
-                <p
-                  className="text-lg font-light text-black"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  No menu available
-                </p>
+          {isLoading ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
+              <div className="flex flex-col gap-14">
+                {Array.from({ length: 2 }).map((_, index) => (
+                  <MenuSectionSkeleton key={index} />
+                ))}
               </div>
-            ) : (
-              right.map((section, index) => (
-                <MenuSection
-                  key={index}
-                  title={section.label}
-                  items={section.items}
-                />
-              ))
-            )}
-          </div>
+              <div className="flex flex-col gap-14">
+                {Array.from({ length: 2 }).map((_, index) => (
+                  <MenuSectionSkeleton key={index} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14">
+
+                <div className="flex flex-col gap-14">
+                  {left.map((section, index) => (
+                    <MenuSection
+                      key={index}
+                      title={section.label}
+                      items={section.items}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-14">
+                {right.length === 0 ? (
+                  <div className="col-span-full flex items-center justify-center min-h-32">
+                    <p
+                      className="text-lg font-light text-black"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      No menu available
+                    </p>
+                  </div>
+                ) : (
+                  right.map((section, index) => (
+                    <MenuSection
+                      key={index}
+                      title={section.label}
+                      items={section.items}
+                    />
+                  ))
+                )}
+              </div>
+            </>
+          )}
         </div>
       </section >
     </div >

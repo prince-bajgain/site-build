@@ -1,6 +1,7 @@
 "use client";
 
 import Pagination from "@/components/common/pagination";
+import RoomsGridSectionSkeleton from "@/components/template-five/skeleton/RoomGrid";
 import { useRooms, useRoomTypes } from "@/hooks/public/room";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
@@ -64,17 +65,7 @@ export default function RoomsGridSection() {
       : mappedRooms.filter((room: { category: string; }) => room.category === activeCategory);
 
   if (isLoading || RoomTypesLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        {/* Spinner */}
-        <div className="w-10 h-10 border-4 border-background border-t-foreground rounded-full animate-spin"></div>
-
-        {/* Text */}
-        <p className="text-foreground/80 text-lg font-medium">
-          Loading rooms...
-        </p>
-      </div>
-    );
+    return <RoomsGridSectionSkeleton />;
   }
 
 

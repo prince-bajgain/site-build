@@ -10,12 +10,15 @@ import { RoomDetailSchema } from "@/schema/public/room";
 import type { z } from "zod"
 import { getRoomBySlug } from "@/services/public/room.api";
 import { getImageUrl } from "@/utils/getImageUrl";
+import RoomDetailSkeleton from "@/components/template-four/Skeleton/RoomDetails";
 
 type RoomDetail = z.infer<typeof RoomDetailSchema>;
 
 interface RoomDetailProps {
   slug: string;
 }
+
+
 
 export default function RoomDetailPage({ slug }: RoomDetailProps) {
   const router = useRouter();
@@ -45,11 +48,7 @@ export default function RoomDetailPage({ slug }: RoomDetailProps) {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className="min-h-50 flex items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
+    return <RoomDetailSkeleton />;
   }
 
   if (!room) {

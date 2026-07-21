@@ -3,13 +3,16 @@ import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 import { Award } from "lucide-react";
+import AwardsSectionSkeleton from "@/components/template-four/Skeleton/Awards";
 
 
 
 export default function AwardsSection() {
-    const awards_and_recognition = useAppSelector(
-        (state) => state.websiteContent.awards_and_recognition,
-    );
+    const { awards_and_recognition, status } = useAppSelector((state) => state.websiteContent);
+
+    if (status === 'loading') {
+        return <AwardsSectionSkeleton />;
+    }
 
     return (
         <section className="w-full bg-white py-12 lg:py-24  text-center">
@@ -25,7 +28,7 @@ export default function AwardsSection() {
                     Awards & Recognition
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3"> 
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                     {awards_and_recognition?.length ? (
                         awards_and_recognition?.map((award: any) => (
                             <div

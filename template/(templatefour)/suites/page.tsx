@@ -26,7 +26,18 @@ type MappedRoom = {
     facilities: { id?: number; name: string }[];
 };
 
-
+function RoomCardSkeleton() {
+    return (
+        <div className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
+            <div className="h-48 w-full bg-gray-200 animate-pulse" />
+            <div className="p-4 space-y-3">
+                <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
+                <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
+                <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
+            </div>
+        </div>
+    );
+}
 
 function RoomCard({ room }: { room: MappedRoom }) {
     return (
@@ -183,16 +194,9 @@ export default function RoomsPage() {
 
                 {/* Room Grid */}
                 <div className="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
-                    {isFetching && filteredRooms.length > 0 ? (
+                    {isFetching ? (
                         Array.from({ length: 3 }).map((_, i) => (
-                            <div key={i} className="flex flex-col bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
-                                <div className="h-48 w-full bg-gray-200 animate-pulse" />
-                                <div className="p-4 space-y-3">
-                                    <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded" />
-                                    <div className="h-4 w-1/2 bg-gray-200 animate-pulse rounded" />
-                                    <div className="h-4 w-1/3 bg-gray-200 animate-pulse rounded" />
-                                </div>
-                            </div>
+                            <RoomCardSkeleton key={i} />
                         ))
                     ) : (
                         filteredRooms.map((room) => (
@@ -202,7 +206,7 @@ export default function RoomsPage() {
                 </div>
 
                 {/* Empty State */}
-                {filteredRooms.length === 0 && (
+                {!isFetching && filteredRooms.length === 0 && (
                     <div className="col-span-full flex items-center justify-center min-h-32">
                         <p
                             className="text-lg font-light text-black"
