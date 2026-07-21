@@ -1,12 +1,17 @@
 "use client"
 
+import FacilitiesSectionSkeleton from "@/components/template-four/Skeleton/Facilities";
 import { useAppSelector } from "@/store/hooks";
 import { getImageUrl } from "@/utils/getImageUrl";
 import Image from "next/image";
 
 
 export default function FacilitiesSection() {
-    const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+    const { facilities_home_page, status } = useAppSelector((state) => state.websiteContent);
+
+     if (status === 'loading') {
+        return <FacilitiesSectionSkeleton />;
+    }
 
     return (
         <section className="w-full bg-neutral-1 py-20 lg:py-24">
