@@ -148,9 +148,15 @@ const resolveTenantBackendOrigin = async (
       throw new Error("Failed to resolve current organization backend domain");
     }
 
+    console.log("Response while resolving tenant backend origin:",response.ok)
+
     const payload = await response.json();
+
+    console.log("Response payload:",payload)
     if (isNoOrganizationFoundResponse(payload)) {
+      console.log("Inside not organization response found")
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
+      console.log("Falback origin :",fallbackOrigin)
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
       return fallbackOrigin;
@@ -160,18 +166,23 @@ const resolveTenantBackendOrigin = async (
       payload,
       frontendHost.split(":")[0],
     );
+
+    console.log("Candidate Domain:",candidateDomain)
     if (!candidateDomain) {
+      console.log("No candidate domain")
       throw new Error(
         "Current organization response did not include backend domain",
       );
     }
 
     const resolvedOrigin = normalizeOrigin(candidateDomain, "https:");
+    console.log("REsoolved origin:",resolvedOrigin)
     resolvedTenantOrigins.set(frontendHost, resolvedOrigin);
     cacheOrigin(frontendHost, resolvedOrigin);
     return resolvedOrigin;
   })()
     .catch(() => {
+      console.log("Inside catch")
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
