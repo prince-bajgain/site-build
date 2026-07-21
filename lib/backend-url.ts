@@ -1,7 +1,6 @@
 import { UserRole } from "@/types/auth/roles";
 import API_ENDPOINTS from "@/services/api.config";
 import { getBackendDomain, getStoredUser } from "@/services/token-storage";
-import axios from "axios";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
@@ -135,24 +134,23 @@ const resolveTenantBackendOrigin = async (
   const existingPending = pendingTenantOrigins.get(frontendHost);
   if (existingPending) return existingPending;
 
-
   const requestPromise = (async () => {
-    const response = await axios.get(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
+    const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
+      method: "GET",
+      cache: "no-store",
       headers: {
-        "Content-Type": "application/json",
+        Accept: "application/json",
         Origin: frontendOrigin,
       },
     });
 
-    console.log("Response from current:",response)
-
-    if (!response.status) {
+    if (!response.ok) {
       throw new Error("Failed to resolve current organization backend domain");
     }
 
-    console.log("Response while resolving tenant backend origin:",response.status)
+    console.log("Response while resolving tenant backend origin:",response.ok)
 
-    const payload = await response.data.json();
+    const payload = await response.json();
 
     console.log("Response payload:",payload)
     if (isNoOrganizationFoundResponse(payload)) {
@@ -178,13 +176,11 @@ const resolveTenantBackendOrigin = async (
     }
 
     const resolvedOrigin = normalizeOrigin(candidateDomain, "https:");
-    console.log("REsoolved origin:",resolvedOrigin)
     resolvedTenantOrigins.set(frontendHost, resolvedOrigin);
     cacheOrigin(frontendHost, resolvedOrigin);
     return resolvedOrigin;
   })()
-    .catch((error) => {
-      console.log("Inside catch:",error)
+    .catch(() => {
       const fallbackOrigin = readCachedOrigin(frontendHost) || defaultOrigin;
       resolvedTenantOrigins.set(frontendHost, fallbackOrigin);
       cacheOrigin(frontendHost, fallbackOrigin);
