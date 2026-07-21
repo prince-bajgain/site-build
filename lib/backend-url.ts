@@ -134,10 +134,8 @@ const resolveTenantBackendOrigin = async (
   const existingPending = pendingTenantOrigins.get(frontendHost);
   if (existingPending) return existingPending;
 
-  console.log("endpoint",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
 
   const requestPromise = (async () => {
-    console.log("endpoint1",API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION);
     const response = await fetch(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
       method: "GET",
       cache: "no-store",
@@ -146,6 +144,8 @@ const resolveTenantBackendOrigin = async (
         Origin: frontendOrigin,
       },
     });
+
+    console.log("Response from current:",response)
 
     if (!response.ok) {
       throw new Error("Failed to resolve current organization backend domain");
