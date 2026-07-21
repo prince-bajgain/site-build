@@ -165,7 +165,7 @@ export const getCommonHomePageData = async () => {
     console.log("SERVER REQUEST");
     const backendOrigin = await resolveServerBackendOrigin();
 
-    console.log("Backend Origin:", backendOrigin)
+   console.log("Resolved backendOrigin:", backendOrigin);
 
     const res = await axios.get(
       `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
