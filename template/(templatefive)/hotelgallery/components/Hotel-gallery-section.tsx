@@ -6,6 +6,7 @@ import { useGalleries, useGalleriesByCategory, useGetGalleryCategories } from "@
 import { Gallery } from "@/schema/public/gallery";
 import Pagination from "@/components/common/pagination";
 import { getImageUrl } from "@/utils/getImageUrl";
+import GallerySectionSkeleton from "@/components/template-five/skeleton/Gallery";
 
 type GalleryImage = {
   src: string;
@@ -98,11 +99,10 @@ export default function GallerySection() {
               setPage(1);
             }}
             className={`border px-5 py-2 text-xs md:text-sm font-medium cursor-pointer uppercase tracking-[0.14em] transition-all duration-200
-      ${
-        active === cat.slug
-          ? "border-primary bg-primary text-white"
-          : "border-primary/20 bg-transparent text-[#888] hover:border-primary hover:bg-primary hover:text-white"
-      }`}
+      ${active === cat.slug
+                ? "border-primary bg-primary text-white"
+                : "border-primary/20 bg-transparent text-[#888] hover:border-primary hover:bg-primary hover:text-white"
+              }`}
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             {cat.name}
@@ -112,9 +112,7 @@ export default function GallerySection() {
 
       {/* Loading */}
       {isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <p className="text-accent/60 text-lg">Loading gallery...</p>
-        </div>
+        <GallerySectionSkeleton />
       ) : (
         <>
           {/* Masonry Grid */}
@@ -129,9 +127,8 @@ export default function GallerySection() {
                 onClick={() => openLightbox(img)}
               >
                 <div
-                  className={`relative w-full ${
-                    aspectMap[img.aspectRatio ?? "square"]
-                  }`}
+                  className={`relative w-full ${aspectMap[img.aspectRatio ?? "square"]
+                    }`}
                 >
                   <Image
                     src={getImageUrl(img.src)}

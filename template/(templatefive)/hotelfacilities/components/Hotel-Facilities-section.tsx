@@ -1,5 +1,6 @@
 "use client";
 
+import HotelFacilitiesSectionSkeleton from "@/components/template-five/skeleton/HotelFacilities";
 import { useCommonFacilitiesPageData } from "@/hooks/public/useCommonFaclitiesPageData";
 import Image from "next/image";
 
@@ -11,8 +12,12 @@ type Facility = {
 };
 
 export default function  HotelFacilitiesSection() {
-  const { facilities: apiFacilities = [] } =
+  const { facilities: apiFacilities = [], status } =
     useCommonFacilitiesPageData();
+
+    if (status === "loading") {
+      return <HotelFacilitiesSectionSkeleton />
+    }
 
   const facilities: Facility[] = apiFacilities.map(
     (item, index) => ({
