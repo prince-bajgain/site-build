@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import HeroSection from "@/components/template-five/Hero-section";
-import BenefitsSection from "@/components/template-five/Benefits-section";
-import TeamCarouselSection from "@/components/template-five/Teams-carousel";
+import BenefitsSection from "@/template/(templatefive)/home/components/Benefits-section";
 import { useAboutPageData } from "@/hooks/public/useCommonAboutPageData";
 import { useBanners } from "@/hooks/public/banner";
 import { getImageUrl } from "@/utils/getImageUrl";
-import GuestCarouselSection from "@/components/template-five/Guest-carousel";
+import GuestCarouselSection from "@/template/(templatefive)/home/components/Guest-carousel";
 
 
 export default function AboutUS() {

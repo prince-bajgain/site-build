@@ -13,12 +13,17 @@ import {
   Wind,
   Coffee,
 } from "lucide-react";
+import FacilitiesSectionSkeleton from "@/components/template-five/skeleton/Facilities";
 
 
 
 export default function FacilitiesSection() {
 
-  const { facilities_home_page } = useAppSelector((state) => state.websiteContent);
+  const { facilities_home_page,status } = useAppSelector((state) => state.websiteContent);
+
+    if (status === 'loading') {
+    return <FacilitiesSectionSkeleton />;
+  }
   return (
     <section className="w-full bg-background py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto ">
