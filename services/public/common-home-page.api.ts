@@ -177,15 +177,19 @@ export const getCommonHomePageData = async () => {
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 
   }
-  //  else {
-  //   console.log("CLIENT REQUEST");
-  //   // Client-side: use apiClient as normal (it resolves tenant via localStorage/cookies)
-  //   const res = await apiClient.get(
-  //     "/api/v1/public/common/get-all-home-page-data/",
-  //   );
+   else {
+    console.log("CLIENT REQUEST");
+     const backendOrigin = await resolveServerBackendOrigin();
 
-  //   return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
-  // }
+    const res = await axios.get(
+      `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
+      {
+        headers: { Accept: "application/json" },
+      }
+    );
+
+    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+  }
 
 
 };
