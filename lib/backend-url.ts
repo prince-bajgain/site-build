@@ -189,25 +189,39 @@ export const getResolvedBackendOrigin = async () => {
   const frontendHostname = frontendUrl.hostname;
 
   const defaultOrigin = normalizeOrigin(DEFAULT_BACKEND_ORIGIN, "https:");
+  
+  console.log("Frontend Origin Axios:",frontendOrigin)
+  console.log("Frontend URL Axios:",frontendUrl)
+  console.log("Frontend Hostname Axios:",frontendHostname)
+  console.log("Default Origin Axios:",defaultOrigin)
 
   if (typeof window === "undefined") {
+    console.log("Inside server")
     return defaultOrigin;
   }
 
   if (isSuperAdminUser()) {
+    console.log("Inside superadmin")
     cacheOrigin(frontendHost, defaultOrigin);
     return defaultOrigin;
   }
 
   const storedBackendDomain = getBackendDomain();
+
+  console.log("Stored Backned domain:",storedBackendDomain)
   if (storedBackendDomain) {
+    console.log("Inside storebackend domain")
     const storedOrigin = normalizeOrigin(storedBackendDomain, "https:");
+
+    console.log("Stored origin:",storedOrigin)
     cacheOrigin(frontendHost, storedOrigin);
     return storedOrigin;
   }
 
   if (isTenantFrontendHostname(frontendHostname)) {
+    console.log("Inside tenant")
     const resolvedTenantOrigin = resolvedTenantOrigins.get(frontendHost);
+    console.log("Resolved frontend origin :",resolvedTenantOrigin)
     if (resolvedTenantOrigin) return resolvedTenantOrigin;
 
     return resolveTenantBackendOrigin(

@@ -33,16 +33,11 @@ apiClient.interceptors.request.use(async (config) => {
     requestUrl.endsWith("/api/v1/customer/client/get-current-organization/")
   ) {
     config.baseURL = BACKEND_URL;
-    console.log("NORMAL REQUEST");
-    console.log("baseURL:", config.baseURL);
-    console.log("url:", config.url);
     return config;
   }
 
   config.baseURL = await getResolvedBackendOrigin();
-  console.log("CURRENT_ORGANIZATION");
-  console.log("baseURL:", config.baseURL);
-  console.log("url:", config.url);
+  
   return config;
 });
 
