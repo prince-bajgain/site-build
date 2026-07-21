@@ -144,6 +144,9 @@ const APP_HOSTNAME = new URL(
   process.env.NEXT_PUBLIC_FRONTEND_URL!
 ).hostname;
 
+const ROOT_DOMAIN =
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "sajilows.com";
+
 const getFrontendLoginUrl = () =>
   new URL(
     "/login",
@@ -191,6 +194,7 @@ const resolveCurrentOrganization = (
 //metadata of homepage
 export async function generateMetadata(): Promise<Metadata> {
   try {
+    console.log("Generating Meta Data:")
     const data = await getCommonHomePageData();
 
     console.log("Genearted Meta Homepage Data:", data)
@@ -227,7 +231,10 @@ export default async function Page() {
 
   const isSubdomain =
     hostname !== APP_HOSTNAME &&
-    hostname.endsWith(`.${APP_HOSTNAME}`);
+    (
+      hostname.endsWith(`.${ROOT_DOMAIN}`) ||
+      hostname.endsWith(`.${APP_HOSTNAME}`)
+    );
 
   // ✅ app.sajilows.com — redirect immediately, no API call
   if (!isSubdomain) {
@@ -249,6 +256,8 @@ export default async function Page() {
   };
 
   try {
+  
+    console.log("Responsing")
     const response = await fetch(API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION, {
       method: "GET",
       cache: "no-store",
@@ -258,9 +267,12 @@ export default async function Page() {
       },
     });
 
+      console.log("Response Page:",response)
+
     const payload = (await response.json()) as RawOrganizationResponse;
 
     if (response.status === 400 || response.status === 403) {
+
       // ✅ Redirect to app.sajilows.com if domain not recognized
       redirect(getAppRootUrl());
     }
