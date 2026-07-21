@@ -1,6 +1,7 @@
 import { UserRole } from "@/types/auth/roles";
 import API_ENDPOINTS from "@/services/api.config";
 import { getBackendDomain, getStoredUser } from "@/services/token-storage";
+import axios from "axios";
 
 const BACKEND_ORIGIN_STORAGE_KEY = "backend-origin";
 const resolvedTenantOrigins = new Map<string, string>();
@@ -136,9 +137,7 @@ const resolveTenantBackendOrigin = async (
 
 
   const requestPromise = (async () => {
-    const response = await fetch(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
-      method: "GET",
-      cache: "no-store",
+    const response = await axios.get(`${API_ENDPOINTS.AUTH.CURRENT_ORGANIZATION}`, {
       headers: {
         Accept: "application/json",
         Origin: frontendOrigin,
@@ -147,13 +146,13 @@ const resolveTenantBackendOrigin = async (
 
     console.log("Response from current:",response)
 
-    if (!response.ok) {
+    if (!response.status) {
       throw new Error("Failed to resolve current organization backend domain");
     }
 
-    console.log("Response while resolving tenant backend origin:",response.ok)
+    console.log("Response while resolving tenant backend origin:",response.status)
 
-    const payload = await response.json();
+    const payload = await response.data.json();
 
     console.log("Response payload:",payload)
     if (isNoOrganizationFoundResponse(payload)) {
