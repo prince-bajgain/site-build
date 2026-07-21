@@ -140,6 +140,8 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
 
     const payload = await response.json();
 
+    console.log("CURRENT_ORGANIZATION payload:", payload);
+
 
     if (
       payload?.status === "error" &&
@@ -149,9 +151,21 @@ const resolveServerBackendOrigin = async (): Promise<string> => {
     }
 
     const candidateDomain = extractBackendDomain(payload, hostname);
-    if (!candidateDomain) return defaultOrigin;
 
-    return normalizeOrigin(candidateDomain);
+    console.log("Hostname:", hostname);
+    console.log("Extracted candidateDomain:", candidateDomain);
+    console.log("Default origin:", defaultOrigin);
+
+    if (!candidateDomain) {
+      console.log("No candidate domain found, falling back to default.");
+      return defaultOrigin;
+    }
+
+    const resolvedOrigin = normalizeOrigin(candidateDomain);
+    console.log("Resolved backend origin:", resolvedOrigin);
+
+    return resolvedOrigin;
+
 
 
   } catch {
@@ -165,22 +179,24 @@ export const getCommonHomePageData = async () => {
     console.log("SERVER REQUEST");
     const backendOrigin = await resolveServerBackendOrigin();
 
-    console.log("Backend Origin:", backendOrigin)
+    console.log("Resolved backendOrigin:", backendOrigin);
+    const url = `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`;
 
-    const res = await axios.get(
-      `${backendOrigin}/api/v1/public/common/get-all-home-page-data/`,
-      {
-        headers: { Accept: "application/json" },
-      }
-    );
+    console.log("Fetching homepage data from:", url);
+
+    const res = await axios.get(url, {
+      headers: {
+        Accept: "application/json",
+      },
+    });
 
     return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 
   }
-    const res = await apiClient.get(
-      "/api/v1/public/common/get-all-home-page-data/",
-    );
-    console.log("Client Response:",res)
+  const res = await apiClient.get(
+    "/api/v1/public/common/get-all-home-page-data/",
+  );
+  console.log("Client Response:", res)
 
-    return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
+  return CommonHomePageDataSchema.parse(res.data?.data ?? res.data);
 };
