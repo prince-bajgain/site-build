@@ -149,7 +149,7 @@ export default function ClientsPage() {
           {/* Controls: wrap on small/medium screens, single row on desktop */}
           <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap">
             <Button
-              onClick={() => router.push("/superadmin/clients/new")}
+              onClick={() => router.push("/broker/clients/new")}
               className="hidden h-9 px-4 text-sm cursor-pointer rounded-sm text-neutral-1 whitespace-nowrap bg-primary-6 hover:bg-primary-7 lg:inline-flex"
             >
               <Plus className="size-4 mr-1" />

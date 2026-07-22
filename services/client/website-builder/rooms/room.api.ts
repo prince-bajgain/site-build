@@ -157,13 +157,13 @@ export const updateRoom = async (
 
   if (payload.facilities !== undefined) {
     payload.facilities.forEach((facility) => {
-      formData.append("facilities[]", String(facility));
+      formData.append("facilities", String(facility));
     });
   }
 
   if (payload.menu_items !== undefined) {
     payload.menu_items.forEach((item) => {
-      formData.append("menu_items[]", String(item));
+      formData.append("menu_items", String(item));
     });
   }
 
