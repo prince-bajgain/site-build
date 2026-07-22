@@ -320,6 +320,8 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                       </label>
                       <div className="relative">
                         <select
+                          value={room?.room_type?.id || ""}
+                          disabled
                           required
                           className="w-full bg-transparent border-b border-secondary py-2 text-sm appearance-none"
                         >
@@ -382,7 +384,7 @@ export default function TempOneRoomBookingPage({ slug }: RoomBookingPageProps) {
                   setSpecialRequests={setSpecialRequests}
                   onBack={handleBack}
                   onContinue={handleContinue}
-                  room={String(room.id)}
+                  room={room?.room_type?.id ? String(room.room_type.id) : ""}
                   checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
                   checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                   guests={guests}
