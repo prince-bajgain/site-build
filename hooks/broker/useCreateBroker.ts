@@ -3,7 +3,7 @@ import { type CreateBrokerPayload } from "@/schema/broker/broker.schema";
 import { createBroker } from "@/services/broker/broker.api";
 
 export const BROKER_QUERY_KEYS = {
-  all: ["broker"] as const,
+  all: ["brokers"] as const,
 };
 
 export const useCreateBroker = () => {
