@@ -10,10 +10,11 @@ import TestimonialSectionSkeleton from "@/components/template-8/skeleton/Testimo
 export default function TestimonialSection() {
   const { testemonials, status } = useAppSelector((state) => state.websiteContent);
 
+  const [current, setCurrent] = useState(0);
+
   if (status === 'loading') {
     return <TestimonialSectionSkeleton />
   }
-  const [current, setCurrent] = useState(0);
 
   const cleanQuote = (html = "") => {
     if (!html) return "";
