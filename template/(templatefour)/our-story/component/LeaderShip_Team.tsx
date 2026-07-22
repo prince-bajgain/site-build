@@ -5,11 +5,16 @@ import Image from "next/image"
 
 function TeamCardSkeleton() {
   return (
-    <div className="border border-foreground/30 bg-background rounded-2xl overflow-hidden animate-pulse">
-      <div className="relative h-64 bg-background" />
-      <div className="p-6 text-center">
-        <div className="h-5 bg-background rounded-sm w-2/5 mx-auto mb-3" />
-        <div className="h-3.5 bg-background rounded-sm w-3/5 mx-auto" />
+    <div className="border border-secondary/30 bg-background rounded-2xl overflow-hidden animate-pulse">
+      {/* Photo */}
+      <div className="relative h-64 bg-accent/10" />
+
+      {/* Info */}
+      <div className="p-6 text-center flex flex-col items-center gap-2">
+        {/* Name */}
+        <div className="h-5 rounded-sm bg-accent/15 w-3/5" />
+        {/* Position */}
+        <div className="h-3 rounded-sm bg-accent/10 w-2/5" />
       </div>
     </div>
   );

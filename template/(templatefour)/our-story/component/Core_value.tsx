@@ -2,25 +2,29 @@
 
 import { useCoreValues } from "@/hooks/public/about";
 
+function CoreValueCardSkeleton({ delay = 0 }: { delay?: number }) {
+  return (
+    <div
+      className="flex flex-col items-start text-left border-l-2 border-secondary/20 pl-5 lg:pl-7 py-2 animate-pulse"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="max-w-md w-full">
+        <div className="h-6 w-2/5 rounded-sm bg-accent/10 mb-3" />
+        <div className="space-y-2 max-w-120">
+          <div className="h-3.5 w-full rounded-sm bg-accent/10" />
+          <div className="h-3.5 w-11/12 rounded-sm bg-accent/10" />
+          <div className="h-3.5 w-4/5 rounded-sm bg-accent/10" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CoreValuesEmptyState() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-10">
-      {/* Skeleton shimmer cards */}
+    <div className="grid grid-cols-1 lg:grid-cols-2 lg:px-6 lg:px-8 gap-y-10">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div
-          key={i}
-          className="flex gap-0 border-l-2 border-foreground/20 pl-7 py-2 animate-pulse"
-          style={{ animationDelay: `${i * 120}ms` }}
-        >
-          <div className="w-full">
-            <div className="h-5.5 bg-background rounded-sm mb-3 w-2/5" />
-            <div className="space-y-2">
-              <div className="h-3.25 bg-background rounded-sm w-full" />
-              <div className="h-3.25 bg-background rounded-sm w-11/12" />
-              <div className="h-3.25 bg-background rounded-sm w-4/5" />
-            </div>
-          </div>
-        </div>
+        <CoreValueCardSkeleton key={i} delay={i * 120} />
       ))}
     </div>
   );
