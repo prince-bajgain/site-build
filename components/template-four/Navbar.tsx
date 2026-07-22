@@ -27,6 +27,9 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Mobile drawer only: includes Home at the top (desktop nav is unchanged)
+const mobileNavLinks = [{ label: "Home", href: "/" }, ...navLinks];
+
 export default function Navbar({ transparent = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -69,9 +72,9 @@ export default function Navbar({ transparent = false }: NavbarProps) {
           "w-full z-50 transition-all duration-300",
           transparent
             ? isSolid
-              ? "fixed top-0 left-0 right-0 bg-black/50 shadow-sm"
+              ? "fixed top-0 left-0 right-0 bg-black/70 backdrop-blur-md shadow-md"
               : "absolute top-0 left-0 right-0 bg-transparent"
-            : "sticky top-0 bg-black/50 shadow-sm",
+            : "sticky top-0 bg-black/70 backdrop-blur-md shadow-md",
         )}
       >
         <div className="container mx-auto flex items-center justify-between h-16">
@@ -137,7 +140,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
       <div
         onClick={() => setMobileOpen(false)}
         className={cn(
-          "fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-300",
+          "fixed inset-0 bg-black/60  z-40 transition-opacity duration-300",
           mobileOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none",
@@ -170,7 +173,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
         </div>
 
         <nav className="flex flex-col gap-6">
-          {navLinks.map((link) => {
+          {mobileNavLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
