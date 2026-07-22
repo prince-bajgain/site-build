@@ -134,18 +134,18 @@ export default function TempTwoRoomBookingPage({ slug }: RoomBookingPageProps) {
     return Object.keys(errors).length === 0;
   };
 
-const handleContinue = () => {
-  if (currentStep === 0) {
-    if (!validateStep1()) return;
-    setCurrentStep(1);
-    return;
-  }
+  const handleContinue = () => {
+    if (currentStep === 0) {
+      if (!validateStep1()) return;
+      setCurrentStep(1);
+      return;
+    }
 
-  if (currentStep === 1) {
-    if (!validateStep2()) return;
-    handleSubmit(); // actually submit on the final step
-  }
-};
+    if (currentStep === 1) {
+      if (!validateStep2()) return;
+      handleSubmit(); // actually submit on the final step
+    }
+  };
 
   const handleBack = () => {
     if (currentStep > 0) setCurrentStep(currentStep - 1);
@@ -329,6 +329,8 @@ const handleContinue = () => {
                       </label>
                       <div className="relative">
                         <select
+                          value={room?.room_type?.id || ""}
+                          disabled
                           required
                           className={`${inter.className} w-full bg-transparent border-b border-accent py-2 text-sm appearance-none`}
                         >
@@ -391,7 +393,7 @@ const handleContinue = () => {
                   setSpecialRequests={setSpecialRequests}
                   onBack={handleBack}
                   onContinue={handleContinue}
-                  room={String(room.id)}
+                  room={room?.room_type?.id ? String(room.room_type.id) : ""}
                   checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
                   checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                   guests={guests}

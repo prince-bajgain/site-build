@@ -101,10 +101,11 @@ export default function GuestInfo({
       return;
     }
 
+
     const payload = {
-      room_type: roomTypeId,
+      room_type: Number(room),
       full_name: `${firstName} ${lastName}`,
-      email,
+      email: email,
       phone: phoneNumber,
       check_in: checkIn,
       check_out: checkOut,
@@ -146,8 +147,7 @@ export default function GuestInfo({
   };
 
   const inputClass = (field: keyof FieldErrors) =>
-    `border-b py-2 text-sm outline-none ${
-      errors[field] ? "border-red-400" : "border-neutral-9"
+    `border-b py-2 text-sm outline-none ${errors[field] ? "border-red-400" : "border-neutral-9"
     }`;
 
   return (
