@@ -296,22 +296,24 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                                     </label>
                                     <div className="relative">
 
-                                        <select
-                                            required
-                                            className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
-                                        >
-                                            <option value="" disabled>
-                                                Select Room Type
-                                            </option>
+                                         <select
+                                             value={room?.room_type?.id || ""}
+                                             disabled
+                                             required
+                                             className="w-full bg-transparent border-b border-primary py-2 text-sm appearance-none"
+                                         >
+                                             <option value="" disabled>
+                                                 Select Room Type
+                                             </option>
 
-                                            {room_types.length > 0 && (
-                                                room_types.map((type: any) => (
-                                                    <option key={type.id} value={type.id}>
-                                                        {type.name}
-                                                    </option>
-                                                ))
-                                            )}
-                                        </select>
+                                             {room_types.length > 0 && (
+                                                 room_types.map((type: any) => (
+                                                     <option key={type.id} value={type.id}>
+                                                         {type.name}
+                                                     </option>
+                                                 ))
+                                             )}
+                                         </select>
 
                                         {/* <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" /> */}
                                     </div>
@@ -367,7 +369,7 @@ const RetreatBookingPage = ({ slug }: RetreatBookingPageProps) => {
                             setSpecialRequests={setSpecialRequests}
                             onBack={handleBack}
                             onContinue={handleContinue}
-                            room={String(room?.id)}
+                            room={room?.room_type?.id ? String(room.room_type.id) : ""}
                             checkIn={checkIn ? format(checkIn, "yyyy-MM-dd") : ""}
                             checkOut={checkOut ? format(checkOut, "yyyy-MM-dd") : ""}
                             guests={guests}
