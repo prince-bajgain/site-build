@@ -4,10 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useHeroHeader } from "@/hooks/public/hero_header"
-
 import { Inter } from "next/font/google";
-import { link } from "fs"
 import { useAppSelector } from "@/store/hooks"
 import { getImageUrl } from "@/utils/getImageUrl"
 import { Menu, X } from "lucide-react"
@@ -52,24 +49,20 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="sm:17 lg:20 container mx-auto " />
+            <div className=" container mx-auto " />
 
             {/* NAVBAR */}
             <nav
                 className={` ${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-primary`}
             >
-                <div className="flex items-center justify-between sm:17 lg:20 container mx-auto ">
+                <div className="flex items-center justify-between h-18 container mx-auto ">
 
-                    <Link href="/" className="flex items-center">
-                        <Image
-                            src={getImageUrl(header_and_hero?.logo)}
-                            alt="Hotel Logo"
-                            width={50}
-                            height={30}
-                            unoptimized
-                            className="w-24 max-w-30 h-16 object-contain"
-                            priority
-                        />
+                    <Link
+                        href="/"
+                        className="text-white text-lg md:text-xl font-bold tracking-wide whitespace-nowrap"
+                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                        {header_and_hero?.title}
                     </Link>
 
                     {/* DESKTOP MENU */}

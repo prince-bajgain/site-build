@@ -186,8 +186,6 @@ export default function BrokersPage() {
                     ) : (
                         <BrokersTable
                             brokers={brokers}
-                            onEdit={handleEditSave}
-                            onDelete={handleDelete}
                             page={page}
                             setPage={setPage}
                             totalPages={totalPages}
