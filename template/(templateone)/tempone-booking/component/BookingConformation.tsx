@@ -43,7 +43,7 @@ export default function TempOneBookingConfirmedPage() {
                 >
                     Booking Confirmed
                 </h1>
-                <p 
+                <p
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-lg text-primary/80 mb-12 text-center max-w-md"
                 >
@@ -70,11 +70,11 @@ export default function TempOneBookingConfirmedPage() {
                         <div className="mb-10">
                             <h3
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                                className="text-3xl font-light text-primary mb-1"
+                                className="text-3xl font-light text-background mb-1"
                             >
                                 {booking.guestName}
                             </h3>
-                            <p className="text-primary/70 text-[15px]">
+                            <p className="text-background/70 text-[15px]">
                                 {booking.phone}
                             </p>
                         </div>
@@ -82,46 +82,46 @@ export default function TempOneBookingConfirmedPage() {
                         {/* Booking Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8 mb-12">
                             <div>
-                                <p className="text-xs uppercase font-bold tracking-widest text-primary/60 mb-1">
+                                <p className="text-xs uppercase font-bold tracking-widest text-background/60 mb-1">
                                     Room
                                 </p>
-                                <p className="text-lg text-primary font-light">
+                                <p className="text-lg text-background font-light">
                                     {booking.room}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs uppercase font-bold tracking-widest text-primary/60 mb-1">
+                                <p className="text-xs uppercase font-bold tracking-widest text-background/60 mb-1">
                                     Check-In
                                 </p>
-                                <p className="text-lg text-primary font-light">
+                                <p className="text-lg text-background font-light">
                                     {booking.checkIn}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs uppercase font-bold tracking-widest text-primary/60 mb-1">
+                                <p className="text-xs uppercase font-bold tracking-widest text-background/60 mb-1">
                                     Check-Out
                                 </p>
-                                <p className="text-lg text-primary font-light">
+                                <p className="text-lg text-background font-light">
                                     {booking.checkOut}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs uppercase font-bold tracking-widest text-primary/60 mb-1">
+                                <p className="text-xs uppercase font-bold tracking-widest text-background/60 mb-1">
                                     Nights
                                 </p>
-                                <p className="text-lg text-primary font-light">
+                                <p className="text-lg text-background font-light">
                                     {booking.nights}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs uppercase font-bold tracking-widest text-primary/60 mb-1">
+                                <p className="text-xs uppercase font-bold tracking-widest text-background/60 mb-1">
                                     Special Requests
                                 </p>
-                                <p className="text-lg text-primary font-light">
+                                <p className="text-lg text-background font-light">
                                     {booking.specialRequests}
                                 </p>
                             </div>
@@ -131,7 +131,7 @@ export default function TempOneBookingConfirmedPage() {
                         <div className="flex flex-col sm:flex-row items-center justify-end gap-4">
                             <button
                                 onClick={handleDownloadReceipt}
-                                className="border border-primary text-primary hover:bg-primary hover:text-background px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all w-full sm:w-auto"
+                                className="border border-background text-background hover:bg-background hover:text-background px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all w-full sm:w-auto"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 Download Receipt
@@ -139,7 +139,7 @@ export default function TempOneBookingConfirmedPage() {
 
                             <Link
                                 href="/"
-                                className="bg-primary hover:bg-primary/90 text-background px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all w-full sm:w-auto text-center"
+                                className="bg-background hover:bg-background/90 text-background px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all w-full sm:w-auto text-center"
                                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
                             >
                                 Back to Home
