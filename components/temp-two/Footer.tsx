@@ -58,15 +58,12 @@ const Footer = () => {
           {/* BRAND */}
           <div className="flex flex-col gap-5">
             <Link href="/" className="w-fit">
-              <Image
-                src={getImageUrl(header_and_hero?.logo)}
-                alt="Hotel Logo"
-                width={50}
-                height={30}
-                unoptimized
-                className="w-24 max-w-30 h-16 object-contain"
-                priority
-              />
+              <h2
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-white text-xl md:text-2xl font-light tracking-wide"
+              >
+                {header_and_hero?.title}
+              </h2>
             </Link>
 
             <p className={`${inter.className} text-white/60 text-sm leading-relaxed`}>
