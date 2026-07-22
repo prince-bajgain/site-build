@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const description = data?.header_and_hero?.sub_title || "";
     const logoUrl = data?.header_and_hero?.logo
       ? getImageUrl(data.header_and_hero.logo)
-      : "";
+      : "/favicon.ico";
 
     return {
       title: `Privacy Policy | ${hotelName}`,
