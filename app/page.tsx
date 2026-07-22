@@ -25,6 +25,7 @@ import TemplateSevenLayout from "@/template/(templateseven)/layout";
 
 import { getCommonHomePageData } from "@/services/public/common-home-page.api";
 import type { Metadata } from "next";
+import { getImageUrl } from "@/utils/getImageUrl";
 
 
 const TEMPLATE_IDENTIFIER_MAP: Record<string, ComponentType<any>> = {
@@ -198,11 +199,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const data = await getCommonHomePageData();
 
     console.log("Genearted Meta Homepage Data:", data)
+    const logoUrl = data?.header_and_hero?.logo
+      ? getImageUrl(data.header_and_hero.logo)
+      : "/favicon.ico";
+
     return {
       title: data?.header_and_hero?.title ?? "",
       description: data?.header_and_hero?.sub_title ?? "",
       icons: {
-        icon: data?.header_and_hero?.logo || "",
+        icon: logoUrl,
       },
     };
   } catch (error) {
@@ -211,6 +216,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       title: "Sajilows",
       description: "",
+      icons: {
+        icon: "/favicon.ico",
+      },
     };
   }
 }
