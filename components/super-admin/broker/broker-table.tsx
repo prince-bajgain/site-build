@@ -18,16 +18,12 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { StatusBadge } from "@/components/super-admin/super-admin-status-badge"
-import { ConfirmDeleteDialog } from "@/components/super-admin/super-admin-delete"
 import Pagination from "@/components/common/pagination"
 import { ViewBrokerDialog } from "./broker-view"
-import { EditClientDialog } from "./broker-edit"
 import { Broker } from "@/schema/broker/broker.schema"
 
 interface Props {
   brokers: Broker[];
-  onEdit: (updated: Broker) => void;
-  onDelete: (id: number) => void;
   page: number;
   setPage: (page: number) => void;
   totalPages: number;
@@ -35,26 +31,12 @@ interface Props {
 
 export default function BrokersTable({
   brokers,
-  onEdit,
-  onDelete,
   page,
   setPage,
   totalPages,
 }: Props) {
   const [viewBroker, setViewBroker] =
     useState<Broker | null>(null);
-
-  const [editBroker, setEditBroker] =
-    useState<Broker | null>(null);
-
-  const [deleteBroker, setDeleteBroker] =
-    useState<Broker | null>(null);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-
-  const handleBrokerSave = (updated: any) => {
-    onEdit(updated)
-    setEditBroker(updated)
-  }
 
   return (
     <>
@@ -150,24 +132,6 @@ export default function BrokersTable({
                           View Details
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem
-                          onClick={() =>
-                            setEditBroker(broker)
-                          }
-                          className="cursor-pointer"
-                        >
-                          Edit Broker
-                        </DropdownMenuItem>
-
-                        <DropdownMenuItem
-                          className="cursor-pointer text-red-600 focus:text-red-600"
-                          onClick={() => {
-                            setDeleteBroker(broker);
-                            setDeleteDialogOpen(true);
-                          }}
-                        >
-                          Delete Broker
-                        </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -215,30 +179,6 @@ export default function BrokersTable({
         open={!!viewBroker}
         broker={viewBroker}
         onClose={() => setViewBroker(null)}
-      />
-
-      <EditClientDialog
-        key={editBroker?.id}
-        open={!!editBroker}
-        broker={editBroker}
-        onClose={() => setEditBroker(null)}
-        onSave={handleBrokerSave}
-      />
-
-      <ConfirmDeleteDialog
-        open={deleteDialogOpen}
-        itemName={deleteBroker?.full_name || "this broker"}
-        onClose={() => {
-          setDeleteDialogOpen(false);
-          setDeleteBroker(null);
-        }}
-        onConfirm={() => {
-          if (deleteBroker) {
-            onDelete(deleteBroker.id);
-            setDeleteDialogOpen(false);
-            setDeleteBroker(null);
-          }
-        }}
       />
     </>
   )
