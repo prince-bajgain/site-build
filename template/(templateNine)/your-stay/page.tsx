@@ -295,6 +295,7 @@ const YourStay = () => {
                       )}
                     </select>
 
+
                     <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
                   </div>
                   <FieldError message={step1Errors.room} />

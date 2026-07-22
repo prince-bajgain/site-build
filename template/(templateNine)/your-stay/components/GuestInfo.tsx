@@ -226,18 +226,19 @@ export default function GuestInfo({
         </div>
       </div>
 
+
       {/* BUTTONS */}
       <div className="flex justify-end gap-2">
         <button
           onClick={onBack}
-          className="border cursor-pointer border-accent text-accent px-7 py-2 text-[16px] font-serif"
+          className="border cursor-pointer border-light-4 text-neutral-1 px-7 py-2 text-[16px] font-serif"
         >
           Back
         </button>
         <button
           onClick={handleContinueClick}
           disabled={isPending}
-          className="bg-[#000000] cursor-pointer text-neutral-1 px-7 py-2 text-[16px] font-serif"
+          className="bg-light-4 cursor-pointer text-neutral-1 px-7 py-2 text-[16px] font-serif"
         >
           {isPending ? "Saving..." : "Continue"}
         </button>
