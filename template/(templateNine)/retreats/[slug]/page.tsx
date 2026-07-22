@@ -216,7 +216,7 @@ export default function RoomDetailPage({
                     </button>
 
                     <button
-                        className="w-full py-4 border border-secondary text-secondary hover:bg-secondary text-[12px] tracking-[0.2em] uppercase font-light transition-colors"
+                        className="w-full py-4 border border-secondary text-accent hover:bg-secondary text-[12px] tracking-[0.2em] uppercase font-light transition-colors"
                         style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
                         Contact Us
